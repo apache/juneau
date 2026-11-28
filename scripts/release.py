@@ -31,6 +31,8 @@ from jrm_release.runfile import RunFile, RunFileError, new_attempt_dir, stamp  #
 
 TITLE = "Release"
 FINISHED = ("released",)
+TOOLKIT_CACHE = REPO_DIR / "target" / "juneau-terminal"
+SCRIPT = Path(__file__).resolve()   # what split mode re-runs in the panes
 
 
 def default_home():
@@ -61,6 +63,14 @@ def build_parser():
                         "needs --version")
     p.add_argument("--dry-run", action="store_true", help="run read-only commands; print every mutation")
     p.add_argument("--console", choices=("full", "board", "none"))
+    # mode.add_argument's pair, spelled out here because the parser is built before the toolkit is loaded.
+    p.add_argument("--mode", choices=("auto", "raw", "dash", "split"),
+                   help="Layout: auto (default), raw, dash or split. See --console for how much dash shows "
+                        "(also JUNEAU_TERMINAL_MODE; the flag wins).")
+    p.add_argument("--keep", choices=("never", "fail", "always"),
+                   help="Split mode: when the run's panes stay open after it ends: never, fail (only after a non-zero "
+                        "exit) or always (default here, so a pause stays readable until the next run; also "
+                        "JUNEAU_TERMINAL_KEEP; the flag wins).")
     p.add_argument("--home", type=Path, default=None, help="state directory (default: $JUNEAU_RELEASE_HOME)")
     p.add_argument("--attempt-dir", type=Path, help=argparse.SUPPRESS)
     return p
@@ -180,6 +190,43 @@ def precondition(args, active):
     return None
 
 
+def pane_title(args, active):
+    """The split panes' title: `release juneau <v>`, `resume release <v>` or `revert release <v>`."""
+    version = (active.get("details") or {}).get("version")
+    if args.revert:
+        return f"revert release {version}"
+    if args.resume:
+        return f"resume release {version}"
+    if not version and not args.version and args.params:
+        try:
+            version = params.load(args.params).version
+        except Exception:   # noqa: BLE001 - the run itself reports a bad params file; the title just goes without it
+            version = None
+    version = args.version or version
+    return f"release juneau {version}" if version else "release juneau"
+
+
+def apply_mode(args, argv, title):
+    """
+    Apply --mode and --keep through juneau_terminal_scripts.mode.  Returns the exit code when this process was only the
+    split launcher (it re-ran the script in tmux panes as --mode dash), else None.  The panes are kept by default, so a
+    pause stays readable until the next release.py run closes them.  A run JRM launches (--attempt-dir) never opens
+    panes unless asked.  A toolkit without a usable mode module leaves the run as dash, with one warning.
+    """
+    if args.keep is None and not os.environ.get("JUNEAU_TERMINAL_KEEP"):
+        args.keep = "always"
+    try:
+        bootstrap.load(REPO_DIR / "pom.xml", terminal=False, cache_dir=TOOLKIT_CACHE)
+        from juneau_terminal_scripts import mode  # noqa: PLC0415
+        applied = mode.apply(args, argv, script=str(SCRIPT), title=title, oneshot=args.attempt_dir is not None)
+    except bootstrap.BootstrapError:
+        return None   # Deps.real reports it
+    except (ImportError, AttributeError) as e:
+        print(f"warning: juneau-terminal has no usable mode module ({e}); running as dash", file=sys.stderr)
+        return None
+    return applied.exit_code if applied.done else None
+
+
 @dataclass
 class Deps:
     """The toolkit and collaborators main() uses; tests swap in fakes."""
@@ -195,11 +242,10 @@ class Deps:
 
     @classmethod
     def real(cls, args):
-        cache = REPO_DIR / "target" / "juneau-terminal"
-        bootstrap.load(REPO_DIR / "pom.xml", terminal=False, cache_dir=cache)
+        bootstrap.load(REPO_DIR / "pom.xml", terminal=False, cache_dir=TOOLKIT_CACHE)
         from juneau_terminal_scripts import lock, run, steps
         run.export_console(args.console)   # before juneau_terminal loads: the flag beats JUNEAU_TERMINAL_CONSOLE
-        bootstrap.load(REPO_DIR / "pom.xml", terminal=True, cache_dir=cache)
+        bootstrap.load(REPO_DIR / "pom.xml", terminal=True, cache_dir=TOOLKIT_CACHE)
         return cls(run, steps, lock)
 
 
@@ -550,6 +596,9 @@ def main(argv=None, deps=None):
             print(f"❌ {refusal[0]}", file=sys.stderr)
             return refusal[1]
         if deps is None:
+            launched = apply_mode(args, argv, pane_title(args, active))   # split: this process only launches the panes
+            if launched is not None:
+                return launched
             try:
                 deps = Deps.real(args)
             except bootstrap.BootstrapError as e:

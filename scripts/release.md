@@ -41,6 +41,8 @@ python3 scripts/release.py --params ~/.juneau-release-manager/params/9.2.1.yml
 | `--check` | none | off | Run the whole preflight (groups `tools`, `params`, `secrets-present`, `secrets-valid`, `repo`, `notes`, `remote`) for a new release, print one table with a reason per check and a summary line, and exit. Changes nothing: no `run.json`, no attempt directory. Exit 0 when every check passes, 2 when any failed, 1 when none failed but one could not be run. Cannot be combined with `--resume`, `--revert`, `--start-step`, `--init-params`, `--dry-run`, `--list-steps` or `--skip-step` (exit 2). |
 | `--init-params` | none | off | Write a commented params template (prefilled from `git config user.email` and `gpg --list-secret-keys`) to `<home>/params/<version>.yml`, or to `--params FILE`, and exit 0. Needs `--version`. Never overwrites an existing file (exit 2). Cannot be combined with `--resume`, `--revert`, `--start-step`, `--list-steps` or `--dry-run`. |
 | `--console` | `full`, `board`, `none` | toolkit default | Console view; the flag beats `JUNEAU_TERMINAL_CONSOLE`. |
+| `--mode` | `auto`, `raw`, `dash`, `split` | `auto` | Layout; the flag beats `JUNEAU_TERMINAL_MODE`. `raw` is plain output; `dash` is the board in this terminal; `split` re-runs the script as `--mode dash` in tmux panes (board above, log tail below). `auto` is `split` when tmux is usable, else `dash`. See Split mode. |
+| `--keep` | `never`, `fail`, `always` | `always` | Split mode only: when the panes stay open after the run ends; the flag beats `JUNEAU_TERMINAL_KEEP`. The default here is `always` (the toolkit's is `fail`) because every pause exits 0 and must stay readable. |
 | `--home` | `DIR` | `$JUNEAU_RELEASE_HOME`, else `~/.juneau-release-manager` | State directory. |
 
 `--attempt-dir` also exists but is hidden from the help (used by tests).
@@ -73,7 +75,7 @@ Under `--dry-run` the secret checks report `skipped (dry run)`. The branch tip i
 
 1. Parses and validates the arguments (a bad combination exits 2). `--list-steps` prints the table and exits 0. `--check` runs the preflight, prints the table and exits.
 2. Looks for the active run under `<home>/runs/<version>/run.json` (the newest one with details that is not yet `released`). `--resume`, `--revert` and `--start-step` with no active run exit 2; starting a new release while one is in progress also exits 2 and tells you to use `--resume` or `--revert`.
-3. Loads the `juneau_terminal_scripts` toolkit through `bootstrap.py` (needs `juneau-terminal` 10.0.0-SNAPSHOT in `~/.m2`; build Juneau first).
+3. Applies `--mode` (see Split mode); in split mode this process only opens the panes and exits with the inner run's code. Then loads the `juneau_terminal_scripts` toolkit through `bootstrap.py` (needs `juneau-terminal` at the pom's `juneau.version` in `~/.m2`; build Juneau first).
 4. Creates an attempt directory `<home>/attempts/<YYYYMMDD-HHMMSS>-<NNN>/` with `full.log` (a dry run uses `attempts/dry-run`).
 5. For a new release, reads the params file (`--params`, else `<home>/params/<version>.yml`; none is an error) and runs the whole preflight before anything is created or asked. Every problem is listed together. A resume runs the `tools` and secrets groups. Skipped for `--revert`.
 6. Starts a fresh `run.json` from the resolved details and records the params file.
@@ -103,6 +105,18 @@ Details:
 - `dist-cleanup` (after the announce mail) lists `dist/release/juneau`, keeps `KEYS` and the new version, and removes every other entry in one `svnmucc` commit (`Remove old Apache Juneau releases; kept <version>`). It handles the top-level `<version>/` layout and the older `binaries/juneau-x/` + `source/juneau-x/` one, and removes a `binaries/` or `source/` left empty. Every candidate must exist on `archive.apache.org/dist/juneau/` first; one miss aborts with nothing removed. `--dry-run` only lists. `--revert` never undoes it (the archive keeps everything).
 - There is no confirmation before the release goes to Maven Central; the passed vote is the gate.
 - A dry run shows each mail and then goes on; it writes no mail file and no `run.json`, and a step that would pause is reported as skipped.
+
+## Split mode
+
+Under tmux (or on a terminal where tmux is installed), a release run opens its own panes: no `watch-run.sh` wrapper is needed. `--list-steps`, `--check` and `--init-params` never open panes.
+
+- Pane titles: `release juneau <version>` for a new release, `resume release <version>` for `--resume`, `revert release <version>` for `--revert`.
+- The panes are kept when the run ends (`--keep always`), so a pause's instructions and the email text stay on screen.
+- The next run (`--resume`, `--revert`, or a new release) closes the earlier run's kept panes before it opens a fresh pair. It does this through the engine's `tmux-pane.sh close --kept`, which closes every kept juneau-terminal pane on the tmux server, not just this script's.
+- A run that is still going in the same window blocks a second one (exit 3, naming the pane).
+- The JRM Release page launches with `--attempt-dir`. That run never opens panes unless it is given `--mode split`; `auto` falls back to `dash` there.
+- Inside the panes the run is a normal `--mode dash` run, and `watch-run` sets `JUNEAU_TERMINAL_FULL_LOG`. `attempts/<stamp>-<NNN>/full.log` is therefore a symlink to the log in the lower pane (see Output and exit codes).
+- A toolkit without the `mode` module runs the release as `dash`, with one warning.
 
 ## Output and exit codes
 

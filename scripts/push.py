@@ -565,7 +565,35 @@ playwright test in e2e/), Commit, Push.  A failing gate refuses the push; nothin
         choices=("full", "board", "none"),
         help="Console view of the steps: full, board (default) or none (also JUNEAU_TERMINAL_CONSOLE).",
     )
+    # mode.add_argument's pair, spelled out here because the parser is built before the toolkit is loaded.
+    parser.add_argument(
+        "--mode",
+        choices=("auto", "raw", "dash", "split"),
+        help="Layout: auto (default), raw, dash or split. See --console for how much dash shows "
+             "(also JUNEAU_TERMINAL_MODE; the flag wins).",
+    )
+    parser.add_argument(
+        "--keep",
+        choices=("never", "fail", "always"),
+        help="Split mode: when the run's panes stay open after it ends: never, fail (default; only after a non-zero exit) "
+             "or always (also JUNEAU_TERMINAL_KEEP; the flag wins).",
+    )
     return parser
+
+
+def apply_mode(args):
+    """
+    Apply --mode and --keep through juneau_terminal_scripts.mode.  Returns the exit code when this process was only the
+    split launcher (it re-ran the script in tmux panes as --mode dash), else None.  A toolkit without a usable mode
+    module leaves the run as dash, with one warning.
+    """
+    try:
+        from juneau_terminal_scripts import mode  # noqa: PLC0415
+        applied = mode.apply(args, title="push jrm")
+    except (ImportError, AttributeError) as e:
+        print(f"warning: juneau-terminal has no usable mode module ({e}); running as dash", file=sys.stderr)
+        return None
+    return applied.exit_code if applied.done else None
 
 
 def main(argv=None, repo_dir=REPO_DIR):
@@ -575,6 +603,9 @@ def main(argv=None, repo_dir=REPO_DIR):
         toolkit()
         # Before juneau_terminal loads: the flag beats JUNEAU_TERMINAL_CONSOLE, which beats the board default.
         run.export_console(args.console)
+        launched = apply_mode(args)    # split: this process only launches the panes and re-runs itself as --mode dash
+        if launched is not None:
+            return launched
         jr, _ = bootstrap.load(REPO_DIR / "pom.xml")
     except bootstrap.BootstrapError as e:
         print(f"❌ ERROR: {e}", file=sys.stderr)

@@ -33,11 +33,13 @@ Run it from the repository root. The commit message is prompted for when omitted
 | `--skip-e2e` | none | off | Skip Browser Tests (the Playwright suite). |
 | `--skip-pytest` | none | off | Skip Python Tests (the `scripts/tests` suite). |
 | `--warn-traces` | none | off | Report stack traces in the gates' output as a warning instead of failing the run. Allowlist errors still fail. |
+| `--mode` | `auto`, `raw`, `dash`, `split` | `auto` | Layout. `split` opens the board and a full-log tail in tmux panes (a new tmux session when run outside tmux on a terminal); `dash` is the board in this terminal; `raw` is plain output with no board or log files. `auto` picks `split` when tmux and a terminal (or a surrounding tmux) are there, else `dash`. The pane title is `push jrm`. Also `JUNEAU_TERMINAL_MODE`; the flag wins. See the juneau-terminal README, "Split mode". |
+| `--keep` | `never`, `fail`, `always` | `fail` | With `--mode split`, when the run's panes stay open after it ends: `fail` closes them on success and keeps them (board, log, toolbar) after a non-zero exit, `always` keeps them every time, `never` always closes them. Also `JUNEAU_TERMINAL_KEEP`; the flag wins. |
 | `--console` | `full`, `board`, `none` | `board` | Console view of the steps; also `JUNEAU_TERMINAL_CONSOLE`. The flag wins over the environment. |
 
 ## What it does
 
-1. Parses the arguments and loads the `juneau_terminal_scripts` toolkit through `bootstrap.py`, applying `--console` before `juneau_terminal` loads.
+1. Parses the arguments and loads the `juneau_terminal_scripts` toolkit through `bootstrap.py`, applying `--console` before `juneau_terminal` loads, then `--mode`/`--keep`. In split mode this process only launches the tmux panes and re-runs the script there as `--mode dash`, then exits with that run's code; a toolkit without the mode module runs as `dash` with one warning.
 2. Prechecks (skipped by `--test-only`): one row of four checks that all run, none stopping at the first failure: git identity, unreviewed changes (any unstaged modification to a tracked file, or any untracked file that is not gitignored), staged (nothing staged ends the run with "nothing to do", before any gate), and upstream (fetches; refuses when the branch is behind its upstream; no upstream proceeds; a fetch error fails closed).
 3. Compile: `mvn clean test-compile`. Java Tests: `mvn verify` (the Java tests plus Apache RAT). Never `install`, since this repo only consumes the Juneau snapshot already in `~/.m2`. Both are removed by `--skip-tests`.
 4. Python Tests: the `scripts/tests` pytest suite, so a push cannot ship a broken release CLI. The launcher is `python3 -m pytest` when pytest is importable, else `uv run --native-tls --with pytest pytest` when `uv` is on the `PATH`, else the step is skipped with a notice. Removed by `--skip-pytest`.

@@ -68,6 +68,8 @@ def clean_run_env(monkeypatch):
     monkeypatch.delitem(sys.modules, "juneau_terminal", raising=False)
     # Pin the plain view: push.py itself now defaults to board; the tests below that want the default unset this.
     monkeypatch.setenv("JUNEAU_TERMINAL_CONSOLE", "full")
+    # Pin dash: under tmux, --mode auto resolves to split, and the launcher refuses while another run's pane is open.
+    monkeypatch.setenv("JUNEAU_TERMINAL_MODE", "dash")
     monkeypatch.setenv("JRM_SCRIPT_TESTS_ACTIVE", "1")  # second line of defence against a nested suite run
     monkeypatch.setenv("JRM_PUSH_NO_BELL", "1")  # keep the main()-calling tests quiet under `pytest -s`
 
@@ -620,6 +622,67 @@ class TestConsoleFlag:
         with pytest.raises(SystemExit) as exc:
             push_module.main(["--console", "loud", "msg"])
         assert exc.value.code == 2
+
+
+class TestModeFlag:
+    """--mode and --keep are juneau-terminal's shared layout options; the layout is applied after the toolkit loads."""
+
+    @pytest.fixture(autouse=True)
+    def clean_env(self, monkeypatch):
+        monkeypatch.delenv("JRM_PUSH_NO_BELL", raising=False)
+        monkeypatch.delenv("JUNEAU_TERMINAL_CONSOLE", raising=False)
+        # mode.apply exports the resolved mode for nested scripts; setenv makes monkeypatch undo that after the test.
+        monkeypatch.setenv("JUNEAU_TERMINAL_MODE", "auto")
+
+    def _main(self, push_module, monkeypatch, *flags):
+        monkeypatch.setattr(sys, "stdout", _FakeStdout(False))
+        monkeypatch.setattr(push_module.module, "commit_and_push", lambda *_a, **_k: None)
+        return push_module.main([*flags, "msg"])
+
+    @pytest.mark.parametrize("flag", ["--mode", "--keep"])
+    def test_unknown_value_is_a_usage_error(self, push_module, flag):
+        with pytest.raises(SystemExit) as exc:
+            push_module.main([flag, "loud", "msg"])
+        assert exc.value.code == 2
+
+    def test_help_lists_mode_and_keep(self, push_module, capsys):
+        with pytest.raises(SystemExit):
+            push_module.main(["--help"])
+        out = capsys.readouterr().out
+        assert "--mode" in out and "--keep" in out
+
+    @pytest.mark.parametrize("mode", ["raw", "dash"])
+    def test_raw_and_dash_run_to_success(self, push_module, monkeypatch, mode):
+        assert self._main(push_module, monkeypatch, "--mode", mode) == 0
+
+    def test_raw_forces_the_full_console(self, push_module, monkeypatch):
+        assert self._main(push_module, monkeypatch, "--mode", "raw", "--console", "none") == 0
+        assert os.environ["JUNEAU_TERMINAL_CONSOLE"] == "full"
+
+    def test_a_split_launcher_returns_the_launchers_exit_code(self, push_module, monkeypatch):
+        from types import SimpleNamespace
+        from juneau_terminal_scripts import mode
+        seen = {}
+
+        def fake_apply(args, **kwargs):
+            seen.update(kwargs)
+            return SimpleNamespace(mode="split", done=True, exit_code=7)
+
+        monkeypatch.setattr(mode, "apply", fake_apply)
+        ran = []
+        monkeypatch.setattr(push_module.module, "commit_and_push", lambda *_a, **_k: ran.append(1))
+        assert push_module.main(["--mode", "split", "msg"]) == 7
+        assert seen["title"] == "push jrm" and not ran
+
+    def test_a_toolkit_without_a_mode_module_runs_as_dash(self, push_module, monkeypatch, capsys):
+        from juneau_terminal_scripts import mode
+
+        def broken(*_a, **_k):
+            raise AttributeError("no apply")
+
+        monkeypatch.setattr(mode, "apply", broken)
+        assert self._main(push_module, monkeypatch) == 0
+        assert "no usable mode module" in capsys.readouterr().err
 
 
 class TestBoardConsole:
