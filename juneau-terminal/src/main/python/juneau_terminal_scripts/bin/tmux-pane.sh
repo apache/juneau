@@ -13,4 +13,4 @@
 # ***************************************************************************************************************************
 # Shim: the engine is Python (engine.py and terminal_engine/, beside this file).  Usage: tmux-pane.sh with a bad command line prints it.
 d=${0%/*}; [ "$d" != "$0" ] || d=.
-exec python3 "$d/engine.py" tmux-pane "$@"
+exec python3 -B "$d/engine.py" tmux-pane "$@"

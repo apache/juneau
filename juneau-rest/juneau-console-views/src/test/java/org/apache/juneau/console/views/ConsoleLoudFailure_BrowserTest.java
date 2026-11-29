@@ -73,6 +73,8 @@ class ConsoleLoudFailure_BrowserTest extends TestBase {
 			.page("e25", ORIGIN + "/e25", contractPage(c("\"cards\":[{\"id\":\"releases\",\"type\":\"datatables\","
 				+ "\"src\":\"/rest/releases/data\"}]"), "", viewsPack(), ""),
 				"cardError", "#releases-body .jc-card-error")
+			// The src fetch fails asynchronously (404), so wait for the card error to paint before probing.
+			.waitFor("#releases-body .jc-card-error")
 			.run();
 		probeRegister();
 	}

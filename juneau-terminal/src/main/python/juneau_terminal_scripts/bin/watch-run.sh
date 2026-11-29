@@ -13,4 +13,4 @@
 # ***************************************************************************************************************************
 # Shim: the engine is Python (engine.py and terminal_engine/, beside this file).  Usage: watch-run.sh with a bad command line prints it.
 d=${0%/*}; [ "$d" != "$0" ] || d=.
-exec python3 "$d/engine.py" watch-run "$@"
+exec python3 -B "$d/engine.py" watch-run "$@"

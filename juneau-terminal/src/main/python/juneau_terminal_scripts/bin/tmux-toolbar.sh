@@ -13,4 +13,4 @@
 # ***************************************************************************************************************************
 # Shim: the engine is Python (engine.py and terminal_engine/, beside this file).  See the usage text in terminal_engine/usage_text.py.
 d=${0%/*}; [ "$d" != "$0" ] || d=.
-exec python3 "$d/engine.py" tmux-toolbar "$@"
+exec python3 -B "$d/engine.py" tmux-toolbar "$@"

@@ -223,7 +223,7 @@ def run(argv):
                 {"dir": o.dir, "title": title, "cmd": cmd, "self": self_path, "chan": chan, "readonly": o.readonly,
                  "keepmin": int(o.keepmin) if o.keepmin else None, "keep": o.keep, "keeponcancel": o.keeponcancel})
     agent = os.environ.get("TMUX_PANE", "")
-    leader_cmd = "%s %s leader %s" % (shlex.quote(sys.executable), shlex.quote(ENGINE_PY), shlex.quote(state))
+    leader_cmd = "%s -B %s leader %s" % (shlex.quote(sys.executable), shlex.quote(ENGINE_PY), shlex.quote(state))
     rc, out = tmux("split-window", "-h", "-d", "-l", "50%", "-P", "-F", "#{pane_id}", leader_cmd)
     pane = out.strip()
     if rc != 0 or not pane:
@@ -300,7 +300,7 @@ def _supervise(o, state, chan, pane, win, agent, title, regdir, reg, reg_fields,
             return
         # One spec file per follower, written whole before its pane exists.
         _write_json(os.path.join(state, "follower-%d.json" % index), {"dir": o.dir, "self": self_path, "leader": pane, "cmd": cmd})
-        fcmd = "%s %s follower %s %d" % (shlex.quote(sys.executable), shlex.quote(ENGINE_PY), shlex.quote(state), index)
+        fcmd = "%s -B %s follower %s %d" % (shlex.quote(sys.executable), shlex.quote(ENGINE_PY), shlex.quote(state), index)
         rc, out = tmux("split-window", "-v", "-d", "-l", str(want), "-t", target, "-P", "-F", "#{pane_id}", fcmd)
         fp = out.strip()
         if rc != 0 or not fp:

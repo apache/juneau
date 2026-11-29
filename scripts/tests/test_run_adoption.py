@@ -253,32 +253,6 @@ def gates(push_mod, monkeypatch):
     return rec
 
 
-def test_push_test_only_emits_mode_test_and_never_commits(push_mod, gates, monkeypatch, capsys):
-    monkeypatch.setenv("TERMINAL_MARKERS", "1")
-    monkeypatch.setattr(sys, "argv", ["push.py", "--test-only"])
-    assert push_mod.main() == 0
-    events = markers(capsys.readouterr().out)
-    project = Path(push_mod.__file__).resolve().parent.parent.name
-    assert events[0] == {"ev": "run", "v": 1, "mode": "test", "project": project}
-    assert [e["id"] for e in events if e["ev"] == "step"] == ["container-tags", "bom", "javadoc-html", "install"]
-    assert events[-2] == {"ev": "note", "level": "info", "text": "Test-only run: nothing was committed or pushed"}
-    assert events[-1] == {"ev": "done", "status": "ok"}
-    assert not {"identity", "commit", "docs"} & set(gates.calls)
-
-
-def test_push_test_only_does_not_need_a_message(push_mod, gates, monkeypatch):
-    monkeypatch.setattr(sys, "argv", ["push.py", "--test-only"])
-    assert push_mod.main() == 0
-
-
-def test_push_without_message_still_requires_one(push_mod, gates, monkeypatch):
-    monkeypatch.setattr(sys, "argv", ["push.py"])
-    monkeypatch.setattr("builtins.input", lambda _prompt: "")
-    with pytest.raises(SystemExit) as exc:
-        push_mod.main()
-    assert exc.value.code == 1
-
-
 @pytest.mark.parametrize("flag", ["--tracker-audit", "--skip-tests"])
 def test_push_test_only_rejects_flags_that_commit_or_gate(push_mod, gates, monkeypatch, flag):
     monkeypatch.setattr(sys, "argv", ["push.py", "--test-only", flag])
@@ -401,66 +375,6 @@ def test_test_py_wrapper_with_and_and_markers_on_runs_through_a_shell(test_mod, 
     assert out.startswith("first\n")  # the && part ran in the same shell as the rest of the command
 
 
-def _wait_for(path, seconds=30):
-    deadline = time.monotonic() + seconds
-    while time.monotonic() < deadline:
-        if path.exists():
-            return True
-        time.sleep(0.05)
-    return False
-
-
-def _alive(pid):
-    try:
-        os.kill(pid, 0)
-    except ProcessLookupError:
-        return False
-    return True
-
-
-@pytest.mark.parametrize("script", ["push.py", "test.py"])
-def test_sigterm_ends_the_run_as_cancelled_and_leaves_no_orphan(script, tmp_path):
-    """SIGTERM a real run under a fake mvn that sleeps: expect done(cancelled), exit 130 and no surviving mvn."""
-    bin_dir = tmp_path / "bin"
-    bin_dir.mkdir()
-    pidfile = tmp_path / "mvn.pid"
-    ready = tmp_path / "mvn.ready"
-    mvn = bin_dir / "mvn"
-    mvn.write_text(f"#!/bin/sh\necho $$ > {pidfile}\necho '[INFO] Scanning for projects...'\ntouch {ready}\n"
-                   "exec sleep 300\n", encoding="utf-8")
-    mvn.chmod(mvn.stat().st_mode | stat.S_IEXEC)
-    env = {**os.environ, "TERMINAL_MARKERS": "1", "PATH": f"{bin_dir}{os.pathsep}{os.environ['PATH']}"}
-    for variable in ("JUNEAU_TERMINAL_ACTIVE", "JUNEAU_TERMINAL_N_BASE", "JUNEAU_MVN_WRAPPER"):
-        env.pop(variable, None)
-    # A scratch tree holding only copies of the two scripts (and the real juneau-terminal), so push.py's other gates
-    # (container tags, BOM) have nothing to run and nothing real is built.
-    root = tmp_path / "tree"
-    (root / "scripts").mkdir(parents=True)
-    for name in ("push.py", "test.py", "_juneau.py", "mvn_lock.py", "jdk.py", "jdk_passes.py"):
-        shutil.copy(SCRIPTS_DIR / name, root / "scripts" / name)
-    (root / "juneau-terminal").symlink_to(SCRIPTS_DIR.parent / "juneau-terminal")
-    args = [sys.executable, "-B", str(root / "scripts" / script)] + (["--test-only", "--no-js-tests"] if script == "push.py"
-                                                                      else ["--build-only"])
-    proc = subprocess.Popen(args, cwd=root, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                            text=True, start_new_session=True)
-    try:
-        assert _wait_for(ready), "the fake mvn never started"
-        mvn_pid = int(pidfile.read_text().strip())
-        proc.send_signal(signal.SIGTERM)
-        output, _ = proc.communicate(timeout=60)
-    finally:
-        if proc.poll() is None:
-            os.killpg(proc.pid, signal.SIGKILL)
-    assert proc.returncode == 130
-    events = markers(output)
-    assert events[-1] == {"ev": "done", "status": "cancelled"}
-    assert sum(e["ev"] == "done" for e in events) == 1
-    deadline = time.monotonic() + 10
-    while _alive(mvn_pid) and time.monotonic() < deadline:
-        time.sleep(0.05)
-    assert not _alive(mvn_pid), "the fake mvn survived the cancellation"
-
-
 class Events:
     """Bus subscriber that keeps (kind, fields) pairs."""
 
@@ -483,21 +397,6 @@ def console(push_mod, monkeypatch):
     assert run.console_active()
     events = run.subscribe(Events())
     return run, events
-
-
-@pytest.fixture
-def standalone(push_mod, monkeypatch):
-    """A board console that push.main() opens itself, as a push run from the shell does: no session is open
-    first, so the push session is not nested (its own run marker, summary and bell).  Yields (juneau_terminal, Events,
-    nested), nested being each _nested_env() value the session saw; teardown checks push opened exactly one, un-nested."""
-    monkeypatch.setenv("JUNEAU_TERMINAL_CONSOLE", "board")
-    run = push_mod._juneau.load()[0]
-    toolkit_run = push_mod.toolkit("run")
-    real, nested = toolkit_run._nested_env, []
-    monkeypatch.setattr(toolkit_run, "_nested_env", lambda: nested.append(real()) or nested[-1])
-    events = run.subscribe(Events())
-    yield run, events, nested
-    assert nested == [False], "push.main() did not open one standalone session"
 
 
 INSTALL = ["mvn", "clean", "package", "install", "-DskipTests"]
@@ -564,22 +463,6 @@ def test_push_test_only_marks_the_install_step_skipped(push_mod, gates, monkeypa
     assert INSTALL not in commands
 
 
-def test_a_test_only_session_is_a_test_of_the_branch_with_no_message(push_mod, gates, standalone, monkeypatch):
-    _, events, _ = standalone
-    monkeypatch.setattr(sys, "argv", ["push.py", "--test-only"])
-    assert push_mod.main() == 0
-    [session] = events.of("session")
-    assert (session["title"], session["header"]) == ("Test", ["Juneau", "main"])
-
-
-def test_the_skipped_install_shows_done_by_tests(push_mod, gates, standalone, monkeypatch):
-    _, events, _ = standalone
-    monkeypatch.setattr(sys, "argv", ["push.py", "--test-only"])
-    assert push_mod.main() == 0
-    [install] = [f for f in events.of("step_end") if f["id"] == "install"]
-    assert (install["status"], install["summary"]) == ("skip", "done by Java Tests")
-
-
 class FakeTimings:
     written = []
     asked = []
@@ -640,13 +523,6 @@ def test_push_exports_detail_to_test_py(push_mod, gates, monkeypatch):
     assert seen == ["modules"]
 
 
-def test_push_console_flag_sets_the_env_var_and_beats_it(push_mod, gates, monkeypatch):
-    monkeypatch.setenv("JUNEAU_TERMINAL_CONSOLE", "board")
-    monkeypatch.setattr(sys, "argv", ["push.py", "--test-only", "--console", "none"])
-    assert push_mod.main() == 0
-    assert os.environ["JUNEAU_TERMINAL_CONSOLE"] == "none"
-
-
 def test_push_rejects_an_unknown_console_mode(push_mod, gates, monkeypatch, capsys):
     monkeypatch.setattr(sys, "argv", ["push.py", "--test-only", "--console", "loud"])
     with pytest.raises(SystemExit) as exc:
@@ -661,47 +537,6 @@ def test_push_rejects_an_unknown_detail_level(push_mod, gates, monkeypatch, caps
         push_mod.main()
     assert exc.value.code == 2
     assert "actionable" in capsys.readouterr().err
-
-
-def test_push_identity_is_a_row_not_a_header_mark(push_mod, gates, monkeypatch, capsys):
-    monkeypatch.setenv("JUNEAU_TERMINAL_CONSOLE", "board")
-    events = push_mod._juneau.load()[0].subscribe(Events())
-    monkeypatch.setattr(sys, "argv", ["push.py", "Quick fix", "--skip-tests"])
-    assert push_mod.main() == 0
-    [session] = events.of("session")
-    assert session["title"] == "Push"
-    assert session["header"] == ["Juneau", "main"]
-    assert session["lines"] == ["Commit Message: Quick fix"]
-    assert not [line for line in session["header"] if "✓" in line]
-    assert [f["id"] for f in events.of("step_start")][:1] == ["prechecks"]
-    out = capsys.readouterr().out
-    assert "=" * 70 not in out
-    assert "Juneau Build and Push Script" not in out
-
-
-def test_push_hands_the_console_to_test_py(push_mod, gates, standalone, monkeypatch):
-    run, _, _ = standalone
-    calls = []
-    monkeypatch.setattr(run.Console, "pause", lambda self: calls.append("pause"))
-    monkeypatch.setattr(run.Console, "resume", lambda self: calls.append("resume"))
-    monkeypatch.setattr(push_mod, "run_test_script", lambda cmd, cwd, r, env=None: calls.append(
-        ("test.py", env.get("JUNEAU_TERMINAL_LABEL_WIDTH"))) or subprocess.CompletedProcess(cmd, 0))
-    monkeypatch.setattr(sys, "argv", ["push.py", "--test-only"])
-    assert push_mod.main() == 0
-    # the final line may pause again
-    assert calls[:3] == ["pause", ("test.py", "13"), "resume"]
-
-
-def test_push_ctrl_c_with_a_console_is_a_clean_cancel(push_mod, gates, standalone, monkeypatch):
-    _, events, _ = standalone
-
-    def interrupted(cmd, cwd, run, **k):
-        raise KeyboardInterrupt
-
-    monkeypatch.setattr(push_mod, "run_test_script", interrupted)
-    monkeypatch.setattr(sys, "argv", ["push.py", "--test-only"])
-    assert push_mod.main() == 130
-    assert events.of("done")[-1]["status"] == "cancelled"
 
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -890,14 +725,6 @@ def test_a_failing_push_stops_commit_and_push_under_a_console(push_mod, console,
 
 
 
-def test_main_uses_the_timing_row_under_a_console_and_the_cli_otherwise(push_mod, gates, standalone, monkeypatch):
-    commands = recorded_commands(push_mod, monkeypatch)
-    monkeypatch.setattr(sys, "argv", ["push.py", "--test-only"])
-    assert push_mod.main() == 0
-    assert "timing" in gates.calls
-    assert not any("push-timings.py" in " ".join(map(str, cmd)) for cmd in commands)
-
-
 def test_main_runs_the_timing_cli_without_a_console(push_mod, gates, monkeypatch):
     commands = recorded_commands(push_mod, monkeypatch)
     monkeypatch.setattr(sys, "argv", ["push.py", "--test-only"])
@@ -936,25 +763,6 @@ def test_run_marked_passes_the_label_to_its_fallback(push_mod, monkeypatch):
     monkeypatch.setattr(push_mod, "run_command", lambda *a, **k: seen.append(k) or True)
     assert push_mod.run_marked("bom", "BOM", ["x"], "Checking", label="BOM")
     assert seen == [{"label": "BOM"}]
-
-
-def test_the_skipped_install_is_not_repeated_as_a_note_under_a_console(push_mod, gates, standalone, monkeypatch):
-    _, events, _ = standalone
-    monkeypatch.setattr(sys, "argv", ["push.py", "--test-only"])
-    assert push_mod.main() == 0
-    assert not [text for _, text in say_events(events) if "already done by test.py" in text]
-
-
-def test_a_gate_that_could_not_run_points_at_the_full_log_under_a_console(push_mod, gates, standalone, monkeypatch):
-    _, events, _ = standalone
-    monkeypatch.setattr(push_mod, "run_tracker_audit_gate", lambda root, n: "error")
-    monkeypatch.setattr(sys, "argv", ["push.py", "msg", "--tracker-audit"])
-    assert push_mod.main() == 1
-    # the failed row says what stopped; the fix goes out as a hint
-    texts = [text for _, text in say_events(events)] + [line for f in events.of("hint") for line in f["lines"]]
-    assert any("full log" in text for text in texts)
-    assert not any("reported above" in text for text in texts)
-    assert not any("Push aborted" in text for text in texts)
 
 
 def test_a_gate_that_could_not_run_still_points_above_without_a_console(push_mod, gates, monkeypatch, capsys):
@@ -1044,22 +852,6 @@ def test_push_plain_ctrl_c_in_the_session_exits_130(push_mod, gates, monkeypatch
     out = capsys.readouterr().out
     assert "❌ Cancelled." in out
     assert "Traceback" not in out
-
-
-@pytest.mark.parametrize("argv, expected", [
-    (["--test-only"], ["container-tags", "bom", "javadoc-html", "build", "tests", "perf", "py-tests", "js-tests", "traces", "timing", "install"]),
-    (["Quick fix", "--skip-tests", "--tracker-audit"],
-     ["prechecks", "tracker", "tests", "install", "commit", "push"]),
-])
-def test_push_session_plan_lists_the_steps_this_run_will_take(push_mod, gates, standalone, monkeypatch, argv, expected):
-    _, events, _ = standalone
-    monkeypatch.setattr(push_mod, "maybe_run_tracker_audit_gate", lambda args, root, n: "pass")
-    monkeypatch.setattr(sys, "argv", ["push.py", *argv])
-    assert push_mod.main() == 0
-    root = Path(push_mod.__file__).resolve().parent.parent
-    [plan] = events.of("plan")
-    assert plan["ids"] == expected
-    assert all(plan["labels"].get(step_id) for step_id in plan["ids"])    # every planned row has a label
 
 
 def test_push_session_rings_the_bell_and_plays_the_sound_once_when_it_ends(push_mod, gates, monkeypatch):

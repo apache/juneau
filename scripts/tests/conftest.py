@@ -85,6 +85,34 @@ def _no_outer_run_files(monkeypatch):
         monkeypatch.delenv(name, raising=False)
 
 
+# Host-console variables: tmux itself, plus the push.py / test.py / engine variables that choose or point at a console.  A
+# test that inherits them can make push.main() or test.main() open real tmux panes (or re-exec itself into them), so every
+# test starts without them.  A test that needs one sets it with monkeypatch.setenv in its own body (autouse runs first).
+HOST_CONSOLE_ENV = (
+    "TMUX", "TMUX_PANE", "JUNEAU_PUSH_ACTIVE", "JUNEAU_TERMINAL_MODE", "JUNEAU_TERMINAL_KEEP", "JUNEAU_TERMINAL_ATTACH_CMD",
+    "JUNEAU_TERMINAL_ENGINE", "JUNEAU_TERMINAL_FINAL_FILE", "JUNEAU_TERMINAL_TOOLBAR", "JUNEAU_TERMINAL_RECORD",
+    "JUNEAU_TERMINAL_PLAYWRIGHT_JSON", "JUNEAU_TERMINAL_PLAYWRIGHT_MARKERS", "JUNEAU_TERMINAL_PLAYWRIGHT_REPORTER",
+)
+
+
+@pytest.fixture(autouse=True)
+def _no_host_console(monkeypatch):
+    """Never inherit the host's tmux session or console selection: no test may open real tmux panes or re-exec push.py."""
+    for name in HOST_CONSOLE_ENV:
+        monkeypatch.delenv(name, raising=False)
+
+
+@pytest.fixture(autouse=True)
+def _no_real_mvn(monkeypatch, tmp_path):
+    """Put a stub `mvn` first on PATH so a test that runs a literal `mvn ...` command never starts a real Maven."""
+    stub_dir = tmp_path / "stub-bin"
+    stub_dir.mkdir()
+    stub = stub_dir / "mvn"
+    stub.write_text("#!/bin/sh\necho \"stub mvn $*\"\nexit 0\n", encoding="utf-8")
+    stub.chmod(0o755)
+    monkeypatch.setenv("PATH", f"{stub_dir}{os.pathsep}{os.environ.get('PATH', '')}")
+
+
 @pytest.fixture(autouse=True)
 def _private_mvn_lock(monkeypatch, tmp_path):
     """Point the shared Maven lock (mvn_lock.py) and its priority queue at tmp_path, and forget any lock a parent push
