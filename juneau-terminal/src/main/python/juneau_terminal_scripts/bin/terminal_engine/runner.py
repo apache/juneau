@@ -214,60 +214,73 @@ def run(argv):
         cmd = ["bash", "-c", o.panes[0]]
         cmdline = o.panes[0]
         title = o.title or "bash"
-    state = tempfile.mkdtemp(prefix="tmux-pane.", dir=tmpdir)
-    chan = chan_name(os.getpid(), random.randrange(32768))
-    # The panes' shells get the tmux server's environment, not ours, so pass the caller's env through explicitly (one file,
-    # shared by the leader and every follower).
-    _write_json(os.path.join(state, "env.json"), dict(os.environ))
-    _write_json(os.path.join(state, "spec.json"),
-                {"dir": o.dir, "title": title, "cmd": cmd, "self": self_path, "chan": chan, "readonly": o.readonly,
-                 "keepmin": int(o.keepmin) if o.keepmin else None, "keep": o.keep, "keeponcancel": o.keeponcancel})
-    agent = os.environ.get("TMUX_PANE", "")
-    leader_cmd = "%s -B %s leader %s" % (shlex.quote(sys.executable), shlex.quote(ENGINE_PY), shlex.quote(state))
-    rc, out = tmux("split-window", "-h", "-d", "-l", "50%", "-P", "-F", "#{pane_id}", leader_cmd)
-    pane = out.strip()
-    if rc != 0 or not pane:
-        shutil.rmtree(state, ignore_errors=True)
-        return 2
-    win = tmux_out("display-message", "-p", "-t", pane, "#{window_id}")
-    print("pane %s: %s" % (pane, title))
-    print("cancel: %s cancel %s" % (self_path, pane))
-    ident = pane[1:] if pane.startswith("%") else pane
-    regdir = registry.default_dir()
-    os.makedirs(regdir, exist_ok=True)
-    reg = os.path.join(regdir, ident + ".reg")
-    pids = os.path.join(regdir, ident + ".pids")
-    cancelflag = os.path.join(regdir, ident + ".cancel")
-    started = int(time.time())
-    tmux("set-option", "-p", "-t", pane, "@tmux_pane", "1", ";", "set-option", "-p", "-t", pane, "@tmux_title", title, ";",
-         "set-option", "-p", "-t", pane, "@tmux_state", "running", ";", "set-option", "-p", "-t", pane, "@tmux_start", str(started), ";",
-         "set-option", "-p", "-t", pane, "@tmux_reg", regdir, ";", "set-option", "-p", "-t", pane, "@tmux_agent", agent)
-    tmux("select-pane", "-T", title, "-t", pane)
-    panes.border_frame(pane)
-    if win:
-        panes.border_setup(win)
-        panes.equalize(win, agent)
-    reg_fields = {"pane": pane, "title": title, "callerpid": os.getpid(), "cmdline": cmdline, "started": started, "rd": regdir}
-    registry.write_reg(reg, reg_fields)
-    open(pids, "w").close()
-
+    # Handlers first: a signal in any later gap must unwind through the cleanup below instead of leaking the state dir.
     def on_signal(signum, frame):
         raise SystemExit(128 + signum)
     for s in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
         signal.signal(s, on_signal)
-    launcher = Launcher(agent, pane)
+    state = tempfile.mkdtemp(prefix="tmux-pane.", dir=tmpdir)
+    pane_made = [""]         # the leader pane once it exists, and started_run once the registry lets _cancel_run find it
+    started_run = [False]
     try:
-        return _supervise(o, state, chan, pane, win, agent, title, regdir, reg, reg_fields, pids, cancelflag, grace, self_path, launcher)
+        chan = chan_name(os.getpid(), random.randrange(32768))
+        # The panes' shells get the tmux server's environment, not ours, so pass the caller's env through explicitly (one file,
+        # shared by the leader and every follower).
+        _write_json(os.path.join(state, "env.json"), dict(os.environ))
+        _write_json(os.path.join(state, "spec.json"),
+                    {"dir": o.dir, "title": title, "cmd": cmd, "self": self_path, "chan": chan, "readonly": o.readonly,
+                     "keepmin": int(o.keepmin) if o.keepmin else None, "keep": o.keep, "keeponcancel": o.keeponcancel})
+        agent = os.environ.get("TMUX_PANE", "")
+        leader_cmd = "%s -B %s leader %s" % (shlex.quote(sys.executable), shlex.quote(ENGINE_PY), shlex.quote(state))
+        rc, out = tmux("split-window", "-h", "-d", "-l", "50%", "-P", "-F", "#{pane_id}", leader_cmd)
+        pane = out.strip()
+        if rc != 0 or not pane:
+            print("tmux-pane.sh: could not open the pane: %s" % (out.strip() or "tmux split-window failed (exit %d)" % rc),
+                  file=sys.stderr)
+            return 2
+        pane_made[0] = pane
+        win = tmux_out("display-message", "-p", "-t", pane, "#{window_id}")
+        print("pane %s: %s" % (pane, title))
+        print("cancel: %s cancel %s" % (self_path, pane))
+        ident = pane[1:] if pane.startswith("%") else pane
+        regdir = registry.default_dir()
+        os.makedirs(regdir, exist_ok=True)
+        reg = os.path.join(regdir, ident + ".reg")
+        pids = os.path.join(regdir, ident + ".pids")
+        cancelflag = os.path.join(regdir, ident + ".cancel")
+        started = int(time.time())
+        tmux("set-option", "-p", "-t", pane, "@tmux_pane", "1", ";", "set-option", "-p", "-t", pane, "@tmux_title", title, ";",
+             "set-option", "-p", "-t", pane, "@tmux_state", "running", ";", "set-option", "-p", "-t", pane, "@tmux_start", str(started), ";",
+             "set-option", "-p", "-t", pane, "@tmux_reg", regdir, ";", "set-option", "-p", "-t", pane, "@tmux_agent", agent)
+        tmux("select-pane", "-T", title, "-t", pane)
+        panes.border_frame(pane)
+        if win:
+            panes.border_setup(win)
+            panes.equalize(win, agent)
+        reg_fields = {"pane": pane, "title": title, "callerpid": os.getpid(), "cmdline": cmdline, "started": started, "rd": regdir}
+        registry.write_reg(reg, reg_fields)
+        open(pids, "w").close()
+
+        launcher = Launcher(agent, pane)
+        started_run[0] = True
+        try:
+            return _supervise(o, state, chan, pane, win, agent, title, regdir, reg, reg_fields, pids, cancelflag, grace, self_path, launcher)
+        except SystemExit:
+            _cancel_run(reg, pane, grace)       # before the finally below removes the files the cancel reads
+            raise
+        finally:
+            launcher.show()         # a signal ended the run: the launcher still comes back
+            for p in (reg, reg + ".tmp", pids, cancelflag):
+                try:
+                    os.unlink(p)
+                except OSError:
+                    pass
+            shutil.rmtree(state, ignore_errors=True)
     except SystemExit:
-        _cancel_run(reg, pane, grace)       # before the finally below removes the files the cancel reads
+        if not started_run[0] and pane_made[0]:
+            tmux("kill-pane", "-t", pane_made[0])      # no registry entry yet, so _cancel_run cannot find it
         raise
     finally:
-        launcher.show()         # a signal ended the run: the launcher still comes back
-        for p in (reg, reg + ".tmp", pids, cancelflag):
-            try:
-                os.unlink(p)
-            except OSError:
-                pass
         shutil.rmtree(state, ignore_errors=True)
 
 

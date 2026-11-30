@@ -105,7 +105,45 @@ def keeping(keep, keep_flag):
     return keep_flag or keep in ("always", "fail")
 
 
+ENV_FILE_ENV = "JUNEAU_TERMINAL_ENV_FILE"
+
+
+def load_env_file():
+    """Adopt the launching shell's environment from the file mode.py left (a split run started outside tmux gets the tmux server's
+    environment otherwise), then delete it.  TMUX and TMUX_PANE are never in it: the pane's own values stay."""
+    path = os.environ.pop(ENV_FILE_ENV, "")
+    if not path:
+        return
+    import json
+    try:
+        with open(path) as f:
+            data = json.load(f)
+        for k, v in data.items():
+            if k not in ("TMUX", "TMUX_PANE") and isinstance(v, str):
+                os.environ[k] = v
+    except (OSError, ValueError):
+        pass
+    try:
+        os.unlink(path)
+    except OSError:
+        pass
+
+
 def main(argv):
+    """Run watch-run; every return path records the exit code for a launcher that outlives the session (write_exit_code)."""
+    load_env_file()
+    try:
+        rc = _main(argv)
+    except UsageError:
+        raise
+    except BaseException:
+        write_exit_code(1)
+        raise
+    write_exit_code(rc)
+    return rc
+
+
+def _main(argv):
     no_tail = False
     keep_flag = False
     keep = None
@@ -198,7 +236,7 @@ def main(argv):
         if not no_tail:
             args += ["--pane-title", os.path.basename(full), "--pane", "tail -F %s | %s" % (shlex.quote(full), TAIL_FILTER)]
         # The toolbar is the last follower.  The panes must outlive the run (the toolbar shows its result), and a cancel must not
-        # close them, so -k always and --keep-on-cancel come last and win over anything the caller passed.
+        # close them, so a kept run repeats its -k (the caller's, or the default above) and adds --keep-on-cancel last.
         if toolbar:
             args += ["--pane-title", "controls", "--pane",
                      "exec %s --title %s" % (shlex.quote(script_path("tmux-toolbar.sh")), shlex.quote(title or stem))]
@@ -214,11 +252,25 @@ def main(argv):
             if not ok:
                 print("watch-run.sh: warning: could not close leftover panes", file=sys.stderr)
         # Not exec'd, so the summary can follow; INT and TERM are forwarded so the pane runner cleans up.
-        child = subprocess.Popen([pane_sh] + args)
-        old = {s: signal.signal(s, lambda signum, frame: child.terminate()) for s in (signal.SIGINT, signal.SIGTERM)}
-        rc = child.wait()
-        for s, h in old.items():
-            signal.signal(s, h)
+        # The handlers go in first, so a signal in the gap before the child exists is replayed on it rather than lost.
+        holder = []
+        pending = []
+
+        def forward(signum, frame):
+            if holder:
+                holder[0].terminate()
+            else:
+                pending.append(signum)
+        old = {s: signal.signal(s, forward) for s in (signal.SIGINT, signal.SIGTERM)}
+        try:
+            child = subprocess.Popen([pane_sh] + args)
+            holder.append(child)
+            if pending:
+                child.terminate()
+            rc = child.wait()
+        finally:
+            for s, h in old.items():
+                signal.signal(s, h)
         # The summary supplements the pane tail; a missing or unparseable result file is silent.
         code = rc if rc >= 0 else 128 - rc
         if kept and (keep != "fail" or code != 0):          # the panes are still up; with -k fail a clean run closed them
@@ -233,7 +285,6 @@ def main(argv):
             for line in failure_block(full):
                 emit(line)
         emit("exit=%d" % code)
-        write_exit_code(code)
         return code
     finally:
         shutil.rmtree(rd, ignore_errors=True)

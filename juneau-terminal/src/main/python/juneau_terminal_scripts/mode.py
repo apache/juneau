@@ -29,7 +29,9 @@ can match.  direct imports terminal_engine and calls it in process.  auto picks 
 (`tmux display-message`, 5 s) fails, which is what a sandbox that blocks the tmux socket looks like.  No environment
 variable is trusted as a sandbox marker: none was found in a Claude Code shell (see the README, "Split mode")."""
 
+import json
 import os
+import re
 import shlex
 import shutil
 import signal
@@ -49,6 +51,7 @@ ENGINE_ENV = "JUNEAU_TERMINAL_ENGINE"
 ATTACH_ENV = "JUNEAU_TERMINAL_ATTACH_CMD"
 ALT_ON, ALT_OFF = "\033[?1049h\033[H\033[2J", "\033[?1049l"
 FINAL_FILE_ENV = "JUNEAU_TERMINAL_FINAL_FILE"
+ENV_FILE_ENV = "JUNEAU_TERMINAL_ENV_FILE"
 CONSOLE_ENV = "JUNEAU_TERMINAL_CONSOLE"
 LOG_DIR_ENV = "JUNEAU_TERMINAL_LOG_DIR"
 # Removed for a raw run, so no leftover session or result file nests it into a parent board.
@@ -246,22 +249,35 @@ def running_leader(script):
         warn(script, "tmux is older than 3.2: cannot tell whether a run is still going in this window")
         return None
     target = os.environ.get("TMUX_PANE")
+    if not target:      # $TMUX without a pane: nothing scopes the search to this window, so do not match another window's run
+        return None
     # The run hides this pane's launcher in a window of its own, so match the run by its agent pane as well as by window.
     mine = _tmux("display-message", "-p", "-t", target, "#{window_id}")[1].strip() if target else ""
     for line in _tmux("list-panes", "-a", "-F", "#{pane_id} #{@tmux_state}|#{@tmux_agent}|#{window_id}")[1].splitlines():
         head, _, rest = line.partition("|")
         pane, _, state = head.partition(" ")
         agent, _, window = rest.partition("|")
-        if state.strip() == "running" and (not target or agent == target or window == mine):
+        if state.strip() == "running" and (agent == target or window == mine):
             return pane
     return None
 
 
 def _run_shim(shim, args):
     """Run the shim as a child, forwarding INT and TERM, and return its exit code."""
-    child = subprocess.Popen([str(shim), *args])
-    old = {s: signal.signal(s, lambda signum, frame: child.terminate()) for s in (signal.SIGINT, signal.SIGTERM)}
+    holder = []
+    pending = []
+
+    def forward(signum, frame):
+        if holder:
+            holder[0].terminate()
+        else:
+            pending.append(signum)       # replayed once the child exists
+    old = {s: signal.signal(s, forward) for s in (signal.SIGINT, signal.SIGTERM)}      # before the child, so no signal falls in the gap
     try:
+        child = subprocess.Popen([str(shim), *args])
+        holder.append(child)
+        if pending:
+            child.terminate()
         rc = child.wait()
     finally:
         for s, h in old.items():
@@ -278,7 +294,8 @@ def _run_direct(args):
 def _launch_inside(script, cwd, title, no_close_kept, inner, engine=None, keep="fail"):
     pane = running_leader(script)
     if pane:
-        print(f"{script}: another run is still running in this window: pane {pane} (cancel: tmux-pane.sh cancel {pane})",
+        pane_sh = engine_script("tmux-pane.sh")       # not on PATH, so the hint names the real file
+        print(f"{script}: another run is still running in this window: pane {pane} (cancel: {pane_sh} cancel {pane})",
               file=sys.stderr)
         return EXIT_REFUSED
     args = _watch_args(cwd, title, no_close_kept, inner, keep)
@@ -300,7 +317,7 @@ def _sessions(stem, env):
     out = []
     for line in _tmux("list-sessions", "-F", "#{session_name} #{session_attached}", env=env)[1].splitlines():
         name, _, attached = line.partition(" ")
-        if not name.startswith(f"jt-{stem}-"):
+        if not re.fullmatch(rf"jt-{re.escape(stem)}-\d+", name):
             continue
         states = _tmux("list-panes", "-s", "-t", name, "-F", "#{@tmux_state}", env=env)[1].split()
         out.append((name, attached.strip() != "0", "running" in states))
@@ -321,15 +338,22 @@ def _launch_new_session(script, cwd, title, inner, keep="fail"):
     shim = engine_script()
     fd, final = tempfile.mkstemp(prefix="jt-final-")
     os.close(fd)
-    cmd = " ".join([f"{FINAL_FILE_ENV}={shlex.quote(final)}"] + [shlex.quote(a) for a in [str(shim), *_watch_args(cwd, title, True, inner, keep)]])    # the session is this run's alone
+    # The pane's shell gets the tmux server's environment, not this process's, so the run's environment travels in a 0600 file
+    # the engine loads and deletes (works on every tmux; `new-session -e` needs 3.2).  Not the tmux client's environment: that
+    # only reaches the client.
+    fd, envfile = tempfile.mkstemp(prefix="jt-env-")
+    with os.fdopen(fd, "w") as f:
+        json.dump({k: v for k, v in env.items() if k not in ("TMUX", "TMUX_PANE", FINAL_FILE_ENV, ENV_FILE_ENV)}, f)
+    cmd = " ".join([f"{FINAL_FILE_ENV}={shlex.quote(final)}", f"{ENV_FILE_ENV}={shlex.quote(envfile)}"] + [shlex.quote(a) for a in [str(shim), *_watch_args(cwd, title, True, inner, keep)]])    # the session is this run's alone
     size = shutil.get_terminal_size()
     r = subprocess.run(["tmux", "new-session", "-d", "-s", name, "-x", str(size.columns), "-y", str(size.lines), "-c", cwd, cmd],
                        capture_output=True, text=True, env=env)
     if r.returncode != 0:
         os.unlink(final)
+        _unlink_quiet(envfile)
         warn(script, f"could not start a tmux session ({(r.stderr or '').strip() or 'exit ' + str(r.returncode)}); using dash")
         return False, 0
-    logdir = os.environ.get(LOG_DIR_ENV) or str(Path.home() / ".cache" / "juneau-terminal")
+    logdir = os.path.abspath(env.get(LOG_DIR_ENV) or str(Path.home() / ".cache" / "juneau-terminal"))    # what the run's env resolves to
     print(f"{script}: logs in {logdir}")
     sys.stdout.flush()
     stub = os.environ.get(ATTACH_ENV)
@@ -345,7 +369,15 @@ def _launch_new_session(script, cwd, title, inner, keep="fail"):
         if alt:
             sys.stdout.write(ALT_OFF)
             sys.stdout.flush()
+    _unlink_quiet(envfile)           # normally gone already; a run that never started leaves it behind
     return True, _final_report(final, rc, name, env)
+
+
+def _unlink_quiet(path):
+    try:
+        os.unlink(path)
+    except OSError:
+        pass
 
 
 def _await_hidden_launcher(name, env, limit=5.0):

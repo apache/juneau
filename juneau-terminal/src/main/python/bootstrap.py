@@ -211,7 +211,11 @@ def _extract_bin(zip_path, dest):
         for info in z.infolist():
             if info.is_dir() or not info.filename.startswith(BIN_DIR + "/"):
                 continue
-            wanted[info.filename[len(BIN_DIR) + 1:]] = z.read(info)
+            rel = info.filename[len(BIN_DIR) + 1:]
+            parts = rel.split("/")
+            if rel.startswith("/") or "\\" in rel or ".." in parts or "" in parts[:-1]:
+                raise BootstrapError(f"{zip_path} has an unsafe entry {info.filename!r}; {_REMEDY}")
+            wanted[rel] = z.read(info)
     if not wanted:
         raise BootstrapError(f"{zip_path} has no {BIN_DIR}/ (an older toolkit); {_REMEDY}")
     for rel, data in wanted.items():
