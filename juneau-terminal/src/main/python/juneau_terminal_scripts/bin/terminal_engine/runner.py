@@ -20,7 +20,7 @@ import sys
 import time
 
 from . import ENGINE_PY, UsageError, script_path
-from . import panes, procs, registry
+from . import cancel, panes, procs, registry
 from .out import emit
 from .tmux import show_option, tmux, tmux_out
 
@@ -258,6 +258,9 @@ def run(argv):
     launcher = Launcher(agent, pane)
     try:
         return _supervise(o, state, chan, pane, win, agent, title, regdir, reg, reg_fields, pids, cancelflag, grace, self_path, launcher)
+    except SystemExit:
+        _cancel_run(reg, pane, grace)       # before the finally below removes the files the cancel reads
+        raise
     finally:
         launcher.show()         # a signal ended the run: the launcher still comes back
         for p in (reg, reg + ".tmp", pids, cancelflag):
@@ -266,6 +269,15 @@ def run(argv):
             except OSError:
                 pass
         shutil.rmtree(state, ignore_errors=True)
+
+
+def _cancel_run(reg, pane, grace):
+    """A signal ended the supervisor, but the pane command lives in its own process group that tmux keeps alive: stop it, or it
+    would run on with nothing left to cancel it.  A run whose group is not registered yet loses its pane instead."""
+    for s in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
+        signal.signal(s, signal.SIG_IGN)        # a second signal must not cut the cancel short
+    if cancel.cancel_one(reg, pane, grace) != 0:
+        tmux("kill-pane", "-t", pane)
 
 
 def _supervise(o, state, chan, pane, win, agent, title, regdir, reg, reg_fields, pids, cancelflag, grace, self_path, launcher):

@@ -465,6 +465,24 @@ class TmuxPaneTest(PaneCase):
         self.assertIn("exit=", run_out)
 
     @slow_tmux
+    def test_sigterm_to_the_runner_cancels_the_run_before_its_files_go(self):
+        import signal
+        a = self.tmp / "a.pid"
+        proc = self.start("-k", "never", "--", "bash", "-c", "sleep 31339 & echo $! > %s; wait" % a)
+        pane_id(proc)
+        pa = read_pid(a)
+        time.sleep(1.5)  # the runner registers the process group on its next poll
+        proc.send_signal(signal.SIGTERM)
+        proc.communicate(timeout=30)
+        self.assertEqual(proc.returncode, 128 + signal.SIGTERM)
+        deadline = time.time() + 10
+        while pid_alive(pa) and time.time() < deadline:
+            time.sleep(0.1)
+        self.assertFalse(pid_alive(pa))
+        self.assertEqual(list((Path(self.env["TMPDIR"]) / "tmux-pane").glob("*.reg")), [])
+        self.assertEqual(list((Path(self.env["TMPDIR"]) / "tmux-pane").glob("*.pids")), [])
+
+    @slow_tmux
     def test_cancel_by_title_and_with_nothing_registered(self):
         code, out = self.sub("cancel", "--all")
         self.assertEqual(code, 1)

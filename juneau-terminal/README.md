@@ -395,7 +395,9 @@ warns once on stderr and runs `raw`. Inside tmux the launcher runs `watch-run.sh
 summary are exactly its output; the last `exit=` line is authoritative) and exits with the inner run's code, so it also works from
 an agent's shell with no terminal. Outside tmux on a terminal it creates a `jt-<script>-<pid>` session and runs `tmux attach`;
 when the session ends it prints the final board and `exit=N` in the original terminal (the launcher records them in the file
-`JUNEAU_TERMINAL_FINAL_FILE` names) and exits with the run's code. The run's panes close when it ends cleanly (after a failure they
+`JUNEAU_TERMINAL_FINAL_FILE` names) and exits with the run's code. Detaching (`Ctrl-b d`) leaves the run going: the launcher prints
+`detached; run still going, attach with: tmux attach -t NAME`, keeps the final files and exits 4; a session that ends with no exit
+recorded (killed, crashed) exits 1. The run's panes close when it ends cleanly (after a failure they
 stay, see below) and its launcher pane is hidden while it goes (see `watch-run.sh` above). A second split run in a window refuses with exit 3 and names the running
 pane and its cancel command. A run that inherits `JUNEAU_TERMINAL_SESSION`, `_ACTIVE`, `_RESULT`, `_CANCEL` or `TMUX_PANE_RUN_ID`
 never splits again (explicit `split` and `auto` become `dash`). The toolbar behaves as in `watch-run.sh`

@@ -60,6 +60,7 @@ NESTED_ENV = ("JUNEAU_TERMINAL_SESSION", "JUNEAU_TERMINAL_ACTIVE")
 WRAPPED_ENV = ("JUNEAU_TERMINAL_RESULT", "JUNEAU_TERMINAL_CANCEL", "TMUX_PANE_RUN_ID")
 TMUX_TIMEOUT = 5
 EXIT_REFUSED = 3
+EXIT_DETACHED = 4       # the user detached (Ctrl-b d); the run is still going in its session
 
 Probes = namedtuple("Probes", "toolkit tmux tty_out tty_in inside")
 Applied = namedtuple("Applied", "mode done exit_code")
@@ -344,7 +345,7 @@ def _launch_new_session(script, cwd, title, inner, keep="fail"):
         if alt:
             sys.stdout.write(ALT_OFF)
             sys.stdout.flush()
-    return True, _final_report(final, rc)
+    return True, _final_report(final, rc, name, env)
 
 
 def _await_hidden_launcher(name, env, limit=5.0):
@@ -358,16 +359,24 @@ def _await_hidden_launcher(name, env, limit=5.0):
         time.sleep(0.05)
 
 
-def _final_report(final, attach_rc):
-    """Print what the run left for the user's own terminal (the session is gone by now) and return the run's exit code, else the attach's."""
+def _final_report(final, attach_rc, name, env):
+    """Print what the run left for the user's own terminal (the session is gone by now) and return the run's exit code.  With no
+    exit file the attach ended early: EXIT_DETACHED when the session is still up (the run goes on; its files are kept), else 1,
+    since the run was killed or crashed and the attach's own 0 says nothing about it."""
     code = attach_rc
+    try:
+        with open(final + ".exit") as f:
+            code = int(f.read().strip())
+    except (OSError, ValueError):
+        if _tmux("has-session", "-t", name, env=env)[0] == 0:
+            print(f"detached; run still going, attach with: tmux attach -t {name}")
+            return EXIT_DETACHED
+        code = 1
     try:
         with open(final) as f:
             sys.stdout.write(f.read())
         sys.stdout.flush()
-        with open(final + ".exit") as f:
-            code = int(f.read().strip())
-    except (OSError, ValueError):
+    except OSError:
         pass
     for p in (final, final + ".exit"):
         try:

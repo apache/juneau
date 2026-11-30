@@ -13,6 +13,8 @@
 """`--mode split` end to end on a throwaway tmux server: a fixture script that calls mode.apply, run through both engine paths.
 The cases that wait on timers or open the new-session path are slow_tmux (JUNEAU_TERMINAL_TMUX_TESTS=1)."""
 
+import contextlib
+import io
 import os
 import re
 import shlex
@@ -21,6 +23,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import unittest
 from pathlib import Path
 
 from scripts_support import PYTHON_SRC
@@ -288,8 +291,8 @@ class SplitNewSessionTest(ModeSplitCase):
 
     def test_stale_tmux_variable_still_creates_a_session(self):
         self.nest_env["TMUX"] = "/nonexistent/sock,1,0"
-        code, _ = self.pty_run("--mode", "split", "--sleep", "8")     # the attach stub returns at once; the run must outlive the check
-        self.assertEqual(code, 0)
+        code, _ = self.pty_run("--mode", "split", "--sleep", "8")     # the attach stub returns at once: a detach, the run outlives the check
+        self.assertEqual(code, mode.EXIT_DETACHED)
         names = self.sessions()
         self.assertTrue(any(n.startswith("jt-fixture-") for n in names), names)
 
@@ -389,3 +392,43 @@ class SplitNewSessionTest(ModeSplitCase):
         self.assertNotIn("FRAMEROW", text[off:])                      # nothing of the live frames after the alternate screen is left
         self.assertNotIn("FRAMEROW", text[:on])
         self.assertEqual(text[off:].count("fixture ran"), 1)
+
+
+sys.path.insert(0, str(PYTHON_SRC))
+from juneau_terminal_scripts import mode  # noqa: E402
+
+
+class FinalReportTest(unittest.TestCase):
+    """_final_report when the attach ended without the run's exit file: a detach versus a killed session."""
+
+    def setUp(self):
+        self.dir = Path(tempfile.mkdtemp(prefix="jt-final-test-"))
+        self.addCleanup(shutil.rmtree, str(self.dir), True)
+        self.final = str(self.dir / "final")
+        Path(self.final).write_text("board\n")
+
+    def report(self, session_up):
+        real = mode._tmux
+        mode._tmux = lambda *a, **k: (0 if session_up else 1, "")
+        self.addCleanup(setattr, mode, "_tmux", real)
+        return mode._final_report(self.final, 0, "jt-x-1", {})
+
+    def test_detached_session_keeps_the_final_files_and_returns_exit_detached(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = self.report(True)
+        self.assertEqual(code, mode.EXIT_DETACHED)
+        self.assertIn("detached; run still going, attach with: tmux attach -t jt-x-1", out.getvalue())
+        self.assertTrue(Path(self.final).exists())
+
+    def test_session_gone_with_no_exit_file_is_a_failure_not_the_attach_code(self):
+        with contextlib.redirect_stdout(io.StringIO()):
+            code = self.report(False)
+        self.assertEqual(code, 1)
+        self.assertFalse(Path(self.final).exists())
+
+    def test_exit_file_wins(self):
+        Path(self.final + ".exit").write_text("7\n")
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(self.report(True), 7)
+        self.assertFalse(Path(self.final).exists())
