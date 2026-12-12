@@ -32,6 +32,7 @@ import shutil
 import signal
 import subprocess
 import sys
+import tempfile
 import time
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
@@ -416,6 +417,48 @@ def packaging_tools_check(outcome):
     return checks.Check("packaging tools", fn)
 
 
+UV_CACHE_PYTHON = "3.10"
+UV_CACHE_TIMEOUT = 300
+
+
+def _uv_cache_warm(online):
+    """
+    Create a throwaway venv on UV_CACHE_PYTHON and install pytest into it, offline unless `online`.  Returns True
+    when both steps succeed.  The temp dir is always removed.
+    """
+    flags = [] if online else ["--offline"]
+    tmp = tempfile.mkdtemp(prefix="juneau-uv-cache-")
+    try:
+        venv = os.path.join(tmp, "v")
+        run = lambda cmd, env=None: subprocess.run(cmd, check=False, capture_output=True, timeout=UV_CACHE_TIMEOUT,
+                                                    env=env).returncode == 0
+        return (run(["uv", "venv", "-q", *flags, "-p", UV_CACHE_PYTHON, venv])
+                and run(["uv", "pip", "install", "-q", *flags, "pytest"], env={**os.environ, "VIRTUAL_ENV": venv}))
+    except (OSError, subprocess.SubprocessError):
+        return False
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def uv_cache_check():
+    """
+    The Prechecks row's `uv cache` check: primes uv's cache with the Python and pytest that juneau-terminal's
+    offline packaging tests install (`uv venv --offline`, `uv pip install --offline pytest`), so they pass offline.
+    Tries offline first (fast when the cache is warm) and goes online only when that fails.  Never fails the push:
+    when priming fails it warns and lets the tests report their own failure.  Skipped when uv is not on PATH (the
+    `packaging tools` check reports that).
+    """
+    checks = toolkit("checks")
+
+    def fn():
+        if shutil.which("uv") is None or _uv_cache_warm(online=False) or _uv_cache_warm(online=True):
+            return checks.PASS
+        return checks.Verdict("warn", f"could not prime uv cache (Python {UV_CACHE_PYTHON}, pytest)",
+                              "The offline packaging tests may fail; run `uv venv -p 3.10 /tmp/v` and "
+                              "`VIRTUAL_ENV=/tmp/v uv pip install pytest` while online.")
+    return checks.Check("uv cache", fn)
+
+
 def prechecks(juneau_root, *, dry_run=False, skip_tests=False):
     """
     The Prechecks row's checks, which refuse before any build or test gate a push that commit_and_push() would
@@ -432,6 +475,7 @@ def prechecks(juneau_root, *, dry_run=False, skip_tests=False):
             workflow_yaml_check(juneau_root, outcome)]
     if not skip_tests:
         rows.append(packaging_tools_check(outcome))
+        rows.append(uv_cache_check())
     return rows
 
 

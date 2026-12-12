@@ -135,7 +135,7 @@ public class TomcatServerComponent implements MicroserviceListener {
 	private static int findOpenPort(int[] ports, String bindAddress) {
 		for (var port : ports) {
 			if (port == 0)
-				port = RANDOM.nextInt(32767 - ports[0] + 1) + ports[0];
+				port = RANDOM.nextInt((ports[0] > 32767 ? 65535 : 32767) - ports[0] + 1) + ports[0]; // Upper bound must not be below the lower bound.
 			try (var ss = new ServerSocket(port, 50, InetAddress.getByName(bindAddress))) {
 				return port;
 			} catch (IOException e) {

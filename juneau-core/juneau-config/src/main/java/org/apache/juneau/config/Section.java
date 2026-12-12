@@ -52,7 +52,7 @@ public class Section {
 	}
 
 	/**
-	 * Shortcut for calling <code>asBean(sectionName, c, <jk>false</jk>)</code>.
+	 * Shortcut for calling <code>asBean(c, <jk>false</jk>)</code>.
 	 *
 	 * @param <T> The bean class to create.
 	 * @param c
@@ -130,7 +130,7 @@ public class Section {
 
 	/**
 	 * Wraps this section inside a Java interface so that values in the section can be read and
-	 * write using getters and setters.
+	 * written using getters and setters.
 	 *
 	 * <h4 class='figure'>Example config file</h4>
 	 * <p class='bini'>

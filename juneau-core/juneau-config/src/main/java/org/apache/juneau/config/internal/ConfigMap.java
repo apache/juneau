@@ -465,7 +465,7 @@ public class ConfigMap implements ConfigStoreListener {
 	 * Returns the pre-lines on the specified section.
 	 *
 	 * <p>
-	 * The pre-lines are all lines such as blank lines and comments that preceed a section.
+	 * The pre-lines are all lines such as blank lines and comments that precede a section.
 	 *
 	 * @param section
 	 * 	The section name.

@@ -1468,9 +1468,67 @@ class TestPackagingToolsCheck:
         assert "packaging tools" not in names
         assert "packaging tools" in [c.name for c in push_module.prechecks(repo)]
 
+    def test_skip_tests_also_leaves_the_uv_cache_check_out(self, push_module, repo):
+        assert "uv cache" not in [c.name for c in push_module.prechecks(repo, skip_tests=True)]
+        assert "uv cache" in [c.name for c in push_module.prechecks(repo)]
+
     def test_the_ai_artifacts_check_is_gone(self, push_module, repo):
         assert "ai artifacts" not in [c.name for c in push_module.prechecks(repo)]
         assert not hasattr(push_module, "ai_artifacts_check")
+
+
+class TestUvCacheCheck:
+    @staticmethod
+    def _record(monkeypatch, push_module, fail_offline=False, fail_online=False):
+        """Fake subprocess.run: records each uv command and fails per the flags."""
+        calls = []
+
+        def fake(cmd, **kwargs):
+            calls.append(cmd)
+            offline = "--offline" in cmd
+            bad = (offline and fail_offline) or (not offline and fail_online)
+            return subprocess.CompletedProcess(cmd, 1 if bad else 0)
+        monkeypatch.setattr(push_module.subprocess, "run", fake)
+        return calls
+
+    def _verdict(self, push_module):
+        return push_module.toolkit("checks").evaluate(push_module.uv_cache_check())
+
+    def test_warm_cache_makes_no_online_call(self, push_module, monkeypatch):
+        _which_only(monkeypatch, {"uv"})
+        calls = self._record(monkeypatch, push_module)
+
+        assert self._verdict(push_module).status == "pass"
+        assert len(calls) == 2 and all("--offline" in c for c in calls)
+
+    def test_offline_failure_retries_online(self, push_module, monkeypatch):
+        _which_only(monkeypatch, {"uv"})
+        calls = self._record(monkeypatch, push_module, fail_offline=True)
+
+        assert self._verdict(push_module).status == "pass"
+        assert [c for c in calls if "--offline" not in c]
+
+    def test_uv_missing_is_skipped(self, push_module, monkeypatch):
+        _which_only(monkeypatch, set())
+        calls = self._record(monkeypatch, push_module)
+
+        assert self._verdict(push_module).status == "pass"
+        assert calls == []
+
+    def test_failure_warns_and_does_not_raise(self, push_module, monkeypatch):
+        _which_only(monkeypatch, {"uv"})
+        self._record(monkeypatch, push_module, fail_offline=True, fail_online=True)
+
+        assert self._verdict(push_module).status == "warn"
+
+    def test_oserror_warns_and_does_not_raise(self, push_module, monkeypatch):
+        _which_only(monkeypatch, {"uv"})
+
+        def boom(*a, **k):
+            raise OSError("no uv")
+        monkeypatch.setattr(push_module.subprocess, "run", boom)
+
+        assert self._verdict(push_module).status == "warn"
 
 
 class TestDocsPendingHint:

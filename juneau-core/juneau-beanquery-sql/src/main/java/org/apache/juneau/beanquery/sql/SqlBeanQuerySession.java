@@ -45,7 +45,7 @@ import org.apache.juneau.commons.collections.*;
  *
  * <p>
  * A failing statement becomes a {@link BeanQueryExecutionException} naming only the table; the SQL text (with
- * {@code ?} placeholders) is logged at {@link Level#WARNING} with the driver's exception, whose message may include
+ * {@code ?} placeholders) is logged at {@link Level#INFO} with the driver's exception, whose message may include
  * values.
  *
  * <h2 class='section'>Example:</h2>
@@ -366,8 +366,8 @@ public final class SqlBeanQuerySession<T> extends BeanQuerySession<T> {
 
 		/**
 		 * Closes this cursor because the owning session is closing, not because the caller is done with it. A later
-		 * {@link #tryAdvance} throws {@link IllegalStateException} instead of looking like the stream simply ran out
-		 *. Called only from {@code SqlBeanQuerySession.close()}'s force-close loop over still-open cursors.
+		 * {@link #tryAdvance} throws {@link IllegalStateException} instead of looking like the stream simply ran out.
+		 * Called only from {@code SqlBeanQuerySession.close()}'s force-close loop over still-open cursors.
 		 */
 		void closeBySession() {
 			closedBySession = true;

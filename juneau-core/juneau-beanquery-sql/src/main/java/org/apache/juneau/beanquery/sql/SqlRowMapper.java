@@ -36,7 +36,7 @@ import org.apache.juneau.commons.beanquery.*;
  * result set is {@code columns.get(i - 1)} and a mapper can skip columns the query did not select.
  *
  * <p>
- * Two built-in mappers need no dependency beyond this module:
+ * Three built-in mappers need no dependency beyond this module:
  * <ul>
  * 	<li>{@link #map()} &mdash; each row as a {@link LinkedHashMap} keyed by column name in view order.
  * 	<li>{@link #bean(Class)} &mdash; each row as a {@code record} (canonical constructor) or as a class with a public
@@ -50,8 +50,8 @@ import org.apache.juneau.commons.beanquery.*;
  * <p>
  * When no mapper is set on the {@link SqlBeanQueryContext.Builder}, one is chosen from the row type: a {@code Map}
  * type gets {@link #map()}, and any other type that {@link #bean(Class)} can plan gets {@link #bean(Class)}.
- * {@code Object}, {@code Map} types a {@link LinkedHashMap} is not assignable to (such as {@code TreeMap}) and types
- * that cannot be planned get none, and {@code find}/{@code stream} then throw {@link IllegalStateException}.
+ * {@code Object}, a {@code Map} type that a {@link LinkedHashMap} is not assignable to (such as {@code TreeMap}) and a type
+ * that cannot be planned get no mapper, and {@code find}/{@code stream} then throw {@link IllegalStateException}.
  *
  * <h2 class='section'>Example:</h2>
  * <p class='bjava'>

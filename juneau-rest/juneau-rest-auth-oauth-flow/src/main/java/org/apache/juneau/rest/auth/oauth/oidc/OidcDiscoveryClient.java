@@ -164,9 +164,10 @@ public class OidcDiscoveryClient {
 	 */
 	public OidcMetadata discover() throws IOException, OidcDiscoveryException {
 		var iss = new Issuer(issuer.toString());
+		var timeoutMs = (int) Math.min(httpTimeout.toMillis(), Integer.MAX_VALUE);
 		HTTPRequestModifier cfg = http -> {
-			http.setConnectTimeout((int) httpTimeout.toMillis());
-			http.setReadTimeout((int) httpTimeout.toMillis());
+			http.setConnectTimeout(timeoutMs);
+			http.setReadTimeout(timeoutMs);
 			http.setFollowRedirects(false);
 			if (httpRequestConfigurator != null)
 				httpRequestConfigurator.accept(http);

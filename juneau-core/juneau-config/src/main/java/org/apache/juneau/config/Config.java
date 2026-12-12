@@ -231,7 +231,7 @@ public class Config extends Context implements ConfigEventListener {
 		 * <p>
 		 * The default is the first value found:
 		 * 	<ul>
-		 * 		<li>System property <js>"Config.multiLineValuesOnSeparateLine"</js>
+		 * 		<li>System property <js>"Config.multiLineValuesOnSeparateLines"</js>
 		 * 		<li>Environment variable <js>"CONFIG_MULTILINEVALUESONSEPARATELINE"</js>
 		 * 		<li><jk>false</jk>
 		 * 	</ul>

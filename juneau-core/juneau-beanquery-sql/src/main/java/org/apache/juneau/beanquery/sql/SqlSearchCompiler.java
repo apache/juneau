@@ -33,8 +33,8 @@ import org.apache.juneau.commons.beanquery.*;
  * 	<li>combines a column's {@code $and}/{@code $or}/{@code $not} sub-expressions itself;
  * 	<li>delegates every leaf to the {@link SqlDialect} (a built-in via {@link SqlDialect#builtinRenderer(String)}, a
  * 		bare pattern via {@link SqlDialect#renderBare}) or, for a custom operator, to that operator's
- * 		{@link SearchOperator#extension(Class) SearchSqlRenderer extension}.
- * 	<li>a {@link #compile(Filter)} caller gets the same per-leaf rendering across a resolved, cross-column tree.
+ * 		{@link SearchOperator#extension(Class) SearchSqlRenderer extension};
+ * 	<li>for {@link #compile(Filter)}, applies the same per-leaf rendering across a resolved, cross-column tree.
  * </ul>
  *
  * <p>

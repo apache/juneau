@@ -268,7 +268,7 @@ public final class SqlBeanQueryContext<T> extends BeanQueryContext<T> implements
 		/**
 		 * {@inheritDoc}
 		 *
-		 * @throws IllegalStateException If the dialect, the table, the connection source or every column is missing.
+		 * @throws IllegalStateException If the dialect, the table or the connection source is missing.
 		 */
 		@Override /* BeanQueryContext.Builder */
 		public SqlBeanQueryContext<T> build() {
