@@ -105,6 +105,14 @@ def packaging_tools_on_path(monkeypatch):
     monkeypatch.setattr(shutil, "which", lambda tool, *a, **k: f"/bin/{tool}" if tool in tools else real_which(tool, *a, **k))
 
 
+@pytest.fixture(autouse=True)
+def uv_cache_primed(request, push_module):
+    """Report the uv cache as primed, so the Prechecks row's `uv cache` check passes where the uv faked on PATH above
+    has nothing to prime (the GitHub runner).  TestUvCacheCheck exercises the real helper."""
+    if request.cls is None or request.cls.__name__ != "TestUvCacheCheck":
+        push_module._uv_cache_warm = lambda online: True
+
+
 def _run(cwd: Path, *argv: str) -> str:
     result = subprocess.run(argv, cwd=str(cwd), check=True, capture_output=True, text=True)
     return result.stdout.strip()
