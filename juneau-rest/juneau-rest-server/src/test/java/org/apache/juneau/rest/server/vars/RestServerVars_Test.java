@@ -233,18 +233,22 @@ class RestServerVars_Test extends TestBase {
 	}
 
 	@Test void c04_requestPathVar_resolve_remainderKeyPresent() {
-		var req = mock(RestRequest.class, RETURNS_DEEP_STUBS);
+		var req = mock(RestRequest.class);
+		var pathParams = mock(RequestPathParamList.class);
 		var rem = mock(RequestPathParam.class);
 		when(rem.orElse(null)).thenReturn("/a/b/c");
-		when(req.getPathParams().getRemainder()).thenReturn(rem);
+		when(pathParams.getRemainder()).thenReturn(rem);
+		when(req.getPathParams()).thenReturn(pathParams);
 		assertEquals("/a/b/c", new RequestPathVar().resolve(sessionWith(req), "REMAINDER"));
 	}
 
 	@Test void c05_requestPathVar_resolve_remainderKeyAbsent() {
-		var req = mock(RestRequest.class, RETURNS_DEEP_STUBS);
+		var req = mock(RestRequest.class);
+		var pathParams = mock(RequestPathParamList.class);
 		var rem = mock(RequestPathParam.class);
 		when(rem.orElse(null)).thenReturn(null);
-		when(req.getPathParams().getRemainder()).thenReturn(rem);
+		when(pathParams.getRemainder()).thenReturn(rem);
+		when(req.getPathParams()).thenReturn(pathParams);
 		assertNull(new RequestPathVar().resolve(sessionWith(req), "REMAINDER"));
 	}
 
