@@ -138,7 +138,7 @@
 	function register(kind, name, impl, builtin) {
 		let reason = null;
 		if (typeof name !== "string" || !EXTENSION_NAME_RE.test(name)) reason = "is not a valid name";
-		else if (!builtin && name.indexOf(".") < 0) reason = "is bare; app names are dotted ('app." + name + "')";
+		else if (!builtin && !name.includes(".")) reason = "is bare; app names are dotted ('app." + name + "')";
 		else if (impls[kind].has(name)) reason = "is already registered";
 		else if (kind === "parser" || kind === "builder") {
 			if (!impl || typeof impl.create !== "function") reason = "has no create function";
@@ -178,7 +178,7 @@
 	}
 
 	function queueEntry(entry) {
-		if (!Array.isArray(entry) || entry.length !== 3 || REGISTRIES.indexOf(entry[0]) < 0) {
+		if (!Array.isArray(entry) || entry.length !== 3 || !REGISTRIES.includes(entry[0])) {
 			log(new TypeError("JuneauConsoleCharts entries are [registry, name, impl] triples; registry is one of " + REGISTRIES.join(", ")));
 			return;
 		}
@@ -952,7 +952,7 @@
 		if (!s || hasUnsafeUrlChars(s) || s.includes("://") || s.startsWith("//")) return false;
 		const colon = s.indexOf(":"), slash = s.indexOf("/");
 		if (colon >= 0 && (slash < 0 || colon < slash)) return false;
-		return s.split("/").indexOf("..") < 0;
+		return !s.split("/").includes("..");
 	}
 
 	// ---- F. built-in fns (bare names) ----------------------------------------------------------------------------
@@ -2624,7 +2624,7 @@
 		const views = window.JuneauViews;
 		for (const t of arr(views?.data?.builtins)) {
 			try {
-				if (Array.isArray(t) && t.length === 3 && REGISTRIES.indexOf(t[0]) >= 0) register(t[0], t[1], t[2], true);
+				if (Array.isArray(t) && t.length === 3 && REGISTRIES.includes(t[0])) register(t[0], t[1], t[2], true);
 			} catch (e) {
 				if (!e.code) log(e);
 			}

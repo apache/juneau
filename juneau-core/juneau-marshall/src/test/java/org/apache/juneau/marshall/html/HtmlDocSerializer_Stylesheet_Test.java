@@ -30,24 +30,24 @@ class HtmlDocSerializer_Stylesheet_Test extends TestBase {
 		return HtmlDocSerializer.create().stylesheet(stylesheet).build().getSession().writeToString("x");
 	}
 
-	@Test void a01_normalStylesheet_emitted() throws Exception {
+	@Test void a01_normalStylesheet_emitted() {
 		var html = serialize("https://example.com/a.css", "/htdocs/b.css");
 		assertTrue(html.contains("@import \"https://example.com/a.css\";"), () -> html);
 		assertTrue(html.contains("@import \"/htdocs/b.css\";"), () -> html);
 	}
 
-	@Test void a02_quoteBreakout_dropped() throws Exception {
+	@Test void a02_quoteBreakout_dropped() {
 		var html = serialize("/a.css\"; } body { background:url(//evil.example/x) } /*");
 		assertFalse(html.contains("evil.example"), () -> html);
 		assertFalse(html.contains("@import"), () -> html);
 	}
 
-	@Test void a03_styleEndTag_dropped() throws Exception {
+	@Test void a03_styleEndTag_dropped() {
 		var html = serialize("/a.css</style><script>alert(1)</script>");
 		assertFalse(html.contains("alert(1)"), () -> html);
 	}
 
-	@Test void a04_dangerousScheme_dropped() throws Exception {
+	@Test void a04_dangerousScheme_dropped() {
 		var html = serialize("javascript:alert(1)", "data:text/css,body{}");
 		assertFalse(html.contains("javascript:"), () -> html);
 		assertFalse(html.contains("data:text/css"), () -> html);

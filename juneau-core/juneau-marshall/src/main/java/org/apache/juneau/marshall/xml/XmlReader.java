@@ -151,8 +151,10 @@ public class XmlReader implements XMLStreamReader, Positionable {
 	 */
 	static boolean isShareable() {
 		var b = shareable.get();
-		if (b == null)
-			shareable.set(b = isShareable(XMLInputFactory.newInstance()));
+		if (b == null) {
+			b = isShareable(XMLInputFactory.newInstance());
+			shareable.set(b);
+		}
 		return b;
 	}
 

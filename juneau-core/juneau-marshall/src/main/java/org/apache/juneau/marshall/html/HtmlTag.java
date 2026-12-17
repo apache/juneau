@@ -85,6 +85,8 @@ enum HtmlTag {
 		"java:S3776" // Cognitive complexity acceptable for HTML tag string parsing
 	})
 	static HtmlTag forString(String tag, boolean end) {
+		if (tag == null || tag.isEmpty())
+			return null;
 		var c = tag.charAt(0);
 		HtmlTag t = null;
 		if (c == 'u')
@@ -92,13 +94,13 @@ enum HtmlTag {
 		else if (c == 'l')
 			t = (end ? X_LI : LI);
 		else if (c == 's') {
-			c = tag.charAt(1);
+			c = tag.length() > 1 ? tag.charAt(1) : 0;
 			if (c == 'p')
 				t = (end ? X_SP : SP);
 			else if (c == 't')
 				t = (end ? X_STRING : STRING);
 		} else if (c == 'b') {
-			c = tag.charAt(1);
+			c = tag.length() > 1 ? tag.charAt(1) : 0;
 			if (c == 'o')
 				t = (end ? X_BOOLEAN : BOOLEAN);
 			else if (c == 'r')
@@ -108,13 +110,13 @@ enum HtmlTag {
 		} else if (c == 'a')
 			t = (end ? X_A : A);
 		else if (c == 'n') {
-			c = tag.charAt(2);
+			c = tag.length() > 2 ? tag.charAt(2) : 0;
 			if (c == 'm')
 				t = (end ? X_NUMBER : NUMBER);
 			else if (c == 'l')
 				t = (end ? X_NULL : NULL);
 		} else if (c == 't') {
-			c = tag.charAt(1);
+			c = tag.length() > 1 ? tag.charAt(1) : 0;
 			if (c == 'a')
 				t = (end ? X_TABLE : TABLE);
 			else if (c == 'r')

@@ -134,11 +134,11 @@ public class TomlParserSession extends ReaderParserSession implements RecordRead
 				t.read();
 				if (t.peek() == '[') {
 					t.read();
-					String path = readTablePath(t);
+					List<String> path = readTablePath(t);
 					Object existing = getOrCreateAt(root, path);
 					if (!(existing instanceof List)) {
 						if (existing != null)
-							throw t.parseException("Key " + path + " redefined");
+							throw t.parseException("Key " + String.join(".", path) + " redefined");
 						setAt(root, path, l());
 						existing = getOrCreateAt(root, path);
 					}
@@ -146,7 +146,7 @@ public class TomlParserSession extends ReaderParserSession implements RecordRead
 					((List)existing).add(newTable);
 					currentTable = newTable;
 				} else {
-					String path = readTablePath(t);
+					List<String> path = readTablePath(t);
 					currentTable = getOrCreateTableAt(root, path);
 				}
 			} else if (c == '=' || Character.isLetterOrDigit(c) || c == '"' || c == '\'' || c == '_' || c == '-') {
@@ -166,7 +166,7 @@ public class TomlParserSession extends ReaderParserSession implements RecordRead
 		return root;
 	}
 
-	private static String readTablePath(TomlTokenizer t) throws IOException, ParseException {
+	private static List<String> readTablePath(TomlTokenizer t) throws IOException, ParseException {
 		t.skipWhitespace();
 		var parts = new ArrayList<String>();
 		while (true) {
@@ -186,7 +186,9 @@ public class TomlParserSession extends ReaderParserSession implements RecordRead
 			t.read();
 		if (t.peek() == ']')
 			t.read();
-		return String.join(".", parts);
+		if (parts.isEmpty())
+			parts.add("");
+		return parts;
 	}
 
 	private static List<String> readKey(TomlTokenizer t) throws IOException, ParseException {
@@ -259,7 +261,7 @@ public class TomlParserSession extends ReaderParserSession implements RecordRead
 					throw t.parseException("Expected '='");
 				t.skipWhitespace();
 				Object v = readValue(t);
-				map.put(k.get(0), v);
+				setValueAt(map, k, v);
 				t.skipWhitespace();
 				if (t.peek() == ',') {
 					t.read();
@@ -400,28 +402,25 @@ public class TomlParserSession extends ReaderParserSession implements RecordRead
 		return (Map<String,Object>)current;
 	}
 
-	private static Object getOrCreateAt(Map<String,Object> root, String path) {
-		String[] parts = path.split("\\.");
+	private static Object getOrCreateAt(Map<String,Object> root, List<String> parts) {
 		Object current = root;
-		for (int i = 0; i < parts.length - 1; i++)
-			current = stepInto(current, parts[i]);
-		return lastTable(current).get(parts[parts.length - 1]);
+		for (int i = 0; i < parts.size() - 1; i++)
+			current = stepInto(current, parts.get(i));
+		return lastTable(current).get(parts.get(parts.size() - 1));
 	}
 
-	private static Map<String,Object> getOrCreateTableAt(Map<String,Object> root, String path) {
-		String[] parts = path.split("\\.");
+	private static Map<String,Object> getOrCreateTableAt(Map<String,Object> root, List<String> parts) {
 		Object current = root;
 		for (String part : parts)
 			current = stepInto(current, part);
 		return lastTable(current);
 	}
 
-	private static void setAt(Map<String,Object> root, String path, Object value) {
-		String[] parts = path.split("\\.");
+	private static void setAt(Map<String,Object> root, List<String> parts, Object value) {
 		Object current = root;
-		for (int i = 0; i < parts.length - 1; i++)
-			current = stepInto(current, parts[i]);
-		lastTable(current).put(parts[parts.length - 1], value);
+		for (int i = 0; i < parts.size() - 1; i++)
+			current = stepInto(current, parts.get(i));
+		lastTable(current).put(parts.get(parts.size() - 1), value);
 	}
 
 	private static void setValueAt(Map<String,Object> root, List<String> keyPath, Object value) {

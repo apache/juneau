@@ -597,9 +597,14 @@ public class RdfParserSession extends ReaderParserSession {
 	// Package-private (not private) for white-box testing.
 	<E> Collection<E> readIntoCollection(RDFList list, Collection<E> l, ClassMeta<?> type, BeanPropertyMeta pMeta) throws ParseException {
 		int argIndex = 0;
-		for (ExtendedIterator<RDFNode> ni = list.iterator(); ni.hasNext();) {
-			E e = (E)readAnything(type.isArgs() ? type.getArg(argIndex++) : type.getElementType(), ni.next(), l, pMeta); // HTT: isArgs() requires method-argument list ClassMeta; not reachable through public parse() API.
+		var visited = new HashSet<RDFNode>();
+		var current = list;
+		while (nn(current) && ! current.isEmpty()) {
+			if (! visited.add(current))
+				throw new ParseException(this, "Circular list reference encountered.");
+			E e = (E)readAnything(type.isArgs() ? type.getArg(argIndex++) : type.getElementType(), current.getHead(), l, pMeta); // HTT: isArgs() requires method-argument list ClassMeta; not reachable through public parse() API.
 			l.add(e);
+			current = current.getTail();
 		}
 		return l;
 	}
@@ -616,7 +621,7 @@ public class RdfParserSession extends ReaderParserSession {
 			var st = i.next();
 			var p = st.getPredicate();
 			var key = p.getLocalName();
-			if (! (eq(key, "root") && eq(p.getURI(), getJuneauNs().getUri()))) { // Bug: p.getURI() is the property's FULL URI, never equal to the bare namespace URI on the right; the inner && is therefore always false and this guard's "skip" branch is permanently unreachable.
+			if (! (eq(key, "root") && eq(p.getNameSpace(), getJuneauNs().getUri()))) {
 				key = decodeString(key);
 				var o = st.getObject();
 				var key2 = convertAttrToType(m, key, keyType);

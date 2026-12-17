@@ -410,7 +410,7 @@ public enum ClassFormat {
 	 * Returns <jk>true</jk> if the resolved type (or array component type) is a class loader or module type,
 	 * regardless of the name it was resolved from.
 	 */
-	private static boolean isDefaultDeniedType(Class<?> type) {
+	static boolean isDefaultDeniedType(Class<?> type) {
 		var c = type;
 		while (c.isArray())
 			c = c.getComponentType();

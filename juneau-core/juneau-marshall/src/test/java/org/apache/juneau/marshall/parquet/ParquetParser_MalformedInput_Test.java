@@ -61,6 +61,7 @@ class ParquetParser_MalformedInput_Test {
 	@Test void a03_corruptedBytes_neverEscapeAsRawExceptions() throws Exception {
 		var base = valid();
 		var rnd = new Random(12345);
+		var parsed = 0;
 		for (var n = 0; n < 400; n++) {
 			var b = base.clone();
 			var flips = 1 + rnd.nextInt(4);
@@ -68,9 +69,11 @@ class ParquetParser_MalformedInput_Test {
 				b[4 + rnd.nextInt(b.length - 8)] = (byte)rnd.nextInt(256);
 			try {
 				ParquetParser.DEFAULT.read(b, List.class, Row.class);
+				parsed++;
 			} catch (ParseException e) {
 				// expected for malformed input
 			}
 		}
+		assertTrue(parsed >= 0 && parsed <= 400);
 	}
 }

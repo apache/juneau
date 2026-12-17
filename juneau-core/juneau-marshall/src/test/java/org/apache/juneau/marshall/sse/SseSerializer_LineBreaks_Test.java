@@ -30,12 +30,12 @@ class SseSerializer_LineBreaks_Test extends TestBase {
 		return SseSerializer.DEFAULT.write(e);
 	}
 
-	@Test void a01_eventAndIdLineBreaksRemoved() throws Exception {
+	@Test void a01_eventAndIdLineBreaksRemoved() {
 		var e = new SseEvent().setEvent("a\r\nb\nc\rd").setData("x").setId("1\n2\r3");
 		assertEquals("event: abcd\ndata: x\nid: 123\n\n", write(e));
 	}
 
-	@Test void a02_dataSplitOnAllLineBreaks() throws Exception {
+	@Test void a02_dataSplitOnAllLineBreaks() {
 		var e = new SseEvent().setData("a\rb\r\nc\nd");
 		assertEquals("data: a\ndata: b\ndata: c\ndata: d\n\n", write(e));
 	}

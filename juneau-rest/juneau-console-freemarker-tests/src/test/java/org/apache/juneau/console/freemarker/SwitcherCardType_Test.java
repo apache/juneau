@@ -172,7 +172,9 @@ class SwitcherCardType_Test extends TestBase {
 		for (var i = 0; i < 200; i++)
 			deep.append("}");
 		var body = "{views:[{id:'a',label:'A',card:{id:'c1',type:'chart',src:'/x',kind:'line',x:{field:'d'},series:['n']}}],extra:" + deep + "}";
-		var e = assertThrows(IllegalArgumentException.class, () -> new SwitcherCardType().toFragment(src(body)));
+		var type = new SwitcherCardType();
+		var source = src(body);
+		var e = assertThrows(IllegalArgumentException.class, () -> type.toFragment(source));
 		assertTrue(e.getMessage().contains("nested deeper"), e.getMessage());
 	}
 }

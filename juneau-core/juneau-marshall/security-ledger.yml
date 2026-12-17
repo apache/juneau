@@ -326,7 +326,7 @@ files:
     note: Enum for calendar format with standard date/time APIs.
     depends-on: {}
   src/main/java/org/apache/juneau/marshall/ClassFormat.java:
-    blob: 7c26165aea538db70706c7ef35d5099f979077f4
+    blob: b3234575521c2b36bfe6d7f0b3bd400d5451a9aa
     tier: 3
     tier-source: rules
     status: needs-review
@@ -350,9 +350,9 @@ files:
     note: ""
     depends-on:
       juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/conversion/BasicConverter.java: 5b7b7850d941e9203387087eaad9fc4ecf52f3ad
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
-      src/main/java/org/apache/juneau/marshall/json/JsonParserSession.java: 35438fdc29f732c178d50a342fde1cc7abbcda0a
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 1b28ecabd292146d13f39594a9c1ccb4d643440d
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
+      src/main/java/org/apache/juneau/marshall/json/JsonParserSession.java: 276200326e029cf8f6b4f432ba4cde46fe11b62b
   src/main/java/org/apache/juneau/marshall/ClassMetaRuntimeException.java:
     blob: 8060d596ccda4ec7ef488afd354f813332ed7da9
     tier: 1
@@ -1648,9 +1648,9 @@ files:
     reviewed: "2026-12-17"
     reviewed-tier: 2
     reviewer: opus
-    note: "Recursive document and array reads are depth-counted; sizes are bounded by the stream maxLength check; type names resolve through the bean registry with an assignability check."
+    note: Reads BSON documents and arrays under a parse-depth counter with length-checked stream reads and registry-resolved type names checked for assignability.
     depends-on:
-      src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      src/main/java/org/apache/juneau/marshall/ClassFormat.java: b3234575521c2b36bfe6d7f0b3bd400d5451a9aa
       src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
       src/main/java/org/apache/juneau/marshall/parser/InputStreamParserSession.java: 617642a5eb387fad157cd0c9c1a256d715dac404
       src/main/java/org/apache/juneau/marshall/parser/ParserSession.java: b440bcec662b1b77568132845fafb8beeebc0ca1
@@ -1881,9 +1881,9 @@ files:
     reviewed: "2026-12-17"
     reviewed-tier: 2
     reviewer: opus
-    note: Parses CBOR under the shared depth guard with definite and indefinite container counts checked against the configured maximum length.
+    note: "Reads CBOR items under a parse-depth counter, checks definite and indefinite container counts against the configured maximum length and skips semantic tags."
     depends-on:
-      src/main/java/org/apache/juneau/marshall/ClassFormat.java: 7c26165aea538db70706c7ef35d5099f979077f4
+      src/main/java/org/apache/juneau/marshall/ClassFormat.java: b3234575521c2b36bfe6d7f0b3bd400d5451a9aa
       src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
       src/main/java/org/apache/juneau/marshall/parser/InputStreamParserSession.java: 617642a5eb387fad157cd0c9c1a256d715dac404
       src/main/java/org/apache/juneau/marshall/parser/ParserSession.java: b440bcec662b1b77568132845fafb8beeebc0ca1
@@ -2087,16 +2087,16 @@ files:
     blob: 55d0a4f8056a5bfb4a91f74d97adc1e8e21826bd
     tier: 3
     tier-source: rules
-    status: reviewed-safe
+    status: needs-review
     rubric: 3
     rules: 1
     reviewed: "2026-12-17"
     reviewed-tier: 3
     reviewer: opus
-    note: "Finds files under configured roots after name normalization, a dot-dot and percent check, root-bounded resolution and include and exclude patterns, with locale caches capped."
+    note: ""
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
-      src/main/java/org/apache/juneau/marshall/cp/FileFinder.java: ab70ec139d7ac335cacd07ae15cad7bdfd9cf327
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
+      src/main/java/org/apache/juneau/marshall/cp/FileFinder.java: 78169df6dbd499296d31371b200770474050ca13
   src/main/java/org/apache/juneau/marshall/cp/ContextBeanCreator.java:
     blob: f26d0e85d3c8ce5f96b688df196e49a9f18bfaad
     tier: 1
@@ -2112,18 +2112,18 @@ files:
       src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
       src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
   src/main/java/org/apache/juneau/marshall/cp/FileFinder.java:
-    blob: ab70ec139d7ac335cacd07ae15cad7bdfd9cf327
+    blob: 78169df6dbd499296d31371b200770474050ca13
     tier: 3
     tier-source: rules
-    status: needs-review
+    status: reviewed-safe
     rubric: 3
     rules: 1
     reviewed: "2026-12-17"
     reviewed-tier: 3
     reviewer: opus
-    note: ""
+    note: "Builder for a file finder; defaults are no roots, caching off, 32 locale caches, and a baseline exclude list that is always kept when excludes are set."
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 1b28ecabd292146d13f39594a9c1ccb4d643440d
       src/main/java/org/apache/juneau/marshall/cp/BasicFileFinder.java: 55d0a4f8056a5bfb4a91f74d97adc1e8e21826bd
   src/main/java/org/apache/juneau/marshall/cp/Messages.java:
     blob: b648bdd91c32ba30976c53d82addc6989cee9d5d
@@ -2326,18 +2326,18 @@ files:
       src/main/java/org/apache/juneau/marshall/parser/ReaderParser.java: 3cf5c9e2dc29951578e02c9ca511677bb2515f14
       src/main/java/org/apache/juneau/marshall/parser/ReaderParserSession.java: ea26c63e6e9420746ee17c9d48df924352a5067d
   src/main/java/org/apache/juneau/marshall/csv/CsvParserSession.java:
-    blob: 366dec3a0a3fa0fff5985e054505bbd5a016d4c3
+    blob: 88d8607a0cd50365d5c649cab28bd9ed3682ff03
     tier: 2
     tier-source: rules
-    status: needs-review
+    status: reviewed-safe
     rubric: 3
     rules: 1
     reviewed: "2026-12-17"
     reviewed-tier: 2
     reviewer: opus
-    note: ""
+    note: "Maps CSV rows onto beans, maps and collections using a field-capped reader, a padded-cell cap, assignability-checked type columns and a depth-limited nested cell parser that is off by default."
     depends-on:
-      src/main/java/org/apache/juneau/marshall/ClassFormat.java: 7c26165aea538db70706c7ef35d5099f979077f4
+      src/main/java/org/apache/juneau/marshall/ClassFormat.java: b3234575521c2b36bfe6d7f0b3bd400d5451a9aa
       src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
       src/main/java/org/apache/juneau/marshall/parser/InputStreamParserSession.java: 617642a5eb387fad157cd0c9c1a256d715dac404
       src/main/java/org/apache/juneau/marshall/parser/ParserSession.java: b440bcec662b1b77568132845fafb8beeebc0ca1
@@ -2631,9 +2631,9 @@ files:
     reviewed: "2026-12-17"
     reviewed-tier: 2
     reviewer: opus
-    note: Parses Hjson objects and arrays under the shared depth guard and ends each container loop on end of input.
+    note: Parses Hjson objects and arrays under a parse-depth counter and converts results through the shared cast and member-type conversion paths.
     depends-on:
-      src/main/java/org/apache/juneau/marshall/ClassFormat.java: 7c26165aea538db70706c7ef35d5099f979077f4
+      src/main/java/org/apache/juneau/marshall/ClassFormat.java: b3234575521c2b36bfe6d7f0b3bd400d5451a9aa
       src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
       src/main/java/org/apache/juneau/marshall/parser/InputStreamParserSession.java: 617642a5eb387fad157cd0c9c1a256d715dac404
       src/main/java/org/apache/juneau/marshall/parser/ParserSession.java: b440bcec662b1b77568132845fafb8beeebc0ca1
@@ -2844,15 +2844,15 @@ files:
     blob: efb516e7fa468b635431a5f3c351d8f29974b89d
     tier: 2
     tier-source: rules
-    status: reviewed-safe
+    status: needs-review
     rubric: 3
     rules: 1
     reviewed: "2026-12-17"
     reviewed-tier: 2
     reviewer: opus
-    note: "Nesting is depth-counted, read loops end at end of input, and substitution resolution has node and output size caps."
+    note: ""
     depends-on:
-      src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      src/main/java/org/apache/juneau/marshall/ClassFormat.java: b3234575521c2b36bfe6d7f0b3bd400d5451a9aa
       src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
       src/main/java/org/apache/juneau/marshall/parser/InputStreamParserSession.java: 617642a5eb387fad157cd0c9c1a256d715dac404
       src/main/java/org/apache/juneau/marshall/parser/ParserSession.java: b440bcec662b1b77568132845fafb8beeebc0ca1
@@ -3162,7 +3162,7 @@ files:
     reviewed: "2026-12-17"
     reviewed-tier: 2
     reviewer: opus
-    note: "Chrome variable substitutions are escaped, script and style skip request-derived variables, and body variable resolution is off by default."
+    note: "Exposes deployer-configured page sections to the template, carries a caller-set nonce and leaves body variable resolution off by default."
     depends-on:
       juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/svl/ExprEvaluator.java: 53e31b43b797bfd42d0689812cadc1c30ca961c1
       juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/svl/ExprSegment.java: 5c5cb90636e2e4c10d64070adb18cc7f03564a03
@@ -3295,9 +3295,9 @@ files:
     reviewed: "2026-12-17"
     reviewed-tier: 2
     reviewer: opus
-    note: "HTML databind parser; recursion passes the session depth guard and type names resolve through the bean registry only."
+    note: Parses HTML tables and lists through the XML reader with the session parse-depth guard and resolves type names through the bean dictionary.
     depends-on:
-      src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      src/main/java/org/apache/juneau/marshall/ClassFormat.java: b3234575521c2b36bfe6d7f0b3bd400d5451a9aa
       src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
       src/main/java/org/apache/juneau/marshall/html/HtmlTag.java: f7c1b2db187f4a60a5294a08824c1f01f9d791b8
       src/main/java/org/apache/juneau/marshall/parser/InputStreamParserSession.java: 617642a5eb387fad157cd0c9c1a256d715dac404
@@ -3307,7 +3307,7 @@ files:
       src/main/java/org/apache/juneau/marshall/xml/XmlConfig.java: 4ddabd72a42a9969d741c190a0613609a44b1c25
       src/main/java/org/apache/juneau/marshall/xml/XmlEventAllocator.java: 7ed203cba0fae4f35941fabb8911e27d806e6050
       src/main/java/org/apache/juneau/marshall/xml/XmlParser.java: e4ffd068f47e017f1e857762423d1c8995ffbc1c
-      src/main/java/org/apache/juneau/marshall/xml/XmlParserSession.java: c6e1c5f8c7861509b518b552ffb8687cb766d306
+      src/main/java/org/apache/juneau/marshall/xml/XmlParserSession.java: 5ab8e5d8724729bc10086583bec3809f02ed0457
       src/main/java/org/apache/juneau/marshall/xml/XmlReader.java: afb9640703ee8f57eb627f596fc4c0a22d11a873
       src/main/java/org/apache/juneau/marshall/xml/XmlReporter.java: e75501a3b9a8e15e5c092ab210b94d908ac767bb
       src/main/java/org/apache/juneau/marshall/xml/XmlResolver.java: 19ba3ae5782790eb4a733364f7c736f0e073379c
@@ -3350,9 +3350,9 @@ files:
     reviewed: "2026-12-17"
     reviewed-tier: 2
     reviewer: opus
-    note: "Thin session that serializes the generated schema through the parent HTML doc serializer; recursion errors are rethrown."
+    note: Generates a JSON schema for the value and delegates rendering to the HTML document serializer.
     depends-on:
-      src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      src/main/java/org/apache/juneau/marshall/ClassFormat.java: b3234575521c2b36bfe6d7f0b3bd400d5451a9aa
       src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
       src/main/java/org/apache/juneau/marshall/html/HtmlDocSerializerSession.java: df3382ca8bb8ae2980790c11504d61383686a01b
   src/main/java/org/apache/juneau/marshall/html/HtmlSchemaSerializer.java:
@@ -3381,9 +3381,9 @@ files:
     reviewed: "2026-12-17"
     reviewed-tier: 2
     reviewer: opus
-    note: "Thin session that serializes the generated schema through the parent HTML serializer; recursion errors are rethrown."
+    note: Generates a JSON schema for the value and delegates rendering to the HTML serializer.
     depends-on:
-      src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      src/main/java/org/apache/juneau/marshall/ClassFormat.java: b3234575521c2b36bfe6d7f0b3bd400d5451a9aa
       src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
       src/main/java/org/apache/juneau/marshall/html/HtmlSerializerSession.java: 4329f3aafee7c2e99715bd5cbf3e23786a7e6d68
   src/main/java/org/apache/juneau/marshall/html/HtmlSerializer.java:
@@ -3419,14 +3419,14 @@ files:
     reviewed: "2026-12-17"
     reviewed-tier: 2
     reviewer: opus
-    note: "HTML serializer session; text and attributes go through the encoding writer, and every link passes isAllowedUri against the uriSchemes set (default http, https, mailto, tel); plain-text and raw output are opt-in annotations."
+    note: "Renders values as HTML tables and lists through the escaping writer, with link targets checked against the configured URI scheme allowlist."
     depends-on:
-      src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      src/main/java/org/apache/juneau/marshall/ClassFormat.java: b3234575521c2b36bfe6d7f0b3bd400d5451a9aa
       src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
       src/main/java/org/apache/juneau/marshall/xml/XmlConfig.java: 4ddabd72a42a9969d741c190a0613609a44b1c25
       src/main/java/org/apache/juneau/marshall/xml/XmlEventAllocator.java: 7ed203cba0fae4f35941fabb8911e27d806e6050
       src/main/java/org/apache/juneau/marshall/xml/XmlParser.java: e4ffd068f47e017f1e857762423d1c8995ffbc1c
-      src/main/java/org/apache/juneau/marshall/xml/XmlParserSession.java: c6e1c5f8c7861509b518b552ffb8687cb766d306
+      src/main/java/org/apache/juneau/marshall/xml/XmlParserSession.java: 5ab8e5d8724729bc10086583bec3809f02ed0457
       src/main/java/org/apache/juneau/marshall/xml/XmlReader.java: afb9640703ee8f57eb627f596fc4c0a22d11a873
       src/main/java/org/apache/juneau/marshall/xml/XmlReporter.java: e75501a3b9a8e15e5c092ab210b94d908ac767bb
       src/main/java/org/apache/juneau/marshall/xml/XmlResolver.java: 19ba3ae5782790eb4a733364f7c736f0e073379c
@@ -3454,20 +3454,20 @@ files:
     reviewed: "2026-12-17"
     reviewed-tier: 2
     reviewer: opus
-    note: Thin session that writes a fixed empty-result paragraph or delegates to the parent HTML serializer session.
+    note: Writes a fixed placeholder for empty values and otherwise delegates to the HTML serializer.
     depends-on:
       src/main/java/org/apache/juneau/marshall/html/HtmlSerializerSession.java: 4329f3aafee7c2e99715bd5cbf3e23786a7e6d68
   src/main/java/org/apache/juneau/marshall/html/HtmlTag.java:
     blob: f7c1b2db187f4a60a5294a08824c1f01f9d791b8
     tier: 2
     tier-source: rules
-    status: reviewed-safe
+    status: needs-review
     rubric: 3
     rules: 1
     reviewed: "2026-12-17"
     reviewed-tier: 2
     reviewer: opus
-    note: "Fixed enum mapping element names to known HTML tags by character lookup; unmatched names return null and runtime errors are wrapped by the parser session."
+    note: ""
     depends-on:
       src/main/java/org/apache/juneau/marshall/parser/InputStreamParserSession.java: 617642a5eb387fad157cd0c9c1a256d715dac404
       src/main/java/org/apache/juneau/marshall/parser/ParserSession.java: b440bcec662b1b77568132845fafb8beeebc0ca1
@@ -3476,7 +3476,7 @@ files:
       src/main/java/org/apache/juneau/marshall/xml/XmlConfig.java: 4ddabd72a42a9969d741c190a0613609a44b1c25
       src/main/java/org/apache/juneau/marshall/xml/XmlEventAllocator.java: 7ed203cba0fae4f35941fabb8911e27d806e6050
       src/main/java/org/apache/juneau/marshall/xml/XmlParser.java: e4ffd068f47e017f1e857762423d1c8995ffbc1c
-      src/main/java/org/apache/juneau/marshall/xml/XmlParserSession.java: c6e1c5f8c7861509b518b552ffb8687cb766d306
+      src/main/java/org/apache/juneau/marshall/xml/XmlParserSession.java: 5ab8e5d8724729bc10086583bec3809f02ed0457
       src/main/java/org/apache/juneau/marshall/xml/XmlReader.java: afb9640703ee8f57eb627f596fc4c0a22d11a873
       src/main/java/org/apache/juneau/marshall/xml/XmlReporter.java: e75501a3b9a8e15e5c092ab210b94d908ac767bb
       src/main/java/org/apache/juneau/marshall/xml/XmlResolver.java: 19ba3ae5782790eb4a733364f7c736f0e073379c
@@ -3585,7 +3585,7 @@ files:
     reviewed: "2026-12-17"
     reviewed-tier: 2
     reviewer: opus
-    note: Empty abstract base class that only declares the part parser session interface.
+    note: Empty abstract base class implementing the part parser session interface.
     depends-on:
       src/main/java/org/apache/juneau/marshall/httppart/HttpPartParserSession.java: 989221346154250acd5ffa05b8e121f847777dfc
   src/main/java/org/apache/juneau/marshall/httppart/BaseHttpPartSerializer.java:
@@ -3665,9 +3665,9 @@ files:
     reviewed: "2026-12-17"
     reviewed-tier: 2
     reviewer: opus
-    note: "Interface declaring a single read method for HTTP part parsing; no logic."
+    note: Interface declaring a single read method for part parsing.
     depends-on:
-      src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      src/main/java/org/apache/juneau/marshall/ClassFormat.java: b3234575521c2b36bfe6d7f0b3bd400d5451a9aa
       src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
       src/main/java/org/apache/juneau/marshall/parser/InputStreamParserSession.java: 617642a5eb387fad157cd0c9c1a256d715dac404
       src/main/java/org/apache/juneau/marshall/parser/ParserSession.java: b440bcec662b1b77568132845fafb8beeebc0ca1
@@ -3737,15 +3737,15 @@ files:
     blob: b6c97dc485317c580bec7b174453a71e9a9a6938
     tier: 2
     tier-source: rules
-    status: needs-review
+    status: reviewed-safe
     rubric: 3
     rules: 1
     reviewed: "2026-12-17"
     reviewed-tier: 2
     reviewer: opus
-    note: ""
+    note: Delegates string conversion to the target type basic converter.
     depends-on:
-      src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      src/main/java/org/apache/juneau/marshall/ClassFormat.java: b3234575521c2b36bfe6d7f0b3bd400d5451a9aa
       src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
       src/main/java/org/apache/juneau/marshall/httppart/BaseHttpPartParserSession.java: e40791903665c8ebb1b1da5ced343d55582fbef4
       src/main/java/org/apache/juneau/marshall/parser/InputStreamParserSession.java: 617642a5eb387fad157cd0c9c1a256d715dac404
@@ -3926,7 +3926,7 @@ files:
       src/main/java/org/apache/juneau/marshall/parser/ReaderParser.java: 3cf5c9e2dc29951578e02c9ca511677bb2515f14
       src/main/java/org/apache/juneau/marshall/parser/ReaderParserSession.java: ea26c63e6e9420746ee17c9d48df924352a5067d
   src/main/java/org/apache/juneau/marshall/ini/IniParserSession.java:
-    blob: 418a55d11418088a9898caf4d710b11acd8106cf
+    blob: f983e62142fb370a6718ce507146f159a56ffa67
     tier: 2
     tier-source: rules
     status: needs-review
@@ -3937,9 +3937,9 @@ files:
     reviewer: opus
     note: ""
     depends-on:
-      src/main/java/org/apache/juneau/marshall/ClassFormat.java: 7c26165aea538db70706c7ef35d5099f979077f4
+      src/main/java/org/apache/juneau/marshall/ClassFormat.java: b3234575521c2b36bfe6d7f0b3bd400d5451a9aa
       src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
-      src/main/java/org/apache/juneau/marshall/json/JsonParserSession.java: 944017c1f75dba0476d42ba34b25e67a46516beb
+      src/main/java/org/apache/juneau/marshall/json/JsonParserSession.java: 276200326e029cf8f6b4f432ba4cde46fe11b62b
       src/main/java/org/apache/juneau/marshall/json5/Json5ParserSession.java: 89738d912de73814bb893095710b7ef52d771fdc
       src/main/java/org/apache/juneau/marshall/parser/InputStreamParserSession.java: 617642a5eb387fad157cd0c9c1a256d715dac404
       src/main/java/org/apache/juneau/marshall/parser/ParserSession.java: b440bcec662b1b77568132845fafb8beeebc0ca1
@@ -4312,7 +4312,7 @@ files:
       src/main/java/org/apache/juneau/marshall/parser/ReaderParser.java: 3cf5c9e2dc29951578e02c9ca511677bb2515f14
       src/main/java/org/apache/juneau/marshall/parser/ReaderParserSession.java: ea26c63e6e9420746ee17c9d48df924352a5067d
   src/main/java/org/apache/juneau/marshall/json/JsonParserSession.java:
-    blob: 944017c1f75dba0476d42ba34b25e67a46516beb
+    blob: 276200326e029cf8f6b4f432ba4cde46fe11b62b
     tier: 2
     tier-source: rules
     status: needs-review
@@ -4323,8 +4323,8 @@ files:
     reviewer: opus
     note: ""
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
-      src/main/java/org/apache/juneau/marshall/ClassFormat.java: 7c26165aea538db70706c7ef35d5099f979077f4
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
+      src/main/java/org/apache/juneau/marshall/ClassFormat.java: b3234575521c2b36bfe6d7f0b3bd400d5451a9aa
       src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
       src/main/java/org/apache/juneau/marshall/parser/InputStreamParserSession.java: 617642a5eb387fad157cd0c9c1a256d715dac404
       src/main/java/org/apache/juneau/marshall/parser/ParserSession.java: b440bcec662b1b77568132845fafb8beeebc0ca1
@@ -4488,16 +4488,16 @@ files:
     blob: 89738d912de73814bb893095710b7ef52d771fdc
     tier: 2
     tier-source: rules
-    status: reviewed-safe
+    status: needs-review
     rubric: 3
     rules: 1
     reviewed: "2026-12-17"
     reviewed-tier: 2
     reviewer: opus
-    note: "Adds JSON5 lexing to the JSON session, with string concatenation under the shared depth guard and number errors wrapped as parse errors."
+    note: ""
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
-      src/main/java/org/apache/juneau/marshall/json/JsonParserSession.java: 944017c1f75dba0476d42ba34b25e67a46516beb
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
+      src/main/java/org/apache/juneau/marshall/json/JsonParserSession.java: 276200326e029cf8f6b4f432ba4cde46fe11b62b
       src/main/java/org/apache/juneau/marshall/parser/InputStreamParserSession.java: 617642a5eb387fad157cd0c9c1a256d715dac404
       src/main/java/org/apache/juneau/marshall/parser/ParserSession.java: b440bcec662b1b77568132845fafb8beeebc0ca1
       src/main/java/org/apache/juneau/marshall/parser/ReaderParser.java: 3cf5c9e2dc29951578e02c9ca511677bb2515f14
@@ -4602,11 +4602,11 @@ files:
     reviewed: "2026-12-17"
     reviewed-tier: 2
     reviewer: opus
-    note: "Splits input into lines and parses each through the JSON5 session, so per-line parsing keeps the inherited depth guard."
+    note: Reads input line by line and delegates each non-comment line to the inherited depth-guarded value parser.
     depends-on:
-      src/main/java/org/apache/juneau/marshall/ClassFormat.java: 7c26165aea538db70706c7ef35d5099f979077f4
+      src/main/java/org/apache/juneau/marshall/ClassFormat.java: b3234575521c2b36bfe6d7f0b3bd400d5451a9aa
       src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
-      src/main/java/org/apache/juneau/marshall/json/JsonParserSession.java: 944017c1f75dba0476d42ba34b25e67a46516beb
+      src/main/java/org/apache/juneau/marshall/json/JsonParserSession.java: 276200326e029cf8f6b4f432ba4cde46fe11b62b
       src/main/java/org/apache/juneau/marshall/json5/Json5ParserSession.java: 89738d912de73814bb893095710b7ef52d771fdc
       src/main/java/org/apache/juneau/marshall/parser/InputStreamParserSession.java: 617642a5eb387fad157cd0c9c1a256d715dac404
       src/main/java/org/apache/juneau/marshall/parser/ParserSession.java: b440bcec662b1b77568132845fafb8beeebc0ca1
@@ -4714,11 +4714,11 @@ files:
     reviewed: "2026-12-17"
     reviewed-tier: 2
     reviewer: opus
-    note: "Splits input into lines and parses each through the JSON session, so per-line parsing keeps the inherited depth guard."
+    note: Reads input line by line and delegates each non-blank line to the inherited depth-guarded value parser.
     depends-on:
-      src/main/java/org/apache/juneau/marshall/ClassFormat.java: 7c26165aea538db70706c7ef35d5099f979077f4
+      src/main/java/org/apache/juneau/marshall/ClassFormat.java: b3234575521c2b36bfe6d7f0b3bd400d5451a9aa
       src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
-      src/main/java/org/apache/juneau/marshall/json/JsonParserSession.java: 944017c1f75dba0476d42ba34b25e67a46516beb
+      src/main/java/org/apache/juneau/marshall/json/JsonParserSession.java: 276200326e029cf8f6b4f432ba4cde46fe11b62b
       src/main/java/org/apache/juneau/marshall/parser/InputStreamParserSession.java: 617642a5eb387fad157cd0c9c1a256d715dac404
       src/main/java/org/apache/juneau/marshall/parser/ParserSession.java: b440bcec662b1b77568132845fafb8beeebc0ca1
       src/main/java/org/apache/juneau/marshall/parser/ReaderParser.java: 3cf5c9e2dc29951578e02c9ca511677bb2515f14
@@ -5098,9 +5098,9 @@ files:
     reviewed: "2026-12-17"
     reviewed-tier: 2
     reviewer: opus
-    note: "Maps heading sections and key/value tables to beans and maps, partitioning lines per level under the shared depth guard."
+    note: Maps heading sections to nested bean or map properties through a depth-guarded recursive dispatch.
     depends-on:
-      src/main/java/org/apache/juneau/marshall/ClassFormat.java: 7c26165aea538db70706c7ef35d5099f979077f4
+      src/main/java/org/apache/juneau/marshall/ClassFormat.java: b3234575521c2b36bfe6d7f0b3bd400d5451a9aa
       src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
       src/main/java/org/apache/juneau/marshall/markdown/MarkdownParserSession.java: 97c58d8372b54fe53021a72d62488b61a227f918
       src/main/java/org/apache/juneau/marshall/parser/InputStreamParserSession.java: 617642a5eb387fad157cd0c9c1a256d715dac404
@@ -5189,11 +5189,11 @@ files:
     reviewed: "2026-12-17"
     reviewed-tier: 2
     reviewer: opus
-    note: Line-based table and list parser with recursion bounded by the shared parse depth and type names resolved through the bean registry.
+    note: "Parses Markdown tables and lists with a depth-guarded dispatch, registry-based type lookup and quoted JSON5 delegation."
     depends-on:
-      src/main/java/org/apache/juneau/marshall/ClassFormat.java: 7c26165aea538db70706c7ef35d5099f979077f4
+      src/main/java/org/apache/juneau/marshall/ClassFormat.java: b3234575521c2b36bfe6d7f0b3bd400d5451a9aa
       src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
-      src/main/java/org/apache/juneau/marshall/json/JsonParserSession.java: 944017c1f75dba0476d42ba34b25e67a46516beb
+      src/main/java/org/apache/juneau/marshall/json/JsonParserSession.java: 276200326e029cf8f6b4f432ba4cde46fe11b62b
       src/main/java/org/apache/juneau/marshall/json5/Json5ParserSession.java: 89738d912de73814bb893095710b7ef52d771fdc
       src/main/java/org/apache/juneau/marshall/parser/InputStreamParserSession.java: 617642a5eb387fad157cd0c9c1a256d715dac404
       src/main/java/org/apache/juneau/marshall/parser/ParserSession.java: b440bcec662b1b77568132845fafb8beeebc0ca1
@@ -6525,15 +6525,15 @@ files:
     blob: 0d5db058e51dea9c2756db4dea6384e321dcea2c
     tier: 2
     tier-source: rules
-    status: reviewed-safe
+    status: needs-review
     rubric: 3
     rules: 1
     reviewed: "2026-12-17"
     reviewed-tier: 2
     reviewer: opus
-    note: Binary databind parser with wire lengths capped by the stream maximum and recursion bounded by the shared parse depth.
+    note: ""
     depends-on:
-      src/main/java/org/apache/juneau/marshall/ClassFormat.java: 7c26165aea538db70706c7ef35d5099f979077f4
+      src/main/java/org/apache/juneau/marshall/ClassFormat.java: b3234575521c2b36bfe6d7f0b3bd400d5451a9aa
       src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
       src/main/java/org/apache/juneau/marshall/parser/InputStreamParserSession.java: 617642a5eb387fad157cd0c9c1a256d715dac404
       src/main/java/org/apache/juneau/marshall/parser/ParserSession.java: b440bcec662b1b77568132845fafb8beeebc0ca1
@@ -6753,10 +6753,10 @@ files:
     reviewed: "2026-12-17"
     reviewed-tier: 2
     reviewer: opus
-    note: HTTP part parser that splits values by collection format and reads each element against its item or property schema.
+    note: "Dispatches part values by schema type and format, validating input and output against the part schema and delegating structured values to the UON parser."
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
-      src/main/java/org/apache/juneau/marshall/ClassFormat.java: 7c26165aea538db70706c7ef35d5099f979077f4
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
+      src/main/java/org/apache/juneau/marshall/ClassFormat.java: b3234575521c2b36bfe6d7f0b3bd400d5451a9aa
       src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
       src/main/java/org/apache/juneau/marshall/httppart/BaseHttpPartParserSession.java: e40791903665c8ebb1b1da5ced343d55582fbef4
       src/main/java/org/apache/juneau/marshall/httppart/HttpPartParserSession.java: 989221346154250acd5ffa05b8e121f847777dfc
@@ -6844,18 +6844,18 @@ files:
     note: Proxy-based object merger with bounded method invocation on provided POJOs.
     depends-on: {}
   src/main/java/org/apache/juneau/marshall/objecttools/PathTraversal.java:
-    blob: 800e126be7f8a0d3b2ef4e7418a3f0bf6d3706f6
+    blob: 4131246ea39b8841eaca7e2fc36d2c9549704a6d
     tier: 2
     tier-source: rules
-    status: needs-review
+    status: reviewed-safe
     rubric: 3
     rules: 1
     reviewed: "2026-12-17"
     reviewed-tier: 2
     reviewer: opus
-    note: ""
+    note: "Walks maps, lists, arrays and bean properties by path segment with non-negative index checks, unknown-property rejection, a root lock and a cap on array growth per set."
     depends-on:
-      src/main/java/org/apache/juneau/marshall/ClassFormat.java: 7c26165aea538db70706c7ef35d5099f979077f4
+      src/main/java/org/apache/juneau/marshall/ClassFormat.java: b3234575521c2b36bfe6d7f0b3bd400d5451a9aa
       src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
       src/main/java/org/apache/juneau/marshall/parser/InputStreamParserSession.java: 617642a5eb387fad157cd0c9c1a256d715dac404
       src/main/java/org/apache/juneau/marshall/parser/ParserSession.java: b440bcec662b1b77568132845fafb8beeebc0ca1
@@ -7227,9 +7227,9 @@ files:
     reviewed: "2026-12-17"
     reviewed-tier: 2
     reviewer: opus
-    note: Byte-based session base that wraps input in a pipe using context settings and reports native byte support.
+    note: Byte-input session base that wraps input in a parser pipe with the configured binary format and stream options.
     depends-on:
-      src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      src/main/java/org/apache/juneau/marshall/ClassFormat.java: b3234575521c2b36bfe6d7f0b3bd400d5451a9aa
       src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
       src/main/java/org/apache/juneau/marshall/parser/ParserSession.java: b440bcec662b1b77568132845fafb8beeebc0ca1
   src/main/java/org/apache/juneau/marshall/parser/MissingRequiredPropertyException.java:
@@ -7412,21 +7412,21 @@ files:
     blob: b440bcec662b1b77568132845fafb8beeebc0ca1
     tier: 2
     tier-source: rules
-    status: needs-review
+    status: reviewed-safe
     rubric: 3
     rules: 1
     reviewed: "2026-12-17"
     reviewed-tier: 2
     reviewer: opus
-    note: ""
+    note: "Base parse session with a depth budget, registry-based type lookup and fixed wrapper messages on failure."
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
-      src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 1b28ecabd292146d13f39594a9c1ccb4d643440d
+      src/main/java/org/apache/juneau/marshall/ClassFormat.java: b3234575521c2b36bfe6d7f0b3bd400d5451a9aa
       src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
       src/main/java/org/apache/juneau/marshall/httppart/BaseHttpPartParserSession.java: e40791903665c8ebb1b1da5ced343d55582fbef4
       src/main/java/org/apache/juneau/marshall/httppart/HttpPartParserSession.java: 989221346154250acd5ffa05b8e121f847777dfc
       src/main/java/org/apache/juneau/marshall/httppart/SimplePartParserSession.java: b6c97dc485317c580bec7b174453a71e9a9a6938
-      src/main/java/org/apache/juneau/marshall/objecttools/PathTraversal.java: edc350de71855fa6df764876e17d0aa3567bf78a
+      src/main/java/org/apache/juneau/marshall/objecttools/PathTraversal.java: 4131246ea39b8841eaca7e2fc36d2c9549704a6d
   src/main/java/org/apache/juneau/marshall/parser/ParserSet.java:
     blob: ec3be2cabb0c52766420b15daccb696922088f88
     tier: 1
@@ -7477,9 +7477,9 @@ files:
     reviewed: "2026-12-17"
     reviewed-tier: 2
     reviewer: opus
-    note: Character parser base holding a stream charset setting with a UTF-8 default and creating reader sessions.
+    note: Character-parser context that adds a stream charset setting defaulting to UTF-8 and builds reader sessions.
     depends-on:
-      src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      src/main/java/org/apache/juneau/marshall/ClassFormat.java: b3234575521c2b36bfe6d7f0b3bd400d5451a9aa
       src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
       src/main/java/org/apache/juneau/marshall/parser/ReaderParserSession.java: ea26c63e6e9420746ee17c9d48df924352a5067d
   src/main/java/org/apache/juneau/marshall/parser/ReaderParserSession.java:
@@ -7492,7 +7492,7 @@ files:
     reviewed: "2026-12-17"
     reviewed-tier: 2
     reviewer: opus
-    note: Character session base that wraps input in a pipe with the strict decoding literal set to true and the configured charset.
+    note: "Reader session wraps input in a pipe with strict charset decoding (literal true reports malformed input) and the configured stream charset."
     depends-on:
       src/main/java/org/apache/juneau/marshall/parser/ParserSession.java: b440bcec662b1b77568132845fafb8beeebc0ca1
       src/main/java/org/apache/juneau/marshall/parser/ReaderParser.java: 3cf5c9e2dc29951578e02c9ca511677bb2515f14
@@ -7665,10 +7665,10 @@ files:
     reviewed: "2026-12-17"
     reviewed-tier: 2
     reviewer: opus
-    note: Reads the whole reader into a string sized by the input itself and converts it to the caller-declared type.
+    note: "Plain-text session reads the whole input as a string and converts it to the caller-chosen type; records delegate to the shared adapter."
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
-      src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
+      src/main/java/org/apache/juneau/marshall/ClassFormat.java: b3234575521c2b36bfe6d7f0b3bd400d5451a9aa
       src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
       src/main/java/org/apache/juneau/marshall/parser/InputStreamParserSession.java: 617642a5eb387fad157cd0c9c1a256d715dac404
       src/main/java/org/apache/juneau/marshall/parser/ParserSession.java: b440bcec662b1b77568132845fafb8beeebc0ca1
@@ -7871,9 +7871,9 @@ files:
     reviewed: "2026-12-17"
     reviewed-tier: 2
     reviewer: opus
-    note: "Decodes protobuf into declared bean types with a depth counter, a 16 MiB block length cap propagated to nested readers and bounded varints."
+    note: "Protobuf session decodes tag loops into declared bean or map types under the shared depth guard, with every length-delimited read checked against the configured max length."
     depends-on:
-      src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      src/main/java/org/apache/juneau/marshall/ClassFormat.java: b3234575521c2b36bfe6d7f0b3bd400d5451a9aa
       src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
       src/main/java/org/apache/juneau/marshall/parser/InputStreamParserSession.java: 617642a5eb387fad157cd0c9c1a256d715dac404
       src/main/java/org/apache/juneau/marshall/parser/ParserSession.java: b440bcec662b1b77568132845fafb8beeebc0ca1
@@ -8117,9 +8117,9 @@ files:
     reviewed: "2026-12-17"
     reviewed-tier: 2
     reviewer: opus
-    note: "Parses protobuf text into a map tree under the shared depth counter and converts it to declared types, resolving type names through bean registries."
+    note: Prototext session builds nested maps and lists under the shared depth guard and resolves type names only through the bean registry before converting to declared types.
     depends-on:
-      src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      src/main/java/org/apache/juneau/marshall/ClassFormat.java: b3234575521c2b36bfe6d7f0b3bd400d5451a9aa
       src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
       src/main/java/org/apache/juneau/marshall/parser/InputStreamParserSession.java: 617642a5eb387fad157cd0c9c1a256d715dac404
       src/main/java/org/apache/juneau/marshall/parser/ParserSession.java: b440bcec662b1b77568132845fafb8beeebc0ca1
@@ -8620,9 +8620,9 @@ files:
     reviewed: "2026-12-17"
     reviewed-tier: 2
     reviewer: opus
-    note: "Collects server-sent events through a reader with 16 MiB line and event caps and returns them as a list, array or single event."
+    note: "SSE session reads events through the event reader with its default line and event size limits and returns them as a list, array or single event."
     depends-on:
-      src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      src/main/java/org/apache/juneau/marshall/ClassFormat.java: b3234575521c2b36bfe6d7f0b3bd400d5451a9aa
       src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
       src/main/java/org/apache/juneau/marshall/parser/InputStreamParserSession.java: 617642a5eb387fad157cd0c9c1a256d715dac404
       src/main/java/org/apache/juneau/marshall/parser/ParserSession.java: b440bcec662b1b77568132845fafb8beeebc0ca1
@@ -9407,15 +9407,15 @@ files:
     blob: e7692689d647d92343fd12c3300b2df9367a3ff8
     tier: 2
     tier-source: rules
-    status: reviewed-safe
+    status: needs-review
     rubric: 3
     rules: 1
     reviewed: "2026-12-17"
     reviewed-tier: 2
     reviewer: opus
-    note: TOML document parser with key paths capped at the parse-depth limit and value and conversion recursion bounded by the shared parse depth.
+    note: ""
     depends-on:
-      src/main/java/org/apache/juneau/marshall/ClassFormat.java: 7c26165aea538db70706c7ef35d5099f979077f4
+      src/main/java/org/apache/juneau/marshall/ClassFormat.java: b3234575521c2b36bfe6d7f0b3bd400d5451a9aa
       src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
       src/main/java/org/apache/juneau/marshall/parser/InputStreamParserSession.java: 617642a5eb387fad157cd0c9c1a256d715dac404
       src/main/java/org/apache/juneau/marshall/parser/ParserSession.java: b440bcec662b1b77568132845fafb8beeebc0ca1
@@ -9653,10 +9653,10 @@ files:
     reviewed: "2026-12-17"
     reviewed-tier: 2
     reviewer: opus
-    note: Recursive descent is depth-guarded and type names resolve through the bean registry.
+    note: "UON session parses maps, collections and beans with state machines under the shared depth guard, with type names resolved through the shared registry cast and decoding and end-validation taken from the context."
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
-      src/main/java/org/apache/juneau/marshall/ClassFormat.java: 7c26165aea538db70706c7ef35d5099f979077f4
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
+      src/main/java/org/apache/juneau/marshall/ClassFormat.java: b3234575521c2b36bfe6d7f0b3bd400d5451a9aa
       src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
       src/main/java/org/apache/juneau/marshall/httppart/BaseHttpPartParserSession.java: e40791903665c8ebb1b1da5ced343d55582fbef4
       src/main/java/org/apache/juneau/marshall/httppart/HttpPartParserSession.java: 989221346154250acd5ffa05b8e121f847777dfc
@@ -9902,16 +9902,16 @@ files:
     reviewed: "2026-12-17"
     reviewed-tier: 2
     reviewer: opus
-    note: "URL-encoded state-machine parser; recursion goes through the shared parse-depth guard and entry counts are bounded by input length."
+    note: "URL-encoding session parses key/value pairs into beans, maps and index-keyed sorted maps under the shared depth guard; the literal true enables percent-decoding required by the format."
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
-      src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
+      src/main/java/org/apache/juneau/marshall/ClassFormat.java: b3234575521c2b36bfe6d7f0b3bd400d5451a9aa
       src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
       src/main/java/org/apache/juneau/marshall/parser/InputStreamParserSession.java: 617642a5eb387fad157cd0c9c1a256d715dac404
       src/main/java/org/apache/juneau/marshall/parser/ParserSession.java: b440bcec662b1b77568132845fafb8beeebc0ca1
       src/main/java/org/apache/juneau/marshall/parser/ReaderParser.java: 3cf5c9e2dc29951578e02c9ca511677bb2515f14
       src/main/java/org/apache/juneau/marshall/parser/ReaderParserSession.java: ea26c63e6e9420746ee17c9d48df924352a5067d
-      src/main/java/org/apache/juneau/marshall/uon/UonParserSession.java: 32e956c0747401ad0ec903312978844441ab3c13
+      src/main/java/org/apache/juneau/marshall/uon/UonParserSession.java: 3250ba8cc57ff9a1b4a373123187be272fdd6d64
   src/main/java/org/apache/juneau/marshall/urlencoding/UrlEncodingSerializer.java:
     blob: 26ff7f51bcbf7d3efbeef4194240f88aa7c9b523
     tier: 1
@@ -10146,9 +10146,9 @@ files:
     reviewed: "2026-12-17"
     reviewed-tier: 2
     reviewer: opus
-    note: "Config annotation; string attributes default to empty (builder defaults apply) and allocator, reporter and resolver default to Void marker classes."
+    note: "Config annotation whose string attributes default to empty (unset) and whose allocator, reporter and resolver class attributes default to Void placeholders chosen by the developer."
     depends-on:
-      src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      src/main/java/org/apache/juneau/marshall/ClassFormat.java: b3234575521c2b36bfe6d7f0b3bd400d5451a9aa
       src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
       src/main/java/org/apache/juneau/marshall/xml/XmlEventAllocator.java: 7ed203cba0fae4f35941fabb8911e27d806e6050
       src/main/java/org/apache/juneau/marshall/xml/XmlReporter.java: e75501a3b9a8e15e5c092ab210b94d908ac767bb
@@ -10256,29 +10256,29 @@ files:
     reviewed: "2026-12-17"
     reviewed-tier: 2
     reviewer: opus
-    note: "Parser context; validating and preserveRootElement default false, allocator, reporter and resolver default null, and input factories come from the hardened reader factory."
+    note: "XML parser context defaults validating and root-preservation to false and resolver, reporter and allocator to none, and obtains input factories from the hardened reader factory."
     depends-on:
-      src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      src/main/java/org/apache/juneau/marshall/ClassFormat.java: b3234575521c2b36bfe6d7f0b3bd400d5451a9aa
       src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
       src/main/java/org/apache/juneau/marshall/parser/InputStreamParserSession.java: 617642a5eb387fad157cd0c9c1a256d715dac404
       src/main/java/org/apache/juneau/marshall/parser/ParserSession.java: b440bcec662b1b77568132845fafb8beeebc0ca1
       src/main/java/org/apache/juneau/marshall/parser/ReaderParser.java: 3cf5c9e2dc29951578e02c9ca511677bb2515f14
       src/main/java/org/apache/juneau/marshall/parser/ReaderParserSession.java: ea26c63e6e9420746ee17c9d48df924352a5067d
-      src/main/java/org/apache/juneau/marshall/xml/XmlParserSession.java: c6e1c5f8c7861509b518b552ffb8687cb766d306
+      src/main/java/org/apache/juneau/marshall/xml/XmlParserSession.java: 5ab8e5d8724729bc10086583bec3809f02ed0457
       src/main/java/org/apache/juneau/marshall/xml/XmlReader.java: afb9640703ee8f57eb627f596fc4c0a22d11a873
   src/main/java/org/apache/juneau/marshall/xml/XmlParserSession.java:
     blob: 5ab8e5d8724729bc10086583bec3809f02ed0457
     tier: 2
     tier-source: rules
-    status: reviewed-safe
+    status: needs-review
     rubric: 3
     rules: 1
     reviewed: "2026-12-17"
     reviewed-tier: 2
     reviewer: opus
-    note: "Recursion is depth-guarded, reader comes from a hardened factory and reconstructed markup is escaped."
+    note: ""
     depends-on:
-      src/main/java/org/apache/juneau/marshall/ClassFormat.java: 7c26165aea538db70706c7ef35d5099f979077f4
+      src/main/java/org/apache/juneau/marshall/ClassFormat.java: b3234575521c2b36bfe6d7f0b3bd400d5451a9aa
       src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
       src/main/java/org/apache/juneau/marshall/parser/InputStreamParserSession.java: 617642a5eb387fad157cd0c9c1a256d715dac404
       src/main/java/org/apache/juneau/marshall/parser/ParserSession.java: b440bcec662b1b77568132845fafb8beeebc0ca1
@@ -10553,10 +10553,10 @@ files:
     reviewed: "2026-12-17"
     reviewed-tier: 2
     reviewer: opus
-    note: "Hand-written YAML state machine with no anchor or alias expansion; recursion goes through the shared parse-depth guard and pushback fails cleanly on buffer underflow."
+    note: Parses YAML flow and block structures through a depth-guarded recursive reader and converts scalars through registered type conversion.
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
-      src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
+      src/main/java/org/apache/juneau/marshall/ClassFormat.java: b3234575521c2b36bfe6d7f0b3bd400d5451a9aa
       src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
       src/main/java/org/apache/juneau/marshall/parser/InputStreamParserSession.java: 617642a5eb387fad157cd0c9c1a256d715dac404
       src/main/java/org/apache/juneau/marshall/parser/ParserSession.java: b440bcec662b1b77568132845fafb8beeebc0ca1

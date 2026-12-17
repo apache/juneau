@@ -1368,6 +1368,15 @@ public class ParserSession extends MarshallingSession {
 	}
 
 	/**
+	 * Returns the maximum number of nested levels, or components of a compound key, that a parser accepts.
+	 *
+	 * @return The configured {@link Builder#maxParseDepth(int)} value.
+	 */
+	protected final int getMaxParseDepth() {
+		return maxParseDepth;
+	}
+
+	/**
 	 * Enters one level of recursive databind parsing, enforcing the shared {@link Builder#maxParseDepth(int)}
 	 * budget (default {@value #DEFAULT_MAX_PARSE_DEPTH}).
 	 *

@@ -32,19 +32,19 @@ files:
     note: "JWKS cache with TTL enforcement, cooldown gate on eager refresh, and deduplication"
     depends-on: {}
   src/main/java/org/apache/juneau/rest/server/auth/jwt/JwtTokenValidator.java:
-    blob: ff722d0148ae06f51ee6c2eb9dab41f99a6ab24a
+    blob: 6f536e6d0ead24796b5b11e633c1074934f21fdd
     tier: 3
     tier-source: rules
-    status: needs-review
+    status: reviewed-safe
     rubric: 3
     rules: 1
     reviewed: "2026-12-17"
     reviewed-tier: 3
     reviewer: opus
-    note: ""
+    note: "Validates signed JWTs against an algorithm allowlist, required iss/aud/exp/nbf claims, bounded clock skew and a size-capped no-redirect JWKS fetch."
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 1b28ecabd292146d13f39594a9c1ccb4d643440d
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/auth/ApiKeyAuthFilter.java: 49b01d15c2fd1ce8404a20de58c267ee9f256acb
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/auth/AuthFilter.java: bf47096861844b43d0c60124025cbe944479370f
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/auth/AuthFilterChain.java: 13e4719100853705b17d3d1544f9f6f3be5137c5

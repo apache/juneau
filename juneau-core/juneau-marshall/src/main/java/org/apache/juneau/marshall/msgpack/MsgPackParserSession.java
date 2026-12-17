@@ -248,6 +248,8 @@ public class MsgPackParserSession extends InputStreamParserSession implements To
 					try {
 						for (var i = 0; i < length; i++) {
 							String pName = readAnything(string(), is, m.getBean(false), null);
+							if (pName == null)
+								throw new ParseException(this, "Null property name encountered for parse type %s", sType);
 							var bpm = m.getPropertyMeta(pName);
 							if (bpm == null) {
 								if (pName.equals(getBeanTypePropertyName(eType)))
@@ -261,7 +263,7 @@ public class MsgPackParserSession extends InputStreamParserSession implements To
 								try {
 									bpm.set(m, pName, value);
 								} catch (BeanRuntimeException e) {
-									onBeanSetterException(pMeta, e);
+									onBeanSetterException(bpm, e);
 									throw e;
 								}
 							}

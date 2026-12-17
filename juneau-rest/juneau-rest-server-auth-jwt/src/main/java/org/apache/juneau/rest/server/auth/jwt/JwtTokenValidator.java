@@ -598,6 +598,6 @@ public class JwtTokenValidator implements TokenValidator {
 
 	private static String sanitize(String s) {
 		// Only printable ASCII (minus quote and backslash) is allowed in a WWW-Authenticate header value.
-		return s.replaceAll("[^\\x20-\\x7E]|[\"\\\\]", " ");
+		return s.replaceAll("[^\\x20\\x21\\x23-\\x5B\\x5D-\\x7E]", " ");
 	}
 }

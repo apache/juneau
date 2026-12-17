@@ -204,10 +204,17 @@ public class HoconParserSession extends ReaderParserSession implements RecordRea
 				var part = next.startsWith(".") ? next.substring(1) : next;
 				if (!part.isEmpty())
 					path.add(part);
+				checkPathLength(path.size());
 				t.skipWhitespaceAndComments();
 			}
 		}
+		checkPathLength(path.size());
 		return path.toArray(String[]::new);
+	}
+
+	private void checkPathLength(int length) throws ParseException {
+		if (length > getMaxParseDepth())
+			throw new ParseException(this, "Maximum parse depth exceeded for key path (%s).", getMaxParseDepth());
 	}
 
 	/**
@@ -263,16 +270,17 @@ public class HoconParserSession extends ReaderParserSession implements RecordRea
 		return concat;
 	}
 
-	private static String[] concatenatePaths(String[] prefix, String[] path) {
+	private String[] concatenatePaths(String[] prefix, String[] path) throws ParseException {
+		checkPathLength(prefix.length + path.length);
 		var result = new String[prefix.length + path.length];
 		System.arraycopy(prefix, 0, result, 0, prefix.length);
 		System.arraycopy(path, 0, result, prefix.length, path.length);
 		return result;
 	}
 
-	private static HoconValue resolveSelfRefConcatIfNeeded(HoconValue value, String[] fullPath,
+	private HoconValue resolveSelfRefConcatIfNeeded(HoconValue value, String[] fullPath,
 			HoconValue.HoconObject root) throws ParseException {
-		if (!(value instanceof HoconValue.HoconConcat concat))
+		if (! hoconParser.resolveSubstitutions || !(value instanceof HoconValue.HoconConcat concat))
 			return value;
 		var pathStr = String.join(".", fullPath);
 		if (!concat.referencesPath(pathStr))
@@ -458,7 +466,11 @@ public class HoconParserSession extends ReaderParserSession implements RecordRea
 			var swap = type.getSwap(this);
 			if (swap != null)
 				return unswap(swap, s, type);
-			return Base64.getDecoder().decode(s);
+			try {
+				return Base64.getDecoder().decode(s);
+			} catch (IllegalArgumentException e) {
+				throw new ParseException(this, e, "Invalid base64 value.");
+			}
 		}
 		// Look up bean property metas so nested typed-map properties (Map<K,V> with non-String K) can have
 		// their keys coerced via the converter's Map→Map path before the bean binds them.  Collection/Array

@@ -28,6 +28,16 @@ Release Notes - Juneau - Version 10.0.0 - 2026-11-17
     * Parquet parser bounds the total decoded value count and rejects overlapping column chunks.
     * JWT and SAML validators now use fixed error messages for rejected algorithms, statuses and elements.
     * RestContext returns after handling a routing/initialization error instead of dispatching the request again.
+    * Class-valued string conversion in ClassMeta applies the default class-name guard and resolved-type check even without a marshalling context.
+    * BasicFileFinder bounds the number of cached names.
+    * HOCON parser bounds key-path length, walks key paths iteratively, skips self-reference resolution when substitutions are disabled and reports invalid base64 as a parse error.
+    * HTML tag lookup tolerates short and unknown element names.
+    * JSON5 parser validates \u escapes like the JSON parser.
+    * MessagePack parser reports null property names as parse errors and passes the matching property to bean setter error handling.
+    * TOML parser keeps dotted keys in inline tables and does not split quoted dotted table-header parts.
+    * XML parser uses local attribute names and escapes text when it reconstructs nested markup.
+    * RDF parsers detect repeated nodes in RDF lists and report them as parse errors; the stream parser checks the XML prolog for external declarations; the map reader skips the root marker property correctly.
+    * SAML validator builders no longer carry derived defaults between build() calls; algorithm Javadoc now states that SHA-1 entries are rejected.
 
 ** New Features - CBOR (Concise Binary Object Representation) Support
 

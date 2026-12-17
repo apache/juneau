@@ -56,6 +56,9 @@ import org.apache.juneau.commons.io.*;
 })
 public class BasicFileFinder implements FileFinder {
 
+	/** Maximum number of entries kept in each name cache; further names resolve without being cached. */
+	static final int MAX_CACHED_NAMES = 1024;
+
 	private static final ResourceBundle.Control RB_CONTROL = ResourceBundle.Control.getControl(Control.FORMAT_DEFAULT);
 
 	private final Map<String,LocalFile> files = new ConcurrentHashMap<>();
@@ -113,6 +116,11 @@ public class BasicFileFinder implements FileFinder {
 	/** Returns the number of locales that currently have a name cache.  Package-private for tests. */
 	int localeCacheSize() {
 		return localizedFiles.size();
+	}
+
+	/** Returns the number of entries in the non-localized name cache.  Package-private for tests. */
+	int nameCacheSize() {
+		return files.size();
 	}
 
 	@Override /* Overridden from FileFinder */
@@ -208,20 +216,32 @@ public class BasicFileFinder implements FileFinder {
 
 			if (nn(lf)) {
 				// Share one cached copy per resolved path regardless of how many locales resolve to it.
-				var shared = resolvedFiles.putIfAbsent(foundRoot + ":" + found, lf);
+				var resolvedKey = foundRoot + ":" + found;
+				var shared = resolvedFiles.get(resolvedKey);
 				if (nn(shared))
 					lf = shared;
-				else if (cachingLimit >= 0) {
-					long size = lf.size();
-					if (size > 0 && size <= cachingLimit)
-						lf.cache();
-				}
-				if (nn(fileCache))
+				else if (resolvedFiles.size() < MAX_CACHED_NAMES) {
+					var prior = resolvedFiles.putIfAbsent(resolvedKey, lf);
+					if (nn(prior))
+						lf = prior;
+					else
+						cacheIfSmall(lf);
+				} else
+					cacheIfSmall(lf);
+				if (nn(fileCache) && fileCache.size() < MAX_CACHED_NAMES)
 					fileCache.put(name, lf);
 			}
 		}
 
 		return o(lf == null ? null : lf.read());
+	}
+
+	private void cacheIfSmall(LocalFile lf) throws IOException {
+		if (cachingLimit >= 0) {
+			long size = lf.size();
+			if (size > 0 && size <= cachingLimit)
+				lf.cache();
+		}
 	}
 
 	/**
@@ -315,7 +335,7 @@ public class BasicFileFinder implements FileFinder {
 		for (var seg : n.replace('\\', '/').split("/")) {
 			if (seg.isEmpty() || seg.equals("."))
 				continue;
-			if (sb.length() > 0)
+			if (! sb.isEmpty())
 				sb.append('/');
 			sb.append(seg);
 		}

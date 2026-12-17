@@ -2051,7 +2051,7 @@ files:
     note: schema validation exception with root cause traversal
     depends-on: {}
   src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java:
-    blob: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+    blob: 1b28ecabd292146d13f39594a9c1ccb4d643440d
     tier: 3
     tier-source: rules
     status: needs-review
@@ -4643,16 +4643,16 @@ files:
     note: Package-private exception factories using StringUtils for message formatting
     depends-on: {}
   src/main/java/org/apache/juneau/commons/utils/FileUtils.java:
-    blob: 2754837326ca7d874831cc361669e3ca7e24d7f8
+    blob: 524d8a3a30093198352f64f94cd23a30b9a886a6
     tier: 3
     tier-source: rules
-    status: needs-review
+    status: reviewed-safe
     rubric: 3
     rules: 1
     reviewed: "2026-12-17"
     reviewed-tier: 3
     reviewer: opus
-    note: ""
+    note: "File helpers; resolveSafely normalizes and checks the real path stays under the root, and the virtual variant pops segments and checks the base prefix."
     depends-on: {}
   src/main/java/org/apache/juneau/commons/utils/IoUtils.java:
     blob: 331a4f80876e180078292694efa39b87ec79df4f

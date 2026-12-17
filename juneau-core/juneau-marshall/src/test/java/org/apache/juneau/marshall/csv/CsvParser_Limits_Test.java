@@ -18,7 +18,6 @@ package org.apache.juneau.marshall.csv;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import java.io.*;
 import java.util.*;
 
 import org.apache.juneau.*;

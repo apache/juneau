@@ -75,6 +75,9 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 
 	private static Path debugLogFile;
 
+	@SuppressWarnings({
+		"java:S5443" // Files.createTempFile creates the file readable and writable by the owner only; used only for opt-in debug logging.
+	})
 	private static synchronized Path debugLogFile() throws IOException {
 		if (debugLogFile == null)
 			debugLogFile = Files.createTempFile("juneau-parquet-debug-", ".log");

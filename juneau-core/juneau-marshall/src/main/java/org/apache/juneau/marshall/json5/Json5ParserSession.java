@@ -164,11 +164,9 @@ public class Json5ParserSession extends JsonParserSession {
 					case '"': r.replace('"'); break;
 					case 'u': {
 						String n = r.read(4);
-						try {
-							r.replace(Integer.parseInt(n, 16), 6);
-						} catch (@SuppressWarnings("unused") NumberFormatException e) {
+						if (n == null || n.length() != 4 || ! n.chars().allMatch(ch -> Character.digit(ch, 16) >= 0 && ch < 128))
 							throw new ParseException(this, "Invalid Unicode escape sequence in string.");
-						}
+						r.replace(Integer.parseInt(n, 16), 6);
 						break;
 					}
 					case '\n':

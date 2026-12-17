@@ -157,9 +157,12 @@ class PageCapture_Merge_Test extends TestBase {
 
 	@Test void a17_mergeCss_rejectsNonSameOriginPath() {
 		var cap = new PageCapture();
-		assertThrows(IllegalArgumentException.class, () -> cap.mergeCss(List.of("//cdn.example.com/a.css")));
-		assertThrows(IllegalArgumentException.class, () -> cap.mergeCss(List.of("https://example.com/a.css")));
-		assertThrows(IllegalArgumentException.class, () -> cap.mergeCss(List.of("/css/../a.css")));
+		var protocolRelative = List.of("//cdn.example.com/a.css");
+		var absolute = List.of("https://example.com/a.css");
+		var traversal = List.of("/css/../a.css");
+		assertThrows(IllegalArgumentException.class, () -> cap.mergeCss(protocolRelative));
+		assertThrows(IllegalArgumentException.class, () -> cap.mergeCss(absolute));
+		assertThrows(IllegalArgumentException.class, () -> cap.mergeCss(traversal));
 		assertTrue(cap.cssHrefs().isEmpty());
 	}
 

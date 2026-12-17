@@ -2222,15 +2222,8 @@ class RdfParser_Test extends TestBase {
 			assertEquals("hi", result.getBean().getName());
 		}
 
-		@Test void m29_readIntoMap_rootProperty_notActuallySkipped() {
-			// SUSPECTED BUG (flagged, not fixed -- out of scope for this test-only pass; identical latent
-			// bug to the one already documented for the stream session in
-			// RdfParser_Test.L_streamSessionMoreCoverage#l27): readIntoMap's root-skip guard is
-			// `key.equals("root") && p.getURI().equals(getJuneauNs().getUri())`, but p.getURI() is the
-			// property's FULL URI (namespace + "root"), never equal to just the bare namespace URI on the
-			// right-hand side. That sub-condition is therefore always false, so the negated "!(...)" is
-			// always true and the "root" key is NEVER actually filtered out of generic maps. This test
-			// pins the ACTUAL (buggy) behavior rather than the evidently-intended one.
+		@Test void m29_readIntoMap_rootProperty_skipped() {
+			// The "root" marker triple in the Juneau namespace is not exposed as a map entry.
 			var session = newSession();
 			var m = ModelFactory.createDefaultModel();
 			var rootProp = m.createProperty(session.getJuneauNs().getUri(), "root");
@@ -2239,7 +2232,7 @@ class RdfParser_Test extends TestBase {
 			r.addProperty(m.createProperty("http://ex.org/k"), "v");
 			Map<String,Object> map = new LinkedHashMap<>();
 			var result = session.readIntoMap(r, map, session.getClassMeta(String.class), session.object(), null);
-			assertTrue(result.containsKey("root"));
+			assertFalse(result.containsKey("root"));
 			assertEquals("v", result.get("k"));
 		}
 

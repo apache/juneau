@@ -4572,8 +4572,13 @@ public class RestContext extends Context {
 				if (provider == null)
 					return oe();
 				s = provider.getSwagger(this, locale);
-				if (nn(s) && (swaggerCache.size() < MAX_CACHED_DOC_LOCALES || swaggerCache.containsKey(locale)))
-					swaggerCache.put(locale, s);
+				if (nn(s)) {
+					var fresh = s;
+					if (swaggerCache.size() < MAX_CACHED_DOC_LOCALES)
+						swaggerCache.put(locale, fresh);
+					else
+						swaggerCache.computeIfPresent(locale, (k, old) -> fresh);
+				}
 			} catch (Exception e) {
 				throw new InternalServerError(e);
 			}
@@ -4608,8 +4613,13 @@ public class RestContext extends Context {
 				if (provider == null)
 					return oe();
 				o = provider.getOpenApi(this, locale);
-				if (nn(o) && (openApiCache.size() < MAX_CACHED_DOC_LOCALES || openApiCache.containsKey(locale)))
-					openApiCache.put(locale, o);
+				if (nn(o)) {
+					var fresh = o;
+					if (openApiCache.size() < MAX_CACHED_DOC_LOCALES)
+						openApiCache.put(locale, fresh);
+					else
+						openApiCache.computeIfPresent(locale, (k, old) -> fresh);
+				}
 			} catch (Exception e) {
 				throw new InternalServerError(e);
 			}

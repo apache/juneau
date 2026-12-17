@@ -191,8 +191,9 @@ class PageSpec_Test extends TestBase {
 
 	@Test void a23_header_userMenuUnknownKey_rejected() {
 		var target11 = PageSpec.create();
+		Map<String,Object> menu = Map.of("label", "Jane", "href", "/p");
 		var ex = assertThrows(IllegalArgumentException.class,
-			() -> target11.header(h -> h.userMenu(Map.of("label", "Jane", "href", "/p"))));
+			() -> target11.header(h -> h.userMenu(menu)));
 		assertEquals("PageSpec.header userMenu key 'href' is not allowed; allowed: label, initials, avatar, items.", ex.getMessage());
 	}
 
@@ -254,7 +255,8 @@ class PageSpec_Test extends TestBase {
 	}
 
 	@Test void z01_css_rejectsNonSameOriginPath() {
-		assertThrows(IllegalArgumentException.class, () -> PageSpec.create().css("//cdn.example.com/a.css"));
-		assertThrows(IllegalArgumentException.class, () -> PageSpec.create().css("https://example.com/a.css"));
+		var spec = PageSpec.create();
+		assertThrows(IllegalArgumentException.class, () -> spec.css("//cdn.example.com/a.css"));
+		assertThrows(IllegalArgumentException.class, () -> spec.css("https://example.com/a.css"));
 	}
 }

@@ -137,4 +137,18 @@ class SamlAssertionValidator_EncryptedRoundTrip_Test extends TestBase {
 			.requireEncryptedAssertions(true);
 		assertThrows(IllegalStateException.class, b::build);
 	}
+
+	@Test void a07_reusedBuilder_derivedDefaultsDoNotLeakIntoLaterBuild() throws Exception {
+		var idp = SamlTestSupport.credential(SamlTestSupport.generateRsaKeyPair());
+		var xml = plaintextSigned(new BasicCredentialHolder(idp));
+		var b = SamlAssertionValidator.create().recipient(SamlTestSupport.ACS).allowIdpInitiated()
+			.spEntityId(AUDIENCE)
+			.expectedIssuer(ISSUER)
+			.signingCredential(idp)
+			.clock(CLOCK);
+		assertEquals("alice", b.build().validate(xml).getName());
+		var v = b.decryptionCredential(SamlTestKeys.credential()).build();
+		var ex = assertThrows(AuthenticationException.class, () -> v.validate(xml));
+		assertEquals("SAML assertion must be encrypted", ex.getMessage());
+	}
 }

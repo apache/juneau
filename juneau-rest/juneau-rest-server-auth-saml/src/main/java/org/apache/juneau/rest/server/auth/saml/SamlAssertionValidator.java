@@ -32,7 +32,6 @@ import javax.xml.parsers.*;
 import org.apache.juneau.commons.concurrent.*;
 import org.apache.juneau.rest.server.auth.*;
 
-import jakarta.servlet.http.*;
 import org.opensaml.core.criterion.*;
 import org.opensaml.core.xml.XMLObject;
 import org.opensaml.core.xml.config.XMLObjectProviderRegistrySupport;
@@ -49,7 +48,6 @@ import org.opensaml.security.x509.*;
 import org.opensaml.xmlsec.encryption.support.*;
 import org.opensaml.xmlsec.keyinfo.*;
 import org.opensaml.xmlsec.keyinfo.impl.*;
-import org.opensaml.xmlsec.signature.*;
 import org.opensaml.xmlsec.signature.Signature;
 import org.opensaml.xmlsec.signature.support.*;
 import org.opensaml.xmlsec.signature.support.SignatureException;
@@ -295,7 +293,7 @@ public class SamlAssertionValidator {
 		 * Replaces the default signature-algorithm allowlist with the supplied URIs.
 		 *
 		 * <p>
-		 * SHA-1 algorithms are silently filtered out (permanent rejection).
+		 * SHA-1 algorithms are permanently rejected with an {@link IllegalArgumentException}.
 		 *
 		 * @param values The XML-DSig algorithm URIs to allow.  Must contain at least one non-SHA-1 entry.
 		 * @return This object.
@@ -320,7 +318,7 @@ public class SamlAssertionValidator {
 		 *
 		 * <p>
 		 * The reference {@code DigestMethod} of the enveloped signature must appear in this set.  SHA-1
-		 * algorithms are silently filtered out (permanent rejection), mirroring {@link #algorithms(String...)}.
+		 * algorithms are rejected with an {@link IllegalArgumentException}, mirroring {@link #algorithms(String...)}.
 		 *
 		 * @param values The XML-DSig digest algorithm URIs to allow.  Must contain at least one non-SHA-1 entry.
 		 * @return This object.
@@ -515,16 +513,6 @@ public class SamlAssertionValidator {
 				throw new IllegalStateException("SamlAssertionValidator requires recipient(...) (the SP assertion consumer service URL)");
 			if (eq(Boolean.TRUE, requireEncryptedAssertions) && decryptionCredential == null)
 				throw new IllegalStateException("SamlAssertionValidator: requireEncryptedAssertions(true) requires decryptionCredential(...)");
-			if (requireEncryptedAssertions == null)
-				requireEncryptedAssertions = decryptionCredential != null;
-			if (replayCache == null) {
-				LOG.warning("SamlAssertionValidator is using the default in-memory replay cache, which is not shared between nodes; configure replayCache(...) for multi-node deployments.");
-				replayCache = new InMemoryReplayCache();
-			}
-			if (authnRequestStore == null) {
-				LOG.warning("SamlAssertionValidator is using the default in-memory authentication request store, which is not shared between nodes; configure authnRequestStore(...) for multi-node deployments.");
-				authnRequestStore = new InMemoryAuthnRequestStore();
-			}
 			return new SamlAssertionValidator(this);
 		}
 	}
@@ -569,10 +557,14 @@ public class SamlAssertionValidator {
 		this.digestAlgorithms = u(cp(b.digestAlgorithms));
 		this.clockSkew = b.clockSkew;
 		this.clock = b.clock;
-		this.replayCache = b.replayCache;
-		this.authnRequestStore = b.authnRequestStore;
+		if (b.replayCache == null)
+			LOG.warning("SamlAssertionValidator is using the default in-memory replay cache, which is not shared between nodes; configure replayCache(...) for multi-node deployments.");
+		this.replayCache = b.replayCache == null ? new InMemoryReplayCache() : b.replayCache;
+		if (b.authnRequestStore == null)
+			LOG.warning("SamlAssertionValidator is using the default in-memory authentication request store, which is not shared between nodes; configure authnRequestStore(...) for multi-node deployments.");
+		this.authnRequestStore = b.authnRequestStore == null ? new InMemoryAuthnRequestStore() : b.authnRequestStore;
 		this.allowIdpInitiated = b.allowIdpInitiated;
-		this.requireEncryptedAssertions = eq(Boolean.TRUE, b.requireEncryptedAssertions);
+		this.requireEncryptedAssertions = b.requireEncryptedAssertions == null ? nn(b.decryptionCredential) : b.requireEncryptedAssertions;
 		this.authnRequestTtl = b.authnRequestTtl;
 	}
 
@@ -847,20 +839,19 @@ public class SamlAssertionValidator {
 		}
 	}
 
+	@SuppressWarnings({
+		"java:S3776" // Nested key-descriptor, key-info and certificate loops read most clearly in one method.
+	})
 	private List<Credential> extractSigningCredentials(IDPSSODescriptor idp) {
 		var result = new ArrayList<Credential>();
 		for (KeyDescriptor kd : idp.getKeyDescriptors()) {
-			if (!isSigningKey(kd))
-				continue;
-			var keyInfo = kd.getKeyInfo();
+			var keyInfo = isSigningKey(kd) ? kd.getKeyInfo() : null;
 			if (keyInfo == null)
 				continue;
 			for (var x509 : keyInfo.getX509Datas()) {
 				for (var cert : x509.getX509Certificates()) {
 					var base64 = cert.getValue();
-					if (base64 == null)
-						continue;
-					var credential = parseX509Credential(base64);
+					var credential = base64 == null ? null : parseX509Credential(base64);
 					if (credential != null)
 						result.add(credential);
 				}

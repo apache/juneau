@@ -400,15 +400,15 @@ files:
     blob: 4b321fe0efd27227f54b7f0b36ee098ef1f434f2
     tier: 2
     tier-source: rules
-    status: reviewed-safe
+    status: needs-review
     rubric: 3
     rules: 1
     reviewed: "2026-12-17"
     reviewed-tier: 2
     reviewer: opus
-    note: "External doctypes are rejected for XML syntaxes, remote JSON-LD contexts are off by default and recursion is depth and cycle guarded."
+    note: ""
     depends-on:
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: 7c26165aea538db70706c7ef35d5099f979077f4
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: b3234575521c2b36bfe6d7f0b3bd400d5451a9aa
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/InputStreamParserSession.java: 617642a5eb387fad157cd0c9c1a256d715dac404
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/ParserSession.java: b440bcec662b1b77568132845fafb8beeebc0ca1
@@ -534,15 +534,15 @@ files:
     blob: dc79379afbe335f93c111087379f38f5f569727f
     tier: 2
     tier-source: rules
-    status: reviewed-safe
+    status: needs-review
     rubric: 3
     rules: 1
     reviewed: "2026-12-17"
     reviewed-tier: 2
     reviewer: opus
-    note: Binary RDF input is parsed with remote contexts disabled and graph recursion is depth and cycle guarded.
+    note: ""
     depends-on:
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: 7c26165aea538db70706c7ef35d5099f979077f4
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: b3234575521c2b36bfe6d7f0b3bd400d5451a9aa
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/InputStreamParserSession.java: 617642a5eb387fad157cd0c9c1a256d715dac404
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/ParserSession.java: b440bcec662b1b77568132845fafb8beeebc0ca1

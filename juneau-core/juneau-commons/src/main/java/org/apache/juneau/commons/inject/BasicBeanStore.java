@@ -1084,7 +1084,7 @@ public class BasicBeanStore implements WritableBeanStore {
 		if (bean == null)
 			return null;
 		// Only beans with a pre-destroy callback need to be remembered for close().
-		if (! HAS_PRE_DESTROY.get(bean.getClass()))
+		if (! HAS_PRE_DESTROY.get(bean.getClass()).booleanValue())
 			return bean;
 		var t = tracking.get();
 		if (t == null) {

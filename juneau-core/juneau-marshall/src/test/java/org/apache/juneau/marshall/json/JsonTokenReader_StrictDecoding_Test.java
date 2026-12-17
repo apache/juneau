@@ -39,40 +39,40 @@ class JsonTokenReader_StrictDecoding_Test {
 
 	private static final byte[] BAD = {'{', '"', 'a', '"', ':', '"', 'x', (byte)0xFF, 'y', '"', '}', '\n'};
 
+	private interface Opener {
+		TokenReader open(InputStream in) throws Exception;
+	}
+
 	private static void drain(TokenReader r) throws Exception {
 		while (r.next() != TokenType.END_OF_STREAM) { /* consume */ }
+	}
+
+	private static void drainAll(Opener opener, byte[] bytes) throws Exception {
+		try (var r = opener.open(new ByteArrayInputStream(bytes))) { drain(r); }
 	}
 
 	private static final byte[] GOOD = "{\"a\":\"xy\"}\n".getBytes(UTF_8);
 
 	@Test void a01_json_malformedBytes_rejected() {
-		assertThrows(Exception.class, () -> {
-			try (var r = JsonParser.DEFAULT.readTokens(new ByteArrayInputStream(BAD))) { drain(r); }
-		});
+		assertThrows(Exception.class, () -> drainAll(in -> JsonParser.DEFAULT.readTokens(in), BAD));
 	}
 
 	@Test void a02_json5_malformedBytes_rejected() {
-		assertThrows(Exception.class, () -> {
-			try (var r = Json5Parser.DEFAULT.readTokens(new ByteArrayInputStream(BAD))) { drain(r); }
-		});
+		assertThrows(Exception.class, () -> drainAll(in -> Json5Parser.DEFAULT.readTokens(in), BAD));
 	}
 
 	@Test void a03_json5l_malformedBytes_rejected() {
-		assertThrows(Exception.class, () -> {
-			try (var r = Json5lParser.DEFAULT.readTokens(new ByteArrayInputStream(BAD))) { drain(r); }
-		});
+		assertThrows(Exception.class, () -> drainAll(in -> Json5lParser.DEFAULT.readTokens(in), BAD));
 	}
 
 	@Test void a04_jsonl_malformedBytes_rejected() {
-		assertThrows(Exception.class, () -> {
-			try (var r = JsonlParser.DEFAULT.readTokens(new ByteArrayInputStream(BAD))) { drain(r); }
-		});
+		assertThrows(Exception.class, () -> drainAll(in -> JsonlParser.DEFAULT.readTokens(in), BAD));
 	}
 
-	@Test void b01_validBytes_stillRead() throws Exception {
-		try (var r = JsonParser.DEFAULT.readTokens(new ByteArrayInputStream(GOOD))) { drain(r); }
-		try (var r = Json5Parser.DEFAULT.readTokens(new ByteArrayInputStream(GOOD))) { drain(r); }
-		try (var r = Json5lParser.DEFAULT.readTokens(new ByteArrayInputStream(GOOD))) { drain(r); }
-		try (var r = JsonlParser.DEFAULT.readTokens(new ByteArrayInputStream(GOOD))) { drain(r); }
+	@Test void b01_validBytes_stillRead() {
+		assertDoesNotThrow(() -> drainAll(in -> JsonParser.DEFAULT.readTokens(in), GOOD));
+		assertDoesNotThrow(() -> drainAll(in -> Json5Parser.DEFAULT.readTokens(in), GOOD));
+		assertDoesNotThrow(() -> drainAll(in -> Json5lParser.DEFAULT.readTokens(in), GOOD));
+		assertDoesNotThrow(() -> drainAll(in -> JsonlParser.DEFAULT.readTokens(in), GOOD));
 	}
 }

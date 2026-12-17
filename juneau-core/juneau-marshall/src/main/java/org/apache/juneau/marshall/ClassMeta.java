@@ -1429,11 +1429,15 @@ public final class ClassMeta<T> extends BeanInfo<T> {
 
 		// Class.forName(String) runs static initializers; resolve without initializing.
 		if (inner() == Class.class) {
-			if (marshallingContext != null && ! marshallingContext.isClassNameAllowed(arg))
+			var guard = marshallingContext == null ? null : marshallingContext.getClassNameGuard();
+			if (guard == null ? ! ClassFormat.isDefaultClassNameAllowed(arg) : ! guard.test(arg))
 				throw new ExecutableException("Could not resolve class '%s'", arg);
 			var cl = Thread.currentThread().getContextClassLoader();
 			try {
-				return (T)Class.forName(arg, false, cl != null ? cl : ClassMeta.class.getClassLoader());
+				var result = Class.forName(arg, false, cl != null ? cl : ClassMeta.class.getClassLoader());
+				if (guard == null && ClassFormat.isDefaultDeniedType(result))
+					throw new ExecutableException("Could not resolve class '%s'", arg);
+				return (T)result;
 			} catch (ClassNotFoundException e) {
 				throw new ExecutableException(e, "Could not resolve class '%s'", arg);
 			}

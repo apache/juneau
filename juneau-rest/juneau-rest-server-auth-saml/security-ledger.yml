@@ -82,13 +82,13 @@ files:
     reviewed: "2026-12-17"
     reviewed-tier: 3
     reviewer: opus
-    note: "Binding and method are matched, inflation is size and ratio capped, and the binding cookie is Secure and HttpOnly."
+    note: "Matches a fixed ACS path and binding method, decodes the response with a capped and ratio-guarded inflate, and delegates to the assertion validator with the binding cookie."
     depends-on:
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/auth/ApiKeyAuthFilter.java: 49b01d15c2fd1ce8404a20de58c267ee9f256acb
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/auth/AuthFilter.java: bf47096861844b43d0c60124025cbe944479370f
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/auth/AuthFilterChain.java: 13e4719100853705b17d3d1544f9f6f3be5137c5
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/auth/BearerTokenAuthFilter.java: 110ded1766ad83cd58580bf3e7a3a6ed9833c06f
-      src/main/java/org/apache/juneau/rest/server/auth/saml/SamlAssertionValidator.java: 6ffc6c9f78332eaedefc4950d8366ad78e3a47fa
+      src/main/java/org/apache/juneau/rest/server/auth/saml/SamlAssertionValidator.java: be39e63c4e9c39b79d60b5036e22562b41b9ac88
   src/main/java/org/apache/juneau/rest/server/auth/saml/SamlBinding.java:
     blob: fb51ec50c8655fc5ab1a1a47bda254612b875eac
     tier: 0

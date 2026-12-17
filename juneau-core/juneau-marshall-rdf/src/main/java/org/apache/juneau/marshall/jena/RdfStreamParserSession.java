@@ -472,9 +472,14 @@ public class RdfStreamParserSession extends InputStreamParserSession {
 
 	<E> Collection<E> readIntoCollection(RDFList list, Collection<E> l, ClassMeta<?> type, BeanPropertyMeta pMeta) throws ParseException, ExecutableException {
 		int argIndex = 0;
-		for (ExtendedIterator<RDFNode> ni = list.iterator(); ni.hasNext();) {
-			E e = (E)readAnything(type.isArgs() ? type.getArg(argIndex++) : type.getElementType(), ni.next(), l, pMeta); // HTT: isArgs() requires method-argument list ClassMeta; not reachable through public parse() API.
+		var visited = new HashSet<RDFNode>();
+		var current = list;
+		while (nn(current) && ! current.isEmpty()) {
+			if (! visited.add(current))
+				throw new ParseException(this, "Circular list reference encountered.");
+			E e = (E)readAnything(type.isArgs() ? type.getArg(argIndex++) : type.getElementType(), current.getHead(), l, pMeta); // HTT: isArgs() requires method-argument list ClassMeta; not reachable through public parse() API.
 			l.add(e);
+			current = current.getTail();
 		}
 		return l;
 	}
@@ -509,10 +514,19 @@ public class RdfStreamParserSession extends InputStreamParserSession {
 	@Override /* Overridden from InputStreamParserSession */
 	protected <T> T doRead(ParserPipe pipe, ClassMeta<T> type) throws IOException, ParseException, ExecutableException {
 
-		RDFParser.source(pipe.getInputStream())
-			.lang(lang)
-			.context(RdfParserSession.parserContext(false))
-			.parse(model);
+		if (lang == Lang.RDFXML || lang == Lang.TRIX) {
+			var content = pipe.asString();
+			if (RdfParserSession.hasExternalDoctype(content))
+				throw new ParseException(this, "External DTD and entity declarations are not supported.");
+			RDFParser.fromString(content, lang)
+				.context(RdfParserSession.parserContext(false))
+				.parse(model);
+		} else {
+			RDFParser.source(pipe.getInputStream())
+				.lang(lang)
+				.context(RdfParserSession.parserContext(false))
+				.parse(model);
+		}
 
 		var roots = getRoots(model);
 

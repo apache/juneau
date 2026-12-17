@@ -79,6 +79,9 @@ import org.apache.juneau.marshall.*;
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/JuneauBeanHtml5">juneau-bean-html5</a>
  * </ul>
  */
+@SuppressWarnings({
+	"java:S1192" // Duplicated literals are HTML attribute names; constants would obscure the mapping.
+})
 @Marshalled(typeName = "input")
 public class Input extends HtmlElementVoid<Input> {
 

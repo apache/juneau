@@ -115,20 +115,18 @@ public abstract sealed class HoconValue {
 		public void setPath(String[] path, HoconValue value) {
 			if (path == null || path.length == 0)
 				return;
-			if (path.length == 1) {
-				members.put(path[0], value);
-				return;
+			var current = this;
+			for (var i = 0; i < path.length - 1; i++) {
+				var existing = current.members.get(path[i]);
+				if (existing instanceof HoconObject existing2) {
+					current = existing2;
+				} else {
+					var sub = new HoconObject();
+					current.members.put(path[i], sub);
+					current = sub;
+				}
 			}
-			var first = path[0];
-			var existing = members.get(first);
-			HoconObject sub;
-			if (existing instanceof HoconObject existing2) {
-				sub = existing2;
-			} else {
-				sub = new HoconObject();
-				members.put(first, sub);
-			}
-			sub.setPath(Arrays.copyOfRange(path, 1, path.length), value);
+			current.members.put(path[path.length - 1], value);
 		}
 
 		/**
@@ -142,12 +140,13 @@ public abstract sealed class HoconValue {
 		public HoconValue getPath(String[] path) {
 			if (path == null || path.length == 0)
 				return null;
-			var val = members.get(path[0]);
-			if (path.length == 1)
-				return val;
-			if (val instanceof HoconObject val2)
-				return val2.getPath(Arrays.copyOfRange(path, 1, path.length));
-			return null;
+			var current = this;
+			for (var i = 0; i < path.length - 1; i++) {
+				if (! (current.members.get(path[i]) instanceof HoconObject next))
+					return null;
+				current = next;
+			}
+			return current.members.get(path[path.length - 1]);
 		}
 	}
 

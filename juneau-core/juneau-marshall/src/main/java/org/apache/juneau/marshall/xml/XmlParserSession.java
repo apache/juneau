@@ -228,7 +228,7 @@ public class XmlParserSession extends ReaderParserSession implements RecordReada
 		rsb.append("<").append(t == 1 ? "" : "/").append(r.getLocalName());
 		if (t == 1)
 			for (var i = 0; i < r.getAttributeCount(); i++)
-				rsb.append(' ').append(r.getAttributeName(i)).append('=').append('\'').append(escapeMarkup(r.getAttributeValue(i))).append('\'');
+				rsb.append(' ').append(r.getAttributeLocalName(i)).append('=').append('\'').append(escapeMarkup(r.getAttributeValue(i))).append('\'');
 		rsb.append('>');
 		return rsb.toString();
 	}
@@ -1093,7 +1093,7 @@ public class XmlParserSession extends ReaderParserSession implements RecordReada
 				sb2.append(getElementAsString(r));
 				depth++;
 			} else if (et == CHARACTERS) {
-				sb2.append(getText(r));
+				sb2.append(escapeMarkup(getText(r)));
 			} else if (et == END_ELEMENT) {
 				sb2.append(getElementAsString(r));
 				depth--;

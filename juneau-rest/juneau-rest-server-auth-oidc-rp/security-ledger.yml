@@ -114,7 +114,7 @@ files:
     reviewed: "2026-12-17"
     reviewed-tier: 3
     reviewer: opus
-    note: "Unknown, blank or expired session cookies resolve to unauthenticated and expiry is re-checked after the store lookup."
+    note: Resolves a named session cookie through a configured session store and re-checks expiry against a clock before returning the principal.
     depends-on:
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/auth/ApiKeyAuthFilter.java: 49b01d15c2fd1ce8404a20de58c267ee9f256acb
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/auth/AuthFilter.java: bf47096861844b43d0c60124025cbe944479370f

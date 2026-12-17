@@ -36,7 +36,7 @@ class HtmlSerializer_UriSchemes_Test extends TestBase {
 		return s.write(o);
 	}
 
-	@Test void a01_allowedSchemesAreLinked() throws Exception {
+	@Test void a01_allowedSchemesAreLinked() {
 		var s = HtmlSerializer.DEFAULT;
 		for (var u : new String[] { "http://x/y", "https://x/y", "mailto:a@b.c", "tel:123", "/foo", "foo/bar", "#frag", "?q=1", "HTTPS://x/y" }) {
 			var out = ser(s, new A(u));
@@ -44,7 +44,7 @@ class HtmlSerializer_UriSchemes_Test extends TestBase {
 		}
 	}
 
-	@Test void a02_otherSchemesAreText() throws Exception {
+	@Test void a02_otherSchemesAreText() {
 		var s = HtmlSerializer.DEFAULT;
 		for (var u : new String[] { "javascript:foo()", "JaVaScRiPt:foo()", "data:text/html,foo", "vbscript:foo", "file:///etc/x", "java\tscript:foo()", " javascript:foo()" }) {
 			var out = ser(s, new A(u));
@@ -53,19 +53,19 @@ class HtmlSerializer_UriSchemes_Test extends TestBase {
 		}
 	}
 
-	@Test void a03_configurableSchemes() throws Exception {
+	@Test void a03_configurableSchemes() {
 		var s = HtmlSerializer.create().uriSchemes("ftp").build();
 		assertTrue(ser(s, new A("ftp://x/y")).contains("<a href="));
 		assertFalse(ser(s, new A("https://x/y")).contains("<a href="));
 	}
 
-	@Test void a04_noSchemesAllowsOnlyRelative() throws Exception {
+	@Test void a04_noSchemesAllowsOnlyRelative() {
 		var s = HtmlSerializer.create().uriSchemes().build();
 		assertFalse(ser(s, new A("https://x/y")).contains("<a href="));
 		assertTrue(ser(s, new A("/x/y")).contains("<a href="));
 	}
 
-	@Test void a05_resolutionSchemesAreLinked() throws Exception {
+	@Test void a05_resolutionSchemesAreLinked() {
 		var s = HtmlSerializer.DEFAULT;
 		for (var u : new String[] { "servlet:/foo?method=VIEW", "context:/foo", "request:/foo", "SERVLET:/foo" }) {
 			var out = ser(s, new A(u));
