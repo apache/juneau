@@ -116,6 +116,7 @@ class JwtTokenValidator_Security_Test extends TestBase {
 			.build();
 		var ex = assertThrows(AuthenticationException.class, () -> validator.validate(token));
 		assertTrue(ex.getMessage().toLowerCase().contains("allowlist") || ex.getMessage().toLowerCase().contains("not"));
+		assertFalse(ex.getMessage().contains("HS256"), ex.getMessage());
 	}
 
 	@Test void d01_garbageToken_rejected() throws Exception {

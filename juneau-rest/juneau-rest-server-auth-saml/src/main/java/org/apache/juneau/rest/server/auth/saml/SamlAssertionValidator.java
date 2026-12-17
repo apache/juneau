@@ -710,9 +710,11 @@ public class SamlAssertionValidator {
 		var status = response.getStatus();
 		var code = status == null ? null : status.getStatusCode();
 		var value = code == null ? null : code.getValue();
-		if (neq(StatusCode.SUCCESS, value))
-			throw new AuthenticationException("SAML response status is not Success: " + value)
+		if (neq(StatusCode.SUCCESS, value)) {
+			LOG.fine(() -> "SAML response status is not Success: " + loggable(value));
+			throw new AuthenticationException("SAML response status is not Success")
 				.wwwAuthenticate("SAML error=\"invalid_response\"");
+		}
 	}
 
 	private Response parseResponse(String xml) throws AuthenticationException {
@@ -721,9 +723,11 @@ public class SamlAssertionValidator {
 			Element root = doc.getDocumentElement();
 			var registry = XMLObjectProviderRegistrySupport.getUnmarshallerFactory();
 			var unmarshaller = registry.getUnmarshaller(root);
-			if (unmarshaller == null)
-				throw new AuthenticationException("Unknown SAML element: " + root.getNodeName())
+			if (unmarshaller == null) {
+				LOG.fine(() -> "Unknown SAML element: " + loggable(root.getNodeName()));
+				throw new AuthenticationException("Unknown SAML element")
 					.wwwAuthenticate("SAML error=\"invalid_response\"");
+			}
 			var obj = unmarshaller.unmarshall(root);
 			if (!(obj instanceof Response obj2))
 				throw new AuthenticationException("SAML envelope is not a <Response>: " + cns(obj))
@@ -780,9 +784,11 @@ public class SamlAssertionValidator {
 				.wwwAuthenticate("SAML error=\"signature_required\"");
 
 		var alg = signature.getSignatureAlgorithm();
-		if (alg == null || !algorithms.contains(alg)) // HTT: alg==null unreachable; a signature with no SignatureMethod is rejected while parsing the response
-			throw new AuthenticationException("SAML signature algorithm not allowlisted: " + alg)
+		if (alg == null || !algorithms.contains(alg)) { // HTT: alg==null unreachable; a signature with no SignatureMethod is rejected while parsing the response
+			LOG.fine(() -> "SAML signature algorithm not allowlisted: " + loggable(alg));
+			throw new AuthenticationException("SAML signature algorithm not allowlisted")
 				.wwwAuthenticate("SAML error=\"signature_algorithm_rejected\"");
+		}
 
 		validateDigestAlgorithms(signature);
 
@@ -949,9 +955,11 @@ public class SamlAssertionValidator {
 		var digestNodes = dom.getElementsByTagNameNS(XMLSIG_NS, "DigestMethod");
 		for (var i = 0; i < digestNodes.getLength(); i++) {
 			var alg = ((Element) digestNodes.item(i)).getAttribute("Algorithm");
-			if (alg == null || alg.isEmpty() || alg.toLowerCase(Locale.ROOT).contains("sha1") || !digestAlgorithms.contains(alg)) // HTT: the alg==null clause is unreachable because Element.getAttribute never returns null; kept as a fail-closed guard
-				throw new AuthenticationException("SAML signature digest algorithm not allowlisted: " + alg)
+			if (alg == null || alg.isEmpty() || alg.toLowerCase(Locale.ROOT).contains("sha1") || !digestAlgorithms.contains(alg)) { // HTT: the alg==null clause is unreachable because Element.getAttribute never returns null; kept as a fail-closed guard
+				LOG.fine(() -> "SAML signature digest algorithm not allowlisted: " + loggable(alg));
+				throw new AuthenticationException("SAML signature digest algorithm not allowlisted")
 					.wwwAuthenticate("SAML error=\"signature_algorithm_rejected\"");
+			}
 		}
 	}
 
@@ -1080,6 +1088,14 @@ public class SamlAssertionValidator {
 		if (nameID == null || nameID.getValue() == null || nameID.getValue().isBlank())
 			throw rejectAssertion("missing <NameID> subject");
 		return nameID.getValue();
+	}
+
+	private static String loggable(Object value) {
+		if (value == null)
+			return null;
+		var str = value.toString();
+		var v = str.length() > 64 ? str.substring(0, 64) + "..." : str;
+		return v.replaceAll("[^\\x20-\\x7E]", "?");
 	}
 
 	private static AuthenticationException rejectAssertion(String reason) {

@@ -65,8 +65,9 @@ class BasicFileFinder_Normalize_Test {
 		assertTrue(x.getStream("sub/a.txt", null).isPresent());
 	}
 
-	@Test void a04_explicitExclude_replacesDefault() throws Exception {
+	@Test void a04_explicitExclude_keepsBaseline() throws Exception {
 		var x = finder("nothing-matches");
-		assertTrue(x.getStream("sub/b.class", null).isPresent());
+		assertFalse(x.getStream("sub/b.class", null).isPresent());
+		assertTrue(x.getStream("sub/a.txt", null).isPresent());
 	}
 }

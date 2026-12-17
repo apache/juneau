@@ -405,4 +405,20 @@ class ClassFormat_Test {
 		assertThrows(IllegalArgumentException.class, () -> ClassFormat.parse(name, ClassFormat.FQCN, null, n -> { counter.incrementAndGet(); return true; }));
 		assertTrue(counter.get() <= ClassFormat.MAX_NESTED_ATTEMPTS + 2, "guard calls: " + counter.get());
 	}
+
+	@Test void i07_defaultGuard_deniesLoaderModuleAndRemoteTypes() {
+		for (var n : new String[]{"java.lang.Module", "java.lang.ModuleLayer", "java.security.SecureClassLoader", "java.rmi.Remote", "javax.naming.Context", "java.beans.Introspector"})
+			assertThrows(IllegalArgumentException.class, () -> ClassFormat.parse(n, ClassFormat.FQCN, null), n);
+		assertEquals(String.class, ClassFormat.parse("java.lang.String", ClassFormat.FQCN, null));
+	}
+
+	@Test void i08_defaultGuard_deniesLoaderSubtypesByType() {
+		assertThrows(IllegalArgumentException.class, () -> ClassFormat.parse("java.security.SecureClassLoader[]", ClassFormat.FQCN, null));
+	}
+
+	@Test void i09_basicConverter_appliesDefaultGuardWithoutExplicitGuard() {
+		var converter = MarshallingContext.create().build().getBasicConverter();
+		assertEquals(String.class, converter.to("java.lang.String", Class.class));
+		assertThrows(IllegalArgumentException.class, () -> converter.to("java.lang.ProcessBuilder", Class.class));
+	}
 }

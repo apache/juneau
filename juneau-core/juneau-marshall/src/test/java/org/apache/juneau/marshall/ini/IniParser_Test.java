@@ -208,4 +208,32 @@ class IniParser_Test extends TestBase {
 		assertThrowsWithMessage(ParseException.class, "Maximum parse depth exceeded", () ->
 			IniParser.DEFAULT.read(ini, Map.class, String.class, Object.class));
 	}
+
+	public static class Z01_Leaf {
+		public int v;
+	}
+
+	public static class Z01_Mid {
+		static int created;
+		public Z01_Leaf leaf;
+
+		public Z01_Mid() {
+			created++;
+		}
+	}
+
+	public static class Z01_Top {
+		public Z01_Mid mid;
+	}
+
+	@Test
+	void z01_nestedBeanPopulatedOncePerLevel() throws Exception {
+		var sb = new StringBuilder("[mid]\nx = 1\n[mid/leaf]\nv = 7\n");
+		for (var i = 0; i < 30; i++)
+			sb.append("[mid/leaf/extra").append(i).append("]\nk = 1\n");
+		Z01_Mid.created = 0;
+		var top = IniParser.create().ignoreUnknownBeanProperties().build().read(sb.toString(), Z01_Top.class);
+		assertEquals(7, top.mid.leaf.v);
+		assertEquals(1, Z01_Mid.created);
+	}
 }

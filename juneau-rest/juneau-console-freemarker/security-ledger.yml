@@ -413,16 +413,16 @@ files:
     note: "Template directive that builds navigation nodes; link values are checked by the client renderer before use"
     depends-on: {}
   src/main/java/org/apache/juneau/console/freemarker/PageCapture.java:
-    blob: 9557e38753e2619912a556ad528710107274f3a4
+    blob: 3470b9655dcce02545190af8d022f49072a51b8b
     tier: 1
     tier-source: rules
-    status: needs-review
+    status: reviewed-safe
     rubric: 3
     rules: 1
     reviewed: "2026-12-17"
     reviewed-tier: 1
     reviewer: haiku
-    note: ""
+    note: "Page capture holds template state; validates same-origin paths in card references and CSS/script URLs."
     depends-on: {}
   src/main/java/org/apache/juneau/console/freemarker/PageDirectiveModel.java:
     blob: acf0f66b967dd6078165217e420178d9b1e20a9f
@@ -437,18 +437,18 @@ files:
     note: "FreeMarker directive; validates toolkit against known packs, enforces absolute asset URLs."
     depends-on: {}
   src/main/java/org/apache/juneau/console/freemarker/PageSpec.java:
-    blob: b15c87d779d27df5abfd3df8d05678c33017bfe8
+    blob: a59f870e32a5afffc7df0b03f73611a8881cc515
     tier: 1
     tier-source: rules
-    status: needs-review
+    status: reviewed-safe
     rubric: 3
     rules: 1
     reviewed: "2026-12-17"
     reviewed-tier: 1
     reviewer: haiku
-    note: ""
+    note: "PageSpec builder validates same-origin paths for CSS and scripts, checks theme names and reserved attributes."
     depends-on:
-      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: b978f13011baa7b5536b4dca26b16e5e8b97899d
   src/main/java/org/apache/juneau/console/freemarker/PersistSpec.java:
     blob: fbc0f98314664dd6a8f5d8a1346bbe06971e2d4c
     tier: 1
@@ -510,16 +510,16 @@ files:
     note: Abstract base class for dashboard sections with topic validation.
     depends-on: {}
   src/main/java/org/apache/juneau/console/freemarker/SwitcherCardType.java:
-    blob: 724720ff2106b47ec6921ad40d4412c52c4ef8a8
+    blob: 84d54ed22a4cbe263f105ae2a910032a9659dfa5
     tier: 1
     tier-source: rules
-    status: needs-review
+    status: reviewed-safe
     rubric: 3
     rules: 1
     reviewed: "2026-12-17"
     reviewed-tier: 1
     reviewer: haiku
-    note: ""
+    note: Switcher card type handler validates nesting depth with bounded limit and delegates to SwitcherDef validation.
     depends-on: {}
   src/main/java/org/apache/juneau/console/freemarker/SwitcherDef.java:
     blob: dd8654d44f029825d04ce0c7a67da601990f4d21

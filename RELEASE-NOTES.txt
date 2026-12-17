@@ -13,6 +13,22 @@
 
 Release Notes - Juneau - Version 10.0.0 - 2026-11-17
 
+
+** Input Handling and Resource Limit Refinements
+
+    * HTML5 Input formaction values are now validated as navigation URIs.
+    * BasicConverter and the marshalling context apply the default class-name guard when none is configured; the default deny list was extended.
+    * BasicBeanStore.INSTANCE is now read-only, and only beans with pre-destroy callbacks are tracked after resolution.
+    * FileUtils delete no longer follows symbolic links; createTempFile handles short and extension-less names; virtual path resolution rejects backslash and NUL characters.
+    * FileFinder always keeps a baseline set of excluded file types, even when custom excludes are configured.
+    * CSV parser bounds padded cells and reports malformed numeric, byte and char cells as parse errors.
+    * INI parser populates nested bean children once per level.
+    * JSON parser consumes type-property values correctly, requires a ':' in the expected state and validates \u escapes.
+    * PathTraversal handles root array PUT/DELETE, validates list indexes and reports accurate messages.
+    * Parquet parser bounds the total decoded value count and rejects overlapping column chunks.
+    * JWT and SAML validators now use fixed error messages for rejected algorithms, statuses and elements.
+    * RestContext returns after handling a routing/initialization error instead of dispatching the request again.
+
 ** New Features - CBOR (Concise Binary Object Representation) Support
 
     * New CborSerializer and CborParser for CBOR format per RFC 8949.

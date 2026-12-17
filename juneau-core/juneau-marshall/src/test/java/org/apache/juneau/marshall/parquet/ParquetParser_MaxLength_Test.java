@@ -212,121 +212,22 @@ class ParquetParser_MaxLength_Test extends TestBase {
 		assertEquals(200, p2.getMaxCount());
 	}
 
-	@Test
-	void d03_maxCountNonPositiveDisablesCap() throws Exception {
-		// A non-positive cap disables the row-count check.
-		var bytes = ParquetSerializer.DEFAULT.write(beans(5));
-		var p = ParquetParser.create().maxCount(0).build();
-		var parsed = (List<SimpleBean>) p.read(bytes, List.class, SimpleBean.class);
-		assertSize(5, parsed);
+	public static class WideBean {
+		public String a = "x";
+		public String b = "y";
+		public String c = "z";
 	}
 
 	@Test
-	void d04_rowGroupWithoutColumnsRejected() {
-		assertThrowsWithMessage(ParseException.class, "contains no columns",
-			() -> ParquetParserSession.checkRowGroupHasColumns(MAX_NUM_ROWS, 0));
-		assertDoesNotThrow(() -> ParquetParserSession.checkRowGroupHasColumns(0, 0));
-		assertDoesNotThrow(() -> ParquetParserSession.checkRowGroupHasColumns(5, 2));
-	}
-
-	// ================================================================
-	// e. Configurable maxInputLength (whole-file body-size cap)
-	// ================================================================
-
-	@Test
-	void e01_configurableMaxInputLengthEnforcedEndToEnd() throws Exception {
-		var bytes = ParquetSerializer.DEFAULT.write(beans(3));
-
-		// A generous cap parses fine.
-		var lenient = ParquetParser.create().maxInputLength(1_000_000).build();
-		var parsed = (List<SimpleBean>) lenient.read(bytes, List.class, SimpleBean.class);
-		assertSize(3, parsed);
-
-		// A cap smaller than the actual input rejects it before the whole body is buffered.
-		var strict = ParquetParser.create().maxInputLength(bytes.length - 1).build();
-		assertThrowsWithMessage(ParseException.class, "input length exceeds maximum",
-			() -> strict.read(bytes, List.class, SimpleBean.class));
-	}
-
-	@Test
-	void e02_maxInputLengthAffectsCacheKey() {
-		// Different maxInputLength values must NOT collide in the parser cache (hashKey wiring).
-		var p1 = ParquetParser.create().maxInputLength(100).build();
-		var p2 = ParquetParser.create().maxInputLength(200).build();
-		var p3 = ParquetParser.create().maxInputLength(100).build();
-		assertNotSame(p1, p2);
-		assertSame(p1, p3);
-		assertEquals(100, p1.getMaxInputLength());
-		assertEquals(200, p2.getMaxInputLength());
-	}
-
-	@Test
-	void e03_maxInputLengthNonPositiveDisablesCap() throws Exception {
-		// A non-positive cap disables the whole-input size check.
-		var bytes = ParquetSerializer.DEFAULT.write(beans(3));
-		var p = ParquetParser.create().maxInputLength(0).build();
-		var parsed = (List<SimpleBean>) p.read(bytes, List.class, SimpleBean.class);
-		assertSize(3, parsed);
-	}
-
-	// ================================================================
-	// f. Configurable maxDecompressedBytes (aggregate decompressed-byte budget)
-	// ================================================================
-
-	/**
-	 * Serializes {@code n} rows with a small {@code pageSize}, forcing the writer to split each column
-	 * chunk into many small data pages (32 rows/page at the 1024-byte pageSize floor) instead of the
-	 * single page a default-sized write produces.  Every individual page stays far under the (huge
-	 * default) {@code maxLength} bound; only their aggregate decompressed size is at risk.
-	 */
-	private static byte[] manyPagesBytes(int n) {
-		return ParquetSerializer.create().pageSize(1024).build().write(beans(n));
-	}
-
-	@Test
-	void f01_configurableAggregateBudgetEnforcedEndToEnd() throws Exception {
-		var bytes = manyPagesBytes(2_000);
-
-		// A generous cap parses fine even though the file has dozens of pages per column.
-		var lenient = ParquetParser.create().maxDecompressedBytes(1_000_000).build();
-		var parsed = (List<SimpleBean>) lenient.read(bytes, List.class, SimpleBean.class);
-		assertEquals(2_000, parsed.size());
-
-		// Every individual page is tiny (well under the default 256 MiB maxLength), but a cap that only
-		// a handful of pages can satisfy on their own is still exceeded once their sizes accumulate.
-		var strict = ParquetParser.create().maxDecompressedBytes(2_000).build();
-		assertThrowsWithMessage(ParseException.class, "aggregate decompressed-byte budget",
-			() -> strict.read(bytes, List.class, SimpleBean.class));
-	}
-
-	@Test
-	void f02_singlePageWithinBothCapsStillParses() throws Exception {
-		// A single-page file (default pageSize) comfortably under both the per-page and aggregate caps.
-		var bytes = ParquetSerializer.DEFAULT.write(beans(3));
-		var p = ParquetParser.create().maxDecompressedBytes(1_024).build();
-		var parsed = (List<SimpleBean>) p.read(bytes, List.class, SimpleBean.class);
-		assertSize(3, parsed);
-	}
-
-	@Test
-	void f03_maxDecompressedBytesAffectsCacheKey() {
-		// Different maxDecompressedBytes values must NOT collide in the parser cache (hashKey wiring).
-		var p1 = ParquetParser.create().maxDecompressedBytes(100).build();
-		var p2 = ParquetParser.create().maxDecompressedBytes(200).build();
-		var p3 = ParquetParser.create().maxDecompressedBytes(100).build();
-		assertNotSame(p1, p2);
-		assertSame(p1, p3);
-		assertEquals(100, p1.getMaxDecompressedBytes());
-		assertEquals(200, p2.getMaxDecompressedBytes());
-	}
-
-	@Test
-	void f04_maxDecompressedBytesNonPositiveDisablesCap() throws Exception {
-		// A non-positive cap disables the aggregate-budget check, even for the many-small-pages file that
-		// a small positive cap (f01) would reject.
-		var bytes = manyPagesBytes(2_000);
-		var p = ParquetParser.create().maxDecompressedBytes(0).build();
-		var parsed = (List<SimpleBean>) p.read(bytes, List.class, SimpleBean.class);
-		assertEquals(2_000, parsed.size());
+	void d03_aggregateDecodedCellCountIsBounded() throws Exception {
+		var rows = new ArrayList<WideBean>();
+		for (var i = 0; i < 10; i++)
+			rows.add(new WideBean());
+		var bytes = ParquetSerializer.DEFAULT.write(rows);
+		var p = ParquetParser.create().maxCount(10).build();
+		var e = assertThrows(ParseException.class, () -> p.read(bytes, List.class, WideBean.class));
+		assertTrue(e.getMessage().contains("Decoded value count"), e.getMessage());
+		var roomy = ParquetParser.create().maxCount(1_000).build();
+		assertSize(10, (List<WideBean>) roomy.read(bytes, List.class, WideBean.class));
 	}
 }

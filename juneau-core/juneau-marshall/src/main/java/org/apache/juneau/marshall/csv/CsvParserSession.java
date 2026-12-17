@@ -64,6 +64,10 @@ public class CsvParserSession extends ReaderParserSession implements RecordReada
 	private final CsvByteArrayCellFormat byteArrayFormat;
 	private final boolean allowNestedStructures;
 	private final String nullValue;
+	private long paddedCells;
+
+	/** Maximum number of absent cells that may be filled in (as nulls) across all rows of one parse. */
+	static final long MAX_PADDED_CELLS = 1_000_000L;
 
 	/**
 	 * Builder class.
@@ -193,6 +197,7 @@ public class CsvParserSession extends ReaderParserSession implements RecordReada
 			// For Object target type: return a list of maps (or a single map if one row)
 			var results = newGenericList();
 			for (var row = r.readRow(); row != null; row = r.readRow()) {
+				countPadding(headers, row);
 				var m = newGenericMap();
 				for (var i = 0; i < headers.size(); i++) {
 					var val = i < row.size() ? row.get(i) : null;
@@ -226,6 +231,17 @@ public class CsvParserSession extends ReaderParserSession implements RecordReada
 	}
 
 	/**
+	 * Bounds the number of absent cells filled in for rows shorter than the header row.
+	 */
+	private void countPadding(List<String> headers, List<String> row) throws ParseException {
+		if (row.size() >= headers.size())
+			return;
+		paddedCells += headers.size() - row.size();
+		if (paddedCells > MAX_PADDED_CELLS)
+			throw new ParseException(this, "Too many missing cells in CSV rows relative to the header row (limit %d).", MAX_PADDED_CELLS);
+	}
+
+	/**
 	 * Parses a single data row into the appropriate element object.
 	 *
 	 * <p>
@@ -233,6 +249,7 @@ public class CsvParserSession extends ReaderParserSession implements RecordReada
 	 * first then use {@link #cast(JsonMap, BeanPropertyMeta, ClassMeta)} when <code>_type</code> is present.
 	 */
 	private Object readRow(List<String> headers, List<String> row, ClassMeta<?> eType, Object outer) throws ParseException {
+		countPadding(headers, row);
 		if (eType == null || eType.isObject()) {
 			var m = newGenericMap();
 			for (var i = 0; i < headers.size(); i++) {
@@ -276,6 +293,7 @@ public class CsvParserSession extends ReaderParserSession implements RecordReada
 	 * value, the type name is resolved to a concrete class for polymorphic bean creation.
 	 */
 	private <T> T readRowIntoBean(List<String> headers, List<String> row, ClassMeta<T> eType, Object outer) throws ParseException {
+		countPadding(headers, row);
 		var typeColName = getBeanTypePropertyName(eType);
 		var typeColIdx = headers.indexOf(typeColName);
 		ClassMeta<?> beanType = eType;
@@ -316,6 +334,7 @@ public class CsvParserSession extends ReaderParserSession implements RecordReada
 		"java:S3740" // Raw Map required for generic map from ClassMeta
 	})
 	private Object readRowIntoMap(List<String> headers, List<String> row, ClassMeta<?> eType, Object outer) throws ParseException {
+		countPadding(headers, row);
 		Map m;
 		if (eType.canCreateNewInstance(outer))
 			m = (Map) eType.newInstance(outer);
@@ -364,7 +383,7 @@ public class CsvParserSession extends ReaderParserSession implements RecordReada
 			if (csvParsed != null)
 				return (T) csvParsed;
 			return convertToType(val, eType);
-		} catch (InvalidDataConversionException e) {
+		} catch (InvalidDataConversionException | NumberFormatException e) {
 			throw new ParseException(e, "Could not convert CSV cell value '%s' to type '%s'.", val, eType);
 		}
 	}
@@ -380,7 +399,10 @@ public class CsvParserSession extends ReaderParserSession implements RecordReada
 				var parts = val.split(";");
 				var b = new byte[parts.length];
 				for (var i = 0; i < parts.length; i++) {
-					b[i] = (byte) Integer.parseInt(parts[i].trim());
+					var v = Integer.parseInt(parts[i].trim());
+					if (v < Byte.MIN_VALUE || v > 255)
+						throw new NumberFormatException("Byte value out of range: " + v);
+					b[i] = (byte) v;
 				}
 				return b;
 			}
@@ -434,7 +456,12 @@ public class CsvParserSession extends ReaderParserSession implements RecordReada
 			if (et.is(char.class)) {
 				var a = new char[parts.length];
 				for (var i = 0; i < parts.length; i++)
-					a[i] = (char) Integer.parseInt(parts[i].trim());
+				{
+					var v = Integer.parseInt(parts[i].trim());
+					if (v < 0 || v > Character.MAX_VALUE)
+						throw new NumberFormatException("Char value out of range: " + v);
+					a[i] = (char) v;
+				}
 				return a;
 			}
 		}

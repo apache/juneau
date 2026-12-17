@@ -40,14 +40,14 @@ files:
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlTag.java: f7c1b2db187f4a60a5294a08824c1f01f9d791b8
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/oapi/OpenApiParserSession.java: 28a3533ef347bd831cfbfbc97b030785588556aa
   src/main/java/org/apache/juneau/bean/ResultSetList.java:
-    blob: 4338fbfe4c43a0d653b29837838d710f41350784
+    blob: 9539a81e1ebaecf9a3e38c6124e914908a975498
     tier: 2
     tier-source: rules
-    status: needs-review
+    status: reviewed-safe
     rubric: 3
     rules: 1
     reviewed: "2026-12-17"
     reviewed-tier: 2
     reviewer: opus
-    note: ""
+    note: Copies a result set into maps within caller-given row limits and returns no driver error text.
     depends-on: {}

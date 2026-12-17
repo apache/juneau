@@ -96,12 +96,9 @@ class FileUtils_Test extends TestBase {
 
 	@Test
 	void a006_createTempFile_noExtension() {
-		// When there's no dot, split("\\.") returns array with one element
-		// This will cause ArrayIndexOutOfBoundsException when accessing parts[1]
-		// Note: This tests the current behavior, which may be a bug in the implementation
-		assertThrows(ArrayIndexOutOfBoundsException.class, () -> {
-			FileUtils.createTempFile("test");
-		});
+		// A name without an extension is accepted and produces a temp file.
+		var f = assertDoesNotThrow(() -> FileUtils.createTempFile("test"));
+		f.delete();
 	}
 
 	//====================================================================================================
@@ -578,5 +575,37 @@ class FileUtils_Test extends TestBase {
 		assertFalse(FileUtils.isSafeRelativePath("a/.."));
 		assertFalse(FileUtils.isSafeRelativePath("a\\b"));
 		assertFalse(FileUtils.isSafeRelativePath("a\0b"));
+	}
+
+	@Test
+	void z01_createTempFile_nameShapes() throws IOException {
+		var noExt = FileUtils.createTempFile("abcdef");
+		var shortName = FileUtils.createTempFile("a.txt");
+		var multi = FileUtils.createTempFile("my.data.csv");
+		try {
+			assertTrue(noExt.exists());
+			assertTrue(shortName.getName().endsWith(".txt"));
+			assertTrue(multi.getName().startsWith("my.data"));
+			assertTrue(multi.getName().endsWith(".csv"));
+		} finally {
+			noExt.delete();
+			shortName.delete();
+			multi.delete();
+		}
+	}
+
+	@Test
+	void z02_deleteFile_doesNotFollowDirectoryLinks() throws IOException {
+		var outside = Files.createDirectory(tempDir.resolve("outside"));
+		var kept = Files.writeString(outside.resolve("kept.txt"), "x");
+		var tree = Files.createDirectory(tempDir.resolve("tree"));
+		try {
+			Files.createSymbolicLink(tree.resolve("link"), outside);
+		} catch (UnsupportedOperationException | IOException e) {
+			return; // Links not supported on this platform.
+		}
+		assertTrue(FileUtils.deleteFile(tree.toFile()));
+		assertFalse(Files.exists(tree));
+		assertTrue(Files.exists(kept));
 	}
 }

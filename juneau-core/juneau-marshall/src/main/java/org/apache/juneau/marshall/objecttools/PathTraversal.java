@@ -122,17 +122,6 @@ import org.apache.juneau.marshall.parser.*;
  * 	);
  * 	<jv>johnSmith</jv>.put(<js>"additionalInfo/medicalInfo"</js>, <jv>medicalInfo</jv>);
  * </p>
- *
- * <p>
- * In the special case of collections/arrays of maps/beans, a special XPath-like selector notation can be used in lieu
- * of index numbers on GET requests to return a map/bean with a specified attribute value.
- * <br>The syntax is {@code @attr=val}, where attr is the attribute name on the child map, and val is the matching value.
- *
- * <h2 class='section'>Example:</h2>
- * <p class='bjava'>
- * 	<jc>// Get map/bean with name attribute value of 'foo' from a list of items</jc>
- * 	Map <jv>map</jv> = <jv>pathTraversal</jv>.getMap(<js>"/items/@name=foo"</js>);
- * </p>
  */
 @SuppressWarnings({
 	"java:S1452", // getList and getMap return List<?>/Map<?,?> because the element types are unknown until the caller converts them
@@ -796,12 +785,22 @@ public class PathTraversal {
 			var o = n.o;
 			if (cm.isMap())
 				return ((Map)o).put(childKey, convert(val, cm.getValueType()));
-			if (cm.isCollection() && o instanceof List o2)
-				return o2.set(parseInt(childKey), convert(val, cm.getElementType()));
+			if (cm.isCollection() && o instanceof List o2) {
+				var index = parseInt(childKey);
+				if (index >= o2.size())
+					throw new PathTraversalException(HTTP_NOT_FOUND, "Node at URL '%s' not found.", url);
+				return o2.set(index, convert(val, cm.getElementType()));
+			}
 			if (cm.isCollection())
 				throw new PathTraversalException(HTTP_BAD_REQUEST, "Cannot PUT to indexed position in non-List collection '%s'", url);
 			if (cm.isArray()) {
 				o = setArrayEntry(n.o, parseInt(childKey), val, cm.getElementType());
+				if (n.parent == null) {
+					if (rootLocked)
+						throw new PathTraversalException(HTTP_FORBIDDEN, "Cannot overwrite root object");
+					root = new JsonNode(null, null, o, cm);
+					return url;
+				}
 				var pct = n.parent.cm;
 				var po = n.parent.o;
 				if (pct.isMap()) {
@@ -884,8 +883,12 @@ public class PathTraversal {
 			var o = n.o;
 			if (cm.isMap())
 				return ((Map)o).remove(childKey);
-			if (cm.isCollection() && o instanceof List o2)
-				return o2.remove(parseInt(childKey));
+			if (cm.isCollection() && o instanceof List o2) {
+				var index = parseInt(childKey);
+				if (index >= o2.size())
+					throw new PathTraversalException(HTTP_NOT_FOUND, "Node at URL '%s' not found.", url);
+				return o2.remove(index);
+			}
 			if (cm.isCollection())
 				throw new PathTraversalException(HTTP_BAD_REQUEST, "Cannot DELETE indexed position in non-List collection '%s'", url);
 			if (cm.isArray()) {
@@ -894,6 +897,12 @@ public class PathTraversal {
 					throw new PathTraversalException(HTTP_NOT_FOUND, "Node at URL '%s' not found.", url);
 				var old = ((Object[])o)[index];
 				var o2 = removeArrayEntry(o, index);
+				if (n.parent == null) {
+					if (rootLocked)
+						throw new PathTraversalException(HTTP_FORBIDDEN, "Cannot overwrite root object");
+					root = new JsonNode(null, null, o2, cm);
+					return old;
+				}
 				var pct = n.parent.cm;
 				var po = n.parent.o;
 				if (pct.isMap()) {
@@ -905,11 +914,11 @@ public class PathTraversal {
 					m.put(n.keyName, o2);
 					return old;
 				}
-				throw new PathTraversalException(HTTP_BAD_REQUEST, "Cannot perform POST on '%s' with this parent node", url);
+				throw new PathTraversalException(HTTP_BAD_REQUEST, "Cannot perform DELETE on '%s' with this parent node", url);
 			}
 			if (cm.isBean())
 				return session.toBeanMap(o).put(childKey, null);
-			throw new PathTraversalException(HTTP_BAD_REQUEST, "Cannot perform PUT on '%s' whose parent does not support it", url);
+			throw new PathTraversalException(HTTP_BAD_REQUEST, "Cannot perform DELETE on '%s' whose parent does not support it", url);
 		}
 
 		return null;	// Never gets here.

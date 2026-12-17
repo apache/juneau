@@ -4233,7 +4233,7 @@ public class MarshallingContext extends Context implements ConversionFinder, Bea
 		});
 		objectSwaps = u(objectSwapsList);
 		converter = new ConfigurableConverter(classNameGuard, this);
-		basicConverter = classNameGuard == null ? BasicConverter.INSTANCE : new BasicConverter(classNameGuard);
+		basicConverter = new BasicConverter(classNameGuard == null ? ClassFormat::isDefaultClassNameAllowed : classNameGuard);
 
 		cmCache = Cache.<Class,ClassMeta>create().supplier(type -> new ClassMeta<>(type, this)).build();
 		cmString = cmCache.get(String.class);
@@ -4389,9 +4389,10 @@ public class MarshallingContext extends Context implements ConversionFinder, Bea
 	 *
 	 * <p>
 	 * Performs the same conversions as {@link BasicConverter#INSTANCE}, with the
-	 * {@link Builder#classNameGuard(Predicate) class-name guard} of this context applied.
+	 * {@link Builder#classNameGuard(Predicate) class-name guard} of this context applied
+	 * (the built-in default guard when none is set).
 	 *
-	 * @return The converter.  {@link BasicConverter#INSTANCE} if no class-name guard is set.
+	 * @return The converter.
 	 */
 	public final BasicConverter getBasicConverter() { return basicConverter; }
 

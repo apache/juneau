@@ -80,6 +80,7 @@ class SamlAssertionValidator_Rejections_Test extends TestBase {
 		var v = base(cred()).build();
 		var ex = assertThrows(AuthenticationException.class, () -> v.validate(xml));
 		assertTrue(ex.getMessage().contains("not Success"), ex.getMessage());
+		assertFalse(ex.getMessage().contains("Responder"), ex.getMessage());
 		assertTrue(challenge(ex).contains("invalid_response"));
 	}
 
@@ -115,6 +116,7 @@ class SamlAssertionValidator_Rejections_Test extends TestBase {
 		var v = base(cred).build();
 		var ex = assertThrows(AuthenticationException.class, () -> v.validate(xml));
 		assertTrue(ex.getMessage().contains("digest algorithm not allowlisted"), ex.getMessage());
+		assertFalse(ex.getMessage().contains("sha1"), ex.getMessage());
 		assertTrue(challenge(ex).contains("signature_algorithm_rejected"));
 	}
 

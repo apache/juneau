@@ -213,6 +213,7 @@ public class IniParserSession extends ReaderParserSession implements RecordReada
 			}
 		}
 		// Process nested sections
+		var populatedChildren = new HashSet<String>();
 		for (var entry : sections.entrySet()) {
 			var sectionName = entry.getKey();
 			var sub = entry.getValue();
@@ -232,6 +233,9 @@ public class IniParserSession extends ReaderParserSession implements RecordReada
 			var cMeta = (ClassMeta<?>) pMeta.getBeanInfo();
 			var childPath = sectionPath.isEmpty() ? childName : sectionPath + SECTION_PATH_DELIMITER + childName;
 			if (cMeta.isBean()) {
+				// Each nested bean is populated once per level, regardless of how many sections share its prefix.
+				if (! populatedChildren.add(childName))
+					continue;
 				var child = toBeanMap(cMeta.newInstance(getOuter()));
 				populateBean(child, sections, childPath);
 				bm.put(childName, checkRequired(child).getBean());

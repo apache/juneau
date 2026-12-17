@@ -1672,4 +1672,23 @@ class BasicBeanStore_Test extends TestBase {
 		var ex = assertThrows(BeanCreationException.class, () -> store.registerConfiguration(Z06_UnresolvableConfig.class));
 		assertTrue(ex.getMessage().contains("Failed to register @Bean method"), ex.getMessage());
 	}
+
+	@Test
+	void z07_sharedInstance_rejectsMutators() {
+		var shared = BasicBeanStore.INSTANCE;
+		assertThrows(UnsupportedOperationException.class, () -> shared.addBean(String.class, "x"));
+		assertThrows(UnsupportedOperationException.class, () -> shared.addSupplier(String.class, () -> "x"));
+		assertThrows(UnsupportedOperationException.class, () -> shared.add(String.class, "x"));
+		assertThrows(UnsupportedOperationException.class, shared::clear);
+		assertTrue(shared.getBean(BeanStore.class).isPresent());
+	}
+
+	@Test
+	void z08_resolvedBeansWithoutCallbacks_closeCleanly() {
+		var store = new BasicBeanStore();
+		store.addSupplier(Object.class, Object::new);
+		for (var i = 0; i < 100; i++)
+			assertTrue(store.getBean(Object.class).isPresent());
+		assertDoesNotThrow(store::close);
+	}
 }

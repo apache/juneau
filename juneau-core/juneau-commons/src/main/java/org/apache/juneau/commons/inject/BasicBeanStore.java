@@ -81,12 +81,80 @@ public class BasicBeanStore implements WritableBeanStore {
 	 * downstream parameter resolution.
 	 *
 	 * <p>
-	 * <b>Treat this instance as read-only.</b>  It's typed as the concrete class so it can be passed
-	 * to APIs that take {@link WritableBeanStore} or {@code BasicBeanStore}, but callers should not
-	 * call any mutating methods on it &mdash; doing so would leak state between unrelated callers.
+	 * <b>This instance is read-only.</b>  It's typed as the concrete class so it can be passed
+	 * to APIs that take {@link WritableBeanStore} or {@code BasicBeanStore}, but every mutating method
+	 * throws {@link UnsupportedOperationException} so state cannot leak between unrelated callers.
 	 * Code that legitimately needs to add beans should construct its own {@code new BasicBeanStore()}.
 	 */
-	public static final BasicBeanStore INSTANCE = new BasicBeanStore();
+	public static final BasicBeanStore INSTANCE = new ReadOnlyBeanStore();
+
+	/** Shared empty store whose mutators are rejected once construction completes. */
+	private static final class ReadOnlyBeanStore extends BasicBeanStore {
+		private volatile boolean ready;
+
+		ReadOnlyBeanStore() {
+			ready = true;
+		}
+
+		private void check() {
+			if (ready)
+				throw new UnsupportedOperationException("This bean store is read-only.");
+		}
+
+		@Override
+		public <T> BasicBeanStore addSupplier(Class<T> beanType, Supplier<T> bean, String name) {
+			check();
+			return super.addSupplier(beanType, bean, name);
+		}
+
+		@Override
+		public <T> BasicBeanStore addBean(Class<T> beanType, T bean, String name) {
+			check();
+			return super.addBean(beanType, bean, name);
+		}
+
+		@Override
+		public <T> BasicBeanStore addDefaultSupplier(Class<T> beanType, Supplier<T> supplier, String name) {
+			check();
+			return super.addDefaultSupplier(beanType, supplier, name);
+		}
+
+		@Override
+		public BasicBeanStore promoteDefaultsToLocalSuppliers() {
+			check();
+			return super.promoteDefaultsToLocalSuppliers();
+		}
+
+		@Override
+		public Snapshot pushOverlay(BeanStore overlay) {
+			check();
+			return super.pushOverlay(overlay);
+		}
+
+		@Override
+		public void popOverlay(Snapshot snapshot) {
+			check();
+			super.popOverlay(snapshot);
+		}
+
+		@Override
+		public BasicBeanStore clear() {
+			check();
+			return super.clear();
+		}
+
+		@Override
+		public <T> WritableBeanStore addBeanType(Class<T> beanType, Class<? extends T> implType) {
+			check();
+			return super.addBeanType(beanType, implType);
+		}
+
+		@Override
+		public WritableBeanStore registerConfiguration(Class<?> configType) {
+			check();
+			return super.registerConfiguration(configType);
+		}
+	}
 
 	private final ConcurrentHashMap<Class<?>,ConcurrentHashMap<String,Supplier<?>>> entries;
 	private final BeanStore parent;
@@ -839,9 +907,7 @@ public class BasicBeanStore implements WritableBeanStore {
 		Collections.reverse(beans);
 		for (var bean : beans) {
 			for (var method : ClassInfo.of(bean).getAllMethods()) {
-				if (!method.getReturnType().is(void.class) || method.getParameterCount() != 0 || method.isAbstract() || method.isStatic())
-					continue;
-				if (method.getAnnotations().stream().noneMatch(JsrSupport::isPreDestroyAnnotation))
+				if (! isPreDestroyCandidate(method))
 					continue;
 				try {
 					method.invoke(bean);
@@ -998,9 +1064,28 @@ public class BasicBeanStore implements WritableBeanStore {
 		putEntryMeta(beanType, key, meta);
 	}
 
+	private static final ClassValue<Boolean> HAS_PRE_DESTROY = new ClassValue<>() {
+		@Override
+		protected Boolean computeValue(Class<?> type) {
+			for (var method : ClassInfo.of(type).getAllMethods())
+				if (isPreDestroyCandidate(method))
+					return true;
+			return false;
+		}
+	};
+
+	private static boolean isPreDestroyCandidate(MethodInfo method) {
+		if (!method.getReturnType().is(void.class) || method.getParameterCount() != 0 || method.isAbstract() || method.isStatic())
+			return false;
+		return method.getAnnotations().stream().anyMatch(JsrSupport::isPreDestroyAnnotation);
+	}
+
 	private <T> T trackResolved(T bean) {
 		if (bean == null)
 			return null;
+		// Only beans with a pre-destroy callback need to be remembered for close().
+		if (! HAS_PRE_DESTROY.get(bean.getClass()))
+			return bean;
 		var t = tracking.get();
 		if (t == null) {
 			synchronized (this) {

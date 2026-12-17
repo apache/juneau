@@ -358,11 +358,19 @@ public class JsonParserSession extends ReaderParserSession implements TokenReada
 				} else if (state == S3) {  // NOSONAR - State check necessary for state machine
 					if (c == ':')
 						state = S4;
+					else if (c != -1 && isCommentOrWhitespace(c))
+						skipCommentsAndSpace(r.unread());
+					else if (c != -1)
+						throw new ParseException(this, "Could not find ':' following attribute name on JSON object.");
 				} else if (state == S4) {
 					if (isCommentOrWhitespace(c)) {
 						skipCommentsAndSpace(r.unread());
 					} else {
-					if (! currAttr.equals(getBeanTypePropertyName((ClassMeta<?>) m.getBeanInfo()))) {
+					if (currAttr.equals(getBeanTypePropertyName((ClassMeta<?>) m.getBeanInfo()))) {
+						// Consume the whole type-property value so its content cannot be mistaken for structure.
+						unmark();
+						readAnything(object(), r.unread(), m.getBean(false), null);
+					} else {
 						var pMeta = m.getPropertyMeta(currAttr);
 						setCurrentProperty(pMeta);
 						if (pMeta == null) {
@@ -636,11 +644,9 @@ public class JsonParserSession extends ReaderParserSession implements TokenReada
 					case '"': r.replace('"'); break;
 					case 'u': {
 						String n = r.read(4);
-						try {
-							r.replace(Integer.parseInt(n, 16), 6);
-						} catch (@SuppressWarnings("unused") NumberFormatException e) {
+						if (n == null || n.length() != 4 || ! n.chars().allMatch(ch -> Character.digit(ch, 16) >= 0 && ch < 128))
 							throw new ParseException(this, "Invalid Unicode escape sequence in string.");
-						}
+						r.replace(Integer.parseInt(n, 16), 6);
 						break;
 					}
 					default:

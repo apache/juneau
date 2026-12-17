@@ -348,7 +348,7 @@ files:
       juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
       src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
   src/main/java/org/apache/juneau/rest/server/RestContext.java:
-    blob: ee572ec307e9cc807309022a962c8ad9262f92e1
+    blob: b978f13011baa7b5536b4dca26b16e5e8b97899d
     tier: 3
     tier-source: rules
     status: needs-review
@@ -364,10 +364,10 @@ files:
       juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/svl/ExprSegment.java: 5c5cb90636e2e4c10d64070adb18cc7f03564a03
       juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/svl/VarTemplateCompiler.java: 55983fa94eb16201d321f57c9d0d156df5c1df65
       juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: 7c26165aea538db70706c7ef35d5099f979077f4
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/cp/BasicFileFinder.java: 1f9887df0ae3b58bc1e3fca1a6e77e63a23022b5
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/cp/FileFinder.java: efd1a79a717885c1349da363294707f6253d4e0f
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/cp/BasicFileFinder.java: 55d0a4f8056a5bfb4a91f74d97adc1e8e21826bd
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/cp/FileFinder.java: ab70ec139d7ac335cacd07ae15cad7bdfd9cf327
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlDocSerializerSession.java: df3382ca8bb8ae2980790c11504d61383686a01b
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlParserSession.java: 8d570291a033f79b96298fd2ddb9b583a4e8330f
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlSchemaDocSerializerSession.java: f13ebddbc690c6f3389106589865303df9f33b30
@@ -378,7 +378,7 @@ files:
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/BaseHttpPartParserSession.java: e40791903665c8ebb1b1da5ced343d55582fbef4
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/HttpPartParserSession.java: 989221346154250acd5ffa05b8e121f847777dfc
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/SimplePartParserSession.java: b6c97dc485317c580bec7b174453a71e9a9a6938
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/oapi/OpenApiParserSession.java: 28a3533ef347bd831cfbfbc97b030785588556aa
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/oapi/OpenApiParserSession.java: d7c6bbccb7e259224099b6a424b3adedb30c0fc1
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/InputStreamParserSession.java: 617642a5eb387fad157cd0c9c1a256d715dac404
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/ParserSession.java: b440bcec662b1b77568132845fafb8beeebc0ca1
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/ReaderParser.java: 3cf5c9e2dc29951578e02c9ca511677bb2515f14
@@ -388,7 +388,7 @@ files:
       src/main/java/org/apache/juneau/rest/server/auth/AuthFilterChain.java: 13e4719100853705b17d3d1544f9f6f3be5137c5
       src/main/java/org/apache/juneau/rest/server/auth/BearerTokenAuthFilter.java: 110ded1766ad83cd58580bf3e7a3a6ed9833c06f
       src/main/java/org/apache/juneau/rest/server/filter/CsrfBoundary.java: 91ab902e6a06957494326ba16a41f262fcdced4c
-      src/main/java/org/apache/juneau/rest/server/filter/CsrfTokens.java: 62f586ccc5c44ac993ee1b022ea6c4e1c1961a1f
+      src/main/java/org/apache/juneau/rest/server/filter/CsrfTokens.java: e12412f7b869244c90ac619baf5a776cb03455f4
       src/main/java/org/apache/juneau/rest/server/processor/LegacyHttpResponseAdapter.java: 5793c0bded16dd5dcdaaa8b0941727ad46c814f1
       src/main/java/org/apache/juneau/rest/server/processor/MdcAsyncListener.java: 09dbb7d46ed868cf63da7f240f4accd2f8d74aa2
       src/main/java/org/apache/juneau/rest/server/staticfile/BasicStaticFiles.java: 47b662747c58de8d2a65f6d651440a3fba2e08a0
@@ -2536,16 +2536,16 @@ files:
       src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
       src/main/java/org/apache/juneau/rest/server/filter/CsrfTokens.java: 62f586ccc5c44ac993ee1b022ea6c4e1c1961a1f
   src/main/java/org/apache/juneau/rest/server/filter/CsrfTokens.java:
-    blob: 62f586ccc5c44ac993ee1b022ea6c4e1c1961a1f
+    blob: e12412f7b869244c90ac619baf5a776cb03455f4
     tier: 3
     tier-source: rules
-    status: needs-review
+    status: reviewed-safe
     rubric: 3
     rules: 1
     reviewed: "2026-12-17"
     reviewed-tier: 3
     reviewer: opus
-    note: ""
+    note: "Tokens are keyed HMACs masked per embed, shape-checked before use and compared in constant time."
     depends-on: {}
   src/main/java/org/apache/juneau/rest/server/filter/ForwardedOrigin.java:
     blob: dc63641b8b017f2eb197a5acf467d03e45ef5c4a
@@ -2944,7 +2944,7 @@ files:
       juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/svl/VarTemplateCompiler.java: 55983fa94eb16201d321f57c9d0d156df5c1df65
       src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
   src/main/java/org/apache/juneau/rest/server/httppart/RequestContent.java:
-    blob: 5c9650bab0b2fe82d3063b1a47687f6c845428ae
+    blob: e9028af1968bd22d3916f9b28c2a1d6f8f9b993e
     tier: 1
     tier-source: rules
     status: reviewed-safe
@@ -2953,9 +2953,9 @@ files:
     reviewed: "2026-12-17"
     reviewed-tier: 1
     reviewer: haiku
-    note: Reads and parses HTTP request content with bounded input sizes and validated media types.
+    note: Request content wrapper uses BoundedServletInputStream with maxInput ceiling and proper encoding handling.
     depends-on:
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: 7c26165aea538db70706c7ef35d5099f979077f4
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/BaseHttpPartParserSession.java: e40791903665c8ebb1b1da5ced343d55582fbef4
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/HttpPartParserSession.java: 989221346154250acd5ffa05b8e121f847777dfc
@@ -2964,7 +2964,7 @@ files:
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/ParserSession.java: b440bcec662b1b77568132845fafb8beeebc0ca1
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/ReaderParser.java: 3cf5c9e2dc29951578e02c9ca511677bb2515f14
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/ReaderParserSession.java: ea26c63e6e9420746ee17c9d48df924352a5067d
-      src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+      src/main/java/org/apache/juneau/rest/server/RestContext.java: b978f13011baa7b5536b4dca26b16e5e8b97899d
   src/main/java/org/apache/juneau/rest/server/httppart/RequestFormParam.java:
     blob: 15460e3c01950af877d8eaa4590cbd0884eb8e2c
     tier: 1
@@ -3793,13 +3793,13 @@ files:
     blob: 09dbb7d46ed868cf63da7f240f4accd2f8d74aa2
     tier: 3
     tier-source: rules
-    status: needs-review
+    status: reviewed-safe
     rubric: 3
     rules: 1
     reviewed: "2026-12-17"
     reviewed-tier: 3
     reviewer: opus
-    note: ""
+    note: "Context is installed for the callback only and the completion thread's prior state is restored or cleared in a finally block."
     depends-on: {}
   src/main/java/org/apache/juneau/rest/server/processor/PlainTextPojoProcessor.java:
     blob: 134ad058dae8713ffc317b4a942afb8ca69a2eee

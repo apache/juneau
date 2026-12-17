@@ -23,6 +23,7 @@ import java.io.*;
 import java.nio.file.*;
 import java.util.*;
 import java.util.regex.*;
+import java.util.stream.*;
 
 import org.apache.juneau.commons.inject.*;
 import org.apache.juneau.commons.io.*;
@@ -105,6 +106,8 @@ public interface FileFinder {
 		Pattern[] include;
 		Pattern[] exclude;
 
+		private static final Pattern BASELINE_EXCLUDE = Pattern.compile("(?i).*\\.(class|properties|jks|p12|pfx|pem|key)");
+
 		/**
 		 * Constructor.
 		 *
@@ -116,7 +119,7 @@ public interface FileFinder {
 			cachingLimit = -1;
 			maxCachedLocales = 32;
 			include = a(Pattern.compile(".*"));
-			exclude = a(Pattern.compile("(?i).*\\.(class|properties)"));
+			exclude = a(BASELINE_EXCLUDE);
 		}
 
 		/**
@@ -192,12 +195,13 @@ public interface FileFinder {
 		 *
 		 * @param patterns
 		 * 	The regular expression exclude patterns.
-		 * 	<br>If none are specified, no files will be excluded.
-		 * 	<br>The default excludes <c>.class</c> and <c>.properties</c> files; passing a value replaces that default.
+		 * 	<br>If none are specified, only the baseline exclusions apply.
+		 * 	<br>The baseline (<c>.class</c>, <c>.properties</c>, <c>.jks</c>, <c>.p12</c>, <c>.pfx</c>, <c>.pem</c> and <c>.key</c> files) is
+		 * 	always excluded in addition to the specified patterns.
 		 * @return This object.
 		 */
 		public Builder exclude(String...patterns) {
-			this.exclude = l(patterns).stream().map(Pattern::compile).toArray(Pattern[]::new);
+			this.exclude = Stream.concat(l(patterns).stream().map(Pattern::compile), Stream.of(BASELINE_EXCLUDE)).toArray(Pattern[]::new);
 			return this;
 		}
 

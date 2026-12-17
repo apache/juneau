@@ -144,4 +144,10 @@ class Input_Test extends TestBase {
 		var y = input().readonly(false);
 		assertString("<input/>", y);
 	}
+
+	@Test void a05_formactionSchemes() {
+		assertString("<input formaction='https://example.com/a'/>", input().formaction("https://example.com/a"));
+		assertString("<input formaction='a/b'/>", input().formaction("a/b"));
+		assertString("<input/>", input().formaction("custom:abc"));
+	}
 }

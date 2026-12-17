@@ -1380,7 +1380,7 @@ files:
     status: needs-review
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-17"
     reviewed-tier: 3
     reviewer: opus
     note: ""
@@ -2057,7 +2057,7 @@ files:
     status: needs-review
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-17"
     reviewed-tier: 3
     reviewer: opus
     note: ""
@@ -3755,13 +3755,13 @@ files:
     blob: 53e31b43b797bfd42d0689812cadc1c30ca961c1
     tier: 3
     tier-source: rules
-    status: needs-review
+    status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-17"
     reviewed-tier: 3
     reviewer: opus
-    note: ""
+    note: "Walks an expression tree with allowlisted operator functions, blocked reflective names and types, a depth limit and a shared iteration budget."
     depends-on:
       src/main/java/org/apache/juneau/commons/svl/VarTemplateCompiler.java: 55983fa94eb16201d321f57c9d0d156df5c1df65
   src/main/java/org/apache/juneau/commons/svl/ExprException.java:
@@ -3792,13 +3792,13 @@ files:
     blob: 5c5cb90636e2e4c10d64070adb18cc7f03564a03
     tier: 3
     tier-source: rules
-    status: needs-review
+    status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-17"
     reviewed-tier: 3
     reviewer: opus
-    note: ""
+    note: Renders a parsed expression per call with a fresh context and applies the supplied encoder to formatted scalar results.
     depends-on:
       src/main/java/org/apache/juneau/commons/svl/ExprEvaluator.java: 53e31b43b797bfd42d0689812cadc1c30ca961c1
       src/main/java/org/apache/juneau/commons/svl/VarTemplateCompiler.java: 55983fa94eb16201d321f57c9d0d156df5c1df65
@@ -4649,7 +4649,7 @@ files:
     status: needs-review
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-17"
     reviewed-tier: 3
     reviewer: opus
     note: ""

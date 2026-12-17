@@ -25,6 +25,7 @@ import java.security.*;
 import java.text.*;
 import java.time.*;
 import java.util.*;
+import java.util.logging.*;
 
 import org.apache.juneau.commons.inject.*;
 import org.apache.juneau.commons.utils.*;
@@ -108,6 +109,8 @@ import com.nimbusds.jwt.proc.*;
 	"java:S1192" // Duplicate string literals are JWT claim names and algorithm identifiers; intentional
 })
 public class JwtTokenValidator implements TokenValidator {
+
+	private static final Logger LOG = Logger.getLogger(JwtTokenValidator.class.getName());
 
 	/** Maximum clock-skew tolerance the builder will accept. */
 	private static final Duration MAX_CLOCK_SKEW = Duration.ofSeconds(300);
@@ -491,9 +494,11 @@ public class JwtTokenValidator implements TokenValidator {
 		if (alg == null || eq(Algorithm.NONE, alg))
 			throw new AuthenticationException("JWT alg \"none\" is not permitted")
 				.wwwAuthenticate("Bearer error=\"invalid_token\", error_description=\"alg=none rejected\"");
-		if (! algorithms.contains(alg))
-			throw new AuthenticationException("JWT algorithm not allowlisted: " + alg)
+		if (! algorithms.contains(alg)) {
+			LOG.fine(() -> "JWT algorithm not allowlisted: " + loggable(alg.getName()));
+			throw new AuthenticationException("JWT algorithm not allowlisted")
 				.wwwAuthenticate("Bearer error=\"invalid_token\", error_description=\"algorithm not allowed\"");
+		}
 
 		// Verify signature.
 		var processor = new DefaultJWTProcessor<SecurityContext>();
@@ -569,6 +574,13 @@ public class JwtTokenValidator implements TokenValidator {
 			throw reject("token is not an access token");
 		if (claims.getClaim("nonce") != null || claims.getClaim("at_hash") != null || claims.getClaim("events") != null)
 			throw reject("token carries ID-token or logout-token claims");
+	}
+
+	private static String loggable(String value) {
+		if (value == null)
+			return null;
+		var v = value.length() > 64 ? value.substring(0, 64) + "..." : value;
+		return v.replaceAll("[^\\x20-\\x7E]", "?");
 	}
 
 	private static AuthenticationException reject(String reason) {

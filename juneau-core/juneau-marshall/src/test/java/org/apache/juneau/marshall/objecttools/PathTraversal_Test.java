@@ -1083,7 +1083,7 @@ class PathTraversal_Test extends TestBase {
 	@Test void j09_delete_unsupportedLeafTypeThrows() {
 		// DELETE on a leaf node whose parent type isn't map/list/array/bean
 		var model = PathTraversal.create(Json5Map.ofString("{name:'foo'}"));
-		assertThrowsWithMessage(PathTraversalException.class, "Cannot perform PUT on", ()->model.delete("name/x"));
+		assertThrowsWithMessage(PathTraversalException.class, "Cannot perform DELETE on", ()->model.delete("name/x"));
 	}
 
 	@Test void j10_delete_fromArray_parentNotMapOrBean_throws() {
@@ -1091,7 +1091,7 @@ class PathTraversal_Test extends TestBase {
 		var root = new Json5List();
 		root.add(new String[]{"a","b"});
 		var model = PathTraversal.create(root);
-		assertThrowsWithMessage(PathTraversalException.class, "Cannot perform POST on '0/1' with this parent node", ()->model.delete("0/1"));
+		assertThrowsWithMessage(PathTraversalException.class, "Cannot perform DELETE on '0/1' with this parent node", ()->model.delete("0/1"));
 	}
 
 	@Test void j11_delete_parentMissing_404() {
@@ -1268,5 +1268,22 @@ class PathTraversal_Test extends TestBase {
 		var m = PathTraversal.create(Json5Map.of("a", "text"));
 		var e = assertThrows(PathTraversalException.class, () -> m.put("a/b", "x"));
 		assertFalse(e.getMessage().contains("java."), e.getMessage());
+	}
+
+	@Test void z01_rootArray_putAndDeleteSingleSegment() {
+		var model = new PathTraversal(new String[]{"a", "b", "c"});
+		model.put("1", "x");
+		assertEquals("x", model.get("1"));
+		model.delete("0");
+		assertEquals("x", model.get("0"));
+		assertEquals("c", model.get("1"));
+	}
+
+	@Test void z02_listIndexOutOfRange_reportedAsNotFound() {
+		var model = new PathTraversal(new ArrayList<>(List.of("a", "b")));
+		var e1 = assertThrows(PathTraversalException.class, () -> model.put("5", "x"));
+		assertEquals(404, e1.getStatus());
+		var e2 = assertThrows(PathTraversalException.class, () -> model.delete("5"));
+		assertEquals(404, e2.getStatus());
 	}
 }

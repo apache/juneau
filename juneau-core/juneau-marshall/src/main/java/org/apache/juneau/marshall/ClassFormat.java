@@ -89,7 +89,7 @@ import java.util.function.*;
  * <p>
  * Parsed names are resolved without running static initializers.  When no guard is configured, a built-in default guard
  * ({@link #isDefaultClassNameAllowed(String)}) declines names in platform-internal, reflection, scripting and process-control
- * packages.  Names longer than {@link #MAX_NAME_LENGTH} characters, array names with more than {@link #MAX_ARRAY_DIMENSIONS}
+ * packages, and class-loader and module types.  Names longer than {@link #MAX_NAME_LENGTH} characters, array names with more than {@link #MAX_ARRAY_DIMENSIONS}
  * dimensions, and nested-type names that would need more than {@link #MAX_NESTED_ATTEMPTS} retries are treated as unresolvable.
  * To restrict which types may be resolved further, set
  * {@link MarshallingContext.Builder#classNameGuard(Predicate)} on the serializer or parser; the parse path then vets
@@ -167,12 +167,15 @@ public enum ClassFormat {
 
 	private static final String[] DEFAULT_DENIED_PREFIXES = {
 		"java.lang.reflect.", "java.lang.invoke.", "java.lang.instrument.", "java.lang.management.",
-		"javax.script.", "javax.management.", "sun.", "jdk.internal.", "com.sun.", "jdk.nashorn."
+		"javax.script.", "javax.management.", "sun.", "jdk.internal.", "com.sun.", "jdk.nashorn.",
+		"java.rmi.", "javax.rmi.", "javax.naming.", "java.beans."
 	};
 
 	private static final String[] DEFAULT_DENIED_NAMES = {
 		"java.lang.Runtime", "java.lang.ProcessBuilder", "java.lang.Process", "java.lang.ClassLoader",
-		"java.lang.System", "java.lang.Thread", "java.lang.ThreadGroup", "java.net.URLClassLoader"
+		"java.lang.System", "java.lang.Thread", "java.lang.ThreadGroup", "java.net.URLClassLoader",
+		"java.lang.Module", "java.lang.ModuleLayer", "java.lang.SecurityManager", "java.lang.StackWalker",
+		"java.lang.ProcessHandle", "java.security.SecureClassLoader"
 	};
 
 	/**
@@ -311,7 +314,10 @@ public enum ClassFormat {
 		var cl = classLoader != null ? classLoader : Thread.currentThread().getContextClassLoader();
 		Predicate<String> guard = classNameGuard != null ? classNameGuard : ClassFormat::isDefaultClassNameAllowed;
 		try {
-			return resolveWithArraySuffix(s, cl, guard);
+			var result = resolveWithArraySuffix(s, cl, guard);
+			if (classNameGuard == null && isDefaultDeniedType(result))
+				throw new ClassNotFoundException("class not permitted");
+			return result;
 		} catch (ClassNotFoundException firstAttempt) {
 			throw iaex("Could not resolve class '%s' for format %s: %s", value, format, firstAttempt.getMessage());
 		}
@@ -398,6 +404,17 @@ public enum ClassFormat {
 			}
 		}
 		return null;
+	}
+
+	/**
+	 * Returns <jk>true</jk> if the resolved type (or array component type) is a class loader or module type,
+	 * regardless of the name it was resolved from.
+	 */
+	private static boolean isDefaultDeniedType(Class<?> type) {
+		var c = type;
+		while (c.isArray())
+			c = c.getComponentType();
+		return ClassLoader.class.isAssignableFrom(c) || Module.class.isAssignableFrom(c) || ModuleLayer.class.isAssignableFrom(c);
 	}
 
 	private static boolean isAllowed(Predicate<String> guard, String name) {

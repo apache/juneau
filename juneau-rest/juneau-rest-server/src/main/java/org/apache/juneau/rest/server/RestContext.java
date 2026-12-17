@@ -3979,6 +3979,7 @@ public class RestContext extends Context {
 			} finally {
 				errorSession.closeRequestIdScope();
 			}
+			return;
 		}
 
 		var s = sb.build();

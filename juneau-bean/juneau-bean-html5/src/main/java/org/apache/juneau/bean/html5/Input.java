@@ -279,7 +279,7 @@ public class Input extends HtmlElementVoid<Input> {
 	 * @return This object.
 	 */
 	public Input formaction(String value) {
-		attr("formaction", value);
+		attrNavUri("formaction", value);
 		return this;
 	}
 

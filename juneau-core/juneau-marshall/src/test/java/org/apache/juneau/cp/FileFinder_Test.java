@@ -708,4 +708,15 @@ public class FileFinder_Test extends TestBase {
 		assertNull(read(x, "files/test1/dir/e.txt"));
 		assertContains("[home:/files/test1/e.txt]", read(x, "files/test1/e.txt"));
 	}
+
+	@Test void f02_baselineExclusionsSurviveCustomExclude(@TempDir Path dir) throws Exception {
+		Files.writeString(dir.resolve("a.properties"), "k=v");
+		Files.writeString(dir.resolve("b.txt"), "hello");
+		var x = FileFinder.create().path(dir).exclude("(.*/)?nomatch").build();
+		assertNull(read(x, "a.properties"));
+		assertContains("hello", read(x, "b.txt"));
+		var y = FileFinder.create().path(dir).exclude().build();
+		assertNull(read(y, "a.properties"));
+		assertContains("hello", read(y, "b.txt"));
+	}
 }

@@ -256,6 +256,7 @@ class MarshalledConfigAnnotation_Test extends TestBase {
 	@Test void g04_classNameAllow_emptyLeavesNoGuard() {
 		var bc = ctxOf(B.class);
 		assertTrue(bc.isClassNameAllowed("java.lang.String"));
-		assertNull(bc.getBasicConverter().getClassNameGuard());
+		assertNotNull(bc.getBasicConverter().getClassNameGuard());
+		assertNull(bc.getClassNameGuard());
 	}
 }

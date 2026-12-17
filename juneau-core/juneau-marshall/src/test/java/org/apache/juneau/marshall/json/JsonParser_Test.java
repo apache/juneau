@@ -290,4 +290,24 @@ class JsonParser_Test extends TestBase {
 		assertTrue(x.getV().isEmpty());
 		assertInstanceOf(LinkedHashMap.class, x.getV());
 	}
+
+	public static class Z01_Bean {
+		public int x;
+	}
+
+	@Test void z01_typePropertyValue_isConsumedAsAWhole() throws Exception {
+		var b = p.read("{\"_type\":\"a,b}c\",\"x\":1}", Z01_Bean.class);
+		assertEquals(1, b.x);
+	}
+
+	@Test void z02_missingColonAfterBeanAttribute_rejected() {
+		assertThrows(ParseException.class, () -> p.read("{\"x\" junk 1}", Z01_Bean.class));
+		assertEquals(1, assertDoesNotThrow(() -> p.read("{\"x\" \n : 1}", Z01_Bean.class)).x);
+	}
+
+	@Test void z03_unicodeEscape_requiresFourHexDigits() throws Exception {
+		assertEquals("A", p.read("\"\\u0041\"", String.class));
+		assertThrows(ParseException.class, () -> p.read("\"\\u+041\"", String.class));
+		assertThrows(ParseException.class, () -> p.read("\"\\u-041\"", String.class));
+	}
 }

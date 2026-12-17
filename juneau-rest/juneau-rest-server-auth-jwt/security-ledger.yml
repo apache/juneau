@@ -32,7 +32,7 @@ files:
     note: "JWKS cache with TTL enforcement, cooldown gate on eager refresh, and deduplication"
     depends-on: {}
   src/main/java/org/apache/juneau/rest/server/auth/jwt/JwtTokenValidator.java:
-    blob: ac924837e47f933181a93e9fd1048e3a0e995916
+    blob: ff722d0148ae06f51ee6c2eb9dab41f99a6ab24a
     tier: 3
     tier-source: rules
     status: needs-review

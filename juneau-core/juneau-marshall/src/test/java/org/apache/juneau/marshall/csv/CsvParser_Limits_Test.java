@@ -113,4 +113,27 @@ class CsvParser_Limits_Test extends TestBase {
 		List<?> r = CsvParser.DEFAULT.read("name,tricks,_type\nx,3,Dog\n", List.class, Pet.class);
 		assertInstanceOf(Dog.class, r.get(0));
 	}
+
+	public static class ByteHolder {
+		public byte[] data;
+	}
+
+	@Test void c01_shortRows_paddingIsBounded() {
+		var header = String.join(",", Collections.nCopies(20_000, "h")) + "\n";
+		var rows = ",\n".repeat(100);
+		var p = CsvParser.create().build();
+		assertThrows(ParseException.class, () -> p.read(header + rows, List.class, Object.class));
+	}
+
+	@Test void c02_shortRows_smallPaddingStillParses() throws Exception {
+		var p = CsvParser.create().build();
+		var l = p.read("a,b,c\n1,2\n", List.class, Map.class);
+		assertEquals(1, ((List<?>)l).size());
+	}
+
+	@Test void c03_malformedNumericCell_reportsParseException() {
+		var p = CsvParser.create().byteArrayFormat(CsvByteArrayCellFormat.SEMICOLON_DELIMITED).build();
+		assertThrows(ParseException.class, () -> p.read("data\n1;x\n", List.class, ByteHolder.class));
+		assertThrows(ParseException.class, () -> p.read("data\n1;999\n", List.class, ByteHolder.class));
+	}
 }

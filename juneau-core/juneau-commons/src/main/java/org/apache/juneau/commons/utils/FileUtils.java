@@ -66,8 +66,9 @@ public class FileUtils {
 	 * Create a temporary file with the specified name.
 	 *
 	 * <p>
-	 * The name is broken into file name and suffix, and the parts are passed to
-	 * {@link File#createTempFile(String, String)}.
+	 * The name is broken into file name and extension (at the last dot), and the parts are passed to
+	 * {@link File#createTempFile(String, String)}.  A name without an extension uses the default suffix, and a short
+	 * file name is padded to the minimum prefix length.
 	 *
 	 * <p>
 	 * {@link File#deleteOnExit()} is called on the resulting file before being returned by this method.
@@ -80,8 +81,11 @@ public class FileUtils {
 		"java:S5443" // Controlled internal helper: uses JDK default temp dir, deleteOnExit; explicit POSIX perms aren't portable to Windows.
 	})
 	public static File createTempFile(String name) throws IOException {
-		var parts = name.split("\\.");
-		var f = File.createTempFile(parts[0], "." + parts[1]);
+		var base = getBaseName(name);
+		var ext = getFileExtension(name);
+		// File.createTempFile requires a prefix of at least 3 characters.
+		var prefix = base.length() >= 3 ? base : base + "tmp";
+		var f = File.createTempFile(prefix, ext.isEmpty() ? null : "." + ext);
 		f.deleteOnExit();
 		return f;
 	}
@@ -122,7 +126,8 @@ public class FileUtils {
 	public static boolean deleteFile(File f) {
 		if (f == null)
 			return true;
-		if (f.isDirectory()) {
+		// Symbolic links are removed themselves; their targets are never descended into.
+		if (f.isDirectory() && ! Files.isSymbolicLink(f.toPath())) {
 			var cf = f.listFiles();
 			if (isNotNull(cf))
 				for (var c : cf)

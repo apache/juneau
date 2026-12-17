@@ -59,6 +59,10 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 	/**
 	 * Enable debug output for schema/column tracing.
 	 *
+	 * <p>
+	 * Diagnostic use only.  The trace includes decoded column values and is written to a temporary file, so it
+	 * should be left disabled (the default) outside of local troubleshooting.
+	 *
 	 * @param enabled <jk>true</jk> to enable debug logging to temp file.
 	 */
 	public static void setDebugEnabled(boolean enabled) {
@@ -868,6 +872,10 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 		// used for the file-level total above, before it is used to size anything, so a tiny footer
 		// declaring a huge per-group count cannot force a giant allocation.
 		long totalGroupRows = 0;
+		// Aggregate bound on decoded cells (rows x columns): run-length encoded levels and dictionary indices expand
+		// a few input bytes into many values, so the per-column count cap alone does not bound total memory.
+		var cellBudget = maxCount == Long.MAX_VALUE ? Long.MAX_VALUE : maxCount * 2;
+		long totalCells = 0;
 		for (var group : meta.rowGroups()) {
 			if (group.numRows() < 0 || group.numRows() > maxCount)
 				throw new ParseException("Invalid row group numRows: %s", group.numRows());
@@ -875,9 +883,33 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 			if (totalGroupRows > maxCount)
 				throw new ParseException("Total row group numRows %s exceeds maximum allowed %s", totalGroupRows, maxCount);
 			int groupRows = (int)group.numRows();
+			totalCells += group.numRows() * Math.max(1, group.columns().size());
+			if (totalCells > cellBudget)
+				throw new ParseException("Decoded value count %s exceeds maximum allowed %s", totalCells, cellBudget);
+			checkColumnChunksDistinct(group.columns());
 			allRows.addAll(readRowGroupRows(fileBytes, group, groupRows, elementType, schemaRepetition, rawByteArrayPaths, uuidPaths, columnLogical, budget));
 		}
 		return allRows;
+	}
+
+	/**
+	 * Verifies that column chunks of one row group do not share page byte ranges.
+	 *
+	 * <p>
+	 * Chunks that point at the same bytes would let one small page back many columns.
+	 */
+	private static void checkColumnChunksDistinct(List<ColumnChunkMeta> columns) throws ParseException {
+		if (columns.size() < 2)
+			return;
+		var sorted = new ArrayList<>(columns);
+		sorted.removeIf(c -> c.totalCompressedSize() <= 0);
+		sorted.sort(Comparator.comparingLong(ColumnChunkMeta::dataPageOffset));
+		long prevEnd = Long.MIN_VALUE;
+		for (var c : sorted) {
+			if (c.dataPageOffset() < prevEnd)
+				throw new ParseException("Column chunks of a row group overlap");
+			prevEnd = c.dataPageOffset() + c.totalCompressedSize();
+		}
 	}
 
 	private List<?> readRowGroupRows(byte[] fileBytes, RowGroupMeta group, int numRows, ClassMeta<?> elementType, Map<String,Integer> schemaRepetition, Set<String> rawByteArrayPaths, Set<String> uuidPaths, Map<String,ColumnLogical> columnLogical, DecompressionBudget budget) throws ParseException {

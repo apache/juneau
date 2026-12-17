@@ -168,16 +168,16 @@ files:
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/cp/FileFinder.java: efd1a79a717885c1349da363294707f6253d4e0f
       src/main/java/org/apache/juneau/microservice/Microservice.java: b75780059a195dd892696db6919adc68392b7a0e
   src/main/java/org/apache/juneau/microservice/logging/LogEntryFormatter.java:
-    blob: 606ca3161b1ff9e22013795d8a1340f8cc47f235
+    blob: e82de313510e7f24d6764382aac86f75a924fb3a
     tier: 1
     tier-source: rules
-    status: needs-review
+    status: reviewed-safe
     rubric: 3
     rules: 1
     reviewed: "2026-12-17"
     reviewed-tier: 1
     reviewer: haiku
-    note: ""
+    note: Log entry formatter parses format placeholders with bounded state machine and proper regex escaping.
     depends-on:
       src/main/java/org/apache/juneau/microservice/logging/TraceContext.java: e5a70236bb7abd3ec28317c74f18df6f26a6f066
   src/main/java/org/apache/juneau/microservice/logging/TraceContext.java:
