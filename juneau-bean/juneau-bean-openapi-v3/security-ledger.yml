@@ -1,0 +1,451 @@
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License.  You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# reviewed-safe is an internal scan marker used to schedule review work.
+# It is not a security guarantee.
+schema: 1
+rubric-current: 3
+rules-version: 1
+files:
+  src/main/java/org/apache/juneau/bean/openapi3/Callback.java:
+    blob: 3834822080e712c58690ab9638bcd806a68b2a3c
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "OpenAPI Callback model; map of Path Items with null checks and serialization."
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/openapi3/Components.java:
+    blob: fefa7b60871a13486a61302fefe0b020453588b6
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "OpenAPI Components model; nine typed maps with set methods and null checks."
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/openapi3/Contact.java:
+    blob: 2b44fcc4eac5427af456f8d8e6121e24baf548c9
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "OpenAPI Contact model; name, URL as URI, email string with null checks."
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/openapi3/Discriminator.java:
+    blob: f426156f2ff698e783d77c6d341d5127b4c18dc2
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "OpenAPI Discriminator model; property name and schema reference mapping with null checks."
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/openapi3/Encoding.java:
+    blob: c326c0e4c26ec82d1c2d78933cb2ae49b2ad46eb
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "OpenAPI Encoding model; fixed headers map with style, type, and boolean settings."
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/openapi3/Example.java:
+    blob: 001204e373a2c294688dfc9668ec3c7b66010bb2
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "OpenAPI Example model; summary, description, URI reference, and example value."
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/openapi3/ExternalDocumentation.java:
+    blob: 16d17555f067db8b7175bbbbfb5a272da2bd41e8
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "OpenAPI ExternalDocumentation model; description string and URL as URI object."
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/openapi3/HeaderInfo.java:
+    blob: d492affcaa15fe972e3cb949b7e4b73fc4250537
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "OpenAPI HeaderInfo model; schema reference with cycle and depth checks."
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/openapi3/Info.java:
+    blob: ed04f1508138ac318973c7116a618de3004743e4
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "OpenAPI Info model; metadata with title, version, contact, and license objects."
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/openapi3/Items.java:
+    blob: 3ff817fb4a47d9bfeac68339dfcc13e7f1ff08d3
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "OpenAPI Items model; schema constraints with enumerated type/format, ref cycle checks."
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/openapi3/License.java:
+    blob: bd909bda1c7b7f914d1b273145f1e94417464ea2
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "OpenAPI License model; name string and URL as URI object."
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/openapi3/Link.java:
+    blob: 7d92614b448240c5a0f5586d5bf0d53b595c9ed3
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "OpenAPI Link model; operation references and parameters map with server."
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/openapi3/MediaType.java:
+    blob: 6b8e4c39f20f9c60b32dfb15449901e1af27ca14
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: OpenAPI MediaType bean with property getters/setters and null validation.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/openapi3/OAuthFlow.java:
+    blob: e2e9c9b755aa66d07cf39e3dc2384e37202d1a48
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: OpenAPI OAuthFlow bean with property getters/setters and null validation.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/openapi3/OAuthFlows.java:
+    blob: c95638e3d9219ad7e89b2c747492dd2b2ba2e578
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: OpenAPI OAuthFlows bean with property getters/setters and null validation.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/openapi3/OpenApi.java:
+    blob: c163fdcb7e107d298772d51a92cd6513a49521cd
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: OpenAPI root document bean with reference lookup checking for safe prefix before traversal.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/objecttools/PathTraversal.java: edc350de71855fa6df764876e17d0aa3567bf78a
+  src/main/java/org/apache/juneau/bean/openapi3/OpenApiBuilder.java:
+    blob: dfa07a08df052493f1a5b85f30773641ee542b16
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: OpenAPI builder class containing only factory methods for creating domain objects.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/openapi3/OpenApiCopyUtils.java:
+    blob: 48760d04cad513bcff982c0a6733827294806943
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Utility class providing null-safe copy methods for OpenAPI beans.
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+  src/main/java/org/apache/juneau/bean/openapi3/OpenApiElement.java:
+    blob: 78c6ad3232bc359578162f4257e8d35ddaece290
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: OpenAPI base class with strict-mode validation on generic property setters.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/openapi3/Operation.java:
+    blob: c4a5ff109936d892872262c5728cb2d185f5bdf4
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: OpenAPI Operation bean with parameter getters and null validation.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/openapi3/Parameter.java:
+    blob: 99af1c702cb0f9f6482e1ee1147e8b048b086a19
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Bean with optional strict-mode checks, matching sibling beans in the module"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/openapi3/PathItem.java:
+    blob: c78990757ffe25524a74d09fc44fa66715eed6f2
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: OpenAPI PathItem bean with HTTP method operation properties and null validation.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/openapi3/RequestBodyInfo.java:
+    blob: 0152de7ea0da6bdd323bba106671a2d49138ee83
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: OpenAPI RequestBodyInfo bean for request body configuration with null validation.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/openapi3/Response.java:
+    blob: 5829726dd630c17a03d4bbf6175420e84cc50320
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: OpenAPI Response bean for response content with header and link management.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/openapi3/SchemaInfo.java:
+    blob: c855af1f0456b6b5160f84e723e699e41796cea7
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: OpenAPI SchemaInfo bean for JSON Schema properties and validation constraints.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/openapi3/SecurityRequirement.java:
+    blob: 6ad55e4e6cfc826a0aef8f711ceb5f71840b11df
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Data bean for security requirements mapping with straightforward getters and setters.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/openapi3/SecuritySchemeInfo.java:
+    blob: b7ef13c6927071c32778bda9548a09286bd1a036
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Plain data bean holding a URL string; no output, fetching or resolution in this file."
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/openapi3/Server.java:
+    blob: c8356ed8b05c093f44b560b3536c755644a0aecd
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Server bean storing URI object with proper variable map handling and no unvalidated output paths.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/openapi3/ServerVariable.java:
+    blob: b8fa2969cf9eb99dffd724976865131f60d2c8be
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Server variable bean with enum list, default value, and description property storing for template substitution."
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/openapi3/Tag.java:
+    blob: 679c46644d1d8b8d1ad26d41bb627e875193ddab
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Tag metadata bean with name, description, and external documentation fields."
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/openapi3/Xml.java:
+    blob: f736cb7aaef1606ddcef3e72e8a024c4210f1519
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Plain data bean holding a namespace string; no output or resolution in this file."
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/openapi3/ui/OpenApiUI.java:
+    blob: f5b804f5fb1df76fa49a1f8479bb0ee4f8b6ed80
+    tier: 1
+    tier-source: rules
+    status: needs-review
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: ""
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/cp/BasicFileFinder.java: 1f9887df0ae3b58bc1e3fca1a6e77e63a23022b5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/cp/FileFinder.java: efd1a79a717885c1349da363294707f6253d4e0f
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlDocSerializerSession.java: df3382ca8bb8ae2980790c11504d61383686a01b
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlParserSession.java: 8d570291a033f79b96298fd2ddb9b583a4e8330f
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlSchemaDocSerializerSession.java: f13ebddbc690c6f3389106589865303df9f33b30
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlSchemaSerializerSession.java: 78933938934991e37e6f3b01d62b04d8c285ff15
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlSerializerSession.java: 4329f3aafee7c2e99715bd5cbf3e23786a7e6d68
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlStrippedDocSerializerSession.java: 5e93a0c74f8f09641e8228544c0dc4a6433ebad8
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlTag.java: f7c1b2db187f4a60a5294a08824c1f01f9d791b8
+  src/main/java/org/apache/juneau/bean/openapi3/ui/RedocUI.java:
+    blob: db55d842d28735577fa783b5801240ffeaf50ffc
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: RedocUI renders documentation layout with sanitized anchor fragments and text content only.
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/cp/BasicFileFinder.java: 1f9887df0ae3b58bc1e3fca1a6e77e63a23022b5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/cp/FileFinder.java: efd1a79a717885c1349da363294707f6253d4e0f

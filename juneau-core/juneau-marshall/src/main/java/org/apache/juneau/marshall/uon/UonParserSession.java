@@ -413,12 +413,12 @@ public class UonParserSession extends ReaderParserSession implements HttpPartPar
 			else if (nn(sType.getProxyInvocationHandler()))
 				o = checkRequired(newBeanMap(outer, sType.inner()).load(m)).getBean();
 			else
-				throw new ParseException(this, "Class '%s' could not be instantiated.  Reason: '%s'", cn(sType), sType.getNotABeanReason());
+				throw new ParseException(this, "Class '%s' could not be instantiated.", cn(sType));
 		} else if (c == 'n') {
 			int ignored = r.read();
 			readNull(r);
 		} else {
-			throw new ParseException(this, "Class '%s' could not be instantiated.  Reason: '%s'", cn(sType), sType.getNotABeanReason());
+			throw new ParseException(this, "Class '%s' could not be instantiated.", cn(sType));
 		}
 
 		if (o == null && sType.isPrimitive())
@@ -443,7 +443,7 @@ public class UonParserSession extends ReaderParserSession implements HttpPartPar
 			return true;
 		if (eqic(s, "false"))
 			return false;
-		throw new ParseException(this, "Unrecognized syntax for boolean.  '%s'.", s);
+		throw new ParseException(this, "Unrecognized syntax for boolean.");
 	}
 
 	private <T> BeanMap<T> readIntoBeanMap(UonReader r, BeanMap<T> m) throws IOException, ParseException, ExecutableException {
@@ -718,7 +718,7 @@ public class UonParserSession extends ReaderParserSession implements HttpPartPar
 		var s = readString(r, false);
 		if ("ull".equals(s))
 			return null;
-		throw new ParseException(this, "Unexpected character sequence: '%s'", s);
+		throw new ParseException(this, "Unexpected character sequence.");
 	}
 
 	private Number readNumber(UonReader r, Class<? extends Number> c) throws IOException, ParseException {
@@ -762,7 +762,7 @@ public class UonParserSession extends ReaderParserSession implements HttpPartPar
 			if (c == -1)
 				return;
 			if (! Character.isWhitespace(c))
-				throw new ParseException(this, "Remainder after parse: '%s'.", (char)c);
+				throw new ParseException(this, "Remainder after parse.");
 		}
 	}
 

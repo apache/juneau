@@ -863,8 +863,12 @@ public final class PageCapture {
 	 *
 	 * @param hrefs The URLs to union in.
 	 * @return This object.
+	 * @throws IllegalArgumentException If a URL is not a same-origin path.
 	 */
 	public PageCapture mergeCss(List<String> hrefs) {
+		for (var u : hrefs)
+			if (! u.startsWith("context:") && ! u.startsWith("servlet:") && ! SafePathTemplate.isSameOriginPath(u))
+				throw iaex("page stylesheet must be a same-origin path; got '%s'.", u);
 		css = mergeUnion(css, hrefs);
 		return this;
 	}
@@ -874,6 +878,7 @@ public final class PageCapture {
 	 *
 	 * @param srcs The URLs to union in.
 	 * @return This object.
+	 * @throws IllegalArgumentException If a URL is not a same-origin path.
 	 */
 	public PageCapture mergeInit(List<String> srcs) {
 		for (var u : srcs)

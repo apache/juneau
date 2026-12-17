@@ -1,0 +1,96 @@
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License.  You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# reviewed-safe is an internal scan marker used to schedule review work.
+# It is not a security guarantee.
+schema: 1
+rubric-current: 3
+rules-version: 1
+files:
+  src/main/java/org/apache/juneau/rest/client/jetty/CredentialGuardingHttpClient.java:
+    blob: 729a40ce69416a362d34bd2ed2910fc4fd4d0021
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Strips credential headers from cross-origin redirects via RedirectSecurity delegation.
+    depends-on:
+      juneau-rest/juneau-rest-client:src/main/java/org/apache/juneau/rest/client/JavaHttpTransportProvider.java: 91a96e73c01aa6ad2c73118ff37ddada7c2e1bd0
+  src/main/java/org/apache/juneau/rest/client/jetty/CredentialGuardingHttpRequest.java:
+    blob: e7f925919af21c8232644d7126031fe186d2adcf
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Guards credential headers on request copies using CredentialGuardingHttpClient delegation.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/jetty/JettyHttpTransport.java:
+    blob: 2232ee5d84bddb05a412d3f6438c570403c0d332
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Jetty HttpClient transport with bounded timeouts, stale-connection retry on idempotent requests, and policy-enforced routing."
+    depends-on:
+      juneau-rest/juneau-rest-client:src/main/java/org/apache/juneau/rest/client/JavaHttpTransportProvider.java: 91a96e73c01aa6ad2c73118ff37ddada7c2e1bd0
+  src/main/java/org/apache/juneau/rest/client/jetty/JettyHttpTransportBuilder.java:
+    blob: 2cd9084ab593e198a9d6acb2f8813f96c36a5103
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Fluent builder for JettyHttpTransport with bounded responseTimeoutMs default of 30000 ms.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/jetty/JettyHttpTransportProvider.java:
+    blob: e778a4f29590cc8220a0a5543bab3b3daf5bce43
+    tier: 3
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 3
+    reviewer: opus
+    note: Service provider that probes a fixed class name and returns the transport default factory result.
+    depends-on:
+      juneau-rest/juneau-rest-client:src/main/java/org/apache/juneau/rest/client/JavaHttpTransportProvider.java: 91a96e73c01aa6ad2c73118ff37ddada7c2e1bd0
+  src/main/java/org/apache/juneau/rest/client/jetty/PolicyPinningSocketAddressResolver.java:
+    blob: bcb26ef40aedb2ce7dc57349e802e7dbc1b7028e
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Restricts socket address resolution to allowed addresses via RemoteUrlPolicy selection when pinned.
+    depends-on: {}

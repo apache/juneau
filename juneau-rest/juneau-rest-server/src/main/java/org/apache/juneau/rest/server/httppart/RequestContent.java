@@ -367,6 +367,47 @@ public class RequestContent {
 	public int getContentLength() { return contentLength == 0 ? req.getHttpServletRequest().getContentLength() : contentLength; }
 
 	/**
+	 * Returns <jk>true</jk> if the request carries a body.
+	 *
+	 * <p>
+	 * A request has no body when its declared content length is <c>0</c>, or when the content length is unknown
+	 * (negative) and there is no <c>Transfer-Encoding</c> header.
+	 * Otherwise a body is present.
+	 *
+	 * <p>
+	 * This method only inspects request headers; it does not read the body and does not affect the behavior of
+	 * {@link #as(Class)} for empty bodies.
+	 *
+	 * <h4 class='section'>Example:</h4>
+	 * <p class='bjava'>
+	 * 	<jk>if</jk> (<jv>content</jv>.hasContent())
+	 * 		<jv>params</jv> = <jv>content</jv>.as(JsonMap.<jk>class</jk>);
+	 * </p>
+	 *
+	 * @return <jk>true</jk> if the request carries a body.
+	 */
+	public boolean hasContent() {
+		var r = req.getHttpServletRequest();
+		return hasContent(r.getContentLengthLong(), r.getHeader("Transfer-Encoding") != null);
+	}
+
+	/**
+	 * Applies the body-presence rule used by {@link #hasContent()}.
+	 *
+	 * <p>
+	 * Package-private so the rule can be exercised directly in unit tests independent of a live servlet request.
+	 *
+	 * @param contentLength The declared content length, or a negative value if unknown.
+	 * @param hasTransferEncoding Whether the request has a <c>Transfer-Encoding</c> header.
+	 * @return <jk>true</jk> if a body is present.
+	 */
+	static boolean hasContent(long contentLength, boolean hasTransferEncoding) {
+		if (contentLength == 0)
+			return false;
+		return contentLength > 0 || hasTransferEncoding;
+	}
+
+	/**
 	 * Returns the HTTP content content as an {@link InputStream}.
 	 *
 	 * @return The negotiated input stream.

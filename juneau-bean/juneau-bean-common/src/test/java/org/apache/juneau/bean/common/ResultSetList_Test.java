@@ -91,12 +91,15 @@ class ResultSetList_Test extends TestBase {
 		when(rs.next()).thenAnswer(inv -> ++row[0] <= 3);
 		when(rs.getObject(1)).thenReturn("Bob").thenReturn("Charlie");
 
-		// pos=2: skip loop runs once (skips 1 rs.next() call), then reads remaining 2 rows
-		var result = new ResultSetList(rs, 2, Integer.MAX_VALUE, false);
+		// pos=1 (zero-indexed): exactly one row is skipped, then the remaining 2 rows are read
+		var result = new ResultSetList(rs, 1, Integer.MAX_VALUE, true);
 
 		assertSize(2, result);
+		assertEquals(1, result.get(0).get("ROW"));
 		assertEquals("Bob", result.get(0).get("name"));
+		assertEquals(2, result.get(1).get("ROW"));
 		assertEquals("Charlie", result.get(1).get("name"));
+		verify(rs, times(4)).next();
 	}
 
 	@Test void a04_withLimitZero() throws Exception {
@@ -240,7 +243,7 @@ class ResultSetList_Test extends TestBase {
 		verify(rs).close();
 	}
 
-	@Test void a11_readEntry_exceptionReturnsExceptionMap() throws Exception {
+	@Test void a11_readEntry_exceptionReturnsNull() throws Exception {
 		var rs = mock(ResultSet.class);
 		var md = mock(ResultSetMetaData.class);
 		when(rs.getMetaData()).thenReturn(md);
@@ -254,7 +257,28 @@ class ResultSetList_Test extends TestBase {
 
 		var result = new ResultSetList(rs, 0, Integer.MAX_VALUE, false);
 		assertSize(1, result);
-		// Exception is wrapped as a map via lm(e)
-		assertNotNull(result.get(0).get("col1"));
+		// A cell that cannot be read yields no value (and no error text).
+		assertNull(result.get(0).get("col1"));
+	}
+
+	@Test void a12_readEntry_nullBlobAndClob() throws Exception {
+		var rs = mock(ResultSet.class);
+		var md = mock(ResultSetMetaData.class);
+		when(rs.getMetaData()).thenReturn(md);
+		when(md.getColumnCount()).thenReturn(2);
+		when(md.getColumnName(1)).thenReturn("b");
+		when(md.getColumnName(2)).thenReturn("c");
+		when(md.getColumnType(1)).thenReturn(Types.BLOB);
+		when(md.getColumnType(2)).thenReturn(Types.CLOB);
+
+		var row = new int[]{0};
+		when(rs.next()).thenAnswer(inv -> ++row[0] <= 1);
+		when(rs.getBlob(1)).thenReturn(null);
+		when(rs.getClob(2)).thenReturn(null);
+
+		var result = new ResultSetList(rs, 0, Integer.MAX_VALUE, false);
+		assertSize(1, result);
+		assertNull(result.get(0).get("b"));
+		assertNull(result.get(0).get("c"));
 	}
 }

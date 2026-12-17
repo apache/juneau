@@ -545,7 +545,7 @@ public class Input extends HtmlElementVoid<Input> {
 	 */
 	public Input readonly(boolean value) {
 		if (value)
-			value("value");
+			attr("readonly", "readonly");
 		return this;
 	}
 

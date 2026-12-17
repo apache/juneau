@@ -174,6 +174,8 @@ public class TomlParserSession extends ReaderParserSession implements RecordRead
 			if (key == null)
 				break;
 			parts.add(key);
+			if (parts.size() > DEFAULT_MAX_PARSE_DEPTH)
+				throw t.parseException("Maximum key depth exceeded (" + DEFAULT_MAX_PARSE_DEPTH + ")");
 			t.skipWhitespace();
 			if (t.peek() != '.')
 				break;
@@ -194,6 +196,8 @@ public class TomlParserSession extends ReaderParserSession implements RecordRead
 			if (key == null)
 				break;
 			parts.add(key);
+			if (parts.size() > DEFAULT_MAX_PARSE_DEPTH)
+				throw t.parseException("Maximum key depth exceeded (" + DEFAULT_MAX_PARSE_DEPTH + ")");
 			t.skipWhitespace();
 			if (t.peek() != '.')
 				break;
@@ -451,14 +455,19 @@ public class TomlParserSession extends ReaderParserSession implements RecordRead
 	}
 
 	private JsonMap toJsonMap(Map<?,?> map) throws ParseException, ExecutableException {
-		var jm = new JsonMap();
-		for (Entry<?,?> e : map.entrySet()) {
-			Object k = e.getKey();
-			Object v = e.getValue();
-			Object converted = v instanceof Map v2 ? toJsonMap(v2) : convertValue(v, object());
-			jm.put(k == null ? "null" : k.toString(), converted);
+		enterParseDepth();
+		try {
+			var jm = new JsonMap();
+			for (Entry<?,?> e : map.entrySet()) {
+				Object k = e.getKey();
+				Object v = e.getValue();
+				Object converted = v instanceof Map v2 ? toJsonMap(v2) : convertValue(v, object());
+				jm.put(k == null ? "null" : k.toString(), converted);
+			}
+			return jm;
+		} finally {
+			exitParseDepth();
 		}
-		return jm;
 	}
 
 	private void populateBeanMap(BeanMap<?> bm, Map<String,Object> map) throws ParseException, ExecutableException {
@@ -476,10 +485,19 @@ public class TomlParserSession extends ReaderParserSession implements RecordRead
 		}
 	}
 
+	private Object convertValue(Object val, ClassMeta<?> targetType) throws ParseException, ExecutableException {
+		enterParseDepth();
+		try {
+			return convertValueImpl(val, targetType);
+		} finally {
+			exitParseDepth();
+		}
+	}
+
 	@SuppressWarnings({
 		"java:S9391" // Hot path; avoids stream allocation (and loop body throws checked exceptions).
 	})
-	private Object convertValue(Object val, ClassMeta<?> targetType) throws ParseException, ExecutableException {
+	private Object convertValueImpl(Object val, ClassMeta<?> targetType) throws ParseException, ExecutableException {
 		if (val == null)
 			return null;
 		String nv = ctx != null ? ctx.getNullValue() : null;

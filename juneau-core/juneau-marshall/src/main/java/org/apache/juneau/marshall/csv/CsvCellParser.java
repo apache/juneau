@@ -39,12 +39,17 @@ import org.apache.juneau.marshall.parser.*;
  */
 public final class CsvCellParser {
 
+	private static final int DEFAULT_MAX_DEPTH = 500;
+
 	private final String input;
 	private final String nullMarker;
 	private int pos;
 	private final int length;
+	private final int maxDepth;
+	private int depth;
 
-	private CsvCellParser(String input, String nullMarker) {
+	private CsvCellParser(String input, String nullMarker, int maxDepth) {
+		this.maxDepth = maxDepth;
 		this.input = input != null ? input.trim() : "";
 		this.nullMarker = or(nullMarker, "null");
 		this.length = this.input.length();
@@ -61,9 +66,24 @@ public final class CsvCellParser {
 	 * @throws ParseException If the input is invalid.
 	 */
 	public static Object read(String cell, String nullMarker) throws ParseException {
+		return read(cell, nullMarker, DEFAULT_MAX_DEPTH);
+	}
+
+	/**
+	 * Parses a cell value string with an explicit nesting limit.
+	 *
+	 * @param cell The cell string.
+	 * 	<br>Can be <jk>null</jk> (returns <jk>null</jk>).
+	 * @param nullMarker The string that denotes null.
+	 * 	<br>Can be <jk>null</jk> (defaults to {@code null}).
+	 * @param maxDepth The maximum object/array nesting depth.
+	 * @return Parsed object: Map, List, String, Number, Boolean, or null.
+	 * @throws ParseException If the input is invalid or nested more deeply than <c>maxDepth</c>.
+	 */
+	static Object read(String cell, String nullMarker, int maxDepth) throws ParseException {
 		if (ie(cell))
 			return null;
-		var p = new CsvCellParser(cell, nullMarker);
+		var p = new CsvCellParser(cell, nullMarker, maxDepth);
 		try {
 			return p.readValue();
 		} catch (Exception e) {
@@ -94,10 +114,15 @@ public final class CsvCellParser {
 		if (pos >= length)
 			return null;
 		var c = peek();
-		if (c == '{')
-			return readObject();
-		if (c == '[')
-			return readArray();
+		if (c == '{' || c == '[') {
+			if (++depth > maxDepth)
+				throw new ParseException("Maximum cell nesting depth exceeded ({0}).", maxDepth);
+			try {
+				return c == '{' ? readObject() : readArray();
+			} finally {
+				depth--;
+			}
+		}
 		if (c == '"')
 			return readQuotedString();
 		return readSimpleValue();

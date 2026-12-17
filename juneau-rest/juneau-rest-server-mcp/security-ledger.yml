@@ -1,0 +1,584 @@
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License.  You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# reviewed-safe is an internal scan marker used to schedule review work.
+# It is not a security guarantee.
+schema: 1
+rubric-current: 3
+rules-version: 1
+files:
+  src/main/java/org/apache/juneau/rest/server/mcp/AbstractMcpRestServlet.java:
+    blob: 31ef7f8a3c33dd142617835192ddfef1940a9e41
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Servlet base class caching MCP config thread-safely via AtomicReference; request handler with proper null checks and no unbounded sizes or unvalidated output."
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+  src/main/java/org/apache/juneau/rest/server/mcp/BasicMcpSubscription.java:
+    blob: 1dd49921dfbafbe5a2a22e51e366469db11e188f
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Bounded subscription queue using LinkedBlockingDeque with synchronized drop-oldest eviction and proper thread coordination via AtomicReference and lock synchronization.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/BasicMcpSubscriptionBroker.java:
+    blob: 316a6bcf34390669b4ae5939ad0776e97f1d945a
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Subscription broker using ConcurrentHashMap with synchronized admission control, bounded queues, per-owner limits, and filtered fan-out of change events."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/McpChangeEvent.java:
+    blob: fcce1b1931d63ba9618188e91c4d7a06467bf13e
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Immutable record for change events with null check on kind field.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/McpChangeKind.java:
+    blob: 38762444eb8c6dfbf89a1c6ca3fb6dccd6064687
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Enum of subscription change kinds.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/McpCompleter.java:
+    blob: 1109444f5f1da1391e7de0ad5148406c55fcee2b
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Completion SPI for prompt arguments and template variables.
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+  src/main/java/org/apache/juneau/rest/server/mcp/McpCompletionRef.java:
+    blob: f08ed9e77ac1fffd148d51155b02210c2755203f
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Completion reference holder for prompt or resource targets.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/McpCompletionRequest.java:
+    blob: 7b3749fb7366629f31d3ea263d71feac8c3ea6ac
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Value holder for completion requests with defensive copy of contextArguments map into immutable LinkedHashMap.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/McpCompletionResult.java:
+    blob: cbac678354490a4d635888ac33caa21dbeb037b2
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Completion result normalizer with validation for null elements, negative totals, bounded max values at 100, and defensive copy to immutable list."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/McpContentBlock.java:
+    blob: f18c97b9bbae5622a05a5af9f217d1c44a34b698
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Immutable content block carrier for text, image, or embedded resource."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/McpCursor.java:
+    blob: 6f729a348acdbe88370ffdd07d3db1acfbd82de1
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Pagination strategy with safe offset parsing using Math.min/max bounds checking and lenient handling of non-numeric cursor values.
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+  src/main/java/org/apache/juneau/rest/server/mcp/McpDispatchResult.java:
+    blob: c601a91594fdc86f80212c2ff2d336ed61d191c5
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Sealed interface for dispatch results, enables pattern-match dispatch."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/McpEndpointMixin.java:
+    blob: 2990d1816e36342b2d9a8945817cfb864706ee47
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Mixin interface for MCP endpoints with safe header extraction, request-scoped bean store management, and proper null checks."
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+  src/main/java/org/apache/juneau/rest/server/mcp/McpErrorKind.java:
+    blob: 0b4c6041711e3daf72d7600b7551ef0fd8c3cc87
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Enum of error kinds mapped to JSON-RPC codes by revision.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/McpExchange.java:
+    blob: cdd1651e592510d65c2015a91e2ec34c053a4979
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Inbound request envelope holder with protocol header access.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/McpPage.java:
+    blob: 11a9130cb3e14f86f785be13ca36953f3f392dfd
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Pagination result record with defensive null check on items field, normalizing to empty list."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/McpParamUtils.java:
+    blob: 88105fef96ae69cc080fa4d54267416aba51a122
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Parameter validation utility with safe type checking, instanceof verification before casting, and strict type enforcement for sensitive fields."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/McpPromptArgument.java:
+    blob: 82a79e5bbf63a903fa05cd6ddc3944eb1f56fb1b
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "POJO bean with simple getters and setters, no external input or logic."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/McpPromptHandler.java:
+    blob: d94c5dc03cff747f6759f11ddb0e8a836ce56949
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Interface with factory method that validates descriptor and name non-blank.
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+  src/main/java/org/apache/juneau/rest/server/mcp/McpPromptMessage.java:
+    blob: ea4e8f970eeefd09e7c7059e636097dc6b4493bb
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: POJO bean with simple getters and setters for role and content.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/McpPromptOutcome.java:
+    blob: ca2afabe0752cf50f1401ef894754820959ac52e
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "POJO bean with description and messages list, simple getters and setters."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/McpPromptSpec.java:
+    blob: d689b3764258d16f84e0bfb426ec5cf4f8752f41
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "POJO bean for prompt descriptor with name, description, and arguments."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/McpRequestPolicy.java:
+    blob: 51f2fc1141b44d3369e4872b6fe62f5c93a74c51
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Comprehensive request admission policy with safe CORS origin validation, loopback address checking, forwarding-header detection, and content-type verification."
+    depends-on:
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/auth/ApiKeyAuthFilter.java: 49b01d15c2fd1ce8404a20de58c267ee9f256acb
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/auth/AuthFilter.java: bf47096861844b43d0c60124025cbe944479370f
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/auth/AuthFilterChain.java: 13e4719100853705b17d3d1544f9f6f3be5137c5
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/auth/BearerTokenAuthFilter.java: 110ded1766ad83cd58580bf3e7a3a6ed9833c06f
+  src/main/java/org/apache/juneau/rest/server/mcp/McpResourceContents.java:
+    blob: 550231ff004230db000c84142316a0bfe5487695
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Immutable value class with enum discriminator, factory methods, final fields."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/McpResourceHandler.java:
+    blob: f0178ecfea2f1945197a86f07d32500151298b18
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Interface with factory method that validates descriptor and URI non-blank.
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+  src/main/java/org/apache/juneau/rest/server/mcp/McpResourceOutcome.java:
+    blob: 7ffcddcf827a6b95d6d5e2aeca3356f5ab7a3f5c
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: POJO bean holding a list of immutable resource contents.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/McpResourceSpec.java:
+    blob: 7c9ef3ac022d0d8a24ce83b951fe39f228afe86d
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "POJO bean for resource descriptor with URI, name, title, description, MIME type, size."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/McpResourceTemplateHandler.java:
+    blob: 64797307e5d973df08a562c90ae76b37ae5c5fb0
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Interface with factory validating descriptor and URI template non-blank, immutable variables map."
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+  src/main/java/org/apache/juneau/rest/server/mcp/McpResourceTemplateSpec.java:
+    blob: 79abc68237fae43ec777320a12ffe2cdb83607a8
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "POJO bean for resource template descriptor with URI template, name, title, description, MIME type."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/McpResponseResult.java:
+    blob: 899078cd8717c30d99e395c487870b1b66ab42f7
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Record wrapping JSON-RPC response envelope, immutable data class."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/McpRevision.java:
+    blob: 16e742de180d2413c22ddf4e7482b5c0da58ccb2
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Protocol version interface with method declarations only.
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+  src/main/java/org/apache/juneau/rest/server/mcp/McpRole.java:
+    blob: 751bed77c9ca25481efebda08b80ed09715ebe8f
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Enum for message role types with wire serialization.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/McpSchema.java:
+    blob: 537e9ddc0910162876cf29a637dd29c41b11e7f0
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Schema carrier for JSON Schema maps with null-safe factory method and no-copy contract documented.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/McpServerConfig.java:
+    blob: 008901bba3a13db014443b1bbcff9fa1da7e12d2
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Config aggregator with bounded validation and secure defaults.
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+  src/main/java/org/apache/juneau/rest/server/mcp/McpStreamResult.java:
+    blob: e2f5d1fc0f242ce3a494af52a68a31fe887706c4
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Record wrapper for streaming event publisher result.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/McpSubscription.java:
+    blob: a4d70955b2c452feef893795f2bd65550ec1bab1
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Per-subscription queue interface with thread-safe take and close.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/McpSubscriptionBroker.java:
+    blob: 44a2fc82965b80d063af6090bc215bb71913b738
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Subscription registry with atomic admission-checks and per-owner caps.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/McpSubscriptionFilter.java:
+    blob: 207ec30bb776b72be4a149df299d34378eb1f93e
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Immutable subscription filter with bounded set membership checks.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/McpSubscriptions.java:
+    blob: aadf5ed1898e705db44439e5d74be9e8048bbbf5
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: App-facing SPI for publishing subscription change notifications.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/McpToolHandler.java:
+    blob: 5bbbb8480630b9a06b06fe141d41772d77b55faa
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Tool handler with descriptor routing and argument dispatch.
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+  src/main/java/org/apache/juneau/rest/server/mcp/McpToolOutcome.java:
+    blob: 1381ea2853f17d1d3e62d0a3794eba6d1debd6b6
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Tool invocation result bean with content blocks and error flag.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/McpToolSpec.java:
+    blob: 5eea1e32d5569e1d48a7807fb1238bb5473314e8
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Tool descriptor bean with name, description, and schema fields."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/McpTypedHandlers.java:
+    blob: ca51da1ec7a78348fd71e150df74561f79b73201
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Adapter with comprehensive error handling, node-bounded safety check."
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json/JsonParserSession.java: 35438fdc29f732c178d50a342fde1cc7abbcda0a
+  src/main/java/org/apache/juneau/rest/server/mcp/McpTypedToolHandler.java:
+    blob: 58460e860b2f5296288a7c082c86a5312e3069f1
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Interface for typed tool handlers with secure-by-default mirroring.
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+  src/main/java/org/apache/juneau/rest/server/mcp/McpUriTemplateMatcher.java:
+    blob: ae7f5c6d443bdf1ed69ab47316b22e290f918f05
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "RFC 6570 template matcher with strict parsing, linear-time matching, UTF-8 validation."
+    depends-on: {}

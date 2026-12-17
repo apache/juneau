@@ -1,0 +1,109 @@
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License.  You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# reviewed-safe is an internal scan marker used to schedule review work.
+# It is not a security guarantee.
+schema: 1
+rubric-current: 3
+rules-version: 1
+files:
+  src/main/java/org/apache/juneau/bean/hal/HalLink.java:
+    blob: a37459f19172852c0faaddab2e692ff14187323c
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HAL Link bean with eight simple string and boolean properties.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/hal/HalLinkArray.java:
+    blob: ccbc5aec604977339d5f21db6dc80878e62e4716
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: LinkedList wrapper for HalLink objects with convenience constructors.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/hal/HalLinkOrArraySwap.java:
+    blob: e16dfd002dba713c4380edc788e65d9ac53196c3
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Per-property ObjectSwap with bounded map iteration over parsed HAL link entries.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/InputStreamParserSession.java: 617642a5eb387fad157cd0c9c1a256d715dac404
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/ParserSession.java: b440bcec662b1b77568132845fafb8beeebc0ca1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/ReaderParser.java: 3cf5c9e2dc29951578e02c9ca511677bb2515f14
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/ReaderParserSession.java: ea26c63e6e9420746ee17c9d48df924352a5067d
+  src/main/java/org/apache/juneau/bean/hal/HalResource.java:
+    blob: e64bbb1f1a142e8c70921dfb482ed5b2f643acdf
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "HAL Resource bean with controlled property setters validated by reqnn()."
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/hal/HalResourceArray.java:
+    blob: f71dd06865c81a591bdc936b1ed0a91decbaa2f7
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: LinkedList wrapper for HalResource objects with convenience constructors.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/hal/HalResourceOrArraySwap.java:
+    blob: 13e3ad3ccbee19ef0a0a9255b8edb45380e9d22f
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Per-property ObjectSwap with bounded map iteration over parsed HAL resource entries.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/InputStreamParserSession.java: 617642a5eb387fad157cd0c9c1a256d715dac404
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/ParserSession.java: b440bcec662b1b77568132845fafb8beeebc0ca1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/ReaderParser.java: 3cf5c9e2dc29951578e02c9ca511677bb2515f14
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/ReaderParserSession.java: ea26c63e6e9420746ee17c9d48df924352a5067d

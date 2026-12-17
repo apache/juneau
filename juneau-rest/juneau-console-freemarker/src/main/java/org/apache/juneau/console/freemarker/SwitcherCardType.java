@@ -16,6 +16,8 @@
  */
 package org.apache.juneau.console.freemarker;
 
+import static org.apache.juneau.commons.utils.Shorts.*;
+
 import java.util.*;
 
 import org.apache.juneau.console.*;
@@ -38,6 +40,9 @@ import org.apache.juneau.marshall.collections.*;
  */
 public final class SwitcherCardType implements CardTypeHandler {
 
+	// Deepest nesting of a switcher body that is copied.
+	private static final int MAX_DEPTH = 64;
+
 	/** Public no-arg constructor, required by {@link java.util.ServiceLoader}. */
 	public SwitcherCardType() {
 		// No state; instantiated by ServiceLoader.
@@ -59,9 +64,13 @@ public final class SwitcherCardType implements CardTypeHandler {
 			throw source.error("%s", e.getMessage());
 		}
 		var frag = new JsonMap();
-		for (var e : body.entrySet())
-			if (! "visibleWhen".equals(e.getKey()))
-				frag.put(e.getKey(), copy(e.getValue()));
+		try {
+			for (var e : body.entrySet())
+				if (! eq("visibleWhen", e.getKey()))
+					frag.put(e.getKey(), copy(e.getValue(), 0));
+		} catch (IllegalArgumentException e) {
+			throw source.error("%s", e.getMessage());
+		}
 		return frag;
 	}
 
@@ -96,14 +105,16 @@ public final class SwitcherCardType implements CardTypeHandler {
 	}
 
 	// A deep copy, so lifting a nested card never rewrites the authored body.
-	private static Object copy(Object o) {
+	private static Object copy(Object o, int depth) {
+		if (depth > MAX_DEPTH)
+			throw iaex("type='switcher' body is nested deeper than %s levels.", MAX_DEPTH);
 		if (o instanceof Map<?,?> m) {
 			var c = new LinkedHashMap<String,Object>();
-			m.forEach((k, v) -> c.put(String.valueOf(k), copy(v)));
+			m.forEach((k, v) -> c.put(String.valueOf(k), copy(v, depth + 1)));
 			return c;
 		}
 		if (o instanceof List<?> l)
-			return new ArrayList<>(l.stream().map(SwitcherCardType::copy).toList());
+			return new ArrayList<>(l.stream().map(x -> copy(x, depth + 1)).toList());
 		return o;
 	}
 }

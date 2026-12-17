@@ -177,4 +177,11 @@ class HjsonEdgeCases_Test extends TestBase {
 	void g03_invalidKeyTokenThrows() {
 		assertThrowsWithMessage(ParseException.class, "Expected key", ()->HjsonParser.DEFAULT.read("{{}:1}", Map.class, String.class, Object.class));
 	}
+
+	@Test
+	void unterminatedArray_throwsParseException() {
+		assertThrowsWithMessage(ParseException.class, "Unexpected end of input", ()->HjsonParser.DEFAULT.read("[", List.class, Object.class));
+		assertThrowsWithMessage(ParseException.class, "Unexpected end of input", ()->HjsonParser.DEFAULT.read("[1", List.class, Object.class));
+		assertThrowsWithMessage(ParseException.class, "Unexpected end of input", ()->HjsonParser.DEFAULT.read("[1,", List.class, Object.class));
+	}
 }

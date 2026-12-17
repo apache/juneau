@@ -292,8 +292,12 @@ public final class PageSpec implements Handled<PageSpec> {
 	 *
 	 * @param urls The CSS URLs.
 	 * @return This object.
+	 * @throws IllegalArgumentException If a URL is not a same-origin path.
 	 */
 	public PageSpec css(String...urls) {
+		for (var u : urls)
+			if (! SafePathTemplate.isSameOriginPath(u))
+				throw iaex("PageSpec stylesheet must be a same-origin path; got '%s'.", u);
 		addAllDeduped(css, urls);
 		return this;
 	}

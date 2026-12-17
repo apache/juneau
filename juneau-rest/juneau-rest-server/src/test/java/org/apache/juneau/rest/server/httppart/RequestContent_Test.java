@@ -59,4 +59,22 @@ class RequestContent_Test {
 	@Test void a07_maxInputAboveIntRange_resultClampedToIntMax() {
 		assertEquals(Integer.MAX_VALUE, RequestContent.computeReaderBufferSize(Integer.MAX_VALUE, Long.MAX_VALUE));
 	}
+
+	@Test void b01_hasContent_zeroLength_noBody() {
+		assertFalse(RequestContent.hasContent(0L, false));
+		assertFalse(RequestContent.hasContent(0L, true));
+	}
+
+	@Test void b02_hasContent_positiveLength_hasBody() {
+		assertTrue(RequestContent.hasContent(1L, false));
+		assertTrue(RequestContent.hasContent(5_000_000_000L, false));
+	}
+
+	@Test void b03_hasContent_unknownLengthWithTransferEncoding_hasBody() {
+		assertTrue(RequestContent.hasContent(-1L, true));
+	}
+
+	@Test void b04_hasContent_unknownLengthWithoutTransferEncoding_noBody() {
+		assertFalse(RequestContent.hasContent(-1L, false));
+	}
 }

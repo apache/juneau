@@ -1,0 +1,34 @@
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License.  You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# reviewed-safe is an internal scan marker used to schedule review work.
+# It is not a security guarantee.
+schema: 1
+rubric-current: 3
+rules-version: 1
+files:
+  src/main/java/org/apache/juneau/rest/client/mcp/v20250618/McpClient.java:
+    blob: b898d18ef2f2f12ae004cc68235d5e8f7fd7a234
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: typed MCP v20250618 client wrapping JSON-RPC with typed request/response marshalling
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json/JsonParserSession.java: 35438fdc29f732c178d50a342fde1cc7abbcda0a

@@ -109,7 +109,7 @@ public class Json5lParserSession extends Json5ParserSession {
 		var pipe = new ParserPipe(
 			input,
 			isDebug(),
-			false /* strict */,
+			true /* strict */,
 			isAutoCloseStreams(),
 			isUnbuffered(),
 			getStreamCharset());

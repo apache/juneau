@@ -368,4 +368,41 @@ class ClassFormat_Test {
 		var p3 = p1.copy().classNameGuard(null).build();
 		assertEquals(Date.class, p3.read("\"java.util.Date\"", Class.class));
 	}
+
+	@Test void i01_defaultGuard_declinesRuntimeControlTypes() {
+		assertThrows(IllegalArgumentException.class, () -> ClassFormat.parse("java.lang.Runtime", ClassFormat.FQCN, null));
+		assertThrows(IllegalArgumentException.class, () -> ClassFormat.parse("java.lang.reflect.Method", ClassFormat.FQCN, null));
+		assertThrows(IllegalArgumentException.class, () -> ClassFormat.parse("java.lang.Runtime[]", ClassFormat.FQCN, null));
+		assertThrows(IllegalArgumentException.class, () -> ClassFormat.parse("[Ljava.lang.ProcessBuilder;", ClassFormat.BINARY_NAME, null));
+		assertEquals(String.class, ClassFormat.parse("java.lang.String", ClassFormat.FQCN, null));
+	}
+
+	@Test void i02_defaultGuard_explicitGuardReplacesDefault() {
+		assertEquals(Runtime.class, ClassFormat.parse("java.lang.Runtime", ClassFormat.FQCN, null, n -> true));
+	}
+
+	@Test void i03_defaultGuard_appliesToClassTypedParse() {
+		assertThrows(Exception.class, () -> JsonParser.DEFAULT.read("\"java.lang.Runtime\"", Class.class));
+		assertTrue(MarshallingContext.DEFAULT.isClassNameAllowed("java.util.Date"));
+		assertFalse(MarshallingContext.DEFAULT.isClassNameAllowed("java.lang.Runtime"));
+	}
+
+	@Test void i04_arrayDimensions_areBounded() {
+		var ok = "java.lang.String" + "[]".repeat(ClassFormat.MAX_ARRAY_DIMENSIONS);
+		assertNotNull(ClassFormat.parse(ok, ClassFormat.FQCN, null));
+		var tooMany = "java.lang.String" + "[]".repeat(ClassFormat.MAX_ARRAY_DIMENSIONS + 1);
+		assertThrows(IllegalArgumentException.class, () -> ClassFormat.parse(tooMany, ClassFormat.FQCN, null));
+	}
+
+	@Test void i05_nameLength_isBounded() {
+		var longName = "a".repeat(ClassFormat.MAX_NAME_LENGTH + 1);
+		assertThrows(IllegalArgumentException.class, () -> ClassFormat.parse(longName, ClassFormat.FQCN, null));
+	}
+
+	@Test void i06_nestedFallback_attemptsAreBounded() {
+		var counter = new AtomicInteger();
+		var name = "x.A.B.C.D.E.F.G.H.I.J.K.L.M.N.O.P.Q.R.S.T.U.V.W";
+		assertThrows(IllegalArgumentException.class, () -> ClassFormat.parse(name, ClassFormat.FQCN, null, n -> { counter.incrementAndGet(); return true; }));
+		assertTrue(counter.get() <= ClassFormat.MAX_NESTED_ATTEMPTS + 2, "guard calls: " + counter.get());
+	}
 }

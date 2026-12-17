@@ -700,7 +700,27 @@ public class MarkdownParserSession extends ReaderParserSession implements Record
 		try { Long.parseLong(cell); return cell; } catch (@SuppressWarnings("unused") NumberFormatException ignored) { /* not long, try next */ }
 		try { Double.parseDouble(cell); return cell; } catch (@SuppressWarnings("unused") NumberFormatException ignored) { /* not double, quote as string */ }
 		// String: single-quote with escaping for JSON5
-		return "'" + cell.replace("\\", "\\\\").replace("'", "\\'") + "'";
+		return quoteJson5(cell);
+	}
+
+	/**
+	 * Returns the specified text as a single-quoted JSON5 string literal, escaping backslashes, quotes and line breaks.
+	 */
+	private static String quoteJson5(String s) {
+		var sb = new StringBuilder(s.length() + 2).append('\'');
+		for (var i = 0; i < s.length(); i++) {
+			var c = s.charAt(i);
+			switch (c) {
+				case '\\': sb.append("\\\\"); break;
+				case '\'': sb.append("\\'"); break;
+				case '\n': sb.append("\\n"); break;
+				case '\r': sb.append("\\r"); break;
+				case '\u2028': sb.append("\\u2028"); break;
+				case '\u2029': sb.append("\\u2029"); break;
+				default: sb.append(c);
+			}
+		}
+		return sb.append('\'').toString();
 	}
 
 	/**
@@ -722,10 +742,10 @@ public class MarkdownParserSession extends ReaderParserSession implements Record
 			var cell = i < cells.size() ? cells.get(i) : null;
 			if (!first) sb.append(",");
 			first = false;
-			sb.append(header).append(":");
+			sb.append(quoteJson5(header)).append(":");
 			if (eq(header, "_type")) {
 				// Keep _type as a quoted string so the JSON5 parser can resolve it
-				sb.append(cell == null ? "null" : "'" + cell + "'");
+				sb.append(cell == null ? "null" : quoteJson5(cell));
 			} else {
 				sb.append(cellToJson5(cell));
 			}
@@ -748,9 +768,9 @@ public class MarkdownParserSession extends ReaderParserSession implements Record
 			var val = cells.get(1);
 			if (!first) sb.append(",");
 			first = false;
-			sb.append(key).append(":");
+			sb.append(quoteJson5(key)).append(":");
 			if (eq(key, "_type")) {
-				sb.append(val == null ? "null" : "'" + val + "'");
+				sb.append(val == null ? "null" : quoteJson5(val));
 			} else {
 				sb.append(cellToJson5(val));
 			}

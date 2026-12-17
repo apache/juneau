@@ -901,7 +901,7 @@ public class OidcRelyingParty {
 	 * @return A new {@link OidcSessionAuthFilter} bound to this RP's session store + cookie name.
 	 */
 	public OidcSessionAuthFilter authFilter() {
-		return new OidcSessionAuthFilter(sessionStore, cookieName);
+		return new OidcSessionAuthFilter(sessionStore, cookieName, clock);
 	}
 
 	/**

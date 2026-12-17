@@ -251,9 +251,9 @@ public class MsgPackParserSession extends InputStreamParserSession implements To
 							var bpm = m.getPropertyMeta(pName);
 							if (bpm == null) {
 								if (pName.equals(getBeanTypePropertyName(eType)))
-									readAnything(string(), is, null, null);
+									readAnything(object(), is, null, null);
 								else
-									onUnknownProperty(pName, m, readAnything(string(), is, null, null));
+									onUnknownProperty(pName, m, readAnything(object(), is, null, null));
 							} else {
 								var cm = (ClassMeta<?>) bpm.getBeanInfo();
 								Object value = readAnything(cm, is, m.getBean(false), bpm);

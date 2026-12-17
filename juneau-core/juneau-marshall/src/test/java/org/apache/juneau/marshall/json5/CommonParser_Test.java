@@ -16,6 +16,7 @@
  */
 package org.apache.juneau.marshall.json5;
 
+import static org.apache.juneau.BasicTestUtils.*;
 import static org.apache.juneau.bct.BctAssertions.*;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -148,6 +149,20 @@ class CommonParser_Test extends TestBase {
 		p.read(json, B.class);
 		assertSize(1, MyParserListener.events);
 		assertEquals("unknownProperty, line 1, column 5", MyParserListener.events.get(0));
+	}
+
+	@Test void a05_longStringConcatenationBoundedByParseDepth() {
+		var sb = new StringBuilder("{a:'x'");
+		for (var i = 0; i < 2000; i++)
+			sb.append("+'x'");
+		sb.append("}");
+		var json = sb.toString();
+		assertThrowsWithMessage(ParseException.class, "Maximum parse depth exceeded", () -> Json5Parser.DEFAULT.read(json, Map.class, String.class, Object.class));
+	}
+
+	@Test void a06_shortStringConcatenationStillParses() throws Exception {
+		var m = (Map<String,Object>) Json5Parser.DEFAULT.read("{a:'x'+'y'+'z'}", Map.class, String.class, Object.class);
+		assertEquals("xyz", m.get("a"));
 	}
 
 	public static class MyParserListener extends ParserListener {

@@ -23,6 +23,7 @@ import static org.apache.juneau.marshall.parquet.ParquetSchemaElement.*;
 import java.io.*;
 import java.lang.reflect.*;
 import java.nio.charset.*;
+import java.nio.file.*;
 import java.util.*;
 
 import org.apache.juneau.marshall.*;
@@ -68,11 +69,18 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 		return parquetDebugOverride != null ? parquetDebugOverride : env("juneau.parquet.debug", false);
 	}
 
+	private static Path debugLogFile;
+
+	private static synchronized Path debugLogFile() throws IOException {
+		if (debugLogFile == null)
+			debugLogFile = Files.createTempFile("juneau-parquet-debug-", ".log");
+		return debugLogFile;
+	}
+
 	private static void parquetDebugLog(String msg) {
 		try {
-			var f = java.nio.file.Paths.get(env("java.io.tmpdir", "/tmp"), "juneau-parquet-debug.log");
-			java.nio.file.Files.writeString(f, "[Parquet DEBUG] " + msg + "\n",
-				java.nio.file.StandardOpenOption.CREATE, java.nio.file.StandardOpenOption.APPEND);
+			Files.writeString(debugLogFile(), "[Parquet DEBUG] " + msg + "\n",
+				StandardOpenOption.APPEND);
 		} catch (@SuppressWarnings("unused") IOException ignored) {
 			// ignore
 		}
@@ -238,10 +246,15 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 			throw new ParseException("Invalid Parquet magic");
 		int footerLen = readLe4(bytes, bytes.length - 8);
 		int footerStart = bytes.length - 8 - footerLen;
-		if (footerStart < 4)
+		if (footerLen < 0 || footerStart < 4)
 			throw new ParseException("Invalid footer length");
 		var footer = Arrays.copyOfRange(bytes, footerStart, bytes.length - 8);
-		var meta = readFileMetaData(footer);
+		FileMeta meta;
+		try {
+			meta = readFileMetaData(footer);
+		} catch (IndexOutOfBoundsException | NegativeArraySizeException | ArithmeticException | IllegalArgumentException | ClassCastException | NullPointerException e) {
+			throw new ParseException(e, "Malformed Parquet footer");
+		}
 		if (meta.numRows() < 0 || meta.numRows() > effectiveMaxCount())
 			throw new ParseException("Invalid numRows: %s", meta.numRows());
 		ClassMeta<?> effectiveType = type;
@@ -257,7 +270,12 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 				|| inner == Character.class || Number.class.isAssignableFrom(inner)))
 				elementType = ctx.getMarshallingContext().getClassMeta(Map.class);
 		}
-		var rows = readAllRows(bytes, meta, elementType, meta.schemaRepetition(), meta.rawByteArrayPaths(), meta.uuidPaths(), meta.columnLogical());
+		List<?> rows;
+		try {
+			rows = readAllRows(bytes, meta, elementType, meta.schemaRepetition(), meta.rawByteArrayPaths(), meta.uuidPaths(), meta.columnLogical());
+		} catch (IndexOutOfBoundsException | NegativeArraySizeException | ArithmeticException | IllegalArgumentException | ClassCastException | NullPointerException e) {
+			throw new ParseException(e, "Malformed Parquet data");
+		}
 		// Unwrap ValueHolder {value: X} when single row has "value" key and target expects scalar (not Map/List<Map>)
 		boolean targetWantsScalar = !type.isMap()
 			&& !(type.isCollection() && type.getElementType() != null && type.getElementType().isMap())
@@ -388,6 +406,34 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 	 * configured.
 	 */
 	static final int DEFAULT_MAX_DECOMPRESSED_BYTES = 64 * 1024 * 1024;
+
+	/**
+	 * Verifies that a row group declaring rows also carries column data.
+	 *
+	 * <p>
+	 * Rows are materialised from column data, so a row group that declares a positive row count but has no
+	 * columns would otherwise allocate one empty row per declared row without any backing data.
+	 *
+	 * @param numRows The declared row count of the row group.
+	 * @param columnCount The number of column chunks in the row group.
+	 * @throws ParseException If rows are declared but no columns are present.
+	 */
+	static void checkRowGroupHasColumns(long numRows, int columnCount) throws ParseException {
+		if (numRows > 0 && columnCount == 0)
+			throw new ParseException("Row group declares %s rows but contains no columns", numRows);
+	}
+
+	/**
+	 * Verifies that a column carries at least as many values as its row group declares rows.
+	 *
+	 * @param valueCount The number of values decoded for the column.
+	 * @param numRows The declared row count of the row group.
+	 * @throws ParseException If the column is shorter than the row group.
+	 */
+	static void checkColumnLength(int valueCount, long numRows) throws ParseException {
+		if (valueCount < numRows)
+			throw new ParseException("Column holds %s values but the row group declares %s rows", valueCount, numRows);
+	}
 
 	/**
 	 * Clamps an untrusted row-count to a sane initial-capacity ceiling before it is handed to an
@@ -835,6 +881,9 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 	}
 
 	private List<?> readRowGroupRows(byte[] fileBytes, RowGroupMeta group, int numRows, ClassMeta<?> elementType, Map<String,Integer> schemaRepetition, Set<String> rawByteArrayPaths, Set<String> uuidPaths, Map<String,ColumnLogical> columnLogical, DecompressionBudget budget) throws ParseException {
+		// A schema with no leaf columns (e.g. a bean with no properties) legitimately has rows and no column chunks.
+		if (!schemaRepetition.isEmpty())
+			checkRowGroupHasColumns(numRows, group.columns().size());
 		var columnData = new LinkedHashMap<String,List<Object>>();
 		var maxLength = effectiveMaxLength();
 		var maxCount = effectiveMaxCount();
@@ -846,8 +895,10 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 				values = readListColumnChunk(fileBytes, cc, numRows, trim, maxLength, maxCount, budget);
 			else if (isMapKeyValueColumnPath(path))
 				values = readMapKeyValueColumnChunk(fileBytes, cc, numRows, trim, maxLength, maxCount, budget);
-			else
+			else {
 				values = readColumnChunk(fileBytes, cc, numRows, schemaRepetition, rawByteArrayPaths, uuidPaths, columnLogical, trim, maxLength, maxCount, budget);
+				checkColumnLength(values.size(), numRows);
+			}
 			columnData.put(path, values);
 		}
 		if (parquetDebug()) {
@@ -1279,7 +1330,7 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 						values.add(null);
 				} else {
 					int idx = idxDecoder.readInt();
-					if (idx >= dictionary.size())
+					if (idx < 0 || idx >= dictionary.size())
 						throw new ParseException("Dictionary index %s out of range [0,%s)", idx, dictionary.size());
 					values.add(dictionary.get(idx));
 				}

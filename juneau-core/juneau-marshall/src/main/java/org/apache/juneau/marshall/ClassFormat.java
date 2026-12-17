@@ -87,7 +87,11 @@ import java.util.function.*;
  * <h2 class='topic'>Class-name guard</h2>
  *
  * <p>
- * Parsed names are resolved without running static initializers.  To restrict which types may be resolved at all, set
+ * Parsed names are resolved without running static initializers.  When no guard is configured, a built-in default guard
+ * ({@link #isDefaultClassNameAllowed(String)}) declines names in platform-internal, reflection, scripting and process-control
+ * packages.  Names longer than {@link #MAX_NAME_LENGTH} characters, array names with more than {@link #MAX_ARRAY_DIMENSIONS}
+ * dimensions, and nested-type names that would need more than {@link #MAX_NESTED_ATTEMPTS} retries are treated as unresolvable.
+ * To restrict which types may be resolved further, set
  * {@link MarshallingContext.Builder#classNameGuard(Predicate)} on the serializer or parser; the parse path then vets
  * every candidate name with that guard through {@link #parse(String, ClassFormat, ClassLoader, Predicate)}.
  *
@@ -151,6 +155,55 @@ public enum ClassFormat {
 	 * to a unique {@link Class} without a registry hint, and adding such a hint is out of scope.
 	 */
 	SIMPLE_NAME;
+
+	/** Maximum accepted length of a class name on the parser path. */
+	public static final int MAX_NAME_LENGTH = 4096;
+
+	/** Maximum accepted number of array dimensions on the parser path (the JVM limit). */
+	public static final int MAX_ARRAY_DIMENSIONS = 255;
+
+	/** Maximum number of nested-type rewrite attempts made for one name. */
+	public static final int MAX_NESTED_ATTEMPTS = 16;
+
+	private static final String[] DEFAULT_DENIED_PREFIXES = {
+		"java.lang.reflect.", "java.lang.invoke.", "java.lang.instrument.", "java.lang.management.",
+		"javax.script.", "javax.management.", "sun.", "jdk.internal.", "com.sun.", "jdk.nashorn."
+	};
+
+	private static final String[] DEFAULT_DENIED_NAMES = {
+		"java.lang.Runtime", "java.lang.ProcessBuilder", "java.lang.Process", "java.lang.ClassLoader",
+		"java.lang.System", "java.lang.Thread", "java.lang.ThreadGroup", "java.net.URLClassLoader"
+	};
+
+	/**
+	 * Built-in class-name check used when no explicit guard is configured.
+	 *
+	 * <p>
+	 * Returns <jk>false</jk> for names in platform-internal, reflection, invocation, scripting, management and
+	 * process-control packages, and for a small set of runtime-control types.  Array descriptor forms such as
+	 * {@code "[Ljava.lang.Runtime;"} and FQCN array forms are checked by their component name.
+	 *
+	 * @param name The candidate class name.  Can be <jk>null</jk> (returns <jk>false</jk>).
+	 * @return <jk>true</jk> if the name is permitted by default.
+	 */
+	public static boolean isDefaultClassNameAllowed(String name) {
+		if (name == null || name.length() > MAX_NAME_LENGTH)
+			return false;
+		var n = name.trim();
+		while (n.startsWith("["))
+			n = n.substring(1);
+		if (n.startsWith("L") && n.endsWith(";"))
+			n = n.substring(1, n.length() - 1);
+		while (n.endsWith("[]"))
+			n = n.substring(0, n.length() - 2);
+		for (var d : DEFAULT_DENIED_NAMES)
+			if (eq(n, d) || n.startsWith(d + "$"))
+				return false;
+		for (var p : DEFAULT_DENIED_PREFIXES)
+			if (n.startsWith(p))
+				return false;
+		return true;
+	}
 
 	/**
 	 * Formats the specified {@link Class} using this format.
@@ -239,7 +292,7 @@ public enum ClassFormat {
 	 * @param classLoader The class loader. Can be <jk>null</jk> (uses
 	 *   {@link Thread#getContextClassLoader() context class loader}).
 	 * @param classNameGuard The guard returning <jk>true</jk> for permitted class names.
-	 * 	<br>Can be <jk>null</jk> (all names allowed).
+	 * 	<br>Can be <jk>null</jk> (the built-in default guard is used).
 	 * @return The parsed {@link Class}, or <jk>null</jk> if {@code value} is <jk>null</jk> or blank.
 	 * @throws IllegalArgumentException If the value cannot be resolved or the guard rejects it.
 	 * @throws UnsupportedOperationException If {@code format} is {@link #SIMPLE_NAME}.
@@ -253,9 +306,12 @@ public enum ClassFormat {
 		var fmt = format == null ? FQCN : format;
 		if (fmt == SIMPLE_NAME)
 			throw new UnsupportedOperationException("SIMPLE_NAME is serialize-only — use FQCN or BINARY_NAME for round-trippable wires");
+		if (s.length() > MAX_NAME_LENGTH)
+			throw iaex("Could not resolve class: name is too long");
 		var cl = classLoader != null ? classLoader : Thread.currentThread().getContextClassLoader();
+		Predicate<String> guard = classNameGuard != null ? classNameGuard : ClassFormat::isDefaultClassNameAllowed;
 		try {
-			return resolveWithArraySuffix(s, cl, classNameGuard);
+			return resolveWithArraySuffix(s, cl, guard);
 		} catch (ClassNotFoundException firstAttempt) {
 			throw iaex("Could not resolve class '%s' for format %s: %s", value, format, firstAttempt.getMessage());
 		}
@@ -273,7 +329,9 @@ public enum ClassFormat {
 		var dims = 0;
 		var leaf = s;
 		while (leaf.endsWith("[]")) {
-			dims++;
+			if (++dims > MAX_ARRAY_DIMENSIONS)
+				throw new ClassNotFoundException(s.substring(0, Math.min(s.length(), 64)));
+
 			leaf = leaf.substring(0, leaf.length() - 2);
 		}
 		if (dims == 0)
@@ -323,8 +381,11 @@ public enum ClassFormat {
 	 */
 	private static Class<?> nestedTypeFallback(String s, ClassLoader cl, Predicate<String> guard) {
 		var chars = s.toCharArray();
+		var attempts = 0;
 		for (var i = chars.length - 1; i > 0; i--) {
 			if (chars[i] == '.' && i + 1 < chars.length && Character.isUpperCase(chars[i + 1])) {
+				if (++attempts > MAX_NESTED_ATTEMPTS)
+					return null;
 				chars[i] = '$';
 				var candidate = new String(chars);
 				if (! isAllowed(guard, candidate))

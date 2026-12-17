@@ -249,8 +249,12 @@ public class CsvParserSession extends ReaderParserSession implements RecordReada
 				var val = i < row.size() ? row.get(i) : null;
 				m.put(headers.get(i), readCellValue(val, object()));
 			}
-			if (m.containsKey(typeColName))
-				return cast(m, null, eType);
+			if (m.containsKey(typeColName)) {
+				var casted = cast(m, null, eType);
+				if (nn(casted) && ! eType.inner().isInstance(casted))
+					throw new ParseException(this, "Row type is not assignable to '%s'", eType);
+				return casted;
+			}
 			throw new ParseException(this, "Polymorphic type '%s' requires _type column for resolution", eType);
 		}
 		if (eType.isBean()) {
@@ -279,8 +283,11 @@ public class CsvParserSession extends ReaderParserSession implements RecordReada
 			var typeVal = row.get(typeColIdx);
 			if (nn(typeVal) && ! typeVal.trim().isEmpty()) {
 				var resolved = getClassMeta(typeVal.trim(), null, eType);
-				if (resolved != null && resolved.isBean())
+				if (resolved != null && resolved.isBean()) {
+					if (! eType.inner().isAssignableFrom(resolved.inner()))
+						throw new ParseException(this, "Row type is not assignable to '%s'", eType);
 					beanType = resolved;
+				}
 			}
 		}
 		var m = newBeanMap(outer, beanType.inner());
@@ -348,7 +355,7 @@ public class CsvParserSession extends ReaderParserSession implements RecordReada
 			if (allowNestedStructures && !val.isEmpty()) {
 				var trimmed = isTrimStrings() ? val.trim() : val;
 				if (trimmed.startsWith("{") || trimmed.startsWith("[")) {
-					var parsed = CsvCellParser.read(trimmed, nullValue);
+					var parsed = CsvCellParser.read(trimmed, nullValue, DEFAULT_MAX_PARSE_DEPTH);
 					if (parsed != null)
 						return convertToType(parsed, eType);
 				}

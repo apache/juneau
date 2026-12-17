@@ -1,0 +1,204 @@
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License.  You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# reviewed-safe is an internal scan marker used to schedule review work.
+# It is not a security guarantee.
+schema: 1
+rubric-current: 3
+rules-version: 1
+files:
+  src/main/java/org/apache/juneau/terminal/report/JUnitXmlParser.java:
+    blob: d9f7e3072dee4fa354c9b06f032b2179ababd3ee
+    tier: 2
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 2
+    reviewer: opus
+    note: "Streams a test-report XML file through a secure StAX factory under file-size, test-count and text-length limits and clips every kept field."
+    depends-on: {}
+  src/main/java/org/apache/juneau/terminal/report/JUnitXmlReportReader.java:
+    blob: da7c37ab7effef79c35138febd488cfafc7a5d93
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Framework key validated against whitelist pattern before use.
+    depends-on:
+      src/main/java/org/apache/juneau/terminal/report/JUnitXmlParser.java: d9f7e3072dee4fa354c9b06f032b2179ababd3ee
+  src/main/java/org/apache/juneau/terminal/report/JestJsonReportReader.java:
+    blob: 0b2ef1829191c0a13071ae0989ddf190b143e5c0
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Jest JSON output clipped safely with limits on message and trace length.
+    depends-on: {}
+  src/main/java/org/apache/juneau/terminal/report/PlaywrightJsonReportReader.java:
+    blob: 169f6ac4b011d1783825851e57b57547cb789a30
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Playwright JSON output clipped safely with depth check and limits on lengths.
+    depends-on: {}
+  src/main/java/org/apache/juneau/terminal/report/ReportBuilder.java:
+    blob: 6e944af7e92c6d88c49acce7622e70795dddd038
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: ReportBuilder is a simple mutable accumulator with no input validation.
+    depends-on: {}
+  src/main/java/org/apache/juneau/terminal/report/ReportJson.java:
+    blob: e2c20f0c440baed1f7fe7cfd937ff74622bdc715
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: ReportJson reads files with size checks and safe type conversions with defaults.
+    depends-on: {}
+  src/main/java/org/apache/juneau/terminal/report/ReportLimits.java:
+    blob: 22ba341c9732fe282ae9ecb55acb412e338a6149
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: ReportLimits enforces all-positive bounds with constructor validation.
+    depends-on: {}
+  src/main/java/org/apache/juneau/terminal/report/ReportReader.java:
+    blob: 53bd0d4c0629d01a2f1323934ced40400911ad0e
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: interface for reading test reports with bounded limits and no exception throwing
+    depends-on: {}
+  src/main/java/org/apache/juneau/terminal/report/ReportReaders.java:
+    blob: 8c61117f5d46f3026be42424c436c79787ce4f8e
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: ReportReaders selects readers from fixed kind set via switch with no defaults.
+    depends-on: {}
+  src/main/java/org/apache/juneau/terminal/report/ReportResult.java:
+    blob: 8657f3a0d990f27e43ce88e1f3f42de11f30273c
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: ReportResult validates fw against pattern and clips all string outputs within bounds.
+    depends-on: {}
+  src/main/java/org/apache/juneau/terminal/report/ReportTest.java:
+    blob: c8db2002d5da2b9ca6d25db654a8a3f5d259c55b
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: record class holding test result data with read-only fields
+    depends-on: {}
+  src/main/java/org/apache/juneau/terminal/report/ReportText.java:
+    blob: aa20aa2a75dcfaca0f8129a19b2211471440db12
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "ReportText strips ANSI codes and clips text; common-dir logic normalizes path separators."
+    depends-on: {}
+  src/main/java/org/apache/juneau/terminal/report/SurefireReportReader.java:
+    blob: bf631be67c08636f2d1ff51fc7be9cc25a38927b
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: SurefireReportReader lists directory safely with try-catch and delegates parsing.
+    depends-on:
+      src/main/java/org/apache/juneau/terminal/report/JUnitXmlParser.java: d9f7e3072dee4fa354c9b06f032b2179ababd3ee
+  src/main/java/org/apache/juneau/terminal/report/TerminalEvent.java:
+    blob: ecede8c19b362c06c2b1fb275eed44a14bf8deb4
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: TerminalEvent validates all inputs with range checks and enum parsing.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json/JsonParserSession.java: 35438fdc29f732c178d50a342fde1cc7abbcda0a
+  src/main/java/org/apache/juneau/terminal/report/TerminalViewChecks.java:
+    blob: e5d55868a16149b533c6a46cd7cb2b38249d55d4
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "TerminalViewChecks validates identifiers, URLs, and paths with strict regex patterns."
+    depends-on: {}

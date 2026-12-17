@@ -109,7 +109,7 @@ public class IniParserSession extends ReaderParserSession implements RecordReada
 			if (!type.isBean() && !type.isMap())
 				throw new ParseException(this, "INI format requires bean or Map<String,?> target. Got: %s", type.inner().getName());
 			if (type.isMap()) {
-				var result = buildMapFromSections(sections, "");
+				var result = buildMapFromSections(sections, findParentPaths(sections), "");
 				return (T) convertMapToTarget(result, type);
 			}
 			var bm = toBeanMap(type.newInstance(getOuter()));
@@ -189,6 +189,15 @@ public class IniParserSession extends ReaderParserSession implements RecordReada
 	}
 
 	private void populateBean(BeanMap<?> bm, Map<String,Map<String,String>> sections, String sectionPath) throws ParseException, ExecutableException {
+		enterParseDepth();
+		try {
+			populateBeanImpl(bm, sections, sectionPath);
+		} finally {
+			exitParseDepth();
+		}
+	}
+
+	private void populateBeanImpl(BeanMap<?> bm, Map<String,Map<String,String>> sections, String sectionPath) throws ParseException, ExecutableException {
 		var defaultSection = sections.get(sectionPath);
 		if (defaultSection != null) {
 			for (Entry<String,String> e : defaultSection.entrySet()) {
@@ -246,7 +255,31 @@ public class IniParserSession extends ReaderParserSession implements RecordReada
 		}
 	}
 
-	private Map<String,Object> buildMapFromSections(Map<String,Map<String,String>> sections, String sectionPath) throws ParseException, ExecutableException {
+	/**
+	 * Collects every section path that has at least one nested section beneath it, in a single pass.
+	 */
+	private static Set<String> findParentPaths(Map<String,Map<String,String>> sections) {
+		var parents = new HashSet<String>();
+		for (var name : sections.keySet()) {
+			var idx = name.indexOf(SECTION_PATH_DELIMITER);
+			while (idx >= 0) {
+				parents.add(name.substring(0, idx));
+				idx = name.indexOf(SECTION_PATH_DELIMITER, idx + 1);
+			}
+		}
+		return parents;
+	}
+
+	private Map<String,Object> buildMapFromSections(Map<String,Map<String,String>> sections, Set<String> parentPaths, String sectionPath) throws ParseException, ExecutableException {
+		enterParseDepth();
+		try {
+			return buildMapFromSectionsImpl(sections, parentPaths, sectionPath);
+		} finally {
+			exitParseDepth();
+		}
+	}
+
+	private Map<String,Object> buildMapFromSectionsImpl(Map<String,Map<String,String>> sections, Set<String> parentPaths, String sectionPath) throws ParseException, ExecutableException {
 		var result = new LinkedHashMap<String,Object>();
 		var defaultSection = sections.get(sectionPath);
 		if (defaultSection != null) {
@@ -270,9 +303,9 @@ public class IniParserSession extends ReaderParserSession implements RecordReada
 			if (result.containsKey(childName))
 				continue;
 			var childPath = sectionPath.isEmpty() ? childName : sectionPath + SECTION_PATH_DELIMITER + childName;
-			var hasNested = sections.keySet().stream().anyMatch(s -> s.startsWith(childPath + SECTION_PATH_DELIMITER));
+			var hasNested = parentPaths.contains(childPath);
 			if (hasNested) {
-				result.put(childName, buildMapFromSections(sections, childPath));
+				result.put(childName, buildMapFromSections(sections, parentPaths, childPath));
 			} else if (childSection != null) {
 				var map = new LinkedHashMap<String,Object>();
 				for (Entry<String,String> e : childSection.entrySet())

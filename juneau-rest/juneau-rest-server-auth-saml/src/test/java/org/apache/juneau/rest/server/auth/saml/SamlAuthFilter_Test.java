@@ -196,7 +196,7 @@ class SamlAuthFilter_Test extends TestBase {
 	}
 
 	// -----------------------------------------------------------------------------------------------------------------
-	// H: extractRoles — non-ClaimsPrincipal → empty roles; rolesClaim value not a List → empty roles
+	// H: extractRoles — non-ClaimsPrincipal → empty roles; rolesClaim single String value → one-element role set
 	// -----------------------------------------------------------------------------------------------------------------
 
 	@Test void h01_nonClaimsPrincipal_emptyRoles() throws Exception {
@@ -209,15 +209,15 @@ class SamlAuthFilter_Test extends TestBase {
 		assertTrue(result.get().getRoles().isEmpty());
 	}
 
-	@Test void h02_rolesClaim_notAList_emptyRoles() throws Exception {
-		// roles claim is a String, not a List → extractRoles returns emptySet()
+	@Test void h02_rolesClaim_singleString_oneRole() throws Exception {
+		// roles claim is a single String → extractRoles returns a one-element set
 		var cp = new ClaimsPrincipal("alice", Map.of("roles", "admin"));
 		var v = validator(x -> cp);
 		var f = SamlAuthFilter.create().validator(v).build();
 		var b64 = Base64.getEncoder().encodeToString("<x/>".getBytes(StandardCharsets.UTF_8));
 		var result = f.authenticate(req("/saml/acs", b64));
 		assertTrue(result.isPresent());
-		assertTrue(result.get().getRoles().isEmpty());
+		assertEquals(Set.of("admin"), result.get().getRoles());
 	}
 
 	@Test void h03_rolesClaim_listWithNonStringItem_skipped() throws Exception {

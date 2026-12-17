@@ -20,6 +20,7 @@ import org.apache.juneau.*;
 import org.apache.juneau.http.*;
 import org.apache.juneau.marshall.json5.*;
 import org.apache.juneau.rest.mock.classic.*;
+import org.apache.juneau.rest.server.config.*;
 import org.junit.jupiter.api.*;
 
 class Rest_AllowContentParam_Test extends TestBase {
@@ -54,6 +55,18 @@ class Rest_AllowContentParam_Test extends TestBase {
 		public Json5Map put(@Content Json5Map body) {
 			return body;
 		}
+	}
+
+	public static class A6 implements BasicJsonConfig {
+		@RestOp
+		public Json5Map put(@Content Json5Map body) {
+			return body;
+		}
+	}
+
+	@Test void a03_offByDefaultInDefaultConfig() throws Exception {
+		var a6 = MockRestClient.build(A6.class);
+		a6.put("/?content=(c=d)", "{a:'b'}").run().assertContent("{\"a\":\"b\"}");
 	}
 
 	@Test void a02_offByDefault() throws Exception {

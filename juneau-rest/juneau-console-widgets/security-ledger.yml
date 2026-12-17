@@ -1,0 +1,297 @@
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License.  You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# reviewed-safe is an internal scan marker used to schedule review work.
+# It is not a security guarantee.
+schema: 1
+rubric-current: 3
+rules-version: 1
+files:
+  src/main/java/org/apache/juneau/console/widgets/ActionBarItem.java:
+    blob: 71f76612abbc5614ba079b55251d7e5427cba774
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Marker interface for action bar items.
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/widgets/ActionRef.java:
+    blob: b3b736e803430ccdc4aba0681c4f5e22cd02d271
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Opaque id holder for action references with no external input processing.
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/widgets/Badge.java:
+    blob: fa0f1e4adf0bfe284598a44a05a193e56a61a118
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Badge holder with count or dot, validated mutually exclusive fields."
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/widgets/BarBadge.java:
+    blob: c8a27e27e97ef27482e9d7a5cfb4a6b85d76522b
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Data bean for bar badge widget with fluent builder API.
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/widgets/BarSlot.java:
+    blob: 9d548ff051d7b3fbbbc22ddb18f82beec5a22c9b
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Bar slot container with same-origin refreshUrl validation via SafePathTemplate.
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/widgets/BarText.java:
+    blob: c8b1d7f93fffe68f8feaf8f8bd6343ae49d054a4
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Data bean for bar text widget with factory method.
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/widgets/BarWidget.java:
+    blob: 485ca6fb098c50f6250874ed5638a8131fc56102
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Sealed interface for bar widgets with closed permits.
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/widgets/Behavior.java:
+    blob: 8e64abc1300964812fd17ec5d038a94b836a1fa2
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Enum for action behavior with three fixed values.
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/widgets/CalendarDef.java:
+    blob: 93bbf4f0c87e3cac7ef58aaf6aa4973921f694d1
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Calendar definition with endpoint URL template validated via SafePathTemplate and id regex check.
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/widgets/CalendarEvent.java:
+    blob: c3ab2de0609fffac1aac4b9a471fe2dd813d7d69
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Calendar event with href validated via SafePathTemplate and fail-soft date parsing.
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/widgets/EventCategory.java:
+    blob: 8cb19ec27ac6b78d7eeb18ed4aba79508f1b57cc
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Event category holder with fixed color token families.
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/widgets/FormDef.java:
+    blob: bf859ad113fcee03bfe8e7d404528dd9b83683bc
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Form definition with input type allowlist, pattern length-limit and date validation."
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/widgets/MenuItem.java:
+    blob: 5ffd8a314df2ff89ab0c04aaf65de547619e4cd4
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Menu item with href same-origin validation and safe token regex.
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/widgets/ModalDef.java:
+    blob: 1169615f38017f83ad0cd3d16b7e7d569a9d9806
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Modal dialog with field kind and nav token allowlists, child action validation."
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/widgets/Op.java:
+    blob: 71a967bec22084e5cb6e0c0aa2f5454aa512a822
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Enum for declarative rule operators with wire tokens.
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/widgets/SafeAction.java:
+    blob: 4c5cceeabbd95aedf23c416b6c9ab3d81ff30dcd
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Enum for client-only action bar items with wire tokens and labels.
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/widgets/ServerValues.java:
+    blob: 7c35ab011a4c9c224b7de84d82ea2f786331499c
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Server values holder with lambda provider validation.
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/svl/ExprEvaluator.java: 53e31b43b797bfd42d0689812cadc1c30ca961c1
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/svl/ExprSegment.java: 5c5cb90636e2e4c10d64070adb18cc7f03564a03
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/svl/VarTemplateCompiler.java: 55983fa94eb16201d321f57c9d0d156df5c1df65
+  src/main/java/org/apache/juneau/console/widgets/ServerValuesRegistry.java:
+    blob: 160a3613a35dbb726d1dc8fd16c855fabc41a9e8
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Registry for server values with scalar type validation on resolution.
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/svl/ExprEvaluator.java: 53e31b43b797bfd42d0689812cadc1c30ca961c1
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/svl/ExprSegment.java: 5c5cb90636e2e4c10d64070adb18cc7f03564a03
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/svl/VarTemplateCompiler.java: 55983fa94eb16201d321f57c9d0d156df5c1df65
+  src/main/java/org/apache/juneau/console/widgets/ServerValuesValue.java:
+    blob: 15912fc3ca6c10402f7006ece45b21c79cbc7e10
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Immutable server value declaration holder with provider function.
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/svl/ExprEvaluator.java: 53e31b43b797bfd42d0689812cadc1c30ca961c1
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/svl/ExprSegment.java: 5c5cb90636e2e4c10d64070adb18cc7f03564a03
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/svl/VarTemplateCompiler.java: 55983fa94eb16201d321f57c9d0d156df5c1df65
+  src/main/java/org/apache/juneau/console/widgets/StatusTone.java:
+    blob: c6deb6c0b850269c7c01e271ba2fe054ff023691
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Enum for status tone palette with closed wire-token validation.
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/widgets/Widget.java:
+    blob: aba9ae2be52c55af91736cbc2058655ad74d9a32
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Marker interface for widget primitives with fail-closed validation contract.
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/widgets/WidgetsMixin.java:
+    blob: c82cb4cd3579265385b43c898e6c3417eef7631e
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Static asset serving with classpath resource validation and fail-closed widget validation gate.
+    depends-on:
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/processor/LegacyHttpResponseAdapter.java: 5793c0bded16dd5dcdaaa8b0941727ad46c814f1
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/processor/MdcAsyncListener.java: 09dbb7d46ed868cf63da7f240f4accd2f8d74aa2

@@ -1,0 +1,128 @@
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License.  You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# reviewed-safe is an internal scan marker used to schedule review work.
+# It is not a security guarantee.
+schema: 1
+rubric-current: 3
+rules-version: 1
+files:
+  src/main/java/org/apache/juneau/microservice/jetty/BasicJettyServerFactory.java:
+    blob: 29a8a45b24d4a559e86dabd531f8f9719fe1c5db
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Jetty server factory with temp file cleanup and host validation; DTD validation disabled for security."
+    depends-on: {}
+  src/main/java/org/apache/juneau/microservice/jetty/HealthProbeConfiguration.java:
+    blob: d38368c0d067bcc412dc6613af7ce68042ba8403
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Configuration creates default health probe bean conditionally on absence.
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+  src/main/java/org/apache/juneau/microservice/jetty/JettyConfiguration.java:
+    blob: 2a4f09adca17ff97e5e64acdaac25c6d49e08ea0
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Configuration creates Jetty beans conditionally; component shared across MicroserviceListener."
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      juneau-microservice/juneau-microservice:src/main/java/org/apache/juneau/microservice/Microservice.java: b75780059a195dd892696db6919adc68392b7a0e
+      src/main/java/org/apache/juneau/microservice/jetty/JettyServerComponent.java: e2fcf847323d31384f12c686ef4c62b91f069814
+  src/main/java/org/apache/juneau/microservice/jetty/JettyLogger.java:
+    blob: aa525c01c5121701ea2e3e0fce3fb1d2b4a45211
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Logger adapter delegates formatting to MessageFormatter and level mapping to built-in Java logging.
+    depends-on: {}
+  src/main/java/org/apache/juneau/microservice/jetty/JettyMicroservice.java:
+    blob: fa331e1a35e175abdf94af1cf7c18cb973c52b5d
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Launcher delegates to Microservice builder and JettyConfiguration; console disabled via parameter."
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      juneau-microservice/juneau-microservice:src/main/java/org/apache/juneau/microservice/Microservice.java: b75780059a195dd892696db6919adc68392b7a0e
+  src/main/java/org/apache/juneau/microservice/jetty/JettyServerComponent.java:
+    blob: e2fcf847323d31384f12c686ef4c62b91f069814
+    tier: 3
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 3
+    reviewer: opus
+    note: "Starts Jetty from bundled or explicitly named config bound to loopback by default, reads files only for named configs, and mounts operator-listed servlets and filters."
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/cp/BasicFileFinder.java: 1f9887df0ae3b58bc1e3fca1a6e77e63a23022b5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/cp/FileFinder.java: efd1a79a717885c1349da363294707f6253d4e0f
+      juneau-microservice/juneau-microservice:src/main/java/org/apache/juneau/microservice/Microservice.java: b75780059a195dd892696db6919adc68392b7a0e
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+  src/main/java/org/apache/juneau/microservice/jetty/JettyServerFactory.java:
+    blob: a43a9e2e0ebf111630b153987d6a047e26977906
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Factory interface for creating Jetty servers; contract delegates implementation."
+    depends-on: {}
+  src/main/java/org/apache/juneau/microservice/jetty/JettySettings.java:
+    blob: d15ae7a0c6d008b28e7313d47aaa2e6fa0b3d56f
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Settings builder handles multiple input types for jettyXml; timeouts bounded in read()."
+    depends-on: {}

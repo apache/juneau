@@ -162,6 +162,17 @@ class RestContext_ErrorBodyAndSwagger_Test extends org.apache.juneau.TestBase {
 		assertNotNull(second);
 	}
 
+	@Test void d03_documentCaches_stayBounded_manyLocales() throws Exception {
+		var ctx = new RestContext(argsOf(Fix_Bare.class, Fix_Bare::new));
+		for (var i = 0; i < 100; i++) {
+			var locale = new Locale.Builder().setLanguage("ab" + (char)('a' + i / 26) + (char)('a' + i % 26)).build();
+			assertTrue(ctx.getSwagger(locale).isPresent());
+			assertTrue(ctx.getOpenApi(locale).isPresent());
+		}
+		assertTrue(ctx.swaggerCache.size() <= RestContext.MAX_CACHED_DOC_LOCALES, "size=" + ctx.swaggerCache.size());
+		assertTrue(ctx.openApiCache.size() <= RestContext.MAX_CACHED_DOC_LOCALES, "size=" + ctx.openApiCache.size());
+	}
+
 	//-----------------------------------------------------------------------------------------------------------
 	// e - properties()/toString(): fans out to ~20 getters in a single call
 	//-----------------------------------------------------------------------------------------------------------

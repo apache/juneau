@@ -1,0 +1,249 @@
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License.  You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# reviewed-safe is an internal scan marker used to schedule review work.
+# It is not a security guarantee.
+schema: 1
+rubric-current: 3
+rules-version: 1
+files:
+  src/main/java/org/apache/juneau/rest/client/mcp/auth/EphemeralStore.java:
+    blob: 82bfe0af40f239cd932a82cf87868fc0b5d8515c
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Single-use TTL-bounded LRU store for authorization state with size cap and proper redaction of PKCE verifier.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/mcp/auth/InMemoryMcpClientRegistrationStore.java:
+    blob: 983177a717026a8dc631586c908420e882aff57a
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "thread-safe concurrent map keyed by issuer URI string with no unbounded growth, never logs credential material"
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/mcp/auth/LoopbackRedirectReceiver.java:
+    blob: d7352c20616875622259b0af777c22af2915e70b
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Loopback HTTP listener with state validation, path constraints, host validation, and safe HTML response."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/mcp/auth/LoopbackRedirectUris.java:
+    blob: 041aa365892162d1058974d1f20185ac9da4839a
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "loopback redirect URI builder with port range validation and path prefix enforcement, immutable lists"
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/mcp/auth/McpApplicationType.java:
+    blob: 6ceee5c5a7106483f00480dfd3b8a9e2cfe06d3b
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: OIDC Dynamic Client Registration application_type enum wrapper mapping to Nimbus types.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/mcp/auth/McpAuthException.java:
+    blob: ec847026ee7aac35d4f5132a07b0d7368f6aa2a2
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "exception type for auth layer failures, used to signal terminal conditions from supplier calls"
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/mcp/auth/McpAuthorizationCodeAcquirer.java:
+    blob: 46acd11f984e60b1ff0268c98c8efda7036b95b5
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Authorization code acquirer with PKCE, SEP-2468 iss validation, state validation via store, and secure endpoint validation."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/mcp/auth/McpClientRegistration.java:
+    blob: ee95e14b1122cf87baf18fb4f2ea6c6f86d2f37d
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Immutable record for DCR-issued credentials with proper redaction of client_secret and registrationAccessToken.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/mcp/auth/McpClientRegistrationManager.java:
+    blob: 4346804af82467fc90bc41f4d17e814b8f9632f0
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Client registration orchestration with SEP-2352 issuer binding, issuer-keyed store lookup, and issuer-mismatch detection."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/mcp/auth/McpClientRegistrationStore.java:
+    blob: e68477cb80f227dcefb2d7e4c945eec96371926d
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "SPI interface for DCR credential storage keyed per issuer, callers responsible for at-rest protection"
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/mcp/auth/McpClientRegistrations.java:
+    blob: c4ea35b95f0163309281a7332b783320e491d741
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Helper to apply DCR-issued registration credentials to acquirer and token-provider builders.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/mcp/auth/McpDynamicClientRegistrar.java:
+    blob: 26cb886fe4bcbfdc1f2dcfa3942daf36ea84c7ce
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "RFC 7591 Dynamic Client Registration orchestration with attestation validation, endpoint https enforcement, and secret redaction."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/mcp/auth/McpInsufficientScopeException.java:
+    blob: 964498b179f44093d74fc963df3631e22312063b
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "exception type for step-up authorization challenges, carries parsed challenge with required scopes for retry logic"
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/mcp/auth/McpProtectedResourceMetadata.java:
+    blob: 8869282fb1d46badff8745b0742a80f2e16f5857
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Immutable record for RFC 9728 Protected Resource Metadata with defensive collection copying.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/mcp/auth/McpProtectedResourceMetadataClient.java:
+    blob: 49deffc05478d6470c90243b0cc52a0582e30d39
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "RFC 9728 Protected Resource Metadata client with resource-identity validation, metadata URL verification, and secure-only endpoint enforcement."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/mcp/auth/McpScopeAccumulator.java:
+    blob: bff18ec013f53dc0c35bcd6a4bdb7f0415840967
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "SEP-2350 step-up scope accumulator with order-preserving union, concurrent state tracking, and per-resource-issuer keying."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/mcp/auth/McpStepUpAuthorizer.java:
+    blob: b3e37847d070ec87d4a2583371884ccedb7bcedb
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "SEP-2350 step-up state machine with attempt-capping, per-operation tracking, and re-authorization retry orchestration."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/mcp/auth/McpTokenProvider.java:
+    blob: c1edc6dded3c606e731e52c67eceeacec81a0336
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "token provider with bounded token lifecycle, expiry checks, and constant-time comparison guards on secret material"
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/mcp/auth/WwwAuthenticateChallenge.java:
+    blob: e1c47e3352ce4681d6c94cb0d2b832d310315848
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "WWW-Authenticate challenge parser with bounded parameter count, quoted-string escape handling, and case-insensitive scheme matching"
+    depends-on: {}

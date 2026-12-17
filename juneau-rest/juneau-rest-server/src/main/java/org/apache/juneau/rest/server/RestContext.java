@@ -882,6 +882,9 @@ public class RestContext extends Context {
 			.isPresent();
 	}
 
+	/** Maximum number of locales for which a swagger or OpenAPI document is kept; other locales are built per call. */
+	static final int MAX_CACHED_DOC_LOCALES = 32;
+
 	protected final AtomicBoolean initialized = new AtomicBoolean(false);
 	protected final BasicHttpException initException;
 	protected final WritableBeanStore beanStore;
@@ -4568,7 +4571,7 @@ public class RestContext extends Context {
 				if (provider == null)
 					return oe();
 				s = provider.getSwagger(this, locale);
-				if (nn(s))
+				if (nn(s) && (swaggerCache.size() < MAX_CACHED_DOC_LOCALES || swaggerCache.containsKey(locale)))
 					swaggerCache.put(locale, s);
 			} catch (Exception e) {
 				throw new InternalServerError(e);
@@ -4604,7 +4607,7 @@ public class RestContext extends Context {
 				if (provider == null)
 					return oe();
 				o = provider.getOpenApi(this, locale);
-				if (nn(o))
+				if (nn(o) && (openApiCache.size() < MAX_CACHED_DOC_LOCALES || openApiCache.containsKey(locale)))
 					openApiCache.put(locale, o);
 			} catch (Exception e) {
 				throw new InternalServerError(e);

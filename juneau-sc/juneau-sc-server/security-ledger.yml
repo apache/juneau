@@ -1,0 +1,137 @@
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License.  You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# reviewed-safe is an internal scan marker used to schedule review work.
+# It is not a security guarantee.
+schema: 1
+rubric-current: 3
+rules-version: 1
+files:
+  src/main/java/org/apache/juneau/server/config/App.java:
+    blob: 18a931f84834122364a043dee3b8ad1b5c51ebff
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Entry point verifies required configuration settings before starting microservice.
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      juneau-microservice/juneau-microservice-jetty:src/main/java/org/apache/juneau/microservice/jetty/JettyServerComponent.java: e2fcf847323d31384f12c686ef4c62b91f069814
+      juneau-microservice/juneau-microservice:src/main/java/org/apache/juneau/microservice/Microservice.java: b75780059a195dd892696db6919adc68392b7a0e
+  src/main/java/org/apache/juneau/server/config/repository/BranchNames.java:
+    blob: 40b3628cfa57b108fe5d83bd7ebaa47f8bc115cc
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Branch name validator rejects dangerous patterns and uses an allowed character set.
+    depends-on: {}
+  src/main/java/org/apache/juneau/server/config/repository/Command.java:
+    blob: a9eb37122938caee8101f3597a74641677ec794b
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Simple callback interface for repository operations.
+    depends-on: {}
+  src/main/java/org/apache/juneau/server/config/repository/ConfigItem.java:
+    blob: 0d5eafc5e9553659b28842bbf09c126eadb20c7d
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: POJO wrapper for configuration values loaded from repository.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json/JsonParserSession.java: 35438fdc29f732c178d50a342fde1cc7abbcda0a
+  src/main/java/org/apache/juneau/server/config/repository/GetConfiguration.java:
+    blob: 0253767373d22ba8229eaa0f87209c3693c296ce
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Git fetch and configuration loader validates project and branch names, uses a lock to serialize concurrent operations."
+    depends-on: {}
+  src/main/java/org/apache/juneau/server/config/repository/GetValue.java:
+    blob: 46a91af7c458eb4a5f9f6843ed6d4285cd6b7203
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Generic callback interface for retrieving values.
+    depends-on: {}
+  src/main/java/org/apache/juneau/server/config/repository/GitControl.java:
+    blob: 6db681ea71e71f7860facfad2d040466f80a8d62
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "JGit wrapper validates branch names and enforces file size limits; credentials never hardcoded and cleared after use."
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+  src/main/java/org/apache/juneau/server/config/rest/ConfigApiKeyGuard.java:
+    blob: 481cdd88ca004010119e402c0edd21ea51e25e85
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "API key guard uses constant-time comparison, fails closed when unconfigured, enforces TLS by default."
+    depends-on:
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+  src/main/java/org/apache/juneau/server/config/rest/LoadConfigResource.java:
+    blob: 0f5df3ecc08613bee011fa42e20a8c051a2ece75
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: REST endpoint validates path parameters via GetConfiguration constructor and returns generic error messages.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json/JsonParserSession.java: 35438fdc29f732c178d50a342fde1cc7abbcda0a
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1

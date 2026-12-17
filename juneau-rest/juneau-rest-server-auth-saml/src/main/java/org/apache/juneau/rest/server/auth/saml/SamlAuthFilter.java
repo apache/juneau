@@ -396,6 +396,8 @@ public class SamlAuthFilter extends AuthFilter {
 	private Set<String> extractRoles(Principal principal) {
 		if (principal instanceof ClaimsPrincipal principal2) {
 			var v = principal2.getClaims().get(rolesClaim);
+			if (v instanceof String v1)
+				return new HashSet<>(Set.of(v1));
 			if (v instanceof List<?> v2) {
 				return ((List<Object>) v2).stream()
 					.filter(String.class::isInstance)

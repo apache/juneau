@@ -116,7 +116,7 @@ public interface FileFinder {
 			cachingLimit = -1;
 			maxCachedLocales = 32;
 			include = a(Pattern.compile(".*"));
-			exclude = a();
+			exclude = a(Pattern.compile("(?i).*\\.(class|properties)"));
 		}
 
 		/**
@@ -193,6 +193,7 @@ public interface FileFinder {
 		 * @param patterns
 		 * 	The regular expression exclude patterns.
 		 * 	<br>If none are specified, no files will be excluded.
+		 * 	<br>The default excludes <c>.class</c> and <c>.properties</c> files; passing a value replaces that default.
 		 * @return This object.
 		 */
 		public Builder exclude(String...patterns) {

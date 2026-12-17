@@ -78,4 +78,9 @@ class HtmlWidgetVar_Test extends TestBase {
 		var s = session(throwingWidget("boom"), widget("ok", "OK"));
 		assertEquals("[] [OK]", s.resolve("[${W:boom}] [${W:ok}]"));
 	}
+
+	@Test void a05_unregisteredWidgetNameIsHtmlEncodedInPlaceholder() {
+		var s = session(widget("greeting", "hello"));
+		assertEquals("unknown-widget-&lt;b&gt;x&lt;/b&gt;", s.resolve("${W:<b>x</b>}"));
+	}
 }

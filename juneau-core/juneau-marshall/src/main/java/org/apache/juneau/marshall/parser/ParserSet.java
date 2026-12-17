@@ -514,6 +514,9 @@ public class ParserSet {
 	// Maps Content-Type headers to matches.
 	private final ConcurrentHashMap<String,ParserMatch> cache = new ConcurrentHashMap<>();
 
+	// Maximum number of distinct header values cached.  Further values are matched without being cached.
+	private static final int MAX_CACHE_SIZE = 256;
+
 	private final MediaType[] mediaTypes;
 	private final Parser[] mediaTypeParsers;
 
@@ -602,10 +605,12 @@ public class ParserSet {
 
 		if (match >= 0) {
 			pm = new ParserMatch(mediaTypes[match], mediaTypeParsers[match]);
-			cache.putIfAbsent(contentTypeHeader, pm);
+			if (cache.size() < MAX_CACHE_SIZE)
+				cache.putIfAbsent(contentTypeHeader, pm);
+			return o(pm);
 		}
 
-		return o(cache.get(contentTypeHeader));
+		return oe();
 	}
 
 	/**

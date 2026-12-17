@@ -908,7 +908,7 @@ class PathTraversal_Test extends TestBase {
 		var root = new Json5List();
 		root.add(new String[]{"a","b"});
 		var model = PathTraversal.create(root);
-		assertThrowsWithMessage(PathTraversalException.class, "Cannot perform PUT on '0/1' with parent node type", ()->model.put("0/1", "B"));
+		assertThrowsWithMessage(PathTraversalException.class, "Cannot perform PUT on '0/1' with this parent node", ()->model.put("0/1", "B"));
 	}
 
 	//====================================================================================================
@@ -996,7 +996,7 @@ class PathTraversal_Test extends TestBase {
 		var root = new Json5List();
 		root.add(new String[]{"a","b"});
 		var model = PathTraversal.create(root);
-		assertThrowsWithMessage(PathTraversalException.class, "Cannot perform POST on '0' with parent node type", ()->model.post("0", "c"));
+		assertThrowsWithMessage(PathTraversalException.class, "Cannot perform POST on '0' with this parent node", ()->model.post("0", "c"));
 	}
 
 	@Test void i10_post_nodeNotFound_404() {
@@ -1091,7 +1091,7 @@ class PathTraversal_Test extends TestBase {
 		var root = new Json5List();
 		root.add(new String[]{"a","b"});
 		var model = PathTraversal.create(root);
-		assertThrowsWithMessage(PathTraversalException.class, "Cannot perform POST on '0/1' with parent node type", ()->model.delete("0/1"));
+		assertThrowsWithMessage(PathTraversalException.class, "Cannot perform POST on '0/1' with this parent node", ()->model.delete("0/1"));
 	}
 
 	@Test void j11_delete_parentMissing_404() {
@@ -1255,5 +1255,18 @@ class PathTraversal_Test extends TestBase {
 		PathTraversalException y = x.setMessage("new %s", "msg");
 		assertSame(x, y);
 		assertEquals("new msg", x.getMessage());
+	}
+
+	@Test void q01_negativeArrayIndex_rejected() {
+		var m = PathTraversal.create(Json5Map.of("a", new Object[]{1,2,3}));
+		var e = assertThrows(PathTraversalException.class, () -> m.put("a/-1", "x"));
+		assertEquals(400, e.getStatus());
+		assertThrows(PathTraversalException.class, () -> m.delete("a/-1"));
+	}
+
+	@Test void q02_messages_doNotNameTypes() {
+		var m = PathTraversal.create(Json5Map.of("a", "text"));
+		var e = assertThrows(PathTraversalException.class, () -> m.put("a/b", "x"));
+		assertFalse(e.getMessage().contains("java."), e.getMessage());
 	}
 }

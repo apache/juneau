@@ -818,7 +818,7 @@ public class JsonParserSession extends ReaderParserSession implements TokenReada
 		var pipe = new ParserPipe(
 			input,
 			isDebug(),
-			false /* strict */,
+			true /* strict */,
 			isAutoCloseStreams(),
 			isUnbuffered(),
 			getStreamCharset());

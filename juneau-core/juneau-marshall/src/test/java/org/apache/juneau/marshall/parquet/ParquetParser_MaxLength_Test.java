@@ -221,6 +221,14 @@ class ParquetParser_MaxLength_Test extends TestBase {
 		assertSize(5, parsed);
 	}
 
+	@Test
+	void d04_rowGroupWithoutColumnsRejected() {
+		assertThrowsWithMessage(ParseException.class, "contains no columns",
+			() -> ParquetParserSession.checkRowGroupHasColumns(MAX_NUM_ROWS, 0));
+		assertDoesNotThrow(() -> ParquetParserSession.checkRowGroupHasColumns(0, 0));
+		assertDoesNotThrow(() -> ParquetParserSession.checkRowGroupHasColumns(5, 2));
+	}
+
 	// ================================================================
 	// e. Configurable maxInputLength (whole-file body-size cap)
 	// ================================================================

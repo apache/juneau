@@ -293,10 +293,14 @@ public class HjsonParserSession extends ReaderParserSession implements RecordRea
 			return convertToCollection(result, type);
 		}
 		while (true) {
+			if (next.type() == HjsonTokenizer.TokenType.EOF)
+				throw new ParseException(this, "Unexpected end of input in array at line %s", t.getLine());
 			var eType = coalesce(type.getElementType(), object());
 			result.add(readValue(t, eType));
 			t.skipWhitespaceAndComments();
 			next = t.peek();
+			if (next.type() == HjsonTokenizer.TokenType.EOF)
+				throw new ParseException(this, "Unexpected end of input in array at line %s", t.getLine());
 			if (next.type() == HjsonTokenizer.TokenType.RBRACKET) {
 				t.read();
 				break;

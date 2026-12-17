@@ -379,6 +379,15 @@ public class RdfParserSession extends ReaderParserSession {
 
 	// Package-private (not private) for white-box testing.
 	<T> T readAnything(ClassMeta<?> eType, RDFNode n, Object outer, BeanPropertyMeta pMeta) throws ParseException {
+		enterParseDepth();
+		try {
+			return readAnythingImpl(eType, n, outer, pMeta);
+		} finally {
+			exitParseDepth();
+		}
+	}
+
+	private <T> T readAnythingImpl(ClassMeta<?> eType, RDFNode n, Object outer, BeanPropertyMeta pMeta) throws ParseException {
 
 		if (eType == null)
 			eType = object();

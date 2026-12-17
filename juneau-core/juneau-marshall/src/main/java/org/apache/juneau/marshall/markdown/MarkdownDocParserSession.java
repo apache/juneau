@@ -117,6 +117,15 @@ public class MarkdownDocParserSession extends MarkdownParserSession {
 	 * @throws ParseException If parsing fails.
 	 */
 	protected <T> T readDocAnything(List<String> lines, ClassMeta<T> eType, Object outer, int level) throws IOException, ParseException {
+		enterParseDepth();
+		try {
+			return readDocAnything0(lines, eType, outer, level);
+		} finally {
+			exitParseDepth();
+		}
+	}
+
+	private <T> T readDocAnything0(List<String> lines, ClassMeta<T> eType, Object outer, int level) throws IOException, ParseException {
 		if (eType == null)
 			eType = (ClassMeta<T>) object();
 

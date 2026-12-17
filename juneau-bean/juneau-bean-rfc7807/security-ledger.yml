@@ -1,0 +1,83 @@
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License.  You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# reviewed-safe is an internal scan marker used to schedule review work.
+# It is not a security guarantee.
+schema: 1
+rubric-current: 3
+rules-version: 1
+files:
+  src/main/java/org/apache/juneau/bean/rfc7807/Problem.java:
+    blob: caf57db755eb9c3f5c101e6d12df772f3524cf06
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: RFC 7807 problem details bean with standard and extension properties
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/rfc7807/ProblemException.java:
+    blob: 2ec19d845d622d565c541417ba29f5cb1b894ab2
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: RuntimeException wrapper for RFC 7807 Problem payload with safe message derivation
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/rfc7807/ProblemLocalizationStrategy.java:
+    blob: 035c10b41d0c4fd40646a395d232718eda28e172
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Functional interface for locale-aware Problem localization with identity default
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/rfc7807/ProblemMapper.java:
+    blob: 0806ab269615888220a84a4ed74ecbac85015922
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Generic interface for type-safe exception-to-Problem mapping with hierarchy-based dispatch
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/rfc7807/ProblemMapperList.java:
+    blob: f42f18670497c8b29c726d57e6155262c715cb36
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Aggregator bean for multiple ProblemMapper instances with safe null handling
+    depends-on: {}

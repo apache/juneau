@@ -1,0 +1,447 @@
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License.  You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# reviewed-safe is an internal scan marker used to schedule review work.
+# It is not a security guarantee.
+schema: 1
+rubric-current: 3
+rules-version: 1
+files:
+  src/main/java/org/apache/juneau/rest/server/mcp/v20260728/AeadRequestStateCodec.java:
+    blob: 3b3d2928fdb86cbcd47ceb550ecf059cc864e81a
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: AEAD-sealed token codec with defensive length bounds and cryptographic verification.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/v20260728/ElicitationRequests.java:
+    blob: d1c0e4d6fdec863ebb750a4748fa6f7b29217dbb
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Marshalling helper for MCP elicitation requests with null-checked parameters.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/v20260728/ElicitationResponses.java:
+    blob: aa1716c58c8e6d7053e63bdc645e4885968058d4
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Unmarshalling helper for MCP elicitation responses with defensive null handling and safe decline defaults.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/v20260728/EphemeralKeyProvider.java:
+    blob: 41260b35e93ae220513f4df2fb689ee02a5978a5
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Per-instance ephemeral AES-256 key provider with constant-time keyId comparison.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/v20260728/KeyProvider.java:
+    blob: 52a71a1ec24ccac037d772429a1e6d483da23695
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Abstraction for key resolution; treats untrusted keyId as unknown, never throws."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/v20260728/KeyedSecret.java:
+    blob: 3bbf00543bb56e81c4562571a16ae54b1b10b9d3
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Record validates keyId non-blank and bounded, redacts key material in toString."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/v20260728/McpAudienceValidator.java:
+    blob: 9fa7cbc2eee4c6b0084e8e286cb6e8cf9b49ec40
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: RFC 8707 audience validator with fail-closed defaults and collection-safe claim extraction.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/v20260728/McpBearerChallenge.java:
+    blob: bff7f42397bbd650b325bcc44237a119ef369a85
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: WWW-Authenticate challenge builder with control-character stripping and RFC 7235 quoted-string escaping.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/v20260728/McpCacheConfig.java:
+    blob: e4c711b9e023de57d340a944f2b1a6ea3ae62178
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Cache configuration holder with eager TTL validation and unmodifiable map view.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/v20260728/McpCacheHint.java:
+    blob: 6c2e2f4e20afff44b1ce40b5a40aefce9e5bb73b
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Cache hint value holder with negative-TTL validation and public-by-absence default.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/v20260728/McpEndpoint.java:
+    blob: 15cc9ade77def8e7dea3693a6ebf831938119bae
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Mixin interface delegating to cached config and resource server support; auth gate scoped to MCP operation."
+    depends-on:
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+  src/main/java/org/apache/juneau/rest/server/mcp/v20260728/McpEndpointOptionsCache.java:
+    blob: 28253a96ae662beeb769f7b3219ae59c6df96a96
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Weak-reference endpoint options cache with identity-based keying and stale-entry expungement.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/v20260728/McpInputRequiredSignal.java:
+    blob: 665af3fa792d02c955d99614bb7a332e67a53537
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: MRTR input-required dispatch signal with non-empty map validation and handler-opaque continuation.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/v20260728/McpMrtrCapabilityContext.java:
+    blob: 82cf12b48bd55c1439020cf9d33f997168a0ca2c
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Record exposing client capability context for MRTR support degrade path.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/v20260728/McpMrtrConfig.java:
+    blob: ca34d7ed7a2694ff54299193b124456b0b54e1a9
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "MRTR configuration with validated TTL/maxRounds bounds, secure defaults, and documented trust model."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/v20260728/McpMrtrResumeContext.java:
+    blob: 8d3617f5d03088740ac43dfa4859da3fdfeb3e37
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: MRTR resume context record with null-checked continuation type conversion and documented trust boundaries.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/v20260728/McpNotificationResponseProcessor.java:
+    blob: b4fcb089d40edea028226f4d4419e862cfd119eb
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Null-checks response content before writing empty body for JSON-RPC notifications; delegates non-null to chain."
+    depends-on:
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+  src/main/java/org/apache/juneau/rest/server/mcp/v20260728/McpOperationContext.java:
+    blob: 91f747382a2e579a8fbf41e8736db89fc268ea93
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Wraps MCP operation context; enforces non-null method and copies params to immutable map."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/v20260728/McpOperationScopeResolver.java:
+    blob: 07d05c50ff1861f3a6cfb45312a1327ee2eb2f00
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Functional interface for per-operation scope resolution per SEP-2350.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/v20260728/McpOptions.java:
+    blob: c372998f71287761005ea101f4538cc3ce85a37c
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Configuration holder with null validation on setters; uses double-checked locking for stable subscription broker."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/v20260728/McpProtectedResourceMetadata.java:
+    blob: 5890c8dd9bcc24fb69305d0e4b6367875489b3df
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "POJO for RFC 9728 PRM document; public metadata only."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/v20260728/McpRequestState.java:
+    blob: 9dcfaf2e016a4971565a2c220b5c75d77e51240a
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Record sealed inside AEAD requestState token; holds round counter, expiry, jti, arguments hash."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/v20260728/McpResourceServerConfig.java:
+    blob: 05594baaf0a07cc3c326e64736ff4f0dfdaa3785
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "OAuth resource-server config; disabled by default, validates resource URI and token validator when enabled."
+    depends-on:
+      juneau-rest/juneau-rest-server-auth-oauth:src/main/java/org/apache/juneau/rest/server/auth/oauth/OAuthFilter.java: d9a60c90e157f83a88ea704028c4ce25bb0db011
+  src/main/java/org/apache/juneau/rest/server/mcp/v20260728/McpResourceServerSupport.java:
+    blob: 31783dd2221649fdbe6d2e772c3ea152c2b44f59
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Resource-server bearer gate with origin-root validation, audience matching, scope enforcement, and RFC 9728 PRM support."
+    depends-on:
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+  src/main/java/org/apache/juneau/rest/server/mcp/v20260728/McpRestServlet.java:
+    blob: 273ef9820bf47a1ede71871c7c4d6f3bfeca094e
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Abstract MCP servlet with atomic memoization of options, bearer gate, and well-known RFC 9728 PRM routes."
+    depends-on:
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+  src/main/java/org/apache/juneau/rest/server/mcp/v20260728/McpRevision.java:
+    blob: bcfffffd468c96428e99896d8b8c5347ab490673
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "MCP dispatch with MRTR pause-resume, per-operation scope enforcement, RFC 8785 argument hashing, replay protection, bounded traversal."
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+  src/main/java/org/apache/juneau/rest/server/mcp/v20260728/McpSchemaSafety.java:
+    blob: 0b961cd2a7bcf4a55a718d5a261aae63f571dc1b
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Schema validation with bounded JSON traversal, no-fetch , CPU-time DoS budget, interruptible regex."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/v20260728/McpSubscriptionsConfig.java:
+    blob: 4bdc618997fa8abc89cbabf6c3cd9653f21f6176
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Subscriptions configuration with validation of all numeric bounds for quotas and timeouts.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/v20260728/McpWellKnownRouting.java:
+    blob: 8bc5dcb1366564d24eab41ea5d38007b51590ea9
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: RFC 9728 well-known URI construction with resource validation and path normalization.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/v20260728/McpWire.java:
+    blob: fe1014dd1152426a7e7a33c2d0b9a17743f46952
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Neutral-to-wire mapping with null preservation, enum handling, legacy schema suppression."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/v20260728/RequestStateCodec.java:
+    blob: 44128c50ac24ebf4620fa6372ab94ac0a72171e9
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "SPI for AEAD seal/unseal; never throws on bad input, binds principal and AAD, treats token as bearer."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/v20260728/SpringMcpRestServlet.java:
+    blob: fea36fc8abebfd91497f640d1a0bcaaf5e801c61
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Spring Boot convenience class combining BasicSpringRestServlet with McpEndpoint mixin.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/v20260728/StaticKeyProvider.java:
+    blob: fa18d336b09c24c3fed15bff0151dcace39ab4c1
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Immutable static KeyProvider; validates keyId non-blank, requires current key, defensive-copies keyring."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/v20260728/SubscriptionCapabilityGate.java:
+    blob: 05abd4bf99e74b3dd0aa1c02847873dc14033681
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Subscription filter capability gating; honors only advertised capabilities."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/mcp/v20260728/SubscriptionsListenPublisher.java:
+    blob: a8a2db7c66edc16a3c85f72bc3c4374680a83be2
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Publisher over bounded demand with proper timeout, resource cleanup, and lock ordering."
+    depends-on: {}

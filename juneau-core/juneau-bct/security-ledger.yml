@@ -1,0 +1,900 @@
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License.  You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# reviewed-safe is an internal scan marker used to schedule review work.
+# It is not a security guarantee.
+schema: 1
+rubric-current: 3
+rules-version: 1
+files:
+  src/main/java/org/apache/juneau/bct/BasicBeanConverter.java:
+    blob: 07db03ac0b0c461d79107c3a261ce65aa28a34a7
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "type converter with pluggable handlers, bounded caches via ConcurrentHashMap, property access validated through extractor chain"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/BctAssertions.java:
+    blob: 5ce9ed36fd05c36f354d42ff043e4799e1889d12
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "test assertions delegating to BeanConverter for property access and value stringification, all output controlled via converter"
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+  src/main/java/org/apache/juneau/bct/BctConfig.java:
+    blob: d46ad7e9b0b3cc7064a7a122e0eaaa75fd6c4b98
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: simple annotation for configuring test settings with named constants
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/BctConfigExtension.java:
+    blob: 4f868c6d0b3aeda177e42cb18cc8acdc945886d6
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "JUnit extension instantiating converter class from annotation via reflection, class is developer-controlled"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/BctConfiguration.java:
+    blob: 0d8ab051194029ab38eabde48a04dca477e8a30e
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: thread-local configuration management with named constants and environment property resolution
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+  src/main/java/org/apache/juneau/bct/BctUtils.java:
+    blob: d718ec0e569e8c6bfbd696becb4c2642f2fba831
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: simple BCT utility methods for assertion creation and field tokenization
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/BeanConverter.java:
+    blob: 671a5223cb26d9e4f035009289b712fb4c0b609b
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Interface defining bean conversion and property access contracts for test framework.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/Listifier.java:
+    blob: 355775128258d4e94728a3e0712ebbcf3f3016a9
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Functional interface for converting collection-like objects to standardized lists.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/Listifiers.java:
+    blob: deb6165fc50f865241cf7b229c29d0e7b0797dd6
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: collection-to-list converters with deterministic ordering for unordered maps and sets
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/NestedTokenizer.java:
+    blob: 41e1d0e662a38c5e22483760036fd356db8d8501
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "tokenizer for nested comma-delimited field strings, parses developer-controlled format strings with bounded complexity"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/PropertyExtractor.java:
+    blob: 9025670b71166306612a753d2c45d545de6369ab
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Interface for custom property extraction strategies in test framework.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/PropertyExtractors.java:
+    blob: 2522fb9eebec5505d9b8eef9182b097d72c2620c
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "property extractors using reflection for method/field access, property names from developer-controlled source"
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+  src/main/java/org/apache/juneau/bct/PropertyNotFoundException.java:
+    blob: 1f81edd39c761a19d14e90ca87360aa21c036132
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "exception for missing property access, message formatted with property name and class name"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/Sizer.java:
+    blob: f9ec275a5fbe3ff2649dfefc8ea765821293c7c7
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Functional interface for computing sizes of test objects.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/Stringifier.java:
+    blob: 075010e7c66c347f6f342842ed34a74cb7890d38
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Functional interface for custom string conversion of test objects.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/Stringifiers.java:
+    blob: 279c2cccc74466021b36df6618f4f7f3f448a4c6
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "type-specific stringifiers for test output formatting, controlled string building with configurable delimiters"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/Swapper.java:
+    blob: 1c29e27fff96973142746d0902ce8c1071cc696e
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Functional interface for object preprocessing with recursion awareness noted in docs.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/Swappers.java:
+    blob: 1d9f22e79dca0d2daa23dcfde16c02531f571556
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "pre-processors that unwrap Optional, evaluate Supplier, and handle Future results safely without blocking"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/assertions/AnyAssertion.java:
+    blob: 10d2338cb81b220f40e5adff27c349b97b1d0782
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Test assertion wrapper extending fluent assertion base.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/assertions/ArrayAssertion.java:
+    blob: 6ce688dac07a40df7c1da7cf44d21024c7cfc2b5
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Test assertion wrapper for arrays extending fluent assertion base.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/assertions/Assertion.java:
+    blob: e2d0c3829ecd07a5168653f28f2962f8ebf18c48
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: Failure helper that builds a typed runtime exception chosen by the test author
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+  src/main/java/org/apache/juneau/bct/assertions/AssertionPredicate.java:
+    blob: 21e4a218da8320e9754e8fd60c0c23f03115b33d
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Wrapper for predicates with failure message collection via ThreadLocal.
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+  src/main/java/org/apache/juneau/bct/assertions/AssertionPredicates.java:
+    blob: 33921b92117551413c21ec3507b3023c93dc7872
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Predefined assertion predicates for common test cases.
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+  src/main/java/org/apache/juneau/bct/assertions/Assertions.java:
+    blob: 19c83ad16ebbcb77a61461af21f8a86ea72339ca
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Factory class for creating assertion objects from various types.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/assertions/BasicAssertionError.java:
+    blob: 971e54d09709941b2e9ba054423b0a5ca765b9fd
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: AssertionError subclass delegating to printf-style formatter for test messages.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/assertions/BeanAssertion.java:
+    blob: 3055223534238d23ddcffcfcf0c8ddbc9631cec9
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Test assertion wrapper for Java beans.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/assertions/BeanListAssertion.java:
+    blob: c160b50648f14c9b6f349bbff80921a907d5580f
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Test assertion wrapper for lists of beans.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/assertions/BooleanAssertion.java:
+    blob: 00d4d3575216554bf81d806f4476962b4eea32bc
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Test assertion wrapper for booleans.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/assertions/ByteArrayAssertion.java:
+    blob: 0d6bb1e9fc259a97c65a51fc4341ead6e19fbd54
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Test assertion wrapper for byte arrays.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/assertions/CollectionAssertion.java:
+    blob: acadf8d408aa76f5578d5840631d6629e3080974
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Test assertion wrapper for collections.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/assertions/ComparableAssertion.java:
+    blob: c5b3a9c40a06c38194c8e58c467e885fdb4ed4f3
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Test assertion wrapper for comparable objects.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/assertions/DateAssertion.java:
+    blob: 13b0adb2ca2b23172478b8c1824d48eb9d9c0141
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Date assertion class with fluent builder pattern and configuration methods.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/assertions/FluentAnyAssertion.java:
+    blob: 9ff401b046c1fc29360f5e2dae972a050e32f488
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Fluent POJO assertion with type-safe casts checked via Class.isInstance()."
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/assertions/FluentArrayAssertion.java:
+    blob: 3992a5a8f9220466ee1a2d1239e66b12382c9af7
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Array assertion with bounded index checks in private at() method."
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+  src/main/java/org/apache/juneau/bct/assertions/FluentAssertion.java:
+    blob: 2d0d747005c66d66b5debe60ffb91c746b3698f8
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Abstract base class for fluent assertions with return type delegation.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/assertions/FluentBeanAssertion.java:
+    blob: d87fb5ab013320686c36099c19bdfa2bbbe3778a
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Bean assertion accessing properties through BeanMap.of() on test objects."
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/assertions/FluentBeanListAssertion.java:
+    blob: 086454132f0999a8db6be0696c8eb16a8e3e6461
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: List of bean assertion extracting properties through BeanMap on test objects.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/assertions/FluentBooleanAssertion.java:
+    blob: 49396f6c9af33cc35b20822e97e89db939d620ce
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Boolean assertion with isTrue() and isFalse() checks."
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+  src/main/java/org/apache/juneau/bct/assertions/FluentByteArrayAssertion.java:
+    blob: 491fc91b2506af5d476d6527760428fdba0382bb
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Byte array assertion with encoding conversions (base64, hex, charset)."
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/assertions/FluentCollectionAssertion.java:
+    blob: f1145ebd9b608df0cc470a0bba75d46e727e077e
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Collection assertion with bounded iteration and predicate filtering.
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+  src/main/java/org/apache/juneau/bct/assertions/FluentComparableAssertion.java:
+    blob: 427c7e5249ad4c74a90cad472c50b6a884d8e90e
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Comparable assertion with isGt, isGte, isLt, isLte and isBetween checks."
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/assertions/FluentDateAssertion.java:
+    blob: 310484ad7150f1159e2ec4d497ac1ee9419e4b6b
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Date assertion with isAfter, isBefore, isBetween checks and epoch conversions."
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/assertions/FluentIntegerAssertion.java:
+    blob: 2ed40baa40557f86617581fada28b3f1ab8f7b4c
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Integer assertion extending FluentComparableAssertion with inherited comparison methods.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/assertions/FluentListAssertion.java:
+    blob: 4c27e65413cb568674b6edcdb4b409590b204e27
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Test assertion helper with no security concerns.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/assertions/FluentLongAssertion.java:
+    blob: fe117b580e2f198e3cb9b8a8c873e9a704ad3c68
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Test assertion helper with no security concerns.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/assertions/FluentMapAssertion.java:
+    blob: f9993e5647e67492e6870fa4758ee75277f3fdeb
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Test assertion helper with no security concerns.
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+  src/main/java/org/apache/juneau/bct/assertions/FluentObjectAssertion.java:
+    blob: 1ba60a82374713e37fe312d121a99d0bca8f97e3
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Test assertion helper with no security concerns.
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+  src/main/java/org/apache/juneau/bct/assertions/FluentPrimitiveArrayAssertion.java:
+    blob: 1bad5153440c7f3adcd1018fb69a183203dec6c8
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Test assertion helper with no security concerns.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/assertions/FluentStringAssertion.java:
+    blob: 5d5993741ecc23ba36b3bc7404eab3fe12f940c9
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Test assertion helper with no security concerns.
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+  src/main/java/org/apache/juneau/bct/assertions/FluentStringListAssertion.java:
+    blob: 74ba1d50e390ecbdf399a1d2979d38b07822e002
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Test assertion helper with no security concerns.
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+  src/main/java/org/apache/juneau/bct/assertions/FluentThrowableAssertion.java:
+    blob: 77730e737d4b075d525655a4ba11896208f50851
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Test assertion helper with no security concerns.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/assertions/FluentVersionAssertion.java:
+    blob: ddb811d592e6dba5421cadd9789aea0fb2fbfe9e
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Test assertion helper with no security concerns.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/assertions/FluentZonedDateTimeAssertion.java:
+    blob: beef71972d8f9c9ffc98b652e526f11b24cd6e4d
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Test assertion helper with no security concerns.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/assertions/InlineScriptSafety.java:
+    blob: f7de2dfc430c36e0b457d3256e46eefa1832d607
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Utility for checking inline script safety in HTML resources; file I/O scoped to classpath."
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/assertions/IntegerAssertion.java:
+    blob: 3b00b10d8376b1e2771b3d6a27082a2d938ef8e7
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Test assertion wrapper with no security concerns.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/assertions/ListAssertion.java:
+    blob: fdb56904b98b94a5f39b9aa5f40b6b9712abbffd
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Assertion helper delegating to parent fluent class with static creators.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/assertions/LongAssertion.java:
+    blob: b45b7a025bfdaa7501a21a2ce8d4771702ad1041
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Assertion helper delegating to parent fluent class with static creator.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/assertions/MapAssertion.java:
+    blob: 1b2079e1c4cd063720bb8dfd5095ed4803e02422
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Assertion helper delegating to parent fluent class with static creator.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/assertions/Messages.java:
+    blob: 746b5a9d1876442229f92c71a004e1da5de8077f
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Resource bundle loader for assertion messages with key lookup fallback.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/assertions/ObjectAssertion.java:
+    blob: 24fdeb7ea4c2966af9168be801574b98c6e6431d
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Assertion helper delegating to parent fluent class with static creator.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/assertions/PrimitiveArrayAssertion.java:
+    blob: da14acf969c32d10465feb6e65e330623cfbd122
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Assertion helper delegating to parent fluent class with static creator.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/assertions/StringAssertion.java:
+    blob: d63c1e091a385b4d8abb73166c276e5288808f6f
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Assertion helper delegating to parent fluent class with static creator.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/assertions/StringListAssertion.java:
+    blob: 52646feb268a18d1831a144865b234c2452772ab
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Assertion helper delegating to parent fluent class with static creator.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/assertions/ThrowableAssertion.java:
+    blob: d426bc1cdfc1d7132b6d90e5185e1982cf09e280
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Assertion helper delegating to parent fluent class with static creator.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/assertions/Verify.java:
+    blob: 3b3bca726f5baea95d72733f7d256cb57e6d176a
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Verification utility with simple object equality and type checks.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/assertions/VersionAssertion.java:
+    blob: 8b0d63947bb6554c577dcb272ffe50e9b9312511
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Assertion helper delegating to parent fluent class with static creator.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/assertions/ZonedDateTimeAssertion.java:
+    blob: 5b96b3f087272beb4946f25702188697a205ff0f
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Assertion helper delegating to parent fluent class with static creator.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/junit/JuneauBeanStoreExtension.java:
+    blob: caab8873d3a0a3c854f88d32ff08e33a4d0a4940
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: JUnit extension discovering @TestBean overrides with mode and scope enforcement.
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+  src/main/java/org/apache/juneau/bct/junit/Mode.java:
+    blob: 4befd017bbd1adc9a25aa45642102641788441c1
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Enum defining bean store wiring modes for test framework.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/junit/Scope.java:
+    blob: 1b819a1dd1c0a13079a63a2ee0806fcd5adb9bc8
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Enum defining lifecycle scope for test bean overrides.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/junit/TestBean.java:
+    blob: e6b45fa38b732bbf22fa1ff8211f61335c202036
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Annotation for test-time bean override with safe default values.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bct/junit/TestBeanStore.java:
+    blob: 2899d35a948233c796559ee1b050f7826c0ace93
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Fluent BeanStore subclass for registering test-time bean overrides with type validation.
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0

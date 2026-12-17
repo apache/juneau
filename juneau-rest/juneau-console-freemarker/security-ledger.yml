@@ -1,0 +1,650 @@
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License.  You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# reviewed-safe is an internal scan marker used to schedule review work.
+# It is not a security guarantee.
+schema: 1
+rubric-current: 3
+rules-version: 1
+files:
+  src/main/java/org/apache/juneau/console/freemarker/Annotations.java:
+    blob: 0fd3d7c3dd592565042c6d3d8c2f294754d1ff6d
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Data class for chart annotation decorators; no security operations."
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/freemarker/AssetUrlMethodModel.java:
+    blob: b80bb0e3ad6dee90a34d9e09146e597cb2543566
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "URL versioning utility checks path starts with / and lacks ?, appends checksum to safe paths."
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+  src/main/java/org/apache/juneau/console/freemarker/BadgeDirectiveModel.java:
+    blob: 9fd809f77b7136d4d3e4c35a595691052a858e5b
+    tier: 1
+    tier-source: rules
+    status: needs-review
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: ""
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json5/Json5ParserSession.java: 4ce65dd559533f6cb26ecc190e2496cfc4084d6d
+  src/main/java/org/apache/juneau/console/freemarker/Bands.java:
+    blob: 62d7f4b5aa4a8587ce8f2ac43cdba80eb703c8fd
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Bands decorator validates same-origin paths before use; safe data structure."
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/freemarker/BridgeDirectiveModel.java:
+    blob: 7fab65b1080fd9f00d99891e195ae83eb5e345f8
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Bridge directive validates transport type (sse/websocket) and delegates URI resolution to PageSpec."
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/freemarker/CardBusAttrs.java:
+    blob: b345733c59e8c87164e49cf4d5e85d38ed1d9297
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Helper class for subscription/publication topic parsing; validates allowed keys."
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/freemarker/CardDirectiveModel.java:
+    blob: dcbd3feb98dc9fbf20abcff233c10c5970467fb9
+    tier: 1
+    tier-source: rules
+    status: needs-review
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: ""
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json5/Json5ParserSession.java: 4ce65dd559533f6cb26ecc190e2496cfc4084d6d
+  src/main/java/org/apache/juneau/console/freemarker/CardRequirements.java:
+    blob: ca32387c9b3bd5c8c3dcabe6ca750a93df152cd2
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Pack registry validator for card types; checks pack names are registered."
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/freemarker/CardSection.java:
+    blob: a90934181069b1457717804a595ccd268674c5e4
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Card section wrapper; delegates to CardSpec."
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/freemarker/CardSpec.java:
+    blob: 952f01c49bc71329eed366cb63372576526cfe0c
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Card specification holder; src field accepted but no direct validation here."
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/freemarker/ChartCardType.java:
+    blob: ef43c3c8afeb4fd20999b394b565dcb5f225449a
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Chart card handler extensively validates src/maps/endpoint as same-origin paths, actions, and schema."
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/freemarker/ChartDef.java:
+    blob: e494fcd67cd4b25b325a1b62402b761d0d583a81
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Chart builder validates all paths with same-origin checks; enums for types/legends."
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json5/Json5ParserSession.java: 4ce65dd559533f6cb26ecc190e2496cfc4084d6d
+  src/main/java/org/apache/juneau/console/freemarker/ChoiceSection.java:
+    blob: c0fe246bed423bd1a3f384bd3cedeaa19212d14c
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Data class with reserved-name checks and bounds validation for choice section configuration.
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/freemarker/ConsoleDirectiveModel.java:
+    blob: 19af362d6b0e2e958955733789fb6f603266e209
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "FreeMarker directive validates theme/scheme against allowed sets, symbol names with regex, and escapes output attributes."
+    depends-on:
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/filter/CsrfBoundary.java: 91ab902e6a06957494326ba16a41f262fcdced4c
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/filter/CsrfTokens.java: 62f586ccc5c44ac993ee1b022ea6c4e1c1961a1f
+  src/main/java/org/apache/juneau/console/freemarker/ConsoleFreemarkerMixin.java:
+    blob: 6f34625d19eb65d85a67048b12b6f204d32384e3
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "FreeMarker mixin configuration class with path traversal protection (..) and classpath prefix checks."
+    depends-on:
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+  src/main/java/org/apache/juneau/console/freemarker/ConsoleSlotDirectiveModel.java:
+    blob: 4d8d9ad19bb8e197a23fc95ecb0d52b6769dc3ba
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Slot directive model validates phases and captures markup into designated page slots.
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/freemarker/ConsoleTemplateValidator.java:
+    blob: a0d396ffbf5b6f7a394e17f464151ee5de847617
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: FreeMarker template validator with path traversal protection and attribute validation.
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/freemarker/DashboardSpec.java:
+    blob: f3e196d8c2d8f2bdf8cc802da98a0f83555c841d
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Dashboard spec data class with ID/grid/topic validation and duplicate checking.
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/freemarker/DataSourceDef.java:
+    blob: e0087b6a19401a9ab4f6eaebf86ad38392da3a77
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Data source definition with ID/URL/column type validation and cross-field checks.
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/freemarker/DatatablesCardType.java:
+    blob: b7410fbf6215cf6e409c605c4e05b304c724e61e
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Datatables card type with column/search/bulk action validation and duplicate detection.
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/freemarker/Decorator.java:
+    blob: 3e66538db4f3a420973de832cc43257aa7bd7aa0
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Chart decorator interface defines contract for browser-side decorators with fixed use names.
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/freemarker/Derived.java:
+    blob: 47c4d1eb72cdd13100d7f5cb2df93833ab06060c
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Derived data source definition with transform name validation and subscription role checking.
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/freemarker/FactsDirectiveModel.java:
+    blob: 7fc63d60932b80f621672b68e933d976f29421c2
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Facts directive model parses JSON5 body and merges into page capture.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json5/Json5ParserSession.java: 4ce65dd559533f6cb26ecc190e2496cfc4084d6d
+  src/main/java/org/apache/juneau/console/freemarker/Fn.java:
+    blob: 8c222bdb076ca59546478853f52cb3599124d48c
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Function reference builder validates extension names and builds chart function markers.
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/freemarker/FtlAttrLists.java:
+    blob: 4111035089961da70e024c09bb3a482701a95cfd
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "FreeMarker attribute utilities validate URLs (absolute only), IDs, and strict booleans."
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/freemarker/HasToolkitMethodModel.java:
+    blob: 32cab958654e13d50353e49e12a90108fbfca35b
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Takes exactly one string argument, validates type, checks against bounded set."
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/freemarker/JobLogCardType.java:
+    blob: 3a1b3158d96580f189bd0f4af0ad283548660e21
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Schema validation for job-log card; delegates to SafePathTemplate for endpoint safety and JobLogChecks for field validation."
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/freemarker/MainDirectiveModel.java:
+    blob: 84e179ac2226c34a896758850d6a709ba38b4430
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "FreeMarker self-closing directive; validates no attributes, no body, requires nesting context."
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/freemarker/Markers.java:
+    blob: 18f492d1fafe6aa152829aa2d3f6d88e024f7609
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Decorator builder; validates src path, style against fixed set, data topic format."
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/freemarker/NavNode.java:
+    blob: 1a963acdfd93f47cfea35ccb69e65b72f933b856
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Builds navigation nodes; link values are checked by the client renderer before use"
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/freemarker/NavigationDirectiveModel.java:
+    blob: 6676cece5d92531856077bfdc518d600cc101745
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "FreeMarker directive; validates layout attribute against fixed set, enforces nesting constraints."
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/freemarker/NodeDirectiveModel.java:
+    blob: 4bf021610b1906181db74d23655f59d16e6bf65f
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Template directive that builds navigation nodes; link values are checked by the client renderer before use"
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/freemarker/PageCapture.java:
+    blob: 9557e38753e2619912a556ad528710107274f3a4
+    tier: 1
+    tier-source: rules
+    status: needs-review
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: ""
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/freemarker/PageDirectiveModel.java:
+    blob: acf0f66b967dd6078165217e420178d9b1e20a9f
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "FreeMarker directive; validates toolkit against known packs, enforces absolute asset URLs."
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/freemarker/PageSpec.java:
+    blob: b15c87d779d27df5abfd3df8d05678c33017bfe8
+    tier: 1
+    tier-source: rules
+    status: needs-review
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: ""
+    depends-on:
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+  src/main/java/org/apache/juneau/console/freemarker/PersistSpec.java:
+    blob: fbc0f98314664dd6a8f5d8a1346bbe06971e2d4c
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Dashboard persistence spec; validates namespace, state topics, and decoder names against fixed patterns."
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/freemarker/Rail.java:
+    blob: ceae78675bb90e33164263c81b6e4da188013ac6
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Dashboard rail builder; width bounded to 200-480 pixels, side from fixed values."
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/freemarker/RangeSection.java:
+    blob: 2ed508e8657b367f1a7623a897dd429182fd95e5
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Time range preset configuration class with validation.
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/freemarker/SearchSection.java:
+    blob: cb544d38427b0c2d537f03977c0e3237aad62cd9
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Search input configuration class with optional placeholder.
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/freemarker/Section.java:
+    blob: aa5cc7e555aaada477967b95c9c9ec22d05f34f8
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Abstract base class for dashboard sections with topic validation.
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/freemarker/SwitcherCardType.java:
+    blob: 724720ff2106b47ec6921ad40d4412c52c4ef8a8
+    tier: 1
+    tier-source: rules
+    status: needs-review
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: ""
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/freemarker/SwitcherDef.java:
+    blob: dd8654d44f029825d04ce0c7a67da601990f4d21
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Switcher configuration builder with comprehensive structural validation.
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/freemarker/TagMethodModel.java:
+    blob: 72d71f896ac6cdbb68e5bc7113c39c07b4ae90ee
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: FreeMarker macro for tag element serialization with pattern-validated domain and value.
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/freemarker/TerminalCardType.java:
+    blob: 63620700041ce53897d05afcbdadc8588d410306
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Terminal card type handler with strict contract version and key validation.
+    depends-on:
+      juneau-rest/juneau-terminal-region:src/main/java/org/apache/juneau/terminal/region/TerminalProcess.java: 6d1ad12e2832e4e51e7799648441679dc4fdfdda
+  src/main/java/org/apache/juneau/console/freemarker/ThemeBuildContext.java:
+    blob: 67fa68282cb7c7b1ea69250fd0d07b17ef7ed30c
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Per-render context for theme token capture; uses FreeMarker environment custom state to track builder state."
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/freemarker/ThemeDirectiveModel.java:
+    blob: 07d4bd006e23845f4c015e74644dede3eaa27d60
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: FreeMarker theme directive with strict theme name validation and CSS override building.
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/freemarker/Thresholds.java:
+    blob: f5c0a9e249f2e5eed5791f57560ff4ab8a82ce6c
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Threshold decorator builder with tone value validation.
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/freemarker/TokenDirectiveModel.java:
+    blob: 4b8138c7904c13625c71b6f42a2fab0af5cfbe83
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: FreeMarker token directive for theme customization with strict attribute validation.
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/freemarker/ToolkitPack.java:
+    blob: 70271c5976decee1165bfc3cbea8473114164698
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Toolkit pack configuration builder with name and kind validation.
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/freemarker/ToolkitPackRegistry.java:
+    blob: ea4718a688c336a2f63e9c00b946a8491a2fa83e
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Toolkit pack registry with dependency graph validation and cycle detection.
+    depends-on:
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/staticfile/BasicStaticFiles.java: 47b662747c58de8d2a65f6d651440a3fba2e08a0
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/staticfile/StaticFiles.java: bbbe961fe4f030717dbfec3675a9f5c15cddf453
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/staticfile/StaticFilesMixin.java: 4b2fe645dfbb947a6afffd71cc9347f49e6355d4
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/staticfile/StaticFilesResource.java: 3ea4656f1972fe305a55f5d808f4fd8b282eb331
+      juneau-rest/juneau-terminal-region:src/main/java/org/apache/juneau/terminal/region/TerminalProcess.java: 6d1ad12e2832e4e51e7799648441679dc4fdfdda
+  src/main/java/org/apache/juneau/console/freemarker/TopicDirectiveModel.java:
+    blob: 8556708881dbfe34d17f322b7550b58a3df9b95f
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: FreeMarker directive model validates all inputs against fixed sets before use.
+    depends-on: {}

@@ -19,6 +19,7 @@ package org.apache.juneau.rest.server.auth.oidc.rp;
 import static org.apache.juneau.commons.utils.Shorts.*;
 import static org.apache.juneau.commons.utils.StringUtils.*;
 
+import java.time.*;
 import java.util.*;
 
 import org.apache.juneau.rest.server.auth.*;
@@ -53,6 +54,7 @@ public class OidcSessionAuthFilter extends AuthFilter {
 
 	private final SessionStore sessionStore;
 	private final String cookieName;
+	private final Clock clock;
 
 	/**
 	 * Constructor.
@@ -61,8 +63,24 @@ public class OidcSessionAuthFilter extends AuthFilter {
 	 * @param cookieName The session cookie name.  Must not be <jk>null</jk> or blank.
 	 */
 	public OidcSessionAuthFilter(SessionStore sessionStore, String cookieName) {
+		this(sessionStore, cookieName, Clock.systemUTC());
+	}
+
+	/**
+	 * Constructor with an explicit clock.
+	 *
+	 * <p>
+	 * The filter re-checks session expiry against this clock after the store lookup, so a custom
+	 * {@link SessionStore} that does not apply expiry itself cannot yield a session that has already expired.
+	 *
+	 * @param sessionStore The session store to resolve cookies against.  Must not be <jk>null</jk>.
+	 * @param cookieName The session cookie name.  Must not be <jk>null</jk> or blank.
+	 * @param clock The clock used for the expiry check.  Must not be <jk>null</jk>.
+	 */
+	public OidcSessionAuthFilter(SessionStore sessionStore, String cookieName, Clock clock) {
 		this.sessionStore = reqnn("sessionStore", sessionStore);
 		this.cookieName = reqnb("cookieName", cookieName);
+		this.clock = reqnn("clock", clock);
 	}
 
 	@Override /* Overridden from AuthFilter */
@@ -83,6 +101,8 @@ public class OidcSessionAuthFilter extends AuthFilter {
 		if (session.isEmpty())
 			return oe();
 		var s = session.get();
+		if (s.isExpired(clock.instant()))
+			return oe();
 		return o(AuthResult.of(s.principal(), s.roles()));
 	}
 }

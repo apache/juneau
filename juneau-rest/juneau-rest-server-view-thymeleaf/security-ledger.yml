@@ -1,0 +1,102 @@
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License.  You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# reviewed-safe is an internal scan marker used to schedule review work.
+# It is not a security guarantee.
+schema: 1
+rubric-current: 3
+rules-version: 1
+files:
+  src/main/java/org/apache/juneau/rest/server/view/thymeleaf/ThymeleafDispatcher.java:
+    blob: 02fffeae3700d6746d529f718e79ce2f10891ac3
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Path validation uses resolveVirtualPathSafely; template defaults production-safe and bounded."
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+  src/main/java/org/apache/juneau/rest/server/view/thymeleaf/ThymeleafMixin.java:
+    blob: df9a8c952aa760ffd34668c1d05bcc83d8fbe8a3
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Wrapper delegating to ThymeleafDispatcher; mount path uses SVL resolution; defaults production-safe."
+    depends-on:
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+  src/main/java/org/apache/juneau/rest/server/view/thymeleaf/ThymeleafResource.java:
+    blob: bcaab76057f242283e012f859ac81abe64567e35
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Child-resource wrapper with fixed path mount; delegates to ThymeleafDispatcher."
+    depends-on:
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+  src/main/java/org/apache/juneau/rest/server/view/thymeleaf/ThymeleafServlet.java:
+    blob: 8941d80bda820150d28f0a44cdd775ceee8f471f
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Servlet wrapper with fixed path mount; delegates to ThymeleafDispatcher."
+    depends-on:
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+  src/main/java/org/apache/juneau/rest/server/view/thymeleaf/ThymeleafView.java:
+    blob: a94d7a4025a2b974dc6f123ccad63a0c9f4546c8
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Immutable value type with validated template name and null-checked attributes.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/server/view/thymeleaf/ThymeleafViewRenderer.java:
+    blob: 724ee99a17bc407ed9bd40c6a81b44a58d8cf96e
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Template names validated via gateTemplateName; fixed error messages; default Content-Type safe."
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/processor/LegacyHttpResponseAdapter.java: 5793c0bded16dd5dcdaaa8b0941727ad46c814f1
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/processor/MdcAsyncListener.java: 09dbb7d46ed868cf63da7f240f4accd2f8d74aa2

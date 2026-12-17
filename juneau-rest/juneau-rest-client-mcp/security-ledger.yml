@@ -1,0 +1,99 @@
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License.  You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# reviewed-safe is an internal scan marker used to schedule review work.
+# It is not a security guarantee.
+schema: 1
+rubric-current: 3
+rules-version: 1
+files:
+  src/main/java/org/apache/juneau/rest/client/mcp/AbstractMcpClient.java:
+    blob: 124279e286d338727a11eb4ac7e820fc30606161
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Endpoint validated to http/https with https required for non-loopback; secure-by-default config; no unbounded buffers, reflection or unvalidated output; redirect responses refused."
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json/JsonParserSession.java: 35438fdc29f732c178d50a342fde1cc7abbcda0a
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/sse/SseParserSession.java: f5001aa93c759b49a2e3ee0e57eb926e53f1f138
+      juneau-rest/juneau-rest-client:src/main/java/org/apache/juneau/rest/client/JavaHttpTransportProvider.java: 91a96e73c01aa6ad2c73118ff37ddada7c2e1bd0
+  src/main/java/org/apache/juneau/rest/client/mcp/InMemoryMcpResponseCache.java:
+    blob: 8db5ab1534a8d23ea4c899ca674e27e75d19b9fb
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "In-memory LRU cache with bounded capacity (default 10k entries); thread-safe synchronization; TTL validation and expiry checks in place."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/mcp/McpAuthInterceptor.java:
+    blob: 1f87491f7a463de9407dbdec7e9c03dc71d4b4ef
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Auth interceptor sets bearer token from supplier as Authorization header; blank tokens rejected; token lifecycle is supplier responsibility."
+    depends-on:
+      juneau-rest/juneau-rest-client:src/main/java/org/apache/juneau/rest/client/JavaHttpTransportProvider.java: 91a96e73c01aa6ad2c73118ff37ddada7c2e1bd0
+  src/main/java/org/apache/juneau/rest/client/mcp/McpDuplexDispatcher.java:
+    blob: 86e3f5d0344adf854551cfbdd58a3add7292d260
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Dispatches server-initiated requests to registered handler; no handler behaves safely (drop notifications, reject requests); thread-safe AtomicReference."
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+  src/main/java/org/apache/juneau/rest/client/mcp/McpResponseCache.java:
+    blob: 77f49bf338f6f0d47ad1c48bd4eecfdb72adc4d1
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Cache interface with opt-in, off-by-default contract; scope/key treated as opaque partitions; putResult checks error responses before storing."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/mcp/McpServerRequestHandler.java:
+    blob: d0f3a074713b07e160396f857ad533f1c0a456b4
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Handler interface for server-initiated requests; dispatcher wraps non-McpException as internal error; params left as wire representation per dispatcher design."
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0

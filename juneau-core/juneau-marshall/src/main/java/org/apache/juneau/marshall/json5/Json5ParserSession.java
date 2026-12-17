@@ -114,7 +114,7 @@ public class Json5ParserSession extends JsonParserSession {
 		var pipe = new ParserPipe(
 			input,
 			isDebug(),
-			false /* strict */,
+			true /* strict */,
 			isAutoCloseStreams(),
 			isUnbuffered(),
 			getStreamCharset());
@@ -133,7 +133,7 @@ public class Json5ParserSession extends JsonParserSession {
 			c = r.read();
 			if (! VALID_BARE_CHARS.contains(c)) {
 				r.unread();
-				var s = r.getMarked().intern();
+				var s = r.getMarked();
 				return eq(s, "null") ? null : s;
 			}
 		}
@@ -215,7 +215,12 @@ public class Json5ParserSession extends JsonParserSession {
 			})
 			int ignored = r.read();
 			skipCommentsAndSpace(r);
-			s += readString(r);
+			enterParseDepth();
+			try {
+				s += readString(r);
+			} finally {
+				exitParseDepth();
+			}
 		}
 		return trim(s);
 	}

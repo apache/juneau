@@ -1,0 +1,1743 @@
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License.  You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# reviewed-safe is an internal scan marker used to schedule review work.
+# It is not a security guarantee.
+schema: 1
+rubric-current: 3
+rules-version: 1
+files:
+  src/main/java/org/apache/juneau/bean/html5/A.java:
+    blob: 3ddbc7bc60129fe58267e86711c63f310bb6e891
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Hyperlink element with URI normalization for href attribute.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Abbr.java:
+    blob: cb353e9f6cc184a2234fb6a0237418c7ac76a220
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Abbreviation element for semantic markup.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Address.java:
+    blob: 5b7b6fa0e9457b1e8d56b3469616821e649743fb
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Contact information element for semantic markup.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Area.java:
+    blob: 84be6b669fffde862900fea22c3767903042ea43
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Image map area element with URI normalization.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Article.java:
+    blob: 06621d20594fe7d51b6719f701a8f01b2274193e
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Article element for self-contained compositions.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Aside.java:
+    blob: dada8ac6a9ed09db68fd99acb29f1341567e4ac4
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Aside element for related tangential content.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Audio.java:
+    blob: 0a5e1673b56537c422dbfbd47217c0c7acb4a786
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Audio element with URI normalization for src attribute.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/B.java:
+    blob: 79f8af39953d19d5b6ae8b302d1516778583ab73
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTML element bean with no logic or dynamic behavior
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Base.java:
+    blob: ede1b1253e35d3e63b4144b73f325a5866817575
+    tier: 0
+    tier-source: rules
+    status: needs-review
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: ""
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Bdi.java:
+    blob: c84b2cf092067b4cfe8948dca74be81b08a5ac19
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Bidirectional text element bean with no logic
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Bdo.java:
+    blob: c53c62dceda66584db00f0709c17d192a0f668d1
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: sonnet
+    note: "Builder setting a developer-supplied attribute; value encoded by the writer on output"
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Blockquote.java:
+    blob: 8454fe14c8a8ba6b9152c5358d056e9a0ad9da5b
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: sonnet
+    note: "Builder setting a developer-supplied attribute; value encoded by the writer on output"
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Body.java:
+    blob: f5272552988cc5f4dddf3aa2e5ed6cf72b72f872
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: sonnet
+    note: "Builder setting developer-supplied event attributes; values encoded by the writer on output"
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Br.java:
+    blob: cbb3255fe98c86f3899e8b6e18eb25d1b23bb4c2
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Void line-break element with no attributes or logic
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Button.java:
+    blob: b0551610970a0c11cb45392001f603b8e5ce14cf
+    tier: 0
+    tier-source: rules
+    status: needs-review
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: ""
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Canvas.java:
+    blob: 445060515bc19943461bb3ef09d1ac802e0416f5
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Canvas element with width/height attributes accepting numeric values
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Caption.java:
+    blob: c822f9e5ba83f3c18b8a2990db3162568a779872
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Table caption element with no attributes or logic
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Cite.java:
+    blob: a3e6328e4e40fae993df387300c5bf1705fa3f03
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Citation element with no attributes or logic
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Code.java:
+    blob: 73006212facfae065a5a62933a45221b4c1e8cb3
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Code element for inline code snippets with no attributes or logic
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Col.java:
+    blob: e8125638d8bf1c0fa79f140945a8917acd9f222a
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: simple void element DTO with fluent builder for attributes
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Colgroup.java:
+    blob: fe4199939038dbe93000a1fa2a9da554b5c10c5a
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: container element DTO with span attribute
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Data.java:
+    blob: 2cc5969e47fdb600376571fea4ff57217015aca2
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: mixed element DTO with machine-readable value attribute
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Datalist.java:
+    blob: a296b54c6cf7292c45b728353d52692edb85ac76
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: container element DTO for datalist with id attribute
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Dd.java:
+    blob: 479d09230664c2a3319530221997d92c0c68dc73
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: mixed element DTO for description in definition list
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Del.java:
+    blob: 02488027df6b04412e8e57cf0a9616dde70eddb3
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: mixed element for deleted text with cite and datetime attributes
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Dfn.java:
+    blob: 2a2c7b6d82c13e60c820a53c97d579fc44a01b3a
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: mixed element for defining a term
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Div.java:
+    blob: 75f90085fa75a56592d552d3e2ff08cec0d4183b
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: generic container element DTO
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Dl.java:
+    blob: 8280dfaef712bb0622e31407814d491b8a4c8beb
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: container element DTO for description list
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Dt.java:
+    blob: e471bc96394118509b80c6e11142c61a3aa2da88
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: mixed element DTO for term in description list
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Em.java:
+    blob: dfe50490223720e8a162ae2edddd06c2a889960c
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: mixed element for emphasized text
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Embed.java:
+    blob: af86b6100a0a4e90e0233546fdb6d562cd593475
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: void element for embedded content with URI validation
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Fieldset.java:
+    blob: 710662d3ab4ce28e40319f8c5ec90bbd48e50ccd
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML5 fieldset element DTO, extends HtmlElementMixed, delegates to parent attr() method."
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Figcaption.java:
+    blob: 365f8bd0930f063ec519cbb86642f8f14a361fbe
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML5 figcaption element DTO, extends HtmlElementMixed, delegates to parent methods."
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Figure.java:
+    blob: bbcfdb10e3f4f5a0f798ed3f1fbb96030bb65c4c
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML5 figure element DTO, extends HtmlElementContainer, delegates to parent methods."
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Footer.java:
+    blob: ee6e399453235ba4865dc1f700624fd2c764cf52
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML5 footer element DTO, extends HtmlElementMixed, delegates to parent methods."
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Form.java:
+    blob: 84b37fff98c1a3b80a6b11bf57ba2cff7323b6e2
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML5 form element DTO, extends HtmlElementMixed, delegates to parent attr() and attrUri() methods."
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/H1.java:
+    blob: 244f5430cd3d3025f29b90d3be13ba1eae26b17d
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML5 h1 heading element DTO, extends HtmlElementMixed, delegates to parent methods."
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/H2.java:
+    blob: 21e22dcb6054ad512a8ef5784748124dd9fb0a37
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML5 h2 heading element DTO, extends HtmlElementMixed, delegates to parent methods."
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/H3.java:
+    blob: b9706d4e7c470dff3a365f32d1376616c5143c89
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML5 h3 heading element DTO, extends HtmlElementMixed, delegates to parent methods."
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/H4.java:
+    blob: ab367edf205d7efba26b9b253ebfcb03544316c6
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML5 h4 heading element DTO, extends HtmlElementMixed, delegates to parent methods."
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/H5.java:
+    blob: dcea55236f7d8e4cd7c1af16b6a86276c8b25b67
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML5 h5 heading element DTO, extends HtmlElementMixed, delegates to parent methods."
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/H6.java:
+    blob: e8c59bb3fe40303af7d566137332c7825a057d23
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML5 h6 heading element DTO, extends HtmlElementMixed, delegates to parent methods."
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Head.java:
+    blob: 1065dc6be5ec380fdcd9e6c1ea69ae4e62e66005
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML5 head element DTO, extends HtmlElementContainer, delegates to parent methods."
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Header.java:
+    blob: 5472512b0a9967f933c4e2c6bf68f7d9e6eff180
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTML element DTO with static content and builder pattern.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Hr.java:
+    blob: f31776c89a0c6c828b2eaf1103e1e70870c281fb
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Void HTML element DTO with no dynamic content.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Html.java:
+    blob: abd51998d7bdcab5e5771f18e71dfcb2c6cebf62
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML root element DTO with manifest attribute delegated to parent attr() method."
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/HtmlBeanDictionary.java:
+    blob: 3c7b3f120102f9d7066e62810e58f5901f963f0e
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Static bean dictionary registration with fixed class list.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/HtmlBuilder.java:
+    blob: 48605fa45e059f8d390d929cb47c90aae7c59a60
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Static factory methods for HTML element construction with no dynamic content handling.
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/HtmlElement.java:
+    blob: bf747ae24d6c18aa04c25b016f2c6312179db899
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: HTML element bean with safe attribute handling and URI normalization.
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/conversion/BasicConverter.java: 5b7b7850d941e9203387087eaad9fc4ecf52f3ad
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlDocSerializerSession.java: df3382ca8bb8ae2980790c11504d61383686a01b
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlParserSession.java: 8d570291a033f79b96298fd2ddb9b583a4e8330f
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlSchemaDocSerializerSession.java: f13ebddbc690c6f3389106589865303df9f33b30
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlSchemaSerializerSession.java: 78933938934991e37e6f3b01d62b04d8c285ff15
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlSerializerSession.java: 4329f3aafee7c2e99715bd5cbf3e23786a7e6d68
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlStrippedDocSerializerSession.java: 5e93a0c74f8f09641e8228544c0dc4a6433ebad8
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlTag.java: f7c1b2db187f4a60a5294a08824c1f01f9d791b8
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlConfig.java: 4ddabd72a42a9969d741c190a0613609a44b1c25
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlEventAllocator.java: 7ed203cba0fae4f35941fabb8911e27d806e6050
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlParser.java: e4ffd068f47e017f1e857762423d1c8995ffbc1c
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlParserSession.java: c6e1c5f8c7861509b518b552ffb8687cb766d306
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlReader.java: afb9640703ee8f57eb627f596fc4c0a22d11a873
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlReporter.java: e75501a3b9a8e15e5c092ab210b94d908ac767bb
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlResolver.java: 19ba3ae5782790eb4a733364f7c736f0e073379c
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlUtils.java: 7923d15b043cf1c76d17d949a004390d3b06d766
+  src/main/java/org/apache/juneau/bean/html5/HtmlElementContainer.java:
+    blob: 8d971f437a31a3adcb4a9836068e2c3d2de17649
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Container class for child elements with bounded list storage.
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/conversion/BasicConverter.java: 5b7b7850d941e9203387087eaad9fc4ecf52f3ad
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlConfig.java: 4ddabd72a42a9969d741c190a0613609a44b1c25
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlEventAllocator.java: 7ed203cba0fae4f35941fabb8911e27d806e6050
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlParser.java: e4ffd068f47e017f1e857762423d1c8995ffbc1c
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlParserSession.java: c6e1c5f8c7861509b518b552ffb8687cb766d306
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlReader.java: afb9640703ee8f57eb627f596fc4c0a22d11a873
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlReporter.java: e75501a3b9a8e15e5c092ab210b94d908ac767bb
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlResolver.java: 19ba3ae5782790eb4a733364f7c736f0e073379c
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlUtils.java: 7923d15b043cf1c76d17d949a004390d3b06d766
+  src/main/java/org/apache/juneau/bean/html5/HtmlElementMixed.java:
+    blob: 446137c5c566ee3a5ab2b9427a9e7b83655b341d
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Mixed element class allowing text and elements with bounded list storage.
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/conversion/BasicConverter.java: 5b7b7850d941e9203387087eaad9fc4ecf52f3ad
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlConfig.java: 4ddabd72a42a9969d741c190a0613609a44b1c25
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlEventAllocator.java: 7ed203cba0fae4f35941fabb8911e27d806e6050
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlParser.java: e4ffd068f47e017f1e857762423d1c8995ffbc1c
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlParserSession.java: c6e1c5f8c7861509b518b552ffb8687cb766d306
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlReader.java: afb9640703ee8f57eb627f596fc4c0a22d11a873
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlReporter.java: e75501a3b9a8e15e5c092ab210b94d908ac767bb
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlResolver.java: 19ba3ae5782790eb4a733364f7c736f0e073379c
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlUtils.java: 7923d15b043cf1c76d17d949a004390d3b06d766
+  src/main/java/org/apache/juneau/bean/html5/HtmlElementRawText.java:
+    blob: 7a25f92972f69b30e8bf78cab50b44b5350bdf12
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Abstract element base class for raw text content; text field stored as Object without validation."
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlConfig.java: 4ddabd72a42a9969d741c190a0613609a44b1c25
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlEventAllocator.java: 7ed203cba0fae4f35941fabb8911e27d806e6050
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlParser.java: e4ffd068f47e017f1e857762423d1c8995ffbc1c
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlParserSession.java: c6e1c5f8c7861509b518b552ffb8687cb766d306
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlReader.java: afb9640703ee8f57eb627f596fc4c0a22d11a873
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlReporter.java: e75501a3b9a8e15e5c092ab210b94d908ac767bb
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlResolver.java: 19ba3ae5782790eb4a733364f7c736f0e073379c
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlUtils.java: 7923d15b043cf1c76d17d949a004390d3b06d766
+  src/main/java/org/apache/juneau/bean/html5/HtmlElementText.java:
+    blob: 8da254fa57b109d0864c7b33e94c0e7c65f19e83
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Abstract element base class for text content with XML encoding applied to text field.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlConfig.java: 4ddabd72a42a9969d741c190a0613609a44b1c25
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlEventAllocator.java: 7ed203cba0fae4f35941fabb8911e27d806e6050
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlParser.java: e4ffd068f47e017f1e857762423d1c8995ffbc1c
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlParserSession.java: c6e1c5f8c7861509b518b552ffb8687cb766d306
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlReader.java: afb9640703ee8f57eb627f596fc4c0a22d11a873
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlReporter.java: e75501a3b9a8e15e5c092ab210b94d908ac767bb
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlResolver.java: 19ba3ae5782790eb4a733364f7c736f0e073379c
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlUtils.java: 7923d15b043cf1c76d17d949a004390d3b06d766
+  src/main/java/org/apache/juneau/bean/html5/HtmlElementVoid.java:
+    blob: f3f7ec89b2b04cce6fb915f4963ea10730bb8d8d
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Marker element base for void HTML elements with no content.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlConfig.java: 4ddabd72a42a9969d741c190a0613609a44b1c25
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlEventAllocator.java: 7ed203cba0fae4f35941fabb8911e27d806e6050
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlParser.java: e4ffd068f47e017f1e857762423d1c8995ffbc1c
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlParserSession.java: c6e1c5f8c7861509b518b552ffb8687cb766d306
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlReader.java: afb9640703ee8f57eb627f596fc4c0a22d11a873
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlReporter.java: e75501a3b9a8e15e5c092ab210b94d908ac767bb
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlResolver.java: 19ba3ae5782790eb4a733364f7c736f0e073379c
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlUtils.java: 7923d15b043cf1c76d17d949a004390d3b06d766
+  src/main/java/org/apache/juneau/bean/html5/HtmlText.java:
+    blob: 6d984a7147507be777a0168ae185424b691d6edd
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Wrapper for raw HTML text; text field supplied at construction, immutable after."
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlConfig.java: 4ddabd72a42a9969d741c190a0613609a44b1c25
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlEventAllocator.java: 7ed203cba0fae4f35941fabb8911e27d806e6050
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlParser.java: e4ffd068f47e017f1e857762423d1c8995ffbc1c
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlParserSession.java: c6e1c5f8c7861509b518b552ffb8687cb766d306
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlReader.java: afb9640703ee8f57eb627f596fc4c0a22d11a873
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlReporter.java: e75501a3b9a8e15e5c092ab210b94d908ac767bb
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlResolver.java: 19ba3ae5782790eb4a733364f7c736f0e073379c
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlUtils.java: 7923d15b043cf1c76d17d949a004390d3b06d766
+  src/main/java/org/apache/juneau/bean/html5/I.java:
+    blob: 13c4f9b3ea93e4f93da4453bbd6d4a01ea607140
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTML i element DTO extending HtmlElementMixed for mixed content.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Iframe.java:
+    blob: 8fd57ec48d2fb20d2751b5509b331b11e4074d6c
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Iframe element with src/srcdoc attributes; src delegated to attrUri() for URI resolution."
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Img.java:
+    blob: f5930f1f9904e2f76e14019fa13a60af1372075f
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Img element DTO with src via attrUri() delegating URI resolution to parent."
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Input.java:
+    blob: b561bb0e6d458741c65e8177c3db2f1bba7df567
+    tier: 1
+    tier-source: rules
+    status: needs-review
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: ""
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Ins.java:
+    blob: b26089a75b7096946251da414260b4a5e38a19c2
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTML element DTO with metadata attributes only.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Kbd.java:
+    blob: 307da10f92562d79afff42ee5abf477415306f5a
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTML element DTO with child node support only.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Keygen.java:
+    blob: de32e1a0338c8a94ad839864585dd71decfdb0ba
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Deprecated keygen form element DTO with metadata attributes only.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Label.java:
+    blob: 754844fd0d8838b6537d097af5a85360248c603f
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTML label element DTO with form control associations only.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Legend.java:
+    blob: d5d7c6bdd6817c19201de7db2fae9ab4dead5d00
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTML legend element DTO with child node support only.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Li.java:
+    blob: b885b9d706ba9d6a5d4e69f1530ea0665f722cbb
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTML list item element DTO with child node support only.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Link.java:
+    blob: 6a7e0a35ab508e7d8f6238631d2b156f06ec77db
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML link element DTO, URLs handled via attrUri method."
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Main.java:
+    blob: 956fd65ce5dbb8ca7d15063fa18882dffac4a20f
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTML main element DTO with child node support only.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Map.java:
+    blob: d01cc4082dbf8d283f185a83542d2c4705a3b930
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTML map element DTO with named child area elements only.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Mark.java:
+    blob: 3213dc84358aad787245fee6cb405dc9c32e4c91
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTML mark element DTO with child node support only.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Meta.java:
+    blob: d18c5a3c65f459c404f5c33e7c302c6826296d22
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTML meta element DTO with document metadata attributes only.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Meter.java:
+    blob: 7fb088df6ea9c6b93ef08c49dc84e27e2bd9c3eb
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTML meter element DTO with numeric measurement attributes only.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Nav.java:
+    blob: 8c05eb26fd975d33d658debfc349ca7b47ec707a
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML5 nav element bean, no untrusted input or dynamic behavior"
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Noscript.java:
+    blob: d6a25a071ed07d2b07ff629cff341932fdf96e7b
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML5 noscript element bean, no untrusted input or dynamic behavior"
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Object_.java:
+    blob: 7337a0c647ab9339be29f48172ca7a17b31fffe8
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML5 object element bean with attribute setters, delegates to parent attr() method"
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Ol.java:
+    blob: b211528cb278c77c46bf15c75a7567b69ae1d37c
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML5 ordered list element bean, attribute values set through attr() method"
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Optgroup.java:
+    blob: de9848dd34a9e466c9fe32645960ecee11457140
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML5 optgroup element bean, attribute values set through attr() method"
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Option.java:
+    blob: f415a1a21f453841a43e26dce6a9b083e67f9bb3
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML5 option element bean, attribute values set through attr() method"
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Output.java:
+    blob: 82809983997ec89578cc027fbea2af1446ec7bfa
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML5 output element bean, attribute values set through attr() method"
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/P.java:
+    blob: 3e1cc577120f441ac36b6f0ea891d7e1ef52f52e
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML5 paragraph element bean, no untrusted input or dynamic behavior"
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Param.java:
+    blob: f0634bcd5a06f31166a101b02c96417df3e16bc5
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML5 param element bean, attribute values set through attr() method"
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Pre.java:
+    blob: 9a76135083b67597f84284a040587ad7f9307c69
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML5 preformatted element bean, overrides getChildren() with XML annotation"
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlConfig.java: 4ddabd72a42a9969d741c190a0613609a44b1c25
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlEventAllocator.java: 7ed203cba0fae4f35941fabb8911e27d806e6050
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlParser.java: e4ffd068f47e017f1e857762423d1c8995ffbc1c
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlParserSession.java: c6e1c5f8c7861509b518b552ffb8687cb766d306
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlReader.java: afb9640703ee8f57eb627f596fc4c0a22d11a873
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlReporter.java: e75501a3b9a8e15e5c092ab210b94d908ac767bb
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlResolver.java: 19ba3ae5782790eb4a733364f7c736f0e073379c
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlUtils.java: 7923d15b043cf1c76d17d949a004390d3b06d766
+  src/main/java/org/apache/juneau/bean/html5/Progress.java:
+    blob: 85c549d15039d7bc54ff3ff9c300f3542077077a
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML5 progress element bean, attribute values set through attr() method"
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Q.java:
+    blob: f79cd5490b2c17db2bf8552541ab621900157061
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML5 quotation element bean, cite attribute accepts URL via attr() method"
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/RawText.java:
+    blob: f2e5d77e3fa8e345eb2649c386e5d0d1551d4c13
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: simple immutable wrapper for raw HTML text content
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlConfig.java: 4ddabd72a42a9969d741c190a0613609a44b1c25
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlEventAllocator.java: 7ed203cba0fae4f35941fabb8911e27d806e6050
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlParser.java: e4ffd068f47e017f1e857762423d1c8995ffbc1c
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlParserSession.java: c6e1c5f8c7861509b518b552ffb8687cb766d306
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlReader.java: afb9640703ee8f57eb627f596fc4c0a22d11a873
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlReporter.java: e75501a3b9a8e15e5c092ab210b94d908ac767bb
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlResolver.java: 19ba3ae5782790eb4a733364f7c736f0e073379c
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlUtils.java: 7923d15b043cf1c76d17d949a004390d3b06d766
+  src/main/java/org/apache/juneau/bean/html5/Rb.java:
+    blob: 7ef6870cae18012902fd3241aad5e922b155c9b6
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTML element DTO for rb tag with standard parent-class inheritance
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Rp.java:
+    blob: 3972584919bce490a62c37a1d8970d948c8b1a39
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTML element DTO for rp tag with standard parent-class inheritance
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Rt.java:
+    blob: fb0dd67b4ed1457d8c327ea75368edbcb6c26372
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTML element DTO for rt tag with standard parent-class inheritance
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Rtc.java:
+    blob: 95c763da9e6d3ef01dbdd0b997effadc1d96c3c0
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTML element DTO for rtc tag with standard parent-class inheritance
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Ruby.java:
+    blob: 671ce0add1cb12734c42d47dbbd98bfe1345c7a5
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTML element DTO for ruby tag with standard parent-class inheritance
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/S.java:
+    blob: e682f0890842aa6c74239268539949d33c8d302e
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTML element DTO for s tag with standard parent-class inheritance
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Samp.java:
+    blob: 0a226282cee49d4fc39befdde06ad7557d0a4ad1
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTML element DTO for samp tag with standard parent-class inheritance
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Script.java:
+    blob: 4381ffd8d10ef7a4b462b280f199eaa60c4e26df
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: script element builder delegates URI validation to parent attrUri method
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Section.java:
+    blob: e2a72703af3af2c9a08e1ad9dcf559014b7c5b62
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTML element DTO for section tag with standard parent-class inheritance
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Select.java:
+    blob: 108c9351561e64d6281c53a1b40370a40cdb82da
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Select form element with bounded child iteration in choose method.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Small.java:
+    blob: d6afc3009f4d65119d095d0952a5adf148b3d0ad
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTML element DTO for small tag with standard parent-class inheritance
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Source.java:
+    blob: 9d0175db78d9f6b59ea97988f651d98c1c084528
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: source element builder delegates URI validation to parent attrUri method
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Span.java:
+    blob: 970edf7b541be7c1b70249b73f35d181c30c1d39
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTML5 span element DTO with no inputs or outputs processing risk
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Strong.java:
+    blob: 578d1f415f255451a1f6a998b2662654fafa694a
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTML5 strong element DTO with no inputs or outputs processing risk
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Style.java:
+    blob: 024e24f189ff9b2c026734ffe1ed6ff304abdc5d
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTML5 style element DTO with media and type attributes as bean properties
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Sub.java:
+    blob: 84c80959a9ab25cc6c8a65315f38e9d09f3ecd6e
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTML5 sub element DTO with no inputs or outputs processing risk
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Sup.java:
+    blob: 0df2b739afbe66da6e40b1f4dff80ca26c49e906
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTML5 sup element DTO with no inputs or outputs processing risk
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Table.java:
+    blob: c7454435ed5a5cdc1037323adfcc623cd220d9a4
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTML5 table element DTO with border attribute as bean property
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Tbody.java:
+    blob: b55e4069e507072a3d2a39ef0511902a3598fa98
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTML5 tbody element DTO as container for table rows
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Td.java:
+    blob: fe3a2a29247f5986cba89eaa6cd599507bac7fe6
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML5 td element DTO with colspan, rowspan, and headers bean properties"
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Template.java:
+    blob: 9b5b21810d189ecc116884d89c2a60a7ec9ff7ea
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTML5 template element DTO with id and child content as bean properties
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Textarea.java:
+    blob: f0d8798ec60c8d23e87c2799fcf6ee3adf57c18b
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTML5 textarea element DTO with standard form attributes as bean properties
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Tfoot.java:
+    blob: 2ee0e54fe152cb553b18fc0bf076510ca822b4a9
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTML5 tfoot element DTO as container for table footer rows
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Th.java:
+    blob: 7c3c09f8bf737b49bc761f8211fdf946a7815f49
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTML5 th element DTO with standard table header attributes as bean properties
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Thead.java:
+    blob: 5d381872a796f757022c101828bc8e88a18860ae
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTML element DTO bean with no input processing.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Time.java:
+    blob: bca9e2cd4b4e8e850b3af0037cac792a91e8f280
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTML element DTO bean with machine-readable attribute setter.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Title.java:
+    blob: fab05a79f0d5c24a7c54e0e4198edd6d2f81f892
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTML element DTO bean for document title.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Tr.java:
+    blob: 4d42006c460d11bea9832c821f02113328addbc9
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTML table row element DTO bean.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Track.java:
+    blob: 6abc1e4fdb21f70c9f511ec507253f198a601011
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTML track element DTO bean uses UriResolver for src attribute.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/U.java:
+    blob: b840ebeb9e4a7f437897a39bdb51069f3f210602
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTML underlined text element DTO bean.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Ul.java:
+    blob: 6d563c3ae94975fa1ff2b0b3516456399869e256
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTML unordered list element DTO bean.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Var.java:
+    blob: 71f4ba61fb773ae7959e54cdd9ea799603c8b73d
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTML variable element DTO bean.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Video.java:
+    blob: 670664c92865b4caf3a6f07629eacf0d10f089bb
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTML video element DTO bean uses UriResolver for src attribute.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/bean/html5/Wbr.java:
+    blob: ca7909b71c36a251d47ee1e40a1bc69759e86c9f
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTML word break element void DTO bean.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab

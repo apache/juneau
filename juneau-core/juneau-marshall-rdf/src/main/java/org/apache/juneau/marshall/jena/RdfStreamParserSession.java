@@ -243,6 +243,15 @@ public class RdfStreamParserSession extends InputStreamParserSession {
 	}
 
 	<T> T readAnything(ClassMeta<?> eType, RDFNode n, Object outer, BeanPropertyMeta pMeta) throws ParseException, ExecutableException {
+		enterParseDepth();
+		try {
+			return readAnythingImpl(eType, n, outer, pMeta);
+		} finally {
+			exitParseDepth();
+		}
+	}
+
+	private <T> T readAnythingImpl(ClassMeta<?> eType, RDFNode n, Object outer, BeanPropertyMeta pMeta) throws ParseException, ExecutableException {
 
 		if (eType == null)
 			eType = object();
@@ -336,7 +345,11 @@ public class RdfStreamParserSession extends InputStreamParserSession {
 			if (v instanceof byte[] b) {
 				o = b;
 			} else if (v != null) {
-				o = Base64.getDecoder().decode(v.toString());
+				try {
+					o = Base64.getDecoder().decode(v.toString());
+				} catch (IllegalArgumentException e) {
+					throw new ParseException(this, e, "Invalid Base64 value for byte array.");
+				}
 			}
 		} else if (sType.isCollectionOrArray() || sType.isArgs()) { // HTT: isArgs() requires method-argument list ClassMeta; not reachable through public parse() API — always false here.
 			if (sType.isArray() || sType.isArgs()) // HTT: isArgs() requires method-argument list ClassMeta; not reachable through public parse() API — always false here.

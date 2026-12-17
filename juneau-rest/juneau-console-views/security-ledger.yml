@@ -1,0 +1,658 @@
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License.  You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# reviewed-safe is an internal scan marker used to schedule review work.
+# It is not a security guarantee.
+schema: 1
+rubric-current: 3
+rules-version: 1
+files:
+  src/main/java/org/apache/juneau/console/views/ActionResult.java:
+    blob: 694f9f06c2c60879ad65c5fef755003ec09873dd
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Data class for action result wire contract, no input processing."
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/views/AsyncJob.java:
+    blob: cfeee00756c57928766c9be1154abe00ed24d33b
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Async job with bounded output caps, server-side timeout enforcement, capability-based access control via unguessable id."
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/views/AsyncJobRef.java:
+    blob: ecd235af0e79731b571ef7c8a9c99ce653020384
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Async job reference with capability-based access and proper URL handling.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/console/views/AsyncJobRegistry.java:
+    blob: 9d599f5599e3fbf3bd21b6624b9ee50d9841271a
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Job registry with bounded concurrent job cap, atomic check-and-insert, timeout sweeps, and idempotency deduplication."
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/views/AsyncJobsMixin.java:
+    blob: 3ca56f8769c20d8ced0c2c56667a89c20a9c39a6
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Endpoint mixin for async job SSE streams and cancellation, capability-gated access, resume value validation."
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/sse/SseParserSession.java: f5001aa93c759b49a2e3ee0e57eb926e53f1f138
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+  src/main/java/org/apache/juneau/console/views/BadgeDef.java:
+    blob: 9979f2b47f124ccbea6c01586232bdb87e38e73f
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Badge definition builder with validation of same-origin paths, minimum refresh interval, and table references."
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/views/BulkMutateDef.java:
+    blob: de775cdf12e4abc47a03a27ce4bdc463c8ec3529
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Bulk mutate definition with compile-time guarantee of write permit and selection reference, validates aggregate endpoint format."
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/views/BulkRequest.java:
+    blob: 17fa55f117b8740295e438cc1cc93a0dc6aafb7f
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Bulk action request with idempotency key support.
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/views/BulkResult.java:
+    blob: 20fc93774a0842efb237e74af570eceff1666a9c
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Bulk action result with immutable response and versioned contract.
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/views/CellPopover.java:
+    blob: cbfaedcbc451e88c81574611ca0e3ff22a0f3432
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Cell popover data class with title and field definitions.
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/views/Column.java:
+    blob: 6a4e1aa1f6ba9c9982e903c6533188d159be8e8f
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Table column definition with search configuration and operator set gating.
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/views/DetailTab.java:
+    blob: b3de39034b89ab9bad72328c546deba5ad750415
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Detail tab configuration for lazy-loaded row detail panes, fields grids, nested tables, and charts."
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/views/FieldFormat.java:
+    blob: f6252305241eadb50e18580961861fd039c49e6d
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Enum for field format types with security-conscious HTML handling documentation.
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/views/FieldSpan.java:
+    blob: 367b637538c9c43c816e5919a8bfdbd61c66096d
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Enum for field span with closed vocabulary mapped by framework.
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/views/FileLineIndex.java:
+    blob: 30246a447ddec11928bb9ca9012c28999c3d09f4
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Sparse file line index with bounded memory via stride doubling at max entries, detects file rotation and truncation."
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/views/FileTerminalViewSource.java:
+    blob: b8eb3bea5328585c79ca8b354c0e166d8657f6e3
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Terminal view source over JSON Lines file with line length limits, skips malformed lines, epoch-based token validation."
+    depends-on:
+      juneau-rest/juneau-terminal-report:src/main/java/org/apache/juneau/terminal/report/JUnitXmlParser.java: d9f7e3072dee4fa354c9b06f032b2179ababd3ee
+  src/main/java/org/apache/juneau/console/views/IdempotencyKey.java:
+    blob: 8ddcc592b1d6284856d174d712a51ed1c57502e4
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Idempotency key with 256-bit SecureRandom value, binding to action-targetId pair prevents replay across artifacts."
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/views/JobKeyLedger.java:
+    blob: 62f4b3b13a5e5a4a9742d0063a94896ffa5d85e5
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Bounded in-memory ledger with bounded entries, per-principal caps, TTL expiry and synchronized access."
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/views/JobLogChecks.java:
+    blob: 05d5710e3ab209071d7c498a7aa8ab6d330c07a8
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Validation layer checking configuration schema with bounded regex patterns and explicit set/type checks for all keys and values.
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/views/JobLogRegion.java:
+    blob: b04cc6a94a9d13884f1c8f140b396300dc11e6d6
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Builder pattern for job-log region configuration; validates through JobLogChecks with enumerated values."
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/views/NestedSlot.java:
+    blob: ac860992cd1be7cbdf2a492b5558271b1c5e6bf6
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Serializes nested table slot with depth bounded by constant; reshapes column metadata from finite list."
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/views/PillPalette.java:
+    blob: 9b4da802a4bcf30cda9c5911345901300052b9b0
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "FNV-1a hash function mapping values to ten palette slots; loop bounded by string length."
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/views/PopoverField.java:
+    blob: de9134feb630793910578f3fa6baee8f997f372d
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Data-binding class for popover field with validated row-data key; delegates render parsing to Render.parse()."
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/views/PopulatorAllowlist.java:
+    blob: 1c8a943f6da144c133abf23c19429c3a6d51324f
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Allowlist check for populator names against built-in IDs and optionally provided allowed names.
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/views/QuickStat.java:
+    blob: 370d8b51f2a1f265eda568f7e8fc1a7f5a19bf30
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Builder for quick-stat tiles and meters with bounded segment count, validated numeric ranges, and type checking."
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/views/RegionDef.java:
+    blob: 9029812af62d4ee8b1a80ea1ca24ea917ae18b55
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Region configuration bean with comprehensive validation: same-origin endpoints, cycle detection in configs, bounded charts, duplicate field key checks."
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/views/RegionTable.java:
+    blob: c18342cb02479325fd8bb3d14d34dd88fa132f6d
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "HTML emitter for region metadata with validated region IDs, escaped JSON script output, and finite region lists."
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/views/Render.java:
+    blob: f8c5adf707b4a043d63626a8d5275e20f2506893
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Builder for cell renderer metadata with bounded slot validation, range checks for numeric thresholds."
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/views/RibbonItem.java:
+    blob: 946b9d0f58b335021e91e97b939da0769b809b2d
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Ribbon item builder with enumerated types from ALLOWED map, card ID regex validation, member-scoped allowed keys."
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/views/Ribbons.java:
+    blob: b43ecf9679b87842eebff687fdf90f407a549e65
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Builder with explicit validation of preset ids.
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/views/RowAction.java:
+    blob: d456ad6278848d7201c5477139dc4febae001956
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Row action descriptor; endpoint/form validated with safe-origin check; methods constrained by enum."
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/views/RowActionEnabledRule.java:
+    blob: 190531f77581c80ee2d00a2af7f1ca4239dda950
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Rule data class; operator-based constraints enforced via enum."
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/views/RowDetail.java:
+    blob: 5295846d0a1687904593e6517f803c752390987c
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Detail panel builder; endpoints validated with safe-origin check; shared state bounded via ConcurrentHashMap."
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/views/RowDetailMixin.java:
+    blob: 34c8e3bce062d113e0000061e49fd7999ac0ae42
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Mixin serving bean details; requests validated via regex patterns; serves only readable bean properties."
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+  src/main/java/org/apache/juneau/console/views/RowJobSubmit.java:
+    blob: 1799297f9257aa60ec4ae6dd8a4b753acbb65da4
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Job submission envelope; action and targetId validated non-blank; idempotency key verified against ledger."
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/views/SelectionDef.java:
+    blob: 5ebdfecfa140f3e563baf3ae4f321e3c0248f607
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Selection definition; rowIdField validated non-blank, Scope enum constrains to two values, rules via RowActionEnabledRule."
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/views/ServerValuesVar.java:
+    blob: 5c47baa51d4d517f0205e7d6152ac3072f5fbbba
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Var resolver for server values; delegates to registry, disallows recursion on computed data."
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/svl/ExprEvaluator.java: 53e31b43b797bfd42d0689812cadc1c30ca961c1
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/svl/ExprSegment.java: 5c5cb90636e2e4c10d64070adb18cc7f03564a03
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/svl/VarTemplateCompiler.java: 55983fa94eb16201d321f57c9d0d156df5c1df65
+  src/main/java/org/apache/juneau/console/views/SinkRenderAllowlist.java:
+    blob: 802a5a2fc9de2a3b5416c81bac1eaf987743c8c1
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Renderer id allowlist; validates against fixed Sets of preset ids."
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/views/TableSpec.java:
+    blob: 0415b78339e755883270277ca07072f15ae7cb2a
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Table spec builder; dataUrl/columnSearchHelpUrl validated, id matches pattern, all fields from validated sub-builders."
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/views/TerminalViewAccess.java:
+    blob: d0473620ccb28bbf4fd204c0a1efe2a1facfd264
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Functional interface defining access-control contract for terminal-view callers.
+    depends-on:
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+  src/main/java/org/apache/juneau/console/views/TerminalViewDef.java:
+    blob: b2b4a6eb962644041db756478a167d8a9d5ca6c0
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Terminal view declaration; validates eventsUrl with safe-endpoint check, rawHref with regex, refreshMs > 0."
+    depends-on:
+      juneau-rest/juneau-terminal-report:src/main/java/org/apache/juneau/terminal/report/JUnitXmlParser.java: d9f7e3072dee4fa354c9b06f032b2179ababd3ee
+  src/main/java/org/apache/juneau/console/views/TerminalViewEndpoints.java:
+    blob: 25e7b4e0b1efe0632c90cb54ad172700054fa42c
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Endpoint helpers; validates runId and after token against regex patterns; page size capped at 2000."
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json/JsonParserSession.java: 35438fdc29f732c178d50a342fde1cc7abbcda0a
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+      juneau-rest/juneau-terminal-report:src/main/java/org/apache/juneau/terminal/report/JUnitXmlParser.java: d9f7e3072dee4fa354c9b06f032b2179ababd3ee
+  src/main/java/org/apache/juneau/console/views/TerminalViewLog.java:
+    blob: 33380b4f64322363ee989b37af2a49dcafbcb830
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Thread-safe event log with bounded capacity and token validation.
+    depends-on:
+      juneau-rest/juneau-terminal-report:src/main/java/org/apache/juneau/terminal/report/JUnitXmlParser.java: d9f7e3072dee4fa354c9b06f032b2179ababd3ee
+  src/main/java/org/apache/juneau/console/views/TerminalViewMixin.java:
+    blob: 61091548cc1fac0ffa5b1e769029fd66465337f8
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Mixin interface with checked runId and delegated authorization.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json/JsonParserSession.java: 35438fdc29f732c178d50a342fde1cc7abbcda0a
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+  src/main/java/org/apache/juneau/console/views/TerminalViewPage.java:
+    blob: d59bc00e4600b90d059b2a938ccc76f93c645aa2
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Data transfer object with bounded page sizes and token validation.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json/JsonParserSession.java: 35438fdc29f732c178d50a342fde1cc7abbcda0a
+      juneau-rest/juneau-terminal-report:src/main/java/org/apache/juneau/terminal/report/JUnitXmlParser.java: d9f7e3072dee4fa354c9b06f032b2179ababd3ee
+  src/main/java/org/apache/juneau/console/views/TerminalViewSource.java:
+    blob: f8a17567a97f99a36565010a3d481d87119235ee
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Pagination interface with token validation; error message safely clipped by dependency."
+    depends-on:
+      juneau-rest/juneau-terminal-report:src/main/java/org/apache/juneau/terminal/report/JUnitXmlParser.java: d9f7e3072dee4fa354c9b06f032b2179ababd3ee
+  src/main/java/org/apache/juneau/console/views/ViewDef.java:
+    blob: f8f35976ae66d20c657601ccebba08b9137d0c7b
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: View definition builder with null validation and defensive copying.
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/views/ViewTable.java:
+    blob: c53a8bd520e0d05326a17b1e77f6a8184fd809a0
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Constants class defining DOM/CSS contract for view tables; no code paths."
+    depends-on:
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/filter/CsrfBoundary.java: 91ab902e6a06957494326ba16a41f262fcdced4c
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/filter/CsrfTokens.java: 62f586ccc5c44ac993ee1b022ea6c4e1c1961a1f
+  src/main/java/org/apache/juneau/console/views/ViewsMixin.java:
+    blob: ed95a3a2ccd4cb84092a62c51a7210fca7c93f08
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Asset-serving mixin with validated symbol name and script-tag blocking.
+    depends-on:
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+  src/main/java/org/apache/juneau/console/views/VisibilityRule.java:
+    blob: ff47bb53da20d61a5f5b1293f533623c08309772
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Visibility rule evaluator with operator validation and safe dotted-path resolution.
+    depends-on: {}
+  src/main/java/org/apache/juneau/console/views/WritePermit.java:
+    blob: afb4c4407f65585619a6a707451705793a31ec42
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Capability token with null validation, no enforcement logic."
+    depends-on: {}

@@ -1,0 +1,46 @@
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License.  You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# reviewed-safe is an internal scan marker used to schedule review work.
+# It is not a security guarantee.
+schema: 1
+rubric-current: 3
+rules-version: 1
+files:
+  src/main/java/org/apache/juneau/secret/macos/keychain/KeychainSecretStore.java:
+    blob: 089b6b47c007dbbee57ae05073a9d7edad48265a
+    tier: 3
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 3
+    reviewer: opus
+    note: "Stores and reads keychain generic passwords via a fixed security binary path with argv lists, sending the secret only on stdin with quoting and newline rejection, and keeps secret bytes in zeroed buffers."
+    depends-on: {}
+  src/main/java/org/apache/juneau/secret/macos/keychain/KeychainSecretStoreProvider.java:
+    blob: 7c5b2ae901df0220b56ddf4cdd797975f7ede19b
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: macOS keychain provider that checks OS and reads service name from system property
+    depends-on:
+      src/main/java/org/apache/juneau/secret/macos/keychain/KeychainSecretStore.java: 089b6b47c007dbbee57ae05073a9d7edad48265a

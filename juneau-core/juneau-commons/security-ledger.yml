@@ -1,0 +1,4788 @@
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License.  You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# reviewed-safe is an internal scan marker used to schedule review work.
+# It is not a security guarantee.
+schema: 1
+rubric-current: 3
+rules-version: 1
+files:
+  src/main/java/org/apache/juneau/commons/AnnotationGroup.java:
+    blob: 59bdbf84e988e792083c23debf0c8c3ccc3146a8
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Annotation marker for grouping related annotations
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/AnnotationObject.java:
+    blob: b8dac8249a656644776cf739a70a3a652d94cf29
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: annotation object metadata
+    depends-on:
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+  src/main/java/org/apache/juneau/commons/AppliedAnnotationObject.java:
+    blob: ff1f5207cf5784632d98637926f82029901439aa
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Runtime annotation with string-based targeting, appends names to fixed array, all stored as strings"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/AppliedOnClassAnnotationObject.java:
+    blob: e5073ed8c27c79abe3a89bd70da51ac233eecacc
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Extends AppliedAnnotationObject to add type-safe class targeting with onClass() array"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/BasicRuntimeException.java:
+    blob: f2dbae3d1893f831d3f12f6388c19c85548814a3
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Exception with format string message and optional args, stores message on instance, reads from parent on null"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/Builder.java:
+    blob: ed876f8728366a4cf09e1872bed93329a7b30b89
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Annotation for builder pattern, holds builder class type as fixed value"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/Constants.java:
+    blob: fe8ace4ab07fb124967c602eec0f826448fb52bf
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Global constants; sentinel NONE value for distinguishing unspecified annotation defaults"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/ExternalDocs.java:
+    blob: a31408e6ceac93ed22c546a47686b3061c59a973
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "ExternalDocs annotation for Swagger documentation; metadata only, no behavior"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/InvalidAnnotationException.java:
+    blob: 6790416b67793c650988e3b77a2e83908fd02f86
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Exception thrown when annotation usage is invalid, constructs message with format args"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/Items.java:
+    blob: 5530f33e9a11059d286f96fbf09fc8a98be993ab
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Items annotation
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/Schema.java:
+    blob: 3ba2681a707f7df15299bcefa788af146821ad86
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Schema annotation
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/SubItems.java:
+    blob: f437717263b5a9ad37ddbbccb83de1d42da506ba
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: SubItems annotation
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/bean/BasicPropertyNamer.java:
+    blob: e7f05ae2acef7494fd6acb54905950e066b8068d
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: BasicPropertyNamer
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/bean/BeanConfig.java:
+    blob: 8a6558ef9181c456e4d524b126d05c00288648ae
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Annotation with configurable visibility thresholds and bean modeling options, all string-valued"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/bean/BeanConfigAnnotation.java:
+    blob: d20ebabc70dc99587eb4df9c8e15c45e5a212729
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Annotation/interface
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/bean/BeanConfigContext.java:
+    blob: 6e42ae215a1a89076c681f33f9a0e3803febe037
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: bean config context
+    depends-on:
+      src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+  src/main/java/org/apache/juneau/commons/bean/BeanCtor.java:
+    blob: 9bf10008b3734cd5db718ca347657cb04894d3aa
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Annotation/interface
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/bean/BeanCtorAnnotation.java:
+    blob: 15391655ece48045df88af66ada5d271dfb227da
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Bean config annotation
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/bean/BeanFilter.java:
+    blob: 7019c389a6adda3fc300449bee1ab1f896365d9b
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "SPI interface exposing per-class filter surface without coupling, getter methods only"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/bean/BeanIgnore.java:
+    blob: a14be9fc4bb90443d68dd90dee64c5b2b31d4787
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Annotation/interface
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/bean/BeanIgnoreAnnotation.java:
+    blob: 1a0963481c027a9ccdcfe0cdf027741f7d1fe89f
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Annotation/interface
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/bean/BeanInfo.java:
+    blob: bf4b1621e88fd922b2a69301ceafe8993d7fd41f
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Abstract SPI base for type classification without marshalling coupling, getter methods only"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/bean/BeanInterceptor.java:
+    blob: 7c4897c191c44d20504768224161eef495bccd6a
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Bean interceptor interface
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/bean/BeanMap.java:
+    blob: daa3f7f293628c8b5fa90376fe99fd907892cf36
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Bean wrapper implementing Map interface, property access validated via getPropertyMeta which checks active view"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/bean/BeanMapEntry.java:
+    blob: abe34f437e5dc7ab8da80cb4009c065138bc7158
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Lightweight immutable view over BeanMap for single entry access
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/bean/BeanMeta.java:
+    blob: 9dadfdf9ebdb100ff196b7617388fd955ea113e8
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: bean meta
+    depends-on:
+      src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+  src/main/java/org/apache/juneau/commons/bean/BeanMetaInitializer.java:
+    blob: 66ab2843edff92acd287f3352af0b7d8b9a1969f
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "SPI for marshalling-aware bean metadata construction, NOOP default returns conservative values"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/bean/BeanProp.java:
+    blob: 7bc5c63dcd990338da27bf17ec26c37812044866
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: bean prop
+    depends-on:
+      src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+  src/main/java/org/apache/juneau/commons/bean/BeanPropAnnotation.java:
+    blob: 82c3ce2bf20541fbaed7f71c561b08e38f0dc548
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Wrapper for annotation properties of bean annotations
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/bean/BeanPropertyConsumer.java:
+    blob: a53ead7e2e5c764ca051f69d58512887aa677f30
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Annotation/interface
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/bean/BeanPropertyMeta.java:
+    blob: 6a719e54e064f8a13da43f49487cac2ff24a4cbc
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: bean property meta
+    depends-on:
+      src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+  src/main/java/org/apache/juneau/commons/bean/BeanPropertyPostProcessor.java:
+    blob: f48b7ac862418cdc4a6ec78ed8453366eed9c6a8
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "SPI for bean property post-processing, NOOP default no-op"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/bean/BeanPropertyValue.java:
+    blob: e7d93e4197826d4c0332aa8edd9aa4f0d65524b8
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Value holder for bean property with metadata and exception
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/bean/BeanProxyInvocationHandler.java:
+    blob: a598637a86f1edaff9a10992640f46052595db06
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Invocation handler for proxy-based interface bean instantiation
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/bean/BeanRegistryLookup.java:
+    blob: c2588ffd39cc1f7c2e91824414ea6befb39ccda8
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "SPI for dictionary lookup by name, getter methods only"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/bean/BeanSession.java:
+    blob: 0f03d08d4301d264bbe0cc021c449396bbf11dc6
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "SPI seam between bean-modeling and marshalling, opaque type metadata parameters"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/bean/BeanType.java:
+    blob: 69748d9fb69af2ec37b1a2f7aacf61d29cf3b21c
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Annotation for bean classes, property lists as strings, factory pattern"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/bean/BeanTypeAnnotation.java:
+    blob: 366cb27585b1cca1894b8de3c9cfb446db52d842
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Wrapper for annotation properties of BeanType annotations
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/bean/BeanTypeResolver.java:
+    blob: 84d0e881f4e0bc5759d35034b7386e3c60d2a6bc
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "SPI for type resolution without marshalling coupling, getter methods only"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/bean/Delegate.java:
+    blob: 8df20aa0adf6866ccf53bd10bd3aa4c8ec92ac36
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Annotation/interface
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/bean/Name.java:
+    blob: 641c40bf1a6901377fc94e6bc342e4731c51a9b7
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Name annotation
+    depends-on:
+      src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+  src/main/java/org/apache/juneau/commons/bean/PropertyNamer.java:
+    blob: 5fdce54785965ccc73e9a606baba8632b0f08541
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Annotation/interface
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/bean/PropertyNamerDLC.java:
+    blob: 5f1b83db9a76702ba9ba907f48171fa0fee48dc3
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "PropertyNamer implementation: dashed lowercase"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/bean/PropertyNamerDUCS.java:
+    blob: dca349c996406b770a820df4204cc7591c224c4b
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "PropertyNamer implementation: dashed uppercase"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/bean/PropertyNamerULC.java:
+    blob: 78f143fcb0b17ae82402d7967f0430d93bd78d77
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "PropertyNamer implementation: underscore lowercase"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/bean/PropertyValidator.java:
+    blob: 46cde931308df5702100c72a11d39ede41ec60cc
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Annotation/interface
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/bean/PropertyValidatorFactory.java:
+    blob: 197063adcf4fb04d697b95f797405a1c9cef8220
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Factory for property validators, creates instances by class"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/bean/PropertyValidators.java:
+    blob: 1fe14c42757ae19ea28b9f4c33d70fd6227cbe86
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Validator for required, minimum, maximum, pattern constraints"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/beanquery/BeanQuery.java:
+    blob: bcd983d69f4a1a323f9cec187acc8972023cee98
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Query builder and execution context for bean queries
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/beanquery/BeanQueryContext.java:
+    blob: 18dd4323a36252258c25930f0de1fb0442abb5e4
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Runtime context for bean query operations
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/beanquery/BeanQueryExecutionException.java:
+    blob: 653d3258f2f3252e87713b92d9de05f0276d5eb9
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Exception/POJO
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/beanquery/BeanQuerySession.java:
+    blob: 64c7f13601e08cdd972e08e8297b48e67ccf0a99
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Session for bean query execution
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/beanquery/BeanQuerySyntaxException.java:
+    blob: 83d1cb5499a32c3c1341e1270da982007081744f
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Exception/POJO
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/beanquery/ClauseParser.java:
+    blob: bb4417fba19c53a59df27043b44a939171b02d17
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Parser for SQL-like query clauses
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/beanquery/CountPolicy.java:
+    blob: 92efa2c62bde31920b2b00f2c1a501f406157488
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Exception/POJO
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/beanquery/CountRequest.java:
+    blob: d9d47082ee2ce658ed8831f27726bf23dcae7764
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Count request
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/beanquery/Counts.java:
+    blob: d11ab5e218a7fe6056a88e3fd609e218f915ef9e
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Counts result for query statistics
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/beanquery/Filter.java:
+    blob: 5aa034421db285dc4a09d4f8b485d6f745999c3d
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Exception/POJO
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/beanquery/FilterEvaluator.java:
+    blob: c0d78852d36e83fe93d71894af5e9208df966834
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Evaluates filter expressions against bean properties
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/beanquery/FilterResolver.java:
+    blob: 471f99935b0efef4d3fceaa5c59db083841a607f
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Resolves filter predicates with caching
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/beanquery/InMemoryBeanQueryContext.java:
+    blob: 8a230aafbb1f67c6712174c1b89dcb2fd1332265
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: In-memory bean query context implementation
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/beanquery/InMemoryBeanQuerySession.java:
+    blob: 948cac1c63cffc15643fa1c49d56fc70786b3b5f
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: In-memory bean query session implementation
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/beanquery/InMemoryMatch.java:
+    blob: ada7857c8fc2091741d6a45820c3206da9086ce8
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "bounded comparison operators, case-insensitive glob match with greedy two-pointer algorithm O(text*pattern)"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/beanquery/Page.java:
+    blob: 75a54ed55e0c256b8c1a274e8e95702065b1bf97
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "read-only count fields, page factory methods filter nulls from row lists"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/beanquery/QueryModel.java:
+    blob: 2e0148905e780b0d51c4ec6a96c0263bb22953a0
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "bean metadata reflection on declared constructor with null checks, immutable unmodifiable maps"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/beanquery/QueryProperty.java:
+    blob: 3bda75144e00142d08ad6904b25ee1f5a6e695f9
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "reflection on bean property with read/write guards, immutable list of types"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/beanquery/QueryResolver.java:
+    blob: 612151af9307c638e3023a11bf7fb05718545149
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "request input validation: search length clamped, clause count limited, depth checked, regex disabled default"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/beanquery/QuerySettings.java:
+    blob: 70d278e856f5e8dd0f9a7069dfaad21acf1e6ccb
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "settings copy constructor, positive() validation helpers, maxLimit >= defaultLimit check"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/beanquery/RegexBudget.java:
+    blob: 60f63f3224fcdbb485dc917543097fe5c8623bd7
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "regex timeout deadline, CharSequence wrapper checks nanotime every 256 chars"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/beanquery/RelativeDuration.java:
+    blob: 0420aa758bb858b65ffe154ea3aa9f1b7fd67479
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Exception/POJO
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/beanquery/ResolvedQuery.java:
+    blob: 2a705be1df5dc013256ad57d587b383a84194074
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "immutable resolved query holds filter tree, sort keys, view columns, counts policy"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/beanquery/SearchExpression.java:
+    blob: 2e6cf709a8a6848abd1036f8af876cbf966c31ca
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "immutable parse tree nodes for expression, literal or function form"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/beanquery/SearchExpressionParser.java:
+    blob: ed6bc882cce32050101540682385b7b0fa65013b
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "expression parser state machine validates operator name, checks arity, quoted argument decodeLiteral"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/beanquery/SearchItem.java:
+    blob: 67052592389423fe5b4c540f9541c183e5b57174
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Exception/POJO
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/beanquery/SearchItemBuilder.java:
+    blob: 1ccd6d0407961d7308930af2feab1a35465f26f4
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "same-column merge via addLeaf uses HashMap, groups never merge"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/beanquery/SearchOperator.java:
+    blob: 3153aad1d3e45851db4824c82936fe7bff796ee0
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "immutable operator definition, extension map keyed by class"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/beanquery/SearchOperatorSet.java:
+    blob: 7e1ca1c446e1ee4a00e1306e43bcb0a3edd669e6
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "case-insensitive operator lookup key(), built-in operators static block"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/beanquery/SearchParser.java:
+    blob: 454633ee8f77a8b3473e06e0de03dec77c922677
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "top-level search parser detects duplicate columns, renders via ClauseParser.escape()"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/beanquery/SearchPredicate.java:
+    blob: c4ec6fab49a586021e011aaaaf2197eb1cdd71d9
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Exception/POJO
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/beanquery/SearchType.java:
+    blob: 111c84a6906663eef44eaf648a3e4da8393d8ff9
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "value types with parse methods, timestamp with absolute/relative duration handling"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/beanquery/ValueFormat.java:
+    blob: 60a620da63afaaaa4eb9dab756f512a9d5548d6c
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "value formatter switches on type, checks non-finite numbers, encodes to string"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/beanquery/ValueParse.java:
+    blob: 7b4d0030d96cf516e946922ec7b9c7ba1ef77313
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "value parser checks BigDecimal scale/precision limits, duration unit multiplies with Math.multiplyExact"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/collections/BidiMap.java:
+    blob: 481fe3e7427faeb9f29115f5f92c8c1633ad20e5
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "bidirectional map forwards and reverse maps, filters nulls on build"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/collections/Cache.java:
+    blob: 7a0ee41059004919a463cde6c9e4cc2fe90ecfa8
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "thread-safe concurrent cache with LongAdder stats, maxSize evicts all entries"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/collections/Cache2.java:
+    blob: 252643f03d02502e31344946e5370a09724b27d3
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "two-part composite cache with Tuple2 synthetic key, weak mode best-effort"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/collections/Cache3.java:
+    blob: 78205e5a62be783ecb744e57a0792f63754b677f
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "three-part composite cache, weak mode best-effort GC-eligible immediately"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/collections/Cache4.java:
+    blob: 2d5f045946419e3584ca3ed0c0a447f444a9b12f
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "four-part composite cache, matches three and two part pattern"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/collections/Cache5.java:
+    blob: 842462acdd6d1394a6f3e2cc45acfbf49dd1ab1a
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "five-part composite cache, consistent with multi-part pattern"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/collections/CacheMode.java:
+    blob: 9cd5fe88f63179f1a918d1759fd83df887183f14
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "cache mode enum NONE/WEAK/FULL, synchronized for concurrent access"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/collections/FilteredList.java:
+    blob: bd1fe50c65025a14809a0717fcd81c8b2edcabbf
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "filtered list wraps inner list, applies predicate on add"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/collections/FilteredMap.java:
+    blob: 7e37e8630bf8e82625320061443eba42f0da999a
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "filtered map applies BiPredicate on put, immutable after build"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/collections/FilteredSet.java:
+    blob: dcd65e43eb7877cc8eda74cc3f47868221e30a5e
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "filtered set filters elements, automatic dedup via set"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/collections/FluentList.java:
+    blob: 18af69f6323454527d256d21a21156518e5c8021
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "fluent list wrapper delegates to inner list, all methods return this"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/collections/FluentMap.java:
+    blob: 9b1e06059f9a9667f4c74a5dba95dfd482bb829b
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "fluent map wrapper by reference not copied, delegates to inner map"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/collections/FluentSet.java:
+    blob: 783778864f6b9b5e5a4501a00baec82a118f61c2
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "fluent set wrapper auto-dedup, delegates to inner set"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/collections/HashKey.java:
+    blob: 7e6eafed056c39ddcdf66a87815ec399b354da9a
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "composite key immutable, order matters, null values supported"
+    depends-on:
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+  src/main/java/org/apache/juneau/commons/collections/KeywordSet.java:
+    blob: 59a79c4ebaf485c9092907c6fad58299a48b8731
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "keyword set sorted array O(log n) binary search, immutable thread-safe"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/collections/Lists.java:
+    blob: 1b9b47a3def46dbdda34b30012aa132ffe7d521a
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "list builder fluent API, sparse returns null, unmodifiable copies"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/collections/Maps.java:
+    blob: 949983b7f7092fec51966a3dbedbd678cf586c7b
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "map builder fluent API, TreeMap or LinkedHashMap, sparse returns null"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/collections/MultiList.java:
+    blob: 8d9f11abff178d93cce753d9d09ef1068328ef92
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "composite list zero-copy, iterator remove() supported, get(i) traverses to index"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/collections/MultiMap.java:
+    blob: 6a2886528acb55c3130d889fdc5d0b965a1b84db
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "composite map zero-copy, first-wins on duplicate keys, immutable"
+    depends-on:
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+  src/main/java/org/apache/juneau/commons/collections/MultiSet.java:
+    blob: 9c824632176877a769ac3842230cef316faece01
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "composite set zero-copy, iterator remove() supported on underlying"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/collections/ReversedList.java:
+    blob: 7cad6eadb6a9009f9ce8cd85b71c70c53acc4dd9
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "reversed list read-only index translation, reflects underlying changes"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/collections/Sets.java:
+    blob: 29c60e1f9cd9bfe8e41c59715f01d9ae3c8271fa
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "set builder fluent API, TreeSet or LinkedHashSet, auto-dedup"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/collections/SimpleMap.java:
+    blob: b15df79e293d2c7b8458f34c28f2044331199c56
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "simple map unmodifiable array-backed, insertion order preserved, O(n) lookup"
+    depends-on:
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+  src/main/java/org/apache/juneau/commons/collections/SortedArrayList.java:
+    blob: 3329ba5daa03c874891bfbf936a431b0768ecefc
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: sorted list wrapper with no unbounded sizes or external inputs
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/collections/SortedLinkedList.java:
+    blob: 12b2a339cd91c821dcba5035651389f5be78d1ac
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: linked list sorted wrapper with no unbounded sizes
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/concurrent/InMemoryReplayCache.java:
+    blob: ca288be4f4ad046bceb794876db4d3e79909aec2
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: in-memory replay cache with explicit boundaries and throttled sweep
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/concurrent/NullableReference.java:
+    blob: 26f4239d8f057ed1663d7473d948bb51a2ccfa2b
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: atomic reference wrapper with optional-like methods
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/concurrent/ReplayCache.java:
+    blob: 2a2e10c50251579b8cd3357dec32590629482d47
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: replay cache SPI with no input validation issues
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/concurrent/SimpleLock.java:
+    blob: 7387409ddcec979f21910c5b09251a8d38a83acf
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: simple lock wrapper with no-op support
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/concurrent/SimpleReadWriteLock.java:
+    blob: f323966bba5a05b636f1eb2d6f654eea3f7fe483
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Utility/POJO
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/conversion/BasicConverter.java:
+    blob: 5b7b7850d941e9203387087eaad9fc4ecf52f3ad
+    tier: 3
+    tier-source: rules
+    status: needs-review
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 3
+    reviewer: opus
+    note: ""
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/conversion/CachingConverter.java:
+    blob: f0d44b67063b566bd6c31371c6a238e8bcc93a66
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: conversion cache with bounded two-level map
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/conversion/ConfigurableConverter.java:
+    blob: b7da2411bba008322b800d4b4acfc4d62760ce28
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: configurable converter with finder plugins
+    depends-on:
+      src/main/java/org/apache/juneau/commons/conversion/BasicConverter.java: 5b7b7850d941e9203387087eaad9fc4ecf52f3ad
+  src/main/java/org/apache/juneau/commons/conversion/Conversion.java:
+    blob: 53b257e0fbbfbf87592f358d7d35d2124f3ad876
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: conversion functional interface with no access control
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/conversion/ConversionFinder.java:
+    blob: 2d2cb3cba791996bcb62c747e4c16d1c449b7c91
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: conversion finder SPI interface only
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/conversion/Converter.java:
+    blob: 71a132864858907a8a6369634ddb23b29a420d31
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: converter SPI with default implementations
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/conversion/ConverterSession.java:
+    blob: 70cff9d431acb6e4b6e6e2e3538e0b08293542b0
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Utility/POJO
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/conversion/InvalidConversionException.java:
+    blob: 3f33a8e7c50eac8efedb53c562eb628587d6adc2
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: exception for failed conversions with class names
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/BeanChannel.java:
+    blob: 1abc3e58de723c05f487d64d6303adeb3974074a
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: round-trip bean interface combining supplier and consumer
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/BeanConsumer.java:
+    blob: e63bfd515bb79c579d272dcecc4cb64a06bdf2fd
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: parsing consumer interface with lifecycle methods
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/BeanFactory.java:
+    blob: 00d4ccefc1dad3c5ccbdffb1798ec1d6c80ee709
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: universal factory interface for DI integration
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/BeanSupplier.java:
+    blob: 737c257420c8ee45c88035aae3d0bb46e1532d83
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: serialization supplier interface with lifecycle
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/Consumer2.java:
+    blob: d0538980cbfb7963ffd8a30fc4b61fc0ffd588fe
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: two-argument consumer with no external inputs
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/Consumer3.java:
+    blob: e410691abf49b358537dce3c6f5a182ce71621d7
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: three-argument consumer interface
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/Consumer4.java:
+    blob: 5e4bd1d292a19f1f4d39535b553183692a44f2db
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: four-argument consumer interface
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/Consumer5.java:
+    blob: 801d8020d0228a8afd24f7b3eac66ed24a8f9501
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: five-argument consumer interface
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/Function2.java:
+    blob: b2616a1f4094784777c48e9c0b67d0f0d635d28c
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: two-argument function with composition
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/Function3.java:
+    blob: edaf461a87f14c925ee0a7103846a6b6edb28cf7
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: three-argument function interface
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/Function4.java:
+    blob: c0257e2059ec1b3c709f81f65daa3f70bcaba067
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: four-argument function interface
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/Function5.java:
+    blob: a826ee3d44e3bb7e0ef7eac6461753e6bc83c011
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: five-argument function interface
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/ListBeanChannel.java:
+    blob: 8e9ed307ecfba92688f501fd67ef6719dad6a11a
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Utility/POJO
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/Memoizer.java:
+    blob: 35724c0858f136acc3ff40b4d34aa07b5422bfd8
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: memoizer with thread-safe caching and reset
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/NullableSupplier.java:
+    blob: 4c754fa29a08fa29b9e77bded52b289218687d9a
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: optional-like supplier interface
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/Snippet.java:
+    blob: 1600baca6f9e6aa3f9a25f4b3df520ba949c8032
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Utility/POJO
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/Suppliers.java:
+    blob: 139f9882df84a17dacd6f260f1d023feb9d6f6c6
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: supplier factories for memoizing patterns
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/ThrowingConsumer.java:
+    blob: 4a092efa4b7460d84191bba41c55ae0f84d8e380
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: single-argument consumer that allows checked exceptions
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/ThrowingConsumer2.java:
+    blob: 9d2b84bd859b0f771eef3c636ed44940deb08b1d
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: two-argument consumer with exception support
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/ThrowingConsumer3.java:
+    blob: 1da7028d6fb91f23ac02aed1cfb78854645a3e67
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: three-argument consumer with exception support
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/ThrowingConsumer4.java:
+    blob: 4cbf2c95facd84ab18cb275f58485b1b020e029f
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: four-argument consumer with exception support
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/ThrowingConsumer5.java:
+    blob: f564baebf40a61ce00056ef438bea27c72e3b90a
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: five-argument consumer with exception support
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/ThrowingFunction.java:
+    blob: 5203f61eea2b4aed267e1856a1f6a8e15b965028
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: single-argument function allowing checked exceptions
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/ThrowingFunction2.java:
+    blob: 99297bc9076b1e84a54941b498e2f2a7109d443c
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: two-argument function with exception support
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/ThrowingFunction3.java:
+    blob: 5150aa8c661fad69e485063aaf744862f76bfe57
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: three-argument function with exception support
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/ThrowingFunction4.java:
+    blob: 19d8c151b625d491bb1d0292abedd8ee6db2f197
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: four-argument function with exception support
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/ThrowingFunction5.java:
+    blob: 8d5ddb7c0f743141c4114fd40ed5f4cba828dc2c
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: five-argument function with exception support
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/ThrowingSupplier.java:
+    blob: 4392310d0d580c0048851ca7ac3d22d9fe18f50d
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Utility/POJO
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/Tuple1.java:
+    blob: fba4b4d096f6986cfa8520600b282a124ad33a02
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: single-element immutable tuple with content-based equality
+    depends-on:
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+  src/main/java/org/apache/juneau/commons/function/Tuple2.java:
+    blob: 2f689f01b5dd5e5d48717cc2be6831fbda87749c
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: two-element immutable tuple with content-based equality
+    depends-on:
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+  src/main/java/org/apache/juneau/commons/function/Tuple3.java:
+    blob: 23d91bf5a039e40819a08e0754f5d42860e90e31
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: three-element immutable tuple with content-based equality
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/Tuple4.java:
+    blob: e9ded9471ec45f4ceabaaf5c2b87fe7e1bf214d3
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: simple immutable tuple container with equality and hashing
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/Tuple5.java:
+    blob: 116000a6cbf7eaa282a34ceaced6bffcadc0934e
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: simple immutable tuple container with equality and hashing
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/http/BasicNameValuePair.java:
+    blob: ee015e94e4778385e25057efabd402a9192f2b5a
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: simple immutable name-value pair container with equality
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/http/HeaderElement.java:
+    blob: 109078ce543da382f4fa9547d21f4800615b05ac
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTTP header element
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/http/HeaderValueParser.java:
+    blob: c346aae8070c942c3c91be13ae83a4e9b728c2b5
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: RFC 2616 header value parser with quoted-string support and bounded parsing
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/http/MediaRange.java:
+    blob: 3e7df8d1a07fee09e6c3e9b2fd835dc7f015aee0
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: media range container with quality value and extension parameters
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/http/MediaRanges.java:
+    blob: 2ce474696ddd9a9bc1c3f123796cdd99d5e3d6d2
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: cached media ranges container with quality-value sorting and string matching
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/http/MediaType.java:
+    blob: abe8b9398342b4efe43bc2e7f1a92a617b7249c3
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: RFC 2616 media type with parameter parsing and cached instances
+    depends-on:
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+  src/main/java/org/apache/juneau/commons/http/NameValuePair.java:
+    blob: 5ddbbcaa3d56d021b2f001f20cd4f6bad4f0c662
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Utility/POJO
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/http/SafePathTemplate.java:
+    blob: 3558128e4711eedd064030c465e08cd129d4e857
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: same-origin path validation with safe redirect checking and URI parsing
+    depends-on:
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+  src/main/java/org/apache/juneau/commons/http/StringRange.java:
+    blob: 6e3ec2fcac0c27381ed36f67b44f7e7d85b70503
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: string range with quality value and extension parameters
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/http/StringRanges.java:
+    blob: a0b7e1cde05e91b917576c38297bfa4f9f4f056b
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: cached string ranges container with quality-value sorting
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/httppart/HttpPartCollectionFormat.java:
+    blob: 408e179c87200d9a2ab45bbbee1b5a648323e541
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: HTTP part collection format enumeration
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/httppart/HttpPartDataType.java:
+    blob: 796ae8f44aa1dc202ba1429e9cd33291fb99c92c
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Utility/POJO
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/httppart/HttpPartFormat.java:
+    blob: ec0d32749fe40ee154b34b4dc6ab1481e4003731
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: HTTP part format enumeration with safe enum parsing
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/httppart/HttpPartType.java:
+    blob: ce970fbfa36c7d7297f363c5ae6dbe6f11278778
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Utility/POJO
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/httppart/SchemaValidationException.java:
+    blob: 5744111d16f1308ee81815263ca69d1f3d1c1acd
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: schema validation exception with root cause traversal
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java:
+    blob: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+    tier: 3
+    tier-source: rules
+    status: needs-review
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 3
+    reviewer: opus
+    note: ""
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/inject/Bean.java:
+    blob: 487716fc595897cc73b96aa62c9398eff642b10b
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Annotation for bean dependency resolution; purely declarative."
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/inject/BeanAnnotation.java:
+    blob: 6ba2dd02bdf53175c534f2866d2174f79f7ac7c5
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: annotation builder and utilities for bean metadata
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/inject/BeanCreationException.java:
+    blob: e269379dcb463261834e63ce82fdd5cdf4f3ac59
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Exception thrown during bean creation; standard exception wrapper."
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/inject/BeanInstantiator.java:
+    blob: 64108f2723ece4ff5db91123737ce4128cb8df7e
+    tier: 1
+    tier-source: rules
+    status: needs-review
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: ""
+    depends-on:
+      src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+  src/main/java/org/apache/juneau/commons/inject/BeanMethodInvoker.java:
+    blob: 0c43187e44e80f3ad757d8a03dd4aaf5f2d0f9f7
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: factory method invoker with error handling and accessibility control
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/inject/BeanStore.java:
+    blob: ca64582923e33d7bd3cbe7cbefe65678d6467c67
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: spring-like bean store interface for bean lookup
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/inject/BeanStoreOverridable.java:
+    blob: f832c388910da520a16cf13754dfb08b80352f8a
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Marker interface for overridable bean stores.
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/inject/Condition.java:
+    blob: 2870fb3daa5db15435cdfc2ab002cce78b833f26
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Functional interface for conditional checks in bean creation.
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/inject/ConditionContext.java:
+    blob: 33701091094f8c12da8de0aaf0b697c3c71a28d3
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: condition context record for conditional bean registration
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/inject/Conditional.java:
+    blob: c288b37a000ce728e6b8de8731c5055a8452fdb5
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: conditional annotation for custom condition-based bean registration
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/inject/ConditionalOnClass.java:
+    blob: 82a15a879ae88c6f80df6ec54dc5372e8ea200f8
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Annotation for conditional inclusion on specific classes; metadata only."
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/inject/ConditionalOnClasses.java:
+    blob: 1690516b4c82868266ae5dd915c1247d4cff0f4b
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Annotation container for repeatable ConditionalOnClass annotations
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/inject/ConditionalOnMissingBean.java:
+    blob: 970e1a26d338cf1b16f79f667d28688182db728e
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: annotation for conditional bean registration when bean is absent
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/inject/ConditionalOnMissingBeans.java:
+    blob: 7f452a5145f1f5124e4e5117be3935bebc9ae991
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Annotation container for repeatable ConditionalOnMissingBean annotations
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/inject/ConditionalOnProperties.java:
+    blob: a3598a80443b8cbadf69e8c3bfe241ca4e96ded7
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Annotation container for repeatable ConditionalOnProperty annotations
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/inject/ConditionalOnProperty.java:
+    blob: 25a6a55cb2db6bb35086ca61137c669df8bc5cbd
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Annotation for property-based conditional bean inclusion
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/inject/Conditionals.java:
+    blob: c3df85a312c653af4dcd51e662e68e7285a18af0
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Annotation container for repeatable Conditional annotations
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/inject/ConfigProperties.java:
+    blob: 62c9540ea0c19f127c55ea203fc017b2c7dac69d
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Annotation for whole-object prefix-scoped config binding targets
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/inject/ConfigPropertiesBinder.java:
+    blob: 5cac2a624263c1d15b011d67f93f98e5e1e37761
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Binds prefixed config keys onto declared fields of a target; nested types come from field declarations, with a recursion path guard"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/inject/ConfigPropertiesValidator.java:
+    blob: 7b9651e9003d7f0bf37d4ea0383b2485dd2b309d
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: post-bind extension for config properties validation
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/inject/Configuration.java:
+    blob: 3590e06b01fa972c3d6717ea9189e57afacb700e
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: configuration annotation marking bean declaration contributor
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/inject/Inject.java:
+    blob: 78e837b26bcbdfb15570b2eebf2c2b3a32658c99
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Annotation marking bean wiring targets on constructors, methods, fields, and parameters"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/inject/JsrSupport.java:
+    blob: c481abed221f6a2e1e405931920423550febb0fa
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "FQN-based annotation detection; fixed constant string matching"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/inject/Named.java:
+    blob: fb2cb8d58da6ac44bd563ad38cb81f8859cdc8db
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Annotation for bean wiring qualifiers on parameters and fields
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/inject/Order.java:
+    blob: b87ca803ab1ca5f51ea38cbcacc2fcf3474cb0e2
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Annotation providing ordering hints for beans with configurable precedence
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/inject/PostConstruct.java:
+    blob: 479b80b429b6a08c4f4cb1160c4e2770944fb7a2
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Annotation marking lifecycle callback invoked after wiring setup
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/inject/PreDestroy.java:
+    blob: 7b500c23215463ca6a6f4782b567e89e4e2c5b68
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Annotation marking lifecycle callback invoked during store shutdown
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/inject/Primary.java:
+    blob: 4ed9803170193db2461ed3a93c9746f827f5118f
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Annotation marking bean as preferred when multiple candidates exist
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/inject/Provider.java:
+    blob: f8d01445afbafbc9347b0436b6f2859b28a63679
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Functional interface for lazy bean provision equivalent to JSR-330 contract
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/inject/Qualifier.java:
+    blob: da88042eab24db9ebb0aec644b3113846f5ac445
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Meta-annotation for declaring qualifier annotations
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/inject/Singleton.java:
+    blob: 7364cd72b1d2f8a22522a9af344113e1d389d6df
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Scope marker indicating one instance per BeanStore
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/inject/Snapshot.java:
+    blob: d68d758bcb73f0bb4526d677dee989494001e5fb
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Opaque snapshot token holding owner store and frame; identity-based equality."
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/inject/StackOverlay.java:
+    blob: fd7d0caaec399b0564b8419e778df7b4b9284587
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: LIFO stack of BeanStore frames with guarded push/pop operations
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/inject/Value.java:
+    blob: 8230b45c33884256672da8e12418ea69974acf9e
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Annotation marker for configuration value resolution via VarResolver; no code."
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/inject/ValueResolver.java:
+    blob: 5414abbffbf5d5a94eb3c1496a9cb79a4b5ac881
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: value resolver for bean property resolution
+    depends-on:
+      src/main/java/org/apache/juneau/commons/svl/ExprEvaluator.java: 53e31b43b797bfd42d0689812cadc1c30ca961c1
+      src/main/java/org/apache/juneau/commons/svl/ExprSegment.java: 5c5cb90636e2e4c10d64070adb18cc7f03564a03
+      src/main/java/org/apache/juneau/commons/svl/VarTemplateCompiler.java: 55983fa94eb16201d321f57c9d0d156df5c1df65
+  src/main/java/org/apache/juneau/commons/inject/WritableBeanStore.java:
+    blob: fad3144fb9be3c9c1db650530eaaeb5f22a35d47
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: writable bean store interface for bean registration
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/io/CharSequenceReader.java:
+    blob: 4bdc041598d120205af27dac937d7f5b2e617772
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: reader implementation for any charsequence with generic support
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/io/Console.java:
+    blob: ce37fb17bdbfa85cab7cf31c5cf3d3db8528c410
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Utility for console output via System.out and System.err; local only."
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/io/FileReaderBuilder.java:
+    blob: 68d173b7e8f7fea6e7e9fed1059e3ec05c808977
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: fluent builder for file reader with charset and missing file handling
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/io/FileWriterBuilder.java:
+    blob: 1101fffe89556b34dfcf777bc4ecdb0d9ee618e2
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: fluent builder for file writer with charset and append mode
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/io/LocalDir.java:
+    blob: 947a84c3b5670321f0fd103fa262609c7d4c5dca
+    tier: 1
+    tier-source: rules
+    status: needs-review
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: ""
+    depends-on:
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+  src/main/java/org/apache/juneau/commons/io/LocalFile.java:
+    blob: 623fc70d400c6fc2c7b39772d57319a291845d76
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: file abstraction with classpath and filesystem support
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/io/MimeTypeDetector.java:
+    blob: 6db77c8b85740b20b592fa58bd254672e72b4258
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: MIME type detector using file extension and magic bytes
+    depends-on:
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+  src/main/java/org/apache/juneau/commons/io/NoCloseOutputStream.java:
+    blob: dec7c97ed7f31bd8353790d6f157002871cf5edc
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Stream wrapper preventing close; delegates with null check and flushes."
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/io/NoCloseWriter.java:
+    blob: d3f354859c47124a837b270f5d842e5d3d5ea15d
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Writer wrapper preventing close; delegates with null check and flushes."
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/io/PathReaderBuilder.java:
+    blob: 7c40260d3ff1524e82c64022ad641c113fd81da3
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: fluent builder for path reader with charset support
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/io/ReaderInputStream.java:
+    blob: 87c4cc0a359e44519ef33387fc1a9c30c892150e
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: adapter for reading from reader as input stream
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/io/StringBuilderWriter.java:
+    blob: 64c056ed18951b0f076306ac2e4966e7aad56005
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: writer adapter for stringbuilder
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/lang/AsciiMap.java:
+    blob: acc3f7d5c9a32dd2ac4e022aa0eca3b54102aad8
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: case-insensitive string to string map
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/lang/AsciiSet.java:
+    blob: 8d4946efd33a2a02bbe34f55cc5e6a9f7e20491f
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Fixed-size ASCII set with bounds checks on all array access
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/lang/BooleanHolder.java:
+    blob: 0c5e365d0158987e71634da72ea0f3fbd415c79d
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Simple Boolean holder extending generic Holder with safe equality checks
+    depends-on:
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+  src/main/java/org/apache/juneau/commons/lang/ByteHolder.java:
+    blob: 8a277a94a3951600e5c093d426282692e274716a
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Mutable byte holder with increment/decrement operations and safe equality
+    depends-on:
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+  src/main/java/org/apache/juneau/commons/lang/CharHolder.java:
+    blob: 761da195be08778c1135dc660e5126833cc7f204
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "mutable value wrapper, no external input"
+    depends-on:
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+  src/main/java/org/apache/juneau/commons/lang/DoubleHolder.java:
+    blob: 40d73827e693b5b89948e58a1b0e860ad0f323d4
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: mutable value wrapper with precision comparison
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/lang/Flag.java:
+    blob: 4ce750c35c2cf759cd843e9ab5569dae1cd40932
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "simple boolean flag, no external input"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/lang/FloatHolder.java:
+    blob: 6fb232b7b13290ec7e826aec6f3ad4254483f14c
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: mutable value wrapper with precision comparison
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/lang/HashCode.java:
+    blob: d05150e6032561a619742429d910a275fff69b1e
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: hash code utility with safe array handling
+    depends-on:
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+  src/main/java/org/apache/juneau/commons/lang/Holder.java:
+    blob: fa6bf48fdf1317c741a4004ebdf3041b19ca9382
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: generic mutable container with safe null handling
+    depends-on:
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+  src/main/java/org/apache/juneau/commons/lang/IntegerHolder.java:
+    blob: d41559ebfa12baafd95163f0002178297939c30e
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: mutable integer with increment operations
+    depends-on:
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+  src/main/java/org/apache/juneau/commons/lang/LongHolder.java:
+    blob: 62ec80914d09163c1c7fbcab7f191297e483b925
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: mutable long with increment operations
+    depends-on:
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+  src/main/java/org/apache/juneau/commons/lang/ShortHolder.java:
+    blob: a43f3d88c68a8cb6779d0cb29d1b518ea4e51ef4
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: mutable short with increment operations
+    depends-on:
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+  src/main/java/org/apache/juneau/commons/lang/StateEnum.java:
+    blob: 1104a01814fca53fb823beefd3aeb11a0bd0f1cd
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: state machine constants enumeration
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/lang/StringFormat.java:
+    blob: a9491ed66e7e4b270f58cdea0698c4626fef8356
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: printf formatter with cached instances and safe token parsing
+    depends-on:
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+  src/main/java/org/apache/juneau/commons/lang/StringHolder.java:
+    blob: 6ae64416d9550fc7b95fb45c03b0279b7de03675
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: mutable string wrapper with equality testing
+    depends-on:
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+  src/main/java/org/apache/juneau/commons/lang/TriState.java:
+    blob: a0a5900a1b159264ae53403b6ba0827e78637c94
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: three-state boolean enumeration for configuration
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/lang/ValueListener.java:
+    blob: 9d9765a6f57cec700518bc8f7c02a4d8e1aa1908
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Listener interface callback for Holder value changes; no code."
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/lang/Version.java:
+    blob: 8cce5d01f2996ea691c3879742094ebc2cf319b2
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: version comparison with safe integer array parsing
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/lang/VersionRange.java:
+    blob: 087c90976945aaef1aad90623c554bdd6d87a182
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: version range matcher with bounded parsing
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/lang/WeightedAverage.java:
+    blob: 8a40d0b1f06c40944352ac1fff40ad8b3d5dc208
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: weighted average calculation with overflow check
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/logging/LogContext.java:
+    blob: c04955fca27a7a8589c0a67c1d905c136e49b80b
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: thread-local context for log correlation
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/logging/LogRecord.java:
+    blob: 78d78be0835531204e4cdcb2278c42fc833d76b2
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: log record with lazy printf-style message formatting
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/logging/LogRecordCapture.java:
+    blob: 84f09bd0d078593ad0e36a59e26f019f8486d336
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: log record capture for testing with filtering support
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/logging/LogRecordContext.java:
+    blob: 72ab41e1ff4ea7f8301e8588ae5e836f161f62a7
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: identity-keyed side table for log context attachment
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/logging/LogRecordListener.java:
+    blob: 460261cffbcb1642752f0856fdbbc5531d5eee17
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Listener interface for LogRecord events; no code."
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/logging/MessageGenerator.java:
+    blob: 7ff8f89ec0b37cd30aa72245bd6d9ab818473769
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Strategy interface for log message rendering; no code."
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/logging/RichLogger.java:
+    blob: 6dcfd84f8891bef6189c901e503b78a8ebcd4906
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: logger delegation with printf formatting
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/reflect/AccessibleInfo.java:
+    blob: 6dfc2008e339e8d1b25b44007353fa8ff36943f3
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: reflection wrapper for accessible objects
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/reflect/Annotatable.java:
+    blob: 9177adeb1b6c13ce5d3d2111715954172ec13f86
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Common interface for reflective wrapper types; no code."
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/reflect/AnnotatableType.java:
+    blob: 253f3fc84cb4ba9bffb48b4d7fd4dc35fc27e3ce
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Enum for reflective object types; no code."
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/reflect/AnnotationInfo.java:
+    blob: e3f4e12c02aacd0aaff69f4411c1d6264cfd56e6
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: annotation introspection with safe method lookup
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/reflect/AnnotationProvider.java:
+    blob: 2ce3446002fb4d2d71cd801c6f480d00aa7682c1
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: annotation provider with runtime annotation support
+    depends-on:
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+  src/main/java/org/apache/juneau/commons/reflect/AnnotationTraversal.java:
+    blob: 6c23a4379d310c2a4b39c9e8ba414771e16cfa12
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Enum for annotation search traversal options; no code."
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/reflect/BeanRuntimeException.java:
+    blob: ddfc601013ede1148e42f905285394cd3d1ba735
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: runtime exception wrapper for reflection operations
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/reflect/ClassArrayFormat.java:
+    blob: 9f597d56dd505a5fa434dba60a1067b7e9119b13
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Enum for array type formatting options; no code."
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/reflect/ClassInfo.java:
+    blob: 747bd9d278c9f5302ea4dc044366fbc9bd493790
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: class reflection introspection with safe caching
+    depends-on:
+      src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+  src/main/java/org/apache/juneau/commons/reflect/ClassInfoTyped.java:
+    blob: 238e10cd0d77f3c22d06906c4e4d9bd6062df5d1
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: generic class introspection wrapper
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/reflect/ClassNameFormat.java:
+    blob: d8668bc6fc807e66e02c4fdc9a516964de149899
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Enum for class name formatting options; no code."
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/reflect/ConstructorInfo.java:
+    blob: cbbef9617185487138a021ae08eb758e6db12029
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: constructor reflection wrapper with safe access
+    depends-on:
+      src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+  src/main/java/org/apache/juneau/commons/reflect/ElementFlag.java:
+    blob: 41c16f9ff365fcdf3517d882febe8e6e82b6b610
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Enum for element modifiers and attributes; no code."
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/reflect/ElementInfo.java:
+    blob: 5edb24a736cac368f994bee3ad75ae5b0ec49c80
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: element reflection info base class
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/reflect/ExecutableException.java:
+    blob: af3a53cc3875ddf08f233ddaef2f2680811f2df7
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: exception wrapper for executable reflection
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/reflect/ExecutableInfo.java:
+    blob: e31775979a03b8487fd46f0e2a2adbce181c1082
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: executable reflection wrapper with safe invocation
+    depends-on:
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+  src/main/java/org/apache/juneau/commons/reflect/FieldInfo.java:
+    blob: 631a6312bea6498953cc07c6648765add35ce783
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: field reflection wrapper with safe access
+    depends-on:
+      src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+  src/main/java/org/apache/juneau/commons/reflect/MethodInfo.java:
+    blob: e5278cd2fcc1c04fc61b64beed2a4f8cb8f0fc15
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: method reflection wrapper with safe invocation
+    depends-on:
+      src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+  src/main/java/org/apache/juneau/commons/reflect/PackageInfo.java:
+    blob: be990fb714114a1e65a477fc7f4ac4c8287ca4f8
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: package reflection info wrapper
+    depends-on:
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+  src/main/java/org/apache/juneau/commons/reflect/ParameterInfo.java:
+    blob: 2406ebab48298ba1f7544acc8edc38017f9152ec
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: parameter reflection info wrapper
+    depends-on:
+      src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+  src/main/java/org/apache/juneau/commons/reflect/Property.java:
+    blob: 7a9ee6ab3c0690b7a958816dbb9794a29f095142
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: property reflection wrapper
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/reflect/ReflectionMap.java:
+    blob: aa62468ffbc647f218c7e8133f57eeeb7e1baba4
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: reflection map cache with bounded storage
+    depends-on:
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+  src/main/java/org/apache/juneau/commons/reflect/ReflectionUtils.java:
+    blob: c7e1f2e4ebae42d372624a7d393bc8b4edb30c56
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: reflection utilities for type handling
+    depends-on:
+      src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+  src/main/java/org/apache/juneau/commons/reflect/TypeVariables.java:
+    blob: 4b3e288f9e03b7535dcc335a3b99226ca1b6426e
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: type variable reflection introspection
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/reflect/Visibility.java:
+    blob: 01fabcf08da29d1dac3d2351fd8a8f381a4821f1
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: visibility-related reflection utilities
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/runtime/Args.java:
+    blob: b02a224730e2a6b3e1731baf9f0200728dc3be74
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "command-line argument parser with bounded input, no unbounded sizes or path operations"
+    depends-on:
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+  src/main/java/org/apache/juneau/commons/runtime/ManifestFile.java:
+    blob: 703600f6931a6f54d1f5ffc664ff8a9f6c31a121
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: manifest file accessor wrapping standard Java Manifest class
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/secret/EnvVarSecretStore.java:
+    blob: 6821cdcde1a29204e0aa1c7907a41867bec4ced3
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "environment variable backed secret store, reads-only, process-environment immutable"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/secret/EnvVarSecretStoreProvider.java:
+    blob: 5aa6240de50ac8cb4c24742e5889f4ac9ae76fd9
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Provider for environment variable secret store; calls create() without input."
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/secret/FailMode.java:
+    blob: f01d42e6cc0f6845dbfb2f840eabb2cc88371f45
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Enum for backend availability policy in secret stores; no code."
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/secret/InMemorySecretStore.java:
+    blob: e0e701094e7b5ad70a436c1075f30550e098a8e1
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: in-memory concurrent secret store with defensive copies and array zeroing
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/secret/SecretStore.java:
+    blob: 6672ab4d6d11d5a9f189f16a5bfebed456fe4a3c
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "SPI interface for secret storage and retrieval; no implementation or defaults."
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/secret/SecretStorePropertySource.java:
+    blob: fd812fdd0ec41be8034cca82dc2c450b358a9e03
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: optional bridge from secret store to property source with explicit opt-in
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/secret/SecretStoreProvider.java:
+    blob: a8740d28dfb2f90b8ef3f780bfdbfa68fa35e75e
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "SPI interface for secret store providers via ServiceLoader; no code."
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/secret/SecretStores.java:
+    blob: 9b48a062014dd00020144de0c1c5a090c907cff6
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: secret store resolution helpers with deterministic defaults
+    depends-on:
+      src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+  src/main/java/org/apache/juneau/commons/secret/SensitivePropertySource.java:
+    blob: 926bfe0afaf5b38eb81e651d5619c2f004d31a8a
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Marker interface for sensitive property sources requiring redaction; no code."
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/settings/ArgsPropertySource.java:
+    blob: 2497eb20a95e170c97dd4bc4550f544d52891282
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: command-line args property source with index and named lookups
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/settings/ArgsPropertySourceProvider.java:
+    blob: 0c3478e618ce60aaf69a9f0373debe4b6e3494ed
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Provider for argument-based property source; calls create() without input."
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/settings/CachingPropertySource.java:
+    blob: 4937565748854e6a9d792f4a6b0dff2010c121e9
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "caching property source wrapper with MAX_ENTRIES=4096 soft cap"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/settings/DotenvPropertySource.java:
+    blob: 7fa7f0ce77ec2b3f119505c67c0b31b6fc6390c2
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: dotenv file parser with quote handling and blank/comment skipping
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/settings/DotenvPropertySourceProvider.java:
+    blob: 08beac8e7c11efa492479e0e7364034b9edbaed8
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Provider wrapper, delegates to implementation, caching enabled"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/settings/FunctionalPropertySource.java:
+    blob: f6408531c8fd33b1c551a504befc4583a5a62e7a
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: functional property source interface wrapping UnaryOperator
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/settings/FunctionalPropertyStore.java:
+    blob: fc3d6ab3d32ce68de1c44b35fe74eb22a1eb05a6
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: functional property store wrapping user-provided functions
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/settings/ManifestFilePropertySource.java:
+    blob: 5095aa3ec41fbaa78e1745ccb1afe50d9533c8c6
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: manifest file property source with memoization to avoid repeated classpath scanning
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/settings/ManifestFilePropertySourceProvider.java:
+    blob: 6d437964e4feef21c83d1df4c96cb919daac602c
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Provider wrapper, delegates to default implementation factory"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/settings/MapStore.java:
+    blob: e0e5a795a4694588faa792cd0c6a163ff0d5d62b
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: thread-safe concurrent map backed property store
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/settings/PropertyLookupResult.java:
+    blob: 23da8a71e83b92d2145444bd579dfd20859ec332
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Tri-state result type, final immutable, no unbounded operations"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/settings/PropertySource.java:
+    blob: 708468c78002d6853d9aec9e7460ff8cfb70976f
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Interface defining property lookup contract, no default implementations"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/settings/PropertySourceProvider.java:
+    blob: 0b5305aecc7fe1a35380f9f612693f05dab187c5
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: SPI interface for property source providers with default order method
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/settings/PropertyStore.java:
+    blob: 255ce83a4e1dd7e0950fb0ff5dcafbd67543b114
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Writable extension interface for property store operations
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/settings/RelaxedPropertySource.java:
+    blob: bba8ec46000f0f343a9dfa9322c3fdc0cb8e5b21
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: relaxed binding source with case/separator normalization and memoized candidates
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/settings/Setting.java:
+    blob: 44fd799b6318c4b915f8317b9dc9a3fcbc0efe75
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: memoizer extension providing convenience type conversion methods
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/settings/Settings.java:
+    blob: 1b52b6a18971d61bd9cfc16678cc39fc018c2093
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: settings manager with thread-safe lookup chain and type conversion
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/settings/StringSetting.java:
+    blob: 60e3f6bb605c98e092593c0312546c7e00a49fb4
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: string setting with safe type conversions using try-catch wrapping
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/settings/SystemEnvPropertySource.java:
+    blob: 9c6d8141b1581e1eb4b486d8c46976da45ea87ea
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "environment variable property source, delegates to System.getenv()"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/settings/SystemEnvPropertySourceProvider.java:
+    blob: 09e2f1bb560728180b480e8a13677ec535e1fa70
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Provider wrapper, delegates to implementation, caching enabled"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/settings/SystemPropertyPropertySource.java:
+    blob: d8fd91a5700fd21d629e46ed4567cbbb6967f850
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "system property property source, delegates to System.getProperty()"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/settings/SystemPropertyPropertySourceProvider.java:
+    blob: 80caf735d9aaf72f5c6a45df3fd96163fefd315f
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Provider wrapper, delegates to implementation without caching"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/svl/ArgCoercer.java:
+    blob: 54407a896de44fec04836571412c605e3975a2c4
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "SVL framework component, infrastructure support"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/svl/DefaultingVar.java:
+    blob: 461603759b1d566da4117c00ae599a8d724b0b7e
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: SVL default variable
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/svl/Expr.java:
+    blob: 6371ebc8cc833cfdb2d8db4638a00cda808e8609
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: SVL expression
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/svl/ExprContext.java:
+    blob: fac049c9b74a7ff1ead541b9a744385b96f554f7
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: SVL expression context
+    depends-on:
+      src/main/java/org/apache/juneau/commons/svl/ExprEvaluator.java: 53e31b43b797bfd42d0689812cadc1c30ca961c1
+  src/main/java/org/apache/juneau/commons/svl/ExprEvaluator.java:
+    blob: 53e31b43b797bfd42d0689812cadc1c30ca961c1
+    tier: 3
+    tier-source: rules
+    status: needs-review
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 3
+    reviewer: opus
+    note: ""
+    depends-on:
+      src/main/java/org/apache/juneau/commons/svl/VarTemplateCompiler.java: 55983fa94eb16201d321f57c9d0d156df5c1df65
+  src/main/java/org/apache/juneau/commons/svl/ExprException.java:
+    blob: ead20fec22fd80a8965e3b44b7aec1c99c9de476
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: SVL expression exception
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/svl/ExprParser.java:
+    blob: 4a901b285bf924368818242f1578d1e17d80ac76
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: SVL expression parser
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/svl/ExprSegment.java:
+    blob: 5c5cb90636e2e4c10d64070adb18cc7f03564a03
+    tier: 3
+    tier-source: rules
+    status: needs-review
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 3
+    reviewer: opus
+    note: ""
+    depends-on:
+      src/main/java/org/apache/juneau/commons/svl/ExprEvaluator.java: 53e31b43b797bfd42d0689812cadc1c30ca961c1
+      src/main/java/org/apache/juneau/commons/svl/VarTemplateCompiler.java: 55983fa94eb16201d321f57c9d0d156df5c1df65
+  src/main/java/org/apache/juneau/commons/svl/JsonValueFormatter.java:
+    blob: 61cb138e8f6d63e3d1d97fe77e766121216d243c
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "SVL framework component, infrastructure support"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/svl/LiteralSegment.java:
+    blob: ed9b7d2dfa53abffb1ba483d65d372ccaafce03d
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "SVL framework component, infrastructure support"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/svl/MapVar.java:
+    blob: 9ff61bd85748319561b15d2d4cf2b50c5d1765a0
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Abstract subclass of DefaultingVar pulling values from map, no unbounded operation"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/svl/MultipartResolvingVar.java:
+    blob: 57f0cc4dcc873ff3475c64f7aacbf75da5bd8c71
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "SVL framework component, infrastructure support"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/svl/MultipartVar.java:
+    blob: 6dedc0e926b5cfce56f10690262a7c153466411d
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "SVL framework component, infrastructure support"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/svl/SimpleVar.java:
+    blob: 85cc5aded2e7b560c6f01ce26147e3c7ef5dd493
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "SVL framework component, infrastructure support"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/svl/StreamedVar.java:
+    blob: b14ab9c563084fc8aadce56bd232b45237e4d17d
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "SVL framework component, infrastructure support"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/svl/Structure.java:
+    blob: 1f2b7eaa0afabb2c0220c97ce7dc3496335b5d67
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "SVL framework component, infrastructure support"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/svl/TemplateReference.java:
+    blob: f51d52fa4474dfff9162d3798e403dcd58238dbb
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Record type for template reference metadata, immutable data carrier"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/svl/TemplateSegment.java:
+    blob: bbac1831f38289ab2283860cda9d7df525cfcb7e
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "SVL framework component, infrastructure support"
+    depends-on:
+      src/main/java/org/apache/juneau/commons/svl/ExprSegment.java: 5c5cb90636e2e4c10d64070adb18cc7f03564a03
+  src/main/java/org/apache/juneau/commons/svl/TypedFunction.java:
+    blob: c2995131be8a79542029c101f27eed3a1b2cebe2
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "SVL framework component, infrastructure support"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/svl/Var.java:
+    blob: a5122babfdb4f35d129955f11ec87f3ea8511065
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "SVL framework component, infrastructure support"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/svl/VarFunction.java:
+    blob: c6f4c30212c66e3c18ee294cc84750c5e6782665
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: SPI interface for SVL template functions with arity bounds
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/svl/VarList.java:
+    blob: fc588794aa8af53aacdd900ed81beaf0d982744e
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "SVL framework component, infrastructure support"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/svl/VarRefSegment.java:
+    blob: 5870d1153a3287cf436615807fe475a326db596e
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "SVL framework component, infrastructure support"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/svl/VarResolver.java:
+    blob: 1b33f2a2742541c99c05c5a982fa5db78b5a943e
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "SVL framework component, infrastructure support"
+    depends-on:
+      src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      src/main/java/org/apache/juneau/commons/svl/VarTemplateCompiler.java: 55983fa94eb16201d321f57c9d0d156df5c1df65
+  src/main/java/org/apache/juneau/commons/svl/VarResolverException.java:
+    blob: 815ad703e60734733006539a29909bed71e09561
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Exception subclass for variable resolver session failures
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/svl/VarResolverSession.java:
+    blob: ea15c646c336932f013cea465928cc492a9226c1
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "SVL framework component, infrastructure support"
+    depends-on:
+      src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      src/main/java/org/apache/juneau/commons/svl/ExprSegment.java: 5c5cb90636e2e4c10d64070adb18cc7f03564a03
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+  src/main/java/org/apache/juneau/commons/svl/VarSplit.java:
+    blob: ac64cabc7d535d7b5e7c1dececa77577ea2e49aa
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "SVL framework component, infrastructure support"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/svl/VarTemplate.java:
+    blob: e7dec343710b9e673ac3930fcb11249ba9b31f31
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Pre-compiled SVL template with stable bindings and bounded segment iteration.
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/svl/VarTemplateCompiler.java:
+    blob: 55983fa94eb16201d321f57c9d0d156df5c1df65
+    tier: 3
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 3
+    reviewer: opus
+    note: single-pass template tokenizer with nesting capped at the configured depth and bounded expression parse
+    depends-on:
+      src/main/java/org/apache/juneau/commons/svl/ExprEvaluator.java: 53e31b43b797bfd42d0689812cadc1c30ca961c1
+      src/main/java/org/apache/juneau/commons/svl/ExprSegment.java: 5c5cb90636e2e4c10d64070adb18cc7f03564a03
+  src/main/java/org/apache/juneau/commons/svl/functions/ArithmeticFunctions.java:
+    blob: 63673e2a5f75a141f753ceda7110af9aa339bec7
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Arithmetic functions with numeric type dispatch and proper rendering.
+    depends-on:
+      src/main/java/org/apache/juneau/commons/svl/ExprEvaluator.java: 53e31b43b797bfd42d0689812cadc1c30ca961c1
+      src/main/java/org/apache/juneau/commons/svl/ExprSegment.java: 5c5cb90636e2e4c10d64070adb18cc7f03564a03
+      src/main/java/org/apache/juneau/commons/svl/VarTemplateCompiler.java: 55983fa94eb16201d321f57c9d0d156df5c1df65
+  src/main/java/org/apache/juneau/commons/svl/functions/BooleanFunctions.java:
+    blob: a41cc613cdb82f2722dd02d371cf6e7c657c1f66
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Boolean and comparison functions with explicit coercion rules.
+    depends-on:
+      src/main/java/org/apache/juneau/commons/svl/ExprEvaluator.java: 53e31b43b797bfd42d0689812cadc1c30ca961c1
+      src/main/java/org/apache/juneau/commons/svl/ExprSegment.java: 5c5cb90636e2e4c10d64070adb18cc7f03564a03
+      src/main/java/org/apache/juneau/commons/svl/VarTemplateCompiler.java: 55983fa94eb16201d321f57c9d0d156df5c1df65
+  src/main/java/org/apache/juneau/commons/svl/functions/CollectionFunctions.java:
+    blob: c93f3a765cb3cf3637c7a7518c70c491714b4daa
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Collection functions with bounded list copying and size limits.
+    depends-on:
+      src/main/java/org/apache/juneau/commons/svl/ExprEvaluator.java: 53e31b43b797bfd42d0689812cadc1c30ca961c1
+      src/main/java/org/apache/juneau/commons/svl/ExprSegment.java: 5c5cb90636e2e4c10d64070adb18cc7f03564a03
+      src/main/java/org/apache/juneau/commons/svl/VarTemplateCompiler.java: 55983fa94eb16201d321f57c9d0d156df5c1df65
+  src/main/java/org/apache/juneau/commons/svl/functions/ConditionalFunctions.java:
+    blob: 38fdbcf8324d1ad5421bef853fcf3b6c88e66c56
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Conditional functions with glob pattern caching and cache size bounds.
+    depends-on:
+      src/main/java/org/apache/juneau/commons/svl/ExprEvaluator.java: 53e31b43b797bfd42d0689812cadc1c30ca961c1
+      src/main/java/org/apache/juneau/commons/svl/ExprSegment.java: 5c5cb90636e2e4c10d64070adb18cc7f03564a03
+      src/main/java/org/apache/juneau/commons/svl/VarTemplateCompiler.java: 55983fa94eb16201d321f57c9d0d156df5c1df65
+  src/main/java/org/apache/juneau/commons/svl/functions/DateFunctions.java:
+    blob: 4a6fdcd4cb916b17e161ee1e7df1827982e0d8d5
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Date parsing and formatting with ISO-8601 patterns and UTC zones.
+    depends-on:
+      src/main/java/org/apache/juneau/commons/svl/ExprEvaluator.java: 53e31b43b797bfd42d0689812cadc1c30ca961c1
+      src/main/java/org/apache/juneau/commons/svl/ExprSegment.java: 5c5cb90636e2e4c10d64070adb18cc7f03564a03
+      src/main/java/org/apache/juneau/commons/svl/VarTemplateCompiler.java: 55983fa94eb16201d321f57c9d0d156df5c1df65
+  src/main/java/org/apache/juneau/commons/svl/functions/EncodingFunctions.java:
+    blob: 1845fe81aac0fe84d9ac4154b1760652b59c1544
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "HTML, URL, and Base64 encoding functions with character-level dispatch."
+    depends-on:
+      src/main/java/org/apache/juneau/commons/svl/ExprEvaluator.java: 53e31b43b797bfd42d0689812cadc1c30ca961c1
+      src/main/java/org/apache/juneau/commons/svl/ExprSegment.java: 5c5cb90636e2e4c10d64070adb18cc7f03564a03
+      src/main/java/org/apache/juneau/commons/svl/VarTemplateCompiler.java: 55983fa94eb16201d321f57c9d0d156df5c1df65
+  src/main/java/org/apache/juneau/commons/svl/functions/JsonFunctions.java:
+    blob: 7b37f9bbe5c2da17aa24f51df9c2ee60ce1e8ffd
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: JSON navigation functions with bounded path traversal and type checks.
+    depends-on:
+      src/main/java/org/apache/juneau/commons/svl/ExprEvaluator.java: 53e31b43b797bfd42d0689812cadc1c30ca961c1
+      src/main/java/org/apache/juneau/commons/svl/ExprSegment.java: 5c5cb90636e2e4c10d64070adb18cc7f03564a03
+      src/main/java/org/apache/juneau/commons/svl/VarTemplateCompiler.java: 55983fa94eb16201d321f57c9d0d156df5c1df65
+  src/main/java/org/apache/juneau/commons/svl/functions/JsonShortcut.java:
+    blob: 758ef3309b854c8c15fa70b935d20333f7b02344
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Inline JSON array encoder for string function results.
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/svl/functions/MiniJson.java:
+    blob: 70a9b92506343544b750dfae99f7ea0e03786d0c
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Recursive descent JSON parser with error handling and type validation.
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/svl/functions/OpFunctions.java:
+    blob: 2636e9d68c65e3c561d73711921c2a300bf7847a
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Operator functions with numeric tower coercion and bounded pattern cache.
+    depends-on:
+      src/main/java/org/apache/juneau/commons/svl/ExprEvaluator.java: 53e31b43b797bfd42d0689812cadc1c30ca961c1
+      src/main/java/org/apache/juneau/commons/svl/ExprSegment.java: 5c5cb90636e2e4c10d64070adb18cc7f03564a03
+      src/main/java/org/apache/juneau/commons/svl/VarTemplateCompiler.java: 55983fa94eb16201d321f57c9d0d156df5c1df65
+  src/main/java/org/apache/juneau/commons/svl/functions/RandomFunctions.java:
+    blob: dfea715d948849a1047cb5fb3d1e315f81a98e85
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Random functions using ThreadLocalRandom and SecureRandom with no timeout.
+    depends-on:
+      src/main/java/org/apache/juneau/commons/svl/ExprEvaluator.java: 53e31b43b797bfd42d0689812cadc1c30ca961c1
+      src/main/java/org/apache/juneau/commons/svl/ExprSegment.java: 5c5cb90636e2e4c10d64070adb18cc7f03564a03
+      src/main/java/org/apache/juneau/commons/svl/VarTemplateCompiler.java: 55983fa94eb16201d321f57c9d0d156df5c1df65
+  src/main/java/org/apache/juneau/commons/svl/functions/RegexFunctions.java:
+    blob: 681635a96bd4c0fa378cb56bb0377f9785fff3b6
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Regex functions with pattern cache and 2-second timeout wrapper.
+    depends-on:
+      src/main/java/org/apache/juneau/commons/svl/ExprEvaluator.java: 53e31b43b797bfd42d0689812cadc1c30ca961c1
+      src/main/java/org/apache/juneau/commons/svl/ExprSegment.java: 5c5cb90636e2e4c10d64070adb18cc7f03564a03
+      src/main/java/org/apache/juneau/commons/svl/VarTemplateCompiler.java: 55983fa94eb16201d321f57c9d0d156df5c1df65
+  src/main/java/org/apache/juneau/commons/svl/functions/StringFunctions.java:
+    blob: eaaa375a4250714182556ad5023fd2b3c2b1155c
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: String manipulation functions with result length bounds.
+    depends-on:
+      src/main/java/org/apache/juneau/commons/svl/ExprEvaluator.java: 53e31b43b797bfd42d0689812cadc1c30ca961c1
+      src/main/java/org/apache/juneau/commons/svl/ExprSegment.java: 5c5cb90636e2e4c10d64070adb18cc7f03564a03
+      src/main/java/org/apache/juneau/commons/svl/VarTemplateCompiler.java: 55983fa94eb16201d321f57c9d0d156df5c1df65
+  src/main/java/org/apache/juneau/commons/svl/functions/StructureFunctions.java:
+    blob: 5c1f40cda2a8249442e488b4538f80cf20625ffe
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Structure rendering functions with collection size limits.
+    depends-on:
+      src/main/java/org/apache/juneau/commons/svl/ExprEvaluator.java: 53e31b43b797bfd42d0689812cadc1c30ca961c1
+      src/main/java/org/apache/juneau/commons/svl/ExprSegment.java: 5c5cb90636e2e4c10d64070adb18cc7f03564a03
+      src/main/java/org/apache/juneau/commons/svl/VarTemplateCompiler.java: 55983fa94eb16201d321f57c9d0d156df5c1df65
+  src/main/java/org/apache/juneau/commons/svl/functions/TypeConversionFunctions.java:
+    blob: 09cd7ef0b47efcfb52a102ae6a043f6b9a135cf5
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Type conversion functions with explicit numeric coercion.
+    depends-on:
+      src/main/java/org/apache/juneau/commons/svl/ExprEvaluator.java: 53e31b43b797bfd42d0689812cadc1c30ca961c1
+      src/main/java/org/apache/juneau/commons/svl/ExprSegment.java: 5c5cb90636e2e4c10d64070adb18cc7f03564a03
+      src/main/java/org/apache/juneau/commons/svl/VarTemplateCompiler.java: 55983fa94eb16201d321f57c9d0d156df5c1df65
+  src/main/java/org/apache/juneau/commons/svl/vars/ArgsVar.java:
+    blob: 36335fca6611737dfaacdd52b64773f64007fe04
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Args resolver with optional supplier pattern and default fallback.
+    depends-on:
+      src/main/java/org/apache/juneau/commons/svl/ExprEvaluator.java: 53e31b43b797bfd42d0689812cadc1c30ca961c1
+      src/main/java/org/apache/juneau/commons/svl/ExprSegment.java: 5c5cb90636e2e4c10d64070adb18cc7f03564a03
+      src/main/java/org/apache/juneau/commons/svl/VarTemplateCompiler.java: 55983fa94eb16201d321f57c9d0d156df5c1df65
+  src/main/java/org/apache/juneau/commons/svl/vars/DotenvVar.java:
+    blob: ca64c22cc2715d298b924167b56c75662914f95e
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Dotenv file resolver with no recursion allowed.
+    depends-on:
+      src/main/java/org/apache/juneau/commons/svl/ExprEvaluator.java: 53e31b43b797bfd42d0689812cadc1c30ca961c1
+      src/main/java/org/apache/juneau/commons/svl/ExprSegment.java: 5c5cb90636e2e4c10d64070adb18cc7f03564a03
+      src/main/java/org/apache/juneau/commons/svl/VarTemplateCompiler.java: 55983fa94eb16201d321f57c9d0d156df5c1df65
+  src/main/java/org/apache/juneau/commons/svl/vars/EnvFileVar.java:
+    blob: 84f572e3af6ca4c17798725b50a55d10ae60319e
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Environment file resolver using same DotenvPropertySource.
+    depends-on:
+      src/main/java/org/apache/juneau/commons/svl/ExprEvaluator.java: 53e31b43b797bfd42d0689812cadc1c30ca961c1
+      src/main/java/org/apache/juneau/commons/svl/ExprSegment.java: 5c5cb90636e2e4c10d64070adb18cc7f03564a03
+      src/main/java/org/apache/juneau/commons/svl/VarTemplateCompiler.java: 55983fa94eb16201d321f57c9d0d156df5c1df65
+  src/main/java/org/apache/juneau/commons/svl/vars/EnvVariablesVar.java:
+    blob: 3d7382b3278e9a1b2720f23367eec5a482f73995
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Environment variable resolver with no recursion allowed.
+    depends-on:
+      src/main/java/org/apache/juneau/commons/svl/ExprEvaluator.java: 53e31b43b797bfd42d0689812cadc1c30ca961c1
+      src/main/java/org/apache/juneau/commons/svl/ExprSegment.java: 5c5cb90636e2e4c10d64070adb18cc7f03564a03
+      src/main/java/org/apache/juneau/commons/svl/VarTemplateCompiler.java: 55983fa94eb16201d321f57c9d0d156df5c1df65
+  src/main/java/org/apache/juneau/commons/svl/vars/ManifestFileVar.java:
+    blob: 0f811aa557692903f82b39c0491aed082a8bcf1e
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Manifest file resolver with optional supplier pattern.
+    depends-on:
+      src/main/java/org/apache/juneau/commons/svl/ExprEvaluator.java: 53e31b43b797bfd42d0689812cadc1c30ca961c1
+      src/main/java/org/apache/juneau/commons/svl/ExprSegment.java: 5c5cb90636e2e4c10d64070adb18cc7f03564a03
+      src/main/java/org/apache/juneau/commons/svl/VarTemplateCompiler.java: 55983fa94eb16201d321f57c9d0d156df5c1df65
+  src/main/java/org/apache/juneau/commons/svl/vars/PropertyVar.java:
+    blob: 262ad50f17bb03c30a0448596c3e20e76f2f2a02
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Property resolver with caller-scoped PropertySource array support.
+    depends-on:
+      src/main/java/org/apache/juneau/commons/svl/ExprEvaluator.java: 53e31b43b797bfd42d0689812cadc1c30ca961c1
+      src/main/java/org/apache/juneau/commons/svl/ExprSegment.java: 5c5cb90636e2e4c10d64070adb18cc7f03564a03
+      src/main/java/org/apache/juneau/commons/svl/VarTemplateCompiler.java: 55983fa94eb16201d321f57c9d0d156df5c1df65
+  src/main/java/org/apache/juneau/commons/svl/vars/SystemPropertiesVar.java:
+    blob: 2ead4069fbedb1b15f21278f389a81de955ba9ff
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: System properties resolver with stable value folding.
+    depends-on:
+      src/main/java/org/apache/juneau/commons/svl/ExprEvaluator.java: 53e31b43b797bfd42d0689812cadc1c30ca961c1
+      src/main/java/org/apache/juneau/commons/svl/ExprSegment.java: 5c5cb90636e2e4c10d64070adb18cc7f03564a03
+      src/main/java/org/apache/juneau/commons/svl/VarTemplateCompiler.java: 55983fa94eb16201d321f57c9d0d156df5c1df65
+  src/main/java/org/apache/juneau/commons/template/Destination.java:
+    blob: 826a2a754ca7f254b75a6257a248ba5e3dd8f8d3
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Record type pairing value encoder with structure renderer for output format
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/template/Destinations.java:
+    blob: d17305e96fac97a071bcf82ad418b42e696a70c9
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Destination encoding presets for HTML, Markdown, JSON, URL."
+    depends-on:
+      src/main/java/org/apache/juneau/commons/svl/ExprEvaluator.java: 53e31b43b797bfd42d0689812cadc1c30ca961c1
+      src/main/java/org/apache/juneau/commons/svl/ExprSegment.java: 5c5cb90636e2e4c10d64070adb18cc7f03564a03
+      src/main/java/org/apache/juneau/commons/svl/VarTemplateCompiler.java: 55983fa94eb16201d321f57c9d0d156df5c1df65
+  src/main/java/org/apache/juneau/commons/template/FieldCatalog.java:
+    blob: 47e47699027470cb8c956fe81d5312e2dac11ab1
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Immutable field catalog from field names and definitions.
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/template/FieldDef.java:
+    blob: 79a3f9cee6cf40e163006b66e1ef00c63af9490d
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Field definition record validating non-blank field names.
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/template/ParsedTemplate.java:
+    blob: 2db94f33fa506fc994336ec5dc75160c9c8d96ea
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Immutable parsed template wrapper holding VarTemplate and owner reference
+    depends-on:
+      src/main/java/org/apache/juneau/commons/svl/ExprEvaluator.java: 53e31b43b797bfd42d0689812cadc1c30ca961c1
+      src/main/java/org/apache/juneau/commons/svl/ExprSegment.java: 5c5cb90636e2e4c10d64070adb18cc7f03564a03
+      src/main/java/org/apache/juneau/commons/svl/VarTemplateCompiler.java: 55983fa94eb16201d321f57c9d0d156df5c1df65
+  src/main/java/org/apache/juneau/commons/template/SafeFunctions.java:
+    blob: 420c4c31b90ae2d8bc737467d8d2f3122068934c
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Immutable list of bounded safe function patterns, no dynamic configuration"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/template/ScopeVar.java:
+    blob: 99b90ad35b7adac204a474405a1f592d0fd23769
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Scope variable resolver reading render scope with no recursion.
+    depends-on:
+      src/main/java/org/apache/juneau/commons/svl/ExprEvaluator.java: 53e31b43b797bfd42d0689812cadc1c30ca961c1
+      src/main/java/org/apache/juneau/commons/svl/ExprSegment.java: 5c5cb90636e2e4c10d64070adb18cc7f03564a03
+      src/main/java/org/apache/juneau/commons/svl/VarTemplateCompiler.java: 55983fa94eb16201d321f57c9d0d156df5c1df65
+  src/main/java/org/apache/juneau/commons/template/StructureRenderer.java:
+    blob: bf6b7aa8ed049fe75c7744691caab077754c0252
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Functional interface for structure rendering with encoder and decoder parameters
+    depends-on:
+      src/main/java/org/apache/juneau/commons/svl/ExprEvaluator.java: 53e31b43b797bfd42d0689812cadc1c30ca961c1
+      src/main/java/org/apache/juneau/commons/svl/ExprSegment.java: 5c5cb90636e2e4c10d64070adb18cc7f03564a03
+      src/main/java/org/apache/juneau/commons/svl/VarTemplateCompiler.java: 55983fa94eb16201d321f57c9d0d156df5c1df65
+  src/main/java/org/apache/juneau/commons/template/TemplateCatalog.java:
+    blob: 8092910469eb0d69da1ec6e90899e6436d43b23c
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Template catalog describing allowed field names and list schemas.
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/template/TemplateProblem.java:
+    blob: aa54f1252ba8bbcc468897951443f329ec771279
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Record type for template problem diagnostics with offset and message
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/template/TemplateResolver.java:
+    blob: 034b9f6fd44b7de071e12cc01a73cb62df56bbd2
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Template resolver for untrusted templates with function allowlist.
+    depends-on:
+      src/main/java/org/apache/juneau/commons/svl/ExprEvaluator.java: 53e31b43b797bfd42d0689812cadc1c30ca961c1
+      src/main/java/org/apache/juneau/commons/svl/ExprSegment.java: 5c5cb90636e2e4c10d64070adb18cc7f03564a03
+      src/main/java/org/apache/juneau/commons/svl/VarTemplateCompiler.java: 55983fa94eb16201d321f57c9d0d156df5c1df65
+  src/main/java/org/apache/juneau/commons/template/TemplateValidationException.java:
+    blob: f0d06b91fc8b654bce8b2bf8d1ea533b1281bea2
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Template validation exception with problem collection tracking.
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/time/GranularZonedDateTime.java:
+    blob: 51e62b53c26624b5e8dc8a11e053bebeadcd254a
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Granular time operations with ISO8601 parsing and precision tracking.
+    depends-on:
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+  src/main/java/org/apache/juneau/commons/utils/AnnotationUtils.java:
+    blob: 1ac855fa343d39d3df87134113103f6818025f94
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Annotation utilities for equality, hashing, and stream operations."
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/utils/ChecksumUtils.java:
+    blob: 947a102eadc69d12ebfae4cdec1b6b152c57675f
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Utility for content checksum formatting as 8-char hex CRC32 hash
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/utils/ClassUtils.java:
+    blob: 6d5e17f47a5915c74b83b4046ea2771f08cdde78
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Class utilities with collection modifiability detection and cache.
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/utils/CollectionUtils.java:
+    blob: eb7f0da0af1a647a200a0302444d52d50605ee44
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Collection utilities with bounded iteration and type checks.
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/utils/CopyUtils.java:
+    blob: 6dd48e9bf6f4f07b00ab6935b0c393343bd5a58c
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Copy utilities with safe serialization and cloning.
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/utils/DateUtils.java:
+    blob: 6fa3c8cf9f054a97d9d535ed50f71f35748071f8
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Date utilities with timezone handling and format parsing.
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/utils/Exceptions.java:
+    blob: 8ee7eb15c9b346a86f0d5b2640b98d7a3da308ef
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Package-private exception factories using StringUtils for message formatting
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/utils/FileUtils.java:
+    blob: 2754837326ca7d874831cc361669e3ca7e24d7f8
+    tier: 3
+    tier-source: rules
+    status: needs-review
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 3
+    reviewer: opus
+    note: ""
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/utils/IoUtils.java:
+    blob: 331a4f80876e180078292694efa39b87ec79df4f
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: IO utilities for resource streaming and closing.
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/utils/JsonValueSafety.java:
+    blob: 378508ae1ac186bb496aef9f833af1154111c1c5
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: JSON value safety checking for primitive types.
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/utils/ObjectUtils.java:
+    blob: 6727ad6252da92db9636de372e3734596005e04a
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Object utilities with equality and formatting methods.
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/utils/PredicateUtils.java:
+    blob: fff946d809d9e122e55efcc516c43c56e9e5d305
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Predicate utilities for filtering operations.
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/utils/ResourceBundleUtils.java:
+    blob: 947e11e5ff6135a7f8e86bced661bda02f7cfa35
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Resource bundle loader with try-catch handling; never throws MissingResourceException"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/utils/Shorts.java:
+    blob: 40ed03996f00caabe65fdccdcb23e9546d31a9ef
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Facade of delegating aliases and self-contained utility methods; req/chk checks guard all inputs"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/utils/StringUtils.java:
+    blob: c304e3ceae53a2386e58772bebcce401bbcccf72
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "String utilities with null-safe, bounded operations and input validation"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/utils/SystemUtils.java:
+    blob: 0269d13224093bc725000c71e1aeb5d0269c682d
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: System property and environment variable lookup with default fallback
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/utils/ThrowableUtils.java:
+    blob: 0399d40537e90ceee9f269d7c191e4363e0b77fe
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Throwable inspection and handling helpers; stack trace limiting, cause walking, safe-run wrappers"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/utils/UriUtils.java:
+    blob: f7520b668ab9714dafd2783aabed44cbae57b094
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "URI scheme and loopback host validation; strict IPv4 parsing with bounds checking"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/utils/Uuid7.java:
+    blob: 895c0a634395145d54b134034319bfd98adf4167
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-16"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: RFC9562 version-7 UUID generator with thread-cached SecureRandom
+    depends-on: {}

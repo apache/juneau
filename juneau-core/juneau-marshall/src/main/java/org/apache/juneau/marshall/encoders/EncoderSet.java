@@ -331,6 +331,10 @@ public class EncoderSet {
 
 	// Maps Accept-Encoding headers to matching encoders.
 	private final ConcurrentHashMap<String,EncoderMatch> cache = new ConcurrentHashMap<>();
+
+	// Maximum number of distinct header values cached.  Further values are matched without being cached.
+	private static final int MAX_CACHE_SIZE = 256;
+
 	private final List<String> encodings;
 	private final Encoder[] encodingsEncoders;
 
@@ -391,10 +395,12 @@ public class EncoderSet {
 
 		if (match >= 0) {
 			em = new EncoderMatch(encodings.get(match), encodingsEncoders[match]);
-			cache.putIfAbsent(acceptEncoding, em);
+			if (cache.size() < MAX_CACHE_SIZE)
+				cache.putIfAbsent(acceptEncoding, em);
+			return em;
 		}
 
-		return cache.get(acceptEncoding);
+		return null;
 	}
 
 	/**

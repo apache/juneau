@@ -254,4 +254,11 @@ class LogEntryFormatter_Test extends TestBase {
 		// format cannot inject regex syntax or break compilation of the log-parsing pattern.
 		assertDoesNotThrow(() -> new LogEntryFormatter("(([{date}]{level})+ {msg}%n", DATE_FORMAT, false));
 	}
+
+	@Test void d01_threadId_parsedAsDigits() {
+		var f = new LogEntryFormatter("[{threadid}] {msg}%n", DATE_FORMAT, false);
+		var m = f.getLogEntryPattern().matcher("[42] hello");
+		assertTrue(m.matches(), "Thread id field should match digits");
+		assertEquals("42", f.getField("threadid", m));
+	}
 }

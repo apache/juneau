@@ -218,7 +218,7 @@ public class LogEntryFormatter extends Formatter {
 							break;
 						case 7:
 							fieldIndexes.put("threadid", index++);
-							re.append("(\\\\d+)");
+							re.append("(\\d+)");
 							break;
 						case 8:
 							fieldIndexes.put("exception", index++);

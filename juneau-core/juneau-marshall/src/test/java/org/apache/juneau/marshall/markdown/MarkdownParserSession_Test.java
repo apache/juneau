@@ -825,4 +825,42 @@ class MarkdownParserSession_Test extends TestBase {
 			}
 		});
 	}
+
+	//====================================================================================================
+	// j - Generated JSON5 text quotes header, key and _type values
+	//====================================================================================================
+
+	public static class MapHolderSwap extends ObjectSwap<MapHolder,Map<String,Object>> {
+		@Override
+		public Map<String,Object> swap(MarshallingSession session, MapHolder o) { return o == null ? null : o.m; }
+		@Override
+		public MapHolder unswap(MarshallingSession session, Map<String,Object> in, ClassMeta<?> hint, String attrName) {
+			var h = new MapHolder();
+			h.m = in;
+			return h;
+		}
+	}
+
+	@Swap(MapHolderSwap.class)
+	public static class MapHolder {
+		public Map<String,Object> m;
+	}
+
+	@Test void j01_keyValueTable_keysWithStructuralCharacters_keptAsKeys() {
+		var p = MarkdownParser.create().swaps(MapHolderSwap.class).build();
+		var md = "| Property | Value |\n|---|---|\n| a,b | 1 |\n| it's | 2 |\n| c:d} | 3 |";
+		var r = p.read(md, MapHolder.class);
+		assertEquals(3, r.m.size());
+		assertEquals(1, ((Number)r.m.get("a,b")).intValue());
+		assertEquals(2, ((Number)r.m.get("it's")).intValue());
+		assertEquals(3, ((Number)r.m.get("c:d}")).intValue());
+	}
+
+	@Test void j02_tableRow_headersWithStructuralCharacters_keptAsKeys() {
+		var p = MarkdownParser.create().swaps(MapHolderSwap.class).build();
+		var md = "| a,b | it's |\n|---|---|\n| 1 | 2 |";
+		var r = (List<MapHolder>)p.read(md, List.class, MapHolder.class);
+		assertEquals(1, r.get(0).m.get("a,b"));
+		assertEquals(2, r.get(0).m.get("it's"));
+	}
 }

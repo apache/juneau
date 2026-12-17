@@ -117,26 +117,20 @@ class CsrfTokens_Test extends TestBase {
 		assertNotSame(e1, e2, "callers get their own copy");
 	}
 
-	@Test void a06_noSessionUsesDummyHmac() {
+	@Test void a06_noSessionNeverVerifies() {
 		var t = CsrfTokens.perSession();
-		var dummy = t.expected(req(null), false);
-		assertNotNull(dummy);
-		assertEquals(32, dummy.length);
-		assertArrayEquals(dummy, t.expected(req(null), false), "the placeholder is a fixed id");
+		var none = t.expected(req(null), false);
+		assertNotNull(none);
+		assertEquals(32, none.length);
+		assertFalse(Arrays.equals(none, t.expected(req(null), false)), "no session yields fresh bytes each call");
 		for (var id : List.of("", "no-session", "null", "0", "s1", "node0abc123.node0"))
-			assertFalse(Arrays.equals(dummy, t.expected(req(id), false)), () -> "dummy HMAC equals the HMAC of '" + id + "'");
+			assertFalse(Arrays.equals(none, t.expected(req(id), false)), () -> "no-session bytes equal the HMAC of '" + id + "'");
 		for (var id : List.of("", "no-session", "s1"))
-			assertFalse(t.verify(t.mask(t.expected(req(id), false)), dummy), () -> "a token for '" + id + "' verified against no session");
-	}
-
-	@Test void a06b_placeholderCannotCollideWithRealSessionId() throws Exception {
-		var f = CsrfTokens.class.getDeclaredField("NO_SESSION_ID");
-		f.setAccessible(true);
-		var placeholder = (String)f.get(null);
-		assertTrue(placeholder.indexOf('\u0000') >= 0, "the placeholder must contain a NUL");
-		// A session id reaches the server as a cookie value or URL parameter; RFC 6265 cookie-octets exclude every
-		// control character, so a NUL can never be part of an id a container hands out.
-		assertTrue(placeholder.chars().anyMatch(c -> c < 0x21 || c > 0x7e), placeholder);
+			assertFalse(t.verify(t.mask(t.expected(req(id), false)), none), () -> "a token for '" + id + "' verified against no session");
+		// A value minted for a request with no session verifies against no session, on this or any later request.
+		var minted = t.mask(t.expected(req(null), false));
+		assertFalse(t.verify(minted, t.expected(req(null), false)));
+		assertFalse(t.verify(minted, t.expected(req("s1"), false)));
 	}
 
 	@Test void a07_noSessionAndWrongTokenSameOutcome() {

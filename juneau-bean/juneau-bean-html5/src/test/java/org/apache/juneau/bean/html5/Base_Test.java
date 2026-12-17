@@ -106,4 +106,11 @@ class Base_Test extends TestBase {
 		assertString("<base href='a'/>", x1);
 
 	}
+
+	@Test void a04_hrefSchemes() {
+		assertString("<base href='https://example.com/a'/>", base().href("https://example.com/a"));
+		assertString("<base href='a/b'/>", base().href("a/b"));
+		assertString("<base/>", base().href("custom:abc"));
+		assertString("<base/>", base().href(" custom:abc"));
+	}
 }

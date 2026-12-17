@@ -16,6 +16,7 @@
  */
 package org.apache.juneau.rest.server.auth.jwt;
 
+import static org.apache.juneau.commons.utils.Shorts.*;
 import static org.apache.juneau.rest.server.auth.jwt.JwtTestSupport.*;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -26,6 +27,8 @@ import org.apache.juneau.rest.server.auth.*;
 import org.junit.jupiter.api.*;
 
 import com.nimbusds.jose.*;
+import com.nimbusds.jose.crypto.*;
+import com.nimbusds.jwt.*;
 
 /**
  * Security-critical tests for {@link JwtTokenValidator}: algorithm-confusion attacks, the
@@ -154,5 +157,24 @@ class JwtTokenValidator_Security_Test extends TestBase {
 
 		var ex = assertThrows(AuthenticationException.class, () -> validator.validate(token));
 		assertTrue(ex.getMessage().toLowerCase().contains("signature"));
+	}
+
+	@Test void e02_unexpectedTokenType_challengeHasFixedText() throws Exception {
+		var key = generateRsa("kid-1");
+		var header = new JWSHeader.Builder(JWSAlgorithm.RS256).keyID("kid-1").type(new JOSEObjectType("x\\y\u00e9z")).build();
+		var jwt = new SignedJWT(header, defaultClaims(CLOCK).build());
+		jwt.sign(new RSASSASigner(key));
+		var token = jwt.serialize();
+
+		var validator = JwtTokenValidator.create()
+			.issuer(DEFAULT_ISSUER)
+			.audience(DEFAULT_AUDIENCE)
+			.jwkSource(fixed(key))
+			.clock(CLOCK)
+			.build();
+
+		var ex = assertThrows(AuthenticationException.class, () -> validator.validate(token));
+		var value = ex.getHeaders().stream().filter(h -> eqic("WWW-Authenticate", h.getName())).findFirst().orElseThrow().getValue();
+		assertEquals("Bearer error=\"invalid_token\", error_description=\"token not accepted\"", value);
 	}
 }

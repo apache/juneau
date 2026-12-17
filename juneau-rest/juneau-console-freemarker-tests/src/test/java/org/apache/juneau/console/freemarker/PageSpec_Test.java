@@ -252,4 +252,9 @@ class PageSpec_Test extends TestBase {
 		PageSpec.create().applyTo(none, null);
 		assertFalse(none.themeSelector());
 	}
+
+	@Test void z01_css_rejectsNonSameOriginPath() {
+		assertThrows(IllegalArgumentException.class, () -> PageSpec.create().css("//cdn.example.com/a.css"));
+		assertThrows(IllegalArgumentException.class, () -> PageSpec.create().css("https://example.com/a.css"));
+	}
 }

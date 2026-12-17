@@ -5512,7 +5512,7 @@ public class MarshallingContext extends Context implements ConversionFinder, Bea
 	 * Class-name guard.
 	 *
 	 * @see Builder#classNameGuard(Predicate)
-	 * @return The class-name guard, or <jk>null</jk> if all names are allowed.
+	 * @return The class-name guard, or <jk>null</jk> if the built-in default guard applies.
 	 */
 	public final Predicate<String> getClassNameGuard() { return classNameGuard; }
 
@@ -5520,10 +5520,10 @@ public class MarshallingContext extends Context implements ConversionFinder, Bea
 	 * Returns whether the specified class name may be resolved to a {@link Class} by this context.
 	 *
 	 * @param name The candidate class name.
-	 * @return <jk>true</jk> if no class-name guard is set or the guard permits the name.
+	 * @return <jk>true</jk> if the guard permits the name, or, when no guard is set, the built-in default guard permits it.
 	 */
 	public final boolean isClassNameAllowed(String name) {
-		return classNameGuard == null || classNameGuard.test(name);
+		return classNameGuard == null ? ClassFormat.isDefaultClassNameAllowed(name) : classNameGuard.test(name);
 	}
 
 	/**

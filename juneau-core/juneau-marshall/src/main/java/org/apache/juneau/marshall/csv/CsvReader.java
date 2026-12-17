@@ -48,7 +48,15 @@ public class CsvReader implements Closeable {
 	private final char delimiter;
 	private final char quoteChar;
 	private final boolean trimStrings;
+	private final int maxFieldLength;
+	private final int maxFieldsPerRow;
 	private boolean eof = false;
+
+	/** Maximum number of characters in a single field. */
+	static final int DEFAULT_MAX_FIELD_LENGTH = 16 * 1024 * 1024;
+
+	/** Maximum number of fields in a single row. */
+	static final int DEFAULT_MAX_FIELDS_PER_ROW = 65_536;
 
 	/**
 	 * Constructor.
@@ -60,6 +68,12 @@ public class CsvReader implements Closeable {
 	 * @param trimStrings If <jk>true</jk>, field values are trimmed of surrounding whitespace.
 	 */
 	public CsvReader(ParserReader r, char delimiter, char quoteChar, boolean trimStrings) {
+		this(r, delimiter, quoteChar, trimStrings, DEFAULT_MAX_FIELD_LENGTH, DEFAULT_MAX_FIELDS_PER_ROW);
+	}
+
+	CsvReader(ParserReader r, char delimiter, char quoteChar, boolean trimStrings, int maxFieldLength, int maxFieldsPerRow) {
+		this.maxFieldLength = maxFieldLength;
+		this.maxFieldsPerRow = maxFieldsPerRow;
 		this.r = r;
 		this.delimiter = delimiter;
 		this.quoteChar = quoteChar;
@@ -130,7 +144,7 @@ public class CsvReader implements Closeable {
 
 			if (c == -1) {
 				eof = true;
-				fields.add(finishField(field));
+				addField(fields, field);
 				return fields;
 			}
 
@@ -140,38 +154,38 @@ public class CsvReader implements Closeable {
 				int next = r.read();
 				if (next == -1) {
 					eof = true;
-					fields.add(finishField(field));
+					addField(fields, field);
 					return fields;
 				} else if (next == delimiter) {
-					fields.add(finishField(field));
+					addField(fields, field);
 					field = new StringBuilder();
 				} else if (next == '\r') {
 					int peek = r.read();
 					if (peek != '\n' && peek != -1)
 						r.unread();
-					fields.add(finishField(field));
+					addField(fields, field);
 					return fields;
 				} else if (next == '\n') {
-					fields.add(finishField(field));
+					addField(fields, field);
 					return fields;
 				} else {
 					// Lenient: treat extra content after closing quote as unquoted
-					field.append((char) next);
+					appendChar(field, next);
 				}
 			} else if (c == delimiter) {
-				fields.add(finishField(field));
+				addField(fields, field);
 				field = new StringBuilder();
 			} else if (c == '\r') {
 				int next = r.read();
 				if (next != '\n' && next != -1)
 					r.unread();
-				fields.add(finishField(field));
+				addField(fields, field);
 				return fields;
 			} else if (c == '\n') {
-				fields.add(finishField(field));
+				addField(fields, field);
 				return fields;
 			} else {
-				field.append((char) c);
+				appendChar(field, c);
 			}
 		}
 	}
@@ -197,7 +211,7 @@ public class CsvReader implements Closeable {
 				int next = r.read();
 				if (next == quoteChar) {
 					// Doubled quote → literal quote
-					field.append(quoteChar);
+					appendChar(field, quoteChar);
 				} else {
 					// Closing quote; push back the following character
 					if (next != -1)
@@ -205,9 +219,21 @@ public class CsvReader implements Closeable {
 					return;
 				}
 			} else {
-				field.append((char) c);
+				appendChar(field, c);
 			}
 		}
+	}
+
+	private void appendChar(StringBuilder field, int c) throws ParseException {
+		if (field.length() >= maxFieldLength)
+			throw new ParseException("CSV field exceeds the maximum length of {0} characters.", maxFieldLength);
+		field.append((char) c);
+	}
+
+	private void addField(List<String> fields, StringBuilder field) throws ParseException {
+		if (fields.size() >= maxFieldsPerRow)
+			throw new ParseException("CSV row exceeds the maximum of {0} fields.", maxFieldsPerRow);
+		fields.add(finishField(field));
 	}
 
 	private String finishField(StringBuilder sb) {

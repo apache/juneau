@@ -45,7 +45,7 @@ class OidcSessionAuthFilter_Test extends TestBase {
 	private static final Clock CLOCK = Clock.fixed(NOW, ZoneOffset.UTC);
 
 	private static OidcSessionAuthFilter filter() {
-		return new OidcSessionAuthFilter(new InMemorySessionStore(100, CLOCK), COOKIE);
+		return new OidcSessionAuthFilter(new InMemorySessionStore(100, CLOCK), COOKIE, CLOCK);
 	}
 
 	private static OidcSession session(String id) {
@@ -90,11 +90,29 @@ class OidcSessionAuthFilter_Test extends TestBase {
 	@Test void d01_validSession_returnsAuthResult() throws Exception {
 		var store = new InMemorySessionStore(100, CLOCK);
 		var id = store.createSessionCookieValue(session("id-1"));
-		var f = new OidcSessionAuthFilter(store, COOKIE);
+		var f = new OidcSessionAuthFilter(store, COOKIE, CLOCK);
 		var req = MockServletRequest.create("GET", "/")
 			.cookies(new Cookie[]{ new Cookie(COOKIE, id) });
 		var result = f.authenticate(req);
 		assertTrue(result.isPresent());
 		assertEquals("alice", result.get().getPrincipal().getName());
+	}
+
+	// -----------------------------------------------------------------------------------------------------------------
+	// E: a store that does not apply expiry itself must not yield an expired session.
+	// -----------------------------------------------------------------------------------------------------------------
+
+	@Test void e01_storeIgnoringExpiry_expiredSessionRejected() throws Exception {
+		var expired = new OidcSession("id-1", "alice", o("sess-1"),
+			new ClaimsPrincipal("alice", Map.of("sub", "alice")),
+			Set.of("user"), oe(), NOW.minus(Duration.ofHours(9)), NOW.minus(Duration.ofHours(1)));
+		SessionStore store = new SessionStore() {
+			@Override public String createSessionCookieValue(OidcSession s) { return s.id(); }
+			@Override public Optional<OidcSession> lookup(String cookieValue) { return o(expired); }
+			@Override public void invalidate(String cookieValue) { /* no-op */ }
+		};
+		var req = MockServletRequest.create("GET", "/")
+			.cookies(new Cookie[]{ new Cookie(COOKIE, "id-1") });
+		assertTrue(new OidcSessionAuthFilter(store, COOKIE, CLOCK).authenticate(req).isEmpty());
 	}
 }

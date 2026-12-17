@@ -167,7 +167,7 @@ public class BasicFileFinder implements FileFinder {
 		"null" // Null handling verified by context or framework
 	})
 	protected Optional<InputStream> find(String name, Locale locale) throws IOException {
-		name = trimSlashesAndSpaces(name);
+		name = normalizeName(name);
 
 		if (isInvalidPath(name))
 			return oe();
@@ -299,6 +299,27 @@ public class BasicFileFinder implements FileFinder {
 			if (p.matcher(name).matches())
 				return false;
 		return true;
+	}
+
+	/**
+	 * Normalizes a resource name so equivalent spellings share one cache key and one exclude-pattern evaluation.
+	 *
+	 * <p>
+	 * Backslashes are treated as separators, and empty and <js>"."</js> path segments are removed.
+	 */
+	private static String normalizeName(String name) {
+		var n = trimSlashesAndSpaces(name);
+		if (n == null || (n.indexOf('\\') < 0 && ! n.contains("//") && ! n.contains("./") && ! n.endsWith("/.") && ! n.equals(".")))
+			return n;
+		var sb = new StringBuilder();
+		for (var seg : n.replace('\\', '/').split("/")) {
+			if (seg.isEmpty() || seg.equals("."))
+				continue;
+			if (sb.length() > 0)
+				sb.append('/');
+			sb.append(seg);
+		}
+		return sb.toString();
 	}
 
 	/** Returns <jk>true</jk> if an exclude pattern matches the full relative path. */

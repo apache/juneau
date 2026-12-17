@@ -1,0 +1,433 @@
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License.  You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# reviewed-safe is an internal scan marker used to schedule review work.
+# It is not a security guarantee.
+schema: 1
+rubric-current: 3
+rules-version: 1
+files:
+  src/main/java/org/apache/juneau/rest/client/BasicRestClientDebugFormatter.java:
+    blob: fe7d02b08bbbe97740ba1f30d044098fd9fc96db
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "debug formatter; output sanitized, body dumping gated, sensitive headers redacted"
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/BodyConverter.java:
+    blob: cd5da444007f36007c0a8c825c6c295dac00a470
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Safe type checking and casting; simple converter interface."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/CollectionFormat.java:
+    blob: c0aa6ba1afe9455bf09b6133347ee61624f81fc5
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "enum for collection parameter serialization; output joined by fixed delimiter"
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/HttpTransport.java:
+    blob: a7f8f8b0f843147699c4415d57be7516059ca0d3
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Safe defaults; fail-closed for unknown transports; proper resource management interface."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/HttpTransportBuilder.java:
+    blob: b94b2c0232506936cdabd2de4f52fb86a63f5d99
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Minimal interface with single build method.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/HttpTransportProvider.java:
+    blob: 878f9b7500285b7b1e7cb107e0ef17162d4d0b60
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: ServiceLoader provider interface with availability check and factory method.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/JavaHttpTransport.java:
+    blob: 8d6195cc26cbfed6b5cdd608f63e95ab977aa15c
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP transport over the JDK client; pins and checks addresses through the shared URL policy and caps response size."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/JavaHttpTransportBuilder.java:
+    blob: acf67ac850f920243fc6bc25315adfc49cf83cd9
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Builder for JavaHttpTransport with explicit opt-in for restricted headers.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/JavaHttpTransportProvider.java:
+    blob: 91a96e73c01aa6ad2c73118ff37ddada7c2e1bd0
+    tier: 3
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 3
+    reviewer: opus
+    note: Service provider that probes a fixed class name and returns the transport default factory result.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/PolicyEnforcedRedirects.java:
+    blob: 249a57e9175d3d8bdbe7b93e65c9357dd49070dc
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "redirect loop; validates all targets, caps hops, strips credentials by origin, refuses non-repeatable bodies on 307/308"
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/RecordStreamBody.java:
+    blob: 2461f2265aff4ad34bce4954e837bdf0f15f0fea
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "streaming request body; consumer is caller-provided and trusted, non-repeatable bodies fail fast on resend"
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json/JsonParserSession.java: 35438fdc29f732c178d50a342fde1cc7abbcda0a
+  src/main/java/org/apache/juneau/rest/client/RedirectSecurity.java:
+    blob: 7fa5eaf76fbf6f5fd1040848a0ef3eae8a62b972
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "redirect credential decision logic; validates URIs absolute, case-insensitive comparison, strips on origin change or https->http downgrade"
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/RequestIdInterceptor.java:
+    blob: 3e11b837d895d9c14af2c5d4aad7484c51d2bd01
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "request ID interceptor; generates UUID7 if missing, captures both sent and echoed IDs for correlation"
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+  src/main/java/org/apache/juneau/rest/client/ResponseBody.java:
+    blob: 2990d3c1e83c097b14c010dd5cde77e895b4dba8
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "response body accessor; negotiates parser from Content-Type, verifies cursor type compatibility, wraps parse errors, relies on transport byte cap"
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/InputStreamParserSession.java: 617642a5eb387fad157cd0c9c1a256d715dac404
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/ParserSession.java: b440bcec662b1b77568132845fafb8beeebc0ca1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/ReaderParser.java: 3cf5c9e2dc29951578e02c9ca511677bb2515f14
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/ReaderParserSession.java: ea26c63e6e9420746ee17c9d48df924352a5067d
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/sse/SseParserSession.java: f5001aa93c759b49a2e3ee0e57eb926e53f1f138
+  src/main/java/org/apache/juneau/rest/client/ResponseHeader.java:
+    blob: 33a8ecaccba95420af9bc3bbb041d238e7f97812
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "header accessor; parses values with validation (URI, DateTime, EntityTag), catch-and-return-empty on parse failures, header values are server-supplied"
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/RestCallException.java:
+    blob: 8c3b60142055883d2643b45e2e6557ef41b1cbe6
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Exception wrapping HTTP status code and message for REST call failures.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/RestCallInterceptor.java:
+    blob: dcc8b83976c741a3bab2490ff51fc7496492792e
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Interceptor SPI with lifecycle callbacks for request/response inspection and cleanup.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/RestClient.java:
+    blob: 4535222237479b4649372da97611033a0f6bc128
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "factory and builder; transport discovery via ServiceLoader, root URL prefixing checked for absolute URLs, default configs explicit"
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/InputStreamParserSession.java: 617642a5eb387fad157cd0c9c1a256d715dac404
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/ParserSession.java: b440bcec662b1b77568132845fafb8beeebc0ca1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/ReaderParser.java: 3cf5c9e2dc29951578e02c9ca511677bb2515f14
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/ReaderParserSession.java: ea26c63e6e9420746ee17c9d48df924352a5067d
+  src/main/java/org/apache/juneau/rest/client/RestClientDebugFormatter.java:
+    blob: de3cf59042a922ea3457b68e197214b04503cc9b
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "debug formatter interface; renderability check validates Content-Type against fixed set, body cap default 8KB"
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/RestClientDebugPipeline.java:
+    blob: 939c0f1965def3e1645a887aa57dbbe44aa3ee3e
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "debug pipeline; formats log records based on level, attaches request ID as field, delegates formatting to formatter interface"
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/RestRequest.java:
+    blob: 73a6fdda5bfab7fb32871c72e73c36a48e130d3c
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "URL encoding applied to path and query values before URI construction; proper exception handling."
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/sse/SseParserSession.java: f5001aa93c759b49a2e3ee0e57eb926e53f1f138
+  src/main/java/org/apache/juneau/rest/client/RestResponse.java:
+    blob: a55585873e6334334274ef6b5df2e48967d998c1
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Response body capture bounded by debugBodyCap; Content-Length parsing guarded with try-catch."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/SerializerBody.java:
+    blob: eeb629cb61558b36dfb31dc0f4676e252025579d
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Serializer validated with reqnn(); delegates to passed Serializer instance."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/TransportBody.java:
+    blob: 4b33b421cfa5e015f1c26c7ea37b46e378d258bf
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Wrapper around HttpBody for transport-layer body handling with delegation.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/TransportException.java:
+    blob: f9a684922142abb45f85e1094fcc5d18181e6557
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Exception inspection walks cause chain; type checks precede message string searches."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/TransportHeader.java:
+    blob: 1a9c511ed9e64a2b0d32374d054b83b69da7f1da
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Record for resolved HTTP header name/value pair at transport layer.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/TransportRequest.java:
+    blob: 5f259bafd0708a72983227a60bfbf8e4d962138c
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "URL policy guards in place; timeout validated positive; URI syntax checked; immutable collections."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/TransportResponse.java:
+    blob: cb93fe7c3a6392ab39692e154d833b501e8c2993
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Immutable collections; close callback with safe default; proper resource management."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/assertion/ResponseAssertion.java:
+    blob: 5915b06fd62714fc67b8094f6545a69bd8cd29f0
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Fluent assertion helper; straightforward value checks; no dangerous operations."
+    depends-on:
+      src/main/java/org/apache/juneau/rest/client/JavaHttpTransportProvider.java: 91a96e73c01aa6ad2c73118ff37ddada7c2e1bd0
+  src/main/java/org/apache/juneau/rest/client/assertion/ResponseBodyAssertion.java:
+    blob: 54e35ae9883f414b8f1d0de990bf0947316df646
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Safe string comparisons; null checks; proper exception handling."
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      src/main/java/org/apache/juneau/rest/client/JavaHttpTransportProvider.java: 91a96e73c01aa6ad2c73118ff37ddada7c2e1bd0
+  src/main/java/org/apache/juneau/rest/client/assertion/ResponseHeaderAssertion.java:
+    blob: 4e5595d8fe7fde083f7f76bf59261f5bbf8901e2
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Safe string comparisons; integer parsing with exception handling; null checks."
+    depends-on:
+      src/main/java/org/apache/juneau/rest/client/JavaHttpTransportProvider.java: 91a96e73c01aa6ad2c73118ff37ddada7c2e1bd0
+  src/main/java/org/apache/juneau/rest/client/remote/RemoteClient.java:
+    blob: 26d5829c2fadfd22af83db5168c779f9c9ee6309
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "URL policy validation; parameter serialization; proper reflection handling; safe resource management."
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/BaseHttpPartParserSession.java: e40791903665c8ebb1b1da5ced343d55582fbef4
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/HttpPartParserSession.java: 989221346154250acd5ffa05b8e121f847777dfc
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/SimplePartParserSession.java: b6c97dc485317c580bec7b174453a71e9a9a6938
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/oapi/OpenApiParserSession.java: 28a3533ef347bd831cfbfbc97b030785588556aa
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/InputStreamParserSession.java: 617642a5eb387fad157cd0c9c1a256d715dac404
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/ParserSession.java: b440bcec662b1b77568132845fafb8beeebc0ca1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/ReaderParser.java: 3cf5c9e2dc29951578e02c9ca511677bb2515f14
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/ReaderParserSession.java: ea26c63e6e9420746ee17c9d48df924352a5067d
+      src/main/java/org/apache/juneau/rest/client/JavaHttpTransportProvider.java: 91a96e73c01aa6ad2c73118ff37ddada7c2e1bd0

@@ -182,4 +182,30 @@ class IniParser_Test extends TestBase {
 		assertBean(m, "a,b", "has#hash,plain");
 	}
 
+
+	@Test
+	void c01_manyFlatSectionsParseQuickly() throws Exception {
+		var sb = new StringBuilder();
+		for (var i = 0; i < 20_000; i++)
+			sb.append("[s").append(i).append("]\nk = v\n");
+		var start = System.nanoTime();
+		var m = (Map<String,Object>) IniParser.DEFAULT.read(sb.toString(), Map.class, String.class, Object.class);
+		assertEquals(20_000, m.size());
+		assertTrue((System.nanoTime() - start) < 5_000_000_000L);
+	}
+
+	@Test
+	void c02_nestedSectionsStillBuildTree() throws Exception {
+		var ini = "[a]\nx = 1\n[a/b]\ny = 2\n[c/d]\nz = 3";
+		var m = (Map<String,Object>) IniParser.DEFAULT.read(ini, Map.class, String.class, Object.class);
+		assertEquals("{a={x=1, b={y=2}}, c={d={z=3}}}", m.toString());
+	}
+
+	@Test
+	void c03_deepSectionPathRejectedByDepthLimit() {
+		var path = String.join("/", Collections.nCopies(600, "s"));
+		var ini = "[" + path + "]\nk = v";
+		assertThrowsWithMessage(ParseException.class, "Maximum parse depth exceeded", () ->
+			IniParser.DEFAULT.read(ini, Map.class, String.class, Object.class));
+	}
 }

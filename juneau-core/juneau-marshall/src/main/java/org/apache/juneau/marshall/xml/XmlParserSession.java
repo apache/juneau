@@ -228,9 +228,30 @@ public class XmlParserSession extends ReaderParserSession implements RecordReada
 		rsb.append("<").append(t == 1 ? "" : "/").append(r.getLocalName());
 		if (t == 1)
 			for (var i = 0; i < r.getAttributeCount(); i++)
-				rsb.append(' ').append(r.getAttributeName(i)).append('=').append('\'').append(r.getAttributeValue(i)).append('\'');
+				rsb.append(' ').append(r.getAttributeName(i)).append('=').append('\'').append(escapeMarkup(r.getAttributeValue(i))).append('\'');
 		rsb.append('>');
 		return rsb.toString();
+	}
+
+	/*
+	 * Escapes the characters that are significant in XML markup so reconstructed text and attribute values stay data.
+	 */
+	private static String escapeMarkup(String s) {
+		if (s == null)
+			return null;
+		var sb = new StringBuilder(s.length() + 16);
+		for (var i = 0; i < s.length(); i++) {
+			var c = s.charAt(i);
+			switch (c) {
+				case '&': sb.append("&amp;"); break;
+				case '<': sb.append("&lt;"); break;
+				case '>': sb.append("&gt;"); break;
+				case '\'': sb.append("&apos;"); break;
+				case '"': sb.append("&quot;"); break;
+				default: sb.append(c);
+			}
+		}
+		return sb.toString();
 	}
 
 	/*
@@ -381,6 +402,8 @@ public class XmlParserSession extends ReaderParserSession implements RecordReada
 		StringBuilder sb = null;
 		var breg = cp == null ? null : cp.getBeanRegistry();
 		List<Object> l = null;
+		var textRanges = new ArrayList<int[]>();
+		var hasChildMarkup = false;
 
 		int depth = 0;
 		do {
@@ -407,6 +430,8 @@ public class XmlParserSession extends ReaderParserSession implements RecordReada
 					if (nn(s)) {
 						if (sb == null)
 							sb = getStringBuilder();
+						if (cpf == XMLTEXT)
+							textRanges.add(new int[] { sb.length(), sb.length() + s.length() });
 						sb.append(s);
 					}
 				} else {
@@ -424,6 +449,7 @@ public class XmlParserSession extends ReaderParserSession implements RecordReada
 				} else if (cpf == XMLTEXT) {
 					if (sb == null)
 						sb = getStringBuilder();
+					hasChildMarkup = true;
 					sb.append(getElementAsString(r));
 					depth++;
 				} else if (nn(cp) && cpf.isOneOf(MIXED, MIXED_PWS)) {
@@ -490,6 +516,13 @@ public class XmlParserSession extends ReaderParserSession implements RecordReada
 				throw new ParseException("Unexpected event type: %s", XmlUtils.toReadableEvent(r));
 			}
 		} while (depth >= 0);
+
+		// Text mixed with reconstructed child markup is escaped so the result stays well-formed; text-only content is kept as-is.
+		if (hasChildMarkup && nn(sb))
+			for (var i = textRanges.size() - 1; i >= 0; i--) {
+				var range = textRanges.get(i);
+				sb.replace(range[0], range[1], escapeMarkup(sb.substring(range[0], range[1])));
+			}
 
 		if (nn(cp) && ! isNil) {
 			if (nn(sb))

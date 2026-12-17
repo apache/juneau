@@ -16,6 +16,8 @@
  */
 package org.apache.juneau.marshall.html;
 
+import static org.apache.juneau.commons.utils.StringUtils.*;
+
 import org.apache.juneau.commons.svl.*;
 
 /**
@@ -63,7 +65,7 @@ public class HtmlWidgetVar extends SimpleVar {
 
 		HtmlWidget w = m.get(key);
 		if (w == null)
-			return "unknown-widget-" + key;
+			return "unknown-widget-" + escapeHtml(key);
 
 		try {
 			return w.getHtml(session);

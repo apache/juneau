@@ -163,4 +163,16 @@ class SwitcherCardType_Test extends TestBase {
 		var ids = new SwitcherCardType().nestedCards(card).stream().map(m -> m.get("id")).toList();
 		assertEquals(List.of("c1", "d1"), ids);
 	}
+
+	@Test void z01_deeplyNestedBody_isRejected() {
+		var deep = new StringBuilder();
+		for (var i = 0; i < 200; i++)
+			deep.append("{a:");
+		deep.append("1");
+		for (var i = 0; i < 200; i++)
+			deep.append("}");
+		var body = "{views:[{id:'a',label:'A',card:{id:'c1',type:'chart',src:'/x',kind:'line',x:{field:'d'},series:['n']}}],extra:" + deep + "}";
+		var e = assertThrows(IllegalArgumentException.class, () -> new SwitcherCardType().toFragment(src(body)));
+		assertTrue(e.getMessage().contains("nested deeper"), e.getMessage());
+	}
 }

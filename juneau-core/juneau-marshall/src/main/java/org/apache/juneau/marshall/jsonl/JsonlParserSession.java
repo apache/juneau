@@ -113,7 +113,7 @@ public class JsonlParserSession extends JsonParserSession {
 		var pipe = new ParserPipe(
 			input,
 			isDebug(),
-			false /* strict */,
+			true /* strict */,
 			isAutoCloseStreams(),
 			isUnbuffered(),
 			getStreamCharset());

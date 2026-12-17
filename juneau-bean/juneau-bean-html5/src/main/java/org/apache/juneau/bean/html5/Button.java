@@ -178,7 +178,7 @@ public class Button extends HtmlElementMixed<Button> {
 	 * @return This object.
 	 */
 	public Button formaction(String value) {
-		attrUri("formaction", value);
+		attrNavUri("formaction", value);
 		return this;
 	}
 

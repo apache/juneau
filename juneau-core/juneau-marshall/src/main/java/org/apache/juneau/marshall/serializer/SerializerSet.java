@@ -510,6 +510,9 @@ public class SerializerSet {
 	// Maps Accept headers to matching serializers.
 	private final ConcurrentHashMap<String,SerializerMatch> cache = new ConcurrentHashMap<>();
 
+	// Maximum number of distinct header values cached.  Further values are matched without being cached.
+	private static final int MAX_CACHE_SIZE = 256;
+
 	private final MediaRange[] mediaRanges;
 	private final List<MediaRange> mediaRangesList;
 	private final Serializer[] mediaTypeRangeSerializers;
@@ -624,10 +627,12 @@ public class SerializerSet {
 		int match = a.match(mediaRangesList);
 		if (match >= 0) {
 			sm = new SerializerMatch(mediaRanges[match], mediaTypeRangeSerializers[match]);
-			cache.putIfAbsent(acceptHeader, sm);
+			if (cache.size() < MAX_CACHE_SIZE)
+				cache.putIfAbsent(acceptHeader, sm);
+			return o(sm);
 		}
 
-		return o(cache.get(acceptHeader));
+		return oe();
 	}
 
 	/**

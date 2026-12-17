@@ -507,8 +507,9 @@ public class JwtTokenValidator implements TokenValidator {
 		try {
 			claims = processor.process(jwt2, null);
 		} catch (BadJOSEException e) {
-			throw new AuthenticationException(e, "JWT validation failed: " + e.getMessage())
-				.wwwAuthenticate("Bearer error=\"invalid_token\", error_description=\"" + sanitize(e.getMessage()) + "\"");
+			// The processor's message can carry caller-supplied header values, so only fixed text is reported.
+			throw new AuthenticationException(e, "JWT validation failed: signature or header not accepted")
+				.wwwAuthenticate("Bearer error=\"invalid_token\", error_description=\"token not accepted\"");
 		} catch (JOSEException e) {
 			throw new AuthenticationException(e, "JWT signature verification failed")
 				.wwwAuthenticate("Bearer error=\"invalid_token\", error_description=\"signature verification failed\"");
@@ -584,10 +585,7 @@ public class JwtTokenValidator implements TokenValidator {
 	}
 
 	private static String sanitize(String s) {
-		// Don't echo arbitrary characters into a WWW-Authenticate header value.
-		// Both call sites pass a non-null message: reject(String) always passes a string literal, and the
-		// BadJOSEException branch in validate() only ever catches Nimbus exceptions thrown (for a SignedJWT) with a
-		// literal, non-null message.
-		return s.replaceAll("[\"\\r\\n]", " ");
+		// Only printable ASCII (minus quote and backslash) is allowed in a WWW-Authenticate header value.
+		return s.replaceAll("[^\\x20-\\x7E]|[\"\\\\]", " ");
 	}
 }

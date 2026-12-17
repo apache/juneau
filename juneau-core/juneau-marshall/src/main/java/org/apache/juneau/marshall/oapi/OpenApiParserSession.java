@@ -270,7 +270,7 @@ public class OpenApiParserSession extends UonParserSession {
 					return super.read(partType, null, in, type);
 				else if (cf == NO_COLLECTION_FORMAT) {
 					if (firstNonWhitespaceChar(in) == '@' && lastNonWhitespaceChar(in) == ')')
-						return super.read(partType, null, in, type);
+						return validateParsed(schema, super.read(partType, null, in, type));
 					ss = StringUtils.splita(in, ',');
 				}
 
@@ -315,7 +315,7 @@ public class OpenApiParserSession extends UonParserSession {
 					return super.read(partType, null, in, type);
 				else if (cf == NO_COLLECTION_FORMAT) {
 					if (firstNonWhitespaceChar(in) == '@' && lastNonWhitespaceChar(in) == ')')
-						return super.read(partType, null, in, type);
+						return validateParsed(schema, super.read(partType, null, in, type));
 					ss = StringUtils.splita(in, ',');
 				}
 
@@ -369,6 +369,49 @@ public class OpenApiParserSession extends UonParserSession {
 		}
 
 		return super.read(partType, schema, in, type);
+	}
+
+	/**
+	 * Applies the item and property schemas to a value parsed through the UON syntax, so that the same per-element
+	 * checks run as for the delimiter-separated formats.
+	 */
+	private <T> T validateParsed(HttpPartSchema schema, T o) throws SchemaValidationException {
+		if (o == null)
+			return o;
+		if (o.getClass().isArray()) {
+			var items = schema.getItems();
+			if (nn(items))
+				for (var i = 0; i < Array.getLength(o); i++)
+					validateParsedItem(items, Array.get(o, i));
+		} else if (o instanceof Collection<?> c) {
+			var items = schema.getItems();
+			if (nn(items))
+				c.forEach(x -> validateParsedItem(items, x));
+		} else if (o instanceof Map<?,?> m) {
+			m.forEach((k, v) -> {
+				var ps = schema.getProperty(String.valueOf(k));
+				if (nn(ps))
+					validateParsedItem(ps, v);
+			});
+		} else {
+			var type = getClassMeta(o.getClass());
+			if (type.isBean()) {
+				var bm = toBeanMap(o);
+				bm.forEach((k, v) -> {
+					var ps = schema.getProperty(k);
+					if (nn(ps))
+						validateParsedItem(ps, v);
+				});
+			}
+		}
+		return o;
+	}
+
+	private void validateParsedItem(HttpPartSchema schema, Object v) throws SchemaValidationException {
+		if (v == null || v instanceof CharSequence || v instanceof Number || v instanceof Boolean || v instanceof Character)
+			schema.validateInput(v == null ? null : v.toString());
+		else
+			validateParsed(schema, v);
 	}
 
 	private <T> T toType(Object in, ClassMeta<T> type) throws ParseException {

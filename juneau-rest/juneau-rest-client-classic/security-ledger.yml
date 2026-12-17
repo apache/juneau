@@ -1,0 +1,555 @@
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License.  You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# reviewed-safe is an internal scan marker used to schedule review work.
+# It is not a security guarantee.
+schema: 1
+rubric-current: 3
+rules-version: 1
+files:
+  src/main/java/org/apache/juneau/rest/client/classic/BasicHttpEntityRequestBase.java:
+    blob: 6e493fb6812bf36e67de9945503ed9e4709c4ccb
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTTP request wrapper for entity-enclosing methods storing method and RestRequest reference.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/classic/BasicHttpRequestBase.java:
+    blob: f89f22f77f9cdb5d057a87a2c0b7981e811df910
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "simple wrapper extending HttpRequestBase; no input processing or risky operations"
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/classic/BasicHttpRequestRetryHandler.java:
+    blob: 49097759b23f1e3e3db68491704dc377d0a878fa
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Extends StandardHttpRequestRetryHandler with bounded retry interval using Thread.sleep()"
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/classic/BasicRestCallHandler.java:
+    blob: 88d7e8c846bf1807f18bedfac110d051feaefe64
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Simple delegation handler for HTTP calls with no security concerns.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/classic/BasicRestCallInterceptor.java:
+    blob: a66b6e2215ce4a63dfc07220587c6f097769146c
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: abstract base class with no-op default method implementations
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/classic/ClassicRedirectCredentialGuard.java:
+    blob: 9b1bc5e5846669443adcfba29d7d69370c70896a
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Credential guard strips headers on origin mismatch; fails closed on unparseable origins."
+    depends-on:
+      juneau-rest/juneau-rest-client:src/main/java/org/apache/juneau/rest/client/JavaHttpTransportProvider.java: 91a96e73c01aa6ad2c73118ff37ddada7c2e1bd0
+  src/main/java/org/apache/juneau/rest/client/classic/HttpClientBuilderSettings.java:
+    blob: 89166495886e65122fcb820999cd678a39354a0e
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Reflective access to HttpClientBuilder fields with bounded set and proper error handling.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/classic/PolicyAwareRedirectStrategy.java:
+    blob: db58dde4fcebe079016fd508a3a5e4e71ff2ff93
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Redirect strategy guard prevents auto-follow of SSRF-guarded requests; delegates otherwise."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/classic/PolicyPinningDnsResolver.java:
+    blob: e8df40a072eac6ea34dc1a063684fb217b3885fd
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: sonnet
+    note: DNS resolver that returns the single address chosen by the shared URL policy.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/classic/RecordStreamBody.java:
+    blob: cbc5c5e2063fc1189e55928e70b5974de80eb7dc
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Wrapper for passing consumer callbacks to serializer; stores callback and writer type."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/classic/ResponseContent.java:
+    blob: 99640613089b6f8f5c5d01e7ef5947609c93c500
+    tier: 1
+    tier-source: rules
+    status: needs-review
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: ""
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/BaseHttpPartParserSession.java: e40791903665c8ebb1b1da5ced343d55582fbef4
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/HttpPartParserSession.java: 989221346154250acd5ffa05b8e121f847777dfc
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/SimplePartParserSession.java: b6c97dc485317c580bec7b174453a71e9a9a6938
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/oapi/OpenApiParserSession.java: 28a3533ef347bd831cfbfbc97b030785588556aa
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/InputStreamParserSession.java: 617642a5eb387fad157cd0c9c1a256d715dac404
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/ParserSession.java: b440bcec662b1b77568132845fafb8beeebc0ca1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/ReaderParser.java: 3cf5c9e2dc29951578e02c9ca511677bb2515f14
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/ReaderParserSession.java: ea26c63e6e9420746ee17c9d48df924352a5067d
+  src/main/java/org/apache/juneau/rest/client/classic/ResponseHeader.java:
+    blob: 3feda86fa702108180788e3a6160584e550bee67
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Wrapper for HTTP response header with parsing and type conversion; delegates to parser."
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/BaseHttpPartParserSession.java: e40791903665c8ebb1b1da5ced343d55582fbef4
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/HttpPartParserSession.java: 989221346154250acd5ffa05b8e121f847777dfc
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/SimplePartParserSession.java: b6c97dc485317c580bec7b174453a71e9a9a6938
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/oapi/OpenApiParserSession.java: 28a3533ef347bd831cfbfbc97b030785588556aa
+  src/main/java/org/apache/juneau/rest/client/classic/ResponseStatusLine.java:
+    blob: 9346651139edb0a3d79cde8d20322fd7e94e53de
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: simple wrapper around StatusLine delegating to inner implementation
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/classic/RestCallException.java:
+    blob: 270c11f010a0d61a2850339b1b0e120035645aea
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Exception wraps HTTP response code and remote exception; sanitizes control chars in message."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/classic/RestCallHandler.java:
+    blob: 27716e6841c392adf730258a07d67260f47b31fb
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: interface definition for HTTP request handling with no implementation
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/classic/RestCallInterceptor.java:
+    blob: 688c2aff588c934ed80e9e56b01e05aa2f3a6dee
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: interface definition for HTTP call lifecycle interceptor callbacks
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/classic/RestClient.java:
+    blob: 8f9b7ffd11ac8e74083b7710ce745544b0b8ffde
+    tier: 1
+    tier-source: rules
+    status: needs-review
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: ""
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/bson/BsonParserSession.java: ea9ebc0c886105486ae15052363d7074bc696d7f
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/cbor/CborParserSession.java: 5a3e9dee1e35fb17ef7c57250587bc1c49b70e9f
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/hjson/HjsonParserSession.java: acab6c99bb7873d9aac3762425329e873da312e2
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/hocon/HoconParserSession.java: efb516e7fa468b635431a5f3c351d8f29974b89d
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlDocSerializerSession.java: df3382ca8bb8ae2980790c11504d61383686a01b
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlParserSession.java: 8d570291a033f79b96298fd2ddb9b583a4e8330f
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlSchemaDocSerializerSession.java: f13ebddbc690c6f3389106589865303df9f33b30
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlSchemaSerializerSession.java: 78933938934991e37e6f3b01d62b04d8c285ff15
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlSerializerSession.java: 4329f3aafee7c2e99715bd5cbf3e23786a7e6d68
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlStrippedDocSerializerSession.java: 5e93a0c74f8f09641e8228544c0dc4a6433ebad8
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlTag.java: f7c1b2db187f4a60a5294a08824c1f01f9d791b8
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/BaseHttpPartParserSession.java: e40791903665c8ebb1b1da5ced343d55582fbef4
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/HttpPartParserSession.java: 989221346154250acd5ffa05b8e121f847777dfc
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/SimplePartParserSession.java: b6c97dc485317c580bec7b174453a71e9a9a6938
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ini/IniParserSession.java: 6734c6049e37cc936816bb686da6c2be07c27647
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json/JsonParserSession.java: 35438fdc29f732c178d50a342fde1cc7abbcda0a
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json5/Json5ParserSession.java: 4ce65dd559533f6cb26ecc190e2496cfc4084d6d
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json5l/Json5lParserSession.java: 59cea06cde12c181f9d260bf579ae397355431e2
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/jsonl/JsonlParserSession.java: b0988ffe5891d05ea6ecda50d7e6661abba2ca3d
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/markdown/MarkdownDocParserSession.java: 0bbacf9aefff73bb0da180a491a36924370252e0
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/markdown/MarkdownParserSession.java: 363e1531fb511f8e389fb58f92a936e9ccdf85d6
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/msgpack/MsgPackParserSession.java: fb8118dccace3326548925325fe02355814ac693
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/oapi/OpenApiParserSession.java: 28a3533ef347bd831cfbfbc97b030785588556aa
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parquet/ParquetParserSession.java: 689a2794343df3ddd3239fa47dc3f1fe82029fc6
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/InputStreamParserSession.java: 617642a5eb387fad157cd0c9c1a256d715dac404
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/ParserSession.java: b440bcec662b1b77568132845fafb8beeebc0ca1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/ReaderParser.java: 3cf5c9e2dc29951578e02c9ca511677bb2515f14
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/ReaderParserSession.java: ea26c63e6e9420746ee17c9d48df924352a5067d
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/plaintext/PlainTextParserSession.java: 13f24d2c7d569bc1475f17d274e4ca5a80351df6
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/prototext/PrototextParserSession.java: 6536db2f52fc2434016df57e67143b316891373b
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/toml/TomlParserSession.java: 83c6401c7ef9fa0f1493e293055705c7244d7e89
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/uon/UonParserSession.java: 32e956c0747401ad0ec903312978844441ab3c13
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/urlencoding/UrlEncodingParserSession.java: 5dbe64bebb5017f95565c807b683a5cc70b0690d
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlConfig.java: 4ddabd72a42a9969d741c190a0613609a44b1c25
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlEventAllocator.java: 7ed203cba0fae4f35941fabb8911e27d806e6050
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlParser.java: e4ffd068f47e017f1e857762423d1c8995ffbc1c
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlParserSession.java: c6e1c5f8c7861509b518b552ffb8687cb766d306
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlReader.java: afb9640703ee8f57eb627f596fc4c0a22d11a873
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlReporter.java: e75501a3b9a8e15e5c092ab210b94d908ac767bb
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlResolver.java: 19ba3ae5782790eb4a733364f7c736f0e073379c
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlUtils.java: 7923d15b043cf1c76d17d949a004390d3b06d766
+      src/main/java/org/apache/juneau/rest/client/classic/SsrfGuardConnectionManager.java: b53ac8c7d271a2d338c5793e5783473a94b42abd
+  src/main/java/org/apache/juneau/rest/client/classic/RestOperation.java:
+    blob: 6484b0234874c3e7e06c0de857bbe3b2d26b3e8e
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "data bean aggregating HTTP method, URL, and body for request operations"
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/classic/RestRequest.java:
+    blob: 3324e2f2902ef1ad9e67f8a16325c9447c55415b
+    tier: 1
+    tier-source: rules
+    status: needs-review
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: ""
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/bson/BsonParserSession.java: ea9ebc0c886105486ae15052363d7074bc696d7f
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlDocSerializerSession.java: df3382ca8bb8ae2980790c11504d61383686a01b
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlParserSession.java: 8d570291a033f79b96298fd2ddb9b583a4e8330f
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlSchemaDocSerializerSession.java: f13ebddbc690c6f3389106589865303df9f33b30
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlSchemaSerializerSession.java: 78933938934991e37e6f3b01d62b04d8c285ff15
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlSerializerSession.java: 4329f3aafee7c2e99715bd5cbf3e23786a7e6d68
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlStrippedDocSerializerSession.java: 5e93a0c74f8f09641e8228544c0dc4a6433ebad8
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlTag.java: f7c1b2db187f4a60a5294a08824c1f01f9d791b8
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/BaseHttpPartParserSession.java: e40791903665c8ebb1b1da5ced343d55582fbef4
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/HttpPartParserSession.java: 989221346154250acd5ffa05b8e121f847777dfc
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/SimplePartParserSession.java: b6c97dc485317c580bec7b174453a71e9a9a6938
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json/JsonParserSession.java: 35438fdc29f732c178d50a342fde1cc7abbcda0a
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json5/Json5ParserSession.java: 4ce65dd559533f6cb26ecc190e2496cfc4084d6d
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/msgpack/MsgPackParserSession.java: fb8118dccace3326548925325fe02355814ac693
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/oapi/OpenApiParserSession.java: 28a3533ef347bd831cfbfbc97b030785588556aa
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/InputStreamParserSession.java: 617642a5eb387fad157cd0c9c1a256d715dac404
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/ParserSession.java: b440bcec662b1b77568132845fafb8beeebc0ca1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/ReaderParser.java: 3cf5c9e2dc29951578e02c9ca511677bb2515f14
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/ReaderParserSession.java: ea26c63e6e9420746ee17c9d48df924352a5067d
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/plaintext/PlainTextParserSession.java: 13f24d2c7d569bc1475f17d274e4ca5a80351df6
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/uon/UonParserSession.java: 32e956c0747401ad0ec903312978844441ab3c13
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/urlencoding/UrlEncodingParserSession.java: 5dbe64bebb5017f95565c807b683a5cc70b0690d
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlConfig.java: 4ddabd72a42a9969d741c190a0613609a44b1c25
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlEventAllocator.java: 7ed203cba0fae4f35941fabb8911e27d806e6050
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlParser.java: e4ffd068f47e017f1e857762423d1c8995ffbc1c
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlParserSession.java: c6e1c5f8c7861509b518b552ffb8687cb766d306
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlReader.java: afb9640703ee8f57eb627f596fc4c0a22d11a873
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlReporter.java: e75501a3b9a8e15e5c092ab210b94d908ac767bb
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlResolver.java: 19ba3ae5782790eb4a733364f7c736f0e073379c
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlUtils.java: 7923d15b043cf1c76d17d949a004390d3b06d766
+  src/main/java/org/apache/juneau/rest/client/classic/RestRequestCreated.java:
+    blob: 1908dcfa0372daeddaeb26c3949804ff773cdc98
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: marker interface identifying HttpRequest objects created by RestRequest
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/classic/RestResponse.java:
+    blob: bda5354c35bf0277b648348a61ddce16be0b05e6
+    tier: 1
+    tier-source: rules
+    status: needs-review
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: ""
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/BaseHttpPartParserSession.java: e40791903665c8ebb1b1da5ced343d55582fbef4
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/HttpPartParserSession.java: 989221346154250acd5ffa05b8e121f847777dfc
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/SimplePartParserSession.java: b6c97dc485317c580bec7b174453a71e9a9a6938
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/InputStreamParserSession.java: 617642a5eb387fad157cd0c9c1a256d715dac404
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/ParserSession.java: b440bcec662b1b77568132845fafb8beeebc0ca1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/ReaderParser.java: 3cf5c9e2dc29951578e02c9ca511677bb2515f14
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/ReaderParserSession.java: ea26c63e6e9420746ee17c9d48df924352a5067d
+  src/main/java/org/apache/juneau/rest/client/classic/SsrfGuardConnectionManager.java:
+    blob: b53ac8c7d271a2d338c5793e5783473a94b42abd
+    tier: 3
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 3
+    reviewer: opus
+    note: "Routes guarded leases to a separate address-pinned pool, refuses proxy routes for them, and rechecks the pool on connect and execute."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/classic/SsrfGuardMarker.java:
+    blob: b62367b932bd0c8a24078f7fd6305c9176e659e6
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Marker class managing SSRF guard state across HTTP requests and context.
+    depends-on:
+      src/main/java/org/apache/juneau/rest/client/classic/SsrfGuardConnectionManager.java: b53ac8c7d271a2d338c5793e5783473a94b42abd
+  src/main/java/org/apache/juneau/rest/client/classic/assertion/FluentResponseBodyAssertion.java:
+    blob: e2ac7d42b1e78f2a18a30322e204b1e6fc6685c1
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Fluent test assertion helper for response body validation and type conversion.
+    depends-on:
+      src/main/java/org/apache/juneau/rest/client/classic/SsrfGuardConnectionManager.java: b53ac8c7d271a2d338c5793e5783473a94b42abd
+  src/main/java/org/apache/juneau/rest/client/classic/assertion/FluentResponseHeaderAssertion.java:
+    blob: f0c845cda7db14392e5a4b42f65162308c5bba8f
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Fluent test assertion helper for HTTP response header validation and type conversion.
+    depends-on:
+      src/main/java/org/apache/juneau/rest/client/classic/SsrfGuardConnectionManager.java: b53ac8c7d271a2d338c5793e5783473a94b42abd
+  src/main/java/org/apache/juneau/rest/client/classic/assertion/FluentResponseStatusLineAssertion.java:
+    blob: 647795f55991b7f74568f43b6fa3a7b78c0d8a50
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Fluent test assertion helper extracting HTTP status code, protocol, and reason phrase."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/classic/remote/RemoteMeta.java:
+    blob: d0eedb8e77fd1d48bdf66dc34bc9eaea79ff3fc7
+    tier: 1
+    tier-source: rules
+    status: needs-review
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: ""
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/svl/ExprEvaluator.java: 53e31b43b797bfd42d0689812cadc1c30ca961c1
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/svl/ExprSegment.java: 5c5cb90636e2e4c10d64070adb18cc7f03564a03
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/svl/VarTemplateCompiler.java: 55983fa94eb16201d321f57c9d0d156df5c1df65
+  src/main/java/org/apache/juneau/rest/client/classic/remote/RemoteMetadataException.java:
+    blob: 391a8a0807ad3293d93ab077cf671a91f5ea46d4
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Exception class for invalid remote proxy definitions with safe class and method name reporting.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/rest/client/classic/remote/RemoteOperationArg.java:
+    blob: 4bcc15fde7e82031080b331d2cab3357ea9a5549
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Metadata for annotated REST proxy method parameters with safe type instantiation.
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/BaseHttpPartParserSession.java: e40791903665c8ebb1b1da5ced343d55582fbef4
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/HttpPartParserSession.java: 989221346154250acd5ffa05b8e121f847777dfc
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/SimplePartParserSession.java: b6c97dc485317c580bec7b174453a71e9a9a6938
+  src/main/java/org/apache/juneau/rest/client/classic/remote/RemoteOperationBeanArg.java:
+    blob: 10c940a90b4c5c2461e975ae426a7b10d5b02298
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: metadata holder for request bean parameters in remote operation methods
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/client/classic/remote/RemoteOperationMeta.java:
+    blob: d2483d7dda6dcd2af693b6b2106b570f3ade065d
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: REST operation metadata extraction with allowed HTTP method validation and path encoding.
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/svl/ExprEvaluator.java: 53e31b43b797bfd42d0689812cadc1c30ca961c1
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/svl/ExprSegment.java: 5c5cb90636e2e4c10d64070adb18cc7f03564a03
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/svl/VarTemplateCompiler.java: 55983fa94eb16201d321f57c9d0d156df5c1df65
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/rest/client/classic/remote/RemoteOperationReturn.java:
+    blob: 4798514ac8853d4caf584918a41392c2f5b83c2f
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Return type metadata extraction for remote proxy methods with Future and CompletableFuture support.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/rest/client/classic/remote/RemoteProxyUtils.java:
+    blob: 389a62cc3dd52af9065da905ae7d60a1c86884f4
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: SSRF validation and URL handling utilities delegating to RemoteUrlPolicy for scheme and host checks.
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/svl/ExprEvaluator.java: 53e31b43b797bfd42d0689812cadc1c30ca961c1
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/svl/ExprSegment.java: 5c5cb90636e2e4c10d64070adb18cc7f03564a03
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/svl/VarTemplateCompiler.java: 55983fa94eb16201d321f57c9d0d156df5c1df65
+  src/main/java/org/apache/juneau/rest/client/classic/remote/RemoteUrlPolicyState.java:
+    blob: f071efd0bc3b791980f3f92bee84c1d7cec220e8
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Thread-local SSRF guard state management with nesting support via reference counting.
+    depends-on: {}

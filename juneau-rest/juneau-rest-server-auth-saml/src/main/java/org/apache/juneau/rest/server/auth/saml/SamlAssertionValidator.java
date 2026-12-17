@@ -794,24 +794,30 @@ public class SamlAssertionValidator {
 				.wwwAuthenticate("SAML error=\"signature_invalid\"");
 		}
 
-		Credential credential = resolveSigningCredential();
-		try {
-			SignatureValidator.validate(signature, credential);
-		} catch (SignatureException e) {
-			throw new AuthenticationException(e, "SAML signature verification failed")
-				.wwwAuthenticate("SAML error=\"signature_invalid\"");
+		// Metadata may publish more than one signing certificate (e.g. during key rollover): accept the
+		// signature if any currently-valid certificate verifies it.
+		SignatureException last = null;
+		for (var credential : resolveSigningCredentials()) {
+			try {
+				SignatureValidator.validate(signature, credential);
+				return;
+			} catch (SignatureException e) {
+				last = e;
+			}
 		}
+		throw new AuthenticationException(last, "SAML signature verification failed")
+			.wwwAuthenticate("SAML error=\"signature_invalid\"");
 	}
 
-	private Credential resolveSigningCredential() throws AuthenticationException {
+	private List<Credential> resolveSigningCredentials() throws AuthenticationException {
 		if (signingCredential != null)
-			return signingCredential;
+			return List.of(signingCredential);
 		var idp = resolveIdpDescriptor();
-		var credential = extractSigningCredential(idp);
-		if (credential == null)
+		var credentials = extractSigningCredentials(idp);
+		if (credentials.isEmpty())
 			throw new AuthenticationException("No signing X.509 certificate in metadata for issuer: " + expectedIssuer)
 				.wwwAuthenticate("SAML error=\"metadata_invalid\"");
-		return credential;
+		return credentials;
 	}
 
 	private IDPSSODescriptor resolveIdpDescriptor() throws AuthenticationException {
@@ -835,39 +841,26 @@ public class SamlAssertionValidator {
 		}
 	}
 
-	private Credential extractSigningCredential(IDPSSODescriptor idp) {
+	private List<Credential> extractSigningCredentials(IDPSSODescriptor idp) {
+		var result = new ArrayList<Credential>();
 		for (KeyDescriptor kd : idp.getKeyDescriptors()) {
-			var credential = credentialFromKeyDescriptor(kd);
-			if (credential != null)
-				return credential;
-		}
-		return null;
-	}
-
-	private Credential credentialFromKeyDescriptor(KeyDescriptor kd) {
-		if (!isSigningKey(kd))
-			return null;
-		var keyInfo = kd.getKeyInfo();
-		if (keyInfo == null)
-			return null;
-		for (var x509 : keyInfo.getX509Datas()) {
-			var credential = credentialFromX509Data(x509);
-			if (credential != null)
-				return credential;
-		}
-		return null;
-	}
-
-	private Credential credentialFromX509Data(X509Data x509) {
-		for (var cert : x509.getX509Certificates()) {
-			var base64 = cert.getValue();
-			if (base64 == null)
+			if (!isSigningKey(kd))
 				continue;
-			var credential = parseX509Credential(base64);
-			if (credential != null)
-				return credential;
+			var keyInfo = kd.getKeyInfo();
+			if (keyInfo == null)
+				continue;
+			for (var x509 : keyInfo.getX509Datas()) {
+				for (var cert : x509.getX509Certificates()) {
+					var base64 = cert.getValue();
+					if (base64 == null)
+						continue;
+					var credential = parseX509Credential(base64);
+					if (credential != null)
+						result.add(credential);
+				}
+			}
 		}
-		return null;
+		return result;
 	}
 
 	private static boolean isSigningKey(KeyDescriptor kd) {

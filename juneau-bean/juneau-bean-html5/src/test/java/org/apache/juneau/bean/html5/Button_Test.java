@@ -120,4 +120,10 @@ class Button_Test extends TestBase {
 		assertString("<button type='a'>b1<strong>b2</strong></button>", x2);
 
 	}
+
+	@Test void a04_formactionSchemes() {
+		assertString("<button formaction='https://example.com/a'></button>", button().formaction("https://example.com/a"));
+		assertString("<button formaction='a/b'></button>", button().formaction("a/b"));
+		assertString("<button></button>", button().formaction("custom:abc"));
+	}
 }

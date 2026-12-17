@@ -1,0 +1,181 @@
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License.  You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# reviewed-safe is an internal scan marker used to schedule review work.
+# It is not a security guarantee.
+schema: 1
+rubric-current: 3
+rules-version: 1
+files:
+  src/main/java/org/apache/juneau/terminal/region/FileTerminalSource.java:
+    blob: cb84d92a2f871047aef7966c8b8a9763069831de
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: NIO file channel with file-key replacement detection and bounds-checked reads.
+    depends-on: {}
+  src/main/java/org/apache/juneau/terminal/region/MemoryTerminalSource.java:
+    blob: 490e2e44ce9ac269f24a6c08f731910ff40824a0
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Fixed-capacity ring buffer with bounds validation in write; synchronized reads."
+    depends-on: {}
+  src/main/java/org/apache/juneau/terminal/region/TerminalAccess.java:
+    blob: 43d05e46844efc17c913180335e1b9c3e3c20dd5
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Functional interface with application-provided access control implementation.
+    depends-on: {}
+  src/main/java/org/apache/juneau/terminal/region/TerminalCaller.java:
+    blob: 07c1357b0c9a8c8f097d49e4cfccecc3be974926
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Transport-neutral interface with no implementation or state risk.
+    depends-on: {}
+  src/main/java/org/apache/juneau/terminal/region/TerminalChunk.java:
+    blob: b74b26adafb7d5c49d39e1bdf9b2a66085383735
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Immutable record with canonical validation on all invariants.
+    depends-on: {}
+  src/main/java/org/apache/juneau/terminal/region/TerminalDef.java:
+    blob: 8e353021d163b339b7a8cfa3498f43ec4b7c965d
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Config object with explicit bounds on all numeric options and URL validation.
+    depends-on: {}
+  src/main/java/org/apache/juneau/terminal/region/TerminalEndpoints.java:
+    blob: 58553f0074d82d7bcbc83551e102b2e1f3b86f4e
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Query parameters validated and clamped; headers set safely; static resources served."
+    depends-on:
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+      juneau-rest/juneau-terminal-report:src/main/java/org/apache/juneau/terminal/report/JUnitXmlParser.java: d9f7e3072dee4fa354c9b06f032b2179ababd3ee
+  src/main/java/org/apache/juneau/terminal/region/TerminalMixin.java:
+    blob: 370e5ac87dcef85b27eaacf7d8e55a3beb35f3b4
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Mixin interface delegating to validated static helpers with access control.
+    depends-on:
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+  src/main/java/org/apache/juneau/terminal/region/TerminalNudgePublisher.java:
+    blob: 06e0de38854aa8849c1db04f35e240db98ec6fe7
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Callback interface with no implementation or parameter validation risk.
+    depends-on: {}
+  src/main/java/org/apache/juneau/terminal/region/TerminalProcess.java:
+    blob: 6d1ad12e2832e4e51e7799648441679dc4fdfdda
+    tier: 3
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 3
+    reviewer: opus
+    note: "Launches an allowlisted tool parser with a caller-built token argv through ProcessBuilder in an owner-only generated run directory, with bounded input, prompt-line and tail-scan buffers."
+    depends-on:
+      juneau-rest/juneau-terminal-report:src/main/java/org/apache/juneau/terminal/report/JUnitXmlParser.java: d9f7e3072dee4fa354c9b06f032b2179ababd3ee
+  src/main/java/org/apache/juneau/terminal/region/TerminalPrompts.java:
+    blob: 836ae90dafc19c9d4fc663a5fa684316d6f6da64
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Callback interface for prompt protocol with no implementation risk.
+    depends-on: {}
+  src/main/java/org/apache/juneau/terminal/region/TerminalSink.java:
+    blob: 0682d95ab4215563f12f0cc76e8d32f239bcd85d
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Input sink interface with blocking semantics and acceptsInput guard.
+    depends-on: {}
+  src/main/java/org/apache/juneau/terminal/region/TerminalSource.java:
+    blob: bbc45a21178cc27892ee8cf50ae412bad98d76b5
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Interface with bounded copyTo loop terminating on flags and byte length.
+    depends-on: {}

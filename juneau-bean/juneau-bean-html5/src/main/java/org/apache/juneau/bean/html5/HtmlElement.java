@@ -140,6 +140,46 @@ public abstract class HtmlElement<SELF extends HtmlElement<SELF>> {
 	}
 
 	/**
+	 * Same as {@link #attrUri(String, Object)} but only accepts values that are relative references or that use
+	 * one of the schemes <c>http</c>, <c>https</c>, <c>mailto</c>, <c>tel</c> or <c>ftp</c>.
+	 *
+	 * <p>
+	 * A value with any other scheme is not stored, and any existing attribute with that name is removed.
+	 *
+	 * @param key The attribute name.
+	 * @param val The attribute value. Can be <jk>null</jk>, in which case the attribute is added with a <jk>null</jk> value.
+	 * @return This object.
+	 */
+	protected SELF attrNavUri(String key, Object val) {
+		if (val != null && ! isAllowedNavScheme(val.toString())) {
+			if (attrs != null)
+				attrs.remove(key);
+			return self();
+		}
+		return attrUri(key, val);
+	}
+
+	private static boolean isAllowedNavScheme(String v) {
+		var s = v.strip();
+		var i = 0;
+		while (i < s.length() && (s.charAt(i) <= ' ' || Character.isISOControl(s.charAt(i))))
+			i++;
+		s = s.substring(i);
+		var sb = new StringBuilder();
+		for (var c : s.toCharArray()) {
+			if (c == ':') {
+				var scheme = sb.toString();
+				return ! scheme.isEmpty() && (eqic(scheme, "http") || eqic(scheme, "https") || eqic(scheme, "mailto") || eqic(scheme, "tel") || eqic(scheme, "ftp"));
+			}
+			if (c == '/' || c == '?' || c == '#')
+				return true;
+			if (c > ' ' && ! Character.isISOControl(c))
+				sb.append(c);
+		}
+		return true;
+	}
+
+	/**
 	 * <a class="doclink" href="https://www.w3.org/TR/html5/editing.html#attr-contenteditable">contenteditable</a>
 	 * attribute.
 	 *

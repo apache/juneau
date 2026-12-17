@@ -154,4 +154,18 @@ class PageCapture_Merge_Test extends TestBase {
 		cap.mergeInit(List.of("/js/a.js", "/js/a.js"));
 		assertEquals(List.of("/js/a.js"), cap.initScripts());
 	}
+
+	@Test void a17_mergeCss_rejectsNonSameOriginPath() {
+		var cap = new PageCapture();
+		assertThrows(IllegalArgumentException.class, () -> cap.mergeCss(List.of("//cdn.example.com/a.css")));
+		assertThrows(IllegalArgumentException.class, () -> cap.mergeCss(List.of("https://example.com/a.css")));
+		assertThrows(IllegalArgumentException.class, () -> cap.mergeCss(List.of("/css/../a.css")));
+		assertTrue(cap.cssHrefs().isEmpty());
+	}
+
+	@Test void a18_mergeCss_acceptsContextAndServletUris() {
+		var cap = new PageCapture();
+		cap.mergeCss(List.of("context:/a.css", "servlet:/b.css"));
+		assertEquals(List.of("context:/a.css", "servlet:/b.css"), cap.cssHrefs());
+	}
 }

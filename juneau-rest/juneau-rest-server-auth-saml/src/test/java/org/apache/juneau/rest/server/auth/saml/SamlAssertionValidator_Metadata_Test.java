@@ -113,6 +113,12 @@ class SamlAssertionValidator_Metadata_Test extends TestBase {
 		assertTrue(ex.getMessage().contains("signature verification failed"), ex.getMessage());
 	}
 
+	@Test void a06_secondCertificateVerifies_whenFirstDoesNot() throws Exception {
+		// Two signing certificates are published (key rollover); the assertion is signed with the second one's key.
+		var v = validator(metadata(certElement(SamlTestKeys.OTHER_CERT_BASE64) + certElement(SamlTestKeys.CERT_BASE64)), CLOCK);
+		assertEquals("alice", v.validate(signedResponse()).getName());
+	}
+
 	@Test void b01_file_validMetadata_resolves() throws Exception {
 		var file = tmp.resolve("ok.xml");
 		Files.writeString(file, metadata(certElement(SamlTestKeys.CERT_BASE64)), StandardCharsets.UTF_8);

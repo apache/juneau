@@ -118,10 +118,15 @@ public class SoapXmlSerializer extends XmlSerializer implements SoapXmlMetaProvi
 		 * 	The new value for this property.
 		 * 	<br>The default is <js>"http://www.w3.org/2003/05/soap-envelope"</js>.
 		 * 	<br>Cannot be <jk>null</jk>.
+		 * 	<br>Cannot contain carriage-return or line-feed characters.
 		 * @return This object.
+		 * @throws IllegalArgumentException If the value contains a carriage-return or line-feed character.
 		 */
 		public Builder soapAction(String value) {
-			soapAction = reqnn("value", value);
+			reqnn("value", value);
+			if (value.indexOf('\r') != -1 || value.indexOf('\n') != -1)
+				throw iaex("SOAPAction value must not contain line-break characters.");
+			soapAction = value;
 			return this;
 		}
 

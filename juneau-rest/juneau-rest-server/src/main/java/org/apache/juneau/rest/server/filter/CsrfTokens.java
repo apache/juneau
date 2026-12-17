@@ -53,8 +53,8 @@ import jakarta.servlet.http.*;
  * <p>
  * A presented value must be exactly 128 lower-case hex characters; anything else is refused before the secret is
  * touched.  It is then unmasked and compared with {@link MessageDigest#isEqual(byte[], byte[])} against the
- * expected 32 bytes.  A request with no session is compared against the HMAC of a fixed placeholder id that no
- * container can issue, so "no session" and "wrong token" do the same work and give the same answer.
+ * expected 32 bytes.  A request with no session is compared against freshly generated random bytes, so no presented
+ * value can match it, and "no session" and "wrong token" do the same work and give the same answer.
  *
  * <h2 class='section'>Session ids</h2>
  * <p>
@@ -84,16 +84,6 @@ public abstract sealed class CsrfTokens {
 
 	/** Length of a masked token on the wire: pad and masked token, hex-encoded. */
 	private static final int MASKED_LENGTH = TOKEN_BYTES * 4;
-
-	/**
-	 * The session id that a request with no session is HMAC'd under.
-	 *
-	 * <p>
-	 * It contains a NUL character.  A session id travels as a cookie value or URL parameter, and neither can carry
-	 * a control character, so no container-issued id can ever equal it and no real session's token can match the
-	 * dummy HMAC.
-	 */
-	private static final String NO_SESSION_ID = "no-session\u0000";
 
 	private static final String HMAC = "HmacSHA256";
 
@@ -153,8 +143,8 @@ public abstract sealed class CsrfTokens {
 	 * The expected 32-byte token for this request.
 	 *
 	 * <p>
-	 * Never <jk>null</jk>.  For a per-session strategy with no session, this is the dummy HMAC, which no presented
-	 * value can match.
+	 * Never <jk>null</jk>.  For a per-session strategy with no session, this is fresh random bytes on every call, which
+	 * no presented value can match.
 	 *
 	 * @param req The request.
 	 * @param create Whether a per-session strategy may create a session.  A per-process strategy ignores it and
@@ -258,7 +248,12 @@ public abstract sealed class CsrfTokens {
 		@Override /* CsrfTokens */
 		byte[] expected(HttpServletRequest req, boolean create) {
 			var id = sessionId(req, create);
-			return hmac(id == null ? NO_SESSION_ID : id);
+			if (id == null) {
+				var none = new byte[TOKEN_BYTES];
+				RANDOM.nextBytes(none);
+				return none;
+			}
+			return hmac(id);
 		}
 
 		private static String sessionId(HttpServletRequest req, boolean create) {

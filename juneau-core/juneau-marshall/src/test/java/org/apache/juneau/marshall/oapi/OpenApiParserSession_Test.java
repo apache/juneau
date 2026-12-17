@@ -132,6 +132,14 @@ class OpenApiParserSession_Test extends TestBase {
 		assertArrayEquals(new String[] {"a", "b"}, r);
 	}
 
+	@Test
+	void c07_arrayUonWrappedInputAppliesItemEnum() throws Exception {
+		var ps = tArray().items(tString().enum_("a", "b")).build();
+		var r = (String[]) p(ps, "@(a,b)", String[].class);
+		assertArrayEquals(new String[] {"a", "b"}, r);
+		assertThrows(SchemaValidationException.class, () -> p(ps, "@(a,z)", String[].class));
+	}
+
 	// ============================================================
 	// d01-d05: OBJECT branch -- non-default collection formats, bean/map error paths, newInstance fallback
 	// ============================================================

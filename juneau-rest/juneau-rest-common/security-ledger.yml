@@ -1,0 +1,2637 @@
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License.  You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# reviewed-safe is an internal scan marker used to schedule review work.
+# It is not a security guarantee.
+schema: 1
+rubric-current: 3
+rules-version: 1
+files:
+  src/main/java/org/apache/juneau/bean/rfc7807/adapter/ProblemAdapters.java:
+    blob: 1f269c9794fdc9a546e22a2f193b7f3a3a767594
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Adapter mapping exception properties to Problem bean fields.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/BeanQueryRequest.java:
+    blob: c017b2171de8c9468b33ed5513ccb1a693a96229
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: BeanQuery request bean for Query binding.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/CollectionFormatType.java:
+    blob: 129585af83c5fac7030c211b1e1621576b6b4425
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Static format type constants for HTTP parameter collections.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/Contact.java:
+    blob: aa0dc9edc4d6761e323d230858d02df886a36ef6
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Swagger contact annotation for API documentation.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/ContactAnnotation.java:
+    blob: 98d01c76ebce1e6d45c88c38288dcd7a49a19e97
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Contact annotation builder for annotation construction.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/Content.java:
+    blob: 9f686a31b74b72c9dd4b9509db0985a07bb5f6ff
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: REST request body annotation.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/DebugTextSanitizer.java:
+    blob: 3f9657e2224d582e89cc84ff33c3f84683e9e9a7
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Sanitizer escapes control characters for safe logging, with bounded loop and length cap."
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/FormData.java:
+    blob: 161b0ded367f7ce8ed4221d9d1adca97d771782d
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: REST request form-data annotation.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/FormatType.java:
+    blob: 912404f5ef69221d90a73c6f6c7bac62141951f8
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Static format type constants for Swagger types.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/HasFormData.java:
+    blob: 56beb95ef037152978b17241e6c45f6c2249e800
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: REST has-form-data annotation for parameter presence checking.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/HasQuery.java:
+    blob: 03167a2fdbf6fffb286eb90df621de56ae0b252b
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: REST has-query-parameter annotation for parameter presence checking.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/Header.java:
+    blob: 6fef154d05b609d75ef4b6feb6bd0970d071ec42
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: REST request header annotation.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/HttpBodies.java:
+    blob: fc5bf8fc885338c59de420df403d9b6a22a6d1cd
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Static factory methods for HTTP body types.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/HttpBody.java:
+    blob: 90f5cbf5f3e38a896455ecc8fddfab0ccd761b21
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTTP message body interface providing content and metadata.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/HttpHeader.java:
+    blob: 7c2d46548c0c30dc61eb7797c228f444063f9658
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTTP header interface for name-value pairs.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/HttpHeaders.java:
+    blob: a511d6d102f47f27e2b013030d4c813fc987ddf7
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Factory methods for HTTP headers, delegating to type-specific constructors."
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/HttpMethod.java:
+    blob: a770a71f3bbf58ae943a3f99fcb50388c3e75587
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTTP method name constants per RFC 2616.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/HttpPart.java:
+    blob: 752ac0b5a4b5968b7ecc6d2e577b6c0ea9672bf6
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTTP part interface for name-value pairs.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/HttpParts.java:
+    blob: 34ab06d41e5d1b7580575554ee826b1e137e32ba
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Factory methods for HTTP parts with annotation-based name lookups and checked reflection.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/http/HttpProtocolVersion.java:
+    blob: 940baf413f3385fd0f5699aced3c3944286a8936
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Record type for HTTP protocol versions with validated parsing and bounds checks.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/HttpRequestLine.java:
+    blob: 192f4ca5faf983b8effc774b1f4af93c2ed1b5d0
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Interface with method/uri/protocol-version getters, no implementation logic."
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/HttpResource.java:
+    blob: 5cbb5ea405b6283b44693325e2efbd3654411d4e
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Interface extending HttpBody, returns header list."
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/HttpResponses.java:
+    blob: b243f8d291d2615cc200e824cd9dd5dcf3b422d4
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Static factory methods for HTTP response objects, constructs response instances."
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/HttpStatusLine.java:
+    blob: 7a2a7fade879e000eec281ac46dfed35caaaba85
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Interface with status code, reason phrase, protocol version getters."
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/License.java:
+    blob: 567a28b878d517de3746a66f4fd3452f3b46a673
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Swagger license annotation with name and url attributes.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/LicenseAnnotation.java:
+    blob: 9577c7a4cf0ebeb4e86517b3f2ba1ea56c6538df
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Annotation object builder and proxy for License annotation.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/ParameterType.java:
+    blob: 533f61d4373a86d956a85008149809e055e5daf0
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Static strings for Swagger parameter types.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/Part.java:
+    blob: 8ede4070588a1c48bac2e1304bff619b3bf97275
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Annotation for multipart form-data part parameters.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/Path.java:
+    blob: 8c9a590f9929296eeeaa04fe188d3a88f4fe0db0
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Annotation for HTTP path variables and remainder parameters.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/PathRemainder.java:
+    blob: 65c8405da6cb9a41890fe2047fc4f85d7b50066c
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Annotation for path remainder parameter, shortcut for @Path(\"/*\")."
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/Query.java:
+    blob: 6b757dd59958f8c120b39dda7f766027310f2117
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Annotation for URL query parameter annotation.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/RedactedHeaders.java:
+    blob: 07389c62b9ae5cd0b4e473f58bc0551eb765c0ca
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Utility for masking credential-bearing header values using fixed sets of known names.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/RedactedQueryParams.java:
+    blob: abd71097a06cb3dcdcd6c8958687e405a2fd6b9d
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Utility for masking query parameter values in URIs using fixed sets of sensitive param names.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/Request.java:
+    blob: 42537da8215f1775143c77807dd3cc2d9ec5c8d8
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Annotation for request bean interface mapping to HTTP parts.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/RequestIdConstants.java:
+    blob: 6e56bc868e6f9d9295c66f5145fcd332c142c158
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Constants for X-Request-Id correlation-id header.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/Response.java:
+    blob: 3be43bab6d7f3c9d10f3d46eb74b91966fd2c73b
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Annotation for REST response bean interface mapping.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/ResponseAnnotation.java:
+    blob: e4ba223f6798a27c340ea1776c269cf739858e5a
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Annotation object builder for Response annotation.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/http/RestDebugBodyGate.java:
+    blob: 57e2c0bbcef05114fae0e7b4de4e8557434db132
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Environment variable gate for debug body output, defaults false for security."
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/RestDebugBodyScrubber.java:
+    blob: 1a0f67a3dfe0dfb8691b6b3c1a49e0eef65cef8b
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: SPI interface for optional debug body scrubbing with fail-closed semantics.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/StatusCode.java:
+    blob: ce05367f9fbd735df8b2c279079ef870e0f48eb6
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Annotation for HTTP response status code with defaults.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/Tag.java:
+    blob: 713965e508b23a06e1d288bd5a2f09a798401efe
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Annotation for Swagger tag metadata.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/TagAnnotation.java:
+    blob: 9ab7145eb17850ee23ab8b75a1c383e2b4709c46
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Annotation object builder for Tag annotation.
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+  src/main/java/org/apache/juneau/http/UnmodifiableBean.java:
+    blob: a946ee97fd59f837b4be7d02d66b791e19dbf721
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Marker interface for immutable bean snapshots with runtime type unwrapping.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/Url.java:
+    blob: bbbe82f5f8e653380f053ad4ba6640382ed174ed
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Annotation for dynamic URL parameters, scheme restricted to http/https."
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/entity/ByteArrayBody.java:
+    blob: 99f25177c43faaea59f20b21538cb381a9f2db98
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HttpBody wrapper for byte arrays, defensively copies content."
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/entity/FileBody.java:
+    blob: 103d70d745553da4cf1ac5b699f5520402a7c580
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HttpBody that streams file content via Files.copy.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/entity/HttpBodyBean.java:
+    blob: c2b4e4c209bd1597f7b4f119c1cfeaa10eda64a5
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Wrapper to override content type on an HttpBody.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/entity/MultipartBody.java:
+    blob: 3af677629b380b678e5a98bebfb28c2ca0fa6926
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: RFC 7578 multipart/form-data serializer with control-character validation and quoted-string escaping.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/entity/ReaderBody.java:
+    blob: 7b5cbea746ab2138578b483d87b3e947a0c441e1
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HttpBody that streams character content from Reader as UTF-8.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/entity/StreamBody.java:
+    blob: 687fe42236a5e595466c11293a729f037963a8cb
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Non-repeatable HttpBody that streams from InputStream.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/entity/StringBody.java:
+    blob: 7ee646538bd01226f0653ea60675e6b94feb3f7a
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HttpBody backed by UTF-8 string with pre-encoded bytes.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/Accept.java:
+    blob: dc3afc6ad90a1b7ea8f8e0c2ea787849b1fc5edb
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Typed HTTP header factory class delegating to parent constructor.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/AcceptCharset.java:
+    blob: 90fcdf399994b4affb10c700a5d12bbc424a273a
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Typed HTTP header factory class delegating to parent constructor.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/AcceptEncoding.java:
+    blob: 99643ae245051cdd872c814c31b37e5ffd6eeb5f
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Typed HTTP header factory class delegating to parent constructor.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/AcceptLanguage.java:
+    blob: 0031025a7ec31a4556e856293dc01aca4fde6e6d
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Typed HTTP header factory class delegating to parent constructor.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/AcceptRanges.java:
+    blob: c836daf495cc84d397d30ac35fe7f0a979df2672
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTTP Accept-Ranges header class.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/Age.java:
+    blob: d52d6b1334d31d919d1d3324128116e8627b6b34
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Typed HTTP header factory class delegating to parent constructor.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/Allow.java:
+    blob: 351b0135bf3378580ed1aaeacc73b2705923a993
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Typed HTTP header factory class delegating to parent constructor.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/Authorization.java:
+    blob: b1adcc86299325d346564b99c837913c76df5866
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Typed HTTP header factory class delegating to parent constructor.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/CacheControl.java:
+    blob: 21e979c7bff4277d88bed74743f6b8d9db943168
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Typed HTTP header factory class delegating to parent constructor.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/ClientVersion.java:
+    blob: 5139b1f1ed36d19365038c1f73a4adaaddade95f
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTTP Client-Version header class.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/Connection.java:
+    blob: 0ef516c2379aa29942941bad6ba5af42275ad8be
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTTP Connection header class.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/ContentDisposition.java:
+    blob: 0d8afddc4747391dded6c4c952a2a77339baaab3
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Typed HTTP header factory class delegating to parent constructor.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/ContentEncoding.java:
+    blob: ff345a6ee66e6a583fea20bd6dee95cbc0e80f10
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTTP Content-Encoding header class.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/ContentLanguage.java:
+    blob: 4af0c4258e703132980b830a6ebde03ba9e44a66
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Typed HTTP header factory class delegating to parent constructor.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/ContentLength.java:
+    blob: d5e4b2d5b21c72a948a1ab808d5ba886e26cc62b
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Typed HTTP header factory class delegating to parent constructor.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/ContentLocation.java:
+    blob: acbc6008e6863cd96b17e2b04cac11ec8dd56e7d
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Typed HTTP header factory class delegating to parent constructor.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/ContentRange.java:
+    blob: 80f4de36a036ad4e97a380bc1268b26d72d7d45a
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Typed HTTP header factory class delegating to parent constructor.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/ContentSecurityPolicy.java:
+    blob: 299a2a4ccd5d8d6ce08bcdab04b300f643593894
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Typed HTTP header factory class delegating to parent constructor.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/ContentType.java:
+    blob: 222815c1b39c522e83ca26691e4dccb717178386
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Typed HTTP header factory class delegating to parent constructor.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/Date.java:
+    blob: eae916c6af3dabac9ff1e2e6447c10b3ff9b26f5
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Typed HTTP header factory class delegating to parent constructor.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/Debug.java:
+    blob: 1daea5c7701a170de55b72ce19e560aaf75b14b1
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Typed HTTP header factory class delegating to parent constructor.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/ETag.java:
+    blob: 4bccb31ecd0d71400d740bde1442ca0156953449
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Typed HTTP header factory class delegating to parent constructor.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/EntityTag.java:
+    blob: 2ea1f04a3f7e626c76372557f35c6faf6f5b2da9
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Typed HTTP header factory class delegating to parent constructor.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/EntityTags.java:
+    blob: c62a549a603622b6ec5eb84aa5f203898f213514
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Typed HTTP header factory class delegating to parent constructor.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/Expect.java:
+    blob: 549ad12bb4d08a8a5a67a0e2768cd0398899aa3e
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTTP Expect header class.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/Expires.java:
+    blob: e9ed5f7b11513ccf34717a5949d1b7696e7dbd98
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Typed HTTP header factory class delegating to parent constructor.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/Forwarded.java:
+    blob: 633ed5477dca27c108b65c992d40d59873c6651b
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Typed HTTP header factory class delegating to parent constructor.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/From.java:
+    blob: 4128593f40b8e4c37210555ebaa140cbc5e8fbe8
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTTP From header class.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/Host.java:
+    blob: 4571c20abac4ff961abfdc3ea75c087edd159b5c
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTTP Host header class.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/HttpBooleanHeader.java:
+    blob: b3436934b0618b6960db5e639d4784e902b8e3a8
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Typed HTTP header factory class delegating to parent constructor.
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+  src/main/java/org/apache/juneau/http/header/HttpCsvHeader.java:
+    blob: 70f3400ededc00ebea2661c1bacb10b5e804ce1c
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Typed HTTP header factory class delegating to parent constructor.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/HttpDateHeader.java:
+    blob: b366cc955385b6a5f27ada4e7753978a6d66bc80
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Typed HTTP header factory class delegating to parent constructor.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/HttpEntityTagHeader.java:
+    blob: 50265d7f51f6bb57bf95daf70fe9f0d1071d9d9b
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Typed HTTP header factory class delegating to parent constructor.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/HttpEntityTagsHeader.java:
+    blob: 8619e58fb0057002544dfc7aaa80946936b8b875
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Typed HTTP header factory class delegating to parent constructor.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/HttpHeaderBean.java:
+    blob: 03aedf9d902e88c72b0a55ecb17aae46e543fb56
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Typed HTTP header factory class delegating to parent constructor.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/HttpHeaderList.java:
+    blob: 9b9e02d6ac18aeb27b0bd4df1297440cb6f87343
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Typed HTTP header factory class delegating to parent constructor.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/HttpIntegerHeader.java:
+    blob: fff5967e731a0d05e2ca51072a1cc26c71bf3044
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: factory for HTTP integer headers using parseInt helper with error handling
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/HttpLongHeader.java:
+    blob: 1476e8941485ec7be75e4bcfabdb1f9a809a2a1e
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: factory for HTTP long headers using parseLong helper with error handling
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/HttpMediaRangesHeader.java:
+    blob: 25792f38c559de601c1d5d52f368858fd7b49d28
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: factory for HTTP media-ranges headers with cached MediaRanges parsing
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/HttpMediaTypeHeader.java:
+    blob: ecb34e707e12ce560c15f5a634c642381db17f02
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: factory for HTTP media-type headers with cached MediaType parsing
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/HttpStringHeader.java:
+    blob: 8a3af861a9991f3fcdabb91239325e2fd4a92d63
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "factory for opaque string headers, parses fixed pair delimiters"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/HttpStringRangesHeader.java:
+    blob: 2c3e909fd488c48bafa32088fa36fe44ffe8515c
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: wraps StringRanges with cached parsing of Accept-Encoding headers
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/HttpUriHeader.java:
+    blob: e99af086c95624461b53321c866c989290e9ccf4
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "factory for single-URI headers using standard URI.create()"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/IfMatch.java:
+    blob: 474e6aa78593fb37e159a1fdd2ce7a9cc0b9569b
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: concrete factory for If-Match conditional header
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/IfModifiedSince.java:
+    blob: a77ac7066f7a5287b7aa7e1c7dd3474bd1e0ce64
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: concrete factory for If-Modified-Since date header
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/IfNoneMatch.java:
+    blob: 526e64e4298443fa8a321ce20525f55cbdb80ebf
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: concrete factory for If-None-Match conditional header
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/IfRange.java:
+    blob: ef42c0c6b8c92643273a18bd6c2a09e6cbe954f2
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "factory for If-Range header parsing EntityTag or HTTP-date, format checked by prefix"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/IfUnmodifiedSince.java:
+    blob: bb1df2cddf3e9ea75c56417bc60eb132597ba90f
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: concrete factory for If-Unmodified-Since date header
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/LastModified.java:
+    blob: 4ee188909bc686a45201ded51798f0d11198aa3f
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: concrete factory for Last-Modified date header
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/Location.java:
+    blob: ad724f326b40fbddad29494f247044a5cd6c4ff8
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "concrete factory for Location redirect header using URI.create()"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/MaxForwards.java:
+    blob: 30e58e9b6b06440887ef5c3b7df9ddc01d7864aa
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: concrete factory for Max-Forwards integer header
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/NoTrace.java:
+    blob: c30d5256c1b10101916bf520a064bef9462bba42
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: concrete factory for No-Trace boolean header
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/Origin.java:
+    blob: 66a86c1f380d8693292061010f7b4162b8a0002f
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTTP Origin header class for CORS.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/Pragma.java:
+    blob: e9792bcf504313ec9a596a856203ff672abccbc5
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTTP Pragma header class.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/ProxyAuthenticate.java:
+    blob: 6c143946da562e570a754bc96d6db0048b027e59
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: factory and builder for Proxy-Authenticate headers with quoted-string escaping
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/ProxyAuthorization.java:
+    blob: ebedbf9e02bd0f91d2c11c1285adcd73ac1eefc3
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: factory and builder for Proxy-Authorization with Base64 encoding and quoted-string escaping
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/Range.java:
+    blob: db897801bb2b677f75a8828283dc7d1b6d59565b
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: factory and builder for Range header with validated byte positions
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/Referer.java:
+    blob: 92899a6f5d2d6a62f51274f6e32b483f8e2d9397
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: concrete factory for Referer URI header
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/RetryAfter.java:
+    blob: 36f02c929ddbb2beba0a45b0d2733c895fdd748d
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: factory for Retry-After header parsing delta-seconds or HTTP-date
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/Server.java:
+    blob: ff9c18fd0a548adc69460ca8845a8db922e1c581
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTTP Server header class.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/TE.java:
+    blob: f56416172aa6560ec2a6a0468129a21736654b60
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: concrete factory for TE transfer-encoding header
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/Thrown.java:
+    blob: 1144af812de55ef434b0e092940650f427a44c77
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: factory for Thrown header encoding exceptions with URL encoding
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/Trailer.java:
+    blob: d74ab431f8278d78680fbfb11166ccd5eae68533
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTTP Trailer header class.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/TransferEncoding.java:
+    blob: 6e69fe9ed5421871052fedc8ffb33485ba8f61c7
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTTP Transfer-Encoding header class.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/Upgrade.java:
+    blob: f01d9352f70402bc58246f2ac92a984b17960b68
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: concrete factory for Upgrade header with comma-separated protocols
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/UserAgent.java:
+    blob: b1b7842d5355e41047056eb829dfd42a11420367
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: HTTP User-Agent header class.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/Vary.java:
+    blob: 2d5d133347ac99ae603b58f8b7b61fcb4024cb48
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: concrete factory for Vary cache-directive header
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/Via.java:
+    blob: 1a23572117642a18307e7cbf8ab311c60cceb605
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: concrete factory for Via proxy-info header
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/Warning.java:
+    blob: f9765591371b7b69a82fedff6abbe4e0b76c2f0f
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: factory and builder for Warning header with zero-padded code and quoted-string escaping
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/WwwAuthenticate.java:
+    blob: bef94600b8027e4ab7e4af93bf7efcd061a0bc90
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: factory and builder for WWW-Authenticate headers with quoted-string escaping
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/part/HttpBooleanPart.java:
+    blob: 9c993adcb9ff801378b7b1e4f265af7ad802e97f
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: factory for HTTP boolean parts parsing true/false
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/part/HttpCsvArrayPart.java:
+    blob: 32ff449afd5f846bc326c8988f93fd26fa84b0d4
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: factory for HTTP CSV array parts with comma-separated parsing
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/part/HttpDatePart.java:
+    blob: 55e119b7e70ef2d5949ea4f546b1c7946fb00bf2
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: factory for HTTP date parts parsing ISO-8601
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/part/HttpIntegerPart.java:
+    blob: 0e663e4be6558df8d8f2f979371cd5c6a83990b5
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: factory for HTTP integer parts parsing decimal integers
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/part/HttpLongPart.java:
+    blob: 39b5bbecd6421c508777772a7f8eaffa4c3f30c2
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: factory for HTTP long parts parsing 64-bit integers
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/part/HttpPartBean.java:
+    blob: 77d3530e79b5b4548ed6a53ec8514224ed95715b
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: base implementation for HTTP query/form/path parts as name-value pairs
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/part/HttpPartList.java:
+    blob: 1e8abf5cccb96cfd06a2c5a576990129d06febfe
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: mutable list of HTTP parts with case-sensitive/insensitive name matching
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/part/HttpStringPart.java:
+    blob: b96c1d430073dfb2629e8cf7de474c739026f2ca
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "factory for HTTP string parts parsing name=value pairs"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/part/HttpUriPart.java:
+    blob: cb89e0184b4fcb4227bf2c9b4ea7c9d3ea0ecd28
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: factory for HTTP URI parts parsing RFC 3986
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/part/PartList.java:
+    blob: 7a4161d3c5ac7a74d37a942bf5686e3a1bb29e23
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: immutable part list with URL-encoded form submission and proper percent-encoding
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/remote/Multipart.java:
+    blob: a88ea51d31fe1e2a16062c116a1e2967b49b176e
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Annotation for multipart form-data request bodies.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/remote/Remote.java:
+    blob: 2ed43862371b883f514e2400cf34aca93770c4a3
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: metadata annotation for REST proxy interface with default headers and query params
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/remote/RemoteDelete.java:
+    blob: 174c8c203bc0879ba6b38ebc9e8a7ea32f6281a3
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: metadata annotation for REST proxy DELETE method with http/https scheme validation on baseUrl override
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/remote/RemoteGet.java:
+    blob: b16ef9dedde22d3e99fdc197eb07a2416c8b8cc0
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: metadata annotation for REST proxy GET method with http/https scheme validation on baseUrl override
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/remote/RemoteOp.java:
+    blob: 6f8dccaac21e40c52d141bebaa569df4b21568b3
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: metadata annotation for REST proxy operations base class with http/https scheme validation
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/remote/RemotePatch.java:
+    blob: 8b48bab18ac966cd991d09e5fdcbead14573af6d
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: metadata annotation for REST proxy PATCH method with http/https scheme validation on baseUrl override
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/remote/RemotePost.java:
+    blob: 858e0a823066283ea8af7048e55bb811091669d6
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: metadata annotation for REST proxy POST method with http/https scheme validation on baseUrl override
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/remote/RemotePut.java:
+    blob: 440e5734c46369a3c227c21331fe7e90d3815b92
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: metadata annotation for REST proxy PUT method with http/https scheme validation on baseUrl override
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/remote/RemoteReturn.java:
+    blob: 0baee83aa1ac81f7369533c86d302baeaec362f2
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Enum for remote proxy return type options.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/remote/RemoteUrlPolicy.java:
+    blob: 19c7b3d0078a3d8070cc879b4c03930cff8c69c9
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: policy class for outbound URL hardening with comprehensive deny-list validation of private/reserved addresses
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/remote/RemoteUtils.java:
+    blob: 216a13b2d3de4a2719a2ca07e3343e5ee2538c2b
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: utility class with filter predicate for RemoteOp annotation groups
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/remote/RrpcInterfaceMeta.java:
+    blob: a9b81347e055dc2a26d01b398bcfd77d35404fc3
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Metadata holder for Remote interface, caches and validates annotated interfaces."
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/svl/ExprEvaluator.java: 53e31b43b797bfd42d0689812cadc1c30ca961c1
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/svl/ExprSegment.java: 5c5cb90636e2e4c10d64070adb18cc7f03564a03
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/svl/VarTemplateCompiler.java: 55983fa94eb16201d321f57c9d0d156df5c1df65
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/BaseHttpPartParserSession.java: e40791903665c8ebb1b1da5ced343d55582fbef4
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/HttpPartParserSession.java: 989221346154250acd5ffa05b8e121f847777dfc
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/SimplePartParserSession.java: b6c97dc485317c580bec7b174453a71e9a9a6938
+  src/main/java/org/apache/juneau/http/remote/RrpcInterfaceMethodMeta.java:
+    blob: 569faebc182222a201559d115f30d56d990dc66e
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Method metadata holder with validation and defensive array copying.
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/BaseHttpPartParserSession.java: e40791903665c8ebb1b1da5ced343d55582fbef4
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/HttpPartParserSession.java: 989221346154250acd5ffa05b8e121f847777dfc
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/SimplePartParserSession.java: b6c97dc485317c580bec7b174453a71e9a9a6938
+  src/main/java/org/apache/juneau/http/request/HttpRequestLineBean.java:
+    blob: a1bf916e82a280e01978ba752c724ef9baacab5c
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Immutable HTTP request line bean with final fields.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/resource/HttpResourceBean.java:
+    blob: aad58243a2f9ea9abd9db0091608663827f907e7
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Immutable HTTP resource with headers, defensive copy of list."
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/Accepted.java:
+    blob: e78ec0ee7c5d8d0fd6f6ba0719e536b3997f399f
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "HTTP 202 response bean with constructors and unmodifiable wrapper; no implementation logic"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/AlreadyReported.java:
+    blob: 2ffbc868648044cb54205034ab8ff2d21d6deb53
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "HTTP response bean with constructors and unmodifiable wrapper; no implementation logic"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/BadGateway.java:
+    blob: f91710808feddbbeaeeaa166f71b35e888cebc16
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "HTTP 502 exception extending BasicHttpException, immutable variant."
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/BadRequest.java:
+    blob: 1b339d778b323bda3708279fb3c22379d0609010
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "HTTP response exception with constructors and unmodifiable wrapper; no implementation logic"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/BasicHttpException.java:
+    blob: f62f5275a44b0783c5ad81c752f029fbb058ddfd
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: HTTP response exception base class
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/BasicHttpResponse.java:
+    blob: d3082dcfdc0ecba3beb38595d68b2e6fffb35067
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: HTTP response bean base class
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/Conflict.java:
+    blob: 16d9041632ff7daeb92a36bba10de19a6aee25d5
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: HTTP 409 response status class with standard exception constructors.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/Continue.java:
+    blob: fd8c3d6f608a99243ce88f0e5bf89211ad35a400
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: HTTP 100 response status class with standard response constructors.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/Created.java:
+    blob: 70535d6a507a9bba96f05c2ecc97bee4a35ec8f3
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: HTTP 201 response status class with standard response constructors.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/EarlyHints.java:
+    blob: 62b8754f37e50c82035affc28e050b1dde6e2179
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: HTTP 103 response status class with standard response constructors.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/ExpectationFailed.java:
+    blob: 60f50924d1a3e964cf5a4c407dbe7c0346bb1e95
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: HTTP 417 response status class with standard exception constructors.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/FailedDependency.java:
+    blob: 3b5995b1997e1b4f1a71c810ba8dcfc206fcf6a6
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: HTTP 424 response status class with standard exception constructors.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/Forbidden.java:
+    blob: c311b01e71358dbe82c61b0f47e782f2481cb37f
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: HTTP 403 response status class with standard exception constructors.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/Found.java:
+    blob: 7af1cb1309a4fef65946d2532a93dc8235ce0e05
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: HTTP 302 response status class with standard response constructors.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/GatewayTimeout.java:
+    blob: 7b062cf236849340c37ebe1c1bfd08044a32fb68
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: HTTP 504 response status class with standard exception constructors.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/Gone.java:
+    blob: c1714c7bf73235b8914bb92d84ecba11134b23c5
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: HTTP 410 response status class with standard exception constructors.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/HttpResponseMessage.java:
+    blob: fa27c9f78701b59056b3896a458a246ace493a29
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: HttpResponseMessage interface with default header methods.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/HttpStatusLineBean.java:
+    blob: afd02648a4788c7dd23e373694cfe605511ef81c
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Immutable HTTP status line bean with final fields.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/HttpVersionNotSupported.java:
+    blob: 966e55df3b0830754564c24b78c5bd15fd7051cb
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: HTTP response exception with fixed status code and formatted message delegation.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/IMUsed.java:
+    blob: 031767f3cd6bd50482557d208dfc88402f0c84a4
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "HTTP 226 response with fixed status code, optional body delegation to parent."
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/InsufficientStorage.java:
+    blob: 6a0b39001ec74d424cf1c1501ef72ae32d9ae26e
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: HTTP 507 exception with fixed status code and formatted message delegation.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/InternalServerError.java:
+    blob: c8ae5475eb67ca54255fa7bc36bcc8bfe068f56f
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: HTTP 500 exception with fixed status code and formatted message delegation.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/LengthRequired.java:
+    blob: a908cf1979b4237b5014a74c105a90885b733f32
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: HTTP 411 exception with fixed status code and formatted message delegation.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/Locked.java:
+    blob: b4ca179123d4d52c71ba488ffaf2a078f79b1a32
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: HTTP 423 exception with fixed status code and formatted message delegation.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/LoopDetected.java:
+    blob: 2499f490cb478e2c927b98b94e01a29bbb8a8ced
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: HTTP 508 exception with fixed status code and formatted message delegation.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/MethodNotAllowed.java:
+    blob: c292ca4828f27b30615f91a6ecd6a62e673de77a
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: HTTP 405 exception with fixed status code and formatted message delegation.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/MisdirectedRequest.java:
+    blob: e6b22a8b82f6c882949483ce12568a622fb0fc97
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: HTTP 421 exception with fixed status code and formatted message delegation.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/MovedPermanently.java:
+    blob: b5e4089e81787c46bfbf37ec03e5a7a9848edad5
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "HTTP 301 response with fixed status code, optional body delegation to parent."
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/MultiStatus.java:
+    blob: 8dc61f195a7ae74869fc9aee18f6097004c4aaa7
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: HTTP 207 Multi-Status response bean with constructors and unmodifiable wrapper.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/MultipleChoices.java:
+    blob: 7c7bce0b9d43986c9d4140e1e6f5d79b17ea41ae
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: HTTP 300 Multiple Choices response bean with constructors and unmodifiable wrapper.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/NetworkAuthenticationRequired.java:
+    blob: 33deb767f4b61ede87b247d78ec5c35452e76f60
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: HTTP 511 Network Authentication Required exception with format message constructors and unmodifiable wrapper.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/NoContent.java:
+    blob: a881c90d0385c8ec124c1238cd793a962ada3567
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: HTTP 204 No Content response bean with constructors and unmodifiable wrapper.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/NonAuthoritativeInformation.java:
+    blob: 575c0e6ac291163c89aaa7b324a82ae615826cec
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: HTTP 203 Non-Authoritative Information response bean with constructors and unmodifiable wrapper.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/NotAcceptable.java:
+    blob: 150943d4874e0ebffe74f27d3adaa76e6c7651df
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: HTTP 406 Not Acceptable exception with format message constructors and unmodifiable wrapper.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/NotExtended.java:
+    blob: 70d50eadf984c5840bb1bfaf3c4e167bf24927c7
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: HTTP 510 Not Extended exception with format message constructors and unmodifiable wrapper.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/NotFound.java:
+    blob: 6b9cda302d9601c3512320dd048ada93a4b53be3
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: HTTP 404 exception extending BasicHttpException.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/NotImplemented.java:
+    blob: 56ba494d7c783ac8d41de165974d0ef348bc1fed
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: HTTP 501 Not Implemented exception with format message constructors and unmodifiable wrapper.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/NotModified.java:
+    blob: ee9c3e15ea38f6a514777072265abd46bf3004c8
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: HTTP 304 Not Modified response bean with constructors and unmodifiable wrapper.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/Ok.java:
+    blob: 93a916f8356dc0563e6aed13f30d0033b88c75b2
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: HTTP 200 response extending BasicHttpResponse.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/PartialContent.java:
+    blob: 697196455743fb95193c274a75e4f1e87a69ab6e
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "HTTP 206 response bean with static status constants, no external data handling."
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/PayloadTooLarge.java:
+    blob: d5ccd7bba8d55f3064a3b5d704b94193af651225
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: HTTP 413 exception with controlled String.format-style messaging.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/PermanentRedirect.java:
+    blob: 84f47a3e4e1a8a07fdf96b34a6d1e75cd4009ce7
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "HTTP 308 response bean with static status constants, no external data handling."
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/PreconditionFailed.java:
+    blob: f9527b7b52ebcf67568f235630a3ccc66d59245d
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: HTTP 412 exception with controlled String.format-style messaging.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/PreconditionRequired.java:
+    blob: 935937e5a56698933168584459370a40789f89cc
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: HTTP 428 exception with controlled String.format-style messaging.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/Processing.java:
+    blob: 17543e4eec99b334f24df76c08aa517c8d2d18ee
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "HTTP 102 response bean with static status constants, no external data handling."
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/RangeNotSatisfiable.java:
+    blob: dc395ec37755e2e81aad1dc2d491a6ee3a1f7f65
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: HTTP 416 exception with controlled String.format-style messaging.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/RequestHeaderFieldsTooLarge.java:
+    blob: 5bc88e6a5872eb29ff0d469503f089af103fc436
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: HTTP 431 exception with controlled String.format-style messaging.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/ResetContent.java:
+    blob: c0d52e1de5f6cfe9cade9805f71dbacfed5f790f
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "HTTP 205 response bean with static status constants, no external data handling."
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/SeeOther.java:
+    blob: 3fe303839c3428c66a5e0ddc47cc8b6fc9c3da0c
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "HTTP 303 response bean with static status constants, no external data handling."
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/ServiceUnavailable.java:
+    blob: d4019a39185698e7c2b7fa0040d56e1c55f0b8a5
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: HTTP 503 exception with controlled String.format-style messaging.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/SwitchingProtocols.java:
+    blob: dfe3c551714b9820349d88fd2046102f7754c829
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "HTTP 101 response bean with static status constants, no external data handling."
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/TemporaryRedirect.java:
+    blob: 98c9285fc246f2810f67fedbd60c1b91e87a0431
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "HTTP 307 response bean with static status constants, no external data handling."
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/TooManyRequests.java:
+    blob: 2aea66ff735e35725df420d24ac8e34daa210d57
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: HTTP 429 exception with controlled String.format-style messaging.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/Unauthorized.java:
+    blob: aeb9ce0f435ae309542bf047594de34638dafc07
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: HTTP 401 exception with controlled String.format-style messaging.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/UnavailableForLegalReasons.java:
+    blob: 75ba3bf9e870ba73759e87346453a16398c9d5b2
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: HTTP 451 exception with controlled String.format-style messaging.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/UnprocessableEntity.java:
+    blob: c0cf881b0e22d6bd84e5e03f540b5351fcd40aaf
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: HTTP 422 exception with controlled String.format-style messaging.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/UnsupportedMediaType.java:
+    blob: 97ac0fe6a501cba753f84f0428fcd80a9fd93615
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: HTTP 415 exception with controlled String.format-style messaging.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/UpgradeRequired.java:
+    blob: 83a2f93696b7214988a1e01b43663a37ede390d7
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: HTTP 426 exception with controlled String.format-style messaging.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/UriTooLong.java:
+    blob: f8a4083cb0ef945f06934a957c2ed8aac23ca19d
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: HTTP 414 exception with controlled String.format-style messaging.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/UseProxy.java:
+    blob: 0c2b1043db55b5f5be631f0dbf514342c435c5c3
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "HTTP 305 response bean with static status constants, no external data handling."
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/VariantAlsoNegotiates.java:
+    blob: a4402fb2db471cd30745845b57fb36ae5d99b149
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: HTTP 506 exception with controlled String.format-style messaging.
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/tracing/TraceContextCarrier.java:
+    blob: ce1b36675694c3a91b2c5c777d4825b48cce6703
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: W3C trace context carrier interface for OpenTelemetry.
+    depends-on: {}
+  src/main/java/org/apache/juneau/httppart/bean/MethodInfoUtils.java:
+    blob: 72b4ce590445d6c34406c24880a4a0932ce6106a
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Annotation validation utility methods on method signatures.
+    depends-on: {}
+  src/main/java/org/apache/juneau/httppart/bean/RequestBeanMeta.java:
+    blob: 3d1daa326bec5e8d28bedba21fcb76df6d96cd4d
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Metadata builder for Request annotations, processes reflection only."
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/BaseHttpPartParserSession.java: e40791903665c8ebb1b1da5ced343d55582fbef4
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/HttpPartParserSession.java: 989221346154250acd5ffa05b8e121f847777dfc
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/SimplePartParserSession.java: b6c97dc485317c580bec7b174453a71e9a9a6938
+  src/main/java/org/apache/juneau/httppart/bean/RequestBeanPropertyMeta.java:
+    blob: 92b4079b238db3a19e228473d34fa630985e1884
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Metadata for Request bean properties, reflection-based processing."
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/BaseHttpPartParserSession.java: e40791903665c8ebb1b1da5ced343d55582fbef4
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/HttpPartParserSession.java: 989221346154250acd5ffa05b8e121f847777dfc
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/SimplePartParserSession.java: b6c97dc485317c580bec7b174453a71e9a9a6938
+  src/main/java/org/apache/juneau/httppart/bean/ResponseBeanMeta.java:
+    blob: 8ab00e4989afb81f85103e0aa655656fe30bd320
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Metadata builder for Response annotations, reflection-based processing."
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/BaseHttpPartParserSession.java: e40791903665c8ebb1b1da5ced343d55582fbef4
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/HttpPartParserSession.java: 989221346154250acd5ffa05b8e121f847777dfc
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/SimplePartParserSession.java: b6c97dc485317c580bec7b174453a71e9a9a6938
+  src/main/java/org/apache/juneau/httppart/bean/ResponseBeanPropertyMeta.java:
+    blob: d1935e5cbf6f42a2c78d2e8e044a462b3bd2a84c
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Metadata for Response bean properties, reflection-based processing."
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/BaseHttpPartParserSession.java: e40791903665c8ebb1b1da5ced343d55582fbef4
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/HttpPartParserSession.java: 989221346154250acd5ffa05b8e121f847777dfc
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/SimplePartParserSession.java: b6c97dc485317c580bec7b174453a71e9a9a6938
+  src/main/java/org/apache/juneau/rest/RestSharedConstants.java:
+    blob: 77301de586afb8478b1f4fad8934206fa45ba050
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Shared constants for wire names and strings across REST modules.
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/common/utils/HttpUtils.java:
+    blob: 7201ab31975da2c2bae04f59d235f896f6420dd7
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: Utility for inferring HTTP methods and paths from Java method names.
+    depends-on: {}

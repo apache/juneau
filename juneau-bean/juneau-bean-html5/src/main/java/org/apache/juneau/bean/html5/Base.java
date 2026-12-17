@@ -91,7 +91,7 @@ public class Base extends HtmlElementVoid<Base> {
 	 * @return This object.
 	 */
 	public Base href(Object value) {
-		attrUri("href", value);
+		attrNavUri("href", value);
 		return this;
 	}
 

@@ -1,0 +1,154 @@
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License.  You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# reviewed-safe is an internal scan marker used to schedule review work.
+# It is not a security guarantee.
+schema: 1
+rubric-current: 3
+rules-version: 1
+files:
+  src/main/java/org/apache/juneau/rest/auth/oauth/flow/Flows.java:
+    blob: 45e0c37a88a236411f59b58edac3f9afabe7875a
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Applies timeout before caller hook; validates error responses; prevents redirect on token requests."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/auth/oauth/flow/JwksResourceRetriever.java:
+    blob: 329a70f6cb6a5d7826d1c8dc860db184947e13f9
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Restricts URL scheme to HTTPS or loopback; disables redirects; caps response body."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/auth/oauth/flow/OAuthAuthorizationCodeFlow.java:
+    blob: b9d8a35fa577bd124b0934874a946b207fde8ff4
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Validates endpoints with secure-or-loopback; enforces PKCE S256; delegates token exchange to Flows."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/auth/oauth/flow/OAuthClientCredentialsFlow.java:
+    blob: bdb1dceaa63d17e74d26bdb4017a970f1f8af36f
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Validates token endpoint with secure-or-loopback; delegates token acquisition to Flows."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/auth/oauth/flow/OAuthFlowException.java:
+    blob: 8e70e924b5208a286420a35cd2183c4623ebe259
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Exception carries optional OAuth error code per RFC 6749; detail message does not expose internal state."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/auth/oauth/flow/OAuthHttpPolicy.java:
+    blob: 95cbc6e4ee7a2b8d83b79df059b2d41b5e75e3e2
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Restricts URL scheme, disables redirects, validates resolved host addresses, checks connection peer address."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/auth/oauth/flow/OAuthRefreshTokenFlow.java:
+    blob: 87b974442bfbb506f476b6e7db6966d42a1c9978
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Validates token endpoint with secure-or-loopback; delegates token refresh to Flows."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/auth/oauth/flow/OAuthToken.java:
+    blob: 816513c0dc9783f97e24f553706b8d7e0b35280c
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Data record redacts tokens in toString; validates non-negative skew in expiry check; enforces immutable scope."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/auth/oauth/oidc/OidcDiscoveryClient.java:
+    blob: d573f397aca9afc655c31c7784d8c6ac4f7dc055
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Validates issuer with secure-or-loopback; performs issuer identity check via Nimbus; disables redirects."
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+  src/main/java/org/apache/juneau/rest/auth/oauth/oidc/OidcDiscoveryException.java:
+    blob: 3c83fd3955b5512df7cf78bb661ff0ed5d54c878
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Checked exception for discovery failures; carries message and cause without exposing internal state."
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/auth/oauth/oidc/OidcMetadata.java:
+    blob: ab1a0157331ad151fa62d4dea2146b1198c5ce10
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Data record defensively copies collections; validates required fields; checks extra RFC 9207 boolean safely."
+    depends-on: {}

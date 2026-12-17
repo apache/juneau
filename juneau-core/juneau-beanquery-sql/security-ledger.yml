@@ -1,0 +1,147 @@
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License.  You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# reviewed-safe is an internal scan marker used to schedule review work.
+# It is not a security guarantee.
+schema: 1
+rubric-current: 3
+rules-version: 1
+files:
+  src/main/java/org/apache/juneau/beanquery/sql/ColumnResolver.java:
+    blob: cca88ee282521c3bdbe257f65fb365ec2ae5d0df
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Simple interface mapping validated column names to SQL references; no untrusted input."
+    depends-on: {}
+  src/main/java/org/apache/juneau/beanquery/sql/SearchSqlRenderer.java:
+    blob: c033d9cf7a3d04dcdd98284301c786fbaf5dc189
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Interface for custom operator renderers; values already parsed and type-checked; returns parameterized SqlFragment."
+    depends-on: {}
+  src/main/java/org/apache/juneau/beanquery/sql/SqlBeanQueryContext.java:
+    blob: fbe1f3eb159d3d42462b5a9113207b50de7109dc
+    tier: 3
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 3
+    reviewer: opus
+    note: "Renders SQL with dialect-quoted identifiers and bound values, parenthesizes guards, and applies a default timeout to regex statements."
+    depends-on:
+      src/main/java/org/apache/juneau/beanquery/sql/SqlBeanQuerySession.java: 8e8011c907e81978da3da3c1bc11c24416749b1d
+      src/main/java/org/apache/juneau/beanquery/sql/SqlRowMapper.java: 75c44eef915bbec627496b5d3c483f37f9e5ee47
+      src/main/java/org/apache/juneau/beanquery/sql/SqlRowMappers.java: a12adaed5ef734ecf0b087bd57da24356b214496
+  src/main/java/org/apache/juneau/beanquery/sql/SqlBeanQuerySession.java:
+    blob: 8e8011c907e81978da3da3c1bc11c24416749b1d
+    tier: 2
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 2
+    reviewer: opus
+    note: "Runs prepared statements with bound values, closes cursors on every path, and reports failures by table name only."
+    depends-on:
+      src/main/java/org/apache/juneau/beanquery/sql/SqlBeanQueryContext.java: fbe1f3eb159d3d42462b5a9113207b50de7109dc
+  src/main/java/org/apache/juneau/beanquery/sql/SqlDialect.java:
+    blob: 070a44d90dbb72efa722ebfb9fcd9d9eaf646838
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Dialect strategy interface; renderBare receives already-typed values; identifiers quoted; limit/offset inlined as literals."
+    depends-on: {}
+  src/main/java/org/apache/juneau/beanquery/sql/SqlFragment.java:
+    blob: 94a2dc05b01fd06274af4c80598cc557bba5f8a8
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Parameterized SQL fragment holding SQL text and bind values; immutable, enforces non-null constraints."
+    depends-on: {}
+  src/main/java/org/apache/juneau/beanquery/sql/SqlRowMapper.java:
+    blob: 75c44eef915bbec627496b5d3c483f37f9e5ee47
+    tier: 2
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 2
+    reviewer: opus
+    note: Row mapper interface with factory methods that delegate planning to the package helper.
+    depends-on:
+      src/main/java/org/apache/juneau/beanquery/sql/SqlRowMappers.java: a12adaed5ef734ecf0b087bd57da24356b214496
+  src/main/java/org/apache/juneau/beanquery/sql/SqlRowMappers.java:
+    blob: a12adaed5ef734ecf0b087bd57da24356b214496
+    tier: 2
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 2
+    reviewer: opus
+    note: Maps result rows to maps or planned beans using target types fixed at plan time and enum lookup by constant name.
+    depends-on:
+      src/main/java/org/apache/juneau/beanquery/sql/SqlRowMapper.java: 75c44eef915bbec627496b5d3c483f37f9e5ee47
+  src/main/java/org/apache/juneau/beanquery/sql/SqlSearchCompiler.java:
+    blob: 7387fc110fbcc84805333b924462f3b0262ef6b0
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 1
+    reviewer: haiku
+    note: "Filter tree compiler that delegates to dialect-specific renderers; all values from resolved, type-checked filters."
+    depends-on: {}
+  src/main/java/org/apache/juneau/beanquery/sql/SqlStatement.java:
+    blob: 686a30825cfc6005e132a5dabca62c1048ff6ab8
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-17"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Rendered SQL statement with binds and column names; immutable, holds regex detection flag for timeout."
+    depends-on: {}

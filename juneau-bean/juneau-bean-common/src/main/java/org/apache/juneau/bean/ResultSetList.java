@@ -17,7 +17,6 @@
 package org.apache.juneau.bean;
 
 import static org.apache.juneau.commons.utils.IoUtils.*;
-import static org.apache.juneau.commons.utils.ThrowableUtils.*;
 
 import java.sql.*;
 import java.util.*;
@@ -52,11 +51,11 @@ public class ResultSetList extends LinkedList<Map<String,Object>> {
 			return switch (dataType) {
 				case Types.BLOB -> {
 					var b = rs.getBlob(col);
-					yield "blob[" + b.length() + "]";
+					yield b == null ? null : "blob[" + b.length() + "]";
 				}
 				case Types.CLOB -> {
 					var c = rs.getClob(col);
-					yield "clob[" + c.length() + "]";
+					yield c == null ? null : "clob[" + c.length() + "]";
 				}
 				case Types.LONGVARBINARY -> "longvarbinary[" + count(rs.getBinaryStream(col)) + "]";
 				case Types.LONGVARCHAR -> "longvarchar[" + count(rs.getAsciiStream(col)) + "]";
@@ -65,7 +64,7 @@ public class ResultSetList extends LinkedList<Map<String,Object>> {
 				default -> rs.getObject(col);
 			};
 		} catch (Exception e) {
-			return localizedMessage(e);
+			return null;  // Per-cell read failures yield no value rather than driver error text.
 		}
 	}
 
@@ -96,7 +95,7 @@ public class ResultSetList extends LinkedList<Map<String,Object>> {
 				colTypes[i] = rsmd.getColumnType(i + 1);
 			}
 
-			while (--pos > 0 && rs.next()) { /* Skip to the specified position. */ }
+			while (pos-- > 0 && rs.next()) { /* Skip the rows before the specified zero-indexed position. */ }
 
 			// Get the rows.
 			while (limit-- > 0 && rs.next()) {
