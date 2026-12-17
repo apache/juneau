@@ -181,7 +181,13 @@ public class RdfParserSession extends ReaderParserSession {
 			return true;
 		if (i >= n || s.charAt(i) != '[')
 			return false;
-		i++;
+		return hasExternalDeclaration(s, i + 1);
+	}
+
+	// Scans a sequence of markup declarations (an internal subset, or the replacement text of a parameter entity).
+	private static boolean hasExternalDeclaration(String s, int start) {
+		var n = s.length();
+		var i = start;
 		while (i < n) {
 			i = skipXmlWs(s, i);
 			if (i >= n || s.charAt(i) == ']')
@@ -192,11 +198,18 @@ public class RdfParserSession extends ReaderParserSession {
 				i = indexAfter(s, "?>", i + 2);
 			} else if (s.startsWith("<!ENTITY", i)) {
 				var j = skipXmlWs(s, i + 8);
-				if (j < n && s.charAt(j) == '%')
+				var parameter = j < n && s.charAt(j) == '%';
+				if (parameter)
 					j = skipXmlWs(s, j + 1);
 				j = skipXmlWs(s, skipXmlName(s, j));
 				if (isExternalId(s, j))
 					return true;
+				// The replacement text of a parameter entity is itself parsed as declarations when the entity is referenced.
+				if (parameter && j < n && (s.charAt(j) == '"' || s.charAt(j) == '\'')) {
+					var end = s.indexOf(s.charAt(j), j + 1);
+					if (end > 0 && hasExternalDeclaration(decodeCharRefs(s.substring(j + 1, end)), 0))
+						return true;
+				}
 				i = indexAfterDecl(s, j);
 			} else if (s.charAt(i) == '<') {
 				i = indexAfterDecl(s, i + 1);
@@ -205,6 +218,38 @@ public class RdfParserSession extends ReaderParserSession {
 			}
 		}
 		return false;
+	}
+
+	// Expands numeric character references, which are resolved when an entity value is declared.
+	private static String decodeCharRefs(String s) {
+		if (s.indexOf("&#") < 0)
+			return s;
+		var sb = new StringBuilder();
+		var n = s.length();
+		var i = 0;
+		while (i < n) {
+			var semi = s.startsWith("&#", i) ? s.indexOf(';', i) : -1;
+			if (semi > 0) {
+				var hex = s.startsWith("&#x", i);
+				var cp = parseCodePoint(s.substring(i + (hex ? 3 : 2), semi), hex ? 16 : 10);
+				if (cp >= 0) {
+					sb.appendCodePoint(cp);
+					i = semi + 1;
+					continue;
+				}
+			}
+			sb.append(s.charAt(i++));
+		}
+		return sb.toString();
+	}
+
+	private static int parseCodePoint(String digits, int radix) {
+		try {
+			var cp = Integer.parseInt(digits, radix);
+			return Character.isValidCodePoint(cp) ? cp : -1;
+		} catch (@SuppressWarnings("unused") NumberFormatException e) {
+			return -1;
+		}
 	}
 
 	private static boolean isExternalId(String s, int i) {

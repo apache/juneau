@@ -74,6 +74,6 @@ class ParquetParser_MalformedInput_Test {
 				// expected for malformed input
 			}
 		}
-		assertTrue(parsed >= 0 && parsed <= 400);
+		assertEquals(237, parsed);
 	}
 }

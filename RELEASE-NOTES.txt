@@ -37,6 +37,7 @@ Release Notes - Juneau - Version 10.0.0 - 2026-11-17
     * TOML parser keeps dotted keys in inline tables and does not split quoted dotted table-header parts.
     * XML parser uses local attribute names and escapes text when it reconstructs nested markup.
     * RDF parsers detect repeated nodes in RDF lists and report them as parse errors; the stream parser checks the XML prolog for external declarations; the map reader skips the root marker property correctly.
+    * RDF/XML prolog check also looks inside parameter entity replacement text, including numeric character references, for external declarations; the text and stream parsers share the same check.
     * SAML validator builders no longer carry derived defaults between build() calls; algorithm Javadoc now states that SHA-1 entries are rejected.
 
 ** New Features - CBOR (Concise Binary Object Representation) Support
