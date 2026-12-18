@@ -40,13 +40,13 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: simple bean data carrier for tool call requests
+    reviewer: sonnet
+    note: Plain request bean with a name and argument map.
     depends-on:
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: 3af33e664f2573d145205bb838fae406eb5d7f5d
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: d5ca36b2be13a24392d5c5c97470ac5a1c53eb24
   src/main/java/org/apache/juneau/bean/mcp/v20250618/CallToolResult.java:
     blob: 51c5bbf6ec9b94d778433876119f8e0277e33d51
     tier: 1
@@ -54,13 +54,13 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: simple bean data carrier for tool call results
+    reviewer: sonnet
+    note: Tool call result bean with getters and setters.
     depends-on:
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: 3af33e664f2573d145205bb838fae406eb5d7f5d
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: d5ca36b2be13a24392d5c5c97470ac5a1c53eb24
   src/main/java/org/apache/juneau/bean/mcp/v20250618/ClientCapabilities.java:
     blob: f9a97704b746a890e28eedb42edf471c5df07bd5
     tier: 1
@@ -68,13 +68,13 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: simple bean data carrier for client capabilities
+    reviewer: sonnet
+    note: Plain capabilities bean with optional maps
     depends-on:
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: 3af33e664f2573d145205bb838fae406eb5d7f5d
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: d5ca36b2be13a24392d5c5c97470ac5a1c53eb24
   src/main/java/org/apache/juneau/bean/mcp/v20250618/CompleteRequest.java:
     blob: cef303851e678abf1b138e66d772d6b6a4d78bb1
     tier: 0
@@ -110,13 +110,13 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: simple bean data carrier for completion values
+    reviewer: sonnet
+    note: Plain data bean with defensive unmodifiable list getter
     depends-on:
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: 3af33e664f2573d145205bb838fae406eb5d7f5d
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: d5ca36b2be13a24392d5c5c97470ac5a1c53eb24
   src/main/java/org/apache/juneau/bean/mcp/v20250618/CompletionArgument.java:
     blob: bd53384913c3d0c7f50e91957b2ecf9996fc2a01
     tier: 0
@@ -152,13 +152,13 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: simple bean data carrier for completion context
+    reviewer: sonnet
+    note: "CompletionContext: plain library class with accessors and helpers in module juneau-bean-mcp-v20250618"
     depends-on:
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: 3af33e664f2573d145205bb838fae406eb5d7f5d
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: d5ca36b2be13a24392d5c5c97470ac5a1c53eb24
   src/main/java/org/apache/juneau/bean/mcp/v20250618/CompletionReference.java:
     blob: 01db19159256f4b6d021fbf33bf36b3373776e2b
     tier: 0
@@ -208,13 +208,13 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: simple bean data carrier for get prompt requests
+    reviewer: sonnet
+    note: "GetPromptRequest: plain library class with accessors and helpers in module juneau-bean-mcp-v20250618"
     depends-on:
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: 3af33e664f2573d145205bb838fae406eb5d7f5d
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: d5ca36b2be13a24392d5c5c97470ac5a1c53eb24
   src/main/java/org/apache/juneau/bean/mcp/v20250618/GetPromptResult.java:
     blob: 69d3f313cc43c48e9bd1bacb94f94dd7339b002c
     tier: 1
@@ -222,13 +222,13 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: simple bean data carrier for get prompt results
+    reviewer: sonnet
+    note: Plain result bean holding a message list.
     depends-on:
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: 3af33e664f2573d145205bb838fae406eb5d7f5d
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: d5ca36b2be13a24392d5c5c97470ac5a1c53eb24
   src/main/java/org/apache/juneau/bean/mcp/v20250618/ImageContent.java:
     blob: 3fdae3154449c4eca580bfe68cbb66b42208b37a
     tier: 0
@@ -292,13 +292,13 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: simple bean data carrier for JSON schema subset
+    reviewer: sonnet
+    note: Schema description bean with getters and setters.
     depends-on:
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: 3af33e664f2573d145205bb838fae406eb5d7f5d
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: d5ca36b2be13a24392d5c5c97470ac5a1c53eb24
   src/main/java/org/apache/juneau/bean/mcp/v20250618/ListPromptsResult.java:
     blob: 4a529f41c8d0b05f33b26fa8430521853de94f06
     tier: 1
@@ -306,13 +306,13 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: simple bean data carrier for list prompts results
+    reviewer: sonnet
+    note: Plain result bean holding a list and a cursor string
     depends-on:
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: 3af33e664f2573d145205bb838fae406eb5d7f5d
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: d5ca36b2be13a24392d5c5c97470ac5a1c53eb24
   src/main/java/org/apache/juneau/bean/mcp/v20250618/ListResourceTemplatesResult.java:
     blob: ae20ff0f303e5b7fade9fae1b3a33f7cacaa7e76
     tier: 1
@@ -320,13 +320,13 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: simple bean data carrier for list resource templates results
+    reviewer: sonnet
+    note: Plain data bean holding a list and cursor string
     depends-on:
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: 3af33e664f2573d145205bb838fae406eb5d7f5d
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: d5ca36b2be13a24392d5c5c97470ac5a1c53eb24
   src/main/java/org/apache/juneau/bean/mcp/v20250618/ListResourcesResult.java:
     blob: 2146bffddc529fdb9768f7eec11cef3b6ccd2318
     tier: 1
@@ -334,13 +334,13 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: simple bean data carrier for list resources results
+    reviewer: sonnet
+    note: "ListResourcesResult: plain library class with accessors and helpers in module juneau-bean-mcp-v20250618"
     depends-on:
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: 3af33e664f2573d145205bb838fae406eb5d7f5d
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: d5ca36b2be13a24392d5c5c97470ac5a1c53eb24
   src/main/java/org/apache/juneau/bean/mcp/v20250618/ListToolsResult.java:
     blob: 0e6d326ee366afd25371f0b350c289fb520fb969
     tier: 1
@@ -348,13 +348,13 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: simple bean data carrier for list tools results
+    reviewer: sonnet
+    note: "ListToolsResult: plain library class with accessors and helpers in module juneau-bean-mcp-v20250618"
     depends-on:
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: 3af33e664f2573d145205bb838fae406eb5d7f5d
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: d5ca36b2be13a24392d5c5c97470ac5a1c53eb24
   src/main/java/org/apache/juneau/bean/mcp/v20250618/LoggingCapability.java:
     blob: be0a9f9d6b74a97ffe38c316ee0d690335e3745f
     tier: 0
@@ -400,13 +400,13 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: Data class with getters and setters for prompt descriptors.
+    reviewer: sonnet
+    note: Plain bean for a prompt definition with argument list.
     depends-on:
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: 3af33e664f2573d145205bb838fae406eb5d7f5d
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: d5ca36b2be13a24392d5c5c97470ac5a1c53eb24
   src/main/java/org/apache/juneau/bean/mcp/v20250618/PromptArgument.java:
     blob: f801d8e06ea113bc44f7eea45f929dadf584d2d1
     tier: 0
@@ -484,13 +484,13 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: Data class with getters and setters for resource contents.
+    reviewer: sonnet
+    note: Resource read result bean with getters and setters.
     depends-on:
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: 3af33e664f2573d145205bb838fae406eb5d7f5d
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: d5ca36b2be13a24392d5c5c97470ac5a1c53eb24
   src/main/java/org/apache/juneau/bean/mcp/v20250618/Resource.java:
     blob: 8507ff3680154f815490c5be3fc30fb9d31d60ac
     tier: 0
@@ -594,13 +594,13 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: Data class for server capability advertisement with standard getters and setters.
+    reviewer: sonnet
+    note: Plain capabilities bean with optional sub-objects
     depends-on:
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: 3af33e664f2573d145205bb838fae406eb5d7f5d
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: d5ca36b2be13a24392d5c5c97470ac5a1c53eb24
   src/main/java/org/apache/juneau/bean/mcp/v20250618/TextContent.java:
     blob: f5632a21ecd1639e4146260b94691c94379c7a00
     tier: 0

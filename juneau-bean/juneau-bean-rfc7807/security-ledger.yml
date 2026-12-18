@@ -26,13 +26,13 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: RFC 7807 problem details bean with standard and extension properties
+    reviewer: sonnet
+    note: Plain problem-details bean with extra-property map
     depends-on:
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: 3af33e664f2573d145205bb838fae406eb5d7f5d
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: d5ca36b2be13a24392d5c5c97470ac5a1c53eb24
   src/main/java/org/apache/juneau/bean/rfc7807/ProblemException.java:
     blob: 2ec19d845d622d565c541417ba29f5cb1b894ab2
     tier: 1

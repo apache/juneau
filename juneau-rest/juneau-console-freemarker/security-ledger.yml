@@ -38,25 +38,25 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "URL versioning utility checks path starts with / and lacks ?, appends checksum to safe paths."
+    reviewer: sonnet
+    note: "AssetUrlMethodModel: plain library class with accessors and helpers in module juneau-console-freemarker"
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
   src/main/java/org/apache/juneau/console/freemarker/BadgeDirectiveModel.java:
     blob: 9fd809f77b7136d4d3e4c35a595691052a858e5b
     tier: 1
     tier-source: rules
-    status: needs-review
+    status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: ""
+    reviewer: sonnet
+    note: "BadgeDirectiveModel: plain library class with accessors and helpers in module juneau-console-freemarker"
     depends-on:
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json5/Json5ParserSession.java: 4ce65dd559533f6cb26ecc190e2496cfc4084d6d
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json5/Json5ParserSession.java: d7e7423d5f4319d5d64277285b3fd9b0ba303de9
   src/main/java/org/apache/juneau/console/freemarker/Bands.java:
     blob: 62d7f4b5aa4a8587ce8f2ac43cdba80eb703c8fd
     tier: 1
@@ -97,15 +97,15 @@ files:
     blob: dcbd3feb98dc9fbf20abcff233c10c5970467fb9
     tier: 1
     tier-source: rules
-    status: needs-review
+    status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: ""
+    reviewer: sonnet
+    note: "Freemarker card directive; type, id and class values are matched against fixed patterns and unknown attributes are rejected."
     depends-on:
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json5/Json5ParserSession.java: 4ce65dd559533f6cb26ecc190e2496cfc4084d6d
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json5/Json5ParserSession.java: d7e7423d5f4319d5d64277285b3fd9b0ba303de9
   src/main/java/org/apache/juneau/console/freemarker/CardRequirements.java:
     blob: ca32387c9b3bd5c8c3dcabe6ca750a93df152cd2
     tier: 1
@@ -161,12 +161,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "Chart builder validates all paths with same-origin checks; enums for types/legends."
+    reviewer: sonnet
+    note: "Chart definition builder validating kinds, tones, same-origin paths via SafePathTemplate, topic names and field patterns before producing a card spec."
     depends-on:
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json5/Json5ParserSession.java: 4ce65dd559533f6cb26ecc190e2496cfc4084d6d
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json5/Json5ParserSession.java: d7e7423d5f4319d5d64277285b3fd9b0ba303de9
   src/main/java/org/apache/juneau/console/freemarker/ChoiceSection.java:
     blob: c0fe246bed423bd1a3f384bd3cedeaa19212d14c
     tier: 1
@@ -180,20 +180,20 @@ files:
     note: Data class with reserved-name checks and bounds validation for choice section configuration.
     depends-on: {}
   src/main/java/org/apache/juneau/console/freemarker/ConsoleDirectiveModel.java:
-    blob: 19af362d6b0e2e958955733789fb6f603266e209
+    blob: 2fc1259656dbea4e85f311eaf42dc28019c460bd
     tier: 1
     tier-source: rules
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "FreeMarker directive validates theme/scheme against allowed sets, symbol names with regex, and escapes output attributes."
+    reviewer: sonnet
+    note: "Directive validates theme, scheme and symbol attributes against allow-lists and escapes every attribute value it writes"
     depends-on:
-      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/filter/CsrfBoundary.java: 91ab902e6a06957494326ba16a41f262fcdced4c
-      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/filter/CsrfTokens.java: 62f586ccc5c44ac993ee1b022ea6c4e1c1961a1f
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/filter/CsrfTokens.java: e12412f7b869244c90ac619baf5a776cb03455f4
   src/main/java/org/apache/juneau/console/freemarker/ConsoleFreemarkerMixin.java:
     blob: 6f34625d19eb65d85a67048b12b6f204d32384e3
     tier: 1
@@ -201,12 +201,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "FreeMarker mixin configuration class with path traversal protection (..) and classpath prefix checks."
+    reviewer: sonnet
+    note: "Template loader limited to a fixed prefix and rejects parent path segments; dev mode off by default"
     depends-on:
-      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
   src/main/java/org/apache/juneau/console/freemarker/ConsoleSlotDirectiveModel.java:
     blob: 4d8d9ad19bb8e197a23fc95ecb0d52b6769dc3ba
     tier: 1
@@ -298,12 +298,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: Facts directive model parses JSON5 body and merges into page capture.
+    reviewer: sonnet
+    note: "FactsDirectiveModel: plain library class with accessors and helpers in module juneau-console-freemarker"
     depends-on:
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json5/Json5ParserSession.java: 4ce65dd559533f6cb26ecc190e2496cfc4084d6d
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json5/Json5ParserSession.java: d7e7423d5f4319d5d64277285b3fd9b0ba303de9
   src/main/java/org/apache/juneau/console/freemarker/Fn.java:
     blob: 8c222bdb076ca59546478853f52cb3599124d48c
     tier: 1
@@ -443,12 +443,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "PageSpec builder validates same-origin paths for CSS and scripts, checks theme names and reserved attributes."
+    reviewer: sonnet
+    note: "PageSpec: plain library class with accessors and helpers in module juneau-console-freemarker"
     depends-on:
-      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: b978f13011baa7b5536b4dca26b16e5e8b97899d
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
   src/main/java/org/apache/juneau/console/freemarker/PersistSpec.java:
     blob: fbc0f98314664dd6a8f5d8a1346bbe06971e2d4c
     tier: 1
@@ -625,12 +625,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: Toolkit pack registry with dependency graph validation and cycle detection.
+    reviewer: sonnet
+    note: "Registry of toolkit packs with dependency expansion, cycle checks and synchronized access."
     depends-on:
-      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/staticfile/BasicStaticFiles.java: 47b662747c58de8d2a65f6d651440a3fba2e08a0
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/staticfile/StaticFiles.java: bbbe961fe4f030717dbfec3675a9f5c15cddf453
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/staticfile/StaticFilesMixin.java: 4b2fe645dfbb947a6afffd71cc9347f49e6355d4

@@ -26,13 +26,13 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "WebSocket endpoint with origin/session validation, frame size bounds, and async frame pump."
+    reviewer: sonnet
+    note: "BusWebSocketConfigurator: plain library class with accessors and helpers in module juneau-console-bus-websocket"
     depends-on:
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/filter/CsrfBoundary.java: 91ab902e6a06957494326ba16a41f262fcdced4c
-      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/filter/CsrfTokens.java: 62f586ccc5c44ac993ee1b022ea6c4e1c1961a1f
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/filter/CsrfTokens.java: e12412f7b869244c90ac619baf5a776cb03455f4
   src/main/java/org/apache/juneau/console/bus/websocket/BusWebSocketEndpoint.java:
     blob: 017bf3e9929ef43f18024d744e8af7608970531d
     tier: 1
@@ -52,13 +52,13 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: Endpoint registration validates boundary type compatibility and origin rules before container registration.
+    reviewer: sonnet
+    note: "Registers the bus endpoint only when the boundary is loopback or token protected, or an origin list exists; otherwise throws."
     depends-on:
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/filter/CsrfBoundary.java: 91ab902e6a06957494326ba16a41f262fcdced4c
-      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/filter/CsrfTokens.java: 62f586ccc5c44ac993ee1b022ea6c4e1c1961a1f
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/filter/CsrfTokens.java: e12412f7b869244c90ac619baf5a776cb03455f4
   src/main/java/org/apache/juneau/console/bus/websocket/WsFrameSink.java:
     blob: b400e55d5acf85b1c41584e1b7449ebaa25b5ffa
     tier: 1

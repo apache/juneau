@@ -46,6 +46,22 @@ class BasicFileFinder_NameCache_Test {
 		assertTrue(x.nameCacheSize() <= BasicFileFinder.MAX_CACHED_NAMES, "size=" + x.nameCacheSize());
 	}
 
+	@Test void a03_hotNameSurvivesAfterCapIsReached() throws Exception {
+		var count = BasicFileFinder.MAX_CACHED_NAMES + 200;
+		Files.writeString(tmp.resolve("hot.txt"), "hot");
+		for (var i = 0; i < count; i++)
+			Files.writeString(tmp.resolve("f" + i + ".txt"), "v" + i);
+		var x = (BasicFileFinder)FileFinder.create().dir(tmp.toString()).caching(100_000).build();
+		for (var i = 0; i < BasicFileFinder.MAX_CACHED_NAMES; i++)
+			assertTrue(x.getStream("f" + i + ".txt", null).isPresent());
+		for (var i = BasicFileFinder.MAX_CACHED_NAMES; i < count; i++) {
+			assertTrue(x.getStream("f" + i + ".txt", null).isPresent());
+			assertTrue(x.getStream("hot.txt", null).isPresent());
+		}
+		assertTrue(x.nameCacheSize() <= BasicFileFinder.MAX_CACHED_NAMES, "size=" + x.nameCacheSize());
+		assertTrue(x.isNameCachedForTest("hot.txt"));
+	}
+
 	@Test void a02_excludeAppliesToRealNameOfLink() throws Exception {
 		Files.writeString(tmp.resolve("private.txt"), "v");
 		try {

@@ -139,6 +139,9 @@ public class IniParserSession extends ReaderParserSession implements RecordReada
 				if (end < 0)
 					continue;
 				var sectionName = line.substring(1, end).trim();
+				// Section paths nested deeper than the parse-depth budget cannot be parsed, so reject them before indexing.
+				if (countOccurrences(sectionName, SECTION_PATH_DELIMITER.charAt(0)) >= getMaxParseDepth())
+					throw new ParseException(this, "Maximum parse depth exceeded (%s).", getMaxParseDepth());
 				current = sections.computeIfAbsent(sectionName, k -> m());
 				continue;
 			}
@@ -152,6 +155,14 @@ public class IniParserSession extends ReaderParserSession implements RecordReada
 			}
 		}
 		return sections;
+	}
+
+	private static int countOccurrences(String s, char c) {
+		var n = 0;
+		for (var i = 0; i < s.length(); i++)
+			if (s.charAt(i) == c)
+				n++;
+		return n;
 	}
 
 	/**

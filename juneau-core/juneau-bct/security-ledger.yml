@@ -38,12 +38,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "test assertions delegating to BeanConverter for property access and value stringification, all output controlled via converter"
+    reviewer: sonnet
+    note: "Test assertion helper; messages built from compared values only"
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
   src/main/java/org/apache/juneau/bct/BctConfig.java:
     blob: d46ad7e9b0b3cc7064a7a122e0eaaa75fd6c4b98
     tier: 1
@@ -75,12 +75,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: thread-local configuration management with named constants and environment property resolution
+    reviewer: sonnet
+    note: "BctConfiguration: plain library class with accessors and helpers in module juneau-bct"
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: d8039fb6f12cdeb62bdbe84f8158b5c9e2afbb19
   src/main/java/org/apache/juneau/bct/BctUtils.java:
     blob: d718ec0e569e8c6bfbd696becb4c2642f2fba831
     tier: 1
@@ -160,12 +160,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "property extractors using reflection for method/field access, property names from developer-controlled source"
+    reviewer: sonnet
+    note: "PropertyExtractors: plain library class with accessors and helpers in module juneau-bct"
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
   src/main/java/org/apache/juneau/bct/PropertyNotFoundException.java:
     blob: 1f81edd39c761a19d14e90ca87360aa21c036132
     tier: 1
@@ -269,12 +269,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
     reviewer: sonnet
-    note: Failure helper that builds a typed runtime exception chosen by the test author
+    note: Assertion base class that formats a message and optionally prints it to a configured stream.
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: d8039fb6f12cdeb62bdbe84f8158b5c9e2afbb19
   src/main/java/org/apache/juneau/bct/assertions/AssertionPredicate.java:
     blob: 21e4a218da8320e9754e8fd60c0c23f03115b33d
     tier: 1
@@ -282,12 +282,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: Wrapper for predicates with failure message collection via ThreadLocal.
+    reviewer: sonnet
+    note: Assertion predicate combinators building failure messages for tests.
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
   src/main/java/org/apache/juneau/bct/assertions/AssertionPredicates.java:
     blob: 33921b92117551413c21ec3507b3023c93dc7872
     tier: 1
@@ -295,12 +295,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: Predefined assertion predicates for common test cases.
+    reviewer: sonnet
+    note: Assertion predicate factory methods for test assertions
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
   src/main/java/org/apache/juneau/bct/assertions/Assertions.java:
     blob: 19c83ad16ebbcb77a61461af21f8a86ea72339ca
     tier: 1
@@ -428,12 +428,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "Array assertion with bounded index checks in private at() method."
+    reviewer: sonnet
+    note: Fluent assertion wrapper over arrays with index-guarded access
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
   src/main/java/org/apache/juneau/bct/assertions/FluentAssertion.java:
     blob: 2d0d747005c66d66b5debe60ffb91c746b3698f8
     tier: 1
@@ -477,12 +477,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "Boolean assertion with isTrue() and isFalse() checks."
+    reviewer: sonnet
+    note: "FluentBooleanAssertion: plain library class with accessors and helpers in module juneau-bct"
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
   src/main/java/org/apache/juneau/bct/assertions/FluentByteArrayAssertion.java:
     blob: 491fc91b2506af5d476d6527760428fdba0382bb
     tier: 1
@@ -502,12 +502,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: Collection assertion with bounded iteration and predicate filtering.
+    reviewer: sonnet
+    note: "FluentCollectionAssertion: plain library class with accessors and helpers in module juneau-bct"
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
   src/main/java/org/apache/juneau/bct/assertions/FluentComparableAssertion.java:
     blob: 427c7e5249ad4c74a90cad472c50b6a884d8e90e
     tier: 1
@@ -575,12 +575,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: Test assertion helper with no security concerns.
+    reviewer: sonnet
+    note: Fluent map assertion helper with fixed message keys.
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
   src/main/java/org/apache/juneau/bct/assertions/FluentObjectAssertion.java:
     blob: 1ba60a82374713e37fe312d121a99d0bca8f97e3
     tier: 1
@@ -588,12 +588,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: Test assertion helper with no security concerns.
+    reviewer: sonnet
+    note: "Fluent assertion helpers for tests; values rendered in failure messages."
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
   src/main/java/org/apache/juneau/bct/assertions/FluentPrimitiveArrayAssertion.java:
     blob: 1bad5153440c7f3adcd1018fb69a183203dec6c8
     tier: 1
@@ -613,12 +613,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: Test assertion helper with no security concerns.
+    reviewer: sonnet
+    note: Fluent string assertion helpers for tests
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
   src/main/java/org/apache/juneau/bct/assertions/FluentStringListAssertion.java:
     blob: 74ba1d50e390ecbdf399a1d2979d38b07822e002
     tier: 1
@@ -626,12 +626,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: Test assertion helper with no security concerns.
+    reviewer: sonnet
+    note: Fluent string list assertion wrapper with join and trim helpers
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
   src/main/java/org/apache/juneau/bct/assertions/FluentThrowableAssertion.java:
     blob: 77730e737d4b075d525655a4ba11896208f50851
     tier: 1
@@ -843,12 +843,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: JUnit extension discovering @TestBean overrides with mode and scope enforcement.
+    reviewer: sonnet
+    note: "JuneauBeanStoreExtension: plain library class with accessors and helpers in module juneau-bct"
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: d8039fb6f12cdeb62bdbe84f8158b5c9e2afbb19
   src/main/java/org/apache/juneau/bct/junit/Mode.java:
     blob: 4befd017bbd1adc9a25aa45642102641788441c1
     tier: 0

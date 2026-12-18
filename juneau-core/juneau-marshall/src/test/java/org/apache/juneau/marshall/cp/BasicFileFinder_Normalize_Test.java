@@ -70,4 +70,14 @@ class BasicFileFinder_Normalize_Test {
 		assertFalse(x.getStream("sub/b.class", null).isPresent());
 		assertTrue(x.getStream("sub/a.txt", null).isPresent());
 	}
+
+	@Test void a05_excludePattern_appliesToRealPathOfDirectorySegments() throws Exception {
+		Files.createDirectories(dir.resolve("private"));
+		Files.writeString(dir.resolve("private/secret.txt"), "S");
+		var x = (BasicFileFinder)FileFinder.create().dir(dir.toString()).exclude("private/.*").build();
+		assertFalse(x.getStream("private/secret.txt", null).isPresent());
+		// Alternate spellings of the directory segment that resolve to the same file are excluded as well.
+		for (var n : new String[]{"Private/secret.txt", "PRIVATE/secret.txt", "private./secret.txt"})
+			assertFalse(x.getStream(n, null).isPresent(), n);
+	}
 }

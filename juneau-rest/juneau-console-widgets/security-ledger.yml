@@ -287,11 +287,11 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: Static asset serving with classpath resource validation and fail-closed widget validation gate.
+    reviewer: sonnet
+    note: Serves two fixed classpath assets selected by an exact path allowlist and validates widget responses before serialization.
     depends-on:
-      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/processor/LegacyHttpResponseAdapter.java: 5793c0bded16dd5dcdaaa8b0941727ad46c814f1
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/processor/MdcAsyncListener.java: 09dbb7d46ed868cf63da7f240f4accd2f8d74aa2

@@ -38,12 +38,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: annotation object metadata
+    reviewer: sonnet
+    note: "AnnotationObject: plain library class with accessors and helpers in module juneau-commons"
     depends-on:
-      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
   src/main/java/org/apache/juneau/commons/AppliedAnnotationObject.java:
     blob: ff1f5207cf5784632d98637926f82029901439aa
     tier: 1
@@ -207,12 +207,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: bean config context
+    reviewer: sonnet
+    note: "Immutable bean configuration holder with a builder; defaults are the conventional bean-introspection settings."
     depends-on:
-      src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: d8039fb6f12cdeb62bdbe84f8158b5c9e2afbb19
   src/main/java/org/apache/juneau/commons/bean/BeanCtor.java:
     blob: 9bf10008b3734cd5db718ca347657cb04894d3aa
     tier: 0
@@ -325,16 +325,16 @@ files:
     blob: 9dadfdf9ebdb100ff196b7617388fd955ea113e8
     tier: 1
     tier-source: rules
-    status: reviewed-safe
+    status: needs-review
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: bean meta
+    reviewer: sonnet
+    note: ""
     depends-on:
-      src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
-      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: d8039fb6f12cdeb62bdbe84f8158b5c9e2afbb19
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
   src/main/java/org/apache/juneau/commons/bean/BeanMetaInitializer.java:
     blob: 66ab2843edff92acd287f3352af0b7d8b9a1969f
     tier: 1
@@ -354,12 +354,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: bean prop
+    reviewer: sonnet
+    note: Annotation declaring bean property attributes with empty defaults
     depends-on:
-      src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: d8039fb6f12cdeb62bdbe84f8158b5c9e2afbb19
   src/main/java/org/apache/juneau/commons/bean/BeanPropAnnotation.java:
     blob: 82c3ce2bf20541fbaed7f71c561b08e38f0dc548
     tier: 1
@@ -391,12 +391,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: bean property meta
+    reviewer: sonnet
+    note: "Property metadata applying values through declared getter, setter or field; collection and map targets chosen from the declared property type only; errors name class and property"
     depends-on:
-      src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: d8039fb6f12cdeb62bdbe84f8158b5c9e2afbb19
   src/main/java/org/apache/juneau/commons/bean/BeanPropertyPostProcessor.java:
     blob: f48b7ac862418cdc4a6ec78ed8453366eed9c6a8
     tier: 1
@@ -1173,12 +1173,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "composite key immutable, order matters, null values supported"
+    reviewer: sonnet
+    note: "HashKey: plain library class with accessors and helpers in module juneau-commons"
     depends-on:
-      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
   src/main/java/org/apache/juneau/commons/collections/KeywordSet.java:
     blob: 59a79c4ebaf485c9092907c6fad58299a48b8731
     tier: 1
@@ -1234,12 +1234,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "composite map zero-copy, first-wins on duplicate keys, immutable"
+    reviewer: sonnet
+    note: "MultiMap: plain library class with accessors and helpers in module juneau-commons"
     depends-on:
-      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
   src/main/java/org/apache/juneau/commons/collections/MultiSet.java:
     blob: 9c824632176877a769ac3842230cef316faece01
     tier: 1
@@ -1283,12 +1283,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "simple map unmodifiable array-backed, insertion order preserved, O(n) lookup"
+    reviewer: sonnet
+    note: Small immutable array-backed map with linear lookup over caller-supplied arrays.
     depends-on:
-      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
   src/main/java/org/apache/juneau/commons/collections/SortedArrayList.java:
     blob: 3329ba5daa03c874891bfbf936a431b0768ecefc
     tier: 1
@@ -1374,7 +1374,7 @@ files:
     note: Utility/POJO
     depends-on: {}
   src/main/java/org/apache/juneau/commons/conversion/BasicConverter.java:
-    blob: 5b7b7850d941e9203387087eaad9fc4ecf52f3ad
+    blob: 6306fc17abc2c91fe7f51c3e8b47bc54ebe2451f
     tier: 3
     tier-source: rules
     status: needs-review
@@ -1401,15 +1401,15 @@ files:
     blob: b7da2411bba008322b800d4b4acfc4d62760ce28
     tier: 1
     tier-source: rules
-    status: reviewed-safe
+    status: needs-review
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: configurable converter with finder plugins
+    reviewer: sonnet
+    note: ""
     depends-on:
-      src/main/java/org/apache/juneau/commons/conversion/BasicConverter.java: 5b7b7850d941e9203387087eaad9fc4ecf52f3ad
+      src/main/java/org/apache/juneau/commons/conversion/BasicConverter.java: 6306fc17abc2c91fe7f51c3e8b47bc54ebe2451f
   src/main/java/org/apache/juneau/commons/conversion/Conversion.java:
     blob: 53b257e0fbbfbf87592f358d7d35d2124f3ad876
     tier: 1
@@ -1813,12 +1813,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: single-element immutable tuple with content-based equality
+    reviewer: sonnet
+    note: Immutable single-value tuple
     depends-on:
-      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
   src/main/java/org/apache/juneau/commons/function/Tuple2.java:
     blob: 2f689f01b5dd5e5d48717cc2be6831fbda87749c
     tier: 1
@@ -1826,12 +1826,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: two-element immutable tuple with content-based equality
+    reviewer: sonnet
+    note: Immutable pair holder with value-based equality
     depends-on:
-      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
   src/main/java/org/apache/juneau/commons/function/Tuple3.java:
     blob: 23d91bf5a039e40819a08e0754f5d42860e90e31
     tier: 1
@@ -1935,12 +1935,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: RFC 2616 media type with parameter parsing and cached instances
+    reviewer: sonnet
+    note: "MediaType: plain library class with accessors and helpers in module juneau-commons"
     depends-on:
-      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
   src/main/java/org/apache/juneau/commons/http/NameValuePair.java:
     blob: 5ddbbcaa3d56d021b2f001f20cd4f6bad4f0c662
     tier: 0
@@ -1960,12 +1960,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: same-origin path validation with safe redirect checking and URI parsing
+    reviewer: sonnet
+    note: "SafePathTemplate: plain library class with accessors and helpers in module juneau-commons"
     depends-on:
-      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
   src/main/java/org/apache/juneau/commons/http/StringRange.java:
     blob: 6e3ec2fcac0c27381ed36f67b44f7e7d85b70503
     tier: 1
@@ -2051,16 +2051,16 @@ files:
     note: schema validation exception with root cause traversal
     depends-on: {}
   src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java:
-    blob: b040498c328436c6fbbe8e9aa9509bc931ecf732
+    blob: d8039fb6f12cdeb62bdbe84f8158b5c9e2afbb19
     tier: 3
     tier-source: rules
-    status: needs-review
+    status: reviewed-safe
     rubric: 3
     rules: 1
     reviewed: "2026-12-18"
     reviewed-tier: 3
     reviewer: opus
-    note: ""
+    note: "Bean store; conditional members resolve condition classes with the declaring class loader"
     depends-on: {}
   src/main/java/org/apache/juneau/commons/inject/Bean.java:
     blob: 487716fc595897cc73b96aa62c9398eff642b10b
@@ -2102,15 +2102,15 @@ files:
     blob: 64108f2723ece4ff5db91123737ce4128cb8df7e
     tier: 1
     tier-source: rules
-    status: needs-review
+    status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: ""
+    reviewer: sonnet
+    note: "Builder-style instantiator that selects factory, builder or constructor for a type given as a class object."
     depends-on:
-      src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: d8039fb6f12cdeb62bdbe84f8158b5c9e2afbb19
   src/main/java/org/apache/juneau/commons/inject/BeanMethodInvoker.java:
     blob: 0c43187e44e80f3ad757d8a03dd4aaf5f2d0f9f7
     tier: 1
@@ -2675,12 +2675,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: Simple Boolean holder extending generic Holder with safe equality checks
+    reviewer: sonnet
+    note: Boolean holder with comparison helpers
     depends-on:
-      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
   src/main/java/org/apache/juneau/commons/lang/ByteHolder.java:
     blob: 8a277a94a3951600e5c093d426282692e274716a
     tier: 1
@@ -2688,12 +2688,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: Mutable byte holder with increment/decrement operations and safe equality
+    reviewer: sonnet
+    note: "ByteHolder: plain library class with accessors and helpers in module juneau-commons"
     depends-on:
-      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
   src/main/java/org/apache/juneau/commons/lang/CharHolder.java:
     blob: 761da195be08778c1135dc660e5126833cc7f204
     tier: 1
@@ -2701,12 +2701,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "mutable value wrapper, no external input"
+    reviewer: sonnet
+    note: "CharHolder: plain library class with accessors and helpers in module juneau-commons"
     depends-on:
-      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
   src/main/java/org/apache/juneau/commons/lang/DoubleHolder.java:
     blob: 40d73827e693b5b89948e58a1b0e860ad0f323d4
     tier: 1
@@ -2750,12 +2750,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: hash code utility with safe array handling
+    reviewer: sonnet
+    note: Hash accumulator that combines values with a fixed multiplier and handles arrays by type.
     depends-on:
-      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
   src/main/java/org/apache/juneau/commons/lang/Holder.java:
     blob: fa6bf48fdf1317c741a4004ebdf3041b19ca9382
     tier: 1
@@ -2763,12 +2763,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: generic mutable container with safe null handling
+    reviewer: sonnet
+    note: Mutable single value holder with listener and optional style helpers.
     depends-on:
-      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
   src/main/java/org/apache/juneau/commons/lang/IntegerHolder.java:
     blob: d41559ebfa12baafd95163f0002178297939c30e
     tier: 1
@@ -2776,12 +2776,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: mutable integer with increment operations
+    reviewer: sonnet
+    note: Mutable integer holder with arithmetic helpers
     depends-on:
-      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
   src/main/java/org/apache/juneau/commons/lang/LongHolder.java:
     blob: 62ec80914d09163c1c7fbcab7f191297e483b925
     tier: 1
@@ -2789,12 +2789,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: mutable long with increment operations
+    reviewer: sonnet
+    note: Long holder with null-safe arithmetic helpers
     depends-on:
-      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
   src/main/java/org/apache/juneau/commons/lang/ShortHolder.java:
     blob: a43f3d88c68a8cb6779d0cb29d1b518ea4e51ef4
     tier: 1
@@ -2802,12 +2802,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: mutable short with increment operations
+    reviewer: sonnet
+    note: "ShortHolder: plain library class with accessors and helpers in module juneau-commons"
     depends-on:
-      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
   src/main/java/org/apache/juneau/commons/lang/StateEnum.java:
     blob: 1104a01814fca53fb823beefd3aeb11a0bd0f1cd
     tier: 1
@@ -2827,12 +2827,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: printf formatter with cached instances and safe token parsing
+    reviewer: sonnet
+    note: "StringFormat: plain library class with accessors and helpers in module juneau-commons"
     depends-on:
-      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
   src/main/java/org/apache/juneau/commons/lang/StringHolder.java:
     blob: 6ae64416d9550fc7b95fb45c03b0279b7de03675
     tier: 1
@@ -2840,12 +2840,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: mutable string wrapper with equality testing
+    reviewer: sonnet
+    note: Mutable holder for a string with equality helpers.
     depends-on:
-      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
   src/main/java/org/apache/juneau/commons/lang/TriState.java:
     blob: a0a5900a1b159264ae53403b6ba0827e78637c94
     tier: 1
@@ -3045,12 +3045,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: annotation provider with runtime annotation support
+    reviewer: sonnet
+    note: "Finds annotations on classes, methods, fields and parameters by reflection; results cached per element and bounded by loaded classes."
     depends-on:
-      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
   src/main/java/org/apache/juneau/commons/reflect/AnnotationTraversal.java:
     blob: 6c23a4379d310c2a4b39c9e8ba414771e16cfa12
     tier: 0
@@ -3094,12 +3094,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: class reflection introspection with safe caching
+    reviewer: sonnet
+    note: "Reflection metadata facade over a class with memoized lookups, driven by the class itself"
     depends-on:
-      src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: d8039fb6f12cdeb62bdbe84f8158b5c9e2afbb19
   src/main/java/org/apache/juneau/commons/reflect/ClassInfoTyped.java:
     blob: 238e10cd0d77f3c22d06906c4e4d9bd6062df5d1
     tier: 1
@@ -3131,13 +3131,13 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: constructor reflection wrapper with safe access
+    reviewer: sonnet
+    note: "Constructor wrapper invoking a constructor already resolved by reflection; target exception unwrapped"
     depends-on:
-      src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
-      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: d8039fb6f12cdeb62bdbe84f8158b5c9e2afbb19
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
   src/main/java/org/apache/juneau/commons/reflect/ElementFlag.java:
     blob: 41c16f9ff365fcdf3517d882febe8e6e82b6b610
     tier: 0
@@ -3181,12 +3181,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: executable reflection wrapper with safe invocation
+    reviewer: sonnet
+    note: "ExecutableInfo: plain library class with accessors and helpers in module juneau-commons"
     depends-on:
-      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
   src/main/java/org/apache/juneau/commons/reflect/FieldInfo.java:
     blob: 631a6312bea6498953cc07c6648765add35ce783
     tier: 1
@@ -3194,13 +3194,13 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: field reflection wrapper with safe access
+    reviewer: sonnet
+    note: "FieldInfo: plain library class with accessors and helpers in module juneau-commons"
     depends-on:
-      src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
-      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: d8039fb6f12cdeb62bdbe84f8158b5c9e2afbb19
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
   src/main/java/org/apache/juneau/commons/reflect/MethodInfo.java:
     blob: e5278cd2fcc1c04fc61b64beed2a4f8cb8f0fc15
     tier: 1
@@ -3208,13 +3208,13 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: method reflection wrapper with safe invocation
+    reviewer: sonnet
+    note: "Reflection wrapper over a method with signature helpers and invocation; targets come from the caller's own class objects."
     depends-on:
-      src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
-      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: d8039fb6f12cdeb62bdbe84f8158b5c9e2afbb19
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
   src/main/java/org/apache/juneau/commons/reflect/PackageInfo.java:
     blob: be990fb714114a1e65a477fc7f4ac4c8287ca4f8
     tier: 1
@@ -3222,12 +3222,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: package reflection info wrapper
+    reviewer: sonnet
+    note: Wrapper for package metadata and annotations.
     depends-on:
-      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
   src/main/java/org/apache/juneau/commons/reflect/ParameterInfo.java:
     blob: 2406ebab48298ba1f7544acc8edc38017f9152ec
     tier: 1
@@ -3235,13 +3235,13 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: parameter reflection info wrapper
+    reviewer: sonnet
+    note: Reflection metadata for a parameter with value and bean resolution from declared annotations
     depends-on:
-      src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
-      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: d8039fb6f12cdeb62bdbe84f8158b5c9e2afbb19
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
   src/main/java/org/apache/juneau/commons/reflect/Property.java:
     blob: 7a9ee6ab3c0690b7a958816dbb9794a29f095142
     tier: 1
@@ -3261,12 +3261,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: reflection map cache with bounded storage
+    reviewer: sonnet
+    note: "Build-time matcher mapping configured signatures to values; no runtime caller input"
     depends-on:
-      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
   src/main/java/org/apache/juneau/commons/reflect/ReflectionUtils.java:
     blob: c7e1f2e4ebae42d372624a7d393bc8b4edb30c56
     tier: 1
@@ -3274,12 +3274,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: reflection utilities for type handling
+    reviewer: sonnet
+    note: "ReflectionUtils: plain library class with accessors and helpers in module juneau-commons"
     depends-on:
-      src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: d8039fb6f12cdeb62bdbe84f8158b5c9e2afbb19
   src/main/java/org/apache/juneau/commons/reflect/TypeVariables.java:
     blob: 4b3e288f9e03b7535dcc335a3b99226ca1b6426e
     tier: 1
@@ -3311,12 +3311,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "command-line argument parser with bounded input, no unbounded sizes or path operations"
+    reviewer: sonnet
+    note: "Args: resolver for one handler argument in module juneau-commons"
     depends-on:
-      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
   src/main/java/org/apache/juneau/commons/runtime/ManifestFile.java:
     blob: 703600f6931a6f54d1f5ffc664ff8a9f6c31a121
     tier: 1
@@ -3420,12 +3420,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: secret store resolution helpers with deterministic defaults
+    reviewer: sonnet
+    note: Resolves a secret store from a bean store or a service loader with an in-memory default.
     depends-on:
-      src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: d8039fb6f12cdeb62bdbe84f8158b5c9e2afbb19
   src/main/java/org/apache/juneau/commons/secret/SensitivePropertySource.java:
     blob: 926bfe0afaf5b38eb81e651d5619c2f004d31a8a
     tier: 0
@@ -3987,15 +3987,15 @@ files:
     blob: 1b33f2a2742541c99c05c5a982fa5db78b5a943e
     tier: 1
     tier-source: rules
-    status: reviewed-safe
+    status: needs-review
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "SVL framework component, infrastructure support"
+    reviewer: sonnet
+    note: ""
     depends-on:
-      src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: d8039fb6f12cdeb62bdbe84f8158b5c9e2afbb19
       src/main/java/org/apache/juneau/commons/svl/VarTemplateCompiler.java: 55983fa94eb16201d321f57c9d0d156df5c1df65
   src/main/java/org/apache/juneau/commons/svl/VarResolverException.java:
     blob: 815ad703e60734733006539a29909bed71e09561
@@ -4010,20 +4010,20 @@ files:
     note: Exception subclass for variable resolver session failures
     depends-on: {}
   src/main/java/org/apache/juneau/commons/svl/VarResolverSession.java:
-    blob: ea15c646c336932f013cea465928cc492a9226c1
+    blob: 8127564877088204b3657b35b0fbb6c91ded9ee7
     tier: 1
     tier-source: rules
-    status: reviewed-safe
+    status: needs-review
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "SVL framework component, infrastructure support"
+    reviewer: sonnet
+    note: ""
     depends-on:
-      src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: d8039fb6f12cdeb62bdbe84f8158b5c9e2afbb19
       src/main/java/org/apache/juneau/commons/svl/ExprSegment.java: 5c5cb90636e2e4c10d64070adb18cc7f03564a03
-      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
   src/main/java/org/apache/juneau/commons/svl/VarSplit.java:
     blob: ac64cabc7d535d7b5e7c1dececa77577ea2e49aa
     tier: 1
@@ -4552,12 +4552,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: Granular time operations with ISO8601 parsing and precision tracking.
+    reviewer: sonnet
+    note: "Single-pass timestamp parser with fixed field widths, range checks, a nine digit fraction limit and a bounded offset"
     depends-on:
-      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
   src/main/java/org/apache/juneau/commons/utils/AnnotationUtils.java:
     blob: 1ac855fa343d39d3df87134113103f6818025f94
     tier: 1

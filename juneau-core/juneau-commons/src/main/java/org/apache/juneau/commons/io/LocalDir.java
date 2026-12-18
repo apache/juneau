@@ -20,6 +20,7 @@ import static org.apache.juneau.commons.utils.Shorts.*;
 import static org.apache.juneau.commons.utils.StringUtils.*;
 import static org.apache.juneau.commons.utils.ThrowableUtils.*;
 
+import java.io.*;
 import java.net.*;
 import java.nio.file.*;
 
@@ -271,6 +272,30 @@ public class LocalDir {
 				var p = opt.get().toPath();
 				if (Files.isReadable(p) && ! Files.isDirectory(p))
 					return new LocalFile(p);
+			}
+		}
+		return null;
+	}
+
+	/**
+	 * Returns the real path of the specified file relative to the real path of this directory, using <js>'/'</js> separators.
+	 *
+	 * @param file The file previously resolved from this directory.  Must not be <jk>null</jk>.
+	 * @return The relative real path, or <jk>null</jk> for classpath directories, or if the real path cannot be determined
+	 * 	or is not under this directory.
+	 */
+	public String getRealRelativePath(LocalFile file) {
+		reqnn("file", file);
+		if (nn(path)) {
+			var real = file.getRealPath();
+			if (nn(real)) {
+				try {
+					var root = path.toRealPath();
+					if (real.startsWith(root))
+						return root.relativize(real).toString().replace('\\', '/');
+				} catch (@SuppressWarnings("unused") IOException e) {
+					// Fall through.
+				}
 			}
 		}
 		return null;

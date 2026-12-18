@@ -26,12 +26,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "Endpoint validated to http/https with https required for non-loopback; secure-by-default config; no unbounded buffers, reflection or unvalidated output; redirect responses refused."
+    reviewer: sonnet
+    note: "MCP client requiring an http or https endpoint, https unless loopback or explicit opt-in, and refusing any redirect response."
     depends-on:
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json/JsonParserSession.java: 35438fdc29f732c178d50a342fde1cc7abbcda0a
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json/JsonParserSession.java: d2480368982a4e275fe58d656b222644ee2b4006
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/sse/SseParserSession.java: f5001aa93c759b49a2e3ee0e57eb926e53f1f138
       juneau-rest/juneau-rest-client:src/main/java/org/apache/juneau/rest/client/JavaHttpTransportProvider.java: 91a96e73c01aa6ad2c73118ff37ddada7c2e1bd0
   src/main/java/org/apache/juneau/rest/client/mcp/InMemoryMcpResponseCache.java:
@@ -66,12 +66,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "Dispatches server-initiated requests to registered handler; no handler behaves safely (drop notifications, reject requests); thread-safe AtomicReference."
+    reviewer: sonnet
+    note: "Dispatcher delegates to a registered handler; internal failures return a generic message with cause attached"
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: d8039fb6f12cdeb62bdbe84f8158b5c9e2afbb19
   src/main/java/org/apache/juneau/rest/client/mcp/McpResponseCache.java:
     blob: 77f49bf338f6f0d47ad1c48bd4eecfdb72adc4d1
     tier: 1

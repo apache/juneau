@@ -38,13 +38,13 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: Bean for external documentation reference with URI and String description.
+    reviewer: sonnet
+    note: Plain bean with property get and set switches limited to known names
     depends-on:
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: 3af33e664f2573d145205bb838fae406eb5d7f5d
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: d5ca36b2be13a24392d5c5c97470ac5a1c53eb24
   src/main/java/org/apache/juneau/bean/swagger/HeaderInfo.java:
     blob: 385c995f1ee8ddb5b214819e5db9c058564542bb
     tier: 1
@@ -88,13 +88,13 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: License bean with String name and URI url properties.
+    reviewer: sonnet
+    note: "License: plain library class with accessors and helpers in module juneau-bean-swagger-v2"
     depends-on:
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: 3af33e664f2573d145205bb838fae406eb5d7f5d
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: d5ca36b2be13a24392d5c5c97470ac5a1c53eb24
   src/main/java/org/apache/juneau/bean/swagger/Operation.java:
     blob: 6b38e378eaf4b60a63f88f6a000b3928a7246f90
     tier: 1
@@ -114,12 +114,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: TreeMap for HTTP method/operation pairs with fixed comparator and lowercase key normalization.
+    reviewer: sonnet
+    note: "OperationMap: plain library class with accessors and helpers in module juneau-bean-swagger-v2"
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
   src/main/java/org/apache/juneau/bean/swagger/ParameterInfo.java:
     blob: 0c3d740c5af57c862adbf01e50007cecca3b6778
     tier: 1
@@ -175,12 +175,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: data class for swagger spec with bounded collection operations
+    reviewer: sonnet
+    note: "Model bean for a Swagger document; reference lookup is a path walk over its own content."
     depends-on:
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/objecttools/PathTraversal.java: edc350de71855fa6df764876e17d0aa3567bf78a
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/objecttools/PathTraversal.java: 4131246ea39b8841eaca7e2fc36d2c9549704a6d
   src/main/java/org/apache/juneau/bean/swagger/SwaggerBuilder.java:
     blob: cfd15baab96fe6951a8f62042a065604febc8058
     tier: 0
@@ -202,12 +202,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: utility class providing null-safe copy methods for swagger beans
+    reviewer: sonnet
+    note: Copy helper delegating to each bean copy method.
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
   src/main/java/org/apache/juneau/bean/swagger/SwaggerElement.java:
     blob: 9c7341ed637ea9ada34b21f7724cf108223df697
     tier: 1
@@ -248,21 +248,21 @@ files:
     blob: a7c2ed1bb0cc7f78a94e6ff2cd9eb5af54c41e35
     tier: 1
     tier-source: rules
-    status: reviewed-safe
+    status: needs-review
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
     reviewer: sonnet
-    note: "Renders swagger model to HTML; link attributes pass through the scheme-checked href setter."
+    note: ""
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: 3af33e664f2573d145205bb838fae406eb5d7f5d
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: d5ca36b2be13a24392d5c5c97470ac5a1c53eb24
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlDocSerializerSession.java: df3382ca8bb8ae2980790c11504d61383686a01b
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlParserSession.java: 8d570291a033f79b96298fd2ddb9b583a4e8330f
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlSchemaDocSerializerSession.java: f13ebddbc690c6f3389106589865303df9f33b30
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlSchemaSerializerSession.java: 78933938934991e37e6f3b01d62b04d8c285ff15
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlSerializerSession.java: 4329f3aafee7c2e99715bd5cbf3e23786a7e6d68
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlStrippedDocSerializerSession.java: 5e93a0c74f8f09641e8228544c0dc4a6433ebad8
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlTag.java: f7c1b2db187f4a60a5294a08824c1f01f9d791b8
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlTag.java: e8690d31054cef26101b331fa5ba0cc69550cfdd

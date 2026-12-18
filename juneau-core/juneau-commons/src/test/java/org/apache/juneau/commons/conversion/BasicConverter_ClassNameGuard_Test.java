@@ -28,9 +28,15 @@ import org.junit.jupiter.api.*;
  */
 class BasicConverter_ClassNameGuard_Test extends TestBase {
 
-	@Test void a01_noGuardAllowsAll() {
+	@Test void a01_instanceUsesDefaultGuard() {
 		assertEquals(Date.class, BasicConverter.INSTANCE.to("java.util.Date", Class.class));
-		assertNull(BasicConverter.INSTANCE.getClassNameGuard());
+		assertNotNull(BasicConverter.INSTANCE.getClassNameGuard());
+	}
+
+	@Test void a05_instanceRejectsDefaultDeniedNames() {
+		assertThrows(RuntimeException.class, () -> BasicConverter.INSTANCE.to("java.lang.Runtime", Class.class));
+		assertThrows(RuntimeException.class, () -> BasicConverter.INSTANCE.to("javax.naming.InitialContext", Class.class));
+		assertThrows(RuntimeException.class, () -> BasicConverter.INSTANCE.to("[Ljava.lang.ProcessBuilder;", Class.class));
 	}
 
 	@Test void a02_guardBlocksDisallowedName() {

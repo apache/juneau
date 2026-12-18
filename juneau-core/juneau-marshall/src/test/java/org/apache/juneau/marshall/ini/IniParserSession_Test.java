@@ -403,4 +403,9 @@ class IniParserSession_Test extends TestBase {
 		var m = (Map<String,Object>) p.read("keyonly", Map.class, String.class, Object.class);
 		assertTrue(m.isEmpty(), m.toString());
 	}
+
+	@Test void z01_sectionNameWithTooManySegments_rejectedBeforeIndexing() {
+		var deep = "a/".repeat(600) + "a";
+		assertThrows(ParseException.class, () -> IniParser.DEFAULT.read("[" + deep + "]\nk=v\n", Map.class));
+	}
 }

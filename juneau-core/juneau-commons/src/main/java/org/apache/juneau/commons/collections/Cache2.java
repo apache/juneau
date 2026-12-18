@@ -82,24 +82,46 @@ import org.apache.juneau.commons.function.*;
  * 			<li>If the key doesn't exist, the supplier is invoked to compute the value
  * 			<li>The computed value is stored in the cache and returned (cache miss)
  * 		</ul>
- * 	<li>When the cache exceeds {@link Builder#maxSize(int)}, the entire cache is cleared
+ * 	<li>When the cache exceeds {@link Builder#maxSize(int)}, entries are evicted according to its {@link CacheEviction} policy
  * 	<li>If the cache is disabled, the supplier is always invoked without caching
  * 	<li>Null keys always bypass the cache and invoke the supplier
  * </ul>
+ *
+ * <h2 class='section'>Eviction:</h2>
+ * <p>
+ * The policy used to make room when the cache exceeds its maximum size is chosen with
+ * {@link Builder#eviction(CacheEviction)} (or the <c>fifo()</c> and <c>clock()</c> shortcuts):
+ * <ul class='spaced-list'>
+ * 	<li>{@link CacheEviction#CLEAR_ALL} (default) - the entire cache is cleared.  It may briefly hold <c>maxSize + 1</c> entries.
+ * 	<li>{@link CacheEviction#FIFO} - the oldest entry is evicted.  Removing an entry by key is O(n).
+ * 	<li>{@link CacheEviction#CLOCK} - an entry that has not been read since the last sweep is evicted.
+ * </ul>
+ *
+ * <p>
+ * Reads are lock-free under every policy.  A <c>put</c> is bounded under <c>FIFO</c> and <c>CLOCK</c> but not under
+ * <c>CLEAR_ALL</c>, which only clears when a value is computed through <c>get</c>.  <c>FIFO</c> and <c>CLOCK</c> are rejected together with an
+ * explicit {@link CacheMode#WEAK} mode or a <c>maxSize</c> below 1, and fall back to <c>CLEAR_ALL</c> when the
+ * conflict comes from a system property.  When a policy other than <c>CLEAR_ALL</c> is used, keys must not call back
+ * into the cache from <c>hashCode</c> or <c>equals</c>.
+ *
+ * <p>
+ * The default policy can be set with the system property <c>juneau.cache.eviction</c> (<c>CLEAR_ALL</c>,
+ * <c>FIFO</c> or <c>CLOCK</c>, case-insensitive; an invalid value falls back to <c>CLEAR_ALL</c>).
  *
  * <h2 class='section'>Environment Variables:</h2>
  * <p>
  * The following system properties can be used to configure default cache behavior:
  * <ul class='spaced-list'>
- * 	<li><c>juneau.cache.mode</c> - Cache mode: NONE/WEAK/FULL (default: FULL, case-insensitive)
+ * 	<li><c>juneau.cache.mode</c> - Cache mode: NONE/WEAK/FULL (default: FULL, case-insensitive; an invalid value falls back to FULL)
  * 	<li><c>juneau.cache.maxSize</c> - Maximum cache size before eviction (default: 1000)
+ * 	<li><c>juneau.cache.eviction</c> - Eviction policy: CLEAR_ALL/FIFO/CLOCK (default: CLEAR_ALL, case-insensitive; an invalid value falls back to CLEAR_ALL)
  * 	<li><c>juneau.cache.logOnExit</c> - Log cache statistics on shutdown (default: <jk>false</jk>)
  * </ul>
  *
  * <h2 class='section'>Thread Safety:</h2>
  * <p>
  * This class is thread-safe and can be safely used from multiple threads without external synchronization.
- * However, note that when the cache is cleared due to exceeding max size, there's a small window where
+ * However, note that the supplier runs outside any lock, so there's a small window where
  * multiple threads might compute the same value. This is acceptable for most use cases as it only affects
  * performance, not correctness.
  *
@@ -109,8 +131,8 @@ import org.apache.juneau.commons.function.*;
  * 	<li>The {@link #get(Object, Object, java.util.function.Supplier)} method uses
  * 		{@link ConcurrentHashMap#putIfAbsent(Object, Object)}
  * 		to minimize redundant computation in concurrent scenarios
- * 	<li>When max size is exceeded, the entire cache is cleared in a single operation
- * 	<li>Statistics tracking uses {@link AtomicInteger} for thread-safe counting without locking
+ * 	<li>When max size is exceeded, entries are evicted according to the configured {@link CacheEviction} policy
+ * 	<li>Statistics tracking uses {@link LongAdder} for thread-safe counting without locking
  * </ul>
  *
  * <h2 class='section'>Examples:</h2>
@@ -173,8 +195,10 @@ public class Cache2<K1,K2,V> {
 
 		// Resolved once per JVM.  Looking these up per builder is expensive because Settings iterates every
 		// registered PropertySource (including the manifest scanner), and Cache builders are created very frequently.
-		private static final CacheMode DEFAULT_CACHE_MODE = env("juneau.cache.mode", CacheMode.FULL);
-		private static final int DEFAULT_MAX_SIZE = env("juneau.cache.maxSize", 1000);
+		// Read as strings and parsed so a bad value falls back to the default instead of failing class initialization.
+		private static final CacheMode DEFAULT_CACHE_MODE = CacheMode.parse(env("juneau.cache.mode", "FULL"));
+		private static final CacheEviction DEFAULT_EVICTION = CacheEviction.parse(env("juneau.cache.eviction", "CLEAR_ALL"));
+		private static final int DEFAULT_MAX_SIZE = CacheDefaults.parseMaxSize(env("juneau.cache.maxSize", "1000"));
 		private static final boolean DEFAULT_LOG_ON_EXIT = env("juneau.cache.logOnExit", false);
 
 		CacheMode cacheMode;
@@ -183,6 +207,9 @@ public class Cache2<K1,K2,V> {
 		boolean logOnExit;
 		boolean threadLocal;
 		Function2<K1,K2,V> supplier;
+		CacheEviction eviction;       // null = not set by the caller
+		boolean cacheModeSet;
+		boolean maxSizeSet;
 
 		Builder() {
 			cacheMode = DEFAULT_CACHE_MODE;
@@ -219,6 +246,7 @@ public class Cache2<K1,K2,V> {
 		 */
 		public Builder<K1,K2,V> cacheMode(CacheMode value) {
 			cacheMode = value;
+			cacheModeSet = true;
 			return this;
 		}
 
@@ -227,7 +255,7 @@ public class Cache2<K1,K2,V> {
 		 *
 		 * <p>
 		 * When enabled, the cache will register a shutdown hook that logs the cache name,
-		 * total cache hits, and total cache misses (size of cache) to help analyze cache effectiveness.
+		 * total cache hits, misses and evictions to help analyze cache effectiveness.
 		 *
 		 * @param value Whether to enable logging on exit.
 		 * @param idValue The identifier to use in the log message.
@@ -244,12 +272,12 @@ public class Cache2<K1,K2,V> {
 		 *
 		 * <p>
 		 * When enabled, the cache will register a shutdown hook that logs the cache name,
-		 * total cache hits, and total cache misses (size of cache) to help analyze cache effectiveness.
+		 * total cache hits, misses and evictions to help analyze cache effectiveness.
 		 *
 		 * <p>
 		 * Example output:
 		 * <p class='bconsole'>
-		 * 	ClassMeta cache:  hits=1523, misses: 47
+		 * 	ClassMeta cache:  hits=1523, misses=47, evictions=0
 		 * </p>
 		 *
 		 * <p>
@@ -273,26 +301,65 @@ public class Cache2<K1,K2,V> {
 		 * Specifies the maximum number of entries allowed in this cache.
 		 *
 		 * <p>
-		 * When the cache size exceeds this value, the <em>entire</em> cache is cleared to make room for new entries.
-		 * This is a simple eviction strategy that avoids the overhead of LRU/LFU tracking.
+		 * When the cache size exceeds this value, entries are evicted according to the cache's {@link CacheEviction} policy.
+		 * By default the <em>entire</em> cache is cleared, a simple strategy that avoids the overhead of LRU/LFU tracking.
 		 *
 		 * <p>
 		 * Default value: 1000 (or value of system property <c>juneau.cache.maxSize</c>)
 		 *
 		 * <h4 class='section'>Notes:</h4>
 		 * <ul>
-		 * 	<li>Setting this too low may cause excessive cache clearing and reduce effectiveness
+		 * 	<li>Setting this too low may cause excessive evictions and reduce effectiveness
 		 * 	<li>Setting this too high may consume excessive memory
 		 * 	<li>For unbounded caching, use {@link Integer#MAX_VALUE} (not recommended for production)
 		 * </ul>
 		 *
-		 * @param value The maximum number of cache entries. Must be positive.
+		 * @param value The maximum number of cache entries. Must be at least 1 when an eviction policy other than {@link CacheEviction#CLEAR_ALL} is used.
 		 * @return This object for method chaining.
 		 */
 		public Builder<K1,K2,V> maxSize(int value) {
 			maxSize = value;
+			maxSizeSet = true;
 			return this;
 		}
+
+		/**
+		 * Specifies the policy used to make room when the cache is over its maximum size.
+		 *
+		 * <p>
+		 * Default value: {@link CacheEviction#CLEAR_ALL} (or value of system property <c>juneau.cache.eviction</c>).
+		 * {@link CacheEviction#FIFO} and {@link CacheEviction#CLOCK} evict a single entry at a time and require a
+		 * <c>maxSize</c> of at least 1.  The policy is ignored in {@link CacheMode#NONE NONE} mode.
+		 *
+		 * <p>
+		 * {@link #build()} throws an {@link IllegalArgumentException} if a policy other than <c>CLEAR_ALL</c> was set in code
+		 * together with an explicit {@link CacheMode#WEAK WEAK} mode or an explicit <c>maxSize</c> below 1.  When the
+		 * conflicting value came from a system property instead, the cache falls back to <c>CLEAR_ALL</c>.
+		 *
+		 * @param value The eviction policy.  Can be <jk>null</jk> to use the default.
+		 * @return This object for method chaining.
+		 * @since 10.0.1
+		 */
+		public Builder<K1,K2,V> eviction(CacheEviction value) {
+			eviction = value;
+			return this;
+		}
+
+		/**
+		 * Shortcut for <c>eviction(CacheEviction.FIFO)</c>.
+		 *
+		 * @return This object for method chaining.
+		 * @since 10.0.1
+		 */
+		public Builder<K1,K2,V> fifo() { return eviction(CacheEviction.FIFO); }
+
+		/**
+		 * Shortcut for <c>eviction(CacheEviction.CLOCK)</c>.
+		 *
+		 * @return This object for method chaining.
+		 * @since 10.0.1
+		 */
+		public Builder<K1,K2,V> clock() { return eviction(CacheEviction.CLOCK); }
 
 		/**
 		 * Specifies the default supplier function for computing values when keys are not found.
@@ -428,7 +495,17 @@ public class Cache2<K1,K2,V> {
 	private final int maxSize;
 	private final CacheMode cacheMode;
 	private final Function2<K1,K2,V> supplier;
-	private final AtomicInteger cacheHits = new AtomicInteger();
+	private final LongAdder cacheHits = new LongAdder();
+	private final LongAdder misses = new LongAdder();
+	private final LongAdder evictions = new LongAdder();
+	private final CacheEviction eviction;
+	private final boolean evicting;
+
+	// Non-null only when evicting (shared mode).
+	private final CacheEvictor evictor;
+
+	// Non-null only when evicting in thread-local mode.
+	private final ThreadLocal<CacheEvictor> threadLocalEvictor;
 
 	/**
 	 * Constructor.
@@ -441,25 +518,38 @@ public class Cache2<K1,K2,V> {
 		this.supplier = builder.supplier;
 		this.isThreadLocal = builder.threadLocal;
 
-		if (isThreadLocal) {
-			// Thread-local mode: each thread gets its own map
-			if (builder.cacheMode == WEAK) {
-				this.threadLocalMap = ThreadLocal.withInitial(() -> Collections.synchronizedMap(new WeakHashMap<>()));
-			} else {
-				this.threadLocalMap = ThreadLocal.withInitial(() -> new ConcurrentHashMap<>());
-			}
+		this.eviction = CacheDefaults.resolveEviction(builder.eviction, Builder.DEFAULT_EVICTION, builder.cacheMode, builder.cacheModeSet, builder.maxSize, builder.maxSizeSet);
+		this.evicting = this.eviction != CacheEviction.CLEAR_ALL;
+		var policy = this.eviction;
+		var max = this.maxSize;
+		if (evicting) {
+			this.evictor = isThreadLocal ? null : new CacheEvictor(policy, max, true, evictions);
+			this.threadLocalEvictor = isThreadLocal ? ThreadLocal.withInitial(() -> new CacheEvictor(policy, max, false, evictions)) : null;
 			this.map = null;
-		} else {
-			// Normal mode: shared map across all threads
-			if (builder.cacheMode == WEAK) {
-				this.map = Collections.synchronizedMap(new WeakHashMap<>());
-			} else {
-				this.map = new ConcurrentHashMap<>();
-			}
 			this.threadLocalMap = null;
+		} else {
+			this.evictor = null;
+			this.threadLocalEvictor = null;
+			if (isThreadLocal) {
+				// Thread-local mode: each thread gets its own map
+				if (builder.cacheMode == WEAK) {
+					this.threadLocalMap = ThreadLocal.withInitial(() -> Collections.synchronizedMap(new WeakHashMap<>()));
+				} else {
+					this.threadLocalMap = ThreadLocal.withInitial(() -> new ConcurrentHashMap<>());
+				}
+				this.map = null;
+			} else {
+				// Normal mode: shared map across all threads
+				if (builder.cacheMode == WEAK) {
+					this.map = Collections.synchronizedMap(new WeakHashMap<>());
+				} else {
+					this.map = new ConcurrentHashMap<>();
+				}
+				this.threadLocalMap = null;
+			}
 		}
 		if (builder.logOnExit) {
-			shutdownMessage(() -> builder.id + ":  hits=" + cacheHits.get() + ", misses: " + size());
+			shutdownMessage(() -> builder.id + ":  hits=" + cacheHits.sum() + ", misses=" + misses.sum() + ", evictions=" + evictions.sum());
 		}
 	}
 
@@ -467,6 +557,10 @@ public class Cache2<K1,K2,V> {
 	 * Removes all entries from the cache.
 	 */
 	public void clear() {
+		if (evicting) {
+			ev().clear();
+			return;
+		}
 		getMap().clear();
 	}
 
@@ -482,6 +576,8 @@ public class Cache2<K1,K2,V> {
 		if (isThreadLocal && threadLocalMap != null) {
 			threadLocalMap.remove();
 		}
+		if (isThreadLocal && threadLocalEvictor != null)
+			threadLocalEvictor.remove();
 	}
 
 	/**
@@ -492,7 +588,8 @@ public class Cache2<K1,K2,V> {
 	 * @return <jk>true</jk> if the cache contains the key pair.
 	 */
 	public boolean containsKey(K1 key1, K2 key2) {
-		return getMap().containsKey(Tuple2.of(key1, key2));
+		var mk = Tuple2.of(key1, key2);
+		return evicting ? ev().containsKey(mk) : getMap().containsKey(mk);
 	}
 
 	/**
@@ -505,7 +602,7 @@ public class Cache2<K1,K2,V> {
 		// ConcurrentHashMap doesn't allow null values, so null can never be in the cache
 		if (value == null)
 			return false;
-		return getMap().containsValue(value);
+		return evicting ? ev().containsValue(value) : getMap().containsValue(value);
 	}
 
 	/**
@@ -551,7 +648,8 @@ public class Cache2<K1,K2,V> {
 	 * <h4 class='section'>Behavior:</h4>
 	 * <ul class='spaced-list'>
 	 * 	<li>If the cache is disabled, always invokes the supplier without caching
-	 * 	<li>If the cache exceeds {@link Builder#maxSize(int)}, clears all entries before storing the new value
+	 * 	<li>If the cache exceeds {@link Builder#maxSize(int)}, makes room according to the cache's {@link CacheEviction} policy before storing the new value
+	 * 	<li>The supplier runs outside any lock; when two threads compute the same key, the first stored value wins and is returned to both callers
 	 * 	<li>Thread-safe: Multiple threads can safely call this method concurrently
 	 * 	<li>The supplier may be called multiple times for the same key pair in concurrent scenarios
 	 * 		(due to {@link ConcurrentHashMap#putIfAbsent(Object, Object)} semantics)
@@ -579,19 +677,28 @@ public class Cache2<K1,K2,V> {
 		reqnn("supplier", supplier);
 		if (cacheMode == NONE)
 			return supplier.get();
+		if (evicting)
+			return getEvicting(key1, key2, supplier);
 		var m = getMap();
 		var wrapped = Tuple2.of(key1, key2);
 		V v = m.get(wrapped);
 		if (v == null) {
-			if (size() > maxSize)
+			misses.increment();
+			var n = size();
+			if (n > maxSize) {
+				evictions.add(n);
 				clear();
+			}
 			v = supplier.get();
 			if (v == null)
 				m.remove(wrapped);
-			else
-				m.putIfAbsent(wrapped, v);
+			else {
+				var winner = m.putIfAbsent(wrapped, v);
+				if (nn(winner))
+					v = winner;
+			}
 		} else {
-			cacheHits.incrementAndGet();
+			cacheHits.increment();
 		}
 		return v;
 	}
@@ -606,56 +713,97 @@ public class Cache2<K1,K2,V> {
 	 *
 	 * <h4 class='section'>Cache Effectiveness:</h4>
 	 * <p>
-	 * You can calculate the cache hit ratio using:
+	 * Compare this counter with {@link #getCacheEvictions()} to judge whether the maximum size is large enough:
 	 * <p class='bjava'>
-	 * 	<jk>int</jk> <jv>hits</jv> = <jv>cache</jv>.getCacheHits();
-	 * 	<jk>int</jk> <jv>misses</jv> = <jv>cache</jv>.size();
-	 * 	<jk>int</jk> <jv>total</jv> = <jv>hits</jv> + <jv>misses</jv>;
-	 * 	<jk>double</jk> <jv>hitRatio</jv> = (<jk>double</jk>) <jv>hits</jv> / <jv>total</jv>;  <jc>// 0.0 to 1.0</jc>
+	 * 	<jk>long</jk> <jv>hits</jv> = <jv>cache</jv>.getCacheHits();
+	 * 	<jk>long</jk> <jv>evictions</jv> = <jv>cache</jv>.getCacheEvictions();
 	 * </p>
+	 *
+	 * <p>
+	 * A high eviction count relative to the hit count suggests the maximum size is too small.
+	 * Misses are reported on exit when <c>logOnExit</c> is enabled.
 	 *
 	 * <h4 class='section'>Notes:</h4>
 	 * <ul>
 	 * 	<li>This counter is never reset, even when {@link #clear()} is called
-	 * 	<li>Thread-safe using {@link AtomicInteger}
+	 * 	<li>Thread-safe using {@link LongAdder}
 	 * 	<li>Returns 0 if the cache is disabled
 	 * </ul>
 	 *
 	 * @return The total number of cache hits since creation.
 	 */
-	public int getCacheHits() { return cacheHits.get(); }
+	public long getCacheHits() { return cacheHits.sum(); }
+
+	/**
+	 * Returns the number of entries removed by the eviction policy since this cache was created.
+	 *
+	 * <p>
+	 * Under {@link CacheEviction#CLEAR_ALL} this adds the number of entries cleared each time the cache is cleared for being over its maximum size (a best-effort count under concurrency).
+	 * Explicit {@link #clear()} and remove calls are not counted.
+	 *
+	 * @return The eviction count.
+	 * @since 10.0.1
+	 */
+	public long getCacheEvictions() { return evictions.sum(); }
+
+	long missesForTest() { return misses.sum(); }
+
+	CacheEviction evictionForTest() { return eviction; }
+
+	CacheEvictor evictorForTest() { return evicting ? ev() : null; }
 
 	/**
 	 * Returns <jk>true</jk> if the cache contains no entries.
 	 *
 	 * @return <jk>true</jk> if the cache is empty.
 	 */
-	public boolean isEmpty() { return getMap().isEmpty(); }
+	public boolean isEmpty() { return evicting ? ev().isEmpty() : getMap().isEmpty(); }
 
 	/**
 	 * Associates the specified value with the specified key pair.
+	 *
+	 * <p>
+	 * Under {@link CacheEviction#FIFO} and {@link CacheEviction#CLOCK} the cache stays within its maximum size, evicting another entry if needed.
+	 * Under {@link CacheEviction#CLEAR_ALL} a <c>put</c> never clears the cache, so repeated puts can grow it past the maximum size.
 	 *
 	 * @param key1 The first key. Can be <jk>null</jk> (null keys are supported like any other key).
 	 * @param key2 The second key. Can be <jk>null</jk> (null keys are supported like any other key).
 	 * @param value The value to associate with the key pair.
 	 * @return The previous value associated with the key pair, or <jk>null</jk> if there was no mapping.
 	 */
+	@SuppressWarnings({
+		"unchecked" // The evictor stores Object; V is enforced by the public API
+	})
 	public V put(K1 key1, K2 key2, V value) {
+		var mk = Tuple2.of(key1, key2);
+		if (evicting) {
+			var e = ev();
+			return (V)(value == null ? e.remove(mk) : e.put(mk, value));
+		}
 		var m = getMap();
 		if (value == null)
-			return m.remove(Tuple2.of(key1, key2));
-		return m.put(Tuple2.of(key1, key2), value);
+			return m.remove(mk);
+		return m.put(mk, value);
 	}
 
 	/**
 	 * Removes the entry for the specified key pair from the cache.
 	 *
+	 * <p>
+	 * Under {@link CacheEviction#FIFO} this is O(n) in the number of cached entries.
+	 *
 	 * @param key1 The first key. Can be <jk>null</jk> (null keys are supported like any other key).
 	 * @param key2 The second key. Can be <jk>null</jk> (null keys are supported like any other key).
 	 * @return The previous value associated with the key pair, or <jk>null</jk> if there was no mapping.
 	 */
+	@SuppressWarnings({
+		"unchecked" // The evictor stores Object; V is enforced by the public API
+	})
 	public V remove(K1 key1, K2 key2) {
-		return getMap().remove(Tuple2.of(key1, key2));
+		var mk = Tuple2.of(key1, key2);
+		if (evicting)
+			return (V)ev().remove(mk);
+		return getMap().remove(mk);
 	}
 
 	/**
@@ -664,8 +812,30 @@ public class Cache2<K1,K2,V> {
 	 * @return The number of cached entries.
 	 */
 	public int size() {
-		return getMap().size();
+		return evicting ? ev().size() : getMap().size();
 	}
+
+	@SuppressWarnings({
+		"unchecked" // The evictor stores Object; V is enforced by the public API
+	})
+	private V getEvicting(K1 key1, K2 key2, java.util.function.Supplier<V> supplier) {
+		var e = ev();
+		var mk = Tuple2.of(key1, key2);
+		var v = (V)e.get(mk);
+		if (nn(v)) {
+			cacheHits.increment();
+			return v;
+		}
+		misses.increment();
+		v = supplier.get();
+		if (v == null) {
+			e.removeIfPresent(mk);
+			return null;
+		}
+		return (V)e.putIfAbsent(mk, v);
+	}
+
+	private CacheEvictor ev() { return isThreadLocal ? threadLocalEvictor.get() : evictor; }
 
 	/**
 	 * Gets the map for the current thread.

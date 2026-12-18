@@ -108,13 +108,13 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "URL fetch with HTTPS/loopback check, bounded response body, and optional XML signature validation."
+    reviewer: sonnet
+    note: "Metadata fetch requires secure or loopback URL, bounded body size, timeouts, and valid-metadata requirement; signature check applies only when a signing certificate is supplied"
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
-      src/main/java/org/apache/juneau/rest/server/auth/saml/SamlAuthFilter.java: 921e4cb7b716494bb1a9b980cd27c4d81a121ee4
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
+      src/main/java/org/apache/juneau/rest/server/auth/saml/SamlAuthFilter.java: 71cbbac873ce325b42f55185f58d714e999705a3
       src/main/java/org/apache/juneau/rest/server/auth/saml/SamlXml.java: 3884515b96db8c2ecbe2c8762cc1a8a66ef0c45c
   src/main/java/org/apache/juneau/rest/server/auth/saml/SamlXml.java:
     blob: 3884515b96db8c2ecbe2c8762cc1a8a66ef0c45c

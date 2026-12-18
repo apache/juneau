@@ -26,10 +26,10 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: Log4j2 adapter for logger level management with parsed level validation and ROOT constant
+    reviewer: sonnet
+    note: "Log level backend; exposure controlled by the registering mixin"
     depends-on:
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/management/DumpsManager.java: 99792e6b14cbd7e8f93b704784be47470377eb62
   src/main/java/org/apache/juneau/rest/server/management/logging/LogbackLogBackend.java:
@@ -39,9 +39,9 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: Logback adapter for logger level management with backend verification and level parsing validation
+    reviewer: sonnet
+    note: "LogbackLogBackend: plain library class with accessors and helpers in module juneau-rest-server-management-logging"
     depends-on:
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/management/DumpsManager.java: 99792e6b14cbd7e8f93b704784be47470377eb62

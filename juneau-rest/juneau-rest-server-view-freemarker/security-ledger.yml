@@ -23,16 +23,16 @@ files:
     blob: 6994cf5bb359032393ec8ee49956a8e4d7371371
     tier: 1
     tier-source: rules
-    status: reviewed-safe
+    status: needs-review
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "Path traversal protected via resolveVirtualPathSafely, template names validated, FreeMarker hardened with ALLOWS_NOTHING_RESOLVER and API disabled, HTML output encoding."
+    reviewer: sonnet
+    note: ""
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
-      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
   src/main/java/org/apache/juneau/rest/server/view/freemarker/FreemarkerMixin.java:
     blob: d70f9d9bef7ba4e6e672b6776cb2c420b419984b
     tier: 1
@@ -40,12 +40,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "Wrapper/mixin delegating to FreemarkerDispatcher; builder pattern with defaults, no direct security operations here."
+    reviewer: sonnet
+    note: "Mixin forwarding the wildcard route to the dispatcher worker, which validates the template name."
     depends-on:
-      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
   src/main/java/org/apache/juneau/rest/server/view/freemarker/FreemarkerRenderScope.java:
     blob: bd863d058c1af6b3e73dc306a92caa2664a5b7dd
     tier: 0
@@ -101,16 +101,16 @@ files:
     blob: 649971cac1c2c3b4998403421b813c00df4910bb
     tier: 1
     tier-source: rules
-    status: reviewed-safe
+    status: needs-review
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "Response processor validates template names for path traversal via gateTemplateName, requires allowed extensions, respects caller headers."
+    reviewer: sonnet
+    note: ""
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
-      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: d8039fb6f12cdeb62bdbe84f8158b5c9e2afbb19
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/processor/LegacyHttpResponseAdapter.java: 5793c0bded16dd5dcdaaa8b0941727ad46c814f1
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/processor/MdcAsyncListener.java: 09dbb7d46ed868cf63da7f240f4accd2f8d74aa2

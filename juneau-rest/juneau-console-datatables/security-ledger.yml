@@ -26,13 +26,13 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "Generates column descriptors from bean metadata for DataTables; no unbounded sizes or untrusted input."
+    reviewer: sonnet
+    note: Builds DataTables column definitions from bean property metadata and schema titles.
     depends-on:
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: 3af33e664f2573d145205bb838fae406eb5d7f5d
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: d5ca36b2be13a24392d5c5c97470ac5a1c53eb24
   src/main/java/org/apache/juneau/console/datatables/DataTablesMixin.java:
     blob: b02fa403fd31fb6bfd09b16c42c6505293ef01f1
     tier: 1
@@ -40,13 +40,13 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "Mixin serving first-party DataTables glue script from classpath; glue script cached in AtomicReference."
+    reviewer: sonnet
+    note: Serves a fixed bundled script resource with fixed content type
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
-      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
   src/main/java/org/apache/juneau/console/datatables/DataTablesRequest.java:
     blob: fe3099eb3d691cd65ce9f527ff99ae51c14332bf
     tier: 1
@@ -78,20 +78,20 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "Builds DataTables-ready HTML tables using DOM beans; all HTML escaping handled by HtmlSerializer."
+    reviewer: sonnet
+    note: "Table builder over rows using column definitions; cell content goes through element builders"
     depends-on:
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: 3af33e664f2573d145205bb838fae406eb5d7f5d
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: d5ca36b2be13a24392d5c5c97470ac5a1c53eb24
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlDocSerializerSession.java: df3382ca8bb8ae2980790c11504d61383686a01b
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlParserSession.java: 8d570291a033f79b96298fd2ddb9b583a4e8330f
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlSchemaDocSerializerSession.java: f13ebddbc690c6f3389106589865303df9f33b30
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlSchemaSerializerSession.java: 78933938934991e37e6f3b01d62b04d8c285ff15
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlSerializerSession.java: 4329f3aafee7c2e99715bd5cbf3e23786a7e6d68
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlStrippedDocSerializerSession.java: 5e93a0c74f8f09641e8228544c0dc4a6433ebad8
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlTag.java: f7c1b2db187f4a60a5294a08824c1f01f9d791b8
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlTag.java: e8690d31054cef26101b331fa5ba0cc69550cfdd
   src/main/java/org/apache/juneau/console/datatables/adapter/DataTablesQuery.java:
     blob: 4f490b95a18a334ed7f0f32eb1993aa3d41c9d37
     tier: 1

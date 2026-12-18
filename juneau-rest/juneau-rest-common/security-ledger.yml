@@ -242,13 +242,13 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: Factory methods for HTTP parts with annotation-based name lookups and checked reflection.
+    reviewer: sonnet
+    note: "HttpParts: plain library class with accessors and helpers in module juneau-rest-common"
     depends-on:
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: 3af33e664f2573d145205bb838fae406eb5d7f5d
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: d5ca36b2be13a24392d5c5c97470ac5a1c53eb24
   src/main/java/org/apache/juneau/http/HttpProtocolVersion.java:
     blob: 940baf413f3385fd0f5699aced3c3944286a8936
     tier: 1
@@ -992,12 +992,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: Typed HTTP header factory class delegating to parent constructor.
+    reviewer: sonnet
+    note: Header value holder parsing a boolean from a string.
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
   src/main/java/org/apache/juneau/http/header/HttpCsvHeader.java:
     blob: 70f3400ededc00ebea2661c1bacb10b5e804ce1c
     tier: 1
@@ -1737,10 +1737,10 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "Metadata holder for Remote interface, caches and validates annotated interfaces."
+    reviewer: sonnet
+    note: "Reads developer remote interface annotations into cached metadata; allowPrivateUrls, retries and throwOnError default to off or zero."
     depends-on:
       juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/svl/ExprEvaluator.java: 53e31b43b797bfd42d0689812cadc1c30ca961c1
       juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/svl/ExprSegment.java: 5c5cb90636e2e4c10d64070adb18cc7f03564a03
@@ -1755,12 +1755,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: Method metadata holder with validation and defensive array copying.
+    reviewer: sonnet
+    note: "Annotation-derived method metadata; part serializer classes come from declared annotations only; structural validation of url and multipart parameters"
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: d8039fb6f12cdeb62bdbe84f8158b5c9e2afbb19
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/BaseHttpPartParserSession.java: e40791903665c8ebb1b1da5ced343d55582fbef4
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/HttpPartParserSession.java: 989221346154250acd5ffa05b8e121f847777dfc
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/SimplePartParserSession.java: b6c97dc485317c580bec7b174453a71e9a9a6938
@@ -2551,14 +2551,14 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "Metadata builder for Request annotations, processes reflection only."
+    reviewer: sonnet
+    note: Request bean metadata resolved from annotations
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: d8039fb6f12cdeb62bdbe84f8158b5c9e2afbb19
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: 3af33e664f2573d145205bb838fae406eb5d7f5d
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: d5ca36b2be13a24392d5c5c97470ac5a1c53eb24
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/BaseHttpPartParserSession.java: e40791903665c8ebb1b1da5ced343d55582fbef4
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/HttpPartParserSession.java: 989221346154250acd5ffa05b8e121f847777dfc
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/SimplePartParserSession.java: b6c97dc485317c580bec7b174453a71e9a9a6938
@@ -2569,12 +2569,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "Metadata for Request bean properties, reflection-based processing."
+    reviewer: sonnet
+    note: "RequestBeanPropertyMeta: metadata holder derived from annotations in module juneau-rest-common"
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: d8039fb6f12cdeb62bdbe84f8158b5c9e2afbb19
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/BaseHttpPartParserSession.java: e40791903665c8ebb1b1da5ced343d55582fbef4
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/HttpPartParserSession.java: 989221346154250acd5ffa05b8e121f847777dfc
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/SimplePartParserSession.java: b6c97dc485317c580bec7b174453a71e9a9a6938
@@ -2585,13 +2585,13 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "Metadata builder for Response annotations, reflection-based processing."
+    reviewer: sonnet
+    note: "ResponseBeanMeta: metadata holder derived from annotations in module juneau-rest-common"
     depends-on:
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: 3af33e664f2573d145205bb838fae406eb5d7f5d
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: d5ca36b2be13a24392d5c5c97470ac5a1c53eb24
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/BaseHttpPartParserSession.java: e40791903665c8ebb1b1da5ced343d55582fbef4
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/HttpPartParserSession.java: 989221346154250acd5ffa05b8e121f847777dfc
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/SimplePartParserSession.java: b6c97dc485317c580bec7b174453a71e9a9a6938
@@ -2602,12 +2602,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "Metadata for Response bean properties, reflection-based processing."
+    reviewer: sonnet
+    note: "Metadata holder for response bean property; parser and serializer classes come from annotations."
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: d8039fb6f12cdeb62bdbe84f8158b5c9e2afbb19
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/BaseHttpPartParserSession.java: e40791903665c8ebb1b1da5ced343d55582fbef4
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/HttpPartParserSession.java: 989221346154250acd5ffa05b8e121f847777dfc
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/SimplePartParserSession.java: b6c97dc485317c580bec7b174453a71e9a9a6938

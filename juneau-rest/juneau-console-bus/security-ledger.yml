@@ -23,16 +23,16 @@ files:
     blob: b54482956d663f0b6f29d99f96ae93d814e0bb71
     tier: 1
     tier-source: rules
-    status: reviewed-safe
+    status: needs-review
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "Session POST body bounded at 64KB, session ID from path with lookup check, origin and host headers validated on both endpoints."
+    reviewer: sonnet
+    note: ""
     depends-on:
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json/JsonParserSession.java: 35438fdc29f732c178d50a342fde1cc7abbcda0a
-      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json/JsonParserSession.java: d2480368982a4e275fe58d656b222644ee2b4006
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
   src/main/java/org/apache/juneau/console/bus/BusFrames.java:
     blob: 8699491e670aa9c52ec0672964b51debf1617ee8
     tier: 1
@@ -52,13 +52,13 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "Topic patterns validated via regex, per-request authorizer enforced, defaults deny all topics unless explicitly allowed."
+    reviewer: sonnet
+    note: "Policy defaults to deny-all authorizer, same-origin check on, bounded sessions/frames/rates; topics validated by patterns; anyCaller and noSameOriginCheck are explicit opt-outs"
     depends-on:
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/filter/CsrfBoundary.java: 91ab902e6a06957494326ba16a41f262fcdced4c
-      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/filter/CsrfTokens.java: 62f586ccc5c44ac993ee1b022ea6c4e1c1961a1f
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/filter/CsrfTokens.java: e12412f7b869244c90ac619baf5a776cb03455f4
   src/main/java/org/apache/juneau/console/bus/BusRefusal.java:
     blob: 5552836ed38f57ae4cfc1ca370de9ed9a72d38ae
     tier: 1
@@ -90,10 +90,10 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "Session body read capped at 64KB limit, pump loop bounded by frame polarity."
+    reviewer: sonnet
+    note: Stream pump with a 64 KiB cap on the session body
     depends-on:
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/sse/SseParserSession.java: f5001aa93c759b49a2e3ee0e57eb926e53f1f138
   src/main/java/org/apache/juneau/console/bus/FrameSink.java:
@@ -127,10 +127,10 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "Bounded queue with pending frame count tracking, enforces max frame limit with backpressure."
+    reviewer: sonnet
+    note: "SseFrameSink: plain library class with accessors and helpers in module juneau-console-bus"
     depends-on:
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/sse/SseParserSession.java: f5001aa93c759b49a2e3ee0e57eb926e53f1f138
   src/main/java/org/apache/juneau/console/bus/UpstreamHandler.java:

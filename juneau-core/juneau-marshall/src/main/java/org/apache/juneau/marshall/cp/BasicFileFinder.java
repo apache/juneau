@@ -61,9 +61,20 @@ public class BasicFileFinder implements FileFinder {
 
 	private static final ResourceBundle.Control RB_CONTROL = ResourceBundle.Control.getControl(Control.FORMAT_DEFAULT);
 
-	private final Map<String,LocalFile> files = new ConcurrentHashMap<>();
-	private final Map<Locale,Map<String,LocalFile>> localizedFiles = new ConcurrentHashMap<>();
+	// The name caches evict with CLOCK once MAX_CACHED_NAMES is reached; an evicted name is re-resolved from the roots on next use.
+	private final Cache<String,LocalFile> files = newNameCache();
+	private final Map<Locale,Cache<String,LocalFile>> localizedFiles = new ConcurrentHashMap<>();
 	private final Map<String,LocalFile> resolvedFiles = new ConcurrentHashMap<>();
+
+	private static Cache<String,LocalFile> newNameCache() {
+		// Pinned explicitly: per-instance caches must not follow the global cache mode/logOnExit knobs.
+		return Cache.of(String.class, LocalFile.class)
+			.cacheMode(CacheMode.FULL)
+			.maxSize(MAX_CACHED_NAMES)
+			.clock()
+			.logOnExit(false, "BasicFileFinder.names")
+			.build();
+	}
 
 	private final LocalDir[] roots;
 	private final long cachingLimit;
@@ -116,6 +127,11 @@ public class BasicFileFinder implements FileFinder {
 	/** Returns the number of locales that currently have a name cache.  Package-private for tests. */
 	int localeCacheSize() {
 		return localizedFiles.size();
+	}
+
+	/** Returns <jk>true</jk> if the non-localized name cache holds the given name.  Package-private for tests. */
+	boolean isNameCachedForTest(String name) {
+		return files.containsKey(normalizeName(name));
 	}
 
 	/** Returns the number of entries in the non-localized name cache.  Package-private for tests. */
@@ -181,11 +197,11 @@ public class BasicFileFinder implements FileFinder {
 			return oe();
 
 		// Per-locale caches are only kept for a bounded number of locales; other locales resolve without a name cache.
-		Map<String,LocalFile> fileCache = null;
+		Cache<String,LocalFile> fileCache = null;
 		if (locale == null)
 			fileCache = files;
 		else if (localizedFiles.size() < maxCachedLocales || localizedFiles.containsKey(locale))
-			fileCache = localizedFiles.computeIfAbsent(locale, x -> new ConcurrentHashMap<>());
+			fileCache = localizedFiles.computeIfAbsent(locale, x -> newNameCache());
 
 		LocalFile lf = fileCache == null ? null : fileCache.get(name);
 
@@ -211,7 +227,7 @@ public class BasicFileFinder implements FileFinder {
 					break;
 			}
 
-			if (nn(lf) && (isExcludedPath(found) || isIgnoredFile(lf.getName()) || isExcludedPath(lf.getRealName())))
+			if (nn(lf) && (isExcludedPath(found) || isIgnoredFile(lf.getName()) || isExcludedPath(lf.getRealName()) || isExcludedPath(roots[foundRoot].getRealRelativePath(lf))))
 				lf = null;
 
 			if (nn(lf)) {
@@ -227,7 +243,7 @@ public class BasicFileFinder implements FileFinder {
 					else
 						cacheIfSmall(lf);
 				}
-				if (nn(fileCache) && fileCache.size() < MAX_CACHED_NAMES)
+				if (nn(fileCache))
 					fileCache.put(name, lf);
 			}
 		}
@@ -343,6 +359,8 @@ public class BasicFileFinder implements FileFinder {
 
 	/** Returns <jk>true</jk> if an exclude pattern matches the full relative path. */
 	private boolean isExcludedPath(String path) {
+		if (path == null)
+			return false;
 		for (var p : exclude)
 			if (p.matcher(path).matches())
 				return true;

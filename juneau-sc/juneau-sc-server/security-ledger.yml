@@ -26,12 +26,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: Entry point verifies required configuration settings before starting microservice.
+    reviewer: sonnet
+    note: "App: plain library class with accessors and helpers in module juneau-sc-server"
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: d8039fb6f12cdeb62bdbe84f8158b5c9e2afbb19
       juneau-microservice/juneau-microservice-jetty:src/main/java/org/apache/juneau/microservice/jetty/JettyServerComponent.java: e2fcf847323d31384f12c686ef4c62b91f069814
       juneau-microservice/juneau-microservice:src/main/java/org/apache/juneau/microservice/Microservice.java: b75780059a195dd892696db6919adc68392b7a0e
   src/main/java/org/apache/juneau/server/config/repository/BranchNames.java:
@@ -102,25 +102,25 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "JGit wrapper validates branch names and enforces file size limits; credentials never hardcoded and cleared after use."
+    reviewer: sonnet
+    note: "Git operations on a configured repository; branch names validated; blob reads capped by size; force push defaults to false."
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: d8039fb6f12cdeb62bdbe84f8158b5c9e2afbb19
   src/main/java/org/apache/juneau/server/config/rest/ConfigApiKeyGuard.java:
-    blob: 481cdd88ca004010119e402c0edd21ea51e25e85
+    blob: 0ac336e42de7169c288c0cf06f45207e0466f0cf
     tier: 1
     tier-source: rules
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "API key guard uses constant-time comparison, fails closed when unconfigured, enforces TLS by default."
+    reviewer: sonnet
+    note: "API key guard comparing the bearer or key header in constant time, rejecting when no key is configured, and requiring a secure or loopback non-forwarded channel unless the insecure flag, default false, is set."
     depends-on:
-      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
   src/main/java/org/apache/juneau/server/config/rest/LoadConfigResource.java:
     blob: 0f5df3ecc08613bee011fa42e20a8c051a2ece75
     tier: 1
@@ -128,10 +128,10 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: REST endpoint validates path parameters via GetConfiguration constructor and returns generic error messages.
+    reviewer: sonnet
+    note: Config lookup maps argument failures to generic bad-request and forbidden responses
     depends-on:
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json/JsonParserSession.java: 35438fdc29f732c178d50a342fde1cc7abbcda0a
-      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json/JsonParserSession.java: d2480368982a4e275fe58d656b222644ee2b4006
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a

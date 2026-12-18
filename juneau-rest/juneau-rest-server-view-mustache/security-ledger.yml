@@ -26,13 +26,13 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "Path traversal validation via resolveVirtualPathSafely; template extension and plain-name checks; factory resolution bounded."
+    reviewer: sonnet
+    note: "MustacheDispatcher: plain library class with accessors and helpers in module juneau-rest-server-view-mustache"
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
-      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
   src/main/java/org/apache/juneau/rest/server/view/mustache/MustacheMixin.java:
     blob: 1452acbca94be178cc4d377ef2a1e90e815ef8aa
     tier: 0
@@ -91,12 +91,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "Applies path traversal gate to typed-View returns; validates extension via ViewTemplateNames; delegates to MustacheDispatcher."
+    reviewer: sonnet
+    note: "MustacheViewRenderer: plain library class with accessors and helpers in module juneau-rest-server-view-mustache"
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
-      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/processor/LegacyHttpResponseAdapter.java: 5793c0bded16dd5dcdaaa8b0941727ad46c814f1
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/processor/MdcAsyncListener.java: 09dbb7d46ed868cf63da7f240f4accd2f8d74aa2

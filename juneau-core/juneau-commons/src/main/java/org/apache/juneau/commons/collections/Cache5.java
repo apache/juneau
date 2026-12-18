@@ -58,6 +58,27 @@ import org.apache.juneau.commons.function.*;
  * remains strongly reachable elsewhere. If guaranteed retention is required, use {@link CacheMode#FULL} (the
  * default mode) instead of WEAK. See {@link CacheMode#WEAK} for details.
  *
+ * <h2 class='section'>Eviction:</h2>
+ * <p>
+ * The policy used to make room when the cache exceeds its maximum size is chosen with
+ * {@link Builder#eviction(CacheEviction)} (or the <c>fifo()</c> and <c>clock()</c> shortcuts):
+ * <ul class='spaced-list'>
+ * 	<li>{@link CacheEviction#CLEAR_ALL} (default) - the entire cache is cleared.  It may briefly hold <c>maxSize + 1</c> entries.
+ * 	<li>{@link CacheEviction#FIFO} - the oldest entry is evicted.  Removing an entry by key is O(n).
+ * 	<li>{@link CacheEviction#CLOCK} - an entry that has not been read since the last sweep is evicted.
+ * </ul>
+ *
+ * <p>
+ * Reads are lock-free under every policy.  A <c>put</c> is bounded under <c>FIFO</c> and <c>CLOCK</c> but not under
+ * <c>CLEAR_ALL</c>, which only clears when a value is computed through <c>get</c>.  <c>FIFO</c> and <c>CLOCK</c> are rejected together with an
+ * explicit {@link CacheMode#WEAK} mode or a <c>maxSize</c> below 1, and fall back to <c>CLEAR_ALL</c> when the
+ * conflict comes from a system property.  When a policy other than <c>CLEAR_ALL</c> is used, keys must not call back
+ * into the cache from <c>hashCode</c> or <c>equals</c>.
+ *
+ * <p>
+ * The default policy can be set with the system property <c>juneau.cache.eviction</c> (<c>CLEAR_ALL</c>,
+ * <c>FIFO</c> or <c>CLOCK</c>, case-insensitive; an invalid value falls back to <c>CLEAR_ALL</c>).
+ *
  * <h2 class='section'>See Also:</h2>
  * <ul>
  * 	<li class='jc'>{@link Cache}
@@ -94,8 +115,10 @@ public class Cache5<K1,K2,K3,K4,K5,V> {
 
 		// Resolved once per JVM.  Looking these up per builder is expensive because Settings iterates every
 		// registered PropertySource (including the manifest scanner), and Cache builders are created very frequently.
-		private static final CacheMode DEFAULT_CACHE_MODE = env("juneau.cache.mode", CacheMode.FULL);
-		private static final int DEFAULT_MAX_SIZE = env("juneau.cache.maxSize", 1000);
+		// Read as strings and parsed so a bad value falls back to the default instead of failing class initialization.
+		private static final CacheMode DEFAULT_CACHE_MODE = CacheMode.parse(env("juneau.cache.mode", "FULL"));
+		private static final CacheEviction DEFAULT_EVICTION = CacheEviction.parse(env("juneau.cache.eviction", "CLEAR_ALL"));
+		private static final int DEFAULT_MAX_SIZE = CacheDefaults.parseMaxSize(env("juneau.cache.maxSize", "1000"));
 		private static final boolean DEFAULT_LOG_ON_EXIT = env("juneau.cache.logOnExit", false);
 
 		CacheMode cacheMode;
@@ -104,6 +127,9 @@ public class Cache5<K1,K2,K3,K4,K5,V> {
 		boolean logOnExit;
 		boolean threadLocal;
 		Function5<K1,K2,K3,K4,K5,V> supplier;
+		CacheEviction eviction;       // null = not set by the caller
+		boolean cacheModeSet;
+		boolean maxSizeSet;
 
 		Builder() {
 			cacheMode = DEFAULT_CACHE_MODE;
@@ -140,6 +166,7 @@ public class Cache5<K1,K2,K3,K4,K5,V> {
 		 */
 		public Builder<K1,K2,K3,K4,K5,V> cacheMode(CacheMode value) {
 			cacheMode = value;
+			cacheModeSet = true;
 			return this;
 		}
 
@@ -148,7 +175,7 @@ public class Cache5<K1,K2,K3,K4,K5,V> {
 		 *
 		 * <p>
 		 * When enabled, the cache will register a shutdown hook that logs the cache name,
-		 * total cache hits, and total cache misses (size of cache) to help analyze cache effectiveness.
+		 * total cache hits, misses and evictions to help analyze cache effectiveness.
 		 *
 		 * @param value Whether to enable logging on exit.
 		 * @param idValue The identifier to use in the log message.
@@ -175,13 +202,52 @@ public class Cache5<K1,K2,K3,K4,K5,V> {
 		/**
 		 * Specifies the maximum number of entries allowed in this cache.
 		 *
-		 * @param value The maximum number of cache entries. Must be positive.
+		 * @param value The maximum number of cache entries. Must be at least 1 when an eviction policy other than {@link CacheEviction#CLEAR_ALL} is used.
 		 * @return This object for method chaining.
 		 */
 		public Builder<K1,K2,K3,K4,K5,V> maxSize(int value) {
 			maxSize = value;
+			maxSizeSet = true;
 			return this;
 		}
+
+		/**
+		 * Specifies the policy used to make room when the cache is over its maximum size.
+		 *
+		 * <p>
+		 * Default value: {@link CacheEviction#CLEAR_ALL} (or value of system property <c>juneau.cache.eviction</c>).
+		 * {@link CacheEviction#FIFO} and {@link CacheEviction#CLOCK} evict a single entry at a time and require a
+		 * <c>maxSize</c> of at least 1.  The policy is ignored in {@link CacheMode#NONE NONE} mode.
+		 *
+		 * <p>
+		 * {@link #build()} throws an {@link IllegalArgumentException} if a policy other than <c>CLEAR_ALL</c> was set in code
+		 * together with an explicit {@link CacheMode#WEAK WEAK} mode or an explicit <c>maxSize</c> below 1.  When the
+		 * conflicting value came from a system property instead, the cache falls back to <c>CLEAR_ALL</c>.
+		 *
+		 * @param value The eviction policy.  Can be <jk>null</jk> to use the default.
+		 * @return This object for method chaining.
+		 * @since 10.0.1
+		 */
+		public Builder<K1,K2,K3,K4,K5,V> eviction(CacheEviction value) {
+			eviction = value;
+			return this;
+		}
+
+		/**
+		 * Shortcut for <c>eviction(CacheEviction.FIFO)</c>.
+		 *
+		 * @return This object for method chaining.
+		 * @since 10.0.1
+		 */
+		public Builder<K1,K2,K3,K4,K5,V> fifo() { return eviction(CacheEviction.FIFO); }
+
+		/**
+		 * Shortcut for <c>eviction(CacheEviction.CLOCK)</c>.
+		 *
+		 * @return This object for method chaining.
+		 * @since 10.0.1
+		 */
+		public Builder<K1,K2,K3,K4,K5,V> clock() { return eviction(CacheEviction.CLOCK); }
 
 		/**
 		 * Specifies the default supplier function for computing values when keys are not found.
@@ -292,7 +358,17 @@ public class Cache5<K1,K2,K3,K4,K5,V> {
 	private final int maxSize;
 	private final CacheMode cacheMode;
 	private final Function5<K1,K2,K3,K4,K5,V> supplier;
-	private final AtomicInteger cacheHits = new AtomicInteger();
+	private final LongAdder cacheHits = new LongAdder();
+	private final LongAdder misses = new LongAdder();
+	private final LongAdder evictions = new LongAdder();
+	private final CacheEviction eviction;
+	private final boolean evicting;
+
+	// Non-null only when evicting (shared mode).
+	private final CacheEvictor evictor;
+
+	// Non-null only when evicting in thread-local mode.
+	private final ThreadLocal<CacheEvictor> threadLocalEvictor;
 
 	/**
 	 * Constructor.
@@ -305,25 +381,38 @@ public class Cache5<K1,K2,K3,K4,K5,V> {
 		this.supplier = builder.supplier;
 		this.isThreadLocal = builder.threadLocal;
 
-		if (isThreadLocal) {
-			// Thread-local mode: each thread gets its own map
-			if (builder.cacheMode == WEAK) {
-				this.threadLocalMap = ThreadLocal.withInitial(() -> Collections.synchronizedMap(new WeakHashMap<>()));
-			} else {
-				this.threadLocalMap = ThreadLocal.withInitial(() -> new ConcurrentHashMap<>());
-			}
+		this.eviction = CacheDefaults.resolveEviction(builder.eviction, Builder.DEFAULT_EVICTION, builder.cacheMode, builder.cacheModeSet, builder.maxSize, builder.maxSizeSet);
+		this.evicting = this.eviction != CacheEviction.CLEAR_ALL;
+		var policy = this.eviction;
+		var max = this.maxSize;
+		if (evicting) {
+			this.evictor = isThreadLocal ? null : new CacheEvictor(policy, max, true, evictions);
+			this.threadLocalEvictor = isThreadLocal ? ThreadLocal.withInitial(() -> new CacheEvictor(policy, max, false, evictions)) : null;
 			this.map = null;
-		} else {
-			// Normal mode: shared map across all threads
-			if (builder.cacheMode == WEAK) {
-				this.map = Collections.synchronizedMap(new WeakHashMap<>());
-			} else {
-				this.map = new ConcurrentHashMap<>();
-			}
 			this.threadLocalMap = null;
+		} else {
+			this.evictor = null;
+			this.threadLocalEvictor = null;
+			if (isThreadLocal) {
+				// Thread-local mode: each thread gets its own map
+				if (builder.cacheMode == WEAK) {
+					this.threadLocalMap = ThreadLocal.withInitial(() -> Collections.synchronizedMap(new WeakHashMap<>()));
+				} else {
+					this.threadLocalMap = ThreadLocal.withInitial(() -> new ConcurrentHashMap<>());
+				}
+				this.map = null;
+			} else {
+				// Normal mode: shared map across all threads
+				if (builder.cacheMode == WEAK) {
+					this.map = Collections.synchronizedMap(new WeakHashMap<>());
+				} else {
+					this.map = new ConcurrentHashMap<>();
+				}
+				this.threadLocalMap = null;
+			}
 		}
 		if (builder.logOnExit) {
-			shutdownMessage(() -> builder.id + ":  hits=" + cacheHits.get() + ", misses: " + size());
+			shutdownMessage(() -> builder.id + ":  hits=" + cacheHits.sum() + ", misses=" + misses.sum() + ", evictions=" + evictions.sum());
 		}
 	}
 
@@ -331,6 +420,10 @@ public class Cache5<K1,K2,K3,K4,K5,V> {
 	 * Removes all entries from the cache.
 	 */
 	public void clear() {
+		if (evicting) {
+			ev().clear();
+			return;
+		}
 		getMap().clear();
 	}
 
@@ -346,6 +439,8 @@ public class Cache5<K1,K2,K3,K4,K5,V> {
 		if (isThreadLocal && threadLocalMap != null) {
 			threadLocalMap.remove();
 		}
+		if (isThreadLocal && threadLocalEvictor != null)
+			threadLocalEvictor.remove();
 	}
 
 	/**
@@ -359,7 +454,8 @@ public class Cache5<K1,K2,K3,K4,K5,V> {
 	 * @return <jk>true</jk> if the cache contains the five-part key.
 	 */
 	public boolean containsKey(K1 key1, K2 key2, K3 key3, K4 key4, K5 key5) {
-		return getMap().containsKey(Tuple5.of(key1, key2, key3, key4, key5));
+		var mk = Tuple5.of(key1, key2, key3, key4, key5);
+		return evicting ? ev().containsKey(mk) : getMap().containsKey(mk);
 	}
 
 	/**
@@ -372,7 +468,7 @@ public class Cache5<K1,K2,K3,K4,K5,V> {
 		// ConcurrentHashMap doesn't allow null values, so null can never be in the cache
 		if (value == null)
 			return false;
-		return getMap().containsValue(value);
+		return evicting ? ev().containsValue(value) : getMap().containsValue(value);
 	}
 
 	/**
@@ -407,19 +503,28 @@ public class Cache5<K1,K2,K3,K4,K5,V> {
 		reqnn("supplier", supplier);
 		if (cacheMode == NONE)
 			return supplier.get();
+		if (evicting)
+			return getEvicting(key1, key2, key3, key4, key5, supplier);
 		var m = getMap();
 		var wrapped = Tuple5.of(key1, key2, key3, key4, key5);
 		V v = m.get(wrapped);
 		if (v == null) {
-			if (size() > maxSize)
+			misses.increment();
+			var n = size();
+			if (n > maxSize) {
+				evictions.add(n);
 				clear();
+			}
 			v = supplier.get();
 			if (v == null)
 				m.remove(wrapped);
-			else
-				m.putIfAbsent(wrapped, v);
+			else {
+				var winner = m.putIfAbsent(wrapped, v);
+				if (nn(winner))
+					v = winner;
+			}
 		} else {
-			cacheHits.incrementAndGet();
+			cacheHits.increment();
 		}
 		return v;
 	}
@@ -429,17 +534,39 @@ public class Cache5<K1,K2,K3,K4,K5,V> {
 	 *
 	 * @return The total number of cache hits since creation.
 	 */
-	public int getCacheHits() { return cacheHits.get(); }
+	public long getCacheHits() { return cacheHits.sum(); }
+
+	/**
+	 * Returns the number of entries removed by the eviction policy since this cache was created.
+	 *
+	 * <p>
+	 * Under {@link CacheEviction#CLEAR_ALL} this adds the number of entries cleared each time the cache is cleared for being over its maximum size (a best-effort count under concurrency).
+	 * Explicit {@link #clear()} and remove calls are not counted.
+	 *
+	 * @return The eviction count.
+	 * @since 10.0.1
+	 */
+	public long getCacheEvictions() { return evictions.sum(); }
+
+	long missesForTest() { return misses.sum(); }
+
+	CacheEviction evictionForTest() { return eviction; }
+
+	CacheEvictor evictorForTest() { return evicting ? ev() : null; }
 
 	/**
 	 * Returns <jk>true</jk> if the cache contains no entries.
 	 *
 	 * @return <jk>true</jk> if the cache is empty.
 	 */
-	public boolean isEmpty() { return getMap().isEmpty(); }
+	public boolean isEmpty() { return evicting ? ev().isEmpty() : getMap().isEmpty(); }
 
 	/**
 	 * Associates the specified value with the specified five-part key.
+	 *
+	 * <p>
+	 * Under {@link CacheEviction#FIFO} and {@link CacheEviction#CLOCK} the cache stays within its maximum size, evicting another entry if needed.
+	 * Under {@link CacheEviction#CLEAR_ALL} a <c>put</c> never clears the cache, so repeated puts can grow it past the maximum size.
 	 *
 	 * @param key1 The first key. Can be <jk>null</jk> (null keys are supported like any other key).
 	 * @param key2 The second key. Can be <jk>null</jk> (null keys are supported like any other key).
@@ -450,15 +577,26 @@ public class Cache5<K1,K2,K3,K4,K5,V> {
 	 * @return The previous value associated with the five-part key, or <jk>null</jk> if there was no mapping.
 	 *
 	 */
+	@SuppressWarnings({
+		"unchecked" // The evictor stores Object; V is enforced by the public API
+	})
 	public V put(K1 key1, K2 key2, K3 key3, K4 key4, K5 key5, V value) {
+		var mk = Tuple5.of(key1, key2, key3, key4, key5);
+		if (evicting) {
+			var e = ev();
+			return (V)(value == null ? e.remove(mk) : e.put(mk, value));
+		}
 		var m = getMap();
 		if (value == null)
-			return m.remove(Tuple5.of(key1, key2, key3, key4, key5));
-		return m.put(Tuple5.of(key1, key2, key3, key4, key5), value);
+			return m.remove(mk);
+		return m.put(mk, value);
 	}
 
 	/**
 	 * Removes the entry for the specified five-part key from the cache.
+	 *
+	 * <p>
+	 * Under {@link CacheEviction#FIFO} this is O(n) in the number of cached entries.
 	 *
 	 * @param key1 The first key. Can be <jk>null</jk> (null keys are supported like any other key).
 	 * @param key2 The second key. Can be <jk>null</jk> (null keys are supported like any other key).
@@ -468,8 +606,14 @@ public class Cache5<K1,K2,K3,K4,K5,V> {
 	 * @return The previous value associated with the five-part key, or <jk>null</jk> if there was no mapping.
 	 *
 	 */
+	@SuppressWarnings({
+		"unchecked" // The evictor stores Object; V is enforced by the public API
+	})
 	public V remove(K1 key1, K2 key2, K3 key3, K4 key4, K5 key5) {
-		return getMap().remove(Tuple5.of(key1, key2, key3, key4, key5));
+		var mk = Tuple5.of(key1, key2, key3, key4, key5);
+		if (evicting)
+			return (V)ev().remove(mk);
+		return getMap().remove(mk);
 	}
 
 	/**
@@ -478,8 +622,30 @@ public class Cache5<K1,K2,K3,K4,K5,V> {
 	 * @return The number of cached entries.
 	 */
 	public int size() {
-		return getMap().size();
+		return evicting ? ev().size() : getMap().size();
 	}
+
+	@SuppressWarnings({
+		"unchecked" // The evictor stores Object; V is enforced by the public API
+	})
+	private V getEvicting(K1 key1, K2 key2, K3 key3, K4 key4, K5 key5, java.util.function.Supplier<V> supplier) {
+		var e = ev();
+		var mk = Tuple5.of(key1, key2, key3, key4, key5);
+		var v = (V)e.get(mk);
+		if (nn(v)) {
+			cacheHits.increment();
+			return v;
+		}
+		misses.increment();
+		v = supplier.get();
+		if (v == null) {
+			e.removeIfPresent(mk);
+			return null;
+		}
+		return (V)e.putIfAbsent(mk, v);
+	}
+
+	private CacheEvictor ev() { return isThreadLocal ? threadLocalEvictor.get() : evictor; }
 
 	/**
 	 * Gets the map for the current thread.

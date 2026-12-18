@@ -219,12 +219,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "Null-checks response content before writing empty body for JSON-RPC notifications; delegates non-null to chain."
+    reviewer: sonnet
+    note: Finishes an empty notification response when no content is set
     depends-on:
-      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
   src/main/java/org/apache/juneau/rest/server/mcp/v20260728/McpOperationContext.java:
     blob: 91f747382a2e579a8fbf41e8736db89fc268ea93
     tier: 1
@@ -292,10 +292,10 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "OAuth resource-server config; disabled by default, validates resource URI and token validator when enabled."
+    reviewer: sonnet
+    note: "Resource server config holder; audience claim required by default"
     depends-on:
       juneau-rest/juneau-rest-server-auth-oauth:src/main/java/org/apache/juneau/rest/server/auth/oauth/OAuthFilter.java: d9a60c90e157f83a88ea704028c4ce25bb0db011
   src/main/java/org/apache/juneau/rest/server/mcp/v20260728/McpResourceServerSupport.java:
@@ -305,12 +305,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "Resource-server bearer gate with origin-root validation, audience matching, scope enforcement, and RFC 9728 PRM support."
+    reviewer: sonnet
+    note: "McpResourceServerSupport: plain library class with accessors and helpers in module juneau-rest-server-mcp-v20260728"
     depends-on:
-      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
   src/main/java/org/apache/juneau/rest/server/mcp/v20260728/McpRestServlet.java:
     blob: 273ef9820bf47a1ede71871c7c4d6f3bfeca094e
     tier: 1
@@ -318,25 +318,25 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "Abstract MCP servlet with atomic memoization of options, bearer gate, and well-known RFC 9728 PRM routes."
+    reviewer: sonnet
+    note: "McpRestServlet: plain library class with accessors and helpers in module juneau-rest-server-mcp-v20260728"
     depends-on:
-      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
   src/main/java/org/apache/juneau/rest/server/mcp/v20260728/McpRevision.java:
     blob: bcfffffd468c96428e99896d8b8c5347ab490673
     tier: 1
     tier-source: rules
-    status: reviewed-safe
+    status: needs-review
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "MCP dispatch with MRTR pause-resume, per-operation scope enforcement, RFC 8785 argument hashing, replay protection, bounded traversal."
+    reviewer: sonnet
+    note: ""
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: d8039fb6f12cdeb62bdbe84f8158b5c9e2afbb19
   src/main/java/org/apache/juneau/rest/server/mcp/v20260728/McpSchemaSafety.java:
     blob: 0b961cd2a7bcf4a55a718d5a261aae63f571dc1b
     tier: 1

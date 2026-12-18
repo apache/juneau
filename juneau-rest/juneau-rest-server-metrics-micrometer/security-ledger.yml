@@ -26,38 +26,38 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "Resolves bean-store MeterRegistry and invokes scrape() reflectively with specific method name bounded, exceptions caught."
+    reviewer: sonnet
+    note: Looks up the meter registry bean and calls its scrape method by fixed name when present.
     depends-on:
-      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
   src/main/java/org/apache/juneau/rest/server/metrics/micrometer/MetricsMixin.java:
     blob: 622ccfaec1be58e9c9e271d4b3eea668b483bd71
     tier: 1
     tier-source: rules
-    status: reviewed-safe
+    status: needs-review
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "REST endpoint delegates to manager, null-checks scrape output, throws NotImplemented if unavailable."
+    reviewer: sonnet
+    note: ""
     depends-on:
-      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
   src/main/java/org/apache/juneau/rest/server/metrics/micrometer/MetricsResource.java:
     blob: 20d79877cf667561f9a6cbaa5b6aa50b44c2b1e9
     tier: 1
     tier-source: rules
-    status: reviewed-safe
+    status: needs-review
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: Child resource endpoint delegates to manager with identical logic and null-checks as mixin.
+    reviewer: sonnet
+    note: ""
     depends-on:
-      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
   src/main/java/org/apache/juneau/rest/server/metrics/micrometer/MicrometerMetricsRecorder.java:
     blob: 4ae0fd09324c1865505aaf878272a72a959cfeba
     tier: 1

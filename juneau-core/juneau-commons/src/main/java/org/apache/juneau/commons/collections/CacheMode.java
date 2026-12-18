@@ -95,8 +95,8 @@ public enum CacheMode {
 	 *
 	 * <p>
 	 * Provides the best performance with lock-free reads and writes. Cached entries
-	 * will remain in memory until explicitly removed or the cache is cleared due to
-	 * exceeding the maximum size.
+	 * will remain in memory until explicitly removed or evicted according to the cache's
+	 * {@link CacheEviction} policy when it exceeds the maximum size.
 	 *
 	 * <p>
 	 * This is the default and recommended mode for most use cases, offering:

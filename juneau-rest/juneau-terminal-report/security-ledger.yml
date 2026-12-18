@@ -184,12 +184,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: TerminalEvent validates all inputs with range checks and enum parsing.
+    reviewer: sonnet
+    note: "TerminalEvent: plain library class with accessors and helpers in module juneau-terminal-report"
     depends-on:
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json/JsonParserSession.java: 35438fdc29f732c178d50a342fde1cc7abbcda0a
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json/JsonParserSession.java: d2480368982a4e275fe58d656b222644ee2b4006
   src/main/java/org/apache/juneau/terminal/report/TerminalViewChecks.java:
     blob: e5d55868a16149b533c6a46cd7cb2b38249d55d4
     tier: 1

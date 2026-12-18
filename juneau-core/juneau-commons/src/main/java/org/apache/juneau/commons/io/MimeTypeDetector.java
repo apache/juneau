@@ -324,7 +324,7 @@ public class MimeTypeDetector {
 	 *
 	 * @return The number of cache hits.
 	 */
-	public int getCacheHits() { return cache.getCacheHits(); }
+	public long getCacheHits() { return cache.getCacheHits(); }
 
 	/**
 	 * Returns the current cache size.

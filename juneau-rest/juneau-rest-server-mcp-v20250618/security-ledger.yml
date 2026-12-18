@@ -50,12 +50,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "Schema validation for MCP tools; bounded iteration with identity-map cycle detection."
+    reviewer: sonnet
+    note: "Dispatches json rpc methods to registered handlers; tool and prompt names matched against registered handlers; input schema validated; internal errors return a generic message."
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: d8039fb6f12cdeb62bdbe84f8158b5c9e2afbb19
   src/main/java/org/apache/juneau/rest/server/mcp/v20250618/McpSchemaSafety.java:
     blob: 76c97915b3c8e82b667faf498f6f0a238332223a
     tier: 1
@@ -75,12 +75,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "Adapter for typed prompt handlers; JSON roundtrip with exception handling on bind failure."
+    reviewer: sonnet
+    note: "Adapter binding prompt argument maps to a declared type through JSON, replying with a generic invalid params error on failure."
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: d8039fb6f12cdeb62bdbe84f8158b5c9e2afbb19
   src/main/java/org/apache/juneau/rest/server/mcp/v20250618/McpTypedPromptHandler.java:
     blob: ff1686f7c7fce68335db7d4e9e69bce8e0aa4402
     tier: 0

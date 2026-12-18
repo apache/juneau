@@ -151,7 +151,7 @@ import org.apache.juneau.commons.reflect.*;
  * <p>
  * <c>String</c>-to-{@link Class} conversion resolves the class without running its static initializer.  A converter
  * created with {@link #BasicConverter(Predicate)} additionally vets each class name with the specified guard and
- * rejects names the guard does not permit.  {@link #INSTANCE} has no guard.
+ * rejects names the guard does not permit.  {@link #INSTANCE} uses the default guard, {@link #isDefaultClassNameAllowed(String)}.
  *
  * <h2 class='section'>Thread Safety:</h2>
  * <p>
@@ -170,6 +170,52 @@ public class BasicConverter extends CachingConverter {
 	 * Singleton instance.
 	 */
 	public static final BasicConverter INSTANCE = new BasicConverter();
+
+	/** Maximum accepted length of a class name by the default class-name check. */
+	public static final int MAX_CLASS_NAME_LENGTH = 4096;
+
+	private static final String[] DEFAULT_DENIED_PREFIXES = {
+		"java.lang.reflect.", "java.lang.invoke.", "java.lang.instrument.", "java.lang.management.",
+		"javax.script.", "javax.management.", "sun.", "jdk.internal.", "com.sun.", "jdk.nashorn.",
+		"java.rmi.", "javax.rmi.", "javax.naming.", "java.beans."
+	};
+
+	private static final String[] DEFAULT_DENIED_NAMES = {
+		"java.lang.Runtime", "java.lang.ProcessBuilder", "java.lang.Process", "java.lang.ClassLoader",
+		"java.lang.System", "java.lang.Thread", "java.lang.ThreadGroup", "java.net.URLClassLoader",
+		"java.lang.Module", "java.lang.ModuleLayer", "java.lang.SecurityManager", "java.lang.StackWalker",
+		"java.lang.ProcessHandle", "java.security.SecureClassLoader"
+	};
+
+	/**
+	 * Built-in class-name check used when no explicit guard is configured.
+	 *
+	 * <p>
+	 * Returns <jk>false</jk> for names in platform-internal, reflection, invocation, scripting, management and
+	 * process-control packages, and for a small set of runtime-control types.  Array descriptor forms such as
+	 * {@code "[Ljava.lang.Runtime;"} and FQCN array forms are checked by their component name.
+	 *
+	 * @param name The candidate class name.  Can be <jk>null</jk> (returns <jk>false</jk>).
+	 * @return <jk>true</jk> if the name is permitted by default.
+	 */
+	public static boolean isDefaultClassNameAllowed(String name) {
+		if (name == null || name.length() > MAX_CLASS_NAME_LENGTH)
+			return false;
+		var n = name.trim();
+		while (n.startsWith("["))
+			n = n.substring(1);
+		if (n.startsWith("L") && n.endsWith(";"))
+			n = n.substring(1, n.length() - 1);
+		while (n.endsWith("[]"))
+			n = n.substring(0, n.length() - 2);
+		for (var d : DEFAULT_DENIED_NAMES)
+			if (eq(n, d) || n.startsWith(d + "$"))
+				return false;
+		for (var p : DEFAULT_DENIED_PREFIXES)
+			if (n.startsWith(p))
+				return false;
+		return true;
+	}
 
 	private static final Set<String> FACTORY_METHOD_NAMES = Set.of(
 		"fromString", "valueOf", "of", "from", "parse", "create", "forName", "fromValue", "builder"
@@ -196,10 +242,10 @@ public class BasicConverter extends CachingConverter {
 	 * Constructor.
 	 *
 	 * <p>
-	 * Creates a converter with no class-name guard.
+	 * Creates a converter that vets class names with {@link #isDefaultClassNameAllowed(String)}.
 	 */
 	protected BasicConverter() {
-		this(null);
+		this(BasicConverter::isDefaultClassNameAllowed);
 	}
 
 	/**

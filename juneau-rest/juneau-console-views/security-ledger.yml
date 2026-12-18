@@ -73,16 +73,16 @@ files:
     blob: 3ca56f8769c20d8ced0c2c56667a89c20a9c39a6
     tier: 1
     tier-source: rules
-    status: reviewed-safe
+    status: needs-review
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "Endpoint mixin for async job SSE streams and cancellation, capability-gated access, resume value validation."
+    reviewer: sonnet
+    note: ""
     depends-on:
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/sse/SseParserSession.java: f5001aa93c759b49a2e3ee0e57eb926e53f1f138
-      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
   src/main/java/org/apache/juneau/console/views/BadgeDef.java:
     blob: 9979f2b47f124ccbea6c01586232bdb87e38e73f
     tier: 1
@@ -427,14 +427,14 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "Mixin serving bean details; requests validated via regex patterns; serves only readable bean properties."
+    reviewer: sonnet
+    note: "Row ids and segments validated by patterns; only declared servable properties projected; lookup failures return not-found"
     depends-on:
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
-      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: 3af33e664f2573d145205bb838fae406eb5d7f5d
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: d5ca36b2be13a24392d5c5c97470ac5a1c53eb24
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
   src/main/java/org/apache/juneau/console/views/RowJobSubmit.java:
     blob: 1799297f9257aa60ec4ae6dd8a4b753acbb65da4
     tier: 1
@@ -531,13 +531,13 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "Endpoint helpers; validates runId and after token against regex patterns; page size capped at 2000."
+    reviewer: sonnet
+    note: Run id and token validated by pattern and page size capped at 2000 events
     depends-on:
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json/JsonParserSession.java: 35438fdc29f732c178d50a342fde1cc7abbcda0a
-      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json/JsonParserSession.java: d2480368982a4e275fe58d656b222644ee2b4006
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
       juneau-rest/juneau-terminal-report:src/main/java/org/apache/juneau/terminal/report/JUnitXmlParser.java: d9f7e3072dee4fa354c9b06f032b2179ababd3ee
   src/main/java/org/apache/juneau/console/views/TerminalViewLog.java:
     blob: 33380b4f64322363ee989b37af2a49dcafbcb830
@@ -559,13 +559,13 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: Mixin interface with checked runId and delegated authorization.
+    reviewer: sonnet
+    note: "TerminalViewMixin: plain library class with accessors and helpers in module juneau-console-views"
     depends-on:
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json/JsonParserSession.java: 35438fdc29f732c178d50a342fde1cc7abbcda0a
-      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json/JsonParserSession.java: d2480368982a4e275fe58d656b222644ee2b4006
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
   src/main/java/org/apache/juneau/console/views/TerminalViewPage.java:
     blob: d59bc00e4600b90d059b2a938ccc76f93c645aa2
     tier: 1
@@ -573,12 +573,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: Data transfer object with bounded page sizes and token validation.
+    reviewer: sonnet
+    note: "TerminalViewPage: plain library class with accessors and helpers in module juneau-console-views"
     depends-on:
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json/JsonParserSession.java: 35438fdc29f732c178d50a342fde1cc7abbcda0a
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json/JsonParserSession.java: d2480368982a4e275fe58d656b222644ee2b4006
       juneau-rest/juneau-terminal-report:src/main/java/org/apache/juneau/terminal/report/JUnitXmlParser.java: d9f7e3072dee4fa354c9b06f032b2179ababd3ee
   src/main/java/org/apache/juneau/console/views/TerminalViewSource.java:
     blob: f8a17567a97f99a36565010a3d481d87119235ee
@@ -626,12 +626,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: Asset-serving mixin with validated symbol name and script-tag blocking.
+    reviewer: sonnet
+    note: "Serves fixed classpath assets by constant path; symbol route name must match a lowercase alnum pattern up to 64 chars and svg with script is refused."
     depends-on:
-      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
   src/main/java/org/apache/juneau/console/views/VisibilityRule.java:
     blob: ff47bb53da20d61a5f5b1293f533623c08309772
     tier: 1

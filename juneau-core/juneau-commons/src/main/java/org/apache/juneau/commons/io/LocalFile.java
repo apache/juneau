@@ -241,6 +241,22 @@ public class LocalFile {
 	}
 
 	/**
+	 * Returns the real path of this file (symbolic links resolved, and the on-disk letter case on case-insensitive file systems).
+	 *
+	 * @return The real path, or <jk>null</jk> for classpath files or if the real path cannot be determined.
+	 */
+	public Path getRealPath() {
+		if (nn(path)) {
+			try {
+				return path.toRealPath();
+			} catch (@SuppressWarnings("unused") IOException e) {
+				// Fall through.
+			}
+		}
+		return null;
+	}
+
+	/**
 	 * Returns an input stream for reading the contents of this file.
 	 *
 	 * <p>

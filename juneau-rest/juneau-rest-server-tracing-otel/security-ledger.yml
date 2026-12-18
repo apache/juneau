@@ -23,15 +23,15 @@ files:
     blob: 97e006420fec5e7934007e0d71801eac395b0abe
     tier: 1
     tier-source: rules
-    status: reviewed-safe
+    status: needs-review
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "OpenTelemetry hook bridge; sets bounded span attributes from HTTP requests and propagates W3C trace context."
+    reviewer: sonnet
+    note: ""
     depends-on:
-      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
   src/main/java/org/apache/juneau/rest/server/tracing/otel/RestRequestTextMapGetter.java:
     blob: cfb21a5798a1b61b39c0bd616f3f37e4585a08ed
     tier: 1
@@ -39,12 +39,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "TextMapGetter for extracting W3C trace headers from RestRequest; stateless singleton with bounded header lookups."
+    reviewer: sonnet
+    note: "RestRequestTextMapGetter: plain library class with accessors and helpers in module juneau-rest-server-tracing-otel"
     depends-on:
-      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
   src/main/java/org/apache/juneau/rest/server/tracing/otel/TraceContextCarrierTextMapGetter.java:
     blob: a4f9bfd1cf4052fc6579e728008915aa0b4486a7
     tier: 1

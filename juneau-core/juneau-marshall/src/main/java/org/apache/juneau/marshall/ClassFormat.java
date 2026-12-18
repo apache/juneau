@@ -21,6 +21,8 @@ import static org.apache.juneau.commons.utils.StringUtils.*;
 
 import java.util.function.*;
 
+import org.apache.juneau.commons.conversion.*;
+
 /**
  * Supported wire formats for {@link Class} values.
  *
@@ -158,26 +160,13 @@ public enum ClassFormat {
 	SIMPLE_NAME;
 
 	/** Maximum accepted length of a class name on the parser path. */
-	public static final int MAX_NAME_LENGTH = 4096;
+	public static final int MAX_NAME_LENGTH = BasicConverter.MAX_CLASS_NAME_LENGTH;
 
 	/** Maximum accepted number of array dimensions on the parser path (the JVM limit). */
 	public static final int MAX_ARRAY_DIMENSIONS = 255;
 
 	/** Maximum number of nested-type rewrite attempts made for one name. */
 	public static final int MAX_NESTED_ATTEMPTS = 16;
-
-	private static final String[] DEFAULT_DENIED_PREFIXES = {
-		"java.lang.reflect.", "java.lang.invoke.", "java.lang.instrument.", "java.lang.management.",
-		"javax.script.", "javax.management.", "sun.", "jdk.internal.", "com.sun.", "jdk.nashorn.",
-		"java.rmi.", "javax.rmi.", "javax.naming.", "java.beans."
-	};
-
-	private static final String[] DEFAULT_DENIED_NAMES = {
-		"java.lang.Runtime", "java.lang.ProcessBuilder", "java.lang.Process", "java.lang.ClassLoader",
-		"java.lang.System", "java.lang.Thread", "java.lang.ThreadGroup", "java.net.URLClassLoader",
-		"java.lang.Module", "java.lang.ModuleLayer", "java.lang.SecurityManager", "java.lang.StackWalker",
-		"java.lang.ProcessHandle", "java.security.SecureClassLoader"
-	};
 
 	/**
 	 * Built-in class-name check used when no explicit guard is configured.
@@ -191,22 +180,7 @@ public enum ClassFormat {
 	 * @return <jk>true</jk> if the name is permitted by default.
 	 */
 	public static boolean isDefaultClassNameAllowed(String name) {
-		if (name == null || name.length() > MAX_NAME_LENGTH)
-			return false;
-		var n = name.trim();
-		while (n.startsWith("["))
-			n = n.substring(1);
-		if (n.startsWith("L") && n.endsWith(";"))
-			n = n.substring(1, n.length() - 1);
-		while (n.endsWith("[]"))
-			n = n.substring(0, n.length() - 2);
-		for (var d : DEFAULT_DENIED_NAMES)
-			if (eq(n, d) || n.startsWith(d + "$"))
-				return false;
-		for (var p : DEFAULT_DENIED_PREFIXES)
-			if (n.startsWith(p))
-				return false;
-		return true;
+		return BasicConverter.isDefaultClassNameAllowed(name);
 	}
 
 	/**

@@ -122,12 +122,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "Validates issuer with secure-or-loopback; performs issuer identity check via Nimbus; disables redirects."
+    reviewer: sonnet
+    note: "Discovery requires secure or loopback issuer, no redirects, positive timeouts"
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
   src/main/java/org/apache/juneau/rest/auth/oauth/oidc/OidcDiscoveryException.java:
     blob: 3c83fd3955b5512df7cf78bb661ff0ed5d54c878
     tier: 0
