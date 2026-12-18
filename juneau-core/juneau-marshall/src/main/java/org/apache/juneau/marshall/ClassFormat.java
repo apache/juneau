@@ -17,6 +17,7 @@
 package org.apache.juneau.marshall;
 
 import static org.apache.juneau.commons.utils.Shorts.*;
+import static org.apache.juneau.commons.utils.StringUtils.*;
 
 import java.util.function.*;
 
@@ -319,7 +320,7 @@ public enum ClassFormat {
 				throw new ClassNotFoundException("class not permitted");
 			return result;
 		} catch (ClassNotFoundException firstAttempt) {
-			throw iaex("Could not resolve class '%s' for format %s: %s", value, format, firstAttempt.getMessage());
+			throw iaex("Could not resolve class '%s' for format %s: %s", abbreviate(value, 128), format, abbreviate(firstAttempt.getMessage(), 128));
 		}
 	}
 

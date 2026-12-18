@@ -16,6 +16,7 @@
  */
 package org.apache.juneau.console.views;
 
+import static org.apache.juneau.commons.utils.CollectionUtils.*;
 import static org.apache.juneau.commons.utils.Shorts.*;
 
 import java.util.*;
@@ -353,7 +354,7 @@ public final class BadgeDef {
 		m.put("id", id);
 		if (src != null)
 			m.put("src", src);
-		if (params != null && !params.isEmpty())
+		if (isNotEmpty(params))
 			m.put("params", params);
 		if (refreshMs != null)
 			m.put("refreshMs", refreshMs);
@@ -361,11 +362,11 @@ public final class BadgeDef {
 			var scope = new LinkedHashMap<String,Object>();
 			scope.put("param", scopeParam);
 			scope.put("by", (scopeBy == null ? ScopeBy.NAV : scopeBy).wire());
-			if (scopeValues != null && !scopeValues.isEmpty())
+			if (isNotEmpty(scopeValues))
 				scope.put("values", scopeValues);
 			m.put("scope", scope);
 		}
-		if (label != null && !label.isEmpty())
+		if (isNotEmpty(label))
 			m.put("label", label);
 		if (tooltipMax != null)
 			m.put("tooltipMax", tooltipMax);
@@ -373,7 +374,7 @@ public final class BadgeDef {
 			m.put("href", href);
 		if (stateFilterColumn != null)
 			m.put("stateFilter", Map.of("column", stateFilterColumn));
-		if (refreshes != null && !refreshes.isEmpty() || refreshesAllowMissing != null && !refreshesAllowMissing.isEmpty()) {
+		if (isNotEmpty(refreshes) || isNotEmpty(refreshesAllowMissing)) {
 			var all = new LinkedHashSet<String>();
 			if (refreshes != null)
 				all.addAll(refreshes);
@@ -381,7 +382,7 @@ public final class BadgeDef {
 				all.addAll(refreshesAllowMissing);
 			m.put("refreshes", new ArrayList<>(all));
 		}
-		if (refreshesAllowMissing != null && !refreshesAllowMissing.isEmpty())
+		if (isNotEmpty(refreshesAllowMissing))
 			m.put("refreshesAllowMissing", refreshesAllowMissing);
 		if (placement != null)
 			m.put("placement", placement.wire());
@@ -389,7 +390,7 @@ public final class BadgeDef {
 			m.put("table", table);
 		if (tone != null)
 			m.put("tone", tone.wire());
-		if (visibleWhen != null && !visibleWhen.isEmpty())
+		if (isNotEmpty(visibleWhen))
 			m.put("visibleWhen", VisibilityRule.toMaps(visibleWhen));
 		return m;
 	}

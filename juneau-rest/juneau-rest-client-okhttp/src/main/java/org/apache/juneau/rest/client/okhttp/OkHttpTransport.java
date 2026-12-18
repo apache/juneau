@@ -16,6 +16,7 @@
  */
 package org.apache.juneau.rest.client.okhttp;
 
+import static org.apache.juneau.commons.utils.CollectionUtils.*;
 import static org.apache.juneau.commons.utils.Shorts.*;
 
 import java.io.*;
@@ -184,7 +185,7 @@ public final class OkHttpTransport implements HttpTransport {
 	// Like OkHttp, a ProxySelector answer of null or empty means no proxy.
 	private List<Proxy> selectedProxies(URI uri) {
 		var selected = httpClient.proxySelector().select(uri);
-		return selected == null || selected.isEmpty() ? List.of(Proxy.NO_PROXY) : selected;
+		return isEmpty(selected) ? List.of(Proxy.NO_PROXY) : selected;
 	}
 
 	// OkHttp connects to any host it considers an IP literal without consulting Dns, so the pin never sees one; apply the

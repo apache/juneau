@@ -162,7 +162,7 @@ public class XmlParserSession extends ReaderParserSession implements RecordReada
 	}
 
 	private static int getJsonType(String s) {
-		if (s == null)
+		if (isEmpty(s))
 			return UNKNOWN;
 		var c = s.charAt(0);
 		return switch (c) {
@@ -171,6 +171,8 @@ public class XmlParserSession extends ReaderParserSession implements RecordReada
 			case 's' -> (eq(s, "string") ? STRING : UNKNOWN);
 			case 'b' -> (eq(s, "boolean") ? BOOLEAN : UNKNOWN);
 			case 'n' -> {
+				if (s.length() < 3)
+					yield UNKNOWN;
 				c = s.charAt(2);
 				yield switch (c) {
 					case 'm' -> (eq(s, "number") ? NUMBER : UNKNOWN);
@@ -1093,7 +1095,9 @@ public class XmlParserSession extends ReaderParserSession implements RecordReada
 				sb2.append(getElementAsString(r));
 				depth++;
 			} else if (et == CHARACTERS) {
-				sb2.append(escapeMarkup(getText(r)));
+				var text = getText(r);
+				if (text != null)
+					sb2.append(escapeMarkup(text));
 			} else if (et == END_ELEMENT) {
 				sb2.append(getElementAsString(r));
 				depth--;

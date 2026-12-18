@@ -17,6 +17,7 @@
 package org.apache.juneau.rest.server.health;
 
 import static org.apache.juneau.commons.utils.Shorts.*;
+import static org.apache.juneau.commons.utils.StringUtils.*;
 
 import java.util.*;
 
@@ -128,7 +129,7 @@ public class HealthServlet extends BasicRestServlet {
 	 */
 	protected HealthProbe probeFor(RestRequest req) {
 		var hint = req.getPathInfo();
-		if (hint == null || hint.isEmpty() || eq(hint, "/"))
+		if (isEmpty(hint) || eq(hint, "/"))
 			hint = req.getServletPath();
 		var last = lastSegment(hint);
 		if (eqa(last, "readyz", "ready"))

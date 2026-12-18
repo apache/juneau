@@ -19,6 +19,7 @@ package org.apache.juneau.marshall.html;
 import static org.apache.juneau.commons.utils.ClassUtils.*;
 import static org.apache.juneau.commons.utils.CollectionUtils.*;
 import static org.apache.juneau.commons.utils.Shorts.*;
+import static org.apache.juneau.commons.utils.StringUtils.*;
 import static org.apache.juneau.marshall.html.AsideFloat.*;
 
 import java.lang.reflect.Array;
@@ -424,7 +425,7 @@ public class BasicHtmlDocTemplate implements HtmlDocTemplate {
 	// A stylesheet URI is written inside a quoted CSS string, so it must not contain a character that ends the string or the
 	// element, and an absolute one must be http(s); relative and root-relative references are allowed.
 	private static boolean isSafeStylesheetUri(String uri) {
-		if (uri == null || uri.isEmpty())
+		if (isEmpty(uri))
 			return false;
 		for (var i = 0; i < uri.length(); i++) {
 			var c = uri.charAt(i);

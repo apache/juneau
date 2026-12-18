@@ -103,7 +103,12 @@ final class RleBitPackingEncoder {
 	}
 
 	private void writeVarint(long value) {
-		out.write((int)(value & 0x7F));
+		var v = value;
+		while ((v & ~0x7FL) != 0) {
+			out.write((int)((v & 0x7F) | 0x80));
+			v >>>= 7;
+		}
+		out.write((int)v);
 	}
 
 	/**

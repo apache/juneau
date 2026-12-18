@@ -1002,7 +1002,13 @@ public class BasicBeanStore implements WritableBeanStore {
 	}
 
 	private boolean matchesConditions(java.lang.reflect.AnnotatedElement element) {
-		var classLoader = element instanceof Class<?> element2 ? element2.getClassLoader() : element.getClass().getClassLoader();
+		ClassLoader classLoader;
+		if (element instanceof Class<?> element2)
+			classLoader = element2.getClassLoader();
+		else if (element instanceof java.lang.reflect.Member member)
+			classLoader = member.getDeclaringClass().getClassLoader();
+		else
+			classLoader = element.getClass().getClassLoader();
 		var ctx = new ConditionContext(this, Settings.get(), classLoader, element);
 		for (var c : element.getAnnotationsByType(Conditional.class)) {
 			if (!BeanInstantiator.of(c.value(), this).run().matches(ctx)) {

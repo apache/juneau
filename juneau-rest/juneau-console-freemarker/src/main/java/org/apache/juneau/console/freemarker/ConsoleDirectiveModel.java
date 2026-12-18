@@ -16,6 +16,7 @@
  */
 package org.apache.juneau.console.freemarker;
 
+import static org.apache.juneau.commons.utils.CollectionUtils.*;
 import static org.apache.juneau.commons.utils.Shorts.*;
 
 import java.io.*;
@@ -331,7 +332,7 @@ public final class ConsoleDirectiveModel implements TemplateDirectiveModel {
 	 */
 	private static void checkInlineCsp(RestRequest req) {
 		var values = req.getResponse().getHttpServletResponse().getHeaders("Content-Security-Policy");
-		if (values == null || values.isEmpty())
+		if (isEmpty(values))
 			return;
 		for (var v : values)
 			if (! allowsEval(v))

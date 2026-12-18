@@ -97,7 +97,7 @@ public class HtmlDocSerializer extends HtmlStrippedDocSerializer {
 		private static final Pattern INDEXED_LINK_PATTERN = Pattern.compile("(?s)(\\S*)\\[(\\d+)\\]\\:(.*)");
 
 		private static <T> List<T> copy(List<T> s) {
-			return s == null || s.isEmpty() ? null : cp(s);
+			return isEmpty(s) ? null : cp(s);
 		}
 
 		private static <T> List<T> copy(T[] s) {

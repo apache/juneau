@@ -17,6 +17,7 @@
 package org.apache.juneau.server.config.repository;
 
 import static org.apache.juneau.commons.utils.Shorts.*;
+import static org.apache.juneau.commons.utils.StringUtils.*;
 
 import java.io.*;
 import java.util.*;
@@ -143,7 +144,7 @@ public class GetConfiguration implements Command, GetValue<Map<String,ConfigItem
 
 	// Project becomes a file name, so no separators at all.
 	private static void validateProject(String value) {
-		if (value == null || value.isEmpty() || value.startsWith("-") || value.contains("\\") || value.contains("..") || value.indexOf('\0') >= 0 || value.contains("/"))
+		if (isEmpty(value) || value.startsWith("-") || value.contains("\\") || value.contains("..") || value.indexOf('\0') >= 0 || value.contains("/"))
 			throw new IllegalArgumentException("Invalid project value.");
 	}
 }

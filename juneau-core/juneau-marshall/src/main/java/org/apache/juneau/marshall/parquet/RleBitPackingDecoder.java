@@ -33,6 +33,8 @@ final class RleBitPackingDecoder {
 	private final int[] bitPackedBuffer = new int[8];
 	private int rleValue;
 	private int rleCount;
+	private int bitPackedGroupsLeft;
+
 	RleBitPackingDecoder(byte[] data, int bitWidth) {
 		this(new ByteArrayInputStream(data), bitWidth);
 	}
@@ -57,13 +59,26 @@ final class RleBitPackingDecoder {
 		if (bitPackedRead < bitPackedCount) {
 			return bitPackedBuffer[bitPackedRead++];
 		}
-		var header = readVarint();
-		if ((header & 1) == 1) {
+		if (bitPackedGroupsLeft > 0) {
+			bitPackedGroupsLeft--;
 			readBitPackedGroup();
 			bitPackedRead = 1;
 			return bitPackedBuffer[0];
 		}
-		var count = (int)(header >>> 1);
+		var header = readVarint();
+		if ((header & 1) == 1) {
+			var groups = header >>> 1;
+			if (groups < 1 || groups > Integer.MAX_VALUE)
+				throw new IOException("Invalid bit-packed run length.");
+			bitPackedGroupsLeft = (int)groups - 1;
+			readBitPackedGroup();
+			bitPackedRead = 1;
+			return bitPackedBuffer[0];
+		}
+		var runLength = header >>> 1;
+		if (runLength < 1 || runLength > Integer.MAX_VALUE)
+			throw new IOException("Invalid run length.");
+		var count = (int)runLength;
 		var bytesPerValue = (bitWidth + 7) / 8;
 		rleValue = 0;
 		for (int i = 0; i < bytesPerValue; i++) {
@@ -100,14 +115,21 @@ final class RleBitPackingDecoder {
 		bitPackedRead = 0;
 	}
 
+	// Reads an unsigned LEB128 varint (7 data bits per byte, high bit set on continuation bytes).
 	private long readVarint() throws IOException {
-		var b = in.read();
-		if (b < 0)
-			return 0;
-		return b & 0x7FL;
+		var result = 0L;
+		for (var shift = 0; shift < 35; shift += 7) {
+			var b = in.read();
+			if (b < 0)
+				throw new EOFException("Unexpected end of RLE/bit-packing data.");
+			result |= (b & 0x7FL) << shift;
+			if ((b & 0x80) == 0)
+				return result;
+		}
+		throw new IOException("Varint too long.");
 	}
 
 	boolean hasNext() throws IOException {
-		return rleCount > 0 || bitPackedRead < bitPackedCount || in.available() > 0;
+		return rleCount > 0 || bitPackedRead < bitPackedCount || bitPackedGroupsLeft > 0 || in.available() > 0;
 	}
 }

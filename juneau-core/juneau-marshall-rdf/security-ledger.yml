@@ -397,28 +397,28 @@ files:
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlUtils.java: 7923d15b043cf1c76d17d949a004390d3b06d766
       src/main/java/org/apache/juneau/marshall/jena/RdfParserSession.java: a64da7155ffc6a8a2d0e4ad98da3b94756e2b694
   src/main/java/org/apache/juneau/marshall/jena/RdfParserSession.java:
-    blob: 4b321fe0efd27227f54b7f0b36ee098ef1f434f2
+    blob: 98bfa33c9e7fb39a565cbfbbc9dee178a1e3879d
     tier: 2
     tier-source: rules
-    status: needs-review
+    status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 2
     reviewer: opus
-    note: ""
+    note: "list traversal tracks visited nodes; nesting depth guarded; doctype check precedes XML parsing; remote contexts off by default"
     depends-on:
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: b3234575521c2b36bfe6d7f0b3bd400d5451a9aa
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: a40197ce5b639565207175821c0260b6794abcf4
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 5e6d5f05a31c93ff2155294812f7ffa0f5670231
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/InputStreamParserSession.java: 617642a5eb387fad157cd0c9c1a256d715dac404
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/ParserSession.java: b440bcec662b1b77568132845fafb8beeebc0ca1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/ParserSession.java: 5016af0cd6d96ce6ce517a6972ab5671aed48332
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/ReaderParser.java: 3cf5c9e2dc29951578e02c9ca511677bb2515f14
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/ReaderParserSession.java: ea26c63e6e9420746ee17c9d48df924352a5067d
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlConfig.java: 4ddabd72a42a9969d741c190a0613609a44b1c25
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlEventAllocator.java: 7ed203cba0fae4f35941fabb8911e27d806e6050
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlParser.java: e4ffd068f47e017f1e857762423d1c8995ffbc1c
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlParserSession.java: 5ab8e5d8724729bc10086583bec3809f02ed0457
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlReader.java: afb9640703ee8f57eb627f596fc4c0a22d11a873
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlParserSession.java: 030f0460474188cd4e609303f5ed445bf020cccd
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlReader.java: f6cb3a6aa0c043d4018b44d5cf0c24b369b69e44
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlReporter.java: e75501a3b9a8e15e5c092ab210b94d908ac767bb
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlResolver.java: 19ba3ae5782790eb4a733364f7c736f0e073379c
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlUtils.java: 7923d15b043cf1c76d17d949a004390d3b06d766
@@ -531,32 +531,32 @@ files:
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlUtils.java: 7923d15b043cf1c76d17d949a004390d3b06d766
       src/main/java/org/apache/juneau/marshall/jena/RdfStreamParserSession.java: e00fd48953842ac631ad8f5b9d35e25ad693f77f
   src/main/java/org/apache/juneau/marshall/jena/RdfStreamParserSession.java:
-    blob: dc79379afbe335f93c111087379f38f5f569727f
+    blob: 386c752bd3c9e54ec7c8a3c7bb44cbee1fff8b4f
     tier: 2
     tier-source: rules
-    status: needs-review
+    status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 2
     reviewer: opus
-    note: ""
+    note: "RDF stream parser; resources visited once, list cycles stopped, XML-based syntaxes checked for doctype before parse, nesting through the parse-depth guard"
     depends-on:
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: b3234575521c2b36bfe6d7f0b3bd400d5451a9aa
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: a40197ce5b639565207175821c0260b6794abcf4
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 5e6d5f05a31c93ff2155294812f7ffa0f5670231
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/InputStreamParserSession.java: 617642a5eb387fad157cd0c9c1a256d715dac404
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/ParserSession.java: b440bcec662b1b77568132845fafb8beeebc0ca1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/ParserSession.java: 5016af0cd6d96ce6ce517a6972ab5671aed48332
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/ReaderParser.java: 3cf5c9e2dc29951578e02c9ca511677bb2515f14
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/ReaderParserSession.java: ea26c63e6e9420746ee17c9d48df924352a5067d
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlConfig.java: 4ddabd72a42a9969d741c190a0613609a44b1c25
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlEventAllocator.java: 7ed203cba0fae4f35941fabb8911e27d806e6050
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlParser.java: e4ffd068f47e017f1e857762423d1c8995ffbc1c
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlParserSession.java: 5ab8e5d8724729bc10086583bec3809f02ed0457
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlReader.java: afb9640703ee8f57eb627f596fc4c0a22d11a873
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlParserSession.java: 030f0460474188cd4e609303f5ed445bf020cccd
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlReader.java: f6cb3a6aa0c043d4018b44d5cf0c24b369b69e44
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlReporter.java: e75501a3b9a8e15e5c092ab210b94d908ac767bb
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlResolver.java: 19ba3ae5782790eb4a733364f7c736f0e073379c
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlUtils.java: 7923d15b043cf1c76d17d949a004390d3b06d766
-      src/main/java/org/apache/juneau/marshall/jena/RdfParserSession.java: 4b321fe0efd27227f54b7f0b36ee098ef1f434f2
+      src/main/java/org/apache/juneau/marshall/jena/RdfParserSession.java: 98bfa33c9e7fb39a565cbfbbc9dee178a1e3879d
   src/main/java/org/apache/juneau/marshall/jena/RdfStreamSerializer.java:
     blob: a2441d257ae24e82a2896425548b817a9eadaf19
     tier: 1

@@ -17,6 +17,7 @@
 package org.apache.juneau.terminal.report;
 
 import static org.apache.juneau.commons.utils.Shorts.*;
+import static org.apache.juneau.commons.utils.StringUtils.*;
 
 import java.util.*;
 
@@ -90,7 +91,7 @@ public record ReportResult(String fw, List<ReportTest> tests, List<String> warni
 	}
 
 	private static String name(String s) {
-		return s == null || s.isEmpty() ? UNNAMED : clip(s, TerminalEvent.MAX_NAME);
+		return isEmpty(s) ? UNNAMED : clip(s, TerminalEvent.MAX_NAME);
 	}
 
 	private static String clip(String s, int max) {

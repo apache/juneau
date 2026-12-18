@@ -492,9 +492,22 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 	private static final class DecompressionBudget {
 
 		private long remaining;
+		private long remainingCells;
 
-		DecompressionBudget(long remaining) {
+		DecompressionBudget(long remaining, long remainingCells) {
 			this.remaining = remaining;
+			this.remainingCells = remainingCells;
+		}
+
+		/**
+		 * Charges {@code cells} decoded level entries or dictionary entries against the aggregate cell budget.
+		 *
+		 * @throws ParseException If the charge would drive the remaining budget negative.
+		 */
+		void chargeCells(long cells, String columnPath) throws ParseException {
+			remainingCells -= cells;
+			if (remainingCells < 0)
+				throw new ParseException("Column '%s' exceeds the aggregate decoded value budget", columnPath);
 		}
 
 		/**
@@ -869,7 +882,6 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 		var allRows = new ArrayList<Object>((int)Math.min(meta.numRows(), maxCount));
 		// Shared across every row group/column in this parse (see DecompressionBudget): per-page maxLength
 		// alone can't stop many individually-valid pages from summing to a decompression bomb.
-		var budget = new DecompressionBudget(effectiveMaxDecompressedBytes());
 		// Each per-row-group num_rows is untrusted and drives ArrayList pre-allocation and reassembly loops
 		// downstream.  Bound every group count (and the running total) against the same configured ceiling
 		// used for the file-level total above, before it is used to size anything, so a tiny footer
@@ -878,6 +890,7 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 		// Aggregate bound on decoded cells (rows x columns): run-length encoded levels and dictionary indices expand
 		// a few input bytes into many values, so the per-column count cap alone does not bound total memory.
 		var cellBudget = maxCount == Long.MAX_VALUE ? Long.MAX_VALUE : maxCount * 2;
+		var budget = new DecompressionBudget(effectiveMaxDecompressedBytes(), cellBudget);
 		long totalCells = 0;
 		for (var group : meta.rowGroups()) {
 			if (group.numRows() < 0 || group.numRows() > maxCount)
@@ -1022,6 +1035,7 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 			var defDecoder = new RleBitPackingDecoder(defBytes, defBitWidth);
 			var valueReader = new ParquetColumnReader(valueBytes, numValues, 0);
 
+			budget.chargeCells(numValues, chunkPath);
 			var flattened = new ArrayList<Object[]>();
 			for (int i = 0; i < numValues; i++) {
 				int rep = repDecoder.readInt();
@@ -1186,6 +1200,7 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 			var valueBytes = Arrays.copyOfRange(decompressed, off2, decompressed.length);
 			var valueReader = new ParquetColumnReader(valueBytes, numValues, 0);
 
+			budget.chargeCells(numValues, chunkPath);
 			var flattened = new ArrayList<Object[]>();
 			for (int i = 0; i < numValues; i++) {
 				int rep = repDecoder.readInt();
@@ -1271,6 +1286,7 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 				var compressedData = Arrays.copyOfRange(fileBytes, ph.bodyStart(), ph.bodyStart() + ph.compressedSize());
 				var decompressed = codec.decompress(compressedData, ph.uncompressedSize());
 				if (ph.pageType() == PAGE_DICTIONARY) {
+					budget.chargeCells(ph.numValues(), path);
 					dictionary = readDictionaryPage(decompressed, ph.numValues(), cc.type(), trimStrings, isRawByteArrayColumn, isUuidColumn, logical);
 				} else {
 					int pageValues = Math.min(ph.numValues(), valuesToRead - consumed);
@@ -1324,7 +1340,7 @@ public class ParquetParserSession extends InputStreamParserSession implements Re
 			boolean trimStrings, boolean isRawByteArrayColumn, boolean isUuidColumn, ColumnLogical logical) throws IOException {
 		// A dictionary page is PLAIN-encoded with no definition levels (every entry present): maxDefLevel=0.
 		var reader = new ParquetColumnReader(decompressed, numDictValues, 0);
-		var dict = new ArrayList<>(numDictValues);
+		var dict = new ArrayList<>(Math.max(0, Math.min(numDictValues, 1024)));
 		while (reader.hasNext())
 			dict.add(readValue(reader, type, trimStrings, isRawByteArrayColumn, isUuidColumn, logical));
 		return dict;

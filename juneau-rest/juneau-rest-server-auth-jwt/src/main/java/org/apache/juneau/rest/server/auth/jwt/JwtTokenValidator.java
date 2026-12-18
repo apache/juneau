@@ -579,7 +579,7 @@ public class JwtTokenValidator implements TokenValidator {
 	private static String loggable(String value) {
 		if (value == null)
 			return null;
-		var v = value.length() > 64 ? value.substring(0, 64) + "..." : value;
+		var v = abbreviate(value, 64);
 		return v.replaceAll("[^\\x20-\\x7E]", "?");
 	}
 

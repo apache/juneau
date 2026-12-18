@@ -1214,7 +1214,7 @@ public class OidcRelyingParty {
 				return null;
 			found = c.getValue() == null || c.getValue().isBlank() ? "" : c.getValue();
 		}
-		return found == null || found.isEmpty() ? null : found;
+		return isEmpty(found) ? null : found;
 	}
 
 	private static void noStore(HttpServletResponse res) {

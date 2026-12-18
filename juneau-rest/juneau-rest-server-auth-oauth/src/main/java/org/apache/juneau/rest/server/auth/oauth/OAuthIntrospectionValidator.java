@@ -17,6 +17,7 @@
 package org.apache.juneau.rest.server.auth.oauth;
 
 import static org.apache.juneau.commons.utils.Shorts.*;
+import static org.apache.juneau.commons.utils.StringUtils.*;
 import static org.apache.juneau.commons.utils.UriUtils.assertSecureOrLoopback;
 
 import java.io.*;
@@ -700,7 +701,7 @@ public class OAuthIntrospectionValidator implements TokenValidator {
 	}
 
 	private static String safeErrorCode(String code) {
-		if (code == null || code.isEmpty() || ! code.matches("[\\x20\\x21\\x23-\\x5B\\x5D-\\x7E]+"))
+		if (isEmpty(code) || ! code.matches("[\\x20\\x21\\x23-\\x5B\\x5D-\\x7E]+"))
 			return "invalid_token";
 		return code;
 	}

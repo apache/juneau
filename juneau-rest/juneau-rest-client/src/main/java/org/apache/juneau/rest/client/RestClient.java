@@ -18,6 +18,7 @@ package org.apache.juneau.rest.client;
 
 import static org.apache.juneau.commons.utils.CollectionUtils.*;
 import static org.apache.juneau.commons.utils.Shorts.*;
+import static org.apache.juneau.commons.utils.StringUtils.*;
 
 import java.io.*;
 import java.util.*;
@@ -320,7 +321,7 @@ public final class RestClient implements Closeable {
 	 * @return The matching serializer, or {@link Optional#empty()} if no registered serializer matches.
 	 */
 	public Optional<Serializer> getSerializerForMediaType(String mediaType) {
-		if (mediaType == null || mediaType.isEmpty() || serializers == null)
+		if (isEmpty(mediaType) || serializers == null)
 			return oe();
 		return serializers.getSerializer(mediaType);
 	}
@@ -337,7 +338,7 @@ public final class RestClient implements Closeable {
 	 * @return The matching parser, or {@link Optional#empty()} if no registered parser matches.
 	 */
 	public Optional<Parser> getParserForMediaType(String mediaType) {
-		if (mediaType == null || mediaType.isEmpty() || parsers == null)
+		if (isEmpty(mediaType) || parsers == null)
 			return oe();
 		return parsers.getParser(mediaType);
 	}

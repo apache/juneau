@@ -16,7 +16,9 @@
  */
 package org.apache.juneau.console.data;
 
+import static org.apache.juneau.commons.utils.CollectionUtils.*;
 import static org.apache.juneau.commons.utils.Shorts.*;
+import static org.apache.juneau.commons.utils.StringUtils.*;
 
 import java.io.*;
 import java.time.*;
@@ -263,7 +265,7 @@ public final class SeriesAggregator {
 
 		private static String one(Map<String,? extends List<String>> q, String name, String def) {
 			var v = q.get(name);
-			return v == null || v.isEmpty() || v.get(0) == null || v.get(0).isEmpty() ? def : v.get(0);
+			return isEmpty(v) || isEmpty(v.get(0)) ? def : v.get(0);
 		}
 
 		private static Instant instant(Map<String,? extends List<String>> q, String name) {

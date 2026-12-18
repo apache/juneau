@@ -186,6 +186,9 @@ public class BasicConverter extends CachingConverter {
 		short.class, Short.class
 	);
 
+	// Maximum number of characters of a class name echoed in an error message.
+	private static final int MAX_ECHOED_NAME_LENGTH = 128;
+
 	// Vets class names before a String is converted to a Class.  null == allow all.
 	private final Predicate<String> classNameGuard;
 
@@ -568,16 +571,24 @@ public class BasicConverter extends CachingConverter {
 	 * static-initializer code, so the three-argument form with {@code initialize=false} is used instead.
 	 */
 	private Class<?> loadClassWithoutInit(String name) {
+		var shown = abbreviate(name, MAX_ECHOED_NAME_LENGTH);
 		if (classNameGuard != null && ! classNameGuard.test(name))
-			throw new IllegalArgumentException("Class not found: " + name);
+			throw new IllegalArgumentException("Class not found: " + shown);
 		var cl = Thread.currentThread().getContextClassLoader();
 		if (cl == null)
 			cl = BasicConverter.class.getClassLoader();
+		Class<?> result;
 		try {
-			return Class.forName(name, false, cl);
+			result = Class.forName(name, false, cl);
 		} catch (ClassNotFoundException e) {
-			throw new IllegalArgumentException("Class not found: " + name, e);
+			throw new IllegalArgumentException("Class not found: " + shown, e);
 		}
+		var component = result;
+		while (component.isArray())
+			component = component.getComponentType();
+		if (ClassLoader.class.isAssignableFrom(component) || Module.class.isAssignableFrom(component) || ModuleLayer.class.isAssignableFrom(component))
+			throw new IllegalArgumentException("Class not found: " + shown);
+		return result;
 	}
 
 	private <I,O> Conversion<I,O> findSpecialConversion(Class<I> inType, Class<O> outType) {

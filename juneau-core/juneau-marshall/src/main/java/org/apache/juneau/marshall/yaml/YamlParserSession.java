@@ -510,7 +510,10 @@ public class YamlParserSession extends ReaderParserSession implements RecordRead
 		setCurrentProperty(null);
 	}
 
-	private static boolean isNullBlockValue(ParserReader r, int blockIndent) throws IOException {
+	// Largest whitespace run that can be looked past (and pushed back) when deciding whether a block mapping value is empty.
+	private static final int MAX_BLOCK_VALUE_LOOKAHEAD = 200;
+
+	private boolean isNullBlockValue(ParserReader r, int blockIndent) throws IOException, ParseException {
 		int c = r.peek();
 		if (c == -1)
 			return true;
@@ -526,6 +529,10 @@ public class YamlParserSession extends ReaderParserSession implements RecordRead
 			charsRead++;
 			if (c != '\n' && c != '\r' && c != ' ' && c != '\t')
 				break;
+			if (charsRead > MAX_BLOCK_VALUE_LOOKAHEAD) {
+				for (int j = 0; j < charsRead; j++) r.unread();
+				throw new ParseException(this, "Too much whitespace between a YAML mapping key and its value.");
+			}
 		}
 		int nextColumn = r.getPosition().getColumn() - 1;
 		for (int j = 0; j < charsRead; j++) r.unread();
@@ -868,6 +875,8 @@ public class YamlParserSession extends ReaderParserSession implements RecordRead
 						r.unread();
 						mark();
 						currAttr = readFlowMappingKey(r);
+						if (currAttr == null)
+							throw new ParseException(this, "Null property name encountered for parse type %s", m.getBeanInfo());
 						state = S3;
 					}
 				} else if (state == S3) {
@@ -961,6 +970,8 @@ public class YamlParserSession extends ReaderParserSession implements RecordRead
 				}
 
 				String currAttr = trim(readBlockMappingKey(r));
+				if (currAttr == null)
+					throw new ParseException(this, "Null property name encountered for parse type %s", m.getBeanInfo());
 
 				c = r.read(); // Should be ':'
 				if (c != ':')
@@ -992,6 +1003,14 @@ public class YamlParserSession extends ReaderParserSession implements RecordRead
 						}
 					}
 					setCurrentProperty(null);
+				} else {
+					// Consume the type-property value so its content cannot be mistaken for the next key.
+					c = r.peek();
+					if (c == ' ')
+						r.read();
+					if (! isNullBlockValue(r, blockIndent))
+						readAnything(object(), r, m.getBean(false), null);
+					unmark();
 				}
 				mark();
 			}

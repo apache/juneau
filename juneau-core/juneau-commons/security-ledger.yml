@@ -1380,7 +1380,7 @@ files:
     status: needs-review
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 3
     reviewer: opus
     note: ""
@@ -2051,13 +2051,13 @@ files:
     note: schema validation exception with root cause traversal
     depends-on: {}
   src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java:
-    blob: 1b28ecabd292146d13f39594a9c1ccb4d643440d
+    blob: b040498c328436c6fbbe8e9aa9509bc931ecf732
     tier: 3
     tier-source: rules
     status: needs-review
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 3
     reviewer: opus
     note: ""

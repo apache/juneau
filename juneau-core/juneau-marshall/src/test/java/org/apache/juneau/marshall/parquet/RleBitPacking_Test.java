@@ -268,10 +268,10 @@ class RleBitPacking_Test {
 	// n — decoder: readVarint edge cases
 	// -----------------------------------------------------------------------
 
-	@Test void n01_readVarint_eof_returns_zero() throws IOException {
-		// Empty stream → header varint = 0 → treated as RLE with count=0 → returns rleValue=0
+	@Test void n01_readVarint_eof_throws() throws IOException {
+		// Empty stream → the header varint cannot be read → end-of-data error
 		var dec = new RleBitPackingDecoder(new byte[0], 1);
-		assertEquals(0, dec.readInt());
+		assertThrows(EOFException.class, dec::readInt);
 	}
 
 }

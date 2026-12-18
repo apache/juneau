@@ -78,6 +78,9 @@ import org.apache.juneau.marshall.swap.spi.*;
 })
 public final class ClassMeta<T> extends BeanInfo<T> {
 
+	// Converter used when no marshalling context is available; applies the default class-name guard.
+	private static final BasicConverter DEFAULT_CONVERTER = new BasicConverter(ClassFormat::isDefaultClassNameAllowed);
+
 	private static class Categories {
 		int bits;
 
@@ -1341,7 +1344,7 @@ public final class ClassMeta<T> extends BeanInfo<T> {
 	 * @return The converted object, or <jk>null</jk> if no conversion is available.
 	 */
 	public static <O> O mutateTo(Object o, Class<O> c) {
-		return BasicConverter.INSTANCE.to(o, c);
+		return DEFAULT_CONVERTER.to(o, c);
 	}
 
 	/**
@@ -1395,7 +1398,7 @@ public final class ClassMeta<T> extends BeanInfo<T> {
 	 * @return The converter.
 	 */
 	public BasicConverter basicConverter() {
-		return marshallingContext != null ? marshallingContext.getBasicConverter() : BasicConverter.INSTANCE;
+		return marshallingContext != null ? marshallingContext.getBasicConverter() : DEFAULT_CONVERTER;
 	}
 
 	/**

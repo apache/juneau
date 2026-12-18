@@ -52,17 +52,17 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 3
     reviewer: opus
-    note: "Microservice bootstrap from operator config and args; console defaults to off and relative config names stay inside the working directory store."
+    note: "Microservice bootstrap from operator config and args; console off by default, file names resolved against the working directory, listeners run on start and stop"
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 1b28ecabd292146d13f39594a9c1ccb4d643440d
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: b040498c328436c6fbbe8e9aa9509bc931ecf732
       juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/svl/ExprEvaluator.java: 53e31b43b797bfd42d0689812cadc1c30ca961c1
       juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/svl/ExprSegment.java: 5c5cb90636e2e4c10d64070adb18cc7f03564a03
       juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/svl/VarTemplateCompiler.java: 55983fa94eb16201d321f57c9d0d156df5c1df65
       juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/cp/BasicFileFinder.java: 55d0a4f8056a5bfb4a91f74d97adc1e8e21826bd
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/cp/BasicFileFinder.java: 076429638fa6dc2f90c335b4736b4d700f1e9878
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/cp/FileFinder.java: 78169df6dbd499296d31371b200770474050ca13
       src/main/java/org/apache/juneau/microservice/logging/TraceContext.java: e5a70236bb7abd3ec28317c74f18df6f26a6f066
   src/main/java/org/apache/juneau/microservice/MicroserviceListener.java:

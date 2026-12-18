@@ -62,10 +62,10 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 3
     reviewer: opus
-    note: "Extracts a Bearer token, delegates to a configured validator, wraps runtime failures with a fixed message and reads roles from validated claims."
+    note: "Bearer filter delegates to configured validator; null principal refused; fixed error text; realm builder-set"
     depends-on:
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/auth/ApiKeyAuthFilter.java: 49b01d15c2fd1ce8404a20de58c267ee9f256acb
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/auth/AuthFilter.java: bf47096861844b43d0c60124025cbe944479370f

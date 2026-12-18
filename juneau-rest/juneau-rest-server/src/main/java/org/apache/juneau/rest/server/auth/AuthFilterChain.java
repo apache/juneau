@@ -309,7 +309,7 @@ public class AuthFilterChain implements Filter, Authenticator {
 		var uri = hreq.getRequestURI();
 		if (uri == null)
 			return UrlPath.of("/");
-		var path = (contextPath != null && !contextPath.isEmpty() && uri.startsWith(contextPath))
+		var path = (isNotEmpty(contextPath) && uri.startsWith(contextPath))
 			? uri.substring(contextPath.length())
 			: uri;
 		var q = path.indexOf('?');

@@ -16,6 +16,7 @@
  */
 package org.apache.juneau.console.views;
 
+import static org.apache.juneau.commons.utils.CollectionUtils.*;
 import static org.apache.juneau.commons.utils.Shorts.*;
 
 import java.util.*;
@@ -538,10 +539,10 @@ public class RegionDef {
 	}
 
 	private void validateFields() {
-		if (eq(type, TYPE_ROW_DETAIL) && fields != null && !fields.isEmpty())
+		if (eq(type, TYPE_ROW_DETAIL) && isNotEmpty(fields))
 			throw iaex("RegionDef '%s' is type '%s' and must not declare fields; a row-detail region's catalog "
 				+ "is an author JS literal, never a projected one.", id, TYPE_ROW_DETAIL);
-		if (eq(type, TYPE_CHART) && fields != null && !fields.isEmpty())
+		if (eq(type, TYPE_CHART) && isNotEmpty(fields))
 			throw iaex("RegionDef '%s' is type '%s' and must not declare fields.", id, TYPE_CHART);
 		if (fields != null) {
 			var keys = new HashSet<String>();
@@ -640,16 +641,16 @@ public class RegionDef {
 			m.put("populate", populate);
 		if (dataUrl != null)
 			m.put("dataUrl", dataUrl);
-		if (params != null && !params.isEmpty())
+		if (isNotEmpty(params))
 			m.put("params", params);
 		if (renderer != null)
 			m.put("renderer", renderer);
 		m.put("lazy", effectiveLazy());
 		if (refreshMs != null)
 			m.put("refreshMs", refreshMs);
-		if (titleFields != null && !titleFields.isEmpty())
+		if (isNotEmpty(titleFields))
 			m.put("titleFields", titleFields);
-		if (fields != null && !fields.isEmpty()) {
+		if (isNotEmpty(fields)) {
 			m.put("fields", fields.stream().map(Field::toContractMap).toList());
 		}
 		if (eq(type, TYPE_CHART)) {
@@ -666,9 +667,9 @@ public class RegionDef {
 				c.put("height", chartHeight);
 			m.put("chart", c);
 		}
-		if (visibleWhen != null && !visibleWhen.isEmpty())
+		if (isNotEmpty(visibleWhen))
 			m.put("visibleWhen", VisibilityRule.toMaps(visibleWhen));
-		if (config != null && !config.isEmpty())
+		if (isNotEmpty(config))
 			m.put("config", config);
 		return m;
 	}
@@ -842,7 +843,7 @@ public class RegionDef {
 				m.put("label", label);
 			if (render != null)
 				m.put("render", render);
-			if (renderMeta != null && !renderMeta.isEmpty())
+			if (isNotEmpty(renderMeta))
 				m.put("renderMeta", renderMeta);
 			if (href != null)
 				m.put("href", href);
@@ -850,9 +851,9 @@ public class RegionDef {
 				m.put("format", format.wire());
 			if (span == FieldSpan.FULL)
 				m.put("span", "full");
-			if (actions != null && !actions.isEmpty())
+			if (isNotEmpty(actions))
 				m.put("actions", actions);
-			if (visibleWhen != null && !visibleWhen.isEmpty())
+			if (isNotEmpty(visibleWhen))
 				m.put("visibleWhen", VisibilityRule.toMaps(visibleWhen));
 			return m;
 		}

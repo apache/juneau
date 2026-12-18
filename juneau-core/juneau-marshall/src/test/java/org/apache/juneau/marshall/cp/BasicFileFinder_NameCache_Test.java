@@ -17,7 +17,9 @@
 package org.apache.juneau.marshall.cp;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assumptions.*;
 
+import java.io.*;
 import java.nio.file.*;
 
 import org.junit.jupiter.api.*;
@@ -42,5 +44,16 @@ class BasicFileFinder_NameCache_Test {
 		for (var i = 0; i < count; i++)
 			assertTrue(x.getStream("f" + i + ".txt", null).isPresent(), "name " + i);
 		assertTrue(x.nameCacheSize() <= BasicFileFinder.MAX_CACHED_NAMES, "size=" + x.nameCacheSize());
+	}
+
+	@Test void a02_excludeAppliesToRealNameOfLink() throws Exception {
+		Files.writeString(tmp.resolve("private.txt"), "v");
+		try {
+			Files.createSymbolicLink(tmp.resolve("alias.txt"), tmp.resolve("private.txt"));
+		} catch (UnsupportedOperationException | IOException e) {
+			assumeTrue(false, "symbolic links unavailable");
+		}
+		var x = FileFinder.create().dir(tmp.toString()).exclude("private\\.txt").build();
+		assertFalse(x.getStream("alias.txt", null).isPresent());
 	}
 }

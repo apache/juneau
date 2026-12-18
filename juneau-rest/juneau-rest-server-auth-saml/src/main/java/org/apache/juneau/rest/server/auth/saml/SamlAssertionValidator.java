@@ -17,6 +17,7 @@
 package org.apache.juneau.rest.server.auth.saml;
 
 import static org.apache.juneau.commons.utils.Shorts.*;
+import static org.apache.juneau.commons.utils.StringUtils.abbreviate;
 
 import java.io.*;
 import java.nio.charset.StandardCharsets;
@@ -1085,7 +1086,7 @@ public class SamlAssertionValidator {
 		if (value == null)
 			return null;
 		var str = value.toString();
-		var v = str.length() > 64 ? str.substring(0, 64) + "..." : str;
+		var v = abbreviate(str, 64);
 		return v.replaceAll("[^\\x20-\\x7E]", "?");
 	}
 

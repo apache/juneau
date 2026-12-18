@@ -16,6 +16,7 @@
  */
 package org.apache.juneau.console.views;
 
+import static org.apache.juneau.commons.utils.CollectionUtils.*;
 import static org.apache.juneau.commons.utils.Shorts.*;
 
 import java.util.*;
@@ -785,7 +786,7 @@ public final class TableSpec implements Handled<TableSpec> {
 			throw isex("TableSpec '%s' rowIdField must not be blank.", id);
 		if (rowIdField != null && selection != null && ! rowIdField.equals(selection.rowIdField()))
 			throw isex("TableSpec '%s' rowIdField '%s' differs from selection rowIdField '%s'.", id, rowIdField, selection.rowIdField());
-		if (bulk != null && (bulk.actions == null || bulk.actions.isEmpty()))
+		if (bulk != null && (isEmpty(bulk.actions)))
 			throw isex("TableSpec '%s' sets bulk with no actions.", id);
 		for (var a : rowActions)
 			if (a.href == null && (a.endpoint == null || a.endpoint.isBlank()))

@@ -18,6 +18,7 @@ package org.apache.juneau.marshall.html;
 
 import static javax.xml.stream.XMLStreamConstants.*;
 import static org.apache.juneau.commons.utils.Shorts.*;
+import static org.apache.juneau.commons.utils.StringUtils.*;
 
 import java.util.*;
 
@@ -85,7 +86,7 @@ enum HtmlTag {
 		"java:S3776" // Cognitive complexity acceptable for HTML tag string parsing
 	})
 	static HtmlTag forString(String tag, boolean end) {
-		if (tag == null || tag.isEmpty())
+		if (isEmpty(tag))
 			return null;
 		var c = tag.charAt(0);
 		HtmlTag t = null;

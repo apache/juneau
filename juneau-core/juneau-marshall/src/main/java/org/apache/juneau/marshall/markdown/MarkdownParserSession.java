@@ -55,11 +55,19 @@ import org.apache.juneau.marshall.swap.spi.*;
 })
 public class MarkdownParserSession extends ReaderParserSession implements RecordReadable {
 
+	/** Maximum number of absent cells that may be filled in across all rows of one parse. */
+	static final long MAX_PADDED_CELLS = 1_000_000L;
+
 	final String nullValue;
+	private long paddedCells;
 	private final Memoizer<JsonParser> json5Parser = memoizer(() -> {
 		var b = Json5Parser.create().marshallingContext((MarshallingContext) getContext());
 		if (isTrimStrings())
 			b = b.trimStrings();
+		if (isIncludeInputInErrors())
+			b = b.includeInputInErrors();
+		if (getNulls() != null && getNulls() != Nulls.NOT_SET)
+			b = b.nulls(getNulls());
 		return b.build();
 	});
 
@@ -428,6 +436,11 @@ public class MarkdownParserSession extends ReaderParserSession implements Record
 	 * @throws ParseException If parsing fails.
 	 */
 	protected Object readRow(List<String> headers, List<String> cells, ClassMeta<?> eType, Object outer) throws ParseException {
+		if (cells.size() < headers.size()) {
+			paddedCells += headers.size() - cells.size();
+			if (paddedCells > MAX_PADDED_CELLS)
+				throw new ParseException(this, "Too many missing cells in Markdown rows relative to the header row (limit %d).", MAX_PADDED_CELLS);
+		}
 		// Check if all cells are null - if so, return null for the entire row
 		boolean allNull = true;
 		for (var cell : cells) {

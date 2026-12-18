@@ -16,6 +16,8 @@
  */
 package org.apache.juneau.server.config.rest;
 
+import static org.apache.juneau.commons.utils.StringUtils.*;
+
 import java.io.*;
 import java.net.*;
 import java.nio.charset.*;
@@ -132,7 +134,7 @@ public class ConfigApiKeyGuard extends RestGuard {
 	}
 
 	static boolean isAuthorized(String configured, String authorization, String xApiKey) {
-		if (configured == null || configured.isEmpty())
+		if (isEmpty(configured))
 			return false;
 		var expected = configured.getBytes(StandardCharsets.UTF_8);
 		var ok = false;

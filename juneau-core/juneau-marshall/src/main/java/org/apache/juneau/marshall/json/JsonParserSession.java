@@ -301,7 +301,7 @@ public class JsonParserSession extends ReaderParserSession implements TokenReada
 			readKeyword("false", r);
 			return Boolean.FALSE;
 		} else {
-			throw new ParseException(this, "Unrecognized syntax.  Expected boolean value, actual='%s'", r.read(100));
+			throw new ParseException(this, "Unrecognized syntax.  Expected boolean value, actual='%s'", r.read(20));
 		}
 	}
 
@@ -366,6 +366,8 @@ public class JsonParserSession extends ReaderParserSession implements TokenReada
 					if (isCommentOrWhitespace(c)) {
 						skipCommentsAndSpace(r.unread());
 					} else {
+					if (currAttr == null)
+						throw new ParseException(this, "Null property name found on bean.");
 					if (currAttr.equals(getBeanTypePropertyName((ClassMeta<?>) m.getBeanInfo()))) {
 						// Consume the whole type-property value so its content cannot be mistaken for structure.
 						unmark();
@@ -745,6 +747,8 @@ public class JsonParserSession extends ReaderParserSession implements TokenReada
 					skipCommentsAndSpace(r.unread());
 				} else {
 					currAttr = readFieldName(r.unread());
+					if (currAttr == null)
+						throw new ParseException(this, "Null attribute name found where wrapper attribute '%s' was expected.", wrapperAttr);
 					if (! currAttr.equals(wrapperAttr))
 						throw new ParseException(this, "Expected to find wrapper attribute '%s' but found attribute '%s'", wrapperAttr, currAttr);
 					state = S3;

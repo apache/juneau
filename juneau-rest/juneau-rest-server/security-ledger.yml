@@ -348,25 +348,25 @@ files:
       juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
       src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
   src/main/java/org/apache/juneau/rest/server/RestContext.java:
-    blob: 015e0569b80075ecb080d16199e3cd07e603c280
+    blob: d9dc12f0a47753f5361359a1130f8c72b807a88a
     tier: 3
     tier-source: rules
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 3
     reviewer: opus
-    note: "Resource context wiring and request dispatch; error bodies omit stack traces and cause messages by default, doc caches are capped per locale and allowlists default narrow."
+    note: "REST context dispatch and error rendering; restrictive defaults for traces, cause messages, cross-site and override params, plain-text error bodies scrubbed, path values validated"
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 1b28ecabd292146d13f39594a9c1ccb4d643440d
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: b040498c328436c6fbbe8e9aa9509bc931ecf732
       juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/svl/ExprEvaluator.java: 53e31b43b797bfd42d0689812cadc1c30ca961c1
       juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/svl/ExprSegment.java: 5c5cb90636e2e4c10d64070adb18cc7f03564a03
       juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/svl/VarTemplateCompiler.java: 55983fa94eb16201d321f57c9d0d156df5c1df65
       juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: b3234575521c2b36bfe6d7f0b3bd400d5451a9aa
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/cp/BasicFileFinder.java: 55d0a4f8056a5bfb4a91f74d97adc1e8e21826bd
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: a40197ce5b639565207175821c0260b6794abcf4
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 5e6d5f05a31c93ff2155294812f7ffa0f5670231
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/cp/BasicFileFinder.java: 076429638fa6dc2f90c335b4736b4d700f1e9878
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/cp/FileFinder.java: 78169df6dbd499296d31371b200770474050ca13
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlDocSerializerSession.java: df3382ca8bb8ae2980790c11504d61383686a01b
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlParserSession.java: 8d570291a033f79b96298fd2ddb9b583a4e8330f
@@ -374,13 +374,13 @@ files:
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlSchemaSerializerSession.java: 78933938934991e37e6f3b01d62b04d8c285ff15
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlSerializerSession.java: 4329f3aafee7c2e99715bd5cbf3e23786a7e6d68
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlStrippedDocSerializerSession.java: 5e93a0c74f8f09641e8228544c0dc4a6433ebad8
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlTag.java: f7c1b2db187f4a60a5294a08824c1f01f9d791b8
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlTag.java: 91fe7323494d6fa7cf0def499790594c5db1e76c
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/BaseHttpPartParserSession.java: e40791903665c8ebb1b1da5ced343d55582fbef4
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/HttpPartParserSession.java: 989221346154250acd5ffa05b8e121f847777dfc
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/SimplePartParserSession.java: b6c97dc485317c580bec7b174453a71e9a9a6938
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/oapi/OpenApiParserSession.java: d7c6bbccb7e259224099b6a424b3adedb30c0fc1
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/InputStreamParserSession.java: 617642a5eb387fad157cd0c9c1a256d715dac404
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/ParserSession.java: b440bcec662b1b77568132845fafb8beeebc0ca1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/ParserSession.java: 5016af0cd6d96ce6ce517a6972ab5671aed48332
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/ReaderParser.java: 3cf5c9e2dc29951578e02c9ca511677bb2515f14
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/ReaderParserSession.java: ea26c63e6e9420746ee17c9d48df924352a5067d
       src/main/java/org/apache/juneau/rest/server/auth/ApiKeyAuthFilter.java: 49b01d15c2fd1ce8404a20de58c267ee9f256acb
@@ -1687,12 +1687,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 3
     reviewer: opus
-    note: "Composes auth filters over a canonicalized request path; unmatched paths are refused by default and a second principal does not add roles to the first."
+    note: "Path canonicalized before matching; unmatched paths refused by default; pass-through is opt-in"
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 1b28ecabd292146d13f39594a9c1ccb4d643440d
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: b040498c328436c6fbbe8e9aa9509bc931ecf732
       src/main/java/org/apache/juneau/rest/server/auth/AuthFilter.java: bf47096861844b43d0c60124025cbe944479370f
   src/main/java/org/apache/juneau/rest/server/auth/AuthResult.java:
     blob: 52aaff489cbfff4e673189a8bb687297e98b2c94
@@ -2528,12 +2528,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 3
     reviewer: opus
-    note: "Origin, fetch-metadata and header-token gate for unsafe methods; forwarded headers are read only when configured and refusal text and logs omit presented values."
+    note: "Unsafe methods need a matching single Origin or same-origin fetch site plus a verified token; forwarding headers are off by default; refusal logs are sanitized and length-capped."
     depends-on:
-      src/main/java/org/apache/juneau/rest/server/RestContext.java: 015e0569b80075ecb080d16199e3cd07e603c280
+      src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
       src/main/java/org/apache/juneau/rest/server/filter/CsrfTokens.java: e12412f7b869244c90ac619baf5a776cb03455f4
   src/main/java/org/apache/juneau/rest/server/filter/CsrfTokens.java:
     blob: e12412f7b869244c90ac619baf5a776cb03455f4
@@ -3239,12 +3239,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 3
     reviewer: opus
-    note: "Shared worker for thread and heap dumps; settings default to deny and the heap dump goes to a fresh temp file deleted when the stream closes."
+    note: "Thread and heap dump helpers; settings default to both endpoints off; heap dump written to a fresh temp file deleted on close."
     depends-on:
-      src/main/java/org/apache/juneau/rest/server/RestContext.java: 015e0569b80075ecb080d16199e3cd07e603c280
+      src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
   src/main/java/org/apache/juneau/rest/server/management/DumpsMixin.java:
     blob: fe705f45679766564d1aecdc356542b65289c9c5
     tier: 1
@@ -4160,16 +4160,16 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 3
     reviewer: opus
-    note: "Default static file source over fixed directory and classpath roots; dotfiles, class files and common config and key file types are excluded."
+    note: "Static file resolver over FileFinder; default excludes dotfiles, dot-dirs and config or key file types; content type from extension"
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 1b28ecabd292146d13f39594a9c1ccb4d643440d
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: b040498c328436c6fbbe8e9aa9509bc931ecf732
       juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/cp/BasicFileFinder.java: 55d0a4f8056a5bfb4a91f74d97adc1e8e21826bd
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/cp/BasicFileFinder.java: 076429638fa6dc2f90c335b4736b4d700f1e9878
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/cp/FileFinder.java: 78169df6dbd499296d31371b200770474050ca13
-      src/main/java/org/apache/juneau/rest/server/RestContext.java: 015e0569b80075ecb080d16199e3cd07e603c280
+      src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
       src/main/java/org/apache/juneau/rest/server/staticfile/StaticFiles.java: bbbe961fe4f030717dbfec3675a9f5c15cddf453
   src/main/java/org/apache/juneau/rest/server/staticfile/StaticFiles.java:
     blob: bbbe961fe4f030717dbfec3675a9f5c15cddf453
@@ -4178,13 +4178,13 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 3
     reviewer: opus
-    note: "Static files interface and builder that pass lookup roots, include and exclude patterns, cache limits and headers to the file finder."
+    note: "Static files interface and builder delegating to FileFinder builder; no defaults beyond FileFinder baseline"
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 1b28ecabd292146d13f39594a9c1ccb4d643440d
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/cp/BasicFileFinder.java: 55d0a4f8056a5bfb4a91f74d97adc1e8e21826bd
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: b040498c328436c6fbbe8e9aa9509bc931ecf732
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/cp/BasicFileFinder.java: 076429638fa6dc2f90c335b4736b4d700f1e9878
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/cp/FileFinder.java: 78169df6dbd499296d31371b200770474050ca13
       src/main/java/org/apache/juneau/rest/server/staticfile/BasicStaticFiles.java: 47b662747c58de8d2a65f6d651440a3fba2e08a0
   src/main/java/org/apache/juneau/rest/server/staticfile/StaticFilesMixin.java:
@@ -4194,12 +4194,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 3
     reviewer: opus
-    note: Mixin GET and HEAD ops that hand the trailing path and locale to the active static files bean and return 404 when nothing resolves.
+    note: "GET and HEAD handlers delegate to the configured static file resolver and return a bare not-found; hidden from swagger."
     depends-on:
-      src/main/java/org/apache/juneau/rest/server/RestContext.java: 015e0569b80075ecb080d16199e3cd07e603c280
+      src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
   src/main/java/org/apache/juneau/rest/server/staticfile/StaticFilesResource.java:
     blob: 3ea4656f1972fe305a55f5d808f4fd8b282eb331
     tier: 3
@@ -4207,12 +4207,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-18"
     reviewed-tier: 3
     reviewer: opus
-    note: Child resource GET and HEAD ops that hand the trailing path and locale to the context static files bean and return 404 when nothing resolves.
+    note: "GET and HEAD handlers delegate to the context static file resolver and return a bare not-found; hidden from swagger."
     depends-on:
-      src/main/java/org/apache/juneau/rest/server/RestContext.java: 015e0569b80075ecb080d16199e3cd07e603c280
+      src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
   src/main/java/org/apache/juneau/rest/server/staticfile/StaticFilesServlet.java:
     blob: ac04972922259a14a15cc7566063619a6fcba74f
     tier: 0

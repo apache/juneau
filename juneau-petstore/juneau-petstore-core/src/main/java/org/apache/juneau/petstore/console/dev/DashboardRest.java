@@ -18,6 +18,7 @@ package org.apache.juneau.petstore.console.dev;
 
 import static java.nio.charset.StandardCharsets.*;
 import static org.apache.juneau.commons.utils.Shorts.*;
+import static org.apache.juneau.commons.utils.StringUtils.*;
 
 import java.io.*;
 import java.time.*;
@@ -111,7 +112,7 @@ public class DashboardRest extends PetstoreConsolePage {
 		var s = instant(start, e.minus(Duration.ofDays(30)));
 		if (s.isBefore(e.minus(MAX_WINDOW)))
 			s = e.minus(MAX_WINDOW);
-		var rows = rows(s, e, reasons, q == null || q.isEmpty() ? null : q.toLowerCase(Locale.ROOT), "true".equals(lateOnly));
+		var rows = rows(s, e, reasons, isEmpty(q) ? null : q.toLowerCase(Locale.ROOT), "true".equals(lateOnly));
 		var truncated = "truncated".equals(variant) && rows.size() > TRUNCATE_AT;
 		if (truncated)
 			rows = rows.subList(0, TRUNCATE_AT);

@@ -11,8 +11,7 @@
 * specific language governing permissions and limitations under the License.                                              *
 ***************************************************************************************************************************
 
-Release Notes - Juneau - Version 10.0.0 - 2026-11-17
-
+Release Notes - Juneau - Version 10.0.1
 
 ** Input Handling and Resource Limit Refinements
 
@@ -39,6 +38,83 @@ Release Notes - Juneau - Version 10.0.0 - 2026-11-17
     * RDF parsers detect repeated nodes in RDF lists and report them as parse errors; the stream parser checks the XML prolog for external declarations; the map reader skips the root marker property correctly.
     * RDF/XML prolog check also looks inside parameter entity replacement text, including numeric character references, for external declarations; the text and stream parsers share the same check.
     * SAML validator builders no longer carry derived defaults between build() calls; algorithm Javadoc now states that SHA-1 entries are rejected.
+    * ClassFormat abbreviates long class names in resolution errors.
+    * BasicConverter abbreviates long class names in errors and rejects class-loader and module types.
+    * ClassMeta converts String to Class with the default class-name guard when no marshalling context is present.
+    * @ConditionalOnClass on @Bean fields and methods resolves classes through the declaring class's loader.
+    * JSON parser reports null property names on beans and wrapper objects as parse errors and bounds the text echoed for malformed booleans.
+    * INI parser indexes sections by parent path once instead of rescanning all sections at every nesting level.
+    * XML parser tolerates empty and very short type and element names.
+    * BasicFileFinder no longer caches file contents once its resolved-file cache is full, and applies exclude patterns to the on-disk name of linked files.
+    * CBOR parser reports null property names as parse errors and passes the matching property to bean setter error handling.
+    * Markdown parser bounds padded cells like the CSV parser, and its embedded JSON5 parser follows the session's input-in-errors and null-handling settings.
+    * YAML parser reports null mapping keys as parse errors, consumes the type-property value in block mappings and bounds whitespace lookahead after a mapping key.
+    * Parquet parser charges list, map and dictionary entries to the aggregate decoded value budget, decodes multi-byte run-length headers and multi-group bit-packed runs, and fails on truncated level data.
+    * Truncated values echoed in the variable-recursion, JWT and SAML validator and class-name messages are now capped at the configured length including the trailing "...", so they are up to 3 characters shorter.
+
+** Behavior Changes - Console page stylesheets
+
+    * Page stylesheets given to the console page directive or to PageSpec.css(...) must now be same-origin paths
+      (or context: / servlet: URIs), matching the existing rule for init scripts.
+    * Switcher card bodies nested deeper than 64 levels are rejected with a validation message.
+
+** New Features - RequestContent.hasContent()
+
+    * New RequestContent.hasContent() reports whether the request carries a body: false when the declared
+      content length is 0, or when the length is unknown and there is no Transfer-Encoding header.
+      Handlers with an optional body can check it before calling as(...). The behavior of as(...)
+      for empty bodies is unchanged.
+
+** Additional Hardening and Fixes
+
+    * LogEntryFormatter: the thread-id field of the log-entry parsing pattern now matches digits.
+    * The "content" URL parameter override is now disabled by default; set @Rest(allowContentParam="true") to enable it.
+        When enabled, it applies only to PUT and POST requests.
+    * BasicRestServlet no longer mounts StatsMixin, so GET /stats is not served by default.
+        Add StatsMixin to @Rest(mixins) to serve it, and protect it with a guard.
+        ThrownStats.getFirstMessage() and getStackTrace() are now marked @BeanIgnore and are no longer serialized.
+    * The "x-response-headers" request header is now honored only for header names listed in @Rest(allowedResponseHeaders), which is empty by default.
+        Set-Cookie, Location, Content-Security-Policy and Content-Type are never passed through this way.
+    * Per-locale caches are now bounded.
+        FileFinder keeps a name cache for at most 32 locales by default (FileFinder.Builder.maxCachedLocales(int) changes it), and shares one cached copy of each resolved file across locales.
+        RestContext keeps its Swagger and OpenAPI documents for at most 32 locales; other locales are built per call.
+    * Parsers now enforce their configured limits more consistently.
+        Unterminated Hjson arrays are reported as a ParseException.
+        Parquet row groups that declare rows but contain no columns are rejected.
+        INI section trees are built in a single pass and are bounded by maxParseDepth.
+        Json5 string concatenation and Markdown document section nesting are also bounded by maxParseDepth.
+        Json5 field names are no longer interned.
+    * FileFinder now excludes .class and .properties files by default, and file names are normalized (backslashes, empty and "." segments) before lookup.
+        Passing exclude patterns to the builder replaces the default.
+    * Parser fixes and limits for additional formats.
+        CSV fields and rows are bounded in size, nested cell values are bounded by maxParseDepth, and a _type value must resolve to a type assignable to the target.
+        JSON-family token readers now decode strictly.
+        Markdown cell values are quoted when converted to JSON5.
+        MessagePack and CBOR now skip array and map values of unknown properties.
+        Malformed Parquet input is reported as a ParseException, and the Parquet debug log is written to a temporary file.
+        TOML key paths are bounded by maxParseDepth, as is value conversion.
+        UON parse error messages no longer repeat the input.
+        XMLTEXT properties keep reconstructed text and attribute values escaped.
+        EncoderSet, ParserSet and SerializerSet cache at most 256 distinct header values each.
+        INI section names and keys that contain line breaks or any of = [ ] # are rejected on output with an IllegalArgumentException instead of being written as-is.
+    * SoapXmlSerializer.Builder.soapAction(String) rejects values containing line breaks, and the HTML widget variable encodes the name shown for an unregistered widget.
+    * OpenAPI part parsing now applies item and property schemas to values written in UON syntax (for example @(a,b)), the same as for delimiter-separated values.
+        Enum, const, pattern, length and empty-value checks therefore run for each element regardless of the input shape.
+    * Class-name and URI resolution is more tightly bounded.
+        When no classNameGuard is configured, a built-in default guard now declines names in platform-internal, reflection, scripting and process-control packages.
+        Class names longer than 4096 characters, array names with more than 255 dimensions, and nested-type names needing more than 16 retries are treated as unresolvable.
+        Class-typed values passed directly to ClassMeta.newInstanceFromString use the same guard.
+        PathTraversal rejects negative array indexes, and its error messages no longer include type names.
+    * Bearer-token validation failures reported by the JWT validator now use fixed WWW-Authenticate text, and the sanitizer keeps only printable ASCII.
+    * OidcSessionAuthFilter re-checks session expiry after the store lookup, using a new constructor that takes a Clock; OidcRelyingParty.authFilter() passes its own clock.
+    * SamlAssertionValidator accepts a signature verified by any currently valid signing certificate in the IdP metadata, and SamlAuthFilter treats a single String roles claim as a one-element role set.
+    * ResultSetList now skips exactly the requested number of rows, returns null for a cell that cannot be read instead of an error message, and handles null BLOB and CLOB values.
+    * The RDF parsers now bound element nesting by maxParseDepth, and the RDF stream parser reports malformed Base64 byte-array values as a ParseException.
+    * HTML5 Base.href(...) and Button.formaction(...) now accept only relative references and the http, https, mailto, tel and ftp schemes; values with other schemes are not set.
+    * Input.readonly(true) now sets the readonly attribute.
+
+
+Release Notes - Juneau - Version 10.0.0 - 2026-11-17
 
 ** New Features - CBOR (Concise Binary Object Representation) Support
 
@@ -203,20 +279,6 @@ Release Notes - Juneau - Version 10.0.0 - 2026-11-17
     * REST server: alongside the /htdocs/* mount no longer being a multi-path default (see
       StaticFilesMixin), the unused, never-advertised htdocs/javadoc.css resource shipped by
       juneau-rest-server has been removed.
-    * LogEntryFormatter: the thread-id field of the log-entry parsing pattern now matches digits.
-
-** Behavior Changes - Console page stylesheets
-
-    * Page stylesheets given to the console page directive or to PageSpec.css(...) must now be same-origin paths
-      (or context: / servlet: URIs), matching the existing rule for init scripts.
-    * Switcher card bodies nested deeper than 64 levels are rejected with a validation message.
-
-** New Features - RequestContent.hasContent()
-
-    * New RequestContent.hasContent() reports whether the request carries a body: false when the declared
-      content length is 0, or when the length is unknown and there is no Transfer-Encoding header.
-      Handlers with an optional body can check it before calling as(...). The behavior of as(...)
-      for empty bodies is unchanged.
 
 ** New Features - Direct Iterator/Iterable/Stream/Enumeration Serialization
 
@@ -383,46 +445,10 @@ Release Notes - Juneau - Version 9.2.1 - 2026-11-03
     * The maxInput limit is now also enforced on multipart/form-data requests.
         A request whose declared Content-Length exceeds it, or whose parsed parts exceed it in total, is rejected with 413 Payload Too Large.
         The request content reader buffer is also capped at maxInput instead of the declared Content-Length.
-    * The "content" URL parameter override is now disabled by default; set @Rest(allowContentParam="true") to enable it.
-        When enabled, it applies only to PUT and POST requests.
+    * The "content" URL parameter override (allowed unless disableContentParam is set) now applies only to PUT and POST requests.
     * RestResponse now strips invalid characters (such as control characters) from header values by default.
         This was previously opt-in through setSafeHeaders().
         Use the new setUnsafeHeaders() to turn it off.
-    * BasicRestServlet no longer mounts StatsMixin, so GET /stats is not served by default.
-        Add StatsMixin to @Rest(mixins) to serve it, and protect it with a guard.
-        ThrownStats.getFirstMessage() and getStackTrace() are now marked @BeanIgnore and are no longer serialized.
-    * The "x-response-headers" request header is now honored only for header names listed in @Rest(allowedResponseHeaders), which is empty by default.
-        Set-Cookie, Location, Content-Security-Policy and Content-Type are never passed through this way.
-    * Per-locale caches are now bounded.
-        FileFinder keeps a name cache for at most 32 locales by default (FileFinder.Builder.maxCachedLocales(int) changes it), and shares one cached copy of each resolved file across locales.
-        RestContext keeps its Swagger and OpenAPI documents for at most 32 locales; other locales are built per call.
-    * Parsers now enforce their configured limits more consistently.
-        Unterminated Hjson arrays are reported as a ParseException.
-        Parquet row groups that declare rows but contain no columns are rejected.
-        INI section trees are built in a single pass and are bounded by maxParseDepth.
-        Json5 string concatenation and Markdown document section nesting are also bounded by maxParseDepth.
-        Json5 field names are no longer interned.
-    * FileFinder now excludes .class and .properties files by default, and file names are normalized (backslashes, empty and "." segments) before lookup.
-        Passing exclude patterns to the builder replaces the default.
-    * Parser fixes and limits for additional formats.
-        CSV fields and rows are bounded in size, nested cell values are bounded by maxParseDepth, and a _type value must resolve to a type assignable to the target.
-        JSON-family token readers now decode strictly.
-        Markdown cell values are quoted when converted to JSON5.
-        MessagePack and CBOR now skip array and map values of unknown properties.
-        Malformed Parquet input is reported as a ParseException, and the Parquet debug log is written to a temporary file.
-        TOML key paths are bounded by maxParseDepth, as is value conversion.
-        UON parse error messages no longer repeat the input.
-        XMLTEXT properties keep reconstructed text and attribute values escaped.
-        EncoderSet, ParserSet and SerializerSet cache at most 256 distinct header values each.
-        INI section names and keys that contain line breaks or any of = [ ] # are rejected on output with an IllegalArgumentException instead of being written as-is.
-    * SoapXmlSerializer.Builder.soapAction(String) rejects values containing line breaks, and the HTML widget variable encodes the name shown for an unregistered widget.
-    * OpenAPI part parsing now applies item and property schemas to values written in UON syntax (for example @(a,b)), the same as for delimiter-separated values.
-        Enum, const, pattern, length and empty-value checks therefore run for each element regardless of the input shape.
-    * Class-name and URI resolution is more tightly bounded.
-        When no classNameGuard is configured, a built-in default guard now declines names in platform-internal, reflection, scripting and process-control packages.
-        Class names longer than 4096 characters, array names with more than 255 dimensions, and nested-type names needing more than 16 retries are treated as unresolvable.
-        Class-typed values passed directly to ClassMeta.newInstanceFromString use the same guard.
-        PathTraversal rejects negative array indexes, and its error messages no longer include type names.
     * New RestResponse.sendSafeRedirect(String,String...) redirects only to a relative path or to one of the host names you pass in; otherwise it throws BadRequest.
         Use it instead of sendRedirect() when the target comes from request input.
         sendRedirect() itself is unchanged.
@@ -430,15 +456,8 @@ Release Notes - Juneau - Version 9.2.1 - 2026-11-03
         MessagePack binary and string lengths above 16M (16 MiB) are rejected with an IOException instead of allocating a buffer of that size.
         Lengths that are negative, or larger than the maximum int value, are also rejected.
         A parser that runs out of memory now throws a ParseException instead of an OutOfMemoryError.
-    * Bearer-token validation failures reported by the JWT validator now use fixed WWW-Authenticate text, and the sanitizer keeps only printable ASCII.
-    * OidcSessionAuthFilter re-checks session expiry after the store lookup, using a new constructor that takes a Clock; OidcRelyingParty.authFilter() passes its own clock.
-    * SamlAssertionValidator accepts a signature verified by any currently valid signing certificate in the IdP metadata, and SamlAuthFilter treats a single String roles claim as a one-element role set.
-    * ResultSetList now skips exactly the requested number of rows, returns null for a cell that cannot be read instead of an error message, and handles null BLOB and CLOB values.
-    * The RDF parsers now bound element nesting by maxParseDepth, and the RDF stream parser reports malformed Base64 byte-array values as a ParseException.
     * ClassSwap no longer runs static initializers when resolving a class name during parsing.
     * XmlReader now always disables DTD processing and external DTD/schema access, including when validating is turned on.
-    * HTML5 Base.href(...) and Button.formaction(...) now accept only relative references and the http, https, mailto, tel and ftp schemes; values with other schemes are not set.
-    * Input.readonly(true) now sets the readonly attribute.
         XML input that contains a DOCTYPE declaration is no longer processed as a DTD.
     * HTML document templates (BasicHtmlDocTemplate) now XML-escape SVL variable substitutions in the aside, header, footer, nav, head, and no-results sections.
         Literal template text is unchanged, and the $W, $C, and $RS variables are still inserted as raw HTML.

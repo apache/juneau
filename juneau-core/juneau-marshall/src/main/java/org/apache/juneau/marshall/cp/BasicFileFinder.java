@@ -211,7 +211,7 @@ public class BasicFileFinder implements FileFinder {
 					break;
 			}
 
-			if (nn(lf) && (isExcludedPath(found) || isIgnoredFile(lf.getName())))
+			if (nn(lf) && (isExcludedPath(found) || isIgnoredFile(lf.getName()) || isExcludedPath(lf.getRealName())))
 				lf = null;
 
 			if (nn(lf)) {
@@ -226,8 +226,7 @@ public class BasicFileFinder implements FileFinder {
 						lf = prior;
 					else
 						cacheIfSmall(lf);
-				} else
-					cacheIfSmall(lf);
+				}
 				if (nn(fileCache) && fileCache.size() < MAX_CACHED_NAMES)
 					fileCache.put(name, lf);
 			}

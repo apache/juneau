@@ -218,6 +218,29 @@ public class LocalFile {
 	public String getName() { return name; }
 
 	/**
+	 * Returns the name of this file as it is spelled on the underlying file system.
+	 *
+	 * <p>
+	 * For file system files this is the filename component of the real path (symbolic links resolved, and the
+	 * on-disk letter case on case-insensitive file systems).  For classpath files, or if the real path cannot be
+	 * determined, this is the same as {@link #getName()}.
+	 *
+	 * @return The real name of this file (filename component only).
+	 */
+	public String getRealName() {
+		if (nn(path)) {
+			try {
+				var real = path.toRealPath().getFileName();
+				if (nn(real))
+					return real.toString();
+			} catch (@SuppressWarnings("unused") IOException e) {
+				// Fall through to the name this file was created with.
+			}
+		}
+		return name;
+	}
+
+	/**
 	 * Returns an input stream for reading the contents of this file.
 	 *
 	 * <p>

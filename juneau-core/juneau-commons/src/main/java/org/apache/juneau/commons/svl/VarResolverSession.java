@@ -20,6 +20,7 @@ import static org.apache.juneau.commons.reflect.ReflectionUtils.*;
 import static org.apache.juneau.commons.utils.ClassUtils.*;
 import static org.apache.juneau.commons.utils.CollectionUtils.*;
 import static org.apache.juneau.commons.utils.Shorts.*;
+import static org.apache.juneau.commons.utils.StringUtils.abbreviate;
 import static org.apache.juneau.commons.utils.StringUtils.escapeXml;
 import static org.apache.juneau.commons.utils.ThrowableUtils.*;
 
@@ -380,7 +381,7 @@ public class VarResolverSession {
 		var st = state.get();
 		if (++st.recursionDepth > context.maxRecursionDepth) {
 			st.recursionDepth--;
-			throw new VarResolverException("Maximum variable recursion depth (%s) exceeded while resolving '%s'", context.maxRecursionDepth, s.length() > 80 ? s.substring(0, 80) + "..." : s);
+			throw new VarResolverException("Maximum variable recursion depth (%s) exceeded while resolving '%s'", context.maxRecursionDepth, abbreviate(s, 80));
 		}
 		try {
 			return resolve(s);

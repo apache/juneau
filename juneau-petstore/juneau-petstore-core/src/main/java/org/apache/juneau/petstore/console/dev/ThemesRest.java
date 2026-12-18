@@ -16,6 +16,8 @@
  */
 package org.apache.juneau.petstore.console.dev;
 
+import static org.apache.juneau.commons.utils.StringUtils.*;
+
 import java.util.*;
 
 import org.apache.juneau.http.*;
@@ -84,7 +86,7 @@ public class ThemesRest extends PetstoreConsolePage {
 	 */
 	@RestGet(path="/")
 	public View page(RestRequest req, @Query("theme") String theme) {
-		var name = theme == null || theme.isEmpty() ? ConsoleChromeMixin.BUILTIN_THEME_NAMES.get(0) : theme;
+		var name = isEmpty(theme) ? ConsoleChromeMixin.BUILTIN_THEME_NAMES.get(0) : theme;
 		if (! CHOICES.contains(name))
 			throw new BadRequest("Unknown theme '%s'; choose one of: '%s'", name, String.join(", ", CHOICES));
 		var custom = CUSTOM.equals(name);
