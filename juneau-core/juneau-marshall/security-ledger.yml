@@ -326,17 +326,18 @@ files:
     note: Enum for calendar format with standard date/time APIs.
     depends-on: {}
   src/main/java/org/apache/juneau/marshall/ClassFormat.java:
-    blob: 3af33e664f2573d145205bb838fae406eb5d7f5d
+    blob: a09db8dcc5f9f33886b16625698ed8f74545ff9d
     tier: 3
     tier-source: rules
-    status: needs-review
+    status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 3
     reviewer: opus
-    note: ""
-    depends-on: {}
+    note: "Class name parsing applies the shared default name check or a configured guard to every candidate, resolves without initialization, caps name length and shortens echoed names"
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/conversion/BasicConverter.java: b1b8434c40f52668f1d7c86689a3fa25f3e9ffc4
   src/main/java/org/apache/juneau/marshall/ClassMeta.java:
     blob: d5ca36b2be13a24392d5c5c97470ac5a1c53eb24
     tier: 3
@@ -344,15 +345,15 @@ files:
     status: needs-review
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 3
     reviewer: opus
     note: ""
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/conversion/BasicConverter.java: 6306fc17abc2c91fe7f51c3e8b47bc54ebe2451f
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/conversion/BasicConverter.java: b1b8434c40f52668f1d7c86689a3fa25f3e9ffc4
       juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: d8039fb6f12cdeb62bdbe84f8158b5c9e2afbb19
       juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
-      src/main/java/org/apache/juneau/marshall/ClassFormat.java: 3af33e664f2573d145205bb838fae406eb5d7f5d
+      src/main/java/org/apache/juneau/marshall/ClassFormat.java: a09db8dcc5f9f33886b16625698ed8f74545ff9d
       src/main/java/org/apache/juneau/marshall/json/JsonParserSession.java: d2480368982a4e275fe58d656b222644ee2b4006
   src/main/java/org/apache/juneau/marshall/ClassMetaRuntimeException.java:
     blob: 8060d596ccda4ec7ef488afd354f813332ed7da9
@@ -2085,16 +2086,16 @@ files:
       src/main/java/org/apache/juneau/marshall/ClassFormat.java: 3af33e664f2573d145205bb838fae406eb5d7f5d
       src/main/java/org/apache/juneau/marshall/ClassMeta.java: d5ca36b2be13a24392d5c5c97470ac5a1c53eb24
   src/main/java/org/apache/juneau/marshall/cp/BasicFileFinder.java:
-    blob: f75b9e499321dab48ae2e6cd594e8ac76a671b14
+    blob: f2ca58278248992eefed8fa256953fab4c7a6324
     tier: 3
     tier-source: rules
-    status: needs-review
+    status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 3
     reviewer: opus
-    note: ""
+    note: "Resolves names under fixed roots after path screening; exclude patterns checked on requested, file and root-relative real paths; name caches bounded with eviction"
     depends-on:
       juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
       src/main/java/org/apache/juneau/marshall/cp/FileFinder.java: 78169df6dbd499296d31371b200770474050ca13
@@ -3927,18 +3928,18 @@ files:
       src/main/java/org/apache/juneau/marshall/parser/ReaderParser.java: 3cf5c9e2dc29951578e02c9ca511677bb2515f14
       src/main/java/org/apache/juneau/marshall/parser/ReaderParserSession.java: ea26c63e6e9420746ee17c9d48df924352a5067d
   src/main/java/org/apache/juneau/marshall/ini/IniParserSession.java:
-    blob: cd5190631dd84a60d8873da05ff4c863466fd667
+    blob: 2e032536032c80ec08766812ba920ed49e2d2811
     tier: 2
     tier-source: rules
     status: needs-review
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 2
     reviewer: opus
     note: ""
     depends-on:
-      src/main/java/org/apache/juneau/marshall/ClassFormat.java: 3af33e664f2573d145205bb838fae406eb5d7f5d
+      src/main/java/org/apache/juneau/marshall/ClassFormat.java: a09db8dcc5f9f33886b16625698ed8f74545ff9d
       src/main/java/org/apache/juneau/marshall/ClassMeta.java: d5ca36b2be13a24392d5c5c97470ac5a1c53eb24
       src/main/java/org/apache/juneau/marshall/json/JsonParserSession.java: d2480368982a4e275fe58d656b222644ee2b4006
       src/main/java/org/apache/juneau/marshall/json5/Json5ParserSession.java: d7e7423d5f4319d5d64277285b3fd9b0ba303de9

@@ -44,4 +44,12 @@ class ClassMeta_ClassResolution_Test extends TestBase {
 		assertDoesNotThrow(() -> cm.newInstanceFromString(null, "java.lang.String"));
 		assertThrows(ExecutableException.class, () -> cm.newInstanceFromString(null, "java.lang.Integer"));
 	}
+
+	@Test void a04_longNameShortenedInMessage() {
+		var ctx = MarshallingContext.create().classNameGuard(n -> false).build();
+		var cm = ctx.getClassMeta(Class.class);
+		var name = "a".repeat(10_000);
+		var e = assertThrows(ExecutableException.class, () -> cm.newInstanceFromString(null, name));
+		assertTrue(e.getMessage().length() < 300, "message should repeat only a short prefix of the name");
+	}
 }

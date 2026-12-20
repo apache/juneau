@@ -20,6 +20,7 @@ import static org.apache.juneau.commons.function.Suppliers.*;
 import static org.apache.juneau.commons.reflect.ReflectionUtils.*;
 import static org.apache.juneau.commons.utils.CollectionUtils.*;
 import static org.apache.juneau.commons.utils.Shorts.*;
+import static org.apache.juneau.commons.utils.StringUtils.abbreviate;
 import static org.apache.juneau.marshall.ClassMeta.Category.*;
 
 import java.io.*;
@@ -77,6 +78,9 @@ import org.apache.juneau.marshall.swap.spi.*;
 	"unchecked" // Casts to T, ObjectSwap<T,?>, BuilderSwap<T,?> and Collection/Map<Object,Object> in example creation, newInstance and swap discovery are guaranteed by inner()
 })
 public final class ClassMeta<T> extends BeanInfo<T> {
+
+	/** Maximum number of characters of a supplied class name repeated in an error message. */
+	private static final int MAX_ECHOED_CLASS_NAME_LENGTH = 128;
 
 	// Converter used when no marshalling context is available; applies the default class-name guard.
 	private static final BasicConverter DEFAULT_CONVERTER = new BasicConverter(ClassFormat::isDefaultClassNameAllowed);
@@ -1433,16 +1437,17 @@ public final class ClassMeta<T> extends BeanInfo<T> {
 		// Class.forName(String) runs static initializers; resolve without initializing.
 		if (inner() == Class.class) {
 			var guard = marshallingContext == null ? null : marshallingContext.getClassNameGuard();
+			var shown = abbreviate(arg, MAX_ECHOED_CLASS_NAME_LENGTH);
 			if (guard == null ? ! ClassFormat.isDefaultClassNameAllowed(arg) : ! guard.test(arg))
-				throw new ExecutableException("Could not resolve class '%s'", arg);
+				throw new ExecutableException("Could not resolve class '%s'", shown);
 			var cl = Thread.currentThread().getContextClassLoader();
 			try {
 				var result = Class.forName(arg, false, cl != null ? cl : ClassMeta.class.getClassLoader());
 				if (guard == null && ClassFormat.isDefaultDeniedType(result))
-					throw new ExecutableException("Could not resolve class '%s'", arg);
+					throw new ExecutableException("Could not resolve class '%s'", shown);
 				return (T)result;
 			} catch (ClassNotFoundException e) {
-				throw new ExecutableException(e, "Could not resolve class '%s'", arg);
+				throw new ExecutableException(e, "Could not resolve class '%s'", shown);
 			}
 		}
 

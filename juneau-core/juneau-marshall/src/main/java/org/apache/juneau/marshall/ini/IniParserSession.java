@@ -50,6 +50,9 @@ public class IniParserSession extends ReaderParserSession implements RecordReada
 	/** Delimiter for nested section names (e.g. {@code address/street}). */
 	private static final String SECTION_PATH_DELIMITER = "/";
 
+	/** Maximum accepted length of a section name (the text between {@code [} and {@code ]}, after trimming). */
+	public static final int MAX_SECTION_NAME_LENGTH = 4096;
+
 	private final Memoizer<JsonParser> json5Parser = memoizer(
 		() -> Json5Parser.create().marshallingContext((MarshallingContext) getContext()).build()
 	);
@@ -139,6 +142,8 @@ public class IniParserSession extends ReaderParserSession implements RecordReada
 				if (end < 0)
 					continue;
 				var sectionName = line.substring(1, end).trim();
+				if (sectionName.length() > MAX_SECTION_NAME_LENGTH)
+					throw new ParseException(this, "Maximum section name length exceeded (%s).", MAX_SECTION_NAME_LENGTH);
 				// Section paths nested deeper than the parse-depth budget cannot be parsed, so reject them before indexing.
 				if (countOccurrences(sectionName, SECTION_PATH_DELIMITER.charAt(0)) >= getMaxParseDepth())
 					throw new ParseException(this, "Maximum parse depth exceeded (%s).", getMaxParseDepth());

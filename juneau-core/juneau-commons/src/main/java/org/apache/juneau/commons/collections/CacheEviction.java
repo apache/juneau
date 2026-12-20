@@ -35,7 +35,12 @@ public enum CacheEviction {
 	/** Evict the oldest-inserted entry.  Reads do not affect the order. */
 	FIFO,
 
-	/** FIFO with a second chance for entries read since the eviction hand last passed them. */
+	/**
+	 * FIFO with a second chance for entries read since the eviction hand last passed them.
+	 *
+	 * <p>
+	 * Cost: on a hit-only microbenchmark, roughly 13% slower than {@link #CLEAR_ALL} at one thread and roughly 19% slower at four threads.
+	 */
 	CLOCK;
 
 	/**

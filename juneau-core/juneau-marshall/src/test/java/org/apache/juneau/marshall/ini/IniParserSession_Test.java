@@ -408,4 +408,17 @@ class IniParserSession_Test extends TestBase {
 		var deep = "a/".repeat(600) + "a";
 		assertThrows(ParseException.class, () -> IniParser.DEFAULT.read("[" + deep + "]\nk=v\n", Map.class));
 	}
+
+	@Test void z02_sectionNameAtLengthLimit_accepted() {
+		var name = "a".repeat(IniParserSession.MAX_SECTION_NAME_LENGTH);
+		var m = (Map<String,Object>) IniParser.DEFAULT.read("[" + name + "]\nk=v\n", Map.class, String.class, Object.class);
+		var section = (Map<String,Object>) m.get(name);
+		assertEquals("v", section.get("k"));
+	}
+
+	@Test void z03_sectionNameOverLengthLimit_rejected() {
+		var name = "a".repeat(IniParserSession.MAX_SECTION_NAME_LENGTH + 1);
+		assertThrowsWithMessage(ParseException.class, "Maximum section name length exceeded",
+			() -> IniParser.DEFAULT.read("[" + name + "]\nk=v\n", Map.class));
+	}
 }

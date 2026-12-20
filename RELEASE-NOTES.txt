@@ -52,6 +52,17 @@ Release Notes - Juneau - Version 10.0.1
     * Parquet parser charges list, map and dictionary entries to the aggregate decoded value budget, decodes multi-byte run-length headers and multi-group bit-packed runs, and fails on truncated level data.
     * Truncated values echoed in the variable-recursion, JWT and SAML validator and class-name messages are now capped at the configured length including the trailing "...", so they are up to 3 characters shorter.
 
+** Cache Eviction Policies
+
+    * Cache and Cache2 through Cache5 accept an opt-in CacheEviction policy: CLEAR_ALL (the default and the historical behavior),
+      FIFO (evict the oldest-inserted entry) or CLOCK (FIFO with a second chance for entries read since the eviction hand last passed them).
+      Set it with the builder or with the juneau.cache.eviction system property or environment variable.
+    * FIFO and CLOCK bound the cache by evicting single entries; with the default policy the whole cache is cleared at the maximum size.
+    * Cache.getCacheEvictions() reports the number of evicted entries, and getCacheHits() now returns long.
+    * BasicFileFinder uses the CLOCK policy for its name cache.
+    * Cost: on a hit-only microbenchmark, CLOCK is roughly 13% slower than CLEAR_ALL at one thread and roughly 19% slower at four threads.
+      FIFO is near parity with CLEAR_ALL.
+
 ** Behavior Changes - Console page stylesheets
 
     * Page stylesheets given to the console page directive or to PageSpec.css(...) must now be same-origin paths

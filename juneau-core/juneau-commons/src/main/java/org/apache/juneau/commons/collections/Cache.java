@@ -742,8 +742,11 @@ public class Cache<K,V> {
 		reqnn("supplier", supplier);
 		if (disableCaching)
 			return supplier.get();
-		if (evicting)
-			return getEvicting(key, supplier);
+		return evicting ? getEvicting(key, supplier) : getClearAll(key, supplier);
+	}
+
+	// Separate from get(K, Supplier) so each policy's compiled body stays small enough for callers to inline.
+	private V getClearAll(K key, Supplier<V> supplier) {
 		var m = getMap();
 		var wrapped = mapKey(key);
 		V v = m.get(wrapped);
@@ -892,8 +895,16 @@ public class Cache<K,V> {
 			cacheHits.increment();
 			return v;
 		}
+		return evictingMiss(e, mk, supplier);
+	}
+
+	// Kept out of getEvicting so the hit path stays small enough for the JIT to inline.
+	@SuppressWarnings({
+		"unchecked" // The evictor stores Object; V is enforced by the public API
+	})
+	private V evictingMiss(CacheEvictor e, Object mk, Supplier<V> supplier) {
 		misses.increment();
-		v = supplier.get();
+		var v = supplier.get();
 		if (v == null) {
 			e.removeIfPresent(mk);
 			return null;

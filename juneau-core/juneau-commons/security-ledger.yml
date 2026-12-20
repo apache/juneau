@@ -1082,6 +1082,42 @@ files:
     reviewer: haiku
     note: "five-part composite cache, consistent with multi-part pattern"
     depends-on: {}
+  src/main/java/org/apache/juneau/commons/collections/CacheDefaults.java:
+    blob: 016d0f657e56502172d4991e8e9e28350a92093e
+    tier: 1
+    tier-source: rules
+    status: unreviewed
+    rubric: 0
+    rules: 0
+    reviewed: null
+    reviewed-tier: null
+    reviewer: null
+    note: ""
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/collections/CacheEviction.java:
+    blob: 5cbdcda921d0cd13f4506bcce36925cf7871f34b
+    tier: 1
+    tier-source: rules
+    status: unreviewed
+    rubric: 0
+    rules: 0
+    reviewed: null
+    reviewed-tier: null
+    reviewer: null
+    note: ""
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/collections/CacheEvictor.java:
+    blob: c277d311a4f0d915b1552eba164d7193faaab2ee
+    tier: 1
+    tier-source: rules
+    status: unreviewed
+    rubric: 0
+    rules: 0
+    reviewed: null
+    reviewed-tier: null
+    reviewer: null
+    note: ""
+    depends-on: {}
   src/main/java/org/apache/juneau/commons/collections/CacheMode.java:
     blob: 9cd5fe88f63179f1a918d1759fd83df887183f14
     tier: 1
@@ -1374,16 +1410,16 @@ files:
     note: Utility/POJO
     depends-on: {}
   src/main/java/org/apache/juneau/commons/conversion/BasicConverter.java:
-    blob: 6306fc17abc2c91fe7f51c3e8b47bc54ebe2451f
+    blob: b1b8434c40f52668f1d7c86689a3fa25f3e9ffc4
     tier: 3
     tier-source: rules
-    status: needs-review
+    status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 3
     reviewer: opus
-    note: ""
+    note: "String-to-class conversion resolves without initialization behind the default name check and a post-load loader and module type check; echoed names are shortened"
     depends-on: {}
   src/main/java/org/apache/juneau/commons/conversion/CachingConverter.java:
     blob: f0d44b67063b566bd6c31371c6a238e8bcc93a66
@@ -2547,18 +2583,18 @@ files:
     note: fluent builder for file writer with charset and append mode
     depends-on: {}
   src/main/java/org/apache/juneau/commons/io/LocalDir.java:
-    blob: 947a84c3b5670321f0fd103fa262609c7d4c5dca
+    blob: 628c7da91d1d06ab1785de1f743ae05aa64f373a
     tier: 1
     tier-source: rules
-    status: needs-review
+    status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
-    reviewer: haiku
-    note: ""
+    reviewer: opus
+    note: "Filesystem lookups delegate to a checked root-bounded resolver with real-path containment; classpath lookups reject parent segments"
     depends-on:
-      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
   src/main/java/org/apache/juneau/commons/io/LocalFile.java:
     blob: 623fc70d400c6fc2c7b39772d57319a291845d76
     tier: 1
