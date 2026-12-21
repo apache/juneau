@@ -1,0 +1,137 @@
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License.  You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# reviewed-safe is an internal scan marker used to schedule review work.
+# It is not a security guarantee.
+schema: 1
+rubric-current: 1
+rules-version: 1001
+files:
+  src/main/java/org/apache/juneau/bean/jsonschema/JsonSchema.java:
+    blob: cc39f7a61daf9e83d37dbb9de9b690d582339d94
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: JSON schema bean with fluent setters and type swaps for union fields
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/reflect/ClassInfo.java: ddc8f5e91bfa28c050e8fd2fd0e44c4b7cfc4849
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/reflect/ConstructorInfo.java: 6c9ededc5c041a070a56fea27c4611c7ef6bd4b0
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMap.java: 157e1918d2900a64c99acb0316302e4affc8dca5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMeta.java: 0d4481245bcb774da3e209b1bd01d1aa10971ff5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanRegistry.java: df74e20152a907b433a3405d1edce65323f2bdb1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/ClassMeta.java: 6dbba56d0d2dfdc6567578d409509b642aa55a14
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/json/JsonParserSession.java: 3e3178e08ae60897a85d6ace359de752805768c0
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/parser/InputStreamParserSession.java: 46ff99c2ee5885ef6145fb3dad92ba051a70aa35
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/parser/ParserSession.java: 90155083dd4bcff6050739d3ce0a6794b45136bb
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/parser/ReaderParser.java: 7ecf44fdf0254f067a71b1936d036312a35371db
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/parser/ReaderParserSession.java: 45f59873cb832cb8e76498fcd151cbb2244c011c
+  src/main/java/org/apache/juneau/bean/jsonschema/JsonSchemaArray.java:
+    blob: 754d9f99d970a9217411138534f523647336b9f7
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Plain list container of schema objects, no URI field"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/jsonschema/JsonSchemaMap.java:
+    blob: 0284a8be268a9fc06f6faeccb2698fa89f50244f
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Concurrent map of schemas keyed by URI; loading delegates to a reader hook that returns nothing by default"
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMap.java: 157e1918d2900a64c99acb0316302e4affc8dca5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMeta.java: 0d4481245bcb774da3e209b1bd01d1aa10971ff5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanRegistry.java: df74e20152a907b433a3405d1edce65323f2bdb1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/ClassMeta.java: 6dbba56d0d2dfdc6567578d409509b642aa55a14
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/json/JsonParserSession.java: 3e3178e08ae60897a85d6ace359de752805768c0
+  src/main/java/org/apache/juneau/bean/jsonschema/JsonSchemaProperty.java:
+    blob: 1b08b4fcf49d3f5b42d25858cd97fa31ba43154a
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Fluent overrides of JsonSchema setters, no URI field of its own"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/jsonschema/JsonSchemaPropertySimpleArray.java:
+    blob: 749dffd2e2830f13b794fd2a9135f2431bfe16cd
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Constructor sets name, type and items only, no URI field"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/jsonschema/JsonSchemaRef.java:
+    blob: d85e26aa624bcdbf2921831fc931004881f9d4f6
+    tier: 0
+    tier-source: rules
+    status: needs-review
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: ""
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMap.java: 157e1918d2900a64c99acb0316302e4affc8dca5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMeta.java: 0d4481245bcb774da3e209b1bd01d1aa10971ff5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanRegistry.java: df74e20152a907b433a3405d1edce65323f2bdb1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/ClassMeta.java: 6dbba56d0d2dfdc6567578d409509b642aa55a14
+  src/main/java/org/apache/juneau/bean/jsonschema/JsonType.java:
+    blob: 949a5b5048379e1d0032fde642048f9cb7b6f05e
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: enum of JSON schema type names with lookup by string
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/jsonschema/JsonTypeArray.java:
+    blob: 6999ade0fa64e85f7c96b5b89c93a721944826c6
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Plain list container of type enums
+    depends-on: {}

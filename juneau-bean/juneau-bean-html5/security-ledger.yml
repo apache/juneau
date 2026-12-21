@@ -1,0 +1,1517 @@
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License.  You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# reviewed-safe is an internal scan marker used to schedule review work.
+# It is not a security guarantee.
+schema: 1
+rubric-current: 1
+rules-version: 1001
+files:
+  src/main/java/org/apache/juneau/bean/html5/A.java:
+    blob: a2234fb7afc5a6e2b0ba72c0764adbb37390e10e
+    tier: 0
+    tier-source: rules
+    status: needs-review
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: ""
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMap.java: 157e1918d2900a64c99acb0316302e4affc8dca5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMeta.java: 0d4481245bcb774da3e209b1bd01d1aa10971ff5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanRegistry.java: df74e20152a907b433a3405d1edce65323f2bdb1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/ClassMeta.java: 6dbba56d0d2dfdc6567578d409509b642aa55a14
+  src/main/java/org/apache/juneau/bean/html5/Abbr.java:
+    blob: 214ded1cf1dffdfdd5ce3b4578fb5dac206b66b3
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML abbr element bean; title and child nodes, no URI-valued attribute"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Address.java:
+    blob: 9a4a6445cbe84e153944b134443bdf46afc28178
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML address element bean; child nodes and common attributes, no URI-valued attribute"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Area.java:
+    blob: 115835e4676b09bc5b1cc4e35f79516f0bdb4981
+    tier: 0
+    tier-source: rules
+    status: needs-review
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: ""
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMap.java: 157e1918d2900a64c99acb0316302e4affc8dca5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMeta.java: 0d4481245bcb774da3e209b1bd01d1aa10971ff5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanRegistry.java: df74e20152a907b433a3405d1edce65323f2bdb1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/ClassMeta.java: 6dbba56d0d2dfdc6567578d409509b642aa55a14
+  src/main/java/org/apache/juneau/bean/html5/Article.java:
+    blob: 2b6292e7f369f4bab5b3ad0ca6f3e40c373cd949
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML article element bean; child composition and common attributes, no URI-valued field of its own"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Aside.java:
+    blob: 03131485785d22cbcb5119c86b28436aa4e96e40
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML aside element bean; child nodes and common attributes, no URI-valued field"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Audio.java:
+    blob: 27c2d506fb85c468a0b745596733b1f9c873f0e6
+    tier: 0
+    tier-source: rules
+    status: needs-review
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: ""
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMap.java: 157e1918d2900a64c99acb0316302e4affc8dca5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMeta.java: 0d4481245bcb774da3e209b1bd01d1aa10971ff5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanRegistry.java: df74e20152a907b433a3405d1edce65323f2bdb1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/ClassMeta.java: 6dbba56d0d2dfdc6567578d409509b642aa55a14
+  src/main/java/org/apache/juneau/bean/html5/B.java:
+    blob: 88a6afaff6f70b41262b75f83de6bd960c1c0ffd
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML b element bean; child nodes and common attributes, no URI-valued attribute"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Base.java:
+    blob: 1e3b9ec0b902faeb6f7be3ab428721c92b29eb10
+    tier: 0
+    tier-source: rules
+    status: needs-review
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: ""
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMap.java: 157e1918d2900a64c99acb0316302e4affc8dca5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMeta.java: 0d4481245bcb774da3e209b1bd01d1aa10971ff5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanRegistry.java: df74e20152a907b433a3405d1edce65323f2bdb1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/ClassMeta.java: 6dbba56d0d2dfdc6567578d409509b642aa55a14
+  src/main/java/org/apache/juneau/bean/html5/Bdi.java:
+    blob: 1d10cd630d9f6205abb520e1998b36a750ba00e1
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML bdi element bean; text node and common attributes, no URI-valued attribute"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Bdo.java:
+    blob: 42172efcac6b3e544c31404ac83e6b37ca1a3f77
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML bdo element bean; dir string and child nodes, no URI-valued attribute"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Blockquote.java:
+    blob: 0e6f4229d430f7e9c85c5e1080db07d578385075
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML blockquote element bean; cite stored as plain string attribute, child nodes"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Body.java:
+    blob: fdae4020d7edd49351e8028c6cc73b99c8fe9826
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML body element bean; child nodes, common attributes and event handler attributes as plain strings, no URI-valued field"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Br.java:
+    blob: 3ca9248564ecff1e69b405e8b701a26adbf4a26f
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML br void element bean; common attributes only, no content"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Button.java:
+    blob: a25246cb68202130314f0e9071c9117bef253b50
+    tier: 0
+    tier-source: rules
+    status: needs-review
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: ""
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMap.java: 157e1918d2900a64c99acb0316302e4affc8dca5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMeta.java: 0d4481245bcb774da3e209b1bd01d1aa10971ff5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanRegistry.java: df74e20152a907b433a3405d1edce65323f2bdb1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/ClassMeta.java: 6dbba56d0d2dfdc6567578d409509b642aa55a14
+  src/main/java/org/apache/juneau/bean/html5/Canvas.java:
+    blob: 5ff0e1cdd729d8c7c3aa780848fd5c079f0fd764
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML canvas element bean; width and height attributes and child nodes, no URI-valued field"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Caption.java:
+    blob: 309ced1a350a14d501a1191bf9fe33260c25c8de
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML caption element bean; child nodes and common attributes, no URI-valued attribute"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Cite.java:
+    blob: c9c095f8498f0fc5efa857c7a557f6dfc4f44cba
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML cite element bean; child nodes and common attributes, no URI-valued attribute"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Code.java:
+    blob: d0cd1044b45f9fd83891fdf7eda94f0fdfa8c4db
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML code element bean; child nodes and common attributes, no URI-valued attribute"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Col.java:
+    blob: 540a03ee5fef9e626c939df2dcfe28410ed7080e
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML col void element bean; span and common attributes only"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Colgroup.java:
+    blob: 4431d9f8a687bab917d2d2333b6f83f5c879bc74
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML colgroup element bean; span and common attributes as plain values, child nodes only"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Data.java:
+    blob: 1f17c292af24b424c19cd7fa99cbe636328c52ea
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML data element bean; value attribute as plain string, child nodes only"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Datalist.java:
+    blob: a7e07c73d82f44fb2aa187063c3ae6037fdcbbb8
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML datalist element bean; id and option children, no URI-valued field"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Dd.java:
+    blob: a524d810e0f775195dee0a2728ba3b78011b1ca1
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML dd element bean; child nodes and common attributes, no URI-valued field"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Del.java:
+    blob: 3c5cc9234715b93b70bb050123ca75e44c11a300
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML del element bean; cite and datetime set as plain strings via attr, no syntax-only URI parse"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Dfn.java:
+    blob: b3565cfb28b2fbc6faad226c1dcee5e3e73dca80
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML dfn element bean; child nodes and common attributes, no URI-valued field"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Div.java:
+    blob: 4b0fed9a5ed54954078853bd1f3b3ff62db61e1e
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML div element bean; child nodes and common attributes, event handlers as plain strings"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Dl.java:
+    blob: ccfb1d4e8141b687e719fe79b907b64d58d71cd8
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML dl element bean; child nodes and common attributes, no URI-valued field"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Dt.java:
+    blob: 0b7299578f1bd389403e1f269ef1938a689570d9
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML dt element bean; child nodes and common attributes, no URI-valued field"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Em.java:
+    blob: 24261c5ec25553a00f636a73a8380f772cf60dec
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML em element bean; child nodes and common attributes, no URI-valued field"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Embed.java:
+    blob: 81bfc1a3ef9b3a5ff307f0805f936b8d237c268b
+    tier: 0
+    tier-source: rules
+    status: needs-review
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: ""
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMap.java: 157e1918d2900a64c99acb0316302e4affc8dca5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMeta.java: 0d4481245bcb774da3e209b1bd01d1aa10971ff5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanRegistry.java: df74e20152a907b433a3405d1edce65323f2bdb1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/ClassMeta.java: 6dbba56d0d2dfdc6567578d409509b642aa55a14
+  src/main/java/org/apache/juneau/bean/html5/Fieldset.java:
+    blob: 1d3b08d3ac954a55534b5e0030e29899de5d08e4
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML fieldset element bean; disabled, form and name as plain values, no URI-valued field"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Figcaption.java:
+    blob: dcea61347e9b03610fb6eee352b0615f8f48b15c
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML figcaption element bean; child nodes and common attributes, no URI-valued field"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Figure.java:
+    blob: 88fbd7be71f41a20d9b983eb50b6259a105b927a
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML figure element bean; child nodes and common attributes, no URI-valued field"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Footer.java:
+    blob: ad0af17d2d671dc7b7c6be084976865082ce6b07
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML footer element bean; child nodes and common attributes, no URI-valued field"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Form.java:
+    blob: 563ec1b9b4a1874a6404e9dddadae86f015b0ebb
+    tier: 0
+    tier-source: rules
+    status: needs-review
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: ""
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMap.java: 157e1918d2900a64c99acb0316302e4affc8dca5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMeta.java: 0d4481245bcb774da3e209b1bd01d1aa10971ff5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanRegistry.java: df74e20152a907b433a3405d1edce65323f2bdb1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/ClassMeta.java: 6dbba56d0d2dfdc6567578d409509b642aa55a14
+  src/main/java/org/apache/juneau/bean/html5/H1.java:
+    blob: ab209a5f6f626bd86ce1dc90a35dd29672bd8b52
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML h1 element bean; child nodes and common attributes, no URI-valued field"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/H2.java:
+    blob: df93c404c5de693c58a80a7498002ea56bc3def3
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML h2 element bean; child nodes and common attributes, no URI-valued field"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/H3.java:
+    blob: 4c2ddf491bedb1f99b3cf01580c84df22729f3a9
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML h3 element bean; child nodes and common attributes, no URI-valued field"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/H4.java:
+    blob: 11794d1a232e099e1a22c64084d2ccd7bb348f89
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML h4 element bean; child nodes and common attributes, no URI-valued field"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/H5.java:
+    blob: ff5fab161789b55feb5d85205445d434d52f4986
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML h5 element bean; child nodes and common attributes, no URI-valued field"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/H6.java:
+    blob: 1196428117306d3d6a7a4c14ba612b9fe3b8fff1
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML h6 element bean; child nodes and common attributes, no URI-valued field"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Head.java:
+    blob: 30cf775f4b5a52689e106808cd31fb6d9436e472
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML head element bean; child container only, no URI-valued field"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Header.java:
+    blob: ba4c2ea8d33a98bc28a1d289f6d7f40fb3e8542f
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML header element bean; child nodes and common attributes, no URI-valued field"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Hr.java:
+    blob: e3d3d85f038571945ac2972c89cb9417687b9477
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML hr void element bean; common attributes only, no URI-valued field"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Html.java:
+    blob: 8989c4364bc5e5f7e6f1d134ec5c71ef713add26
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "HTML html root bean; manifest set as plain attr string, no URI parse"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/HtmlBeanDictionary.java:
+    blob: 0758d6cfa15806cb314b2d0a1a66e0963e390f19
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "bean type dictionary list only, no logic"
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMap.java: 157e1918d2900a64c99acb0316302e4affc8dca5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMeta.java: 0d4481245bcb774da3e209b1bd01d1aa10971ff5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanRegistry.java: df74e20152a907b433a3405d1edce65323f2bdb1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/ClassMeta.java: 6dbba56d0d2dfdc6567578d409509b642aa55a14
+  src/main/java/org/apache/juneau/bean/html5/HtmlBuilder.java:
+    blob: c5489ce86e240261cee78873730664deeea3cc4b
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "static factory only, delegates to element beans which carry their own verdicts"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/HtmlElement.java:
+    blob: f7f405f88e646a50347cc4b60c9e42b1a234ac69
+    tier: 1
+    tier-source: rules
+    status: needs-review
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: ""
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMap.java: 157e1918d2900a64c99acb0316302e4affc8dca5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMeta.java: 0d4481245bcb774da3e209b1bd01d1aa10971ff5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanRegistry.java: df74e20152a907b433a3405d1edce65323f2bdb1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/ClassMeta.java: 6dbba56d0d2dfdc6567578d409509b642aa55a14
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/html/HtmlDocSerializer.java: 12e90fd8e2683676bc198aaf33e1c13be67c375f
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/html/HtmlDocSerializerSession.java: 9e8372d5b0e230e1f123a5c3d8796b2b51a715ae
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/html/HtmlParserSession.java: a1ce08932a279421dadf7ad57bbf7a7cc0750f88
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/html/HtmlSchemaDocSerializerSession.java: 5eb469a5de3dfd054d0bbbe9f2800d4051ca2b2e
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/html/HtmlSchemaSerializerSession.java: b58e310746d66fbb3a81804f5e7e7305d7249dae
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/html/HtmlSerializerSession.java: 71101d46eab603b49ecb98ca997b6e8b433ba6cd
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/html/HtmlStrippedDocSerializerSession.java: 57a60a880a5ff2359b7ae1fc809bbd336bbf8a21
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/html/HtmlTag.java: 3aecc9ed2b0acd996e9ea6165acb71e3e95d80f4
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/xml/annotation/XmlConfig.java: 2cf34f801f7c1da2cd8a7c990d7681e1aac9f0c1
+  src/main/java/org/apache/juneau/bean/html5/HtmlElementContainer.java:
+    blob: 4b0b549765a33f5ccffd39939c0e355b390f35fa
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: container bean delegating attribute setters to base class and holding a child list
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMap.java: 157e1918d2900a64c99acb0316302e4affc8dca5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMeta.java: 0d4481245bcb774da3e209b1bd01d1aa10971ff5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanRegistry.java: df74e20152a907b433a3405d1edce65323f2bdb1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/ClassMeta.java: 6dbba56d0d2dfdc6567578d409509b642aa55a14
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/xml/annotation/XmlConfig.java: 2cf34f801f7c1da2cd8a7c990d7681e1aac9f0c1
+  src/main/java/org/apache/juneau/bean/html5/HtmlElementMixed.java:
+    blob: 91c482959a6192a2cdfa1acf9ddf1d7923df64a4
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: fluent HTML element bean with attribute setters and child list
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMap.java: 157e1918d2900a64c99acb0316302e4affc8dca5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMeta.java: 0d4481245bcb774da3e209b1bd01d1aa10971ff5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanRegistry.java: df74e20152a907b433a3405d1edce65323f2bdb1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/ClassMeta.java: 6dbba56d0d2dfdc6567578d409509b642aa55a14
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/xml/annotation/XmlConfig.java: 2cf34f801f7c1da2cd8a7c990d7681e1aac9f0c1
+  src/main/java/org/apache/juneau/bean/html5/HtmlElementRawText.java:
+    blob: 627a120821ce4109344f0836dcf64842cac69301
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "raw text element bean; text stored as object and serialized as text, no URI-valued field"
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/xml/annotation/XmlConfig.java: 2cf34f801f7c1da2cd8a7c990d7681e1aac9f0c1
+  src/main/java/org/apache/juneau/bean/html5/HtmlElementText.java:
+    blob: 172f56a835d531c02fed8837e59f5d98ecfac0b7
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: element bean with no URI-valued field
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/xml/annotation/XmlConfig.java: 2cf34f801f7c1da2cd8a7c990d7681e1aac9f0c1
+  src/main/java/org/apache/juneau/bean/html5/HtmlElementVoid.java:
+    blob: 702e535bbe84aede65b8e5bd95d6728ed480842f
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: void element bean with no URI-valued field
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/xml/annotation/XmlConfig.java: 2cf34f801f7c1da2cd8a7c990d7681e1aac9f0c1
+  src/main/java/org/apache/juneau/bean/html5/HtmlText.java:
+    blob: e6a5dde2662d214f246909ca01c9216e74ee6488
+    tier: 0
+    tier-source: rules
+    status: needs-review
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: ""
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/xml/annotation/XmlConfig.java: 2cf34f801f7c1da2cd8a7c990d7681e1aac9f0c1
+  src/main/java/org/apache/juneau/bean/html5/I.java:
+    blob: dd1a67335b506b6015e9462ec90875402399ce30
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: inline element bean with no URI-valued field
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Iframe.java:
+    blob: 130e6fe5173ed61d9f7151579378513b6d35467d
+    tier: 0
+    tier-source: rules
+    status: needs-review
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: ""
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMap.java: 157e1918d2900a64c99acb0316302e4affc8dca5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMeta.java: 0d4481245bcb774da3e209b1bd01d1aa10971ff5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanRegistry.java: df74e20152a907b433a3405d1edce65323f2bdb1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/ClassMeta.java: 6dbba56d0d2dfdc6567578d409509b642aa55a14
+  src/main/java/org/apache/juneau/bean/html5/Img.java:
+    blob: 773290204ab98619b98b5b206bb8594bbb7411c6
+    tier: 0
+    tier-source: rules
+    status: needs-review
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: ""
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMap.java: 157e1918d2900a64c99acb0316302e4affc8dca5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMeta.java: 0d4481245bcb774da3e209b1bd01d1aa10971ff5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanRegistry.java: df74e20152a907b433a3405d1edce65323f2bdb1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/ClassMeta.java: 6dbba56d0d2dfdc6567578d409509b642aa55a14
+  src/main/java/org/apache/juneau/bean/html5/Input.java:
+    blob: 7aa67674c793d34ee090a57516043f2bbcf14eed
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: input element bean setting fixed attribute names via base setters
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Ins.java:
+    blob: 5fa1acdedbaa30f3ed82be806f8fac2e9957040a
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "edit element bean, cite and datetime are plain attr"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Kbd.java:
+    blob: 5ac278477b1e6e0bec9af90e45699a9fb7733e45
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: inline element bean with no URI-valued field
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Keygen.java:
+    blob: 092be94eee96c99cd1e7249f2f02fb6ca7cca396
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "void form element bean, no URI-valued field"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Label.java:
+    blob: 0737a7a06c8d2c0a714ee638bc280538574a0ddf
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "label element bean, for and form are plain attr"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Legend.java:
+    blob: 4403323cd430a21d89a33217ae67b6f8f4f8f366
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "composed element bean, no URI-valued field"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Li.java:
+    blob: dced5c4fb39668fcd6198f62737c56eabf286d8f
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "composed element bean, no URI-valued field"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Link.java:
+    blob: 3f3031a2fee8b6d609c48e356e0c606e82552d20
+    tier: 0
+    tier-source: rules
+    status: needs-review
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: ""
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMap.java: 157e1918d2900a64c99acb0316302e4affc8dca5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMeta.java: 0d4481245bcb774da3e209b1bd01d1aa10971ff5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanRegistry.java: df74e20152a907b433a3405d1edce65323f2bdb1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/ClassMeta.java: 6dbba56d0d2dfdc6567578d409509b642aa55a14
+  src/main/java/org/apache/juneau/bean/html5/Main.java:
+    blob: 2fc5bcb105a20c2bfb858e6d6dc36b1ebe372dd2
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "composed container bean, no URI-valued field"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Map.java:
+    blob: afa9beae6ee1de7a5782427216b74322bec6c431
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "container bean, name set via plain attr"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Mark.java:
+    blob: 63eb93f844b238751fc290ad8a7b54cb6bac3d18
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "composed element bean, no URI-valued field"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Meta.java:
+    blob: 85af09662020136b92174671812a5e5e429f77c1
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "plain-string attributes only (charset, content, name, http-equiv)"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Meter.java:
+    blob: 11474615be4b8049ce0e5f2d572c87381ea6f805
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "numeric and plain attributes via attr, no URI field"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Nav.java:
+    blob: 29c5cc723f81903570d5887de0f1d3b21c5ed19e
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "composed element bean, no URI-valued field"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Noscript.java:
+    blob: 54c250948fae78a1cd7fe6041a342696bc52f4c7
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "composed element bean, no URI-valued field"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Object_.java:
+    blob: fb68fd7da833c45de3f3293b4648ce1527a79ad8
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "data and form set via plain attr, no URI-typed setter"
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMap.java: 157e1918d2900a64c99acb0316302e4affc8dca5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMeta.java: 0d4481245bcb774da3e209b1bd01d1aa10971ff5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanRegistry.java: df74e20152a907b433a3405d1edce65323f2bdb1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/ClassMeta.java: 6dbba56d0d2dfdc6567578d409509b642aa55a14
+  src/main/java/org/apache/juneau/bean/html5/Ol.java:
+    blob: c90be802f1e5c9bed00c27fa924d09cb2cb24c77
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "container bean, plain attributes and deminimized flag"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Optgroup.java:
+    blob: 546fe67029139a08eb514a68fe470a776beca678
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: plain attr setters and deminimized flags
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Option.java:
+    blob: 372c15e2efc6ed64e26e2ecffadd70d124b9bd4b
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: plain attr setters and deminimized flags
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Output.java:
+    blob: fef56e23bd05964cb907ed00f1ed03e8bc7a4097
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: plain string attr setters
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/P.java:
+    blob: ff9af89603e73f339e9d33dabb27bfeabb5df500
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: composed mixed content no URI or raw sink
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Param.java:
+    blob: 0a56d94174b976f463ab86096b260445a6400672
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: plain string attr setters
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Pre.java:
+    blob: 3a44bd7ca5552379a7287d0bb32827a04ef2b1d6
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: composed mixed content no URI or raw sink
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/xml/annotation/XmlConfig.java: 2cf34f801f7c1da2cd8a7c990d7681e1aac9f0c1
+  src/main/java/org/apache/juneau/bean/html5/Progress.java:
+    blob: d93054000137013f5df7ebc38f06979b5c1351e3
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: plain string attr setters
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Q.java:
+    blob: b09d636f336ee0cd859a1947602a2baf0eb2ad4e
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: cite set as plain string attr
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Rb.java:
+    blob: 2fda6f391c700c8d74f6d2eeeb76b7bc7abf17d0
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: composed mixed content
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Rp.java:
+    blob: 1d904baf168b3023d2f4d2da44b23e869a39b5a7
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: composed mixed content
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Rt.java:
+    blob: 02e71ba6c4268059d9ff3b78c19917384e68ac55
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: composed mixed content
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Rtc.java:
+    blob: b4bf63b93da89dbf06447f31e397d4f198542f50
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: composed mixed content
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Ruby.java:
+    blob: 2dddd05851c87315c289e9751ee1c89377ff8992
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: composed mixed content
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/S.java:
+    blob: ac53b691a4cf82ee190a9cc6796259994109d482
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: composed mixed content
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Samp.java:
+    blob: 797abba802b4d59d0bea487b7874acb5b6ddf82c
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: composed mixed content
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Script.java:
+    blob: e2162c9b10468a8147b4689e307f38cb564ec2ed
+    tier: 0
+    tier-source: rules
+    status: needs-review
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: ""
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMap.java: 157e1918d2900a64c99acb0316302e4affc8dca5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMeta.java: 0d4481245bcb774da3e209b1bd01d1aa10971ff5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanRegistry.java: df74e20152a907b433a3405d1edce65323f2bdb1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/ClassMeta.java: 6dbba56d0d2dfdc6567578d409509b642aa55a14
+  src/main/java/org/apache/juneau/bean/html5/Section.java:
+    blob: 5e5848edfb79e85a865657f118edc2997e86705b
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "composed mixed content, plain attr setters, no URI field"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Select.java:
+    blob: 4bd41fa67ae6dca1aea3a2b71814c79d5f1b6952
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: fluent HTML element bean with attribute setters and child list
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Small.java:
+    blob: 768847a1a44713128bcb6dff4c2e32ed40f75482
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "composed mixed content, plain attr setters, no URI field"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Source.java:
+    blob: 4be435346e52cae2cf5363546fe2abcf0ac036c4
+    tier: 0
+    tier-source: rules
+    status: needs-review
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: ""
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMap.java: 157e1918d2900a64c99acb0316302e4affc8dca5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMeta.java: 0d4481245bcb774da3e209b1bd01d1aa10971ff5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanRegistry.java: df74e20152a907b433a3405d1edce65323f2bdb1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/ClassMeta.java: 6dbba56d0d2dfdc6567578d409509b642aa55a14
+  src/main/java/org/apache/juneau/bean/html5/Span.java:
+    blob: 273d309d59840b1a9c1579ddaacbf788f6b06d32
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "composed mixed content, plain attr setters, no URI field"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Strong.java:
+    blob: d2b451f63a69f7bbbeba46ab239aeb25c8b43212
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "composed mixed content, plain attr setters, no URI field"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Style.java:
+    blob: def8aea313b587488bf46e5a47d7325ef5075e00
+    tier: 0
+    tier-source: rules
+    status: needs-review
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: ""
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Sub.java:
+    blob: 6150f65332fef40bf6d7609bd7be184d15322c51
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "composed mixed content, plain attr setters, no URI field"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Sup.java:
+    blob: 78ea0b9800e21552cceb832144129f514dbbb73c
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "composed mixed content, plain attr setters, no URI field"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Table.java:
+    blob: 6725907e825366224d19dcb7edccc4f622fccf74
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "container with plain attr setters, no URI field"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Tbody.java:
+    blob: f92aecb700b6e7b7dc53b5184b485b183c65c296
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "container with plain attr setters, no URI field"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Td.java:
+    blob: 0e3d45d29229cfbf105c39623f1d56b692a6f17d
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "composed mixed content, plain attr setters, no URI field"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Template.java:
+    blob: 85e1be39e4040d7b055b66c9c76fbee16d5c4a1e
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "composed mixed content, plain attr setters, no URI field"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Textarea.java:
+    blob: 2b7165600af111b262f0261c436a4af0d80946a3
+    tier: 0
+    tier-source: rules
+    status: needs-review
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: ""
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Tfoot.java:
+    blob: 1973167a8dfe51cc171980ebc96d5e0a5a09ed5e
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "container with plain attr setters, no URI field"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Th.java:
+    blob: f306f3b0cf996a0a0d196ddb3bb80386a4e8907e
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "composed mixed content, plain attr setters, no URI field"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Thead.java:
+    blob: f1b27d09e0dae75bdc04d8491bff466c36745547
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "container with plain attr setters, no URI field"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Time.java:
+    blob: 5cbbb57226999179e8429f00a6bc06415fde1994
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Time element, mixed children and plain attr setters; no URI field"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Title.java:
+    blob: 1e06e8eb69be25c0e4c08bc11ebed6f547795fc1
+    tier: 0
+    tier-source: rules
+    status: needs-review
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: ""
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Tr.java:
+    blob: 3a0c2952fb66062e11e424423c8b3050cde2d4e2
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Table row container, plain attr setters; no URI field"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Track.java:
+    blob: 49116a6f1142cfa6ab7d8d3680649f2cf3275c46
+    tier: 0
+    tier-source: rules
+    status: needs-review
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: ""
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMap.java: 157e1918d2900a64c99acb0316302e4affc8dca5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMeta.java: 0d4481245bcb774da3e209b1bd01d1aa10971ff5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanRegistry.java: df74e20152a907b433a3405d1edce65323f2bdb1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/ClassMeta.java: 6dbba56d0d2dfdc6567578d409509b642aa55a14
+  src/main/java/org/apache/juneau/bean/html5/U.java:
+    blob: 3b3dc6ea2304fa126d2894c7657521a6cca29ea8
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Mixed-content element, plain attr setters; no URI field"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Ul.java:
+    blob: 7596d10d744e45ff536aa7c0ed12dd39e91370c2
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "List container, plain attr setters; no URI field"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Var.java:
+    blob: c148ba4c44072f5099718ee32c223543a01448e9
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Mixed-content element, plain attr setters; no URI field"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/html5/Video.java:
+    blob: 55ec790305a16803010258e0346d4a521b348278
+    tier: 0
+    tier-source: rules
+    status: needs-review
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: ""
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMap.java: 157e1918d2900a64c99acb0316302e4affc8dca5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMeta.java: 0d4481245bcb774da3e209b1bd01d1aa10971ff5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanRegistry.java: df74e20152a907b433a3405d1edce65323f2bdb1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/ClassMeta.java: 6dbba56d0d2dfdc6567578d409509b642aa55a14
+  src/main/java/org/apache/juneau/bean/html5/Wbr.java:
+    blob: 9bc7366e30507fea474fbda9346c3c92e9df9205
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Void element with no attribute fields of its own
+    depends-on: {}

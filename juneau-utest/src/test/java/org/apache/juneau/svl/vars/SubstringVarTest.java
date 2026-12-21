@@ -47,4 +47,9 @@ class SubstringVarTest extends TestBase {
 		assertEquals("", vr.resolve("$ST{$S{SubstringVarTest.test},-2, 2}"));
 
 	}
+
+	@Test void a02_minValueStart() {
+		var vr = VarResolver.create().vars(SubstringVar.class).build();
+		assertEquals("", vr.resolve("$ST{foo bar," + Integer.MIN_VALUE + "}"));
+	}
 }

@@ -46,6 +46,11 @@ import org.apache.juneau.cp.*;
  *
  * <h5 class='section'>Notes:</h5><ul>
  * 	<li class='warn'>This class is not guaranteed to be thread safe.
+ * 	<li class='note'>Variable resolution is limited to a nesting depth of {@value #MAX_DEPTH} (nested variables plus
+ * 		recursive resolution of resolved values).  A {@link VarResolverException} is thrown when the limit is exceeded,
+ * 		for example when a value resolves to a reference to itself.
+ * 	<li class='note'>Output of variables whose {@link Var#allowRecurse()} method returns <jk>false</jk> is treated
+ * 		as literal text when it is passed through other variables.  See {@link Var#allowRecurse()}.
  * </ul>
  *
  * <h5 class='section'>See Also:</h5><ul>
@@ -60,6 +65,32 @@ public class VarResolverSession {
 	private static final Set<String> HTML_DOC_PASSTHROUGH_VARS = Set.of("W", "C", "RS");
 
 	private static final Set<String> SCRIPT_STYLE_REFUSED_VARS = Set.of("RQ", "RH", "RF", "RP", "RA", "SA", "R");
+
+	/**
+	 * The maximum nesting depth of variable resolution.
+	 */
+	public static final int MAX_DEPTH = 100;
+
+	/*
+	 * Collects information about the output written while resolving one string (e.g. the argument of a variable).
+	 * Literal output is output of variables whose allowRecurse() is false, or output derived from it.
+	 */
+	private static final class Scope {
+		boolean literal;        // Some of the output is literal.
+		boolean literalDollar;  // Some of the literal output contains '$'.
+		BitSet positions;       // Positions of the literal output, created on demand.
+
+		void add(boolean isLiteral, String text, int start) {
+			if (! isLiteral || text == null || text.isEmpty())
+				return;
+			literal = true;
+			if (text.indexOf('$') != -1)
+				literalDollar = true;
+			if (positions == null)
+				positions = new BitSet();
+			positions.set(start, start + text.length());
+		}
+	}
 
 	private static boolean containsVars(Collection<?> c) {
 		var f = Flag.create();
@@ -133,6 +164,8 @@ public class VarResolverSession {
 	private boolean htmlDocEncode;
 
 	private boolean scriptStyleRefuse;
+
+	private int depth;
 
 	/**
 	 * Constructor.
@@ -219,41 +252,61 @@ public class VarResolverSession {
 	 * 	<br>Returns <jk>null</jk> if the input was <jk>null</jk>.
 	 */
 	public String resolve(String s) {
+		return resolve(s, null);
+	}
+
+	private String resolve(String s, Scope scope) {
 
 		if (s == null || s.isEmpty() || (s.indexOf('$') == -1 && s.indexOf('\\') == -1))
 			return s;
 
-		// Special case where value consists of a single variable with no embedded variables (e.g. "$X{...}").
-		// This is a common case, so we want an optimized solution that doesn't involve string builders.
-		if (isSimpleVar(s)) {
-			String var = s.substring(1, s.indexOf('{'));
-			String val = s.substring(s.indexOf('{') + 1, s.length() - 1);
-			Var v = getVar(var);
-			if (nn(v)) {
-				try {
-					if (v.streamed) {
-						var sw = new StringWriter();
-						v.resolveTo(this, sw, val);
-						return encodeHtmlDocReplacement(var, sw.toString());
-					}
-					s = v.doResolve(this, val);
-					if (s == null)
-						s = "";
-					s = (v.allowRecurse() ? resolve(s) : s);
-					return encodeHtmlDocReplacement(var, s);
-				} catch (VarResolverException e) {
-					throw e;
-				} catch (Exception e) {
-					throw new VarResolverException(e, "Problem occurred resolving variable ''{0}'' in string ''{1}''", var, s);
-				}
-			}
-			return s;
-		}
-
+		if (depth >= MAX_DEPTH)
+			throw new VarResolverException("Maximum variable nesting depth ({0}) exceeded.", MAX_DEPTH);
+		depth++;
 		try {
-			return resolveTo(s, new StringWriter()).toString();
-		} catch (IOException e) {
-			throw toRex(e); // Never happens.
+			// Special case where value consists of a single variable with no embedded variables (e.g. "$X{...}").
+			// This is a common case, so we want an optimized solution that doesn't involve string builders.
+			if (isSimpleVar(s)) {
+				String var = s.substring(1, s.indexOf('{'));
+				String val = s.substring(s.indexOf('{') + 1, s.length() - 1);
+				Var v = getVar(var);
+				if (nn(v)) {
+					try {
+						var isLiteral = ! v.allowRecurse();
+						if (v.streamed) {
+							var sw = new StringWriter();
+							v.resolveTo(this, sw, val);
+							s = encodeHtmlDocReplacement(var, sw.toString());
+						} else {
+							s = v.doResolve(this, val);
+							if (s == null)
+								s = "";
+							if (v.allowRecurse()) {
+								var inner = new Scope();
+								s = resolve(s, inner);
+								isLiteral = inner.literal;
+							}
+							s = encodeHtmlDocReplacement(var, s);
+						}
+						if (nn(scope))
+							scope.add(isLiteral, s, 0);
+						return s;
+					} catch (VarResolverException e) {
+						throw e;
+					} catch (Exception e) {
+						throw new VarResolverException(e, "Problem occurred resolving variable ''{0}'' in string ''{1}''", var, s);
+					}
+				}
+				return s;
+			}
+
+			try {
+				return resolveTo(s, new StringWriter(), scope).toString();
+			} catch (IOException e) {
+				throw toRex(e); // Never happens.
+			}
+		} finally {
+			depth--;
 		}
 	}
 
@@ -361,6 +414,13 @@ public class VarResolverSession {
 	 * @throws IOException Thrown by underlying stream.
 	 */
 	public Writer resolveTo(String s, Writer out) throws IOException {
+		return resolveTo(s, out, null);
+	}
+
+	/*
+	 * When scope is not null, out must be a new StringWriter so that the positions of literal output can be tracked.
+	 */
+	private Writer resolveTo(String s, Writer out, Scope scope) throws IOException {
 
 		// S1: Not in variable, looking for $
 		// S2: Found $, Looking for {
@@ -436,24 +496,33 @@ public class VarResolverSession {
 								out.append(s, x2, i + 1);
 							x = i + 1;
 						} else {
-							varVal = (hasInternalVar && r.allowNested() ? resolve(varVal) : varVal);
+							Scope argScope = null;
+							if (hasInternalVar && r.allowNested()) {
+								argScope = new Scope();
+								varVal = resolve(varVal, argScope);
+							}
 							try {
+								var isLiteral = ! r.allowRecurse() || (nn(argScope) && argScope.literal);
 								if (r.streamed) {
-									if (htmlDocEncode && ! isHtmlDocPassthrough(varType)) {
+									if ((htmlDocEncode && ! isHtmlDocPassthrough(varType)) || nn(scope)) {
 										var sw = new StringWriter();
 										r.resolveTo(this, sw, varVal);
-										out.append(escapeXml(sw.toString()));
+										write(out, scope, isLiteral, encodeHtmlDocReplacement(varType, sw.toString()));
 									} else {
 										r.resolveTo(this, out, varVal);
 									}
 								} else {
-									String replacement = r.doResolve(this, varVal);
+									String replacement = nn(argScope) && nn(argScope.positions) ? r.doResolve(this, varVal, argScope.positions) : r.doResolve(this, varVal);
 									if (replacement == null)
 										replacement = "";
 									// If the replacement also contains variables, replace them now.
-									if (replacement.indexOf('$') != -1 && r.allowRecurse())
-										replacement = resolve(replacement);
-									out.append(encodeHtmlDocReplacement(varType, replacement));
+									// Not done when literal text containing '$' was passed in through a nested variable.
+									if (replacement.indexOf('$') != -1 && r.allowRecurse() && ! (nn(argScope) && argScope.literalDollar)) {
+										var inner = new Scope();
+										replacement = resolve(replacement, inner);
+										isLiteral |= inner.literal;
+									}
+									write(out, scope, isLiteral, encodeHtmlDocReplacement(varType, replacement));
 								}
 							} catch (VarResolverException e) {
 								throw e;
@@ -475,6 +544,15 @@ public class VarResolverSession {
 		else if (state == S3)
 			out.append('$').append(varType).append('{').append(unescapeChars(s.substring(x + 1), AS2));
 		return out;
+	}
+
+	/*
+	 * Writes a var replacement, recording it in the scope if one is being tracked.
+	 */
+	private static void write(Writer out, Scope scope, boolean isLiteral, String text) throws IOException {
+		if (nn(scope))
+			scope.add(isLiteral, text, ((StringWriter)out).getBuffer().length());
+		out.append(text);
 	}
 
 	protected FluentMap<String,Object> properties() {

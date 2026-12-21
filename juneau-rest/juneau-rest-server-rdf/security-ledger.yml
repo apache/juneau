@@ -1,0 +1,65 @@
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License.  You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# reviewed-safe is an internal scan marker used to schedule review work.
+# It is not a security guarantee.
+schema: 1
+rubric-current: 1
+rules-version: 1001
+files:
+  src/main/java/org/apache/juneau/rest/config/BasicUniversalJenaConfig.java:
+    blob: 065df6dda24f9364353354cee2e6a8e3ba823295
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Config interface declaring serializer and parser sets only
+    depends-on:
+      juneau-core/juneau-marshall-rdf:src/main/java/org/apache/juneau/jena/RdfParserSession.java: 954483874d52dd63c34f9700e5d9f2035f7bc212
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/html/HtmlDocSerializer.java: 12e90fd8e2683676bc198aaf33e1c13be67c375f
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/html/HtmlDocSerializerSession.java: 9e8372d5b0e230e1f123a5c3d8796b2b51a715ae
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/html/HtmlParserSession.java: a1ce08932a279421dadf7ad57bbf7a7cc0750f88
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/html/HtmlSchemaDocSerializerSession.java: 5eb469a5de3dfd054d0bbbe9f2800d4051ca2b2e
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/html/HtmlSchemaSerializerSession.java: b58e310746d66fbb3a81804f5e7e7305d7249dae
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/html/HtmlSerializerSession.java: 71101d46eab603b49ecb98ca997b6e8b433ba6cd
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/html/HtmlStrippedDocSerializerSession.java: 57a60a880a5ff2359b7ae1fc809bbd336bbf8a21
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/html/HtmlTag.java: 3aecc9ed2b0acd996e9ea6165acb71e3e95d80f4
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/json/JsonParserSession.java: 3e3178e08ae60897a85d6ace359de752805768c0
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/msgpack/MsgPackParserSession.java: 81b971fcfd11676c8ab8b3c534d36994cd5b6101
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/oapi/OpenApiParserSession.java: 1de4b70b7e47c07f0f01ddc39cd4b2048e643280
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/plaintext/PlainTextParserSession.java: 8c94d5f5ed68ab017c2623fca2f1e31b37fff240
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/uon/UonParserSession.java: a75f14456e6ec7b06af53a502c4a88f4ace163d6
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/urlencoding/UrlEncodingParserSession.java: 1bd0ed77f22b583c125023ef902fe3d0634391a1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/xml/XmlEventAllocator.java: c010dc9537af080e778d446ade16b5a031589967
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/xml/XmlParser.java: ccfa35ad4bc4bbd94276acb7e6b506a3ce69c8a0
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/xml/XmlParserSession.java: 2f08413a4c0f27e51015f73ee0644753fa75eb68
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/xml/XmlReader.java: ce1faf25c2a8a378e34ae7a2ba8c8b32211c40c0
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/xml/XmlReporter.java: ea1019acb5e0b8efac6e7aa6588e7d8fe1712e07
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/xml/XmlResolver.java: feedef4ebdc972e59ccd0d4b86732d2a7d295a9e
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/xml/XmlUtils.java: 1b280d8c614b34c3750a05d56448367b5e52609c
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/annotation/RestAnnotation.java: 8f188cf2d055c1e32b366e5616eb183c185d5209
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/annotation/RestDeleteAnnotation.java: 7071f8100609df0c9907e9550e1b8851c4f2a907
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/annotation/RestGetAnnotation.java: 81001d2bc7fe3fc9c0bac6b2d131cebd17a51c9a
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/annotation/RestOpAnnotation.java: a475ab8cc228db376bff0c330a6fb3cf7179d56d
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/annotation/RestOptionsAnnotation.java: 65850c8a7d5b478a34846dd348571713dd7ceee7
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/annotation/RestPatchAnnotation.java: 1db57114498c52704432d788e5ca005c3ff679ab
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/annotation/RestPostAnnotation.java: 217f94f50f688fadfb99b53960ff6519dfcae0c6
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/annotation/RestPutAnnotation.java: c7a0fcd7feb3ea12efbbe6987f7e6b7e79e29cab
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/servlet/BasicRestServlet.java: c4d0323cf379af4ec1754a2f78829e1f3c2eb474
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/servlet/RestServlet.java: 758aa791bfb5f7b65f611197fe6dcafe1c17e0c2

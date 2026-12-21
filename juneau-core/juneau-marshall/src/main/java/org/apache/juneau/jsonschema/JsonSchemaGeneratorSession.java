@@ -445,7 +445,7 @@ public class JsonSchemaGeneratorSession extends BeanTraverseSession {
 
 			} else if (tc == MAP) {
 				var om = getSchema(sType.getValueType(), "additionalProperties", null, exampleAdded, descriptionAdded, null);
-				if (! om.isEmpty())
+				if (nn(om) && ! om.isEmpty())
 					out.put("additionalProperties", om);
 
 			}

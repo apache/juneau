@@ -18,8 +18,10 @@ package org.apache.juneau.svl;
 
 import static org.apache.juneau.commons.utils.AssertionUtils.*;
 import static org.apache.juneau.commons.utils.ThrowableUtils.*;
+import static org.apache.juneau.commons.utils.Utils.*;
 
 import java.io.*;
+import java.util.*;
 
 /**
  * Abstract superclass of all Simple Var Language variables.
@@ -132,6 +134,15 @@ public abstract class Var {
 	 * cause a security hole.
 	 * </div>
 	 *
+	 * <p>
+	 * When this method returns <jk>false</jk>, the resolved value is treated as literal text wherever it ends up:
+	 * <ul>
+	 * 	<li>If it is passed as an argument to another variable (e.g. <js>"$X{$Y{xxx}}"</js>), the value returned by the
+	 * 		outer variable is not recursively resolved either when the literal text contains <js>'$'</js>.
+	 * 	<li>Commas and backslashes in the literal text are not treated as argument separators or escapes by
+	 * 		{@link MultipartVar}, {@link MultipartResolvingVar}, and {@link DefaultingVar} variables.
+	 * </ul>
+	 *
 	 * @return <jk>true</jk> if resolved variables should be recursively resolved.
 	 */
 	protected boolean allowRecurse() {
@@ -165,6 +176,83 @@ public abstract class Var {
 	 */
 	protected String doResolve(VarResolverSession session, String arg) throws Exception {
 		return resolve(session, arg);
+	}
+
+	/*
+	 * Called instead of doResolve(VarResolverSession,String) when the argument contains literal text (output of
+	 * variables that are not recursively resolved).
+	 * The literal set contains the character positions of that text in the argument.
+	 * Vars that split their argument override this so that literal text never adds or shifts arguments.
+	 */
+	String doResolve(VarResolverSession session, String arg, BitSet literal) throws Exception {
+		return doResolve(session, arg);
+	}
+
+	/*
+	 * Returns true if the closest declaration of the specified (VarResolverSession,String) method in this var's class
+	 * hierarchy is in the specified class (i.e. a subclass has not overridden it).
+	 */
+	final boolean isDeclaredBy(Class<?> c, String methodName) {
+		for (Class<?> k = getClass(); nn(k); k = k.getSuperclass()) {
+			try {
+				k.getDeclaredMethod(methodName, VarResolverSession.class, String.class);
+				return k == c;
+			} catch (@SuppressWarnings("unused") NoSuchMethodException e) {
+				// Not declared at this level.
+			}
+		}
+		return false;
+	}
+
+	/*
+	 * Returns the position of the first comma in the string that is not part of the literal text, or -1.
+	 */
+	static int indexOfSeparator(String s, BitSet literal) {
+		for (var i = s.indexOf(','); i != -1; i = s.indexOf(',', i + 1))
+			if (! literal.get(i))
+				return i;
+		return -1;
+	}
+
+	/*
+	 * Splits a comma-delimited argument the same way as StringUtils.splita(String), except that characters in
+	 * the literal text are never treated as separators or escape characters.
+	 * Returns null if the argument has no separator outside the literal text.
+	 */
+	static String[] splitArgs(String s, BitSet literal) {
+		if (indexOfSeparator(s, literal) == -1)
+			return null;
+		var l = new ArrayList<String>();
+		var sb = new StringBuilder();
+		var escapeCount = 0;
+		var len = s.length();
+		for (var i = 0; i < len; i++) {
+			var c = s.charAt(i);
+			var lit = literal.get(i);
+			if (! lit && c == ',' && escapeCount % 2 == 0) {
+				l.add(sb.toString().trim());
+				sb.setLength(0);
+				escapeCount = 0;
+				continue;
+			}
+			if (! lit && c == '\\' && i + 1 < len && ! literal.get(i + 1) && (s.charAt(i + 1) == '\\' || s.charAt(i + 1) == ',')) {
+				// Unescape the next character, but count both characters for the separator check.
+				sb.append(s.charAt(i + 1));
+				if (s.charAt(i + 1) == '\\') {
+					escapeCount += 2;
+					i++;
+					continue;
+				}
+				// An escaped comma is never a separator.
+				escapeCount = 0;
+				i++;
+				continue;
+			}
+			sb.append(c);
+			escapeCount = (! lit && c == '\\') ? escapeCount + 1 : 0;
+		}
+		l.add(sb.toString().trim());
+		return l.toArray(new String[l.size()]);
 	}
 
 	/**

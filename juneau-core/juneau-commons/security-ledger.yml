@@ -1,0 +1,1823 @@
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License.  You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# reviewed-safe is an internal scan marker used to schedule review work.
+# It is not a security guarantee.
+schema: 1
+rubric-current: 1
+rules-version: 1001
+files:
+  src/main/java/org/apache/juneau/commons/annotation/AnnotationGroup.java:
+    blob: 3c5c161f0223c3dce0e72112331963c7e39c0857
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: meta-annotation type declaration
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/annotation/AnnotationObject.java:
+    blob: 1915c10da644fd46ab328615ec2819e9534d4fd6
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: annotation implementation base with property map built from its own annotation type methods
+    depends-on:
+      src/main/java/org/apache/juneau/commons/utils/ClassUtils.java: bb6c2f4a6ae9945a6e880ca7b4b9ed7bb7389d07
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 76be28de8c51d0c22db190b312acd456e9a1a7fc
+  src/main/java/org/apache/juneau/commons/annotation/AppliedAnnotationObject.java:
+    blob: a90dc7924c58b1f6fa93580eab6e4475d57ae1ba
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Generic collection, function or value holder utility"
+    depends-on:
+      src/main/java/org/apache/juneau/commons/reflect/ClassInfo.java: ddc8f5e91bfa28c050e8fd2fd0e44c4b7cfc4849
+      src/main/java/org/apache/juneau/commons/reflect/ConstructorInfo.java: 6c9ededc5c041a070a56fea27c4611c7ef6bd4b0
+  src/main/java/org/apache/juneau/commons/annotation/AppliedOnClassAnnotationObject.java:
+    blob: 33024a971bdc66423e0967a9023294c816fb8be3
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: annotation implementation base with property map built from its own annotation type methods
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/collections/BidiMap.java:
+    blob: bb84397ef71760db52dd3f3d6453861271355077
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Generic collection, function or value holder utility"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/collections/Cache.java:
+    blob: 66a6bfecec5ec3e1e4c4896cc267c242874e0047
+    tier: 2
+    tier-source: rules
+    status: needs-review
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 2
+    reviewer: opus
+    note: ""
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/collections/Cache2.java:
+    blob: 5b5dd85d9cb2267b912ea3f2ecd5f8283b0f7c6f
+    tier: 2
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 2
+    reviewer: opus
+    note: "Keyed cache over a concurrent, weak or thread-local map; get() clears the map once size exceeds maxSize (default 1000) before inserting, put/remove are explicit caller calls"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/collections/Cache3.java:
+    blob: 6ff2dee54050ee3e50ecef0dce97802f26a897c3
+    tier: 2
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 2
+    reviewer: opus
+    note: "Keyed cache over a concurrent, weak or thread-local map; get() clears the map once size exceeds maxSize (default 1000) before inserting, put/remove are explicit caller calls"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/collections/Cache4.java:
+    blob: a294a1428dffb728474fbca8cc335a03594bed21
+    tier: 2
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 2
+    reviewer: opus
+    note: "Keyed cache over a concurrent, weak or thread-local map; get() clears the map once size exceeds maxSize (default 1000) before inserting, put/remove are explicit caller calls"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/collections/Cache5.java:
+    blob: afbe41d3f4997e9e73470366edc2946895b365d6
+    tier: 2
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 2
+    reviewer: opus
+    note: "Keyed cache over a concurrent, weak or thread-local map; get() clears the map once size exceeds maxSize (default 1000) before inserting, put/remove are explicit caller calls"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/collections/CacheMode.java:
+    blob: 0dcb7333b4557e502c380c35e66d1d4b492d7038
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Generic collection, function or value holder utility"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/collections/ControlledArrayList.java:
+    blob: 5aabbabf78a6e758ad0d1362aaabee9b5b2c0622
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Generic collection, function or value holder utility"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/collections/FilteredList.java:
+    blob: 90135829743d5fb77e8853cb8b14ce3628644564
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: list wrapper that filters additions through a predicate
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/collections/FilteredMap.java:
+    blob: f221e608b99d0d9768aea5e86a101821bed59514
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "collection helper with filtering, merging, ordering or builder behavior over in-memory data"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/collections/FilteredSet.java:
+    blob: 0fa6d387fb1cc7d6cae1711cbd07e513efe670d8
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "collection helper with filtering, merging, ordering or builder behavior over in-memory data"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/collections/FluentList.java:
+    blob: 91ceb656e18927379d67b01e7e8a415c5d93a4cf
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Generic collection, function or value holder utility"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/collections/FluentMap.java:
+    blob: 75853064fdb6ed72948e9607b71b65a739711727
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Generic collection, function or value holder utility"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/collections/FluentSet.java:
+    blob: a79fe58b34c413958ecfbf50cdfffaeb87a26540
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Generic collection, function or value holder utility"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/collections/HashKey.java:
+    blob: 0f6d5a88046cf701bed5acaf69e4b335adb47d95
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Generic collection, function or value holder utility"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/collections/KeywordSet.java:
+    blob: c2c73f0727d89e05371996c252b1dcf2247a9d02
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Generic collection, function or value holder utility"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/collections/Lists.java:
+    blob: 871294d46920fc87127de52eae8dbdf11270b473
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "collection helper with filtering, merging, ordering or builder behavior over in-memory data"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/collections/Maps.java:
+    blob: cd7bb955b8fc62e5a315b0df3317ad764b519ce6
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "map builder with optional filter, sort and conversion functions"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/collections/MultiList.java:
+    blob: 7778af3647968161dd01fdc1ede4c27af3b04b1a
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Generic collection, function or value holder utility"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/collections/MultiMap.java:
+    blob: 706fac4d4ed1356c20af4944ec8b7eda6be41f53
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Generic collection, function or value holder utility"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/collections/MultiSet.java:
+    blob: 1efa22821a3498b0d68acbfadb16f8c11454a1ae
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "collection helper with filtering, merging, ordering or builder behavior over in-memory data"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/collections/ReversedList.java:
+    blob: 9edc6edbde30fb700ae4fdbff5a56a705a64f8c5
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "collection helper with filtering, merging, ordering or builder behavior over in-memory data"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/collections/Sets.java:
+    blob: 2fbb7272fc5d6aa8fb40f84954fc70574d9d1720
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "collection helper with filtering, merging, ordering or builder behavior over in-memory data"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/collections/SimpleMap.java:
+    blob: 2f634b2f3ed06b263ab5808ba5534ad74229d777
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "collection helper with filtering, merging, ordering or builder behavior over in-memory data"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/collections/SortedArrayList.java:
+    blob: e84601138ca7829a0a509b1f9199597ad78d4e8e
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: list kept in sorted order on insert
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/collections/SortedLinkedList.java:
+    blob: 3b2e4cd62fb2d17966b875c5c82d02063f3b5fd8
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "collection helper with filtering, merging, ordering or builder behavior over in-memory data"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/concurrent/SimpleLock.java:
+    blob: cb5c0fdcdb533c4acc2e1a2b4e0ecd90afb7e5a8
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: try-with-resources wrapper that locks and unlocks a lock
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/concurrent/SimpleReadWriteLock.java:
+    blob: 5d6d222c9d2f390c0f6e68180ef822f59a6a7921
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Lock utility extending ReentrantReadWriteLock; no trust or data-path surface"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/conversion/Converter.java:
+    blob: 0bcf6da49cdeecb83049ad78416a86c202aef01c
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Interface only, no implementation"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/Consumer2.java:
+    blob: 7e7c35e3c7d669f3786b516880dae883304ce288
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: functional interface or tuple helper that composes or wraps caller supplied functions
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/Consumer3.java:
+    blob: 070b7554725edd23a1c07085d0f6da4500c403e1
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Generic collection, function or value holder utility"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/Consumer4.java:
+    blob: 6cb94b8c55b0d7cd5da415e8c4dcf0b1524f4783
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: functional interface or tuple helper that composes or wraps caller supplied functions
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/Consumer5.java:
+    blob: ef7eefde7bc7d4547a5acf5be7ac2d6ce7e125a5
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Generic collection, function or value holder utility"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/Function2.java:
+    blob: 5dc1e3c030b297e216a19f6779a4a39847937466
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: functional interface or tuple helper that composes or wraps caller supplied functions
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/Function3.java:
+    blob: 5ad63f8c8d5f9461f30dcf1ef3a7d640df9aee52
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: functional interface or tuple helper that composes or wraps caller supplied functions
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/Function4.java:
+    blob: 21d5d9df29bf191768994ad7db6e06d40596f4cf
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: functional interface declaration
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/Function5.java:
+    blob: b0936d0259cb44920230257b2cc16bb760ae98bf
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Generic collection, function or value holder utility"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/OptionalSupplier.java:
+    blob: d182063e69dc4034f382b4d044590d140507db00
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Generic collection, function or value holder utility"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/ResettableSupplier.java:
+    blob: 1718c896281f926fdd9d99f14e6b46cd72f05670
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: functional interface or tuple helper that composes or wraps caller supplied functions
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/Snippet.java:
+    blob: e14d081150c7739490315c9efddbd0c2760e825e
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Functional interface only, no implementation"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/ThrowingConsumer.java:
+    blob: d4a6f8fb3d7b1cab6cf87b16180c8f861ac9156e
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: functional interface wrapping checked exceptions
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/ThrowingConsumer2.java:
+    blob: 93fbaa9e021184348bb3b79e78f3999bdce70a20
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: functional interface or tuple helper that composes or wraps caller supplied functions
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/ThrowingConsumer3.java:
+    blob: 07f5226f9f3a4d0d000b36bf91d1e8b526873cd3
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: functional interface or tuple helper that composes or wraps caller supplied functions
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/ThrowingConsumer4.java:
+    blob: 8dbe0675dbe63ac6338d45ae0e0b89516172028b
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Generic collection, function or value holder utility"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/ThrowingConsumer5.java:
+    blob: 3b9e0678510e625ff741b4eb7abc4b03edd5edb2
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Generic collection, function or value holder utility"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/ThrowingFunction.java:
+    blob: ac55f0f746c8bb3f2fcb66ef17e26bc149f4fc98
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: functional interface or tuple helper that composes or wraps caller supplied functions
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/ThrowingFunction2.java:
+    blob: 5a4fb3fa579eae6251790602ce41540815b53b04
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Generic collection, function or value holder utility"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/ThrowingFunction3.java:
+    blob: 169558e4c091c090f913f72834ba7272057a4019
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: functional interface wrapping checked exceptions
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/ThrowingFunction4.java:
+    blob: 0ec7cac336bf28e7aead89afc6b420260d592b9a
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: functional interface wrapping checked exceptions
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/ThrowingFunction5.java:
+    blob: f6b1385ca81fd3dbd3842dd3cad45abe828ec899
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: functional interface wrapping checked exceptions
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/ThrowingSupplier.java:
+    blob: 642112b9b89c7434fad211fce291aef7447c7703
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Functional interface only, no implementation"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/Tuple1.java:
+    blob: f7ba4b267fcee1bfb1450217b01fd342047e509b
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Generic collection, function or value holder utility"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/Tuple2.java:
+    blob: 76f5e5719049dfded2999c431b24c5c836eea41c
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Generic collection, function or value holder utility"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/Tuple3.java:
+    blob: 3ada2c04b7abc9ee6f5b26fe541a9b4e669593ba
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: functional interface or tuple helper that composes or wraps caller supplied functions
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/Tuple4.java:
+    blob: 35a4503f07a1e6bb2d127119989fbbd512eb6772
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: immutable four-value holder with equals and hash
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/function/Tuple5.java:
+    blob: dc3057581278260a494c792067bfa5178930c85b
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: functional interface or tuple helper that composes or wraps caller supplied functions
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/io/CharSequenceReader.java:
+    blob: 09ab6c2354d80b0161c8b7427c845c858ef4e201
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: reader over a character sequence with bounds-checked reads
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/io/Console.java:
+    blob: 85cf95bf522b2a5190513e87629d3bb0268ca505
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Static print helpers with MessageFormat, no data path or trust surface"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/io/FileReaderBuilder.java:
+    blob: c1cfcbd079f737a19c6d12aa942a42eb504a2229
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: builder that opens a reader on a path the calling code configured
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/io/FileWriterBuilder.java:
+    blob: 226fba11c0a2d9cc2e033da60ced9391673e171b
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: builder creating a file writer for a caller-given path and charset
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/io/LocalDir.java:
+    blob: a409a668031e999dd9723352e06539135e081ef5
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Local directory resource loader; rejects parent segments and resolves paths safely"
+    depends-on:
+      src/main/java/org/apache/juneau/commons/utils/ClassUtils.java: bb6c2f4a6ae9945a6e880ca7b4b9ed7bb7389d07
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 76be28de8c51d0c22db190b312acd456e9a1a7fc
+  src/main/java/org/apache/juneau/commons/io/LocalFile.java:
+    blob: 888c04217005715b92eec7ed057798b3cab8cbef
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: handle to a classpath resource or a caller-given path with optional byte cache
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/io/MimeTypeDetector.java:
+    blob: 02c262c43d2171aa6b902ae46f209ddef1cc9926
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Content type detection by file name and magic bytes; results cached in bounded cache"
+    depends-on:
+      src/main/java/org/apache/juneau/commons/collections/Cache.java: 66a6bfecec5ec3e1e4c4896cc267c242874e0047
+      src/main/java/org/apache/juneau/commons/collections/Cache2.java: 5b5dd85d9cb2267b912ea3f2ecd5f8283b0f7c6f
+      src/main/java/org/apache/juneau/commons/collections/Cache3.java: 6ff2dee54050ee3e50ecef0dce97802f26a897c3
+      src/main/java/org/apache/juneau/commons/collections/Cache4.java: a294a1428dffb728474fbca8cc335a03594bed21
+      src/main/java/org/apache/juneau/commons/collections/Cache5.java: afbe41d3f4997e9e73470366edc2946895b365d6
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 76be28de8c51d0c22db190b312acd456e9a1a7fc
+  src/main/java/org/apache/juneau/commons/io/NoCloseOutputStream.java:
+    blob: cb5d4e92d9b4b0272f09cd3d5464e6f5513ea717
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Stream wrapper delegating writes, no trust or URI surface"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/io/NoCloseWriter.java:
+    blob: 012c96d8e89dd4ef65408858f6dd010c9cae6fe2
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Writer wrapper delegating writes, no trust or URI surface"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/io/PathReaderBuilder.java:
+    blob: 8034c0e5da0f769405d250428dcdaf5445f46e95
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: builder that opens a reader on a path the calling code configured
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/io/ReaderInputStream.java:
+    blob: f3cbfa2e808c6d24fc3fa67e8014ef40474dbc56
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: input stream encoding a reader through a bounded buffer
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/io/StringBuilderWriter.java:
+    blob: 4ce2aefc124e88037c40ed836210a65bcd9279e4
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Generic collection, function or value holder utility"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/lang/AsciiMap.java:
+    blob: 26583fe7f70760ac61093660376bae08857e31f5
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Generic collection, function or value holder utility"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/lang/AsciiSet.java:
+    blob: 091a99fcdaf51d4afd90d86a45d886b30500b627
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: bitset of ASCII characters with bounds-checked lookups
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/lang/BooleanValue.java:
+    blob: 370506374fc6f76e3f6fdfaa4056563fa75ae85c
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Generic collection, function or value holder utility"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/lang/ByteValue.java:
+    blob: b7d8004ba4f5026924feb5eb438ad3c9a797b21c
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: mutable byte holder with arithmetic helpers
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/lang/CharValue.java:
+    blob: 9b8a1f892397111575d87afcecee9a1766363b1a
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: mutable value holder or enum with simple arithmetic and comparison helpers
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/lang/DoubleValue.java:
+    blob: ac4ee61babbf658f3afec733d21a28d8783c9b6a
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: mutable double holder with tolerance comparisons
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/lang/Flag.java:
+    blob: a2ff7d4fc9de2ece2f0565d3e727e473300b3354
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: mutable boolean flag holder
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/lang/FloatValue.java:
+    blob: 8760220b865ad20fb5866ad49ecfa83e5ef4c111
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: mutable float holder with tolerance comparisons
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/lang/HashCode.java:
+    blob: 9db9ef28898dd41235ef1238669ada285cfbe685
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Generic collection, function or value holder utility"
+    depends-on:
+      src/main/java/org/apache/juneau/commons/utils/ClassUtils.java: bb6c2f4a6ae9945a6e880ca7b4b9ed7bb7389d07
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 76be28de8c51d0c22db190b312acd456e9a1a7fc
+  src/main/java/org/apache/juneau/commons/lang/IntegerValue.java:
+    blob: e5414b2757968549d166a6a75dee7cfea3cb442d
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Generic collection, function or value holder utility"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/lang/LongValue.java:
+    blob: a022218afa51bda423e5dc2fc1f62b5918cf28fd
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: mutable value holder or enum with simple arithmetic and comparison helpers
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/lang/ShortValue.java:
+    blob: 860baf228f08e1dada794498a73b8deb6276e7a0
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Generic collection, function or value holder utility"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/lang/StateEnum.java:
+    blob: 54396bc135b23688e754ae2068d7f24280aea77f
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: mutable value holder or enum with simple arithmetic and comparison helpers
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/lang/StringFormat.java:
+    blob: c5d63c78689204f81f67c6dec10311366d7e3a19
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Message and printf style formatter; patterns cached in bounded caches"
+    depends-on:
+      src/main/java/org/apache/juneau/commons/collections/Cache.java: 66a6bfecec5ec3e1e4c4896cc267c242874e0047
+      src/main/java/org/apache/juneau/commons/collections/Cache2.java: 5b5dd85d9cb2267b912ea3f2ecd5f8283b0f7c6f
+      src/main/java/org/apache/juneau/commons/collections/Cache3.java: 6ff2dee54050ee3e50ecef0dce97802f26a897c3
+      src/main/java/org/apache/juneau/commons/collections/Cache4.java: a294a1428dffb728474fbca8cc335a03594bed21
+      src/main/java/org/apache/juneau/commons/collections/Cache5.java: afbe41d3f4997e9e73470366edc2946895b365d6
+      src/main/java/org/apache/juneau/commons/utils/ClassUtils.java: bb6c2f4a6ae9945a6e880ca7b4b9ed7bb7389d07
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 76be28de8c51d0c22db190b312acd456e9a1a7fc
+  src/main/java/org/apache/juneau/commons/lang/StringValue.java:
+    blob: 554363bb0c95c774544592da22294f843addcc48
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: mutable string holder with comparison helpers
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/lang/TriState.java:
+    blob: 6b668f96fb771e0c61700727dccb71b4c66e4906
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Generic collection, function or value holder utility"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/lang/Value.java:
+    blob: 8b4fd49b4be1cf038375b60332ec8a4537194989
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Generic collection, function or value holder utility"
+    depends-on:
+      src/main/java/org/apache/juneau/commons/reflect/ClassInfo.java: ddc8f5e91bfa28c050e8fd2fd0e44c4b7cfc4849
+  src/main/java/org/apache/juneau/commons/lang/ValueListener.java:
+    blob: dd473e8d63b5a89c499897e9d0b342d80331cebd
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Functional interface only, no implementation"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/lang/Version.java:
+    blob: 35ece574b2edd87ac2656a2125a9fd6648af492f
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: dotted version parser with numeric part comparison
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/lang/VersionRange.java:
+    blob: a02db19a945c1f1af546ba71c0b2df2d5d660d19
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Generic collection, function or value holder utility"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/lang/WeightedAverage.java:
+    blob: eb190392f0825090a0d97e49d47edd5f60520caf
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Generic collection, function or value holder utility"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/reflect/AccessibleInfo.java:
+    blob: f5dcab103b6ae94f991193e7a5f1f1adf87a82d8
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: wrapper toggling accessibility on a reflected member
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/reflect/Annotatable.java:
+    blob: 766ad48d9a7819b396dcfddc00870b170b94d6db
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Interface only, no implementation"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/reflect/AnnotatableType.java:
+    blob: 3f7fd4cc45ff045f18a4845c36c945f0a29e4d59
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Enum only, no data path"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/reflect/AnnotationInfo.java:
+    blob: 50da35746f46cce0db3f5f56d745070a0823b31d
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: reflection wrapper that reads annotation members and modifier flags of already loaded types
+    depends-on:
+      src/main/java/org/apache/juneau/commons/collections/Cache.java: 66a6bfecec5ec3e1e4c4896cc267c242874e0047
+      src/main/java/org/apache/juneau/commons/collections/Cache2.java: 5b5dd85d9cb2267b912ea3f2ecd5f8283b0f7c6f
+      src/main/java/org/apache/juneau/commons/collections/Cache3.java: 6ff2dee54050ee3e50ecef0dce97802f26a897c3
+      src/main/java/org/apache/juneau/commons/collections/Cache4.java: a294a1428dffb728474fbca8cc335a03594bed21
+      src/main/java/org/apache/juneau/commons/collections/Cache5.java: afbe41d3f4997e9e73470366edc2946895b365d6
+      src/main/java/org/apache/juneau/commons/reflect/ClassInfo.java: ddc8f5e91bfa28c050e8fd2fd0e44c4b7cfc4849
+  src/main/java/org/apache/juneau/commons/reflect/AnnotationProvider.java:
+    blob: 99c94ab3d0b34e8a45436fe8bacd84b0a0ad2fd8
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: lookup of annotations on classes and members with cached results keyed by reflected elements
+    depends-on:
+      src/main/java/org/apache/juneau/commons/collections/Cache.java: 66a6bfecec5ec3e1e4c4896cc267c242874e0047
+      src/main/java/org/apache/juneau/commons/collections/Cache2.java: 5b5dd85d9cb2267b912ea3f2ecd5f8283b0f7c6f
+      src/main/java/org/apache/juneau/commons/collections/Cache3.java: 6ff2dee54050ee3e50ecef0dce97802f26a897c3
+      src/main/java/org/apache/juneau/commons/collections/Cache4.java: a294a1428dffb728474fbca8cc335a03594bed21
+      src/main/java/org/apache/juneau/commons/collections/Cache5.java: afbe41d3f4997e9e73470366edc2946895b365d6
+      src/main/java/org/apache/juneau/commons/reflect/ClassInfo.java: ddc8f5e91bfa28c050e8fd2fd0e44c4b7cfc4849
+      src/main/java/org/apache/juneau/commons/reflect/ConstructorInfo.java: 6c9ededc5c041a070a56fea27c4611c7ef6bd4b0
+  src/main/java/org/apache/juneau/commons/reflect/AnnotationTraversal.java:
+    blob: 352b840104d9eae9bc28c74bbd497e87b6174ed6
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Enum with ordering values only, no data path"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/reflect/BeanRuntimeException.java:
+    blob: 724d77c01a33b91370afc921006ef9b0ce914cee
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: Reflection metadata wrapper
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/reflect/ClassArrayFormat.java:
+    blob: a6eef27999de053bbfe04748a2473ef0fbd9638b
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Enum only, no data path"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/reflect/ClassInfo.java:
+    blob: ddc8f5e91bfa28c050e8fd2fd0e44c4b7cfc4849
+    tier: 2
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 2
+    reviewer: opus
+    note: "Reflection wrapper over a Class; no name-to-class loading, caches keyed by Class/Method/Field/Constructor objects, generic-type resolution walks a finite superclass and enclosing-class chain"
+    depends-on:
+      src/main/java/org/apache/juneau/commons/collections/Cache.java: 66a6bfecec5ec3e1e4c4896cc267c242874e0047
+      src/main/java/org/apache/juneau/commons/collections/Cache2.java: 5b5dd85d9cb2267b912ea3f2ecd5f8283b0f7c6f
+      src/main/java/org/apache/juneau/commons/collections/Cache3.java: 6ff2dee54050ee3e50ecef0dce97802f26a897c3
+      src/main/java/org/apache/juneau/commons/collections/Cache4.java: a294a1428dffb728474fbca8cc335a03594bed21
+      src/main/java/org/apache/juneau/commons/collections/Cache5.java: afbe41d3f4997e9e73470366edc2946895b365d6
+      src/main/java/org/apache/juneau/commons/reflect/ConstructorInfo.java: 6c9ededc5c041a070a56fea27c4611c7ef6bd4b0
+      src/main/java/org/apache/juneau/commons/utils/ClassUtils.java: bb6c2f4a6ae9945a6e880ca7b4b9ed7bb7389d07
+  src/main/java/org/apache/juneau/commons/reflect/ClassInfoTyped.java:
+    blob: a22473f77103baaaee7e33fb57cabfd70bfbcaee
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: typed class info subclass with casts
+    depends-on:
+      src/main/java/org/apache/juneau/commons/reflect/ClassInfo.java: ddc8f5e91bfa28c050e8fd2fd0e44c4b7cfc4849
+  src/main/java/org/apache/juneau/commons/reflect/ClassNameFormat.java:
+    blob: a8573f4000bf52b90cdfc84700151464c07d855e
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Enum only, no data path"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/reflect/ConstructorInfo.java:
+    blob: 6c9ededc5c041a070a56fea27c4611c7ef6bd4b0
+    tier: 2
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 2
+    reviewer: opus
+    note: "Reflection wrapper over a Constructor; newInstance unwraps InvocationTargetException into ExecutableException, no class loading by name"
+    depends-on:
+      src/main/java/org/apache/juneau/commons/reflect/ClassInfo.java: ddc8f5e91bfa28c050e8fd2fd0e44c4b7cfc4849
+      src/main/java/org/apache/juneau/commons/utils/ClassUtils.java: bb6c2f4a6ae9945a6e880ca7b4b9ed7bb7389d07
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 76be28de8c51d0c22db190b312acd456e9a1a7fc
+  src/main/java/org/apache/juneau/commons/reflect/ElementFlag.java:
+    blob: c287ed3067f48f70706f14d220fea06f964481fc
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Enum of modifier flags only, no data path"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/reflect/ElementInfo.java:
+    blob: 6d54cccd29e330cafbc82bb3d37504dd01b18d32
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: reflection wrapper that reads annotation members and modifier flags of already loaded types
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/reflect/ExecutableException.java:
+    blob: 1eac3e4590be15d99925f57ccb24df29158f1ed1
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: runtime exception type that unwraps invocation causes
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/reflect/ExecutableInfo.java:
+    blob: 9cdd4ff67e9bdf3dc0ab36a1b89ebbf71b4bb85c
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: Reflection metadata wrapper
+    depends-on:
+      src/main/java/org/apache/juneau/commons/reflect/ClassInfo.java: ddc8f5e91bfa28c050e8fd2fd0e44c4b7cfc4849
+      src/main/java/org/apache/juneau/commons/utils/ClassUtils.java: bb6c2f4a6ae9945a6e880ca7b4b9ed7bb7389d07
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 76be28de8c51d0c22db190b312acd456e9a1a7fc
+  src/main/java/org/apache/juneau/commons/reflect/FieldInfo.java:
+    blob: f30ce6889f8d2137a04544d06caf9dbf31baa969
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: wrapper over a reflected field with cached annotation lookup and get/set
+    depends-on:
+      src/main/java/org/apache/juneau/commons/reflect/ClassInfo.java: ddc8f5e91bfa28c050e8fd2fd0e44c4b7cfc4849
+      src/main/java/org/apache/juneau/commons/utils/ClassUtils.java: bb6c2f4a6ae9945a6e880ca7b4b9ed7bb7389d07
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 76be28de8c51d0c22db190b312acd456e9a1a7fc
+  src/main/java/org/apache/juneau/commons/reflect/MethodInfo.java:
+    blob: 38d2c9e95417e47a6f040bccf1b81b5f9325ebe3
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: wrapper over a reflected method with cached annotation lookup and invoke
+    depends-on:
+      src/main/java/org/apache/juneau/commons/reflect/ClassInfo.java: ddc8f5e91bfa28c050e8fd2fd0e44c4b7cfc4849
+      src/main/java/org/apache/juneau/commons/utils/ClassUtils.java: bb6c2f4a6ae9945a6e880ca7b4b9ed7bb7389d07
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 76be28de8c51d0c22db190b312acd456e9a1a7fc
+  src/main/java/org/apache/juneau/commons/reflect/PackageInfo.java:
+    blob: e3a9edbb585fa87aed39e97d929adf4fe7d8d15d
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: Reflection metadata wrapper
+    depends-on:
+      src/main/java/org/apache/juneau/commons/collections/Cache.java: 66a6bfecec5ec3e1e4c4896cc267c242874e0047
+      src/main/java/org/apache/juneau/commons/collections/Cache2.java: 5b5dd85d9cb2267b912ea3f2ecd5f8283b0f7c6f
+      src/main/java/org/apache/juneau/commons/collections/Cache3.java: 6ff2dee54050ee3e50ecef0dce97802f26a897c3
+      src/main/java/org/apache/juneau/commons/collections/Cache4.java: a294a1428dffb728474fbca8cc335a03594bed21
+      src/main/java/org/apache/juneau/commons/collections/Cache5.java: afbe41d3f4997e9e73470366edc2946895b365d6
+      src/main/java/org/apache/juneau/commons/reflect/ClassInfo.java: ddc8f5e91bfa28c050e8fd2fd0e44c4b7cfc4849
+      src/main/java/org/apache/juneau/commons/utils/ClassUtils.java: bb6c2f4a6ae9945a6e880ca7b4b9ed7bb7389d07
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 76be28de8c51d0c22db190b312acd456e9a1a7fc
+  src/main/java/org/apache/juneau/commons/reflect/ParameterInfo.java:
+    blob: 526a9978d536abae85e43a80c6aa169a9cee47db
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: Reflection metadata wrapper
+    depends-on:
+      src/main/java/org/apache/juneau/commons/reflect/ClassInfo.java: ddc8f5e91bfa28c050e8fd2fd0e44c4b7cfc4849
+      src/main/java/org/apache/juneau/commons/reflect/ConstructorInfo.java: 6c9ededc5c041a070a56fea27c4611c7ef6bd4b0
+      src/main/java/org/apache/juneau/commons/utils/ClassUtils.java: bb6c2f4a6ae9945a6e880ca7b4b9ed7bb7389d07
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 76be28de8c51d0c22db190b312acd456e9a1a7fc
+  src/main/java/org/apache/juneau/commons/reflect/Property.java:
+    blob: 7edeb6d5a1aa9cfe968eb43b54efd40f6b7fac11
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: Reflection metadata wrapper
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/reflect/ReflectionMap.java:
+    blob: cf629398b3fb07f66ebff816cad1d54422b77a41
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: matcher mapping signature strings to reflected classes and members with fixed parsing
+    depends-on:
+      src/main/java/org/apache/juneau/commons/collections/Cache.java: 66a6bfecec5ec3e1e4c4896cc267c242874e0047
+      src/main/java/org/apache/juneau/commons/collections/Cache2.java: 5b5dd85d9cb2267b912ea3f2ecd5f8283b0f7c6f
+      src/main/java/org/apache/juneau/commons/collections/Cache3.java: 6ff2dee54050ee3e50ecef0dce97802f26a897c3
+      src/main/java/org/apache/juneau/commons/collections/Cache4.java: a294a1428dffb728474fbca8cc335a03594bed21
+      src/main/java/org/apache/juneau/commons/collections/Cache5.java: afbe41d3f4997e9e73470366edc2946895b365d6
+      src/main/java/org/apache/juneau/commons/utils/ClassUtils.java: bb6c2f4a6ae9945a6e880ca7b4b9ed7bb7389d07
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 76be28de8c51d0c22db190b312acd456e9a1a7fc
+  src/main/java/org/apache/juneau/commons/reflect/ReflectionUtils.java:
+    blob: ba8724a12af55a654f780119d65d7518be7de40d
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: static factory helpers for reflection wrappers
+    depends-on:
+      src/main/java/org/apache/juneau/commons/reflect/ClassInfo.java: ddc8f5e91bfa28c050e8fd2fd0e44c4b7cfc4849
+      src/main/java/org/apache/juneau/commons/reflect/ConstructorInfo.java: 6c9ededc5c041a070a56fea27c4611c7ef6bd4b0
+  src/main/java/org/apache/juneau/commons/reflect/TypeVariables.java:
+    blob: 4711f4e97b85984db8d1e2ab8d3f92f38fc85ada
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: resolver of generic type arguments to classes
+    depends-on:
+      src/main/java/org/apache/juneau/commons/utils/ClassUtils.java: bb6c2f4a6ae9945a6e880ca7b4b9ed7bb7389d07
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 76be28de8c51d0c22db190b312acd456e9a1a7fc
+  src/main/java/org/apache/juneau/commons/reflect/Visibility.java:
+    blob: 0027a3ecde3cb65bb28482dc206723f0597e4ef9
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: reflection wrapper that reads annotation members and modifier flags of already loaded types
+    depends-on:
+      src/main/java/org/apache/juneau/commons/utils/ClassUtils.java: bb6c2f4a6ae9945a6e880ca7b4b9ed7bb7389d07
+  src/main/java/org/apache/juneau/commons/settings/FunctionalSource.java:
+    blob: e927a21b42de779267e6f3cd92f7688cd22e80d8
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: functional settings source wrapping a lookup function
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/settings/FunctionalStore.java:
+    blob: 045f82e36cee729723ae2b82206c976ab7a29088
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Generic collection, function or value holder utility"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/settings/MapStore.java:
+    blob: 2e826da92ffb5fdd89181a4e616d90572a80a41b
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: concurrent in-memory key-value settings store
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/settings/Setting.java:
+    blob: 1162e4367a65f36dffd8722cf7af0ca803231872
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: lazy supplier wrapper for settings with map and filter
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/settings/SettingSource.java:
+    blob: 63e2fdf353ee9ed86e10b4993eda9629a55ddf10
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Interface only, no implementation"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/settings/SettingStore.java:
+    blob: 5159b2be520b9d8eca3a42386ec90c1f531b6f2f
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Interface only, no implementation"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/settings/Settings.java:
+    blob: 0d653d991d0e074ff85ac0da9b36a66e00a9a77a
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: Settings lookup from system properties and environment with typed conversion
+    depends-on:
+      src/main/java/org/apache/juneau/commons/reflect/ClassInfo.java: ddc8f5e91bfa28c050e8fd2fd0e44c4b7cfc4849
+      src/main/java/org/apache/juneau/commons/reflect/ConstructorInfo.java: 6c9ededc5c041a070a56fea27c4611c7ef6bd4b0
+  src/main/java/org/apache/juneau/commons/settings/StringSetting.java:
+    blob: 0f553e927d457380436cbf529314d8ca6cf31a35
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: string setting wrapper with typed conversions using safe parsing
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/time/GranularZonedDateTime.java:
+    blob: ea065a6558ecc9f1eb32a79a3694ca99146f92aa
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: ISO 8601 timestamp parser using a state machine with per-field length and range checks
+    depends-on:
+      src/main/java/org/apache/juneau/commons/utils/ClassUtils.java: bb6c2f4a6ae9945a6e880ca7b4b9ed7bb7389d07
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 76be28de8c51d0c22db190b312acd456e9a1a7fc
+  src/main/java/org/apache/juneau/commons/time/TimeProvider.java:
+    blob: 9f5b55f388f5af62505900e3174653b7aaf8f083
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Thin wrapper over system clock and zone, no trust surface"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/utils/AnnotationUtils.java:
+    blob: 180d49770e53d3ba1d7ea16c3b0ea435cb1d9213
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Generic collection, function or value holder utility"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/utils/AssertionUtils.java:
+    blob: 7d853f9afc3b0d8d28fc1b0ddf1fd2b37fe7da20
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "static helper methods for argument assertions, null handling, comparison and exception wrapping"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/utils/ClassUtils.java:
+    blob: bb6c2f4a6ae9945a6e880ca7b4b9ed7bb7389d07
+    tier: 2
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 2
+    reviewer: opus
+    note: "Static reflection helpers; setAccessible wrappers swallow refusal and return false, modifiable-collection check cached per Class, no class loading by name"
+    depends-on:
+      src/main/java/org/apache/juneau/commons/collections/Cache.java: 66a6bfecec5ec3e1e4c4896cc267c242874e0047
+      src/main/java/org/apache/juneau/commons/collections/Cache2.java: 5b5dd85d9cb2267b912ea3f2ecd5f8283b0f7c6f
+      src/main/java/org/apache/juneau/commons/collections/Cache3.java: 6ff2dee54050ee3e50ecef0dce97802f26a897c3
+      src/main/java/org/apache/juneau/commons/collections/Cache4.java: a294a1428dffb728474fbca8cc335a03594bed21
+      src/main/java/org/apache/juneau/commons/collections/Cache5.java: afbe41d3f4997e9e73470366edc2946895b365d6
+      src/main/java/org/apache/juneau/commons/reflect/ClassInfo.java: ddc8f5e91bfa28c050e8fd2fd0e44c4b7cfc4849
+      src/main/java/org/apache/juneau/commons/reflect/ConstructorInfo.java: 6c9ededc5c041a070a56fea27c4611c7ef6bd4b0
+  src/main/java/org/apache/juneau/commons/utils/CollectionUtils.java:
+    blob: d08269d10b1348b9c552f86c13dd1374ac438bfa
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: generic collection and array helper functions
+    depends-on:
+      src/main/java/org/apache/juneau/commons/collections/Cache.java: 66a6bfecec5ec3e1e4c4896cc267c242874e0047
+      src/main/java/org/apache/juneau/commons/collections/Cache2.java: 5b5dd85d9cb2267b912ea3f2ecd5f8283b0f7c6f
+      src/main/java/org/apache/juneau/commons/collections/Cache3.java: 6ff2dee54050ee3e50ecef0dce97802f26a897c3
+      src/main/java/org/apache/juneau/commons/collections/Cache4.java: a294a1428dffb728474fbca8cc335a03594bed21
+      src/main/java/org/apache/juneau/commons/collections/Cache5.java: afbe41d3f4997e9e73470366edc2946895b365d6
+  src/main/java/org/apache/juneau/commons/utils/DateUtils.java:
+    blob: b5eb48cd60b3a6b2b2fc90a2ec2c5a5c094f7e00
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: date formatter lookup by name or pattern with a size-capped cache
+    depends-on:
+      src/main/java/org/apache/juneau/commons/collections/Cache.java: 66a6bfecec5ec3e1e4c4896cc267c242874e0047
+      src/main/java/org/apache/juneau/commons/collections/Cache2.java: 5b5dd85d9cb2267b912ea3f2ecd5f8283b0f7c6f
+      src/main/java/org/apache/juneau/commons/collections/Cache3.java: 6ff2dee54050ee3e50ecef0dce97802f26a897c3
+      src/main/java/org/apache/juneau/commons/collections/Cache4.java: a294a1428dffb728474fbca8cc335a03594bed21
+      src/main/java/org/apache/juneau/commons/collections/Cache5.java: afbe41d3f4997e9e73470366edc2946895b365d6
+  src/main/java/org/apache/juneau/commons/utils/FileUtils.java:
+    blob: 76be28de8c51d0c22db190b312acd456e9a1a7fc
+    tier: 3
+    tier-source: rules
+    status: needs-review
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 3
+    reviewer: opus
+    note: ""
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/utils/IoUtils.java:
+    blob: 98e04a091a10127c8c606f586fd5f9ac4ad8846c
+    tier: 1
+    tier-source: rules
+    status: needs-review
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: ""
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/utils/PredicateUtils.java:
+    blob: 542ade7fb49b0b3e589819bbc63f71197b8a1a8b
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: small predicate and debug-print helpers
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/utils/ResourceBundleUtils.java:
+    blob: c48029b690c21e18ae628b57028778e6e8ecaa09
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: resource bundle lookup returning null when missing
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/utils/StringUtils.java:
+    blob: db349c516c38032e4585d5d8776573e0aba3202f
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: general string helper collection with fixed character sets and bounded parsing
+    depends-on:
+      src/main/java/org/apache/juneau/commons/collections/Cache.java: 66a6bfecec5ec3e1e4c4896cc267c242874e0047
+      src/main/java/org/apache/juneau/commons/collections/Cache2.java: 5b5dd85d9cb2267b912ea3f2ecd5f8283b0f7c6f
+      src/main/java/org/apache/juneau/commons/collections/Cache3.java: 6ff2dee54050ee3e50ecef0dce97802f26a897c3
+      src/main/java/org/apache/juneau/commons/collections/Cache4.java: a294a1428dffb728474fbca8cc335a03594bed21
+      src/main/java/org/apache/juneau/commons/collections/Cache5.java: afbe41d3f4997e9e73470366edc2946895b365d6
+      src/main/java/org/apache/juneau/commons/reflect/ClassInfo.java: ddc8f5e91bfa28c050e8fd2fd0e44c4b7cfc4849
+      src/main/java/org/apache/juneau/commons/reflect/ConstructorInfo.java: 6c9ededc5c041a070a56fea27c4611c7ef6bd4b0
+  src/main/java/org/apache/juneau/commons/utils/SystemUtils.java:
+    blob: da5132c6fb2ad10704cf736906bbf6ab261b2159
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: Shutdown message registry
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/utils/ThrowableUtils.java:
+    blob: 8fc6c2428f3f13e4b39ad7d28449c3e4f794ad26
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Exception factory helpers; verbose logging opt-in"
+    depends-on:
+      src/main/java/org/apache/juneau/commons/reflect/ClassInfo.java: ddc8f5e91bfa28c050e8fd2fd0e44c4b7cfc4849
+      src/main/java/org/apache/juneau/commons/reflect/ConstructorInfo.java: 6c9ededc5c041a070a56fea27c4611c7ef6bd4b0
+  src/main/java/org/apache/juneau/commons/utils/Utils.java:
+    blob: 28d3bed782a8e5a56ca81123ab2bbac92ea3fe4f
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "static helper methods for argument assertions, null handling, comparison and exception wrapping"
+    depends-on:
+      src/main/java/org/apache/juneau/commons/utils/ClassUtils.java: bb6c2f4a6ae9945a6e880ca7b4b9ed7bb7389d07

@@ -187,6 +187,8 @@ public class OpenApiSerializerSession extends UonSerializerSession {
 	private static class OapiStringBuilder {
 		static final AsciiSet EQ = AsciiSet.of("=\\");
 		static final AsciiSet PIPE = AsciiSet.of("|\\");
+		static final AsciiSet TAB = AsciiSet.of("\t\\");
+		static final AsciiSet TAB_OR_EQ = AsciiSet.of("\t=\\");
 		static final AsciiSet PIPE_OR_EQ = AsciiSet.of("|=\\");
 		static final AsciiSet COMMA = AsciiSet.of(",\\");
 		static final AsciiSet COMMA_OR_EQ = AsciiSet.of(",=\\");
@@ -221,7 +223,9 @@ public class OpenApiSerializerSession extends UonSerializerSession {
 			first = false;
 			if (cf == PIPES)
 				sb.append(escapeChars(s(o), PIPE));
-			else if (cf == SSV || cf == TSV)
+			else if (cf == TSV)
+				sb.append(escapeChars(s(o), TAB));
+			else if (cf == SSV)
 				sb.append(s(o));
 			else
 				sb.append(escapeChars(s(o), COMMA));
@@ -234,7 +238,9 @@ public class OpenApiSerializerSession extends UonSerializerSession {
 			first = false;
 			if (cf == PIPES)
 				sb.append(escapeChars(s(key), PIPE_OR_EQ)).append('=').append(escapeChars(s(val), PIPE_OR_EQ));
-			else if (cf == SSV || cf == TSV)
+			else if (cf == TSV)
+				sb.append(escapeChars(s(key), TAB_OR_EQ)).append('=').append(escapeChars(s(val), TAB_OR_EQ));
+			else if (cf == SSV)
 				sb.append(escapeChars(s(key), EQ)).append('=').append(escapeChars(s(val), EQ));
 			else
 				sb.append(escapeChars(s(key), COMMA_OR_EQ)).append('=').append(escapeChars(s(val), COMMA_OR_EQ));

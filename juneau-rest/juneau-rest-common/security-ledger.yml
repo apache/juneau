@@ -1,0 +1,2328 @@
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License.  You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# reviewed-safe is an internal scan marker used to schedule review work.
+# It is not a security guarantee.
+schema: 1
+rubric-current: 1
+rules-version: 1001
+files:
+  src/main/java/org/apache/juneau/http/BasicStatusLine.java:
+    blob: 997964ff98d8a223b20cde6b5c7f70d109c0fafd
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: Plain HTTP value holder or header filter
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/HttpEntities.java:
+    blob: 84711770eac36eab2171254cb8d30c362342f106
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/httppart/BaseHttpPartParserSession.java: ba6387fc1f4e5b4b0516d42fe3de198adeec07b4
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/httppart/HttpPartParserSession.java: 95d945acf810ed6287e7c09298f475aeef0bf566
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/httppart/SimplePartParserSession.java: c4b2cdf20421c4a30d013d853c5f19f1ff064345
+  src/main/java/org/apache/juneau/http/HttpHeaders.java:
+    blob: 8a8adfd75b4268c154631db82c511d9cb0f16abc
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: static factory methods for standard http headers
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/reflect/ClassInfo.java: ddc8f5e91bfa28c050e8fd2fd0e44c4b7cfc4849
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/reflect/ConstructorInfo.java: 6c9ededc5c041a070a56fea27c4611c7ef6bd4b0
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMap.java: 157e1918d2900a64c99acb0316302e4affc8dca5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMeta.java: 0d4481245bcb774da3e209b1bd01d1aa10971ff5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanRegistry.java: df74e20152a907b433a3405d1edce65323f2bdb1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/ClassMeta.java: 6dbba56d0d2dfdc6567578d409509b642aa55a14
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/httppart/BaseHttpPartParserSession.java: ba6387fc1f4e5b4b0516d42fe3de198adeec07b4
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/httppart/HttpPartParserSession.java: 95d945acf810ed6287e7c09298f475aeef0bf566
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/httppart/SimplePartParserSession.java: c4b2cdf20421c4a30d013d853c5f19f1ff064345
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/oapi/OpenApiParserSession.java: 1de4b70b7e47c07f0f01ddc39cd4b2048e643280
+  src/main/java/org/apache/juneau/http/HttpMethod.java:
+    blob: c7e98c26460e25d5dfbf2585c11ea7c7dd037500
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Constants and content check only
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/HttpParts.java:
+    blob: 9658d146e5ea4c26bc4e8b8525c02657e774732e
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/reflect/ClassInfo.java: ddc8f5e91bfa28c050e8fd2fd0e44c4b7cfc4849
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/reflect/ConstructorInfo.java: 6c9ededc5c041a070a56fea27c4611c7ef6bd4b0
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMap.java: 157e1918d2900a64c99acb0316302e4affc8dca5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMeta.java: 0d4481245bcb774da3e209b1bd01d1aa10971ff5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanRegistry.java: df74e20152a907b433a3405d1edce65323f2bdb1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/ClassMeta.java: 6dbba56d0d2dfdc6567578d409509b642aa55a14
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/httppart/BaseHttpPartParserSession.java: ba6387fc1f4e5b4b0516d42fe3de198adeec07b4
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/httppart/HttpPartParserSession.java: 95d945acf810ed6287e7c09298f475aeef0bf566
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/httppart/SimplePartParserSession.java: c4b2cdf20421c4a30d013d853c5f19f1ff064345
+  src/main/java/org/apache/juneau/http/HttpResources.java:
+    blob: d2b32d7a4ca84040566c94b87679ffb5e06a0644
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Thin resource factories; no trust surface"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/HttpResponses.java:
+    blob: 1c4c5e36e0ea702d818d7ba5faca704ca0536c08
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Constants and thin factories; no trust surface"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/RedactedHeaders.java:
+    blob: 2d571eccb41ae1e9e12a5884c6f6f1edccef0d7d
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: Plain HTTP value holder or header filter
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/entity/BasicHttpEntity.java:
+    blob: 971323f11211cc68ff211e50848fb551f86629bf
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/entity/ByteArrayEntity.java:
+    blob: f4f832a55314de55a12eb079dc37df91b7810549
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: Plain HTTP value holder or header filter
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/entity/FileEntity.java:
+    blob: a8aa9d4b26a097d284b9414118f4f80a56ed96f3
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: Plain HTTP value holder or header filter
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/entity/ReaderEntity.java:
+    blob: ecd89aed54fd10e6b9af7aad822efb127d1c1d50
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/entity/SerializedEntity.java:
+    blob: c309f8a606ef61b30210f889dbc3b3657c4eab16
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: http entity that serializes content with a configured serializer
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/httppart/BaseHttpPartParserSession.java: ba6387fc1f4e5b4b0516d42fe3de198adeec07b4
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/httppart/HttpPartParserSession.java: 95d945acf810ed6287e7c09298f475aeef0bf566
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/httppart/SimplePartParserSession.java: c4b2cdf20421c4a30d013d853c5f19f1ff064345
+  src/main/java/org/apache/juneau/http/entity/StreamEntity.java:
+    blob: 2058eabcc35db1b6cdf38328bca71dbab363bc68
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: Plain HTTP value holder or header filter
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/entity/StringEntity.java:
+    blob: 764f4f023a022cc79e3bf030050d07eca1131145
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/Accept.java:
+    blob: 08cc7cee83944573ff4cd5aff4e0204a5c76078f
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: Plain HTTP value holder or header filter
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache.java: 66a6bfecec5ec3e1e4c4896cc267c242874e0047
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache2.java: 5b5dd85d9cb2267b912ea3f2ecd5f8283b0f7c6f
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache3.java: 6ff2dee54050ee3e50ecef0dce97802f26a897c3
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache4.java: a294a1428dffb728474fbca8cc335a03594bed21
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache5.java: afbe41d3f4997e9e73470366edc2946895b365d6
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMap.java: 157e1918d2900a64c99acb0316302e4affc8dca5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMeta.java: 0d4481245bcb774da3e209b1bd01d1aa10971ff5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanRegistry.java: df74e20152a907b433a3405d1edce65323f2bdb1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/ClassMeta.java: 6dbba56d0d2dfdc6567578d409509b642aa55a14
+  src/main/java/org/apache/juneau/http/header/AcceptCharset.java:
+    blob: 5c1ddd9104b0a7ac21eb88c9c2970245052881f5
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache.java: 66a6bfecec5ec3e1e4c4896cc267c242874e0047
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache2.java: 5b5dd85d9cb2267b912ea3f2ecd5f8283b0f7c6f
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache3.java: 6ff2dee54050ee3e50ecef0dce97802f26a897c3
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache4.java: a294a1428dffb728474fbca8cc335a03594bed21
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache5.java: afbe41d3f4997e9e73470366edc2946895b365d6
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMap.java: 157e1918d2900a64c99acb0316302e4affc8dca5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMeta.java: 0d4481245bcb774da3e209b1bd01d1aa10971ff5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanRegistry.java: df74e20152a907b433a3405d1edce65323f2bdb1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/ClassMeta.java: 6dbba56d0d2dfdc6567578d409509b642aa55a14
+  src/main/java/org/apache/juneau/http/header/AcceptEncoding.java:
+    blob: db0a6fc44efc127ee0df8715d2a88fdd617d77c3
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: accept encoding header with bounded cache
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache.java: 66a6bfecec5ec3e1e4c4896cc267c242874e0047
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache2.java: 5b5dd85d9cb2267b912ea3f2ecd5f8283b0f7c6f
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache3.java: 6ff2dee54050ee3e50ecef0dce97802f26a897c3
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache4.java: a294a1428dffb728474fbca8cc335a03594bed21
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache5.java: afbe41d3f4997e9e73470366edc2946895b365d6
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMap.java: 157e1918d2900a64c99acb0316302e4affc8dca5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMeta.java: 0d4481245bcb774da3e209b1bd01d1aa10971ff5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanRegistry.java: df74e20152a907b433a3405d1edce65323f2bdb1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/ClassMeta.java: 6dbba56d0d2dfdc6567578d409509b642aa55a14
+  src/main/java/org/apache/juneau/http/header/AcceptLanguage.java:
+    blob: 5baa9d3a427fe1b4ea130e24084e536763721afc
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: Plain HTTP value holder or header filter
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache.java: 66a6bfecec5ec3e1e4c4896cc267c242874e0047
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache2.java: 5b5dd85d9cb2267b912ea3f2ecd5f8283b0f7c6f
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache3.java: 6ff2dee54050ee3e50ecef0dce97802f26a897c3
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache4.java: a294a1428dffb728474fbca8cc335a03594bed21
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache5.java: afbe41d3f4997e9e73470366edc2946895b365d6
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMap.java: 157e1918d2900a64c99acb0316302e4affc8dca5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMeta.java: 0d4481245bcb774da3e209b1bd01d1aa10971ff5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanRegistry.java: df74e20152a907b433a3405d1edce65323f2bdb1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/ClassMeta.java: 6dbba56d0d2dfdc6567578d409509b642aa55a14
+  src/main/java/org/apache/juneau/http/header/AcceptRanges.java:
+    blob: 31cdce3dac2cdf32f672abd6f12b129c56b826b0
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: Plain HTTP value holder or header filter
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/Age.java:
+    blob: 0218fc30a684b12a1ca22a79d05f46f3a1221ce1
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: Plain HTTP value holder or header filter
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/Allow.java:
+    blob: 2107cc05cf112c8da6c5e0964d6c9bd2f2b61c1c
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/Authorization.java:
+    blob: 1d3879a403d8c06cdcff5ee111fa245577f8c60d
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/BasicBooleanHeader.java:
+    blob: c0859cd1e493826a00330eca4b4b6212cf692ad1
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: boolean valued header holder
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/BasicCsvHeader.java:
+    blob: eccd0dabc1ef103cc84c3ae88e1bc49c9d991eeb
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: Plain HTTP value holder or header filter
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/BasicDateHeader.java:
+    blob: 6ca35ae94957d938f069f4a72747510e2f3e0a9b
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: date valued header holder parsing rfc 1123 dates
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/BasicEntityTagHeader.java:
+    blob: 700102d3c626c247960765bebc021d2c250da559
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/BasicEntityTagsHeader.java:
+    blob: a17bce4571cb7bb41e2c2e614d7f0085a255969a
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: entity tags header holder
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/BasicHeader.java:
+    blob: 63ab3ca812b6b47a8e4f590a08ad4ef4239c1109
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: basic header holding a name and string value
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/ClassUtils.java: bb6c2f4a6ae9945a6e880ca7b4b9ed7bb7389d07
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 76be28de8c51d0c22db190b312acd456e9a1a7fc
+  src/main/java/org/apache/juneau/http/header/BasicHeaderIterator.java:
+    blob: 34628d055c201f21de6447d372ac89c0a4489546
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/ClassUtils.java: bb6c2f4a6ae9945a6e880ca7b4b9ed7bb7389d07
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 76be28de8c51d0c22db190b312acd456e9a1a7fc
+  src/main/java/org/apache/juneau/http/header/BasicIntegerHeader.java:
+    blob: 322f31b4ac77aadf4ad4ebc056897bb8763706d6
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/BasicLongHeader.java:
+    blob: 405d36d86e8066db1f6c83c63aa1030b389e9a30
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/BasicMediaRangesHeader.java:
+    blob: 0db046e9b9ecfb48e6d8d94b8e2d5af43e78dd35
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: media ranges header holder
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMap.java: 157e1918d2900a64c99acb0316302e4affc8dca5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMeta.java: 0d4481245bcb774da3e209b1bd01d1aa10971ff5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanRegistry.java: df74e20152a907b433a3405d1edce65323f2bdb1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/ClassMeta.java: 6dbba56d0d2dfdc6567578d409509b642aa55a14
+  src/main/java/org/apache/juneau/http/header/BasicMediaTypeHeader.java:
+    blob: cc18cdd1e044c10ab9785388535dc55a0d921ce0
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMap.java: 157e1918d2900a64c99acb0316302e4affc8dca5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMeta.java: 0d4481245bcb774da3e209b1bd01d1aa10971ff5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanRegistry.java: df74e20152a907b433a3405d1edce65323f2bdb1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/ClassMeta.java: 6dbba56d0d2dfdc6567578d409509b642aa55a14
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/json/JsonParserSession.java: 3e3178e08ae60897a85d6ace359de752805768c0
+  src/main/java/org/apache/juneau/http/header/BasicStringHeader.java:
+    blob: ce18dc9a5744f6a125f1e65c74f66bd007effc35
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: Plain HTTP value holder or header filter
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/BasicStringRangesHeader.java:
+    blob: d7ba0334c13188bf35d89b0ed159abdfcdff8d87
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: Plain HTTP value holder or header filter
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMap.java: 157e1918d2900a64c99acb0316302e4affc8dca5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMeta.java: 0d4481245bcb774da3e209b1bd01d1aa10971ff5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanRegistry.java: df74e20152a907b433a3405d1edce65323f2bdb1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/ClassMeta.java: 6dbba56d0d2dfdc6567578d409509b642aa55a14
+  src/main/java/org/apache/juneau/http/header/BasicUriHeader.java:
+    blob: 6ef8954a72ab776bccd3c9495288da7ed4d109fb
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: uri valued header holder
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/CacheControl.java:
+    blob: 125cddd0dc8265668fe0fc5a6207e5d6ee1ad787
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/ClientVersion.java:
+    blob: a0ef4e4f22b703095c14603c572b3360fff38e69
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: Plain HTTP value holder or header filter
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache.java: 66a6bfecec5ec3e1e4c4896cc267c242874e0047
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache2.java: 5b5dd85d9cb2267b912ea3f2ecd5f8283b0f7c6f
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache3.java: 6ff2dee54050ee3e50ecef0dce97802f26a897c3
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache4.java: a294a1428dffb728474fbca8cc335a03594bed21
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache5.java: afbe41d3f4997e9e73470366edc2946895b365d6
+  src/main/java/org/apache/juneau/http/header/Connection.java:
+    blob: de10c645b0a5fb6d73e580540d45962309b6cb01
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: connection header with bounded cache
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache.java: 66a6bfecec5ec3e1e4c4896cc267c242874e0047
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache2.java: 5b5dd85d9cb2267b912ea3f2ecd5f8283b0f7c6f
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache3.java: 6ff2dee54050ee3e50ecef0dce97802f26a897c3
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache4.java: a294a1428dffb728474fbca8cc335a03594bed21
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache5.java: afbe41d3f4997e9e73470366edc2946895b365d6
+  src/main/java/org/apache/juneau/http/header/ContentDisposition.java:
+    blob: 3f427f9c78d2234165faa206a4d21b23bc3eaaff
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache.java: 66a6bfecec5ec3e1e4c4896cc267c242874e0047
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache2.java: 5b5dd85d9cb2267b912ea3f2ecd5f8283b0f7c6f
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache3.java: 6ff2dee54050ee3e50ecef0dce97802f26a897c3
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache4.java: a294a1428dffb728474fbca8cc335a03594bed21
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache5.java: afbe41d3f4997e9e73470366edc2946895b365d6
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMap.java: 157e1918d2900a64c99acb0316302e4affc8dca5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMeta.java: 0d4481245bcb774da3e209b1bd01d1aa10971ff5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanRegistry.java: df74e20152a907b433a3405d1edce65323f2bdb1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/ClassMeta.java: 6dbba56d0d2dfdc6567578d409509b642aa55a14
+  src/main/java/org/apache/juneau/http/header/ContentEncoding.java:
+    blob: 2a3809fef4fc7bc2be62b1f8e811dc5614c7fbf4
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/ContentLanguage.java:
+    blob: 4d000a3c1476d0cd50750552e5c124daf39e520b
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/ContentLength.java:
+    blob: 7334b2f386fe911f2897b172c4c613c5fe11c478
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: Plain HTTP value holder or header filter
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/ContentLocation.java:
+    blob: 1ccc7243cdecbd1d89fa096666765b6147afbbe0
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: content location header holder
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/ContentRange.java:
+    blob: c8c14c3aa1cc6973fbea7d0cd3a9e7fef59b524b
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/ContentType.java:
+    blob: 628d7d7c0588e16e6809b97d3a2d8efc85287ca8
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: typed standard http header holder with fixed name
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache.java: 66a6bfecec5ec3e1e4c4896cc267c242874e0047
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache2.java: 5b5dd85d9cb2267b912ea3f2ecd5f8283b0f7c6f
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache3.java: 6ff2dee54050ee3e50ecef0dce97802f26a897c3
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache4.java: a294a1428dffb728474fbca8cc335a03594bed21
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache5.java: afbe41d3f4997e9e73470366edc2946895b365d6
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMap.java: 157e1918d2900a64c99acb0316302e4affc8dca5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMeta.java: 0d4481245bcb774da3e209b1bd01d1aa10971ff5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanRegistry.java: df74e20152a907b433a3405d1edce65323f2bdb1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/ClassMeta.java: 6dbba56d0d2dfdc6567578d409509b642aa55a14
+  src/main/java/org/apache/juneau/http/header/Date.java:
+    blob: 9aac6a71f2d4c5f375f53cb0b4f2f8d6d389e48c
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: typed standard http header holder with fixed name
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/Debug.java:
+    blob: 37f92f3b8c3d2021d55726401754e39f95ebbabc
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/ETag.java:
+    blob: 5bea39b4c33d8945cb066e1f8df2f8c8c0a04a42
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: typed standard http header holder with fixed name
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/EntityTag.java:
+    blob: 41aaede418c88b86edaa3c104935068e84e063c2
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/EntityTags.java:
+    blob: 69b2c610ac3f20b10a17cb576a59cc14ca22bd36
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: Plain HTTP value holder or header filter
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache.java: 66a6bfecec5ec3e1e4c4896cc267c242874e0047
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache2.java: 5b5dd85d9cb2267b912ea3f2ecd5f8283b0f7c6f
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache3.java: 6ff2dee54050ee3e50ecef0dce97802f26a897c3
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache4.java: a294a1428dffb728474fbca8cc335a03594bed21
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache5.java: afbe41d3f4997e9e73470366edc2946895b365d6
+  src/main/java/org/apache/juneau/http/header/Expect.java:
+    blob: 96596d58c4fc68222c4766b1cd3f996f654738b9
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/Expires.java:
+    blob: 61fc676b09a4cc1c9c1f964f7f47957eb9e6b155
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/Forwarded.java:
+    blob: b81ef3c76293aa57d62b092c34b05336ba5d2c14
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/From.java:
+    blob: 3563ab7bcf740f5cdb5b3be304e2d9ce8e5bd7f1
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: Plain HTTP value holder or header filter
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/HeaderBeanMeta.java:
+    blob: 56a3b1a19d88de0f831d61f67e62f431dca2a877
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: Plain HTTP value holder or header filter
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/reflect/ClassInfo.java: ddc8f5e91bfa28c050e8fd2fd0e44c4b7cfc4849
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/reflect/ConstructorInfo.java: 6c9ededc5c041a070a56fea27c4611c7ef6bd4b0
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/httppart/BaseHttpPartParserSession.java: ba6387fc1f4e5b4b0516d42fe3de198adeec07b4
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/httppart/HttpPartParserSession.java: 95d945acf810ed6287e7c09298f475aeef0bf566
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/httppart/SimplePartParserSession.java: c4b2cdf20421c4a30d013d853c5f19f1ff064345
+  src/main/java/org/apache/juneau/http/header/HeaderList.java:
+    blob: af758aa078f2ff8a392509ff59fa72db82766c1c
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache.java: 66a6bfecec5ec3e1e4c4896cc267c242874e0047
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache2.java: 5b5dd85d9cb2267b912ea3f2ecd5f8283b0f7c6f
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache3.java: 6ff2dee54050ee3e50ecef0dce97802f26a897c3
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache4.java: a294a1428dffb728474fbca8cc335a03594bed21
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache5.java: afbe41d3f4997e9e73470366edc2946895b365d6
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/ClassUtils.java: bb6c2f4a6ae9945a6e880ca7b4b9ed7bb7389d07
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 76be28de8c51d0c22db190b312acd456e9a1a7fc
+  src/main/java/org/apache/juneau/http/header/Headerable.java:
+    blob: f6f12fd1a52b12c0d8465b4643062d8062c48159
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Interface only
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/Host.java:
+    blob: c9e2254997a69ca7200246119cfa13d8a2d13217
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: Plain HTTP value holder or header filter
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/IfMatch.java:
+    blob: e29f4c0939c40383af428e45337062d2e5b1a36c
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: Plain HTTP value holder or header filter
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/IfModifiedSince.java:
+    blob: 09f947c4e489b56e463ab87be45b4af4eedc395f
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/IfNoneMatch.java:
+    blob: f03ae2a71d03546f6b2621bd99bc21d01f194256
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: typed standard http header holder with fixed name
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/IfRange.java:
+    blob: 993c1d44a5d288ab91bd92c817e03991dfc01f3f
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/IfUnmodifiedSince.java:
+    blob: 9c337dd0a26fff8d8ca2ae9fee554cb15048b292
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/LastModified.java:
+    blob: ec9f5d2fcfdd918f273a7a346cb3a6721b0a4333
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: Plain HTTP value holder or header filter
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/Location.java:
+    blob: a4cb82b6b9bfdcb57ed250ae10b5f36bc2a8ce83
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: typed standard http header holder with fixed name
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/MaxForwards.java:
+    blob: c7ad5ebd7f820d1f6fdcd9cd5fcec5d408987417
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: typed standard http header holder with fixed name
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/NoTrace.java:
+    blob: 5d803a4dfae1638b975bc1010c1cb3bce4b26daf
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: Plain HTTP value holder or header filter
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/Origin.java:
+    blob: 13e439b4b6355b1c15e132436aeedacf0134ace0
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: Plain HTTP value holder or header filter
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/Pragma.java:
+    blob: 4b5f05bcba64c658f5bd2991d9ecc4644a67a852
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: typed standard http header holder with fixed name
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/ProxyAuthenticate.java:
+    blob: 77530423ef10eb91a3754583d0bc9d84a54d07e8
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/ProxyAuthorization.java:
+    blob: 5d303b7c8389bd662b68d0719da887c568a36e0c
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: typed standard http header holder with fixed name
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/Range.java:
+    blob: 74c966cd4ca16efe31a4496a048400631b5870b5
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: Plain HTTP value holder or header filter
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/Referer.java:
+    blob: 4db6dcf7dd790143dbede25ae7e484d650f4d684
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: Plain HTTP value holder or header filter
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/RetryAfter.java:
+    blob: 9ba77a723e52d1791750d022f634b2a2d64621c8
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/SerializedHeader.java:
+    blob: 1e47aab6c280b7d038a4a4424053887f59e1ce91
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: Plain HTTP value holder or header filter
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/httppart/BaseHttpPartParserSession.java: ba6387fc1f4e5b4b0516d42fe3de198adeec07b4
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/httppart/HttpPartParserSession.java: 95d945acf810ed6287e7c09298f475aeef0bf566
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/httppart/SimplePartParserSession.java: c4b2cdf20421c4a30d013d853c5f19f1ff064345
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/oapi/OpenApiParserSession.java: 1de4b70b7e47c07f0f01ddc39cd4b2048e643280
+  src/main/java/org/apache/juneau/http/header/Server.java:
+    blob: ef966621ae7e693bf17e005438061cac7abdee47
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: typed standard http header holder with fixed name
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/TE.java:
+    blob: bbe05a8512785f9a9cdd1cbff90dfbd4bde566ce
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache.java: 66a6bfecec5ec3e1e4c4896cc267c242874e0047
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache2.java: 5b5dd85d9cb2267b912ea3f2ecd5f8283b0f7c6f
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache3.java: 6ff2dee54050ee3e50ecef0dce97802f26a897c3
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache4.java: a294a1428dffb728474fbca8cc335a03594bed21
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache5.java: afbe41d3f4997e9e73470366edc2946895b365d6
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMap.java: 157e1918d2900a64c99acb0316302e4affc8dca5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMeta.java: 0d4481245bcb774da3e209b1bd01d1aa10971ff5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanRegistry.java: df74e20152a907b433a3405d1edce65323f2bdb1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/ClassMeta.java: 6dbba56d0d2dfdc6567578d409509b642aa55a14
+  src/main/java/org/apache/juneau/http/header/Thrown.java:
+    blob: a183d22152fd02c4478a75bd5d956822b28764c3
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/ClassUtils.java: bb6c2f4a6ae9945a6e880ca7b4b9ed7bb7389d07
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 76be28de8c51d0c22db190b312acd456e9a1a7fc
+  src/main/java/org/apache/juneau/http/header/Trailer.java:
+    blob: 04cebecb30b1706c846a2b3413c2e8ed4c25e8b3
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: typed standard http header holder with fixed name
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/TransferEncoding.java:
+    blob: 8e35a14d61ebbe1b088536e9784859bb0f60a980
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: typed standard http header holder with fixed name
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/Upgrade.java:
+    blob: 166a4d2efbe3d23c7ded05ed8afc017bf1256ffa
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/UserAgent.java:
+    blob: d97aaa0a9f9b595749bf247afe5b4f261ad2eac2
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: Plain HTTP value holder or header filter
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/Vary.java:
+    blob: 7ab9a489430a4e9770124677c933a4e446c75f56
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: typed standard http header holder with fixed name
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/Via.java:
+    blob: ebd5472739843d87290242dff41403491db79821
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: typed standard http header holder with fixed name
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/Warning.java:
+    blob: ada5ff68e58f6df2d30e3f0582231b8575948c9e
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: typed standard http header holder with fixed name
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/header/WwwAuthenticate.java:
+    blob: 811e9cae176367997e3218f05e2147d47f41bfe6
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: Plain HTTP value holder or header filter
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/part/BasicBooleanPart.java:
+    blob: 03f8eb0ffe7b470759bc1898f38080f1ef6a6ba8
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/part/BasicCsvArrayPart.java:
+    blob: d6231627197f451ba1ceea568205369ecb15e4c2
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: Plain HTTP value holder or header filter
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/part/BasicDatePart.java:
+    blob: 45e51d07d46411015e1c43b3facab418637a59e1
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/part/BasicIntegerPart.java:
+    blob: c02fc3362339d08c83a61b8948ac7e1e7ecf073a
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: Plain HTTP value holder or header filter
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/part/BasicLongPart.java:
+    blob: 9ac0aa80837d26063b446ba431c21cf654851831
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: long valued http part holder
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/part/BasicPart.java:
+    blob: 9940f3057aafe31ddb20469d82c5d8312092aca4
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/reflect/ClassInfo.java: ddc8f5e91bfa28c050e8fd2fd0e44c4b7cfc4849
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/reflect/ConstructorInfo.java: 6c9ededc5c041a070a56fea27c4611c7ef6bd4b0
+  src/main/java/org/apache/juneau/http/part/BasicPartIterator.java:
+    blob: c2b0d01725586175b41b310b3b665ce044cbe4a9
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/ClassUtils.java: bb6c2f4a6ae9945a6e880ca7b4b9ed7bb7389d07
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 76be28de8c51d0c22db190b312acd456e9a1a7fc
+  src/main/java/org/apache/juneau/http/part/BasicStringPart.java:
+    blob: ca5a24cc82c7528f6124d8a2007e43407cd12991
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: Plain HTTP value holder or header filter
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/part/BasicUriPart.java:
+    blob: 4bbdf3f59a499b3f59902c13e5415f38e4b4039b
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/part/NameValuePairable.java:
+    blob: 06a0aa2a37e7c0cff9b8ac70514c1e74609536b5
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Interface only
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/part/PartBeanMeta.java:
+    blob: 7436e5185a51a7ce4773ab3aa8a32881462739d1
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: part bean meta caching constructors per declared class
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/reflect/ClassInfo.java: ddc8f5e91bfa28c050e8fd2fd0e44c4b7cfc4849
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/reflect/ConstructorInfo.java: 6c9ededc5c041a070a56fea27c4611c7ef6bd4b0
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/httppart/BaseHttpPartParserSession.java: ba6387fc1f4e5b4b0516d42fe3de198adeec07b4
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/httppart/HttpPartParserSession.java: 95d945acf810ed6287e7c09298f475aeef0bf566
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/httppart/SimplePartParserSession.java: c4b2cdf20421c4a30d013d853c5f19f1ff064345
+  src/main/java/org/apache/juneau/http/part/PartIterator.java:
+    blob: 3b00fc86adcb39c6c9bb2c762a21be80a8d1d30c
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Marker interface
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/part/PartList.java:
+    blob: 39f6f4dc7d995712a8acdb32502a3383fdad088a
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache.java: 66a6bfecec5ec3e1e4c4896cc267c242874e0047
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache2.java: 5b5dd85d9cb2267b912ea3f2ecd5f8283b0f7c6f
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache3.java: 6ff2dee54050ee3e50ecef0dce97802f26a897c3
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache4.java: a294a1428dffb728474fbca8cc335a03594bed21
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache5.java: afbe41d3f4997e9e73470366edc2946895b365d6
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/ClassUtils.java: bb6c2f4a6ae9945a6e880ca7b4b9ed7bb7389d07
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 76be28de8c51d0c22db190b312acd456e9a1a7fc
+  src/main/java/org/apache/juneau/http/part/SerializedPart.java:
+    blob: 22c562d929f28d15a1e8f58bab02eb1aaee71ea5
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/httppart/BaseHttpPartParserSession.java: ba6387fc1f4e5b4b0516d42fe3de198adeec07b4
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/httppart/HttpPartParserSession.java: 95d945acf810ed6287e7c09298f475aeef0bf566
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/httppart/SimplePartParserSession.java: c4b2cdf20421c4a30d013d853c5f19f1ff064345
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/oapi/OpenApiParserSession.java: 1de4b70b7e47c07f0f01ddc39cd4b2048e643280
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/urlencoding/UrlEncodingParserSession.java: 1bd0ed77f22b583c125023ef902fe3d0634391a1
+  src/main/java/org/apache/juneau/http/remote/Remote.java:
+    blob: 238946a8216d32889c9671b39aaf953cd8b462b1
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/remote/RemoteDelete.java:
+    blob: 6e979884f0573bf86a856178eaa4aa8111574388
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Annotation declaration only
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/remote/RemoteGet.java:
+    blob: 866680e97c13b93a80deb4eacdd170b876195475
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Annotation declaration only
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/remote/RemoteOp.java:
+    blob: 1fcc42610e2d1e88bf34e0a0a618af926bd70092
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Annotation declaration only
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/remote/RemotePatch.java:
+    blob: 5b949802336002a7768f0ead957872db74b42ab4
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Annotation declaration only
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/remote/RemotePost.java:
+    blob: eed84359e8da750665521ba67a2efc9ee7a46a2e
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Annotation declaration only
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/remote/RemotePut.java:
+    blob: c71fd651e51622eea45aca386c75a5ea819c21ea
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Annotation declaration only
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/remote/RemoteReturn.java:
+    blob: 61638df89ef1a8719e1486c6b5abe09eeaff1bfc
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Enum of return modes; no data path"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/remote/RemoteUtils.java:
+    blob: 881f6616eed787e239aa63694864e631a0e48bca
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: predicate constant for remote operation annotations
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/reflect/ClassInfo.java: ddc8f5e91bfa28c050e8fd2fd0e44c4b7cfc4849
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/reflect/ConstructorInfo.java: 6c9ededc5c041a070a56fea27c4611c7ef6bd4b0
+  src/main/java/org/apache/juneau/http/remote/RrpcInterfaceMeta.java:
+    blob: 7f317ce322d384164f02ed66ca0e32b38cc36fee
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: Plain HTTP value holder or header filter
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/reflect/ClassInfo.java: ddc8f5e91bfa28c050e8fd2fd0e44c4b7cfc4849
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/reflect/ConstructorInfo.java: 6c9ededc5c041a070a56fea27c4611c7ef6bd4b0
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/ClassUtils.java: bb6c2f4a6ae9945a6e880ca7b4b9ed7bb7389d07
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 76be28de8c51d0c22db190b312acd456e9a1a7fc
+  src/main/java/org/apache/juneau/http/remote/RrpcInterfaceMethodMeta.java:
+    blob: 864274e5c23cd5619efe302b2d60d609de86db7f
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/reflect/ClassInfo.java: ddc8f5e91bfa28c050e8fd2fd0e44c4b7cfc4849
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/reflect/ConstructorInfo.java: 6c9ededc5c041a070a56fea27c4611c7ef6bd4b0
+  src/main/java/org/apache/juneau/http/resource/BasicResource.java:
+    blob: d4aea076cb96e2791bd0f1594add29551df25a5a
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: Plain HTTP value holder or header filter
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/resource/ByteArrayResource.java:
+    blob: 32e5e7dd310485e3ab5c17e377997a5c50891c87
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: Plain HTTP value holder or header filter
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/resource/FileResource.java:
+    blob: d1a0ce2642befcbf44293344c0ad82028c1cef1e
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: Plain HTTP value holder or header filter
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/resource/HttpResource.java:
+    blob: 2de7f3aeaec221fad0dce8bffcd28b2423eb7d7a
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Interface extending HttpEntity; accessor only"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/resource/ReaderResource.java:
+    blob: 3dcefb449c662ebad7875862f576e43a229043fa
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: reader backed resource entity
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/resource/StreamResource.java:
+    blob: b1d188ffcf21ac579c503605fd7c4cc1c9a3d33a
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/resource/StringResource.java:
+    blob: 011f41c490e2bdcd0dd6c5554e19832c5b5a758d
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: Plain HTTP value holder or header filter
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/Accepted.java:
+    blob: 1feab15ccbb6f9296da3b992c4a067b86534a105
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Status-line subclass; setters forward to base class"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/AlreadyReported.java:
+    blob: 5eeb6d4fcb4c32f8236a697abe530e13bbb18697
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Status-line subclass; setters forward to base class"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/BadRequest.java:
+    blob: a1ac7b7de3cc773503bc15bd2f8166aae89d12b4
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/BasicHttpException.java:
+    blob: 029439eb96978a71d9040c34268d14fee4e57b8d
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: Plain HTTP value holder or header filter
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMap.java: 157e1918d2900a64c99acb0316302e4affc8dca5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMeta.java: 0d4481245bcb774da3e209b1bd01d1aa10971ff5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanRegistry.java: df74e20152a907b433a3405d1edce65323f2bdb1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/ClassMeta.java: 6dbba56d0d2dfdc6567578d409509b642aa55a14
+  src/main/java/org/apache/juneau/http/response/BasicHttpResponse.java:
+    blob: 0ad088351a2586d484aa37121a20d0cf03466ab0
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: basic http response with headers status line and entity
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/Conflict.java:
+    blob: 23a76d1644d14abead9fbe9d9e16e15cf72e7ed9
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: Plain HTTP value holder or header filter
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/Continue.java:
+    blob: 0d227ce197df41faf0c1549a6d050793c807ce47
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Status-line subclass; setters forward to base class"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/Created.java:
+    blob: 1f192717ae2ee637eb9f7b09bc900e01d6259a8f
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Status-line subclass; setters forward to base class"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/EarlyHints.java:
+    blob: 1051caf42b03f4e4dcc330cb19488f0316bfd7a9
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Status-line subclass; setters forward to base class"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/ExpectationFailed.java:
+    blob: 4469322580c5a63b0ecf628fdfdb2c4cf3a81165
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: Plain HTTP value holder or header filter
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/FailedDependency.java:
+    blob: feea8da7779b945efdc221f2c77fbead137c9509
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: Plain HTTP value holder or header filter
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/Forbidden.java:
+    blob: 306200d750f730134f6cd471f9e9839b189174b8
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: fixed status http exception
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/Found.java:
+    blob: db475b8ca6fab7144c45923c4cced2070567073d
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Status-line subclass; setters forward to base class"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/Gone.java:
+    blob: 853d0f3f7122a1aec9f73bdae320194fa125d81d
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/HttpVersionNotSupported.java:
+    blob: edef22d40b0b0f774ee701e38388583d33e1d1e2
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/IMUsed.java:
+    blob: 9925f663b9716c60d44ed186d567c02646ad7590
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Status-line subclass; setters forward to base class"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/InsufficientStorage.java:
+    blob: cf85bb3a6d2957eb06ad36418c110df6d356d759
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: Plain HTTP value holder or header filter
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/InternalServerError.java:
+    blob: 1e4870ce5ec8cf0e852ac93ab5d70b98dd2364c8
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: fixed status http exception
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/LengthRequired.java:
+    blob: 154b0e4b998720133489a16ea1af31eee4b284c8
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/Locked.java:
+    blob: 5279349539990984390d74fb277d48b616c9e9f7
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: fixed status http exception
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/LoopDetected.java:
+    blob: 79d7e4b7ecfc15cc95fd2c8f6a16f2ac2684e032
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/MethodNotAllowed.java:
+    blob: fe5cf5594984a7c73dc15a6583f6b46ada7138e5
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: fixed status http exception
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/MisdirectedRequest.java:
+    blob: c7407a5f8c3a419cbe60db74cc489661db2718e3
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/MovedPermanently.java:
+    blob: e63050e5149f81a3eb1a3b7183182ce558653f06
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Status-line subclass; setters forward to base class"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/MultiStatus.java:
+    blob: 722e46b32dfac729eb37871c0c2afe8fa0d3ff02
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Status-line subclass; setters forward to base class"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/MultipleChoices.java:
+    blob: 8a3e811d60f1cf657686cd3ba47442e87b9f1a9e
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Status-line subclass; setters forward to base class"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/NetworkAuthenticationRequired.java:
+    blob: 595da10eaccf1508d97809d2894ee5fc6ba768c2
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: Plain HTTP value holder or header filter
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/NoContent.java:
+    blob: 2901e3cec1885bde9243a087576f6dcec83743fa
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Status-line subclass; setters forward to base class"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/NonAuthoritiveInformation.java:
+    blob: 05680b99338ca6e25a3cb26a78278dd767e7ce93
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Status-line subclass; setters forward to base class"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/NotAcceptable.java:
+    blob: 5eeb5839997cb61d8d4c805a47e549271a624a64
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: Plain HTTP value holder or header filter
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/NotExtended.java:
+    blob: 815ad452cf4571f6a1b14e7198dca4f8b81f09de
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/NotFound.java:
+    blob: 9e7e7fdf03af69495db0f436f6c3457f195c9715
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/NotImplemented.java:
+    blob: a16ed1428dba924c49789cd0cb6c4eea1eb26c7c
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/NotModified.java:
+    blob: 3753d4ce53f4ecb7b6708f97e886764fe809b503
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Status-line subclass; setters forward to base class"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/Ok.java:
+    blob: 35ab36cc836bb5f22853f078159dd725cb8d4fde
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Status-line subclass; setters forward to base class"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/PartialContent.java:
+    blob: cbde33e7bb7ebb3bf47a86ff9c508e5766db828a
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Status-line subclass; setters forward to base class"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/PayloadTooLarge.java:
+    blob: 1b5933836424a968694976f3fcd4f034d2f035fb
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/PermanentRedirect.java:
+    blob: ecb4a9007b27171754bb1f66c04e264c01134c77
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Status-line subclass; setters forward to base class"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/PreconditionFailed.java:
+    blob: df9eb9eb6261e201a11a3f228ecded1146633a13
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/PreconditionRequired.java:
+    blob: 644a06f3ea0a193ae81e6d21eeeb412c074992df
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: fixed status http exception
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/Processing.java:
+    blob: b09498f7d8f8c6aa75c576176ae718b30bd0d4ac
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Status-line subclass; setters forward to base class"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/RangeNotSatisfiable.java:
+    blob: a27e48c3e51cc4440172536e0d7c4f981a841f11
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/RequestHeaderFieldsTooLarge.java:
+    blob: b135f1060cfab83529e788bbe933abb157225279
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/ResetContent.java:
+    blob: 15f63303bb13ad48ecb586effb57417261146828
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Status-line subclass; setters forward to base class"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/SeeOther.java:
+    blob: b50655d54071023dd0ca124f04c8008aa5f1e3f2
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Status-line subclass; setters forward to base class"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/ServiceUnavailable.java:
+    blob: 89104458ad62e1c7f3dc5bd84b5289cbbe0650bf
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: Plain HTTP value holder or header filter
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/SwitchingProtocols.java:
+    blob: cf03c4134177ac220820a33ca7227ba682593361
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Status-line subclass; setters forward to base class"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/TemporaryRedirect.java:
+    blob: 788691fcb646074c9cab950678b8370d7148e2c3
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Status-line subclass; setters forward to base class"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/TooManyRequests.java:
+    blob: 649506baa2c32f63611702618a54fd5537819773
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: fixed status http exception
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/Unauthorized.java:
+    blob: 4b663cea2bd3b9a0211a557b2122c93cff63f074
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/UnavailableForLegalReasons.java:
+    blob: 2397469d36354da34022e00709de9da2c7acae88
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: fixed status http exception
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/UnprocessableEntity.java:
+    blob: 4df7730929946a2fd8fbd9d9994d6e6a1a850970
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: Plain HTTP value holder or header filter
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/UnsupportedMediaType.java:
+    blob: 3bcfe2e16dedcef67b845df749178609c0699e69
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: Plain HTTP value holder or header filter
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/UpgradeRequired.java:
+    blob: 17165d9bf69a895e9980c217faac4e7015e36765
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/UriTooLong.java:
+    blob: e34f84c00db16348479e9862b50e873eed807f43
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: fixed status http exception
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/UseProxy.java:
+    blob: 51cae99bcf99efeaf7a9eb0975bed5131f6ef040
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Status-line subclass; setters forward to base class"
+    depends-on: {}
+  src/main/java/org/apache/juneau/http/response/VariantAlsoNegotiates.java:
+    blob: f84e3aeed63d79196264780d6e0ea0f07dfa9069
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "HTTP entity, header, part or status exception class holding supplied values with plain accessors"
+    depends-on: {}
+  src/main/java/org/apache/juneau/rest/common/utils/HttpUtils.java:
+    blob: 2bd4055ceab181be0abade877e8262fb43d1d179
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: helpers detecting http method and path from java method names
+    depends-on: {}

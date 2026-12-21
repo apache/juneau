@@ -191,11 +191,11 @@ public class CsvWriter extends SerializerWriter {
 			var mustQuote = false;
 			for (var i = 0; i < s.length() && ! mustQuote; i++) {
 				var c = s.charAt(i);
-				if (Character.isWhitespace(c) || c == ',')
+				if (Character.isWhitespace(c) || c == ',' || c == '"' || c == '\r' || c == '\n')
 					mustQuote = true;
 			}
 			if (mustQuote)
-				w('"').w(s).w('"');
+				w('"').w(s.replace("\"", "\"\"")).w('"');
 			else
 				w(s);
 		}

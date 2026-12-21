@@ -19,6 +19,8 @@ package org.apache.juneau.svl;
 import static org.apache.juneau.commons.utils.CollectionUtils.*;
 import static org.apache.juneau.commons.utils.StringUtils.*;
 
+import java.util.*;
+
 /**
  * Interface for the resolution of vars that consist of a comma-delimited list.
  *
@@ -46,6 +48,14 @@ public abstract class MultipartVar extends SimpleVar {
 	public String resolve(VarResolverSession session, String s) {
 		String[] s2 = s.indexOf(',') == -1 ? a(s.trim()) : splita(s);
 		return resolve(session, s2);
+	}
+
+	@Override /* Overridden from Var */
+	String doResolve(VarResolverSession session, String s, BitSet literal) throws Exception {
+		if (! (isDeclaredBy(MultipartVar.class, "resolve") && isDeclaredBy(Var.class, "doResolve")))
+			return doResolve(session, s);
+		var s2 = splitArgs(s, literal);
+		return resolve(session, s2 == null ? a(s.trim()) : s2);
 	}
 
 	/**

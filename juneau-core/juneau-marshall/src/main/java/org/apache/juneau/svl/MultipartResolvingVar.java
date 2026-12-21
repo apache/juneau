@@ -19,6 +19,8 @@ package org.apache.juneau.svl;
 import static org.apache.juneau.commons.utils.StringUtils.*;
 import static org.apache.juneau.commons.utils.Utils.*;
 
+import java.util.*;
+
 /**
  * Interface for the resolution of vars that can have one or more keys where the first non-null resolution is returned.
  *
@@ -55,6 +57,21 @@ public abstract class MultipartResolvingVar extends SimpleVar {
 			return resolve(session, s.trim());
 		for (var s2 : splita(s)) {
 			var v = resolve(session, s2);
+			if (nn(v))
+				return v;
+		}
+		return null;
+	}
+
+	@Override /* Overridden from Var */
+	String doResolve(VarResolverSession session, String s, BitSet literal) throws Exception {
+		if (! isDeclaredBy(MultipartResolvingVar.class, "doResolve"))
+			return doResolve(session, s);
+		var s2 = splitArgs(s, literal);
+		if (s2 == null)
+			return resolve(session, s.trim());
+		for (var s3 : s2) {
+			var v = resolve(session, s3);
 			if (nn(v))
 				return v;
 		}

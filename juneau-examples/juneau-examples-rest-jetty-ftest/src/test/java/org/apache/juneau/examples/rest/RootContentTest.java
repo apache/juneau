@@ -61,7 +61,7 @@ public class RootContentTest extends ContentComboTestBase {
 			{ 	/* 4 */
 				new ComboInput("HTML-nav-popup-contentType", "/", MediaType.HTML,
 					"<div class='popup-content'>",
-					"/?plainText=true&Accept=application%2Fjson"
+					"/?plainText=true&amp;Accept=application%2Fjson"
 				)
 			},
 			{ 	/* 5 */

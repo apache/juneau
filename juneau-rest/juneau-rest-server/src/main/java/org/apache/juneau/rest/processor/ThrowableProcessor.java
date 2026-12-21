@@ -16,6 +16,8 @@
  */
 package org.apache.juneau.rest.processor;
 
+import static org.apache.juneau.commons.utils.Utils.*;
+
 import java.io.*;
 
 import org.apache.juneau.http.annotation.Response;
@@ -36,6 +38,8 @@ import org.apache.juneau.rest.util.*;
  * (those that are {@link BasicHttpException HTTP exceptions} or annotated with {@link Response @Response}),
  * for RRPC dispatch targets (where the remote proxy uses it to reconstruct the thrown exception), or when
  * {@link RestContext.Builder#renderResponseStackTraces() renderResponseStackTraces} is enabled.
+ * When {@link RestContext.Builder#renderResponseStackTraces() renderResponseStackTraces} is disabled (and for non-RRPC targets),
+ * the header carries only the exception class name; the message is available from the response body.
  * For any other exception, the exception detail is not exposed to the client and the response body is limited to the HTTP status text.
  *
  * <h5 class='section'>See Also:</h5><ul>
@@ -54,11 +58,16 @@ public class ThrowableProcessor implements ResponseProcessor {
 			return NEXT;
 
 		if (isExposable(opSession, t))
-			res.addHeader(Thrown.of(t));
+			res.addHeader(isDetailEnabled(opSession) ? Thrown.of(t) : Thrown.of(cn(t)));
 		else
 			res.setContent(RestUtils.getHttpResponseText(res.getStatus()));  // Don't serialize the exception itself.
 
 		return NEXT; // Continue processing as bean.
+	}
+
+	private static boolean isDetailEnabled(RestOpSession opSession) {
+		return opSession.getRestContext().isRenderResponseStackTraces()
+			|| opSession.getContext() instanceof RrpcRestOpContext;
 	}
 
 	private static boolean isExposable(RestOpSession opSession, Throwable t) {

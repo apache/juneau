@@ -152,7 +152,7 @@ public class XmlWriter extends SerializerWriter {
 	 * @return This object.
 	 */
 	public XmlWriter attr(Namespace ns, String name, Object value) {
-		return oAttr(ns == null ? null : ns.name, name).q().attrValue(value, false).q();
+		return oAttr(ns == null ? null : ns.name, name).q().attrValue(value, true).q();
 	}
 
 	/**
@@ -187,7 +187,7 @@ public class XmlWriter extends SerializerWriter {
 	 * @return This object.
 	 */
 	public XmlWriter attr(String ns, String name, Object value) {
-		return oAttr(ns, name).q().attrValue(value, false).q();
+		return oAttr(ns, name).q().attrValue(value, true).q();
 	}
 
 	/**
@@ -399,7 +399,8 @@ public class XmlWriter extends SerializerWriter {
 		w(' ');
 		if (enableNs && nn(ns) && ! (ns.isEmpty() || ns.equals(defaultNsPrefix)))
 			w(ns).w(':');
-		w(name).w('=');
+		XmlUtils.encodeElementName(out, name);
+		w('=');
 		return this;
 	}
 
@@ -697,10 +698,10 @@ public class XmlWriter extends SerializerWriter {
 	}
 
 	private XmlWriter attrValue(Object value, boolean needsEncoding) {
+		if (value instanceof URI || value instanceof URL)
+			value = uriResolver.resolve(value);
 		if (needsEncoding)
 			XmlUtils.encodeAttrValue(out, value, this.trimStrings);
-		else if (value instanceof URI || value instanceof URL)
-			append(uriResolver.resolve(value));
 		else
 			append(value);
 		return this;

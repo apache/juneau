@@ -760,6 +760,15 @@ public class OpenApi_Test extends TestBase {
 		assertJson(json(in), r);
 	}
 
+	@Test void f08c_tArrayTsv_stringWithTab() throws Exception {
+		var in = new String[]{"a\tb", "c"};
+		var ps = T_ARRAY_TSV;
+		var s = serialize(ps, in);
+		assertEquals("a\\\tb\tc", s);
+		String[] r = parse(ps, s, String[].class);
+		assertJson(json(in), r);
+	}
+
 	@Test void f08b_tArrayTsv_3dIntArray() throws Exception {
 		int[][][] in = {{{123}}};
 		var ps = T_ARRAY_TSV;
@@ -771,7 +780,7 @@ public class OpenApi_Test extends TestBase {
 		int[][][] in2 = {{{1,2},{3,4}},{{5,6},{7,8}}};
 		in = in2;
 		s = serialize(ps, in);
-		assertEquals("1\\,2,3\\,4\t5\\,6,7\\,8", s);
+		assertEquals("1\\\\,2,3\\\\,4\t5\\\\,6,7\\\\,8", s);
 		r = parse(ps, s, int[][][].class);
 		assertJson(json(in), r);
 	}

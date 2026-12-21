@@ -16,6 +16,35 @@
  */
 package org.apache.juneau;
 
+import static org.junit.jupiter.api.Assertions.*;
+
+import java.io.*;
+import java.nio.charset.*;
+
+import org.junit.jupiter.api.*;
+
 class BeanSession_Test extends TestBase {
-	// Test class for BeanSession
+
+	private static final BeanContext S = BeanContext.DEFAULT;
+
+	@Test void a01_suffixMultipliers() {
+		assertEquals(Integer.valueOf(2048), S.convertToType("2K", int.class));
+		assertEquals(Long.valueOf(3L * 1024 * 1024), S.convertToType("3M", long.class));
+		assertEquals(Short.valueOf((short)4096), S.convertToType("4K", short.class));
+	}
+
+	@Test void a02_suffixMultiplierOverflowIsRejected() {
+		assertThrows(InvalidDataConversionException.class, () -> S.convertToType("9999G", int.class));
+		assertThrows(InvalidDataConversionException.class, () -> S.convertToType("40K", short.class));
+	}
+
+	@Test void a03_byteArrayToStringUsesUtf8() throws Exception {
+		var in = "café €";
+		var b = in.getBytes(StandardCharsets.UTF_8);
+		assertEquals(in, S.convertToType(b, String.class));
+		var r = S.convertToType(b, Reader.class);
+		var buf = new char[100];
+		var n = r.read(buf);
+		assertEquals(in, new String(buf, 0, n));
+	}
 }

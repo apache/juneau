@@ -293,7 +293,7 @@ public class JsonWriter extends SerializerWriter {
 		boolean doConvert = false;
 		for (var i = 0; i < s.length() && ! doConvert; i++) {
 			var c = s.charAt(i);
-			doConvert |= ec.contains(c);
+			doConvert |= needsEscape(c);
 		}
 		q();
 		if (! doConvert) {
@@ -301,7 +301,7 @@ public class JsonWriter extends SerializerWriter {
 		} else {
 			for (var i = 0; i < s.length(); i++) {
 				var c = s.charAt(i);
-				if (ec.contains(c)) {
+				if (needsEscape(c)) {
 					if (c == '\n')
 						w('\\').w('n');
 					else if (c == '\t')
@@ -316,7 +316,11 @@ public class JsonWriter extends SerializerWriter {
 						w('\\').w('\\');
 					else if (c == '/' && escapeSolidus)
 						w('\\').w('/');
-					else if (c != '\r')
+					else if (c == '\r')
+						w('\\').w('r');
+					else if (c < 0x20 || c == '\u2028' || c == '\u2029')
+						w("\\u").w(String.format("%04x", (int)c));
+					else
 						w(c);
 				} else {
 					w(c);
@@ -347,5 +351,9 @@ public class JsonWriter extends SerializerWriter {
 	public JsonWriter w(String value) {
 		super.w(value);
 		return this;
+	}
+
+	private boolean needsEscape(char c) {
+		return ec.contains(c) || c < 0x20 || c == '\u2028' || c == '\u2029';
 	}
 }

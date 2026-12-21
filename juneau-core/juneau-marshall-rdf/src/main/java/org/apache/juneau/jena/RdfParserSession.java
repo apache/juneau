@@ -40,6 +40,8 @@ import com.hp.hpl.jena.rdf.model.*;
 import com.hp.hpl.jena.rdf.model.Property;
 import com.hp.hpl.jena.util.iterator.*;
 
+import org.apache.xerces.util.SecurityManager;
+
 /**
  * Session object that lives for the duration of a single use of {@link RdfParser}.
  *
@@ -206,9 +208,30 @@ public class RdfParserSession extends ReaderParserSession {
 		pValue = model.createProperty(ctx.getJuneauNs().getUri(), RDF_juneauNs_VALUE);
 		rdfReader = model.getReader(ctx.getLanguage());
 
+		// Applied before the Jena settings so that explicitly configured reader properties still take precedence.
+		if (isRdfXml(ctx.getLanguage()))
+			restrictXmlReader(rdfReader);
+
 		// Note: NTripleReader throws an exception if you try to set any properties on it.
 		if (! ctx.getLanguage().equals(LANG_NTRIPLE))
 			ctx.getJenaSettings().forEach((k, v) -> rdfReader.setProperty(k, v));
+	}
+
+	private static boolean isRdfXml(String lang) {
+		return LANG_RDF_XML.equals(lang) || LANG_RDF_XML_ABBREV.equals(lang);
+	}
+
+	/*
+	 * Configures the underlying XML parser of an RDF/XML reader so that external DTDs and external entities are not
+	 * loaded, and the number of entity expansions per document is capped by the Xerces security manager
+	 * (100,000 by default).
+	 * Internal entity declarations in a DOCTYPE are still supported.
+	 */
+	private static void restrictXmlReader(RDFReader r) {
+		r.setProperty("http://xml.org/sax/features/external-general-entities", false);
+		r.setProperty("http://xml.org/sax/features/external-parameter-entities", false);
+		r.setProperty("http://apache.org/xml/features/nonvalidating/load-external-dtd", false);
+		r.setProperty("http://apache.org/xml/properties/security-manager", new SecurityManager());
 	}
 
 	private final void addModelPrefix(Namespace ns) {

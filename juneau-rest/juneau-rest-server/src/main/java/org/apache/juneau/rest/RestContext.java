@@ -271,7 +271,7 @@ public class RestContext extends Context {
 		private ResourceSupplier resource;
 		private SerializerSet.Builder serializers;
 		private final ServletConfig inner;
-		private String allowedHeaderParams = env("RestContext.allowedHeaderParams", "Accept,Content-Type");
+		private String allowedHeaderParams = env("RestContext.allowedHeaderParams", "Accept");
 		private String allowedMethodHeaders = env("RestContext.allowedMethodHeaders", "");
 		private String allowedMethodParams = env("RestContext.allowedMethodParams", "HEAD,OPTIONS");
 		private String clientVersionHeader = env("RestContext.clientVersionHeader", "Client-Version");
@@ -342,7 +342,7 @@ public class RestContext extends Context {
 		 * 	<ul>
 		 * 		<li>System property <js>"RestContext.allowedHeaderParams"
 		 * 		<li>Environment variable <js>"RESTCONTEXT_ALLOWEDHEADERPARAMS"
-		 * 		<li><js>"Accept,Content-Type"</js>
+		 * 		<li><js>"Accept"</js>
 		 * 	</ul>
 		 * 	<br>Cannot be <jk>null</jk>.
 		 * @return This object.
@@ -2030,9 +2030,8 @@ public class RestContext extends Context {
 		 * 	<ul>
 		 * 		<li>System property <js>"RestContext.maxInput"
 		 * 		<li>Environment variable <js>"RESTCONTEXT_MAXINPUT"
-		 * 		<li><js>"100M"</js>
+		 * 		<li><js>"1000000"</js> (1,000,000 bytes)
 		 * 	</ul>
-		 * 	<br>The default is <js>"100M"</js>.
 		 * 	<br>Cannot be <jk>null</jk>.
 		 * @return This object.
 		 */

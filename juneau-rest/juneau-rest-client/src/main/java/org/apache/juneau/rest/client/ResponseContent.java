@@ -34,7 +34,9 @@ import org.apache.juneau.assertions.*;
 import org.apache.juneau.collections.*;
 import org.apache.juneau.commons.utils.*;
 import org.apache.juneau.http.entity.*;
+import org.apache.juneau.http.header.*;
 import org.apache.juneau.http.resource.*;
+import org.apache.juneau.http.response.*;
 import org.apache.juneau.httppart.*;
 import org.apache.juneau.oapi.*;
 import org.apache.juneau.objecttools.*;
@@ -233,8 +235,16 @@ public class ResponseContent implements HttpEntity {
 				type = (ClassMeta<T>)getClassMeta(BasicResource.class);
 
 			var result = type.getPublicConstructor(x -> x.hasParameterTypes(HttpResponse.class)).map(ci -> safe(() -> (T)ci.newInstance(response)));
-			if (result.isPresent())
-				return result.get();
+			if (result.isPresent()) {
+				var value = result.get();
+				// The Thrown header may carry only the class name; use the response body as the message.
+				if (value instanceof BasicHttpException bhe && hasThrownWithoutMessage()) {
+					var body = cache().asString();
+					if (nn(body) && ! body.isEmpty())
+						bhe.setMessage(body);
+				}
+				return value;
+			}
 
 			var ct = firstNonEmpty(response.getHeader("Content-Type").orElse("text/plain"));
 
@@ -1289,5 +1299,10 @@ public class ResponseContent implements HttpEntity {
 
 	private <T> ClassMeta<T> getClassMeta(Type type, Type...args) {
 		return getBeanContext().getClassMeta(type, args);
+	}
+
+	private boolean hasThrownWithoutMessage() {
+		var h = response.getHeader("Thrown").asHeader(Thrown.class);
+		return h.isPresent() && h.asParts().get().get(0).getMessage() == null;
 	}
 }

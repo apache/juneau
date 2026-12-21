@@ -399,6 +399,10 @@ public class JsonSerializerSession extends WriterSerializerSession {
 		// '\0' characters are considered null.
 		if (o == null || (sType.isChar() && ((Character)o).charValue() == 0)) {
 			out.append("null");
+		} else if (o instanceof Double d && (d.isNaN() || d.isInfinite())) {
+			out.append("null");
+		} else if (o instanceof Float f && (f.isNaN() || f.isInfinite())) {
+			out.append("null");
 		} else if (sType.isNumber() || sType.isBoolean()) {
 			out.append(o);
 		} else if (sType.isBean()) {

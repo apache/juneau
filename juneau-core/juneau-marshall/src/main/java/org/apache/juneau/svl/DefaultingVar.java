@@ -16,6 +16,8 @@
  */
 package org.apache.juneau.svl;
 
+import java.util.*;
+
 /**
  * Interface for the resolution of vars with a default value if the <c>resolve()</c> method returns <jk>null</jk>.
  *
@@ -55,6 +57,19 @@ public abstract class DefaultingVar extends SimpleVar {
 		var v = resolve(session, s1);
 		if (v == null)
 			v = s2;
+		return v;
+	}
+
+	@Override /* Overridden from Var */
+	String doResolve(VarResolverSession session, String s, BitSet literal) throws Exception {
+		if (! isDeclaredBy(DefaultingVar.class, "doResolve"))
+			return doResolve(session, s);
+		var i = indexOfSeparator(s, literal);
+		if (i == -1)
+			return resolve(session, s.trim());
+		var v = resolve(session, s.substring(0, i));
+		if (v == null)
+			v = s.substring(i + 1);
 		return v;
 	}
 }

@@ -1,0 +1,62 @@
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License.  You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# reviewed-safe is an internal scan marker used to schedule review work.
+# It is not a security guarantee.
+schema: 1
+rubric-current: 1
+rules-version: 1001
+files:
+  src/main/java/org/apache/juneau/bean/LinkString.java:
+    blob: 44574e41b177977b1a30a9af3629d572d3b90c8f
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Name and URI holder; path arguments serialized through the OpenAPI part serializer before formatting"
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/html/HtmlDocSerializer.java: 12e90fd8e2683676bc198aaf33e1c13be67c375f
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/html/HtmlDocSerializerSession.java: 9e8372d5b0e230e1f123a5c3d8796b2b51a715ae
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/html/HtmlParserSession.java: a1ce08932a279421dadf7ad57bbf7a7cc0750f88
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/html/HtmlSchemaDocSerializerSession.java: 5eb469a5de3dfd054d0bbbe9f2800d4051ca2b2e
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/html/HtmlSchemaSerializerSession.java: b58e310746d66fbb3a81804f5e7e7305d7249dae
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/html/HtmlSerializerSession.java: 71101d46eab603b49ecb98ca997b6e8b433ba6cd
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/html/HtmlStrippedDocSerializerSession.java: 57a60a880a5ff2359b7ae1fc809bbd336bbf8a21
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/html/HtmlTag.java: 3aecc9ed2b0acd996e9ea6165acb71e3e95d80f4
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/httppart/BaseHttpPartParserSession.java: ba6387fc1f4e5b4b0516d42fe3de198adeec07b4
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/httppart/HttpPartParserSession.java: 95d945acf810ed6287e7c09298f475aeef0bf566
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/httppart/SimplePartParserSession.java: c4b2cdf20421c4a30d013d853c5f19f1ff064345
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/oapi/OpenApiParserSession.java: 1de4b70b7e47c07f0f01ddc39cd4b2048e643280
+  src/main/java/org/apache/juneau/bean/ResultSetList.java:
+    blob: c3700b8ea797d244c42148f3832a3bda574e0a28
+    tier: 2
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 2
+    reviewer: opus
+    note: "Copies a JDBC ResultSet into maps; skips to pos and reads at most the caller-supplied limit rows, LOB columns reported by length only, read errors become the cell text"
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache.java: 66a6bfecec5ec3e1e4c4896cc267c242874e0047
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache2.java: 5b5dd85d9cb2267b912ea3f2ecd5f8283b0f7c6f
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache3.java: 6ff2dee54050ee3e50ecef0dce97802f26a897c3
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache4.java: a294a1428dffb728474fbca8cc335a03594bed21
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache5.java: afbe41d3f4997e9e73470366edc2946895b365d6

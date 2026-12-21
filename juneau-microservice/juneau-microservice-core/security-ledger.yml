@@ -1,0 +1,302 @@
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License.  You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# reviewed-safe is an internal scan marker used to schedule review work.
+# It is not a security guarantee.
+schema: 1
+rubric-current: 1
+rules-version: 1001
+files:
+  src/main/java/org/apache/juneau/microservice/BasicMicroserviceListener.java:
+    blob: 88684d2617e57124387ef3dfdc0144788dd9af3a
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: No-op listener hooks
+    depends-on:
+      src/main/java/org/apache/juneau/microservice/Microservice.java: 5c02bbf02d92d7e764b192a9970641f025889383
+  src/main/java/org/apache/juneau/microservice/LogConfig.java:
+    blob: 595c367824f95b3811b431cc4a032d1774c89af7
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Builder for logging settings; no data-path or trust surface"
+    depends-on: {}
+  src/main/java/org/apache/juneau/microservice/Microservice.java:
+    blob: 5c02bbf02d92d7e764b192a9970641f025889383
+    tier: 3
+    tier-source: rules
+    status: needs-review
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 3
+    reviewer: opus
+    note: ""
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/reflect/ClassInfo.java: ddc8f5e91bfa28c050e8fd2fd0e44c4b7cfc4849
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/reflect/ConstructorInfo.java: 6c9ededc5c041a070a56fea27c4611c7ef6bd4b0
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 76be28de8c51d0c22db190b312acd456e9a1a7fc
+      juneau-core/juneau-config:src/main/java/org/apache/juneau/config/Config.java: 76d3227980ef6c5d07d5dbf35c7b9ce440e334cf
+      juneau-core/juneau-config:src/main/java/org/apache/juneau/config/store/FileStore.java: a6b91f68d842349099eb7b1485342ff812ca3213
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/cp/BasicFileFinder.java: d4ab54a9830b4f7244950c701700bc588514d7f9
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/cp/BeanStore.java: d1de10eeba90a451aa988982a9eaf7717bc03980
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/cp/FileFinder.java: b3de0c8356a5be6d00617830a57783c2de6ba669
+  src/main/java/org/apache/juneau/microservice/MicroserviceListener.java:
+    blob: e95b01d3825447e33f8d1bf918a13f29efddb045
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Interface only
+    depends-on:
+      src/main/java/org/apache/juneau/microservice/Microservice.java: 5c02bbf02d92d7e764b192a9970641f025889383
+  src/main/java/org/apache/juneau/microservice/console/ConfigCommand.java:
+    blob: e1451511d45b8ed5a17c76d550d280d118554f25
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: console command reading and writing config keys for the local operator
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/cp/BasicFileFinder.java: d4ab54a9830b4f7244950c701700bc588514d7f9
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/cp/BeanStore.java: d1de10eeba90a451aa988982a9eaf7717bc03980
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/cp/FileFinder.java: b3de0c8356a5be6d00617830a57783c2de6ba669
+      src/main/java/org/apache/juneau/microservice/Microservice.java: 5c02bbf02d92d7e764b192a9970641f025889383
+  src/main/java/org/apache/juneau/microservice/console/ConsoleCommand.java:
+    blob: ce2b4808bfbb54920dcacd9cbe5f37bdd5ca0904
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Abstract base for operator console commands
+    depends-on: {}
+  src/main/java/org/apache/juneau/microservice/console/ExitCommand.java:
+    blob: 2723643448315d921f4c144bb473ec6fb20f2b68
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: console command stopping the microservice
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/cp/BasicFileFinder.java: d4ab54a9830b4f7244950c701700bc588514d7f9
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/cp/BeanStore.java: d1de10eeba90a451aa988982a9eaf7717bc03980
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/cp/FileFinder.java: b3de0c8356a5be6d00617830a57783c2de6ba669
+      src/main/java/org/apache/juneau/microservice/Microservice.java: 5c02bbf02d92d7e764b192a9970641f025889383
+  src/main/java/org/apache/juneau/microservice/console/HelpCommand.java:
+    blob: ab187bcc3fa57d7e160b2504a3cfd25339d7cb81
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "variable, swap, URL-encoding, XML, RDF, logging or client helper working on supplied values with encoding applied"
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/cp/BasicFileFinder.java: d4ab54a9830b4f7244950c701700bc588514d7f9
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/cp/BeanStore.java: d1de10eeba90a451aa988982a9eaf7717bc03980
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/cp/FileFinder.java: b3de0c8356a5be6d00617830a57783c2de6ba669
+      src/main/java/org/apache/juneau/microservice/Microservice.java: 5c02bbf02d92d7e764b192a9970641f025889383
+  src/main/java/org/apache/juneau/microservice/console/RestartCommand.java:
+    blob: e1e88e2d9ad22e50c2fd85cea98f5d5f0f89fdd7
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Operator console only; restarts own microservice"
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/cp/BasicFileFinder.java: d4ab54a9830b4f7244950c701700bc588514d7f9
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/cp/BeanStore.java: d1de10eeba90a451aa988982a9eaf7717bc03980
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/cp/FileFinder.java: b3de0c8356a5be6d00617830a57783c2de6ba669
+      src/main/java/org/apache/juneau/microservice/Microservice.java: 5c02bbf02d92d7e764b192a9970641f025889383
+  src/main/java/org/apache/juneau/microservice/resources/ConfigResource.java:
+    blob: 8bfe2dc82225595552a287c7759808b13f93ef64
+    tier: 0
+    tier-source: rules
+    status: needs-review
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: ""
+    depends-on:
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/annotation/RestAnnotation.java: 8f188cf2d055c1e32b366e5616eb183c185d5209
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/annotation/RestDeleteAnnotation.java: 7071f8100609df0c9907e9550e1b8851c4f2a907
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/annotation/RestGetAnnotation.java: 81001d2bc7fe3fc9c0bac6b2d131cebd17a51c9a
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/annotation/RestOpAnnotation.java: a475ab8cc228db376bff0c330a6fb3cf7179d56d
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/annotation/RestOptionsAnnotation.java: 65850c8a7d5b478a34846dd348571713dd7ceee7
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/annotation/RestPatchAnnotation.java: 1db57114498c52704432d788e5ca005c3ff679ab
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/annotation/RestPostAnnotation.java: 217f94f50f688fadfb99b53960ff6519dfcae0c6
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/annotation/RestPutAnnotation.java: c7a0fcd7feb3ea12efbbe6987f7e6b7e79e29cab
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/servlet/BasicRestServlet.java: c4d0323cf379af4ec1754a2f78829e1f3c2eb474
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/servlet/RestServlet.java: 758aa791bfb5f7b65f611197fe6dcafe1c17e0c2
+  src/main/java/org/apache/juneau/microservice/resources/DirectoryResource.java:
+    blob: 66e1da257d7803db96fcde757f31f7eaedffc638
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: directory resource resolving request paths under a root with escape checks and view upload delete disabled by default
+    depends-on:
+      juneau-bean/juneau-bean-common:src/main/java/org/apache/juneau/bean/ResultSetList.java: c3700b8ea797d244c42148f3832a3bda574e0a28
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 76be28de8c51d0c22db190b312acd456e9a1a7fc
+      juneau-core/juneau-config:src/main/java/org/apache/juneau/config/Config.java: 76d3227980ef6c5d07d5dbf35c7b9ce440e334cf
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/RestContext.java: c045d78b8153d307b9795f86181b25ee2e182341
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/RestOpContext.java: 10d14174436837609269d0c67b97b692b8dbde08
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/RestRequest.java: 1b4eb426f09b692bd2b5fc8cfc3f00a27aca82f8
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/annotation/RestAnnotation.java: 8f188cf2d055c1e32b366e5616eb183c185d5209
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/annotation/RestDeleteAnnotation.java: 7071f8100609df0c9907e9550e1b8851c4f2a907
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/annotation/RestGetAnnotation.java: 81001d2bc7fe3fc9c0bac6b2d131cebd17a51c9a
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/annotation/RestOpAnnotation.java: a475ab8cc228db376bff0c330a6fb3cf7179d56d
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/annotation/RestOptionsAnnotation.java: 65850c8a7d5b478a34846dd348571713dd7ceee7
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/annotation/RestPatchAnnotation.java: 1db57114498c52704432d788e5ca005c3ff679ab
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/annotation/RestPostAnnotation.java: 217f94f50f688fadfb99b53960ff6519dfcae0c6
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/annotation/RestPutAnnotation.java: c7a0fcd7feb3ea12efbbe6987f7e6b7e79e29cab
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/servlet/BasicRestServlet.java: c4d0323cf379af4ec1754a2f78829e1f3c2eb474
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/servlet/RestServlet.java: 758aa791bfb5f7b65f611197fe6dcafe1c17e0c2
+  src/main/java/org/apache/juneau/microservice/resources/LogEntryFormatter.java:
+    blob: 510e39223fd61027245fef12b816a6d0aee1c931
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "variable, swap, URL-encoding, XML, RDF, logging or client helper working on supplied values with encoding applied"
+    depends-on: {}
+  src/main/java/org/apache/juneau/microservice/resources/LogParser.java:
+    blob: 9855010dbeab4e4117318d8edcc654f287972892
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: log file parser that filters entries and escapes angle brackets for html
+    depends-on: {}
+  src/main/java/org/apache/juneau/microservice/resources/LogsResource.java:
+    blob: a624b41f9cd6b36d885ac4f43f699a94861b509e
+    tier: 1
+    tier-source: rules
+    status: needs-review
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: ""
+    depends-on:
+      juneau-bean/juneau-bean-common:src/main/java/org/apache/juneau/bean/ResultSetList.java: c3700b8ea797d244c42148f3832a3bda574e0a28
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/ClassUtils.java: bb6c2f4a6ae9945a6e880ca7b4b9ed7bb7389d07
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 76be28de8c51d0c22db190b312acd456e9a1a7fc
+      juneau-core/juneau-config:src/main/java/org/apache/juneau/config/Config.java: 76d3227980ef6c5d07d5dbf35c7b9ce440e334cf
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/RestContext.java: c045d78b8153d307b9795f86181b25ee2e182341
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/RestOpContext.java: 10d14174436837609269d0c67b97b692b8dbde08
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/RestRequest.java: 1b4eb426f09b692bd2b5fc8cfc3f00a27aca82f8
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/annotation/RestAnnotation.java: 8f188cf2d055c1e32b366e5616eb183c185d5209
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/annotation/RestDeleteAnnotation.java: 7071f8100609df0c9907e9550e1b8851c4f2a907
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/annotation/RestGetAnnotation.java: 81001d2bc7fe3fc9c0bac6b2d131cebd17a51c9a
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/annotation/RestOpAnnotation.java: a475ab8cc228db376bff0c330a6fb3cf7179d56d
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/annotation/RestOptionsAnnotation.java: 65850c8a7d5b478a34846dd348571713dd7ceee7
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/annotation/RestPatchAnnotation.java: 1db57114498c52704432d788e5ca005c3ff679ab
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/annotation/RestPostAnnotation.java: 217f94f50f688fadfb99b53960ff6519dfcae0c6
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/annotation/RestPutAnnotation.java: c7a0fcd7feb3ea12efbbe6987f7e6b7e79e29cab
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/servlet/BasicRestServlet.java: c4d0323cf379af4ec1754a2f78829e1f3c2eb474
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/servlet/RestServlet.java: 758aa791bfb5f7b65f611197fe6dcafe1c17e0c2
+  src/main/java/org/apache/juneau/microservice/resources/SampleRootResource.java:
+    blob: 2eb0a98b7eb28c46c71deaa07a3a2bc9c0dae7f0
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: Empty sample group with child registration
+    depends-on:
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/annotation/RestAnnotation.java: 8f188cf2d055c1e32b366e5616eb183c185d5209
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/annotation/RestDeleteAnnotation.java: 7071f8100609df0c9907e9550e1b8851c4f2a907
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/annotation/RestGetAnnotation.java: 81001d2bc7fe3fc9c0bac6b2d131cebd17a51c9a
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/annotation/RestOpAnnotation.java: a475ab8cc228db376bff0c330a6fb3cf7179d56d
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/annotation/RestOptionsAnnotation.java: 65850c8a7d5b478a34846dd348571713dd7ceee7
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/annotation/RestPatchAnnotation.java: 1db57114498c52704432d788e5ca005c3ff679ab
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/annotation/RestPostAnnotation.java: 217f94f50f688fadfb99b53960ff6519dfcae0c6
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/annotation/RestPutAnnotation.java: c7a0fcd7feb3ea12efbbe6987f7e6b7e79e29cab
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/servlet/BasicRestServlet.java: c4d0323cf379af4ec1754a2f78829e1f3c2eb474
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/servlet/RestServlet.java: 758aa791bfb5f7b65f611197fe6dcafe1c17e0c2
+  src/main/java/org/apache/juneau/microservice/resources/ShutdownResource.java:
+    blob: 57ffc2f96d1ba3f1cc82137ac13cff99c4f7f076
+    tier: 1
+    tier-source: rules
+    status: needs-review
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: ""
+    depends-on:
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/annotation/RestAnnotation.java: 8f188cf2d055c1e32b366e5616eb183c185d5209
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/annotation/RestDeleteAnnotation.java: 7071f8100609df0c9907e9550e1b8851c4f2a907
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/annotation/RestGetAnnotation.java: 81001d2bc7fe3fc9c0bac6b2d131cebd17a51c9a
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/annotation/RestOpAnnotation.java: a475ab8cc228db376bff0c330a6fb3cf7179d56d
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/annotation/RestOptionsAnnotation.java: 65850c8a7d5b478a34846dd348571713dd7ceee7
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/annotation/RestPatchAnnotation.java: 1db57114498c52704432d788e5ca005c3ff679ab
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/annotation/RestPostAnnotation.java: 217f94f50f688fadfb99b53960ff6519dfcae0c6
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/annotation/RestPutAnnotation.java: c7a0fcd7feb3ea12efbbe6987f7e6b7e79e29cab
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/servlet/BasicRestServlet.java: c4d0323cf379af4ec1754a2f78829e1f3c2eb474
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/servlet/RestServlet.java: 758aa791bfb5f7b65f611197fe6dcafe1c17e0c2

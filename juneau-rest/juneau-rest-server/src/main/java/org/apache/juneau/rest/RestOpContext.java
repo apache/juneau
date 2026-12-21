@@ -992,9 +992,8 @@ public class RestOpContext extends Context implements Comparable<RestOpContext> 
 		 * 	<ul>
 		 * 		<li>System property <js>"RestContext.maxInput"
 		 * 		<li>Environment variable <js>"RESTCONTEXT_MAXINPUT"
-		 * 		<li><js>"100M"</js>
+		 * 		<li>The value defined on the {@link RestContext} (<js>"1000000"</js> bytes by default)
 		 * 	</ul>
-		 * 	<br>The default is <js>"100M"</js>.
 		 * 	<br>Cannot be <jk>null</jk>.
 		 * @return This object.
 		 */

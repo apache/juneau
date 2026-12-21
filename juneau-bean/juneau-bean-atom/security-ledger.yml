@@ -1,0 +1,231 @@
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License.  You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# reviewed-safe is an internal scan marker used to schedule review work.
+# It is not a security guarantee.
+schema: 1
+rubric-current: 1
+rules-version: 1001
+files:
+  src/main/java/org/apache/juneau/bean/atom/AtomBuilder.java:
+    blob: d29ae808445a28e445a2c35f6a54d0fbab32f455
+    tier: 0
+    tier-source: rules
+    status: needs-review
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: ""
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMap.java: 157e1918d2900a64c99acb0316302e4affc8dca5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMeta.java: 0d4481245bcb774da3e209b1bd01d1aa10971ff5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanRegistry.java: df74e20152a907b433a3405d1edce65323f2bdb1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/ClassMeta.java: 6dbba56d0d2dfdc6567578d409509b642aa55a14
+  src/main/java/org/apache/juneau/bean/atom/Category.java:
+    blob: f00819c0259f345ddd4ac8777740cd714cddb596
+    tier: 0
+    tier-source: rules
+    status: needs-review
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: ""
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/xml/annotation/XmlConfig.java: 2cf34f801f7c1da2cd8a7c990d7681e1aac9f0c1
+  src/main/java/org/apache/juneau/bean/atom/Common.java:
+    blob: f743f1d6f46bcd2752892d60af637c8e5d1a9303
+    tier: 0
+    tier-source: rules
+    status: needs-review
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: ""
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/xml/XmlEventAllocator.java: c010dc9537af080e778d446ade16b5a031589967
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/xml/XmlParser.java: ccfa35ad4bc4bbd94276acb7e6b506a3ce69c8a0
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/xml/XmlParserSession.java: 2f08413a4c0f27e51015f73ee0644753fa75eb68
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/xml/XmlReader.java: ce1faf25c2a8a378e34ae7a2ba8c8b32211c40c0
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/xml/XmlReporter.java: ea1019acb5e0b8efac6e7aa6588e7d8fe1712e07
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/xml/XmlResolver.java: feedef4ebdc972e59ccd0d4b86732d2a7d295a9e
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/xml/XmlUtils.java: 1b280d8c614b34c3750a05d56448367b5e52609c
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/xml/annotation/XmlConfig.java: 2cf34f801f7c1da2cd8a7c990d7681e1aac9f0c1
+  src/main/java/org/apache/juneau/bean/atom/CommonEntry.java:
+    blob: 7fcbc852c48b7b3fdb5abc6247b37da6bd481e37
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Plain data bean with fluent setters; date text parsed through a checked parser"
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/xml/annotation/XmlConfig.java: 2cf34f801f7c1da2cd8a7c990d7681e1aac9f0c1
+  src/main/java/org/apache/juneau/bean/atom/Content.java:
+    blob: f7c464dcbec191eeea9b884bbcbe4e2b2963d8a5
+    tier: 0
+    tier-source: rules
+    status: needs-review
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: ""
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/xml/annotation/XmlConfig.java: 2cf34f801f7c1da2cd8a7c990d7681e1aac9f0c1
+  src/main/java/org/apache/juneau/bean/atom/Entry.java:
+    blob: da486957cf1cdcd80fd862fefd011d9beb1c1e54
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: fluent bean with plain accessors and string-to-date setter
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/atom/Feed.java:
+    blob: e995f37c597d5a41a14f7a78127c7b8dd53a3c65
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Atom feed bean; holds element beans and string fields as plain setters and getters"
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/xml/annotation/XmlConfig.java: 2cf34f801f7c1da2cd8a7c990d7681e1aac9f0c1
+  src/main/java/org/apache/juneau/bean/atom/Generator.java:
+    blob: 1609c7ed4a4bb0cafa46493f6a2a43d40675b819
+    tier: 0
+    tier-source: rules
+    status: needs-review
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: ""
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/xml/annotation/XmlConfig.java: 2cf34f801f7c1da2cd8a7c990d7681e1aac9f0c1
+  src/main/java/org/apache/juneau/bean/atom/Icon.java:
+    blob: 2e59b980c9240dda073dd2d729d8104a8d8f9fc3
+    tier: 0
+    tier-source: rules
+    status: needs-review
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: ""
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMap.java: 157e1918d2900a64c99acb0316302e4affc8dca5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMeta.java: 0d4481245bcb774da3e209b1bd01d1aa10971ff5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanRegistry.java: df74e20152a907b433a3405d1edce65323f2bdb1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/ClassMeta.java: 6dbba56d0d2dfdc6567578d409509b642aa55a14
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/xml/annotation/XmlConfig.java: 2cf34f801f7c1da2cd8a7c990d7681e1aac9f0c1
+  src/main/java/org/apache/juneau/bean/atom/Id.java:
+    blob: d14259827ec3dec00d6dbf1b834594c442be7e57
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Atom id bean; holds a plain text value that the serializer writes as element text"
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/xml/annotation/XmlConfig.java: 2cf34f801f7c1da2cd8a7c990d7681e1aac9f0c1
+  src/main/java/org/apache/juneau/bean/atom/Link.java:
+    blob: 413b351b72a5cacd861a5e78c17af6bf43094b86
+    tier: 0
+    tier-source: rules
+    status: needs-review
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: ""
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/xml/annotation/XmlConfig.java: 2cf34f801f7c1da2cd8a7c990d7681e1aac9f0c1
+  src/main/java/org/apache/juneau/bean/atom/Logo.java:
+    blob: 80b941733b90aa17698a473b9f8477d1c160134a
+    tier: 0
+    tier-source: rules
+    status: needs-review
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: ""
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMap.java: 157e1918d2900a64c99acb0316302e4affc8dca5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMeta.java: 0d4481245bcb774da3e209b1bd01d1aa10971ff5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanRegistry.java: df74e20152a907b433a3405d1edce65323f2bdb1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/ClassMeta.java: 6dbba56d0d2dfdc6567578d409509b642aa55a14
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/xml/annotation/XmlConfig.java: 2cf34f801f7c1da2cd8a7c990d7681e1aac9f0c1
+  src/main/java/org/apache/juneau/bean/atom/Person.java:
+    blob: 808f5d47cc46e5287a7ebb3bc8a185af4699c06b
+    tier: 0
+    tier-source: rules
+    status: needs-review
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: ""
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/atom/Source.java:
+    blob: 487a3f562ce0d8e0ae3aab1d4df5bd2f8fd83967
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Atom source bean; composes feed-level element beans and plain setters"
+    depends-on: {}
+  src/main/java/org/apache/juneau/bean/atom/Text.java:
+    blob: e6d28218586034df5425ce2112cb955565f5fe05
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Atom text construct bean; type and text strings stored and returned as given"
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/xml/annotation/XmlConfig.java: 2cf34f801f7c1da2cd8a7c990d7681e1aac9f0c1

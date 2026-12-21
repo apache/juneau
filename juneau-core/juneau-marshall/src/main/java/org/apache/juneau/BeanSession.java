@@ -251,6 +251,22 @@ public class BeanSession extends ContextSession {
 		return 1;
 	}
 
+	/*
+	 * Applies a K/M/G multiplier to a numeric string for an Integer/Short/Long target (primitive or wrapper).
+	 * Throws ArithmeticException if the result does not fit in the target type.
+	 */
+	private static Object applyMultiplier(String s, int multiplier, Class<?> tc) {
+		var l = Math.multiplyExact(Long.parseLong(s), (long)multiplier);
+		if (tc == Integer.TYPE || tc == Integer.class)
+			return Integer.valueOf(Math.toIntExact(l));
+		if (tc == Short.TYPE || tc == Short.class) {
+			if (l < Short.MIN_VALUE || l > Short.MAX_VALUE)
+				throw new ArithmeticException("short overflow");
+			return Short.valueOf((short)l);
+		}
+		return Long.valueOf(l);
+	}
+
 	private static boolean hasMutater(ClassMeta<?> from, ClassMeta<?> to) {
 		return to.hasMutaterFrom(from) || from.hasMutaterTo(to);
 	}
@@ -1228,13 +1244,7 @@ public class BeanSession extends ContextSession {
 						var multiplier = (tc == Integer.TYPE || tc == Short.TYPE || tc == Long.TYPE) ? getMultiplier(s) : 1;
 						if (multiplier != 1) {
 							s = s.substring(0, s.length() - 1).trim();
-							Long l = Long.valueOf(s) * multiplier;
-							if (tc == Integer.TYPE)
-								return (T)Integer.valueOf(l.intValue());
-							if (tc == Short.TYPE)
-								return (T)Short.valueOf(l.shortValue());
-							if (tc == Long.TYPE)
-								return (T)l;
+							return (T)applyMultiplier(s, multiplier, tc);
 						} else {
 							if (tc == Integer.TYPE)
 								return (T)Integer.valueOf(s);
@@ -1311,13 +1321,7 @@ public class BeanSession extends ContextSession {
 					var multiplier = (tc == Integer.class || tc == Short.class || tc == Long.class) ? getMultiplier(s) : 1;
 					if (multiplier != 1) {
 						s = s.substring(0, s.length() - 1).trim();
-						Long l = Long.valueOf(s) * multiplier;
-						if (tc == Integer.TYPE)
-							return (T)Integer.valueOf(l.intValue());
-						if (tc == Short.TYPE)
-							return (T)Short.valueOf(l.shortValue());
-						if (tc == Long.TYPE)
-							return (T)Long.valueOf(l.longValue());
+						return (T)applyMultiplier(s, multiplier, tc);
 					} else {
 						if (tc == Integer.class)
 							return (T)Integer.valueOf(s);
@@ -1450,7 +1454,7 @@ public class BeanSession extends ContextSession {
 
 			if (to.isString()) {
 				if (from.isByteArray()) {
-					return (T)new String((byte[])value);
+					return (T)new String((byte[])value, UTF8);
 				} else if (from.isMapOrBean() || from.isCollectionOrArrayOrOptional()) {
 					var ws = ctx.getBeanToStringSerializer();
 					if (nn(ws))
@@ -1511,14 +1515,14 @@ public class BeanSession extends ContextSession {
 					var b = (byte[])value;
 					return (T)new ByteArrayInputStream(b, 0, b.length);
 				}
-				var b = value.toString().getBytes();
+				var b = value.toString().getBytes(UTF8);
 				return (T)new ByteArrayInputStream(b, 0, b.length);
 			}
 
 			if (to.isReader()) {
 				if (from.isByteArray()) {
 					var b = (byte[])value;
-					return (T)new StringReader(new String(b));
+					return (T)new StringReader(new String(b, UTF8));
 				}
 				return (T)new StringReader(value.toString());
 			}

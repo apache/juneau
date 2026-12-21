@@ -1,0 +1,340 @@
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License.  You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# reviewed-safe is an internal scan marker used to schedule review work.
+# It is not a security guarantee.
+schema: 1
+rubric-current: 1
+rules-version: 1001
+files:
+  src/main/java/org/apache/juneau/bean/swagger/Contact.java:
+    blob: d102f0e2cef9902112e1809044a4e476ad95a683
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: spec bean with plain fields and keyed get/set switch
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache.java: 66a6bfecec5ec3e1e4c4896cc267c242874e0047
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache2.java: 5b5dd85d9cb2267b912ea3f2ecd5f8283b0f7c6f
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache3.java: 6ff2dee54050ee3e50ecef0dce97802f26a897c3
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache4.java: a294a1428dffb728474fbca8cc335a03594bed21
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache5.java: afbe41d3f4997e9e73470366edc2946895b365d6
+  src/main/java/org/apache/juneau/bean/swagger/ExternalDocumentation.java:
+    blob: e4ca1a75a2c33f6f018707cb4ac04fb21a07634d
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: spec bean with plain fields and keyed get/set switch
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache.java: 66a6bfecec5ec3e1e4c4896cc267c242874e0047
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache2.java: 5b5dd85d9cb2267b912ea3f2ecd5f8283b0f7c6f
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache3.java: 6ff2dee54050ee3e50ecef0dce97802f26a897c3
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache4.java: a294a1428dffb728474fbca8cc335a03594bed21
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache5.java: afbe41d3f4997e9e73470366edc2946895b365d6
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMap.java: 157e1918d2900a64c99acb0316302e4affc8dca5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMeta.java: 0d4481245bcb774da3e209b1bd01d1aa10971ff5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanRegistry.java: df74e20152a907b433a3405d1edce65323f2bdb1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/ClassMeta.java: 6dbba56d0d2dfdc6567578d409509b642aa55a14
+  src/main/java/org/apache/juneau/bean/swagger/HeaderInfo.java:
+    blob: c8d3a5acd2e410548f18d724e3be8816b5dfa46f
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Plain data bean; reference resolution tracks a stack bounded by a maximum depth"
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache.java: 66a6bfecec5ec3e1e4c4896cc267c242874e0047
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache2.java: 5b5dd85d9cb2267b912ea3f2ecd5f8283b0f7c6f
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache3.java: 6ff2dee54050ee3e50ecef0dce97802f26a897c3
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache4.java: a294a1428dffb728474fbca8cc335a03594bed21
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache5.java: afbe41d3f4997e9e73470366edc2946895b365d6
+  src/main/java/org/apache/juneau/bean/swagger/Info.java:
+    blob: 2a54dc52b8bf0ef65ee063285e72b7240f27eee4
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Swagger v2 model bean with plain getters, setters and sorted operation map"
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache.java: 66a6bfecec5ec3e1e4c4896cc267c242874e0047
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache2.java: 5b5dd85d9cb2267b912ea3f2ecd5f8283b0f7c6f
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache3.java: 6ff2dee54050ee3e50ecef0dce97802f26a897c3
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache4.java: a294a1428dffb728474fbca8cc335a03594bed21
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache5.java: afbe41d3f4997e9e73470366edc2946895b365d6
+  src/main/java/org/apache/juneau/bean/swagger/Items.java:
+    blob: 9c7657d0a580c602dcb6100d3ed9312bac31a058
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Swagger v2 model bean with plain getters, setters and sorted operation map"
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache.java: 66a6bfecec5ec3e1e4c4896cc267c242874e0047
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache2.java: 5b5dd85d9cb2267b912ea3f2ecd5f8283b0f7c6f
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache3.java: 6ff2dee54050ee3e50ecef0dce97802f26a897c3
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache4.java: a294a1428dffb728474fbca8cc335a03594bed21
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache5.java: afbe41d3f4997e9e73470366edc2946895b365d6
+  src/main/java/org/apache/juneau/bean/swagger/License.java:
+    blob: a8d3fbb324ac0c22fa6583b459e27b31f014166c
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Swagger v2 model bean with plain getters, setters and sorted operation map"
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache.java: 66a6bfecec5ec3e1e4c4896cc267c242874e0047
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache2.java: 5b5dd85d9cb2267b912ea3f2ecd5f8283b0f7c6f
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache3.java: 6ff2dee54050ee3e50ecef0dce97802f26a897c3
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache4.java: a294a1428dffb728474fbca8cc335a03594bed21
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache5.java: afbe41d3f4997e9e73470366edc2946895b365d6
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMap.java: 157e1918d2900a64c99acb0316302e4affc8dca5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMeta.java: 0d4481245bcb774da3e209b1bd01d1aa10971ff5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanRegistry.java: df74e20152a907b433a3405d1edce65323f2bdb1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/ClassMeta.java: 6dbba56d0d2dfdc6567578d409509b642aa55a14
+  src/main/java/org/apache/juneau/bean/swagger/Operation.java:
+    blob: 0e6f772871687d9fcc37c87f42ae0aeaa8e66fb1
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: swagger operation bean with collections and keyed get/set switch
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache.java: 66a6bfecec5ec3e1e4c4896cc267c242874e0047
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache2.java: 5b5dd85d9cb2267b912ea3f2ecd5f8283b0f7c6f
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache3.java: 6ff2dee54050ee3e50ecef0dce97802f26a897c3
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache4.java: a294a1428dffb728474fbca8cc335a03594bed21
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache5.java: afbe41d3f4997e9e73470366edc2946895b365d6
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMap.java: 157e1918d2900a64c99acb0316302e4affc8dca5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMeta.java: 0d4481245bcb774da3e209b1bd01d1aa10971ff5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanRegistry.java: df74e20152a907b433a3405d1edce65323f2bdb1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/ClassMeta.java: 6dbba56d0d2dfdc6567578d409509b642aa55a14
+  src/main/java/org/apache/juneau/bean/swagger/OperationMap.java:
+    blob: e30f6bdd4f006d942136025197ca8fb1b787f432
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Swagger v2 model bean with plain getters, setters and sorted operation map"
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/ClassUtils.java: bb6c2f4a6ae9945a6e880ca7b4b9ed7bb7389d07
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 76be28de8c51d0c22db190b312acd456e9a1a7fc
+  src/main/java/org/apache/juneau/bean/swagger/ParameterInfo.java:
+    blob: 1b693bb0ea20a07383290fbffb2bca1a04c9e4df
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: swagger parameter bean with allowed-value lists checked in strict mode
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache.java: 66a6bfecec5ec3e1e4c4896cc267c242874e0047
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache2.java: 5b5dd85d9cb2267b912ea3f2ecd5f8283b0f7c6f
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache3.java: 6ff2dee54050ee3e50ecef0dce97802f26a897c3
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache4.java: a294a1428dffb728474fbca8cc335a03594bed21
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache5.java: afbe41d3f4997e9e73470366edc2946895b365d6
+  src/main/java/org/apache/juneau/bean/swagger/ResponseInfo.java:
+    blob: 0d9adf04f9baa7380ae6a6b6be466c643ec93ad1
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Plain data bean; header and schema reference resolution through a depth-bounded stack"
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache.java: 66a6bfecec5ec3e1e4c4896cc267c242874e0047
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache2.java: 5b5dd85d9cb2267b912ea3f2ecd5f8283b0f7c6f
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache3.java: 6ff2dee54050ee3e50ecef0dce97802f26a897c3
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache4.java: a294a1428dffb728474fbca8cc335a03594bed21
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache5.java: afbe41d3f4997e9e73470366edc2946895b365d6
+  src/main/java/org/apache/juneau/bean/swagger/SchemaInfo.java:
+    blob: af8793af44512ca004afb82aa52a55cc0e266374
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Plain data bean; reference resolution through a depth-bounded stack"
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache.java: 66a6bfecec5ec3e1e4c4896cc267c242874e0047
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache2.java: 5b5dd85d9cb2267b912ea3f2ecd5f8283b0f7c6f
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache3.java: 6ff2dee54050ee3e50ecef0dce97802f26a897c3
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache4.java: a294a1428dffb728474fbca8cc335a03594bed21
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache5.java: afbe41d3f4997e9e73470366edc2946895b365d6
+  src/main/java/org/apache/juneau/bean/swagger/SecurityScheme.java:
+    blob: d98f3c533dc0b6c3e3b8c6f176555fb74d40a890
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Plain data bean; type checked against a fixed set in strict mode"
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache.java: 66a6bfecec5ec3e1e4c4896cc267c242874e0047
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache2.java: 5b5dd85d9cb2267b912ea3f2ecd5f8283b0f7c6f
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache3.java: 6ff2dee54050ee3e50ecef0dce97802f26a897c3
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache4.java: a294a1428dffb728474fbca8cc335a03594bed21
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache5.java: afbe41d3f4997e9e73470366edc2946895b365d6
+  src/main/java/org/apache/juneau/bean/swagger/Swagger.java:
+    blob: 9778f45f84425dcc18df1b1a1697357f87d4d64e
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "swagger root bean with collections; reference lookup only accepts local fragment references"
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache.java: 66a6bfecec5ec3e1e4c4896cc267c242874e0047
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache2.java: 5b5dd85d9cb2267b912ea3f2ecd5f8283b0f7c6f
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache3.java: 6ff2dee54050ee3e50ecef0dce97802f26a897c3
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache4.java: a294a1428dffb728474fbca8cc335a03594bed21
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache5.java: afbe41d3f4997e9e73470366edc2946895b365d6
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMap.java: 157e1918d2900a64c99acb0316302e4affc8dca5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMeta.java: 0d4481245bcb774da3e209b1bd01d1aa10971ff5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanRegistry.java: df74e20152a907b433a3405d1edce65323f2bdb1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/ClassMeta.java: 6dbba56d0d2dfdc6567578d409509b642aa55a14
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/json/JsonParserSession.java: 3e3178e08ae60897a85d6ace359de752805768c0
+  src/main/java/org/apache/juneau/bean/swagger/SwaggerBuilder.java:
+    blob: 19cd2078edda34b2d0d91bbde89697ec702b660c
+    tier: 0
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 0
+    reviewer: haiku
+    note: "Static factories forward to element beans; URI handling deferred to those beans"
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMap.java: 157e1918d2900a64c99acb0316302e4affc8dca5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMeta.java: 0d4481245bcb774da3e209b1bd01d1aa10971ff5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanRegistry.java: df74e20152a907b433a3405d1edce65323f2bdb1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/ClassMeta.java: 6dbba56d0d2dfdc6567578d409509b642aa55a14
+  src/main/java/org/apache/juneau/bean/swagger/SwaggerElement.java:
+    blob: 6cd380219b608ad73d59c4e1c23d5832439477ba
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: base class holding a strict flag and an extras map
+    depends-on:
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/json/JsonParserSession.java: 3e3178e08ae60897a85d6ace359de752805768c0
+  src/main/java/org/apache/juneau/bean/swagger/Tag.java:
+    blob: 475e70f6807b7908e25fce836078bc14d8a27f3e
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Plain data bean with name, description and external docs"
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache.java: 66a6bfecec5ec3e1e4c4896cc267c242874e0047
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache2.java: 5b5dd85d9cb2267b912ea3f2ecd5f8283b0f7c6f
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache3.java: 6ff2dee54050ee3e50ecef0dce97802f26a897c3
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache4.java: a294a1428dffb728474fbca8cc335a03594bed21
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache5.java: afbe41d3f4997e9e73470366edc2946895b365d6
+  src/main/java/org/apache/juneau/bean/swagger/Xml.java:
+    blob: d2519df5c60f24f469670e08369e7f0d56cd5ad7
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "Swagger v2 model bean with plain getters, setters and sorted operation map"
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache.java: 66a6bfecec5ec3e1e4c4896cc267c242874e0047
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache2.java: 5b5dd85d9cb2267b912ea3f2ecd5f8283b0f7c6f
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache3.java: 6ff2dee54050ee3e50ecef0dce97802f26a897c3
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache4.java: a294a1428dffb728474fbca8cc335a03594bed21
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/collections/Cache5.java: afbe41d3f4997e9e73470366edc2946895b365d6
+  src/main/java/org/apache/juneau/bean/swagger/ui/SwaggerUI.java:
+    blob: 03c18c7a47d9a082581839d3cac48533a4730b56
+    tier: 2
+    tier-source: rules
+    status: needs-review
+    rubric: 1
+    rules: 1001
+    reviewed: "2026-12-20"
+    reviewed-tier: 2
+    reviewer: opus
+    note: ""
+    depends-on:
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/ClassUtils.java: bb6c2f4a6ae9945a6e880ca7b4b9ed7bb7389d07
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 76be28de8c51d0c22db190b312acd456e9a1a7fc
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMap.java: 157e1918d2900a64c99acb0316302e4affc8dca5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanMeta.java: 0d4481245bcb774da3e209b1bd01d1aa10971ff5
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/BeanRegistry.java: df74e20152a907b433a3405d1edce65323f2bdb1
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/ClassMeta.java: 6dbba56d0d2dfdc6567578d409509b642aa55a14
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/cp/BasicFileFinder.java: d4ab54a9830b4f7244950c701700bc588514d7f9
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/cp/BeanStore.java: d1de10eeba90a451aa988982a9eaf7717bc03980
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/cp/FileFinder.java: b3de0c8356a5be6d00617830a57783c2de6ba669

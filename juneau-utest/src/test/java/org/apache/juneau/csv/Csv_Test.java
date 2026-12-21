@@ -268,4 +268,13 @@ class Csv_Test extends TestBase {
 	public enum Status {
 		PENDING, IN_PROGRESS, COMPLETED
 	}
+
+	@Test void c01_quotesAreDoubledPerRfc4180() throws Exception {
+		var l = new LinkedList<>();
+		l.add(new A("say \"hi\"", 1));
+		l.add(new A("a\nb", 2));
+		l.add(new A("x\"y,z", 3));
+		var r = CsvSerializer.DEFAULT.serialize(l);
+		assertEquals("b,c\n\"say \"\"hi\"\"\",1\n\"a\nb\",2\n\"x\"\"y,z\",3\n", r);
+	}
 }

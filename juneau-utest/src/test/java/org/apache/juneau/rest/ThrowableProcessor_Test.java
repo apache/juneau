@@ -61,4 +61,19 @@ class ThrowableProcessor_Test extends TestBase {
 		r.assertStatus(400);
 		assertTrue(r.getContent().asString().contains("client-facing-message"));
 	}
+
+	@Test void a04_plannedDefaultHeaderHasClassNameOnly() throws Exception {
+		var r = MockRestClient.buildLax(A.class).get("/planned").run();
+		r.assertStatus(400);
+		var h = r.getHeader("Thrown").asString().orElse("");
+		assertTrue(h.contains("BadRequest"), h);
+		assertFalse(h.contains("client-facing-message"), h);
+		assertTrue(r.getContent().asString().contains("client-facing-message"));
+	}
+
+	@Test void a05_plannedOptInHeaderHasMessage() throws Exception {
+		var r = MockRestClient.buildLax(B.class).get("/planned").run();
+		var h = r.getHeader("Thrown").asString().orElse("");
+		assertTrue(h.contains("client-facing-message"), h);
+	}
 }

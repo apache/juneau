@@ -54,6 +54,7 @@ import org.apache.juneau.http.*;
 import org.apache.juneau.http.HttpHeaders;
 import org.apache.juneau.http.entity.*;
 import org.apache.juneau.http.header.*;
+import org.apache.juneau.http.response.*;
 import org.apache.juneau.http.header.ContentType;
 import org.apache.juneau.http.part.*;
 import org.apache.juneau.http.resource.*;
@@ -1998,8 +1999,16 @@ public class RestRequest extends BeanSession implements HttpUriRequest, Configur
 						var c = (ConstructorInfo)null;
 						var ci = ClassInfo.of(t);
 						c = ci.getPublicConstructor(x -> x.hasParameterTypes(HttpResponse.class)).orElse(null);
-						if (nn(c))
-							throw c.<Throwable>newInstance(response);
+						if (nn(c)) {
+							var ex = c.<Throwable>newInstance(response);
+							// The Thrown header may carry only the class name; use the response body as the message.
+							if (ex instanceof BasicHttpException bhe && message == null) {
+								var body = response.getContent().cache().asString();
+								if (nn(body) && ! body.isEmpty())
+									bhe.setMessage(body);
+							}
+							throw ex;
+						}
 						c = ci.getPublicConstructor(x -> x.hasParameterTypes(String.class)).orElse(null);
 						if (nn(c))
 							throw c.<Throwable>newInstance(nn(message) ? message : response.getContent().asString());

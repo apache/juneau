@@ -72,7 +72,7 @@ public class SubstringVar extends MultipartVar {
 			var start = Integer.parseInt(args[1]);
 			if (start >= 0 && start <= stringArg.length())
 				result = stringArg.substring(start);
-			if (start < 0 && -start <= stringArg.length())
+			if (start < 0 && start >= -stringArg.length())
 				result = stringArg.substring(stringArg.length() + start);
 		} else if (args.length == 3) {
 			var start = Integer.parseInt(args[1]);
