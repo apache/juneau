@@ -24,7 +24,7 @@
     "@mdx-js/react": "^3.0.0",
     "clsx": "^2.0.0",
     "jsdom": "^31.3.0",
-    "markdown-it": "^15.1.0",
+    "markdown-it": "^15.2.0",
     "prism-react-renderer": "^2.3.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
@@ -34,10 +34,10 @@
     "@docusaurus/tsconfig": "3.10.2",
     "@docusaurus/types": "3.10.2",
     "@easyops-cn/docusaurus-search-local": "^0.55.3",
-    "@playwright/test": "1.66.0",
-    "baseline-browser-mapping": "^2.11.44",
+    "@playwright/test": "1.66.1",
+    "baseline-browser-mapping": "^2.11.46",
     "string-replace-loader": "^3.3.0",
-    "typescript": "~7.0.2",
+    "typescript": "~7.1.2",
     "unist-util-visit": "^5.2.0"
   },
   "browserslist": {
