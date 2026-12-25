@@ -20,6 +20,7 @@ import static org.apache.juneau.commons.utils.Shorts.*;
 import static org.apache.juneau.commons.utils.StringUtils.*;
 
 import java.io.*;
+import java.util.Locale;
 
 import org.apache.juneau.http.response.*;
 import org.apache.juneau.rest.server.*;
@@ -133,8 +134,8 @@ public class JspDispatcher implements RawTemplateDispatcher {
 	static boolean isServable(String basePath, String target) {
 		if (! ViewTemplateNames.isPlainName(target) || ! ViewTemplateNames.hasAllowedExtension(target, ".jsp"))
 			return false;
-		var lower = target.toLowerCase();
-		var base = basePath.toLowerCase();
+		var lower = target.toLowerCase(Locale.ROOT);
+		var base = basePath.toLowerCase(Locale.ROOT);
 		for (var dir : new String[]{"/web-inf/", "/meta-inf/"})
 			if ((lower + "/").contains(dir) && ! (base + "/").contains(dir))
 				return false;
