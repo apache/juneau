@@ -29,8 +29,6 @@ import java.util.*;
  * <p class='bjava'>
  *   <jv>bus</jv>.publishTo(<jv>s</jv> -&gt; <js>"east"</js>.equals(<jv>s</jv>.attribute(<js>"region"</js>)), <js>"ops.alert:east"</js>, <jv>alert</jv>);
  * </p>
- *
- * @since 10.0.0
  */
 public interface BusSession {
 

@@ -36,8 +36,6 @@ import jakarta.servlet.http.*;
  * <p>
  * The negative cases carry the weight: a token check that only has positive tests passes just as happily when it
  * accepts everything.
- *
- * @since 10.0.0
  */
 class CsrfTokens_Test extends TestBase {
 

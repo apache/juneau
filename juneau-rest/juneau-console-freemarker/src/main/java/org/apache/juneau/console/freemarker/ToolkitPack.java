@@ -37,8 +37,6 @@ import java.util.*;
  * 		.resolver(<jv>myResolver</jv>)
  * 		.build();
  * </p>
- *
- * @since 10.0.0
  */
 public final class ToolkitPack {
 

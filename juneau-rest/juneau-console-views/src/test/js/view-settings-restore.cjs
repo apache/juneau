@@ -66,6 +66,7 @@ function reload(dataMode, blob, viewDefExtra) {
 				info: function () { return { page: 0, pages: 1, length: 25, recordsTotal: 0, recordsDisplay: 0, start: 0, end: 0 }; }
 			}),
 			on: function () { return dt; }, off: function () { return dt; },
+			search: function () { return ''; }, order: function () { return []; },
 			columns: function () { return { every: function () { /* no-op */ }, visible: function () { /* no-op */ } }; },
 			column: function () { return { visible: function () { /* no-op */ }, header: function () { return env.el('th'); } }; },
 			ajax: { reload: function () { /* no-op */ } }, draw: function () { /* no-op */ }, destroy: function () { /* no-op */ }

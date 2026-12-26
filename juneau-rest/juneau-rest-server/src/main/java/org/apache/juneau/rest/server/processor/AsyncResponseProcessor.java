@@ -97,8 +97,6 @@ import jakarta.servlet.http.*;
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerAsyncDispatch">Async Returns + Virtual-Thread Dispatch</a>
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/ResponseProcessors">Response Processors</a>
  * </ul>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1141", // finalizeAsync() nests try/finally blocks so each completion step (debug emit, request close, async-context complete) runs even if an earlier one fails
@@ -114,8 +112,6 @@ public class AsyncResponseProcessor implements ResponseProcessor {
 	 * {@link RestSession#finish()}) can skip the synchronous {@code flushBuffer()} / {@code req.close()}
 	 * — the {@code AsyncContext.complete()} call inside the {@code whenComplete} callback is
 	 * responsible for committing the response.
-	 *
-	 * @since 10.0.0
 	 */
 	public static final String ATTR_ASYNC_DISPATCH_OWNED = "org.apache.juneau.rest.server.async.dispatchOwned";
 

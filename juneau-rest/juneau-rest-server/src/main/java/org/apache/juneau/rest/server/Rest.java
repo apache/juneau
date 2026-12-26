@@ -195,8 +195,8 @@ public @interface Rest {
 	 * A comma-delimited list of origins (e.g. <js>"https://app.example.com"</js>).
 	 * A request using an unsafe method whose <c>Origin</c> header does not match the <c>Host</c> header is still accepted
 	 * when the origin is in this list.
-	 * <br>The <c>X-Forwarded-Host</c> header is only honoured in place of <c>Host</c> when its value is the authority
-	 * (host and optional port) of one of the listed origins.
+	 * <br>When {@link #trustForwardedHeaders()} is enabled, the <c>X-Forwarded-Host</c> header is honoured in place of <c>Host</c>
+	 * when its value is the authority (host and optional port) of one of the listed origins.  Otherwise it is ignored.
 	 * <br>The default is an empty list.  Use {@link #allowCrossSite()} to turn the check off entirely.
 	 *
 	 * <h4 class='section'>Notes:</h4><ul>
@@ -210,6 +210,79 @@ public @interface Rest {
 	 * @return The annotation value.
 	 */
 	String allowedOrigins() default "";
+
+	/**
+	 * Whether the <c>X-Forwarded-Host</c> request header is trusted when matching an <c>Origin</c> against {@link #allowedOrigins()}.
+	 *
+	 * <p>
+	 * Possible values:
+	 * <ul>
+	 * 	<li><js>"true"</js> - Honour <c>X-Forwarded-Host</c>.  Set this only when every request reaches the resource through a
+	 * 		proxy that overwrites the header.
+	 * 	<li><js>"false"</js> - Ignore <c>X-Forwarded-Host</c>.
+	 * </ul>
+	 * <br>The default is <js>"false"</js>.
+	 *
+	 * <h4 class='section'>Notes:</h4><ul>
+	 * 	<li class='note'>
+	 * 		Supports <a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerSvlVariables">REST Server SVL Variables</a>
+	 * 		(e.g. <js>"${L:my.localized.variable}"</js>).
+	 * </ul>
+	 *
+	 * @return The annotation value.
+	 */
+	String trustForwardedHeaders() default "";
+
+	/**
+	 * The access level for the management endpoints (admin, info, version, metrics, OpenAPI, stats, loggers) on this resource.
+	 *
+	 * <p>
+	 * Possible values (case-insensitive):
+	 * <ul>
+	 * 	<li><js>"DENY"</js> - Every management request is refused with 403.
+	 * 	<li><js>"AUTHENTICATED"</js> - Management requests are allowed when the request has a user principal.
+	 * 	<li><js>"ROLES"</js> - Management requests are allowed when the user holds one of the {@link #managementRoles() managementRoles}.
+	 * 	<li><js>"DELEGATE"</js> - The management check always passes and the application's own guards decide; with no application guards every caller is allowed.
+	 * </ul>
+	 * <br>When unset, each management class uses its own default.  The sensitive classes (admin, loggers, OpenAPI and the
+	 * Redoc and Swagger UI pages that follow it) default to <js>"DENY"</js>.  The read-only classes (version, info, stats, metrics)
+	 * implement {@link ReadOnlyManagementEndpoint} and default to
+	 * <js>"DELEGATE"</js>.  When this value is set, it applies to every management class on the resource.
+	 *
+	 * <p>
+	 * The management check runs in front of any {@link RestGuardList} registered by the application, and both must pass.
+	 *
+	 * <h4 class='section'>Notes:</h4><ul>
+	 * 	<li class='note'>
+	 * 		Supports <a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerSvlVariables">REST Server SVL Variables</a>
+	 * 		(e.g. <js>"${L:my.localized.variable}"</js>).
+	 * 	<li class='note'>
+	 * 		Constants for the legal values are defined on {@link ManagementLevel} (e.g. {@link ManagementLevel#DELEGATE_NAME}).
+	 * 	<li class='note'>
+	 * 		A refused request receives a deliberately bare 403.  The reason and the setting to change are written once to the
+	 * 		server log at startup, not returned to the caller.
+	 * </ul>
+	 *
+	 * @return The annotation value.
+	 */
+	String management() default "";
+
+	/**
+	 * The roles that may use the management endpoints when {@link #management() management} is <js>"ROLES"</js>.
+	 *
+	 * <p>
+	 * A request is allowed when the user holds at least one of the listed roles.
+	 * Required (non-empty) when the level is <js>"ROLES"</js>; ignored, with a startup warning, for the other levels.
+	 *
+	 * <h4 class='section'>Notes:</h4><ul>
+	 * 	<li class='note'>
+	 * 		Supports <a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerSvlVariables">REST Server SVL Variables</a>
+	 * 		(e.g. <js>"${L:my.localized.variable}"</js>).
+	 * </ul>
+	 *
+	 * @return The annotation value.
+	 */
+	String[] managementRoles() default {};
 
 	/**
 	 * Allowed method parameters.
@@ -263,7 +336,6 @@ public @interface Rest {
 	 * </ul>
 	 *
 	 * @return The annotation value.
-	 * @since 10.0.0
 	 */
 	Class<? extends RestAuthenticator> authenticator() default RestAuthenticator.Null.class;
 
@@ -335,7 +407,6 @@ public @interface Rest {
 	 * </ul>
 	 *
 	 * @return The annotation value.
-	 * @since 10.0.0
 	 */
 	Child[] childrenDefs() default {};
 
@@ -433,7 +504,6 @@ public @interface Rest {
 	 * </ul>
 	 *
 	 * @return The annotation value.
-	 * @since 10.0.0
 	 */
 	Mixin[] mixinDefs() default {};
 
@@ -464,7 +534,6 @@ public @interface Rest {
 	 * already declares is not added twice.
 	 *
 	 * @return The annotation value.
-	 * @since 10.0.0
 	 */
 	boolean mergeResponseProcessorsIntoHost() default false;
 
@@ -1068,7 +1137,6 @@ public @interface Rest {
 	 * </ul>
 	 *
 	 * @return The annotation value.
-	 * @since 10.0.0
 	 */
 	String observability() default "";
 
@@ -1096,7 +1164,6 @@ public @interface Rest {
 	 * </ul>
 	 *
 	 * @return The annotation value.
-	 * @since 10.0.0
 	 */
 	String asyncTimeoutMillis() default "";
 
@@ -1149,7 +1216,6 @@ public @interface Rest {
 	 * </ul>
 	 *
 	 * @return The annotation value.
-	 * @since 10.0.0
 	 */
 	String asyncCompletionExecutor() default "";
 

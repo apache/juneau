@@ -34,8 +34,6 @@ import org.junit.jupiter.api.*;
  * {@link RestContext#getRestOperations()}. Focused on the tri-state (op/context/default) config resolution
  * memoizers, the {@code @Bean(methodScope=...)} op-scoped override mechanism ({@code matchesInjectScope}), and
  * a few other otherwise-untested branches.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // BasicBeanStore is a short-lived in-memory test fixture consumed synchronously by .build(); nothing external to leak.

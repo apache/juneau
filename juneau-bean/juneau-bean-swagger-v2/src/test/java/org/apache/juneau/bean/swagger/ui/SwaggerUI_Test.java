@@ -625,4 +625,13 @@ class SwaggerUI_Test extends TestBase {
 		assertTrue(html.contains("function selectExample"), () -> "Script content missing");
 		assertFalse(html.contains("nil"), () -> "Unexpected nil attribute: " + html);
 	}
+
+	// Multi-line description without commas is rendered with line breaks.
+	@Test void a99_swaggerWithNewlinesNoComma_rendersLineBreaks() throws Exception {
+		var swagger = swagger()
+			.setInfo(info("Test API", "1.0.0")
+				.setDescription("LineOne \nLineTwo"));
+		var result = stripResources(new SwaggerUI().swap(bs, swagger));
+		assertTrue(result.matches("(?s).*LineOne<sp> </sp><br\\s*/>LineTwo.*"), result);
+	}
 }

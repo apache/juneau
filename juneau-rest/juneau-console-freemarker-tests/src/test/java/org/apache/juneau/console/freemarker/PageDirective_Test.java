@@ -32,8 +32,6 @@ import org.junit.jupiter.api.*;
 /**
  * Golden-HTML tests for the {@code <@page>} shared directive: capture nested markup, set chrome
  * variables, and include the consumer chrome template exactly once.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // MockRestClient/RestResponse are closed in try-with-resources; fluent assertStatus returns this.
@@ -218,9 +216,12 @@ class PageDirective_Test extends TestBase {
 		assertTrue(bus < body.indexOf("juneau-renders.js"), () -> body);
 		assertTrue(bus < body.indexOf("juneau-views.js"), () -> body);
 		assertTrue(bus < body.indexOf("juneau-regions.js"), () -> body);
-		// It is the first toolkit script tag.
+		// The dependency-free svg kit (the views pack depends on the svg pack) is the first toolkit script tag; the bus is the second.
 		var firstToolkitScript = body.lastIndexOf("<script", body.indexOf("data-toolkit-js"));
-		assertTrue(firstToolkitScript >= 0 && body.indexOf("juneau-bus.js", firstToolkitScript) < body.indexOf(">", firstToolkitScript), () -> body);
+		assertTrue(firstToolkitScript >= 0 && body.indexOf("juneau-svg.js", firstToolkitScript) < body.indexOf(">", firstToolkitScript), () -> body);
+		assertTrue(body.indexOf("juneau-svg.js") < bus, () -> body);
+		var secondToolkitScript = body.indexOf("<script", body.indexOf(">", firstToolkitScript));
+		assertTrue(secondToolkitScript >= 0 && body.indexOf("juneau-bus.js", secondToolkitScript) < body.indexOf(">", secondToolkitScript), () -> body);
 	}
 
 	@Test void a05b_toolkitViews_serverModeCard_emitsVendorBeforeViewsJs() throws Exception {

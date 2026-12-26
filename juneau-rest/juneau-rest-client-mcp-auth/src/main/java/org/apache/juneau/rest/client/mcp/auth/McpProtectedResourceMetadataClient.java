@@ -56,8 +56,6 @@ import static org.apache.juneau.commons.utils.Shorts.*;
  * loopback, private, link-local or metadata host; {@link Builder#allowPrivateUrls(boolean)} lifts the host restriction
  * (and permits plain {@code http} for loopback hosts), and {@link Builder#allowInsecureHttp(boolean)} disables the
  * scheme check.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192" // Duplicated literals (argument/property names) read more clearly inline than as constants

@@ -30,19 +30,13 @@ import org.apache.juneau.rest.server.servlet.*;
 import org.junit.jupiter.api.*;
 
 /**
- * End-to-end integration smoke test for the
- * {@link AdminMixin}-with-DenyAllGuard-default ↔ {@link BearerTokenGuard}
- * cross-cut. Confirms that swapping
- * {@link org.apache.juneau.rest.server.server.guard.DenyAllGuard DenyAllGuard} for an AuthN guard is a
- * zero-mixin-source-change drop-in.
+ * End-to-end integration test for the {@link AdminMixin} management level crossed with an application
+ * {@link BearerTokenGuard}.
  *
  * <p>
- * Each case sits on a host servlet that mounts {@link AdminMixin} as a mixin and supplies
- * its own {@code @Bean RestGuardList} containing a {@link BearerTokenGuard} backed by a
- * fixed-token validator. The framework's {@code @Bean RestGuardList} override REPLACES the
- * annotation-derived deny-all on the mixin, so the admin paths gate on the bearer token instead.
- *
- * @since 10.0.0
+ * The management level guard and the application's {@code @Bean RestGuardList} are independent: a request
+ * must pass both. A host that opens the management level still gets the bearer-token check on the admin paths,
+ * and an application guard list that would allow the request never opens a denied management level.
  */
 class AdminMixin_AuthIntegration_Test extends TestBase {
 
@@ -55,7 +49,7 @@ class AdminMixin_AuthIntegration_Test extends TestBase {
 		throw new AuthenticationException("Invalid token");
 	};
 
-	@Rest(mixins=AdminMixin.class)
+	@Rest(mixins=AdminMixin.class, management="DELEGATE")
 	public static class A extends RestServlet {
 		private static final long serialVersionUID = 1L;
 
@@ -72,8 +66,8 @@ class AdminMixin_AuthIntegration_Test extends TestBase {
 	private static final MockRestClient ca = MockRestClient.buildLax(A.class);
 
 	// -----------------------------------------------------------------------------------------
-	// Missing token: 401 with bearer challenge - proves the AuthN guard is now gating /admin/*
-	// instead of the DenyAllGuard which would have returned 403.
+	// Missing token: 401 with bearer challenge - the management level is open, so the application's
+	// AuthN guard is the one gating /admin/*.
 	// -----------------------------------------------------------------------------------------
 
 	@Test void a01_missingTokenReturns401OnAdminThreads() throws Exception {
@@ -97,7 +91,7 @@ class AdminMixin_AuthIntegration_Test extends TestBase {
 	}
 
 	// -----------------------------------------------------------------------------------------
-	// Invalid token: validator throws -> 401, NOT 403. Confirms the swap.
+	// Invalid token: validator throws -> 401.
 	// -----------------------------------------------------------------------------------------
 
 	@Test void b01_invalidTokenReturns401() throws Exception {
@@ -137,5 +131,49 @@ class AdminMixin_AuthIntegration_Test extends TestBase {
 			.run()
 			.assertStatus(200)
 			.assertContent().asString().isContains("items");
+	}
+
+	// -----------------------------------------------------------------------------------------
+	// Both must pass: a valid token does not open a denied management level.
+	// -----------------------------------------------------------------------------------------
+
+	@Rest(mixins=AdminMixin.class)
+	public static class D extends RestServlet {
+		private static final long serialVersionUID = 1L;
+
+		@Bean
+		public RestGuardList guards(BeanStore bs) {
+			return RestGuardList.create(bs)
+				.append(BearerTokenGuard.create().realm("admin").validator(FIXED_TOKEN).build())
+				.build();
+		}
+	}
+
+	private static final MockRestClient cd = MockRestClient.buildLax(D.class);
+
+	@Test void d01_validTokenDoesNotOpenDeniedManagementLevel() throws Exception {
+		cd.get("/admin/threads").header("Authorization", "Bearer secret-token")
+			.run()
+			.assertStatus(403);
+	}
+
+	@Rest(mixins=AdminMixin.class, management="ROLES", managementRoles="admin")
+	public static class E extends RestServlet {
+		private static final long serialVersionUID = 1L;
+
+		@Bean
+		public RestGuardList guards(BeanStore bs) {
+			return RestGuardList.create(bs)
+				.append(BearerTokenGuard.create().realm("admin").validator(FIXED_TOKEN).build())
+				.build();
+		}
+	}
+
+	private static final MockRestClient ce = MockRestClient.buildLax(E.class);
+
+	@Test void e01_rolesLevelAndTokenBothRequired() throws Exception {
+		ce.get("/admin/threads").header("Authorization", "Bearer secret-token").roles("admin").run().assertStatus(200);
+		ce.get("/admin/threads").header("Authorization", "Bearer secret-token").run().assertStatus(403);
+		ce.get("/admin/threads").roles("admin").run().assertStatus(401);
 	}
 }

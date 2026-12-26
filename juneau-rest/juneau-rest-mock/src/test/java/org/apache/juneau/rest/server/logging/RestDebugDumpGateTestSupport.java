@@ -24,8 +24,6 @@ package org.apache.juneau.rest.server.logging;
  * {@code juneau-rest-mock} test sources) purely so the mock-module end-to-end debug tests can force both gate states
  * without mutating the process environment and without a system-property fallback. It exists only in test sources, so
  * application code cannot reach the seam through it.
- *
- * @since 10.0.0
  */
 public final class RestDebugDumpGateTestSupport {
 

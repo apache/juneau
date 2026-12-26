@@ -82,8 +82,6 @@ import freemarker.template.*;
  * reserved-path console loader only when {@link #BASE_TEMPLATE_PATH} would not already resolve. A name the
  * consumer already set is left alone. There is no opt-out flag on this class &mdash; opt out by registering
  * {@link FreemarkerMixin} instead of {@code ConsoleFreemarkerMixin}.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S3776" // Validation and rendering chains many independent guards; splitting them adds no clarity.

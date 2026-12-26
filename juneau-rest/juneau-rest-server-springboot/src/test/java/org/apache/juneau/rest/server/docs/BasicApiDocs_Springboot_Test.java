@@ -68,8 +68,6 @@ import org.springframework.test.annotation.*;
  * was removed/restructured in Spring Boot 4.0). Same client used by
  * {@link BasicApiDocs_JettyMicroservice_Test} so the wire-level call shape is byte-identical
  * across both real-container tests.
- *
- * @since 10.0.0
  */
 @org.apache.juneau.testing.SpringbootTest
 @SpringBootTest(classes = BasicApiDocs_Springboot_Test.TestApp.class,
@@ -109,7 +107,7 @@ class BasicApiDocs_Springboot_Test {
 	 * Inherited}, so this child annotation aggregates with the parent's via the mixin walk
 	 * (parent-first, child-appended; {@code LinkedHashSet} dedupes by class identity).
 	 */
-	@Rest(mixins = {SwaggerUiMixin.class, RedocMixin.class})
+	@Rest(management="DELEGATE", mixins = {SwaggerUiMixin.class, RedocMixin.class})
 	public static class Host extends BasicSpringRestServlet {
 		private static final long serialVersionUID = 1L;
 	}

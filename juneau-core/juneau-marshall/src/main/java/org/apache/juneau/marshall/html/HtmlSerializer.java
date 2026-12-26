@@ -157,7 +157,10 @@ public class HtmlSerializer extends XmlSerializer implements HtmlMetaProvider {
 	})
 	public abstract static class Builder<SELF extends Builder<SELF>> extends XmlSerializer.Builder<SELF> {
 
-		private static final Set<String> DEFAULT_URI_SCHEMES = Set.of("http", "https", "mailto", "tel");
+		/**
+		 * The default URI schemes that are written as links or resources.
+		 */
+		public static final Set<String> DEFAULT_URI_SCHEMES = Set.of("http", "https", "mailto", "tel");
 
 		private static final Cache<HashKey,HtmlSerializer> CACHE = Cache.of(HashKey.class, HtmlSerializer.class).build();
 

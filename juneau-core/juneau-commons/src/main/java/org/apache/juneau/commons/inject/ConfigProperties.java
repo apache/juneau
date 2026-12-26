@@ -76,8 +76,6 @@ import java.lang.annotation.*;
  * <h2 class='section'>See Also:</h2><ul>
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/ConfigProperties">@ConfigProperties Annotation Basics</a>
  * </ul>
- *
- * @since 10.0.0
  */
 @Documented
 @Target(TYPE)

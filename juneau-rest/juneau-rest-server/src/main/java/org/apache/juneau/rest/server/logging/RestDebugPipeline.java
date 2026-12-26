@@ -42,8 +42,6 @@ import jakarta.servlet.http.*;
  * 	<li>coarser than {@code INFO} ({@code WARNING}, {@code SEVERE}, {@code OFF}) &mdash; nothing is emitted.
  * </ul>
  * The emitted record level is always {@link Level#INFO}; the resolved tier controls message detail only.
- *
- * @since 10.0.0
  */
 public class RestDebugPipeline {
 

@@ -34,8 +34,6 @@ import java.util.concurrent.locks.*;
  *
  * <p>
  * Keys must not call back into the cache from <c>hashCode</c>/<c>equals</c>; they run under the lock.
- *
- * @since 10.0.1
  */
 final class CacheEvictor {
 
@@ -60,25 +58,25 @@ final class CacheEvictor {
 			this.idx = idx;
 		}
 
-		private static final VarHandle VALUE;
-		private static final VarHandle REF;
+		private static final VarHandle VALUE_HANDLE;
+		private static final VarHandle REF_HANDLE;
 		static {
 			try {
 				var l = MethodHandles.lookup();
-				VALUE = l.findVarHandle(Slot.class, "value", Object.class);
-				REF = l.findVarHandle(Slot.class, "ref", boolean.class);
+				VALUE_HANDLE = l.findVarHandle(Slot.class, "value", Object.class);
+				REF_HANDLE = l.findVarHandle(Slot.class, "ref", boolean.class);
 			} catch (ReflectiveOperationException e) {
 				throw new ExceptionInInitializerError(e);
 			}
 		}
 
-		Object value() { return VALUE.getOpaque(this); }
+		Object getValue() { return VALUE_HANDLE.getOpaque(this); }
 
-		void value(Object v) { VALUE.setOpaque(this, v); }
+		void setValue(Object v) { VALUE_HANDLE.setOpaque(this, v); }
 
-		boolean ref() { return (boolean)REF.getOpaque(this); }
+		boolean isRef() { return (boolean)REF_HANDLE.getOpaque(this); }
 
-		void ref(boolean v) { REF.setOpaque(this, v); }
+		void setRef(boolean v) { REF_HANDLE.setOpaque(this, v); }
 	}
 
 	private static final int MAX_ARRAY_LENGTH = Integer.MAX_VALUE - 8;
@@ -128,9 +126,9 @@ final class CacheEvictor {
 		if (e == null || ! clock)
 			return e;
 		var s = (Slot)e;
-		if (! s.ref())
-			s.ref(true);   // write only when clear, so repeat hits stay read-only
-		return s.value();
+		if (! s.isRef())
+			s.setRef(true);   // write only when clear, so repeat hits stay read-only
+		return s.getValue();
 	}
 
 	boolean containsKey(Object mk) { return map.containsKey(mk); }
@@ -139,7 +137,7 @@ final class CacheEvictor {
 		if (! clock)
 			return map.containsValue(value);
 		for (var e : map.values())
-			if (eq(((Slot)e).value(), value))
+			if (eq(((Slot)e).getValue(), value))
 				return true;
 		return false;
 	}
@@ -277,9 +275,9 @@ final class CacheEvictor {
 			var len = ring.length;
 			for (var i = 0; i < len; i++) {
 				var s = (Slot)ring[hand];
-				if (s == null || ! s.ref())
+				if (s == null || ! s.isRef())
 					break;
-				s.ref(false);
+				s.setRef(false);
 				hand = (hand + 1) % len;
 				if (sweepStepHook != null)
 					sweepStepHook.run();
@@ -319,14 +317,14 @@ final class CacheEvictor {
 			return cur;
 		}
 		var s = (Slot)cur;
-		var old = s.value();
-		s.value(v);
-		s.ref(true);
+		var old = s.getValue();
+		s.setValue(v);
+		s.setRef(true);
 		return old;
 	}
 
 	private Object unwrap(Object entry) {
-		return clock ? ((Slot)entry).value() : entry;
+		return clock ? ((Slot)entry).getValue() : entry;
 	}
 
 	private void lock() {

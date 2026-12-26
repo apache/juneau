@@ -19,8 +19,12 @@ package org.apache.juneau.console.views;
 import static org.apache.juneau.bct.BctAssertions.assertSize;
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.util.Collections;
+import java.util.Map;
+
 import org.apache.juneau.*;
 import org.apache.juneau.commons.utils.*;
+import org.apache.juneau.console.ConsoleChromeMixin;
 import org.apache.juneau.rest.mock.classic.*;
 import org.apache.juneau.rest.server.*;
 import org.apache.juneau.console.datatables.*;
@@ -156,6 +160,37 @@ class ViewsMixin_Serving_Test extends TestBase {
 			.assertContent().asString().isContains("juneau-ribbon.js");
 	}
 
+	@Test void b02c_colayoutJs_served() throws Exception {
+		cWithMixin.get(ViewsMixin.COLAYOUT_JS_PATH).run()
+			.assertStatus(200)
+			.assertHeader("Content-Type").isContains("text/javascript")
+			.assertContent().asString().isContains("juneau-colayout.js");
+		cNoMixin.get(ViewsMixin.COLAYOUT_JS_PATH).run().assertStatus(404);
+	}
+
+	@Test void b02b_gridJs_served() throws Exception {
+		cWithMixin.get(ViewsMixin.GRID_JS_PATH).run()
+			.assertStatus(200)
+			.assertHeader("Content-Type").isContains("text/javascript")
+			.assertContent().asString().isContains("juneau-grid.js");
+		cNoMixin.get(ViewsMixin.GRID_JS_PATH).run().assertStatus(404);
+	}
+
+	@Test void b02b_svgKit_served() throws Exception {
+		cWithMixin.get(ViewsMixin.SVG_JS_PATH).run()
+			.assertStatus(200)
+			.assertHeader("Content-Type").isContains("text/javascript")
+			.assertHeader("Cache-Control").isContains("max-age")
+			.assertContent().asString().isContains("JuneauSvg");
+		cWithMixin.get(ViewsMixin.SVG_CSS_PATH).run()
+			.assertStatus(200)
+			.assertHeader("Content-Type").isContains("text/css")
+			.assertHeader("Cache-Control").isContains("max-age")
+			.assertContent().asString().isContains(".jc-svg");
+		cNoMixin.get(ViewsMixin.SVG_JS_PATH).run().assertStatus(404);
+		cNoMixin.get(ViewsMixin.SVG_CSS_PATH).run().assertStatus(404);
+	}
+
 	@Test void b03_rendersJs_served() throws Exception {
 		cWithMixin.get(ViewsMixin.RENDERS_JS_PATH).run()
 			.assertStatus(200)
@@ -251,6 +286,13 @@ class ViewsMixin_Serving_Test extends TestBase {
 		assertFalse(body.contains("currentColor") || body.contains("<script"), body);
 	}
 
+	@Test void symbol_a03_scriptCheckIsCaseInsensitive() {
+		assertTrue(ViewsMixin.hasScript("<g><script>x</script></g>"));
+		assertTrue(ViewsMixin.hasScript("<g><SCRIPT>x</SCRIPT></g>"));
+		assertTrue(ViewsMixin.hasScript("<g><ScRiPt>x</ScRiPt></g>"));
+		assertFalse(ViewsMixin.hasScript("<g><circle r=\"1\"/></g>"));
+	}
+
 	@Test void symbol_a02_unknown() throws Exception {
 		cWithMixin.get("/juneau-symbol/no_such_thing.svg").run().assertStatus(404);
 	}
@@ -300,7 +342,7 @@ class ViewsMixin_Serving_Test extends TestBase {
 	 * left behind in this module could not satisfy it.
 	 */
 	@Test void b08_relocatedWidgetAssets_stillServeFromTheDeprecatedViewsMount() throws Exception {
-		for (var e : java.util.Map.of(
+		for (var e : Map.of(
 				ViewsMixin.CALENDAR_JS_PATH, "/org/apache/juneau/widgets/juneau-calendar.js",
 				ViewsMixin.CALENDAR_CSS_PATH, "/org/apache/juneau/widgets/juneau-calendar.css").entrySet()) {
 			var path = e.getKey();
@@ -344,7 +386,7 @@ class ViewsMixin_Serving_Test extends TestBase {
 		for (var name : new String[]{"juneau-calendar.js", "juneau-calendar.css"}) {
 			assertNull(ViewsMixin.class.getResourceAsStream("/org/apache/juneau/views/" + name),
 				() -> name + ": still present at the old views coordinates - the move left a copy behind");
-			var found = java.util.Collections.list(ViewsMixin.class.getClassLoader().getResources("org/apache/juneau/widgets/" + name));
+			var found = Collections.list(ViewsMixin.class.getClassLoader().getResources("org/apache/juneau/widgets/" + name));
 			assertSize(() -> name + ": expected exactly one classpath entry, found " + found, 1, found);
 		}
 	}
@@ -383,7 +425,7 @@ class ViewsMixin_Serving_Test extends TestBase {
 	}
 
 	@Test void c02_viewAssetUrl_worksForEveryAssetPath() {
-		for (var path : new String[]{ViewsMixin.VIEWS_JS_PATH, ViewsMixin.RIBBON_JS_PATH, ViewsMixin.RENDERS_JS_PATH, ViewsMixin.VIEWS_CSS_PATH, ViewsMixin.ICONS_JS_PATH, ViewsMixin.SEARCH_JS_PATH, ViewsMixin.PAGESTATE_JS_PATH, ViewsMixin.URLSTATE_JS_PATH, ViewsMixin.BUS_JS_PATH, ViewsMixin.SYMBOLS_SVG_PATH, ViewsMixin.SYMBOLS_MATERIAL_SVG_PATH, ViewsMixin.SYMBOLS_LUCIDE_SVG_PATH, ViewsMixin.REGIONS_JS_PATH, ViewsMixin.HELPERS_JS_PATH, ViewsMixin.RUN_VIEW_JS_PATH, ViewsMixin.CONFIG_JS_PATH, ViewsMixin.CONFIG_CSS_PATH, ViewsMixin.DATA_JS_PATH, ViewsMixin.MODEL_JS_PATH, ViewsMixin.MODEL_INLINE_JS_PATH})
+		for (var path : new String[]{ViewsMixin.VIEWS_JS_PATH, ViewsMixin.RIBBON_JS_PATH, ViewsMixin.GRID_JS_PATH, ViewsMixin.COLAYOUT_JS_PATH, ViewsMixin.RENDERS_JS_PATH, ViewsMixin.VIEWS_CSS_PATH, ViewsMixin.ICONS_JS_PATH, ViewsMixin.SEARCH_JS_PATH, ViewsMixin.PAGESTATE_JS_PATH, ViewsMixin.URLSTATE_JS_PATH, ViewsMixin.BUS_JS_PATH, ViewsMixin.SYMBOLS_SVG_PATH, ViewsMixin.SYMBOLS_MATERIAL_SVG_PATH, ViewsMixin.SYMBOLS_LUCIDE_SVG_PATH, ViewsMixin.REGIONS_JS_PATH, ViewsMixin.HELPERS_JS_PATH, ViewsMixin.RUN_VIEW_JS_PATH, ViewsMixin.CONFIG_JS_PATH, ViewsMixin.CONFIG_CSS_PATH, ViewsMixin.DATA_JS_PATH, ViewsMixin.MODEL_JS_PATH, ViewsMixin.MODEL_INLINE_JS_PATH, ViewsMixin.SVG_JS_PATH, ViewsMixin.SVG_CSS_PATH})
 			assertTrue(ViewsMixin.viewAssetUrl(path).contains("?v="), path);
 	}
 
@@ -405,13 +447,13 @@ class ViewsMixin_Serving_Test extends TestBase {
 	 */
 	@Test void c04_viewAssetUrl_contentHash_matchesIndependentlyComputedHash8OfServedBytes() throws Exception {
 		for (var path : new String[]{
-				ViewsMixin.VIEWS_JS_PATH, ViewsMixin.RIBBON_JS_PATH, ViewsMixin.RENDERS_JS_PATH,
+				ViewsMixin.VIEWS_JS_PATH, ViewsMixin.RIBBON_JS_PATH, ViewsMixin.GRID_JS_PATH, ViewsMixin.COLAYOUT_JS_PATH, ViewsMixin.RENDERS_JS_PATH,
 				ViewsMixin.VIEWS_CSS_PATH, ViewsMixin.ICONS_JS_PATH, ViewsMixin.SEARCH_JS_PATH,
 				ViewsMixin.PAGESTATE_JS_PATH, ViewsMixin.URLSTATE_JS_PATH, ViewsMixin.BUS_JS_PATH, ViewsMixin.SYMBOLS_SVG_PATH,
 				ViewsMixin.SYMBOLS_MATERIAL_SVG_PATH, ViewsMixin.SYMBOLS_LUCIDE_SVG_PATH,
 				ViewsMixin.REGIONS_JS_PATH, ViewsMixin.HELPERS_JS_PATH, ViewsMixin.RUN_VIEW_JS_PATH,
 				ViewsMixin.CONFIG_JS_PATH, ViewsMixin.CONFIG_CSS_PATH, ViewsMixin.DATA_JS_PATH,
-				ViewsMixin.MODEL_JS_PATH, ViewsMixin.MODEL_INLINE_JS_PATH}) {
+				ViewsMixin.MODEL_JS_PATH, ViewsMixin.MODEL_INLINE_JS_PATH, ViewsMixin.SVG_JS_PATH, ViewsMixin.SVG_CSS_PATH}) {
 			var servedBytes = cWithMixin.get(path).run().assertStatus(200).getContent().asBytes();
 			var expectedHash = ChecksumUtils.hash8(servedBytes);
 			var url = ViewsMixin.viewAssetUrl(path);
@@ -1391,7 +1433,7 @@ class ViewsMixin_Serving_Test extends TestBase {
 
 	@Test void q03_consoleJsPath_singleSourceOfTruth() {
 		assertEquals("/juneau-console.js", ViewsMixin.CONSOLE_JS_PATH);
-		assertEquals(ViewsMixin.CONSOLE_JS_PATH, org.apache.juneau.console.ConsoleChromeMixin.CONSOLE_JS_PATH_UNPREFIXED);
+		assertEquals(ViewsMixin.CONSOLE_JS_PATH, ConsoleChromeMixin.CONSOLE_JS_PATH_UNPREFIXED);
 	}
 
 	@Test void q02_hostWithoutMixin_consoleJsRouteIs404() throws Exception {

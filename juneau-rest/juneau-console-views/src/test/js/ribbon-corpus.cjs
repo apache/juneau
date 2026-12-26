@@ -82,7 +82,7 @@ function runCase(c) {
 		const columnSearches = R.ribbonColumnSearches(viewDef, state, columns);
 		const queryParams = R.ribbonQueryParams(viewDef, state);
 		const merged = R.mergeColumnSearches(c.userSearch || {}, columnSearches);
-		const expectedMerged = c.expect.merged || ({ ...c.userSearch || {}, ...c.expect.columnSearches || {} });
+		const expectedMerged = c.expect.merged || ({ ...c.userSearch, ...c.expect.columnSearches });
 
 		let rowIds = null;
 		if (c.expect.rowIds != null) {
@@ -102,7 +102,7 @@ function runCase(c) {
 			rowIdsOk: c.expect.rowIds == null || same(rowIds, c.expect.rowIds),
 			consoleErrorOk: c.expect.consoleError == null
 				? errors.length === 0
-				: errors.some(function (e) { return e.indexOf(c.expect.consoleError) >= 0; }),
+				: errors.some(function (e) { return e.includes(c.expect.consoleError); }),
 			actual: { state: state, columnSearches: columnSearches, queryParams: queryParams, merged: merged, rowIds: rowIds, errors: errors }
 		};
 	} catch (e) {

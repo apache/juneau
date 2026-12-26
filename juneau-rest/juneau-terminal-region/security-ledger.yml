@@ -98,10 +98,10 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: "Run id validated by pattern; numeric parameters validated and capped; downloads use no-store, nosniff and attachment disposition"
+    note: "Id pattern checked, numeric params bounded, reads and raw copy size capped"
     depends-on:
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
       juneau-rest/juneau-terminal-report:src/main/java/org/apache/juneau/terminal/report/JUnitXmlParser.java: d9f7e3072dee4fa354c9b06f032b2179ababd3ee
@@ -112,10 +112,10 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: Terminal endpoints check watch permission and validate the id before lookup
+    note: Access check precedes every source lookup
     depends-on:
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
   src/main/java/org/apache/juneau/terminal/region/TerminalNudgePublisher.java:

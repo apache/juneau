@@ -47,8 +47,6 @@ import freemarker.template.*;
  * 	  {"visibleWhen": [{"field": "status", "op": "eq", "value": "degraded"}]}
  * 	&lt;/@badge&gt;
  * </p>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192", // Repeated literals are contract wire keys; named constants would obscure the contract shape.

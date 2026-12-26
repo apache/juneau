@@ -52,8 +52,6 @@ import java.util.stream.*;
  * 	<jc>// After QueryResolver types it against a NUMERIC column, the arg's typedValue() is a BigDecimal, not "42".</jc>
  * 	Object <jv>arg</jv> = <jv>e</jv>.typedArgs().get(0);
  * </p>
- *
- * @since 10.0.0
  */
 public final class SearchExpression {
 

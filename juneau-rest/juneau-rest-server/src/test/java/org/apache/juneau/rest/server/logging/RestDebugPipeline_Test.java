@@ -24,8 +24,6 @@ import org.junit.jupiter.api.*;
 
 /**
  * Unit tests for {@link RestDebugPipeline#resolveTier(Logger)} — cumulative tier derivation from a JUL level.
- *
- * @since 10.0.0
  */
 class RestDebugPipeline_Test {
 

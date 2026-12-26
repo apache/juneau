@@ -67,8 +67,6 @@ import org.apache.juneau.rest.server.guard.*;
  * 	<li class='ja'>{@link Rest#childrenDefs()}
  * 	<li class='ja'>{@link Rest#children()}
  * </ul>
- *
- * @since 10.0.0
  */
 @Target({})
 @Retention(RUNTIME)

@@ -51,10 +51,10 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: "BadgeDirectiveModel: plain library class with accessors and helpers in module juneau-console-freemarker"
+    note: Template directive validating attributes against fixed sets
     depends-on:
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json5/Json5ParserSession.java: d7e7423d5f4319d5d64277285b3fd9b0ba303de9
   src/main/java/org/apache/juneau/console/freemarker/Bands.java:
@@ -100,10 +100,10 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: "Freemarker card directive; type, id and class values are matched against fixed patterns and unknown attributes are rejected."
+    note: Template directive validating card attributes and class tokens
     depends-on:
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json5/Json5ParserSession.java: d7e7423d5f4319d5d64277285b3fd9b0ba303de9
   src/main/java/org/apache/juneau/console/freemarker/CardRequirements.java:
@@ -161,10 +161,10 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: "Chart definition builder validating kinds, tones, same-origin paths via SafePathTemplate, topic names and field patterns before producing a card spec."
+    note: Chart definition builder with fixed kinds and same-origin path checks
     depends-on:
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json5/Json5ParserSession.java: d7e7423d5f4319d5d64277285b3fd9b0ba303de9
   src/main/java/org/apache/juneau/console/freemarker/ChoiceSection.java:
@@ -186,10 +186,10 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: "Directive validates theme, scheme and symbol attributes against allow-lists and escapes every attribute value it writes"
+    note: "Console directive; emitted attributes are escaped and theme names checked against built-in list"
     depends-on:
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/filter/CsrfBoundary.java: 91ab902e6a06957494326ba16a41f262fcdced4c
@@ -201,10 +201,10 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: "Template loader limited to a fixed prefix and rejects parent path segments; dev mode off by default"
+    note: "Mixin registering directives; template loader limited to a fixed prefix and rejects parent segments"
     depends-on:
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
   src/main/java/org/apache/juneau/console/freemarker/ConsoleSlotDirectiveModel.java:
@@ -298,10 +298,10 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: "FactsDirectiveModel: plain library class with accessors and helpers in module juneau-console-freemarker"
+    note: Template directive parsing body into facts under console
     depends-on:
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json5/Json5ParserSession.java: d7e7423d5f4319d5d64277285b3fd9b0ba303de9
   src/main/java/org/apache/juneau/console/freemarker/Fn.java:
@@ -443,10 +443,10 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: "PageSpec: plain library class with accessors and helpers in module juneau-console-freemarker"
+    note: "Page spec builder validating paths, cards and fact types"
     depends-on:
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
   src/main/java/org/apache/juneau/console/freemarker/PersistSpec.java:
@@ -625,10 +625,10 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: "Registry of toolkit packs with dependency expansion, cycle checks and synchronized access."
+    note: Registry of fixed asset packs with dependency validation
     depends-on:
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/staticfile/BasicStaticFiles.java: 47b662747c58de8d2a65f6d651440a3fba2e08a0

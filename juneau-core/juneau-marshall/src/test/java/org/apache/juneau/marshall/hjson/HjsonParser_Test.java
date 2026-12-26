@@ -155,4 +155,10 @@ class HjsonParser_Test extends TestBase {
 		var arr = m.get("arr");
 		assertTrue(arr instanceof List);
 	}
+
+	@Test void z01_trimStringsAppliesToQuotedRootValue() throws Exception {
+		var p = HjsonParser.create().trimStrings().build();
+		assertEquals("foo bar", p.read("\" foo bar \"", String.class));
+		assertEquals(" foo bar ", HjsonParser.DEFAULT.read("\" foo bar \"", String.class));
+	}
 }

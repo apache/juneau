@@ -18,8 +18,6 @@ package org.apache.juneau.rest.server.health;
 
 /**
  * Probe categories supported by the built-in health probe resource.
- *
- * @since 10.0.0
  */
 public enum HealthProbe {
 	/** Liveness probe. */

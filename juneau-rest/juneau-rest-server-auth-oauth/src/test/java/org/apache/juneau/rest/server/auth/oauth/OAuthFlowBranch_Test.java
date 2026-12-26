@@ -35,8 +35,6 @@ import com.nimbusds.oauth2.sdk.pkce.*;
 /**
  * Branch-coverage tests for the OAuth flow builders and the branches reachable without a live IdP.
  * Exercises guard-clause permutations (null/non-null optional fields, scope empty vs. populated, etc.)
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S5778" // assertThrows lambdas with chained calls; intermediate invocations do not throw in practice

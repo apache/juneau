@@ -28,7 +28,7 @@ import org.junit.jupiter.api.*;
 /** Tests for {@link RandomFunctions}. Statistical assertions are intentionally weak. */
 class RandomFunctions_Test extends TestBase {
 
-	private final VarResolver vr = VarResolver.create().functions(RandomFunctions.ALL).build();
+	private final VarResolver vr = VarResolver.create().allowFunctions("*").functions(RandomFunctions.ALL).build();
 
 	@Test void a01_rand_inRange() {
 		for (var i = 0; i < 20; i++) {

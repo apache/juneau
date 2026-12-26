@@ -52,8 +52,6 @@ import freemarker.template.utility.*;
  * via {@link DeepUnwrap#unwrap(TemplateModel)}, then an unwrapped {@link Enum} contributes its {@link Enum#name()}
  * and anything else contributes {@link String#valueOf(Object)}. Domain and value are lowercased then
  * fail-closed against {@code ^[a-z0-9_-]+$}.
- *
- * @since 10.0.0
  */
 final class TagMethodModel implements TemplateMethodModelEx {
 

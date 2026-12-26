@@ -42,8 +42,6 @@ package org.apache.juneau.rest.server.health;
  * 		}
  * 	}
  * </p>
- *
- * @since 10.0.0
  */
 public interface ReadinessStateAware {
 

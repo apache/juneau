@@ -30,7 +30,5 @@
  *     BusWebSockets.<jsm>register</jsm>(<jv>e</jv>.getServletContext(), JobsRest.<jsf>BUS</jsf>);   <jc>// "/juneau-bus/ws/{sessionId}"</jc>
  *   }
  * </p>
- *
- * @since 10.0.0
  */
 package org.apache.juneau.console.bus.websocket;

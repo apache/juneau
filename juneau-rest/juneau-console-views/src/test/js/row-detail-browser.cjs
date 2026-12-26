@@ -16,13 +16,13 @@
  */
 
 /*
- * row-detail-browser.cjs - opt-in Chromium XSS canary for row-detail slot fill (row-detail-445a).
+ * row-detail-browser.cjs - opt-in Chromium script canary for row-detail slot fill (row-detail-445a).
  *
  * Never runs in a default build.  Driven by RowDetail_BrowserTest under `mvn -Pjs-tests`.
  *
  *   Usage:  node row-detail-browser.cjs <page.html>
  *
- * Loads the REAL served juneau-views.js in headless Chromium and asserts that a hostile expand-JSON
+ * Loads the REAL served juneau-views.js in headless Chromium and asserts that a markup-bearing expand-JSON
  * field is painted with textContent (literal text, no script execution).
  */
 'use strict';
@@ -32,27 +32,27 @@ const path = require('node:path');
 const { chromium } = require('playwright');
 
 const PROBE = async function () {
-	const XSS = '<img src=x onerror="window.__juneauDetailXss=1">';
+	const SCRIPT = '<img src=x onerror="window.__juneauDetailScript=1">';
 	const NS = window.JuneauViews;
 	const I = NS?.init;
 	const out = { hasInit: typeof I?.fillDetailSlots === 'function' };
 	if (!out.hasInit) return out;
 
-	window.__juneauDetailXss = 0;
+	window.__juneauDetailScript = 0;
 
 	const slot = document.createElement('div');
 	slot.dataset.juneauField = 'title';
 	document.body.appendChild(slot);
 	const root = document.createElement('div');
 	root.appendChild(slot);
-	I.fillDetailSlots(root, { title: XSS });
+	I.fillDetailSlots(root, { title: SCRIPT });
 	out.titleText = slot.textContent;
 	out.titleImgCount = slot.querySelectorAll('img').length;
-	out.xssFired = window.__juneauDetailXss === 1;
+	out.scriptFired = window.__juneauDetailScript === 1;
 
-	const hostile = '../etc/passwd?x=http://evil'; // NOSONAR javascript:S5332 -- fixture URL, not a production endpoint
-	out.sub = I.substituteDetailUrl('/data/alerts/{id}', hostile);
-	out.subEncoded = out.sub === '/data/alerts/' + encodeURIComponent(hostile);
+	const special = '../etc/passwd?x=http://other'; // NOSONAR javascript:S5332 -- fixture URL, not a production endpoint
+	out.sub = I.substituteDetailUrl('/data/alerts/{id}', special);
+	out.subEncoded = out.sub === '/data/alerts/' + encodeURIComponent(special);
 	return out;
 };
 

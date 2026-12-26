@@ -24,6 +24,7 @@ import static org.apache.juneau.marshall.html.HtmlFormat.*;
 import static org.apache.juneau.marshall.xml.XmlFormat.*;
 
 import java.net.*;
+import java.util.*;
 
 import org.apache.juneau.commons.bean.*;
 import org.apache.juneau.commons.conversion.*;
@@ -1103,13 +1104,17 @@ public abstract class HtmlElement<SELF extends HtmlElement<SELF>> {
 	@BeanProp("a")
 	public SELF setAttrs(java.util.Map<String,Object> value) {
 		if (nn(value)) {
-			value.entrySet().forEach(x -> {
-				var key = x.getKey();
-				if (eqa(key, "url", "href") || key.endsWith("action"))
-					x.setValue(toUri(x.getValue()));
+			// Copy so the caller's map is not mutated, and tolerate null keys.
+			var copy = new LinkedHashMap<String,Object>();
+			value.forEach((key, val) -> {
+				if (nn(key) && (eqa(key, "url", "href") || key.endsWith("action")))
+					val = toUri(val);
+				copy.put(key, val);
 			});
+			attrs = copy;
+		} else {
+			attrs = null;
 		}
-		attrs = value;
 		return self();
 	}
 

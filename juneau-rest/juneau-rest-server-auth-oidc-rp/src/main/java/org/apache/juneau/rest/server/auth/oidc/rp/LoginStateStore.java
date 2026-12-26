@@ -68,8 +68,6 @@ import java.util.*;
  * 	<li class='jc'>{@link OidcRelyingParty.Builder#loginStateStore(LoginStateStore)}
  * 	<li class='jc'>{@link SessionStore}
  * </ul>
- *
- * @since 10.0.0
  */
 public interface LoginStateStore {
 

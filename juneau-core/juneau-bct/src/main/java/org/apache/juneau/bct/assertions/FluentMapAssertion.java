@@ -18,7 +18,6 @@ package org.apache.juneau.bct.assertions;
 
 import static java.util.Arrays.*;
 import static java.util.Collections.*;
-import static java.util.stream.Collectors.*;
 
 import java.io.*;
 import java.util.*;
@@ -202,7 +201,7 @@ public class FluentMapAssertion<K,V,R> extends FluentObjectAssertion<Map<K,V>,R>
 	 * @return A new assertion.
 	 */
 	public FluentListAssertion<Object,R> asValues(K...keys) {
-		return new FluentListAssertion<>(this, valueIsNull() ? null : stream(keys).map(this::get).collect(toList()), returns());
+		return new FluentListAssertion<>(this, valueIsNull() ? null : stream(keys).<Object>map(this::get).toList(), returns());
 	}
 
 	/**

@@ -43,8 +43,6 @@ import org.junit.jupiter.api.*;
  *   /mustache-templates/about.mustache       ← static "About Juneau"
  *   /mustache-templates/nested/inner.mustache ← validates multi-segment paths
  * </pre>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // Closeable test fixtures held in static fields; lifecycle managed by the test/framework, not a real leak.

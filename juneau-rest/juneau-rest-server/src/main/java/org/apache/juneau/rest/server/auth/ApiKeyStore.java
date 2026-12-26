@@ -55,8 +55,6 @@ import java.util.*;
  * 	<li class='jc'>{@link AuthenticationException}
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerAuthGuards">AuthN Guards — Bearer / API-Key / JWT</a>
  * </ul>
- *
- * @since 10.0.0
  */
 @FunctionalInterface
 public interface ApiKeyStore {

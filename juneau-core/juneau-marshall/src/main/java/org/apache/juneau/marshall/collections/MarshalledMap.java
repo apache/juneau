@@ -830,6 +830,19 @@ public class MarshalledMap extends LinkedHashMap<String,Object> {
 	}
 
 	/**
+	 * Returns <jk>true</jk> if {@link #get(Object)} returns an already-resolved value for this key.
+	 *
+	 * <p>
+	 * That is the case when the value comes from an inner map chain that ends in a {@link ResolvingMarshalledMap}.
+	 *
+	 * @param key The key.
+	 * @return <jk>true</jk> if the value returned for this key has already passed through a variable resolver.
+	 */
+	boolean isResolvedValue(Object key) {
+		return super.get(key) == null && inner instanceof MarshalledMap inner2 && inner2.isResolvedValue(key);
+	}
+
+	/**
 	 * Same as {@link Map#get(Object) get()}, but casts or converts the value to the specified class type.
 	 *
 	 * <p>

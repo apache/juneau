@@ -66,43 +66,47 @@ class PetstoreRibbonPreset_Test extends TestBase {
 	}
 
 	@Test void b01_pets() throws Exception {
-		assertRibbon("/console/pets", "pets", "search", "add-pet", "status", "species", "export", "link", "collapse", "columns", "reset", "refresh");
+		assertRibbon("/console/pets", "pets", "search", "add-pet", "status", "species", "export-buttons", "link", "collapse", "columns", "reset", "refresh");
 	}
 
 	@Test void b02_sold() throws Exception {
-		assertRibbon("/console/pets/sold", "sold", "search", "species", "export", "link", "collapse", "columns", "reset", "refresh");
+		assertRibbon("/console/pets/sold", "sold", "search", "species", "export-buttons", "link", "collapse", "columns", "reset", "refresh");
 	}
 
 	@Test void b03_orders() throws Exception {
 		var a = org.apache.juneau.console.test.PageContractAssert.assertPage(page(client(), "/console/orders?builder"));
 		a.hasCardKey("orders", "/table/ribbon/0/id", "search").hasCardKey("orders", "/table/ribbon/1/id", "new-order")
 			.hasCardKey("orders", "/table/ribbon/2/id", "status").hasCardKey("orders", "/table/ribbon/3/id", "export")
-			.hasCardKey("orders", "/table/ribbon/8/id", "refresh");
+			.hasCardKey("orders", "/table/ribbon/4/id", "copy").hasCardKey("orders", "/table/ribbon/9/id", "refresh");
 	}
 
 	@Test void b04_users() throws Exception {
-		assertRibbon("/console/users", "users", "search", "add-user", "userStatus", "export", "link", "collapse", "columns", "reset", "refresh");
+		assertRibbon("/console/users", "users", "search", "add-user", "userStatus", "export-buttons", "link", "collapse", "columns", "reset", "refresh");
 	}
 
 	@Test void b05_changes() throws Exception {
-		assertRibbon("/console/pets/changes", "changes", "search", "pending-only", "export", "link", "collapse", "columns", "reset", "refresh");
+		assertRibbon("/console/pets/changes", "changes", "search", "pending-only", "export-buttons", "link", "collapse", "columns", "reset", "refresh");
 	}
 
 	@Test void b06_store() throws Exception {
-		assertRibbon("/console/store", "stats", "search", "new-order", "export", "link", "collapse", "columns", "reset", "refresh");
+		assertRibbon("/console/store", "stats", "search", "new-order", "export-buttons", "link", "collapse", "columns", "reset", "refresh");
 	}
 
 	@Test void b07_ops() throws Exception {
-		assertRibbon("/console/ops/jobs", "jobs", "search", "restock", "export", "link", "collapse", "columns", "reset", "refresh");
-		assertRibbon("/console/ops/jobs", "species", "search", "export", "link", "collapse", "columns", "reset", "refresh");
-		assertRibbon("/console/ops/jobs", "groom-runs", "search", "groom", "export", "link", "collapse", "columns", "reset", "groom-refresh");
-		assertRibbon("/console/ops/audit", "audit", "search", "export", "link", "collapse", "columns", "reset", "refresh");
+		assertRibbon("/console/ops/jobs", "jobs", "search", "restock", "export-buttons", "link", "collapse", "columns", "reset", "refresh");
+		assertRibbon("/console/ops/jobs", "species", "search", "export-buttons", "link", "collapse", "columns", "reset", "refresh");
+		assertRibbon("/console/ops/jobs", "groom-runs", "search", "groom", "export-buttons", "link", "collapse", "columns", "reset", "groom-refresh");
+		assertRibbon("/console/ops/audit", "audit", "search", "export-buttons", "link", "collapse", "columns", "reset", "refresh");
 	}
 
 	@Test void b08_toolkits() throws Exception {
 		for (var suffix : new String[] {"", "?builder"}) {
-			for (var path : new String[] {"/console/pets", "/console/orders", "/console/users", "/console/store"})
+			for (var path : new String[] {"/console/pets", "/console/users", "/console/store"})
 				assertContains("jszip.min.js", page(client(), path + suffix));
+			// Orders exports on the server, so it loads no DataTables Buttons libraries at all.
+			var orders = page(client(), "/console/orders" + suffix);
+			assertNotContains(() -> "orders must not load the export libraries", "jszip.min.js", orders);
+			assertNotContains(() -> "orders must not load the buttons library", "buttons.html5.min.js", orders);
 			for (var path : new String[] {"/console/pets/sold", "/console/pets/changes", "/console/ops/jobs", "/console/ops/audit"}) {
 				var html = page(client(), path + suffix);
 				assertContains("buttons.html5.min.js", html);

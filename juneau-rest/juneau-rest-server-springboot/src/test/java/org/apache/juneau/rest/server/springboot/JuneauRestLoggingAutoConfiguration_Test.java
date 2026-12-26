@@ -37,8 +37,6 @@ import ch.qos.logback.classic.jul.*;
 
 /**
  * Tests for {@link JuneauRestLoggingAutoConfiguration}.
- *
- * @since 10.0.0
  */
 @org.apache.juneau.testing.SpringbootTest
 class JuneauRestLoggingAutoConfiguration_Test extends TestBase {

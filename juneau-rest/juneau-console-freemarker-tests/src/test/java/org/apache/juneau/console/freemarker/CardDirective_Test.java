@@ -36,8 +36,6 @@ import org.junit.jupiter.api.*;
 /**
  * Tests for the {@code <@card>} shared directive: adds a {@code cards[]} entry (html with a {@code <template>}, or
  * the datatables bridge), and markup is never JSON-escaped into the contract.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // MockRestClient/RestResponse are closed in try-with-resources; fluent assertStatus returns this.

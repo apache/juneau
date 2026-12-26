@@ -50,8 +50,6 @@ import com.github.mustachejava.resolver.*;
  * 	<li class='jc'>{@link MustacheResource}
  * 	<li class='jic'>{@link RawTemplateDispatcher}
  * </ul>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // Closeables here are framework-managed and not owned/closed by this class; not a real leak.

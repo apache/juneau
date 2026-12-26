@@ -50,8 +50,6 @@ import org.junit.jupiter.api.parallel.*;
  * <p>
  * The resolved op logger for a mixin-served op is {@code <hostClass>.<method>} (a JUL child of the host resource's
  * logger), so raising {@code Logger.getLogger(<hostClass>)} controls {@code isDebug()} for the {@code /echo/*} op.
- *
- * @since 10.0.0
  */
 @ResourceLock(Resources.SYSTEM_PROPERTIES)
 class EchoMixin_Enablement_Test extends TestBase {

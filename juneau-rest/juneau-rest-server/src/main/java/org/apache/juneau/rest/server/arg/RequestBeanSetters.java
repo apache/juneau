@@ -49,8 +49,6 @@ import org.apache.juneau.httppart.bean.*;
  * 	MyQuery <jv>bean</jv> = <jv>setters</jv>.newInstance();
  * 	<jv>setters</jv>.set(<jv>bean</jv>, <jv>meta</jv>.getProperty(<js>"getFoo"</js>).getGetter(), <js>"value"</js>);
  * </p>
- *
- * @since 10.0.0
  */
 public final class RequestBeanSetters {
 

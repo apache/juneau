@@ -36,8 +36,6 @@ package org.apache.juneau.console.widgets;
  *
  * <p>
  * Each constant also carries its lowercase wire token, for the hosts that do serialize a rule.
- *
- * @since 10.0.0
  */
 public enum Op {
 

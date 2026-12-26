@@ -38,12 +38,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-20"
     reviewed-tier: 0
     reviewer: haiku
-    note: Configuration bean for optional health probe servlet with standard defaults.
+    note: configuration beans with conditional defaults
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: d8039fb6f12cdeb62bdbe84f8158b5c9e2afbb19
   src/main/java/org/apache/juneau/microservice/tomcat/TomcatConfiguration.java:
     blob: c03adaa8a3c67629784b878fb673a7a290d710ad
     tier: 0
@@ -51,12 +51,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-20"
     reviewed-tier: 0
     reviewer: haiku
-    note: Configuration bean wiring Tomcat into microservice lifecycle with conditional bean defaults.
+    note: configuration beans with conditional defaults
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: d8039fb6f12cdeb62bdbe84f8158b5c9e2afbb19
       juneau-microservice/juneau-microservice:src/main/java/org/apache/juneau/microservice/Microservice.java: b75780059a195dd892696db6919adc68392b7a0e
       src/main/java/org/apache/juneau/microservice/tomcat/TomcatServerComponent.java: 5b3e23daa224838861431705e9cc9e6024989df1
   src/main/java/org/apache/juneau/microservice/tomcat/TomcatLogger.java:
@@ -78,10 +78,10 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: Launcher wiring a bean store and configuration into the microservice
+    note: Launcher wiring bean store and configuration classes
     depends-on:
       juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: d8039fb6f12cdeb62bdbe84f8158b5c9e2afbb19
       juneau-microservice/juneau-microservice:src/main/java/org/apache/juneau/microservice/Microservice.java: b75780059a195dd892696db6919adc68392b7a0e
@@ -92,14 +92,14 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 3
     reviewer: opus
     note: "Binds the connector to loopback unless juneau.bindAddress is set; owner-only temp base dir removed on stop; config servlet classes are type-checked."
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: b040498c328436c6fbbe8e9aa9509bc931ecf732
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: d8039fb6f12cdeb62bdbe84f8158b5c9e2afbb19
       juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/cp/BasicFileFinder.java: 076429638fa6dc2f90c335b4736b4d700f1e9878
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/cp/BasicFileFinder.java: f2ca58278248992eefed8fa256953fab4c7a6324
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/cp/FileFinder.java: 78169df6dbd499296d31371b200770474050ca13
       juneau-microservice/juneau-microservice:src/main/java/org/apache/juneau/microservice/Microservice.java: b75780059a195dd892696db6919adc68392b7a0e
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a

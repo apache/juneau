@@ -35,7 +35,7 @@ class SvlFunctions_Test extends TestBase {
 	// ArithmeticFunctions — edge cases
 	//------------------------------------------------------------------------------------------------------------------
 
-	private final VarResolver arith = VarResolver.create().defaultFunctions().build();
+	private final VarResolver arith = VarResolver.create().allowFunctions("*").defaultFunctions().build();
 
 	@Test void a01_divide_byZero_infinity() { assertEquals("Infinity", arith.resolve("#{divide(1, 0)}")); }
 	@Test void a02_divide_zeroByZero_nan() { assertEquals("NaN", arith.resolve("#{divide(0, 0)}")); }
@@ -53,7 +53,7 @@ class SvlFunctions_Test extends TestBase {
 	// BooleanFunctions — edge cases
 	//------------------------------------------------------------------------------------------------------------------
 
-	private final VarResolver bool = VarResolver.create().defaultFunctions().build();
+	private final VarResolver bool = VarResolver.create().allowFunctions("*").defaultFunctions().build();
 
 	@Test void b01_and_empty() { assertEquals("true", bool.resolve("#{and(true)}")); }
 	@Test void b02_or_single() { assertEquals("false", bool.resolve("#{or(false)}")); }
@@ -77,7 +77,7 @@ class SvlFunctions_Test extends TestBase {
 	// ConditionalFunctions — edge cases
 	//------------------------------------------------------------------------------------------------------------------
 
-	private final VarResolver cond = VarResolver.create().defaultFunctions().build();
+	private final VarResolver cond = VarResolver.create().allowFunctions("*").defaultFunctions().build();
 
 	@Test void c01_if_onIsTruthy() { assertEquals("yes", cond.resolve("#{if('on', 'yes', 'no')}")); }
 	@Test void c02_if_offIsFalsy() { assertEquals("no", cond.resolve("#{if('off', 'yes', 'no')}")); }
@@ -92,7 +92,7 @@ class SvlFunctions_Test extends TestBase {
 	// EncodingFunctions — edge cases
 	//------------------------------------------------------------------------------------------------------------------
 
-	private final VarResolver enc = VarResolver.create().defaultFunctions().build();
+	private final VarResolver enc = VarResolver.create().allowFunctions("*").defaultFunctions().build();
 
 	@Test void d01_base64Encode_empty() { assertEquals("", enc.resolve("#{base64Encode('')}")); }
 	@Test void d02_base64Decode_empty() { assertEquals("", enc.resolve("#{base64Decode('')}")); }
@@ -116,7 +116,7 @@ class SvlFunctions_Test extends TestBase {
 	// StringFunctions — edge cases
 	//------------------------------------------------------------------------------------------------------------------
 
-	private final VarResolver str = VarResolver.create().defaultFunctions().build();
+	private final VarResolver str = VarResolver.create().allowFunctions("*").defaultFunctions().build();
 
 	@Test void e01_substring_beyondLength() { assertEquals("", str.resolve("#{substring('hi', 99)}")); }
 	@Test void e02_upper_empty() { assertEquals("", str.resolve("#{upper('')}")); }
@@ -144,7 +144,7 @@ class SvlFunctions_Test extends TestBase {
 	// RegexFunctions — edge cases
 	//------------------------------------------------------------------------------------------------------------------
 
-	private final VarResolver regex = VarResolver.create().defaultFunctions().build();
+	private final VarResolver regex = VarResolver.create().allowFunctions("*").defaultFunctions().build();
 
 	@Test void f01_match_emptyString() { assertEquals("true", regex.resolve("#{match('', '')}")); }
 	@Test void f02_extract_noMatch() { assertEquals("", regex.resolve("#{extract('hello', '\\d+')}")); }
@@ -157,7 +157,7 @@ class SvlFunctions_Test extends TestBase {
 	// TypeConversionFunctions — edge cases
 	//------------------------------------------------------------------------------------------------------------------
 
-	private final VarResolver tc = VarResolver.create().defaultFunctions().build();
+	private final VarResolver tc = VarResolver.create().allowFunctions("*").defaultFunctions().build();
 
 	@Test void g01_toInt_negative() { assertEquals("-42", tc.resolve("#{toInt(-42)}")); }
 	@Test void g02_toLong_negative() { assertEquals("-999999999999", tc.resolve("#{toLong(-999999999999)}")); }
@@ -173,7 +173,7 @@ class SvlFunctions_Test extends TestBase {
 	// DateFunctions — edge cases
 	//------------------------------------------------------------------------------------------------------------------
 
-	private final VarResolver date = VarResolver.create().defaultFunctions().build();
+	private final VarResolver date = VarResolver.create().allowFunctions("*").defaultFunctions().build();
 
 	@Test void h01_parseDate_empty() { assertEquals("0", date.resolve("#{parseDate('')}")); }
 	@Test void h02_formatDate_negativeEpoch() {
@@ -198,7 +198,7 @@ class SvlFunctions_Test extends TestBase {
 	// JsonFunctions — edge cases
 	//------------------------------------------------------------------------------------------------------------------
 
-	private final VarResolver json = VarResolver.create().defaultFunctions().build();
+	private final VarResolver json = VarResolver.create().allowFunctions("*").defaultFunctions().build();
 
 	/** Wraps a string as a {@code '...'} SpEL literal (embedded single quotes doubled). */
 	private static String arg(String raw) {
@@ -238,7 +238,7 @@ class SvlFunctions_Test extends TestBase {
 	// RandomFunctions — edge cases
 	//------------------------------------------------------------------------------------------------------------------
 
-	private final VarResolver rnd = VarResolver.create().defaultFunctions().build();
+	private final VarResolver rnd = VarResolver.create().allowFunctions("*").defaultFunctions().build();
 
 	@Test void j01_randString_zeroLength() { assertEquals("", rnd.resolve("#{randString(0)}")); }
 	@Test void j02_randString_negativeLengthThrows() {

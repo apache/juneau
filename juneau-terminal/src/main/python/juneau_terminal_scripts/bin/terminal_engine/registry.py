@@ -20,7 +20,7 @@ from .tmux import tmux_out
 
 
 def default_dir():
-    return os.path.join(os.environ.get("TMPDIR") or "/tmp", "tmux-pane")
+    return os.path.join(os.environ.get("TMPDIR") or "/tmp", "tmux-pane")  # NOSONAR python:S5443 - the run registry is looked up by every shell, so its location is deliberate and each entry is a private temp file
 
 
 def read_reg(path):

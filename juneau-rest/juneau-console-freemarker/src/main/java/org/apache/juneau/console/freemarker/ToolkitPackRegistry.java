@@ -42,8 +42,11 @@ import org.apache.juneau.console.widgets.*;
  * 	<li>{@code "datatables-glue"} ({@link ToolkitPack.Kind#VENDOR}) &mdash; the first-party glue
  * 		({@link ViewsMixin#DATATABLES_JS_PATH}, served by {@code DataTablesMixin}); depends on {@code "datatables"}.
  * 		Every {@code <@card type="datatables">} requires it.
- * 	<li>{@code "views"} ({@link ToolkitPack.Kind#RUNTIME}) &mdash; the views runtime.  JS order is a contract: bus (first), renders,
- * 		icons, search, pagestate, urlstate, ribbon, views, config, regions, terminal-view, helpers.
+ * 	<li>{@code "svg"} ({@link ToolkitPack.Kind#RUNTIME}) &mdash; the dependency-free SVG drawing kit
+ * 		({@link ViewsMixin#SVG_JS_PATH}, {@link ViewsMixin#SVG_CSS_PATH}); no dependencies.
+ * 	<li>{@code "views"} ({@link ToolkitPack.Kind#RUNTIME}) &mdash; the views runtime; depends on {@code "svg"}, so the svg script
+ * 		loads before the views scripts.  JS order is a contract: bus (first), renders,
+ * 		icons, search, pagestate, urlstate, ribbon, grid, views, config, regions, terminal-view, helpers.
  * 		{@code juneau-urlstate.js} must precede {@code juneau-views.js} / {@code juneau-config.js}.
  * 	<li>{@code "calendar"} ({@link ToolkitPack.Kind#RUNTIME}) &mdash; the {@code juneau-calendar.*} runtime from
  * 		{@code juneau-console-widgets}, resolved through {@link #WIDGETS_RESOLVER}.
@@ -65,6 +68,14 @@ import org.apache.juneau.console.widgets.*;
  * 		a page opts in with {@code toolkit("echarts-gl")}.
  * 	<li>{@code "data"} ({@link ToolkitPack.Kind#RUNTIME}) &mdash; {@code juneau-data.js} ({@code JuneauViews.data}); depends on
  * 		{@code "views"}.
+ * 	<li>{@code "dashboard"} ({@link ToolkitPack.Kind#RUNTIME}) &mdash; {@code juneau-dashboard.js} from {@code juneau-console}
+ * 		({@link #PACK_DASHBOARD}); added by the page builder for a dashboard, never listed in {@code toolkit(...)}.
+ * 	<li>{@code "dashboard-layout"} ({@link ToolkitPack.Kind#RUNTIME}) &mdash; {@code juneau-dashboard-layout.js} from
+ * 		{@code juneau-console} ({@link #PACK_DASHBOARD_LAYOUT}); added only for a dashboard that calls
+ * 		{@code editableLayout()}; depends on {@code "dashboard"}.
+ * 	<li>{@code "connection"} ({@link ToolkitPack.Kind#RUNTIME}) &mdash; {@code juneau-connection.js} from
+ * 		{@code juneau-console} ({@link #PACK_CONNECTION}); added for any page that declares a bridge unless
+ * 		{@code connectionStatus(false)}; depends on {@code "views"}.
  * </ul>
  *
  * <p>
@@ -74,8 +85,6 @@ import org.apache.juneau.console.widgets.*;
  * page already loads through {@code init=} or {@code css=} (with a WARN), and splits the result by kind.
  * {@link #validate()} checks the static graph: unknown {@code dependsOn} names, cycles, and a VENDOR pack depending on
  * a RUNTIME pack.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192" // Repeated literals are contract wire keys; named constants would obscure the contract shape.
@@ -83,6 +92,9 @@ import org.apache.juneau.console.widgets.*;
 public final class ToolkitPackRegistry {
 
 	private static final Logger LOG = Logger.getLogger(ToolkitPackRegistry.class.getName());
+
+	/** The built-in SVG drawing kit pack: {@code juneau-svg.js} and {@code juneau-svg.css}, no dependencies. */
+	public static final String PACK_SVG = "svg";
 
 	/** The built-in views runtime pack. */
 	public static final String PACK_VIEWS = "views";
@@ -120,6 +132,19 @@ public final class ToolkitPackRegistry {
 
 	/** Dashboard chrome ({@code PageSpec.dashboard}); added by the builder, never needed in {@code toolkit(...)}. */
 	public static final String PACK_DASHBOARD = "dashboard";
+
+	/**
+	 * Dashboard layout editing ({@code juneau-dashboard-layout.js}); added by the builder only for a dashboard that calls
+	 * {@code editableLayout()}, and depends on the {@code dashboard} pack.
+	 */
+	public static final String PACK_DASHBOARD_LAYOUT = "dashboard-layout";
+
+	/**
+	 * The connection-status runtime ({@code juneau-connection.js}): the header chip and per-card stale markers.  Added by
+	 * the page for every page that declares a bridge, unless {@code PageSpec.connectionStatus(false)}; depends on the
+	 * views pack.
+	 */
+	public static final String PACK_CONNECTION = "connection";
 
 	/** The switcher card runtime ({@code juneau-switcher.js}); depends on the views pack. */
 	public static final String PACK_SWITCHER = "switcher";
@@ -206,7 +231,12 @@ public final class ToolkitPackRegistry {
 				WebJarResolver.asset(NPM, "datatables.net-buttons", "datatables.net-buttons/{version}/js/buttons.html5.min.js"))
 			.dependsOn(PACK_DATATABLES)
 			.build());
+		register(ToolkitPack.create(PACK_SVG).kind(RUNTIME).resolver(VIEWS_RESOLVER)
+			.css(ViewsMixin.SVG_CSS_PATH)
+			.js(ViewsMixin.SVG_JS_PATH)
+			.build());
 		register(ToolkitPack.create(PACK_VIEWS).kind(RUNTIME).resolver(VIEWS_RESOLVER)
+			.dependsOn(PACK_SVG)
 			.css(ViewsMixin.VIEWS_CSS_PATH, ViewsMixin.CONFIG_CSS_PATH)
 			.js(
 				// Dependency-free and read by views, regions and the console shell: it must load first (E-JS-46).
@@ -218,6 +248,8 @@ public final class ToolkitPackRegistry {
 				ViewsMixin.PAGESTATE_JS_PATH,
 				ViewsMixin.URLSTATE_JS_PATH,
 				ViewsMixin.RIBBON_JS_PATH,
+				ViewsMixin.GRID_JS_PATH,
+				ViewsMixin.COLAYOUT_JS_PATH,
 				ViewsMixin.VIEWS_JS_PATH,
 				ViewsMixin.CONFIG_JS_PATH,
 				ViewsMixin.REGIONS_JS_PATH,
@@ -225,9 +257,10 @@ public final class ToolkitPackRegistry {
 				ViewsMixin.HELPERS_JS_PATH)
 			.build());
 		// The "calendar" pack ships from juneau-console-widgets and resolves through that mixin's own
-		// cache-busting helper, not VIEWS_RESOLVER.  A page that wants it lists toolkit="views,calendar" so
-		// juneau-views.js still loads before juneau-calendar.js (shared layer stack).
+		// cache-busting helper, not VIEWS_RESOLVER.  It depends on views, so juneau-views.js always loads
+		// before juneau-calendar.js (shared layer stack), whether or not the page also lists "views".
 		register(ToolkitPack.create(PACK_CALENDAR).kind(RUNTIME).resolver(WIDGETS_RESOLVER)
+			.dependsOn(PACK_VIEWS)
 			.css(WidgetsMixin.CALENDAR_CSS_PATH)
 			.js(WidgetsMixin.CALENDAR_JS_PATH)
 			.build());
@@ -261,6 +294,14 @@ public final class ToolkitPackRegistry {
 		register(ToolkitPack.create(PACK_DASHBOARD).kind(RUNTIME).resolver(ConsoleChromeMixin::consoleAssetUrl)
 			.js(ConsoleChromeMixin.DASHBOARD_JS_PATH)
 			.dependsOn(PACK_VIEWS, PACK_DATA)
+			.build());
+		register(ToolkitPack.create(PACK_DASHBOARD_LAYOUT).kind(RUNTIME).resolver(ConsoleChromeMixin::consoleAssetUrl)
+			.js(ConsoleChromeMixin.DASHBOARD_LAYOUT_JS_PATH)
+			.dependsOn(PACK_DASHBOARD)
+			.build());
+		register(ToolkitPack.create(PACK_CONNECTION).kind(RUNTIME).resolver(ConsoleChromeMixin::consoleAssetUrl)
+			.js(ConsoleChromeMixin.CONNECTION_JS_PATH)
+			.dependsOn(PACK_VIEWS)
 			.build());
 		register(ToolkitPack.create(PACK_SWITCHER).kind(RUNTIME).resolver(ConsoleChromeMixin::consoleAssetUrl)
 			.js(ConsoleChromeMixin.SWITCHER_JS_PATH)
@@ -339,7 +380,7 @@ public final class ToolkitPackRegistry {
 	 * @return <jk>true</jk> if {@code target} is {@code root} or one of its transitive {@code dependsOn}.
 	 */
 	public synchronized boolean reaches(String root, String target) {
-		return expand(List.of(root), "reaches").stream().anyMatch(p -> p.name().equals(target));
+		return expand(List.of(root), "reaches").stream().anyMatch(p -> eq(p.name(), target));
 	}
 
 	/**

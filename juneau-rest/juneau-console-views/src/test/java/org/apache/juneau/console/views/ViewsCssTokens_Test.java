@@ -32,8 +32,6 @@ import org.junit.jupiter.api.*;
  * The views and config stylesheets spend {@code --jc-*} tokens (not light literals) on every surface a dark scheme
  * must repaint, declare the light defaults of the tokens the dark layer redeclares, and the console chrome uses
  * the text-ink roles for danger and success text.
- *
- * @since 10.0.0
  */
 class ViewsCssTokens_Test extends TestBase {
 

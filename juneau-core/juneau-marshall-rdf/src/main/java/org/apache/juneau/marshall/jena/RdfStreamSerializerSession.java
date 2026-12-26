@@ -310,7 +310,7 @@ public class RdfStreamSerializerSession extends OutputStreamSerializerSession {
 		} else if (sType.isUri() || isURI) {
 			// RDF URI gate must come before isBean/isMap/isCharSequence: values annotated with Uri need Resource emission, not literal text.
 			var uri = getUri(o);
-			if (isAbsoluteUri(uri))
+			if (isAbsoluteUri(uri) && RdfSerializerSession.isAllowedUriScheme(uri))
 				n = m.createResource(uri);
 			else
 				n = m.createLiteral(encodeTextInvalidChars(uri));
@@ -461,15 +461,17 @@ public class RdfStreamSerializerSession extends OutputStreamSerializerSession {
 			forEachEntry(c, x -> writeAnything(x, false, object(), "root", null, null)); // HTT: unreachable — see guard above.
 		} else { // HTT: unreachable false-jump target of the guard above (looseCollections is always false for stream serializers, so every write() takes this else branch, but jacoco still marks the residual jump).
 			var n = writeAnything(o, false, getExpectedRootType(o), "root", null, null);
-			Resource r;
-			if (n.isLiteral()) {
-				r = model.createResource();
-				r.addProperty(pValue, n);
-			} else {
-				r = n.asResource();
+			if (nn(n)) {
+				Resource r;
+				if (n.isLiteral()) {
+					r = model.createResource();
+					r.addProperty(pValue, n);
+				} else {
+					r = n.asResource();
+				}
+				if (ctx.isAddRootProp()) // HTT: RdfStreamSerializer.Builder only exposes language(); addRootProp is always false for stream serializers.
+					r.addProperty(pRoot, "true"); // HTT: unreachable — see guard above.
 			}
-			if (ctx.isAddRootProp()) // HTT: RdfStreamSerializer.Builder only exposes language(); addRootProp is always false for stream serializers.
-				r.addProperty(pRoot, "true"); // HTT: unreachable — see guard above.
 		}
 		RDFDataMgr.write(out.getOutputStream(), model, lang);
 	}

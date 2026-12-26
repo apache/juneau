@@ -19,6 +19,7 @@ package org.apache.juneau.commons.svl;
 import static org.apache.juneau.commons.utils.Shorts.*;
 
 import java.io.*;
+import java.util.*;
 
 /**
  * Abstract superclass of all Simple Var Language variables.
@@ -135,6 +136,17 @@ public abstract class Var {
 	 * cause a security hole.
 	 * </div>
 	 *
+	 * <p>
+	 * When this method returns <jk>false</jk>, the resolved value is treated as literal text wherever it ends up:
+	 * <ul>
+	 * 	<li>If it is passed as an argument to another variable (e.g. <js>"${X:${Y:xxx}}"</js>), the value returned by
+	 * 		the outer variable is not recursively resolved either when the literal text contains <js>'$'</js>.
+	 * 	<li>Commas and backslashes in the literal text are not treated as argument separators or escapes by
+	 * 		{@link MultipartVar}, {@link MultipartResolvingVar}, and {@link DefaultingVar} variables.
+	 * </ul>
+	 * <p>
+	 * The output of <c>#{...}</c> expressions is treated the same way.
+	 *
 	 * @return <jk>true</jk> if resolved variables should be recursively resolved.
 	 */
 	protected boolean allowRecurse() {
@@ -233,6 +245,56 @@ public abstract class Var {
 	 */
 	Object doResolveValue(VarResolverSession session, String body) throws Exception {
 		return doResolve(session, body);
+	}
+
+	/**
+	 * Same as {@link #doResolveValue(VarResolverSession, String)}, for a body that contains literal text.
+	 *
+	 * @param session The session.
+	 * @param body The var body.
+	 * @param literal The positions of the literal text in the body (see {@link TrackedText}).
+	 * @return The value, or <jk>null</jk> if absent.
+	 * @throws Exception Var-specific failure.
+	 */
+	Object doResolveValue(VarResolverSession session, String body, BitSet literal) throws Exception {
+		return doResolve(session, body, literal);
+	}
+
+	/**
+	 * Same as {@link #doResolve(VarResolverSession, String)}, for an argument that contains literal text.
+	 *
+	 * <p>
+	 * Vars that split their argument override this so that literal text never adds or shifts arguments.
+	 *
+	 * @param session The session.
+	 * @param arg The inside argument of the variable.
+	 * @param literal The positions of the literal text in the argument (see {@link TrackedText}).
+	 * @return The resolved value.
+	 * @throws Exception Any exception can be thrown.
+	 */
+	String doResolve(VarResolverSession session, String arg, BitSet literal) throws Exception {
+		return doResolve(session, arg);
+	}
+
+	/**
+	 * Returns whether the closest declaration of the specified {@code (VarResolverSession,String)} method in the
+	 * hierarchy of the specified class is in the declaring class (i.e. a subclass has not overridden it).
+	 *
+	 * @param c The var class.
+	 * @param declarer The expected declaring class.
+	 * @param methodName The method name.
+	 * @return <jk>true</jk> if the method is not overridden below the declaring class.
+	 */
+	static boolean isDeclaredBy(Class<?> c, Class<?> declarer, String methodName) {
+		for (Class<?> k = c; nn(k); k = k.getSuperclass()) {
+			try {
+				k.getDeclaredMethod(methodName, VarResolverSession.class, String.class);
+				return k == declarer;
+			} catch (@SuppressWarnings("unused") NoSuchMethodException e) {
+				// Not declared at this level.
+			}
+		}
+		return false;
 	}
 
 	/**

@@ -32,8 +32,6 @@ import org.junit.jupiter.api.*;
  * shared {@link JspDispatcher}, surfacing the no-engine diagnostic (500) rather than a 404 (which would
  * mean the child never mounted or the op never installed). Real rendering is covered by the
  * container-backed tests.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // Closeable test fixtures held in static fields; lifecycle managed by the test/framework, not a real leak.

@@ -64,7 +64,6 @@ import org.apache.juneau.commons.collections.*;
  * </p>
  *
  * @param <T> The row (bean) type.
- * @since 10.0.0
  */
 public final class SqlBeanQuerySession<T> extends BeanQuerySession<T> {
 

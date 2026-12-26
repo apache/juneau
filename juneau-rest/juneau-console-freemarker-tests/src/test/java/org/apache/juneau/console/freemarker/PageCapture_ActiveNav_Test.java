@@ -25,8 +25,6 @@ import org.junit.jupiter.api.*;
 /**
  * activeNav resolution: tab paths at depths 1-4, the {@code selected=} override, E-6, E-7, and the empty
  * fallback.
- *
- * @since 10.0.0
  */
 class PageCapture_ActiveNav_Test extends TestBase {
 

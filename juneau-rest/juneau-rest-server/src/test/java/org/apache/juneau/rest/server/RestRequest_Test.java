@@ -28,8 +28,6 @@ import org.junit.jupiter.api.*;
  * Tests for the {@code content} URL-parameter body-override method restriction in {@link RestRequest}, exercised
  * via the package-private {@link RestRequest#isContentParamMethod(String)} helper, and for small
  * {@code getContext().getXxx()}-style convenience delegates on {@link RestRequest}.
- *
- * @since 10.0.0
  */
 class RestRequest_Test {
 
@@ -73,5 +71,37 @@ class RestRequest_Test {
 		f.set(req, context);
 
 		assertSame(staticFiles, req.getStaticFiles());
+	}
+
+	@Test void a90_parseCharset_valid() {
+		assertEquals("ISO-8859-1", RestRequest.parseCharset("text/plain;charset=ISO-8859-1").name());
+		assertEquals("UTF-8", RestRequest.parseCharset("text/plain;charset=\"utf-8\"; x=y").name());
+		assertEquals("UTF-8", RestRequest.parseCharset("application/json; charset=UTF-8").name());
+		assertEquals("ISO-8859-1", RestRequest.parseCharset("text/plain ;  Charset = ISO-8859-1").name());
+	}
+
+	@Test void a91_parseCharset_unusableNames() {
+		assertNull(RestRequest.parseCharset("text/plain;charset=no-such-charset"));
+		assertNull(RestRequest.parseCharset("text/plain;charset=a b!"));
+		assertNull(RestRequest.parseCharset("text/plain;charset="));
+		assertNull(RestRequest.parseCharset("text/plain"));
+		assertNull(RestRequest.parseCharset(null));
+	}
+
+	@Test void a92_safeHost() {
+		assertEquals("example.com", RestRequest.safeHost("example.com", "x"));
+		assertEquals("[::1]", RestRequest.safeHost("[::1]", "x"));
+		assertEquals("[::1]", RestRequest.safeHost("::1", "x"));
+		assertEquals("[fe80::1%eth0]", RestRequest.safeHost("fe80::1%eth0", "x"));
+		assertEquals("fallback", RestRequest.safeHost("a/b@c", "fallback"));
+		assertEquals("localhost", RestRequest.safeHost("a b", "c/d"));
+		assertEquals("localhost", RestRequest.safeHost(null, null));
+		assertEquals("fallback", RestRequest.safeHost("host?x=1#", "fallback"));
+	}
+
+	@Test void a93_headerLine_redactsCredentials() {
+		assertEquals("Authorization: [REDACTED]", RestRequest.headerLine("Authorization", "Bearer abc"));
+		assertEquals("X-Auth-Token: [REDACTED]", RestRequest.headerLine("X-Auth-Token", "abc"));
+		assertEquals("Accept: text/plain", RestRequest.headerLine("Accept", "text/plain"));
 	}
 }

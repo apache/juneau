@@ -27,8 +27,6 @@ import java.util.*;
  * <p>
  * Holds at most {@link #DEFAULT_MAX_ENTRIES} unexpired request IDs; each ID is accepted once.  Not shared
  * between nodes.
- *
- * @since 10.0.0
  */
 public class InMemoryAuthnRequestStore implements AuthnRequestStore {
 

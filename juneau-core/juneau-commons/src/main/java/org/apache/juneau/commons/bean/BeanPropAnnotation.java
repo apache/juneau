@@ -165,7 +165,6 @@ public class BeanPropAnnotation {
 		 *
 		 * @param value The new value for this property.  Can be <jk>null</jk> (stored as-is, with no default substitution).
 		 * @return This object.
-		 * @since 10.0.0
 		 */
 		public Builder summary(String value) {
 			summary = value;

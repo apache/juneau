@@ -19,6 +19,8 @@ package org.apache.juneau.bct.assertions;
 import java.io.*;
 import java.util.function.*;
 
+import org.apache.juneau.commons.function.*; // NOSONAR java:S1128 - used only by Javadoc {@link} references
+
 
 /**
  * Used for fluent assertion calls against integers.

@@ -23,8 +23,6 @@ import org.junit.jupiter.api.*;
 /**
  * Tests for {@link RequestContent#getReader()}'s buffer-sizing policy, exercised via the package-private
  * {@link RequestContent#computeReaderBufferSize(int, long)} helper.
- *
- * @since 10.0.0
  */
 class RequestContent_Test {
 
@@ -76,5 +74,15 @@ class RequestContent_Test {
 
 	@Test void b04_hasContent_unknownLengthWithoutTransferEncoding_noBody() {
 		assertFalse(RequestContent.hasContent(-1L, false));
+	}
+
+	@Test void c01_effectiveLimit_notPositive_isUnlimited() {
+		assertEquals(Long.MAX_VALUE, RequestContent.effectiveLimit(0L));
+		assertEquals(Long.MAX_VALUE, RequestContent.effectiveLimit(-1L));
+		assertEquals(500L, RequestContent.effectiveLimit(500L));
+	}
+
+	@Test void c02_defaultCap_is256MiB() {
+		assertEquals(268_435_456L, RequestContent.DEFAULT_MAX_INPUT);
 	}
 }

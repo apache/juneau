@@ -21,7 +21,6 @@ import static org.apache.juneau.commons.utils.ThrowableUtils.*;
 
 import java.util.*;
 import java.util.concurrent.*;
-import java.util.concurrent.atomic.*;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.*;
 
@@ -184,8 +183,6 @@ public class SpringEnvironmentPropertySource implements org.apache.juneau.common
 	 * Spring Boot property name and that was already looked up and missed.  Adding, removing or replacing a property
 	 * source, and setting a system property, are detected without it.  A lookup already in progress on another thread
 	 * may still answer from the old cache; lookups that start after this method returns do not.
-	 *
-	 * @since 10.0.0
 	 */
 	public void invalidate() {
 		generation.set(null);

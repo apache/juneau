@@ -45,8 +45,6 @@ import org.apache.juneau.rest.server.*;
  * 	<li class='jc'>{@link VersionServlet}
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerComposition">REST Server — Mixins and Multi-Mount Paths</a>
  * </ul>
- *
- * @since 10.0.0
  */
 // @formatter:off
 @SuppressWarnings({

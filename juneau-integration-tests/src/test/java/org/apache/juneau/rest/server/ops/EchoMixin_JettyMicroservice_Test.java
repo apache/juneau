@@ -51,8 +51,6 @@ import jakarta.servlet.*;
  * 	<li>Sensitive-header redaction surviving the network stack &mdash; an {@code Authorization}
  * 		header sent over real HTTP must NEVER be reflected back in the response body.
  * </ul>
- *
- * @since 10.0.0
  */
 @org.apache.juneau.testing.JettyMicroserviceTest
 class EchoMixin_JettyMicroservice_Test extends TestBase {

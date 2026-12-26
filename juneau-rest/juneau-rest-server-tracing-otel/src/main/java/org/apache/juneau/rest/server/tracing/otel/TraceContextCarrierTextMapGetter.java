@@ -36,8 +36,6 @@ import io.opentelemetry.context.propagation.*;
  * entirely on the standard {@link TextMapPropagator} contract &mdash; extraction that finds nothing
  * usable for a given concern returns the supplied {@link io.opentelemetry.context.Context} unmodified
  * &mdash; so no bespoke precedence-merging logic lives here or in {@link OtelTracerHook}.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S6548" // Singleton pattern is intentional; INSTANCE is a stateless, thread-safe TextMapGetter implementation.

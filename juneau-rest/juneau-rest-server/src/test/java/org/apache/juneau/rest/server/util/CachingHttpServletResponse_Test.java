@@ -30,8 +30,6 @@ import jakarta.servlet.http.*;
 /**
  * Tests for {@link CachingHttpServletResponse} &mdash; lazy stream acquisition, capture-cap enforcement, the bulk
  * {@code write(byte[],int,int)} override, and the teeing {@link CachingHttpServletResponse#getWriter()} path.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // Mockito mocks / in-memory streams; nothing to close.

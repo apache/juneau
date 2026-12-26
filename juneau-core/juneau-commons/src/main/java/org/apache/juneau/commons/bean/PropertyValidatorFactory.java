@@ -35,7 +35,6 @@ import java.util.*;
  *
  * @see PropertyValidator
  * @see PropertyValidators
- * @since 10.0.0
  */
 @FunctionalInterface
 public interface PropertyValidatorFactory {

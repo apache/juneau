@@ -42,7 +42,8 @@ import org.apache.juneau.rest.server.view.*;
  * {@code ?variant=} picks how the {@code orders} source behaves ({@code ok}, {@code slow}, {@code truncated} or
  * {@code error}; {@code right} behaves as {@code ok} and puts the rail on the right) and {@code ?v=} sets the persist version.  {@code /series/<variant>} serves one CSV row per UTC day in
  * {@code [start, end)}, filtered by {@code reasons}, {@code q} and {@code lateOnly}; {@code /requests} counts the series
- * requests, so a test can see Refresh and Clear cache reach the server.
+ * requests, so a test can see Refresh and Clear cache reach the server.  The grid is viewer-editable (the Orders per day chart
+ * is required, so it cannot be hidden).
  *
  * <h2 class='section'>Example:</h2>
  * <p class='bcode'>

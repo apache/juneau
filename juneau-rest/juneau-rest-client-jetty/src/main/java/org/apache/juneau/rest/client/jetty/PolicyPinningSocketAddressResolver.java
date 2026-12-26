@@ -37,8 +37,6 @@ import org.eclipse.jetty.util.*;
  * pin, and a guarded request can never be handed an idle connection that an unguarded request to the same origin
  * opened without it. Keying on the destination rather than on the calling thread also keeps the pin in force when
  * Jetty opens a connection for a queued guarded request from one of its own threads.
- *
- * @since 10.0.0
  */
 final class PolicyPinningSocketAddressResolver implements SocketAddressResolver {
 

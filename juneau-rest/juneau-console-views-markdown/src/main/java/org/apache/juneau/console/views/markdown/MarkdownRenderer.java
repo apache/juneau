@@ -53,8 +53,6 @@ import java.util.*;
  * <ul>
  * 	<li class='jc'>{@link CommonmarkMarkdownRenderer}
  * </ul>
- *
- * @since 10.0.0
  */
 public interface MarkdownRenderer {
 

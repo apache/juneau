@@ -33,8 +33,6 @@ import com.nimbusds.jwt.*;
 /**
  * Security-critical tests for {@link JwtTokenValidator}: algorithm-confusion attacks, the
  * "none" algorithm, and the HS256 opt-in path.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S5778"  // assertThrows lambdas with chained calls; intermediate invocations do not throw in practice

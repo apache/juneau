@@ -36,8 +36,6 @@ import org.junit.jupiter.api.*;
  * {@code BasicRestOperations.getHtdoc(...)} method does not pollute the spec independently
  * of what the mixin emits. The generated spec must list the host's own {@code /items} endpoint
  * but NOT the static-file mounts contributed by the mixin.
- *
- * @since 10.0.0
  */
 class StaticFilesMixin_OpenApiHidden_Test extends TestBase {
 
@@ -47,7 +45,7 @@ class StaticFilesMixin_OpenApiHidden_Test extends TestBase {
 	 * independently of the mixin. The spec generator needs a {@code SwaggerProvider} bean to
 	 * generate; we wire it explicitly via {@link Rest#swaggerProvider}.
 	 */
-	@Rest(
+	@Rest(management="DELEGATE", 
 		mixins={StaticFilesMixin.class, OpenApiMixin.class},
 		swaggerProvider=BasicSwaggerProvider.class
 	)
@@ -91,7 +89,7 @@ class StaticFilesMixin_OpenApiHidden_Test extends TestBase {
 	 * {@code @OpSwagger(ignore=true)} so {@code /htdocs/*} must NOT appear in the generated spec
 	 * even when the new mixin is not mounted.
 	 */
-	@Rest
+	@Rest(management="DELEGATE")
 	public static class B extends BasicRestServlet {
 		private static final long serialVersionUID = 1L;
 		@RestGet(path="/items") public String items() { return "items"; }

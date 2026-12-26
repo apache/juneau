@@ -89,10 +89,10 @@ function makeConsole() {
 		debug: function (...a) { rec.logs.push(a.map(String).join(' ')); }
 	};
 	rec.errorsMatching = function (needle) {
-		return rec.errors.filter(function (e) { return e.indexOf(needle) >= 0; });
+		return rec.errors.filter(function (e) { return e.includes(needle); });
 	};
 	rec.warnsMatching = function (needle) {
-		return rec.warns.filter(function (e) { return e.indexOf(needle) >= 0; });
+		return rec.warns.filter(function (e) { return e.includes(needle); });
 	};
 	return rec;
 }
@@ -146,7 +146,7 @@ function load(rendersJsPath, viewsJsPath, regionsJsPath, opts) {
 		// NOSONAR javascript:S1523 -- loading the production juneau-renders.js/juneau-views.js/juneau-regions.js
 		// (and, when supplied, juneau-helpers.js) sources into a VM sandbox is this harness's
 		// intended mechanism for exercising them under the DOM shim; inputs are fixed local file paths supplied by
-		// the test, never attacker-controlled data.
+		// the test, never caller-supplied data.
 		vm.runInNewContext(fs.readFileSync(path.resolve(file), 'utf8'), sandbox, { filename: path.basename(file) }); // NOSONAR javascript:S1523 -- the harness evaluates the module's own bundled script
 	}
 

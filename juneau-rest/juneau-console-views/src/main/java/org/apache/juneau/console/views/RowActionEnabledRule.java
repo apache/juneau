@@ -48,8 +48,6 @@ import org.apache.juneau.console.widgets.Op;
  * <ul>
  * 	<li class='jc'>{@link RowAction}
  * </ul>
- *
- * @since 10.0.0
  */
 @BeanType(properties="field,op,value,reason")
 public class RowActionEnabledRule {

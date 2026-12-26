@@ -87,6 +87,7 @@ import org.apache.juneau.rest.server.arg.*;
 import org.apache.juneau.rest.server.auth.*;
 import org.apache.juneau.rest.server.config.*;
 import org.apache.juneau.rest.server.filter.*;
+import org.apache.juneau.rest.server.guard.*;
 import org.apache.juneau.rest.server.httppart.*;
 import org.apache.juneau.rest.server.logging.*;
 import org.apache.juneau.rest.server.metrics.*;
@@ -222,8 +223,6 @@ public class RestContext extends Context {
 	 * 	{@link ResolvedMixin} that produced a per-mixin sub-context (parent-linked to the host so that
 	 * 	{@link RestContext#getRestAnnotationsForProperty(String) annotation-property walks} prepend the host's
 	 * 	{@code @Rest} chain before the mixin's own).
-	 *
-	 * @since 10.0.0
 	 */
 	@SuppressWarnings({
 		"java:S6218" // Args is a transient constructor-parameter holder; it is never compared for equality or used as a map key, so array-identity semantics on the paths[] component are irrelevant.
@@ -305,8 +304,6 @@ public class RestContext extends Context {
 	 *
 	 * @param type The mixin class.
 	 * @param overrides The host-declared override annotation, or {@link MixinAnnotation#DEFAULT} for a bare class.
-	 *
-	 * @since 10.0.0
 	 */
 	public static record ResolvedMixin(Class<?> type, Mixin overrides) {
 
@@ -361,8 +358,6 @@ public class RestContext extends Context {
 	 *
 	 * @param type The child class.
 	 * @param seed The host-declared seed annotation, or {@link ChildAnnotation#DEFAULT} for a bare class.
-	 *
-	 * @since 10.0.0
 	 */
 	public static record ResolvedChild(Class<?> type, Child seed) {
 
@@ -427,8 +422,6 @@ public class RestContext extends Context {
 	 * org.apache.juneau.rest.server.config.DefaultConfig DefaultConfig} fallback.  This ranks the seed below
 	 * everything the child itself declares (so the child's own explicit value wins for child-wins scalars, and
 	 * the child's own {@code noInherit} cutoff naturally cuts the seed too) but above the framework defaults.
-	 *
-	 * @since 10.0.0
 	 */
 	public sealed interface ContextKind permits ContextKind.Root, ContextKind.Child, ContextKind.Mixin {
 
@@ -561,7 +554,6 @@ public class RestContext extends Context {
 		 *
 		 * @param value The new mount paths, or {@code null} to inherit. Empty array clears.
 		 * @return This object.
-		 * @since 10.0.0
 		 */
 		public Builder paths(String...value) {
 			paths = value;
@@ -585,7 +577,6 @@ public class RestContext extends Context {
 		 *
 		 * @param value {@code false} to disable MDC propagation on this resource.
 		 * @return This object.
-		 * @since 10.0.0
 		 */
 		public Builder mdcAsyncPropagation(boolean value) {
 			mdcAsyncPropagation = value;
@@ -604,7 +595,6 @@ public class RestContext extends Context {
 		 *
 		 * @param beanName The bean-store name of the {@link Executor} to use, or {@code null} to clear.
 		 * @return This object.
-		 * @since 10.0.0
 		 */
 		public Builder asyncCompletionExecutor(String beanName) {
 			asyncCompletionExecutorName = beanName;
@@ -626,7 +616,6 @@ public class RestContext extends Context {
 		 *
 		 * @param value {@code true} to defer child construction to first invocation.
 		 * @return This object.
-		 * @since 10.0.0
 		 */
 		public Builder lazyChildInit(boolean value) {
 			lazyChildInit = value;
@@ -733,7 +722,6 @@ public class RestContext extends Context {
 	 * 	elements, and to back the resolver session for bean-driven SVL vars like {@code ${C:key}}. May be
 	 * 	{@code null} (SVL is then skipped; literals pass through unchanged).
 	 * @return The resolved paths array (never {@code null}; possibly empty).
-	 * @since 10.0.0
 	 */
 	public static String[] resolveTopLevelPaths(Class<?> resourceClass, Object resource, BeanStore store) {
 		var ap = AnnotationProvider.INSTANCE;
@@ -1047,7 +1035,6 @@ public class RestContext extends Context {
 	 *
 	 * @return {@code true} if this is a mixin sub-context, {@code false} for top-level resources and child
 	 * 	resources.
-	 * @since 10.0.0
 	 */
 	public boolean isMixinContext() { return isMixinContext; }
 
@@ -1060,7 +1047,6 @@ public class RestContext extends Context {
 	 * {@link #getMessages()}, {@link #getVarResolver()}, {@code getFullPath()}, and the bean-store layering.
 	 *
 	 * @return The parent context, or {@code null} for top-level (host) resources.
-	 * @since 10.0.0
 	 */
 	public RestContext getParentContext() { return parentContext; }
 
@@ -1412,7 +1398,6 @@ public class RestContext extends Context {
 	 * Returns the effective (root-to-this) authenticator chain for this resource.
 	 *
 	 * @return The effective authenticator chain, never <jk>null</jk>; may be empty.
-	 * @since 10.0.0
 	 */
 	public List<RestAuthenticator> getEffectiveAuthenticators() {
 		return effectiveAuthenticators.get();
@@ -1429,7 +1414,6 @@ public class RestContext extends Context {
 	 *
 	 * @param session The op session for this request.
 	 * @throws AuthenticationException If credentials are present but invalid.
-	 * @since 10.0.0
 	 */
 	protected void authenticate(RestOpSession session) throws AuthenticationException {
 		var auths = getEffectiveAuthenticators();
@@ -2137,8 +2121,6 @@ public class RestContext extends Context {
 	 * {@code parentContext} pointing at this host context.  That parent-linkage drives the inheritance walk in
 	 * {@link #getRestAnnotationsForProperty(String)} for serializers, parsers, encoders, converters, response
 	 * processors, REST op args, guards, restDebugFormatter, messages, varResolver tokens, etc.
-	 *
-	 * @since 10.0.0
 	 */
 	private final Memoizer<Map<Class<?>,RestContext>> mixinContexts = memoizer(() -> {
 		if (isMixinContextField())
@@ -2198,7 +2180,6 @@ public class RestContext extends Context {
 	 * Returns an empty map when this context is itself a mixin sub-context, or when no mixins are declared.
 	 *
 	 * @return An unmodifiable map of mixin class to its sub-{@link RestContext}; never {@code null}.
-	 * @since 10.0.0
 	 */
 	public Map<Class<?>,RestContext> getMixinContexts() { return mixinContexts.get(); }
 
@@ -2213,7 +2194,6 @@ public class RestContext extends Context {
 	 * (multi) are unioned; an empty result means "no host re-mount" (the mixin's own op paths apply unchanged).
 	 *
 	 * @return The normalized, de-duplicated mount-prefix tokens (no slashes), or an empty list when none; never {@code null}.
-	 * @since 10.0.0
 	 */
 	public List<String> getMixinMountPrefixes() { return mixinMountPrefixes.get(); }
 
@@ -2444,7 +2424,6 @@ public class RestContext extends Context {
 	 *
 	 * @param args The bootstrap arguments. Must not be <jk>null</jk>.
 	 * @throws Exception If any initialization problems were encountered.
-	 * @since 10.0.0
 	 */
 	public RestContext(Args args) throws Exception {
 		this(new Builder(args));
@@ -2831,6 +2810,10 @@ public class RestContext extends Context {
 		// programmatically), force-evaluate the memoizer now so "bean not found" surfaces at context
 		// init time rather than lazily on the first request.
 		checkAsyncCompletionExecutorPresent();
+
+		// Startup-fail on a bad @Rest(management) value or ROLES without roles; warn when roles are set but unused.
+		checkManagementConfiguration();
+		logManagementDenied();
 
 		if (isEagerInit()) {
 				// Force-fire the framework-bean memoizers in dependency-friendly order so their @Rest()
@@ -3258,6 +3241,46 @@ public class RestContext extends Context {
 	/**
 	 * Trusted origins for the cross-site check; resolved from {@code @Rest(allowedOrigins)}, default empty.
 	 */
+	private final Memoizer<Boolean> trustForwardedHeaders = memoizer(() ->
+		mergeReplacedBooleanAttribute("trustForwardedHeaders", false));
+
+	/**
+	 * The {@link ManagementLevel} applied to {@link ManagementEndpoint} operations of this context.
+	 *
+	 * <p>
+	 * Resolved from {@code @Rest(management)} (most-derived non-blank wins; SVL variables resolved; case-insensitive).
+	 * A blank value means "not set" and resolves to an empty result, so each management class uses its own default.
+	 * An unknown value fails the first evaluation, which
+	 * happens during context initialization.
+	 */
+	private final Memoizer<Optional<ManagementLevel>> managementLevel = memoizer(() -> {
+		var s = trim(mergeReplacedStringAttribute("management", ""));
+		if (isEmpty(s))
+			return Optional.<ManagementLevel>empty();
+		var upper = s.toUpperCase(Locale.ROOT);
+		return Optional.of(Arrays.stream(ManagementLevel.values()).filter(x -> eq(x.name(), upper)).findFirst()
+			.orElseThrow(() -> new InternalServerError(
+				"Invalid @Rest(management) value \"%s\" on %s; allowed values are %s.",
+				s, getResourceClass().getSimpleName(),
+				Arrays.stream(ManagementLevel.values()).map(Enum::name).collect(Collectors.joining(", ")))));
+	});
+
+	/**
+	 * The roles that may use the management endpoints of this context when the level is {@link ManagementLevel#ROLES}.
+	 *
+	 * <p>
+	 * Resolved from {@code @Rest(managementRoles)} (most-derived non-empty wins, independent of the level).
+	 */
+	private final Memoizer<Set<String>> managementRoles = memoizer(() -> {
+		var v = new AtomicReference<Set<String>>(Set.of());
+		restAnnotationsForPropertySortedByRank("managementRoles").forEach(ai -> {
+			var roles = resolveCdl(ai.getStringArray("managementRoles")).filter(StringUtils::isNotBlank).collect(Collectors.toCollection(LinkedHashSet::new));
+			if (! roles.isEmpty())
+				v.set(u(roles));
+		});
+		return v.get();
+	});
+
 	private final Memoizer<Set<String>> allowedOrigins = memoizer(() ->
 		u(newCaseInsensitiveSet(mergeReplacedStringAttribute("allowedOrigins", ""))));
 
@@ -4131,7 +4154,6 @@ public class RestContext extends Context {
 	 * correlation id for every request.
 	 *
 	 * @return The effective request-id settings.  Never <jk>null</jk>.
-	 * @since 10.0.0
 	 */
 	public RequestIdSettings getRequestIdSettings() {
 		return requestIdSettings.get();
@@ -4363,7 +4385,6 @@ public class RestContext extends Context {
 	 * </ul>
 	 *
 	 * @return The resolved mount paths (never {@code null}; possibly empty).
-	 * @since 10.0.0
 	 */
 	public String[] getPaths() { return cp(paths); }
 
@@ -4521,7 +4542,6 @@ public class RestContext extends Context {
 	 * </p>
 	 *
 	 * @return The bean store exposed to child resources.
-	 * @since 10.0.0
 	 */
 	public WritableBeanStore getInheritableBeanStore() { return inheritableBeanStore; }
 
@@ -4810,6 +4830,31 @@ public class RestContext extends Context {
 	public Set<String> getAllowedOrigins() { return allowedOrigins.get(); }
 
 	/**
+	 * Returns whether the <c>X-Forwarded-Host</c> request header is trusted when matching an <c>Origin</c> against the allowed origins.
+	 *
+	 * @return <jk>true</jk> if forwarded host headers are trusted.  The default is <jk>false</jk>.
+	 * @see Rest#trustForwardedHeaders()
+	 */
+	public boolean isTrustForwardedHeaders() { return trustForwardedHeaders.get(); }
+
+	/**
+	 * Returns the {@link ManagementLevel} set with {@code @Rest(management)} for this context.
+	 *
+	 * @return The explicit level, or an empty result when it is not set, in which case each management class uses its
+	 * 	own default (see {@link ReadOnlyManagementEndpoint}).
+	 * @see Rest#management()
+	 */
+	public Optional<ManagementLevel> getManagementLevel() { return managementLevel.get(); }
+
+	/**
+	 * Returns the roles that may use the management endpoints of this context when the level is {@link ManagementLevel#ROLES}.
+	 *
+	 * @return An unmodifiable set of role names.  Never <jk>null</jk>.
+	 * @see Rest#managementRoles()
+	 */
+	public Set<String> getManagementRoles() { return managementRoles.get(); }
+
+	/**
 	 * Returns whether it's safe to render stack traces in HTTP responses.
 	 *
 	 * <p>
@@ -4964,7 +5009,6 @@ public class RestContext extends Context {
 	 * host resource's.
 	 *
 	 * @return The bound instance. Never <jk>null</jk>.
-	 * @since 10.0.0
 	 */
 	public RestContextProperties getRestContextProperties() {
 		return restContextProperties.get();
@@ -4994,7 +5038,6 @@ public class RestContext extends Context {
 	 * {@code null} when {@code @Rest(asyncCompletionExecutor)} is unset (natural completion thread).
 	 *
 	 * @return The executor, or {@code null} if no async-completion executor is configured.
-	 * @since 10.0.0
 	 */
 	public Executor getAsyncCompletionExecutor() { return asyncCompletionExecutor.get(); }
 
@@ -5027,7 +5070,6 @@ public class RestContext extends Context {
 	 * </ul>
 	 *
 	 * @return <jk>true</jk> if lazy child initialization is enabled.
-	 * @since 10.0.0
 	 */
 	public boolean isLazyChildren() {
 		return builder.lazyChildInit != null ? builder.lazyChildInit : lazyChildrenAnnotation.get();
@@ -5144,6 +5186,63 @@ public class RestContext extends Context {
 			: mergeReplacedStringAttribute("asyncCompletionExecutor", null);
 		if (inb(name))
 			asyncCompletionExecutor.get(); // throws IllegalStateException if bean is missing
+	}
+
+	/**
+	 * Evaluates the management level and roles so a bad configuration fails at context init.
+	 *
+	 * @throws InternalServerError when the level is not a legal value, or is {@code ROLES} with no roles.
+	 */
+	private void checkManagementConfiguration() {
+		var level = getManagementLevel().orElse(null);
+		var roles = getManagementRoles();
+		if (level == ManagementLevel.ROLES && roles.isEmpty())
+			throw new InternalServerError("@Rest(management=\"ROLES\") on %s requires at least one @Rest(managementRoles).", getResourceClass().getSimpleName());
+		if (level != ManagementLevel.ROLES && ! roles.isEmpty() && ! isMixinContextField())
+			LOG.warning("@Rest(managementRoles) on %s is ignored because @Rest(management) is not ROLES.", getResourceClass().getSimpleName());
+	}
+
+	/**
+	 * Logs, once per host context at startup, which management classes are denied and the setting that enables them.
+	 *
+	 * <p>
+	 * Runs at initialization so the line appears without waiting for the first request.
+	 */
+	private void logManagementDenied() {
+		if (isMixinContextField())
+			return;
+		try {
+			var classes = new LinkedHashSet<Class<?>>();
+			classes.add(getResourceClass());
+			for (var rm : getResolvedMixins())
+				classes.add(rm.type());
+			var explicit = getManagementLevel().orElse(null);
+			Predicate<Class<?>> isDenied = c -> {
+				if (explicit != null)
+					return explicit == ManagementLevel.DENY;
+				return ! ReadOnlyManagementEndpoint.class.isAssignableFrom(c);
+			};
+			var denied = classes.stream()
+				.filter(ManagementEndpoint.class::isAssignableFrom)
+				.filter(isDenied)
+				.toList();
+			if (denied.isEmpty())
+				return;
+			var simpleCounts = new HashMap<String,Integer>();
+			denied.forEach(c -> simpleCounts.merge(c.getSimpleName(), 1, Integer::sum));
+			var names = denied.stream()
+				.map(c -> simpleCounts.get(c.getSimpleName()) > 1 ? c.getName() : c.getSimpleName())
+				.distinct()
+				.sorted()
+				.toList();
+			var host = getResourceClass().getSimpleName();
+			var list = names.size() == 1
+				? names.get(0)
+				: String.join(", ", names.subList(0, names.size() - 1)) + " and " + names.get(names.size() - 1);
+			getLogger().info("%s on %s %s denied; set @Rest(management=\"AUTHENTICATED\"|\"ROLES\"|\"DELEGATE\") on %s to enable it.", list, host, names.size() == 1 ? "is" : "are", host);
+		} catch (RuntimeException e) {
+			// A broken mixin declaration surfaces when the operations are built; the notice is advisory only.
+		}
 	}
 
 	private void initializeFrameworkBeansForRestOps() {
@@ -5788,6 +5887,9 @@ public class RestContext extends Context {
 			.a("allowCrossSite", isAllowCrossSite())
 			.a("allowedHeaderParams", getAllowedHeaderParams())
 			.a("allowedOrigins", getAllowedOrigins())
+			.a("trustForwardedHeaders", isTrustForwardedHeaders())
+			.a("management", getManagementLevel().orElse(null))
+			.a("managementRoles", getManagementRoles())
 			.a("allowedMethodHeaders", getAllowedMethodHeaders())
 			.a("allowedMethodParams", getAllowedMethodParams())
 			.a("allowedResponseHeaders", getAllowedResponseHeaders())

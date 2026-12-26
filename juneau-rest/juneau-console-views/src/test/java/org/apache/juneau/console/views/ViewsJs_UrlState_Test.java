@@ -81,6 +81,7 @@ class ViewsJs_UrlState_Test extends TestBase {
 		assertTrue(body.contains("'tab('"), body);
 		assertTrue(body.contains("'filter('"), body);
 		assertTrue(body.contains("'sort('"), body);
+		assertTrue(body.contains("'search('"), body);
 		// View-Settings / nested-table shapes are never part of the grammar.
 		assertFalse(body.contains("'subview('"), body);
 		assertFalse(body.contains("'visible('"), body);
@@ -271,6 +272,11 @@ class ViewsJs_UrlState_Test extends TestBase {
 			"filter(a\\,b\\=c=$eq(1)),[a,b=c|$eq(1)],[status=$eq(OPEN),name=$in(a,b),score=$gt(5)],expr|$eq(a=b)");
 	}
 
+	@Test void b01c_filterAndTabValuesSurviveTheQueryString() {
+		var r = report();
+		assertBean(r, "filterSafeNoRawSeparators,filterSafeRoundTrip", "true,a&b|name=$like(50% a&b#c+d)|x y=$eq(1)");
+	}
+
 	@Test void b01b_dollarPrefixedColumnName_escapedOnEncode_restoredOnDecode() {
 		var r = report();
 		// ClauseParser.escape escapes a LEADING '$' in a key; this is its JS-side mirror.
@@ -285,8 +291,24 @@ class ViewsJs_UrlState_Test extends TestBase {
 	@Test void b03_unknownDirectivesAreDropped_soNestedAndViewSettingsNeverLeakIn() {
 		var r = report();
 		// subview / visible / options were all discarded; only the tab and the real filter remain.
-		assertBean(r, "hostileTab,hostileFilters,hostileSort,hostileEncoded",
-			"main,[status=$eq(OK)],<null>,tab(main);filter(status=$eq(OK))");
+		assertBean(r, "specialTab,specialFilters,specialSort,specialEncoded",
+			"main,[status=$eq(OK)],0,tab(main);filter(status=$eq(OK))");
+	}
+
+	@Test void b03a_searchTextRoundTripsAndIsQuerySafe() {
+		var r = report();
+		assertBean(r, "searchAllRoundTrip,searchAllQuerySafe,searchEmptyIsEmptyState,searchMakesNonEmpty,searchIsReserved,searchThroughQueryString",
+			"true,true,true,false,false,true");
+	}
+
+	@Test void b03b_multiKeySortRoundTripsInOrder() {
+		var r = report();
+		assertBean(r, "multiSortEncoded,multiSort,singleSortIsArray,noSortIsEmptyArray,singleObjectStillEncodes,repeatedSortDirectives,sortCap,combined,sortIsNonEmptyState",
+			"sort(shipDate=desc,id=asc),shipDate=desc,id=asc,1,0,sort(id=desc),a=asc,b=desc,8,t|a,b|1|desc,false");
+	}
+
+	@Test void b03c_threeKeySortRoundTripsInOrder() {
+		assertEquals("sort(shipDate=desc,id=asc,status=desc)|shipDate=desc+id=asc+status=desc", report().get("threeKeySort"));
 	}
 
 	@Test void b04_readFromSearchExtractsStateParam() {
@@ -370,6 +392,18 @@ class ViewsJs_UrlState_Test extends TestBase {
 	@Test void c06_nestedTableIsNeverPrimary() {
 		var r = liveReport();
 		assertEquals(true, r.get("nestedNotPrimary"));
+	}
+
+	@Test void c07_liveState_carriesSearchAndEverySortKey_defaultOrderAddsNothing() {
+		var r = liveReport();
+		assertBean(r, "liveDefaultOrderEmpty,liveSearch,liveSortKeys,liveEncodes",
+			"true,a&b,petId:desc,id:asc,search(a%26b);sort(petId=desc,id=asc)");
+	}
+
+	@Test void c08_initialStateSeam_seedsSearchOrderAndServerColumnsOnly() {
+		var r = liveReport();
+		assertBean(r, "seed{search,order,status,other,seededColumns,consumed}", "{urgent,[[2,\"desc\"]],placed,true,status,true}");
+		assertBean(r, "seedClient{search,order,status}", "{true,true,true}");
 	}
 
 	//------------------------------------------------------------------------------------------------------------------

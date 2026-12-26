@@ -18,8 +18,6 @@ package org.apache.juneau.commons.secret;
 
 /**
  * Provider for {@link EnvVarSecretStore}, discoverable through {@link SecretStores#fromServiceLoader()}.
- *
- * @since 10.0.0
  */
 public class EnvVarSecretStoreProvider implements SecretStoreProvider {
 

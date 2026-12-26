@@ -52,8 +52,6 @@ import org.junit.jupiter.api.*;
  * 	var <jv>java</jv> = <jsm>assertPage</jsm>(<jsm>renderSpec</jsm>(<js>"03-table-every-feature"</js>)).isValid();
  * 	<jv>ftl</jv>.isTwinOf(<jv>java</jv>);
  * </p>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // MockRestClient/RestResponse are closed in try-with-resources; fluent assertStatus returns this.
@@ -106,7 +104,13 @@ class PageSpec_Parity_Test extends TestBase {
 		Map.entry("24-custom-card-markup", Cases::customCardMarkup),
 		Map.entry("25-quick-stats-segmented-meter", Cases::quickStatsSegmentedMeter),
 		Map.entry("27-quick-stats-builder-edge", Cases::quickStatsBuilderEdge),
-		Map.entry("28-saved-views-off", Cases::savedViewsOff));
+		Map.entry("28-saved-filters-off", Cases::savedFiltersOff),
+		Map.entry("29-sticky-header-and-sort-keys", Cases::stickyHeaderAndSortKeys),
+		Map.entry("31-keyboard-grid-off", Cases::keyboardGridOff),
+		Map.entry("30-copy-and-export-format", Cases::copyAndExportFormat),
+		Map.entry("32-column-layout", Cases::columnLayout),
+		Map.entry("33-footer-totals", Cases::footerTotals),
+		Map.entry("34-grouping", Cases::grouping));
 
 	private static String get(String path) throws Exception {
 		try (var c = MockRestClient.buildLax(Host.class); var rsp = c.get(path).run()) {
@@ -157,7 +161,13 @@ class PageSpec_Parity_Test extends TestBase {
 	@Test void case07_rowActionsEnabledWhen() throws Exception { assertParity("07-row-actions-enabled-when", table("t", "rowActions")); }
 	@Test void case08_searchableColumnOperators() throws Exception { assertParity("08-searchable-column-operators", table("t", "columns")); }
 	@Test void case09_serverDataMode() throws Exception { assertParity("09-server-data-mode", table("t", "dataMode")); }
-	@Test void case28_savedViewsOff() throws Exception { assertParity("28-saved-views-off", table("t", "savedViewsInRibbon")); }
+	@Test void case30_copyAndExportFormat() throws Exception { assertParity("30-copy-and-export-format", table("t", "copyMaxRows", "ribbon", "columns")); }
+	@Test void case28_savedFiltersOff() throws Exception { assertParity("28-saved-filters-off", table("t", "savedFiltersInRibbon")); }
+	@Test void case29_stickyHeaderAndSortKeys() throws Exception { assertParity("29-sticky-header-and-sort-keys", table("t", "stickyHeader", "maxSortKeys")); }
+	@Test void case31_keyboardGridOff() throws Exception { assertParity("31-keyboard-grid-off", table("t", "keyboardGrid")); }
+	@Test void case32_columnLayout() throws Exception { assertParity("32-column-layout", table("t", "freezeColumns", "columnResize", "responsive", "columns")); }
+	@Test void case34_grouping() throws Exception { assertParity("34-grouping", table("t", "group", "columns")); }
+	@Test void case33_footerTotals() throws Exception { assertParity("33-footer-totals", table("t", "footer", "columns")); }
 	@Test void case10_quickStats() throws Exception { assertParity("10-quick-stats", table("t", "quickStats")); }
 	@Test void case11_cardRefMiddle() throws Exception { assertParity("11-card-ref-allftl", "11-card-ref", placed("jc-seg-1", "slo", "jc-seg-2")); }
 	@Test void case12_unplacedAppendOrder() throws Exception { assertParity("12-unplaced-appended-allftl", "12-unplaced-appended", placed("jc-seg-1", "first", "second")); }
@@ -280,7 +290,7 @@ class PageSpec_Parity_Test extends TestBase {
 					Column.create("pod").label("Pod").className("ssc-id-cell"),
 					Column.create("incidentKey").label("Incident").render("linked").href("{incidentUrl}"),
 					Column.create("rootCause").label("Root cause").defaultVisible(false))
-				.ribbon(RibbonItem.refresh(), RibbonItem.export("copy", "csv"))
+				.ribbon(RibbonItem.refresh(), RibbonItem.exportButtons("export-copy", "csv"))
 				.rowClass("analysisState", Op.EQ, "degraded", "row-degraded")
 				.rowActions(RowAction.create("analyze").label("Analyze pod")
 					.endpoint("/rest/slo/analyze").method(RowAction.Method.POST))
@@ -291,9 +301,11 @@ class PageSpec_Parity_Test extends TestBase {
 
 		static View ribbonEveryType(RestRequest req) {
 			var t = TableSpec.create("t").dataUrl("/rest/t/data").columns(Column.create("id").label("Id"))
+				.dataMode(TableSpec.DataMode.SERVER).rowIdField("id").exportUrl("/rest/t/export")
 				.ribbon(
 					RibbonItem.refresh(),
-					RibbonItem.export("copy", "csv", "print"),
+					RibbonItem.export("csv", "ndjson"),
+					RibbonItem.exportButtons("export-copy", "csv", "print"),
 					RibbonItem.collapseAll(),
 					RibbonItem.pausePolling(),
 					RibbonItem.resetDefaults(),
@@ -341,8 +353,47 @@ class PageSpec_Parity_Test extends TestBase {
 			return PageSpec.create().toolkit("views").table(t).view(req);
 		}
 
-		static View savedViewsOff(RestRequest req) {
-			var t = TableSpec.create("t").dataUrl("/rest/t/data").savedViewsInRibbon(false)
+		static View savedFiltersOff(RestRequest req) {
+			var t = TableSpec.create("t").dataUrl("/rest/t/data").savedFiltersInRibbon(false)
+				.columns(Column.create("id").label("Id"));
+			return PageSpec.create().toolkit("views").table(t).view(req);
+		}
+
+		static View copyAndExportFormat(RestRequest req) {
+			var t = TableSpec.create("t").dataUrl("/rest/t/data").copyMaxRows(5000).ribbon(List.of(RibbonItem.copy("tsv", "markdown")))
+				.columns(Column.create("id").label("Id").exportFormat(ExportFormat.NUMBER));
+			return PageSpec.create().toolkit("views").table(t).view(req);
+		}
+
+		static View keyboardGridOff(RestRequest req) {
+			var t = TableSpec.create("t").dataUrl("/rest/t/data").keyboardGrid(false)
+				.columns(Column.create("id").label("Id"));
+			return PageSpec.create().toolkit("views").table(t).view(req);
+		}
+
+		static View columnLayout(RestRequest req) {
+			var t = TableSpec.create("t").dataUrl("/rest/t/data").freezeColumns(1).columnResize(false).responsive(true)
+				.columns(Column.create("id").label("Id").width(120).minWidth(60).maxWidth(300),
+					Column.create("note").label("Note").priority(3).resizable(false));
+			return PageSpec.create().toolkit("views").table(t).view(req);
+		}
+
+		static View footerTotals(RestRequest req) {
+			var t = TableSpec.create("t").dataUrl("/rest/t/data").dataMode(TableSpec.DataMode.CLIENT).footerLabel("Sum").footerScope(FooterScope.BOTH).aggregateMaxRows(500)
+				.columns(Column.create("id").label("Id"),
+					Column.create("qty").label("Qty").searchType(SearchType.NUMERIC).aggregate(Aggregate.SUM).aggregateFormat("integer"));
+			return PageSpec.create().toolkit("views").table(t).view(req);
+		}
+
+		static View grouping(RestRequest req) {
+			var t = TableSpec.create("t").dataUrl("/rest/t/data").dataMode(TableSpec.DataMode.CLIENT).groupBy("status").groupCollapsedByDefault(true).groupHeaderCount(false).groupMaxGroups(100)
+				.columns(Column.create("id").label("Id"),
+					Column.create("status").label("Status").groupable(true));
+			return PageSpec.create().toolkit("views").table(t).view(req);
+		}
+
+		static View stickyHeaderAndSortKeys(RestRequest req) {
+			var t = TableSpec.create("t").dataUrl("/rest/t/data").stickyHeader("60vh").maxSortKeys(3)
 				.columns(Column.create("id").label("Id"));
 			return PageSpec.create().toolkit("views").table(t).view(req);
 		}

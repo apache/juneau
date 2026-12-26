@@ -31,8 +31,6 @@ import jakarta.servlet.http.*;
 
 /**
  * Tests for {@link BoundaryChecks}, the request predicates shared by the {@link RequestBoundary} implementations.
- *
- * @since 10.0.0
  */
 class BoundaryChecks_Test extends TestBase {
 

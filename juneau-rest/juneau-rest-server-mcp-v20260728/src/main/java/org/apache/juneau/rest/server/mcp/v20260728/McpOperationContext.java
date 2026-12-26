@@ -36,7 +36,6 @@ import java.util.*;
  * @param method The JSON-RPC method.  Never {@code null}.
  * @param name The operation name (tool/prompt name or resource URI), or {@code null} for methods without one.
  * @param params A read-only view of the raw JSON-RPC request params.  Never {@code null}.
- * @since 10.0.0
  */
 public record McpOperationContext(String method, String name, Map<String,Object> params) {
 

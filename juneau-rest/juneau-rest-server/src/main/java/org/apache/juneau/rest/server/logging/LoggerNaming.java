@@ -24,8 +24,6 @@ import java.util.*;
  * <p>
  * Walks up known proxy class names and returns the first non-proxy superclass so default logger naming is
  * stable across common runtime-generated proxies while preserving ordinary nested-class names.
- *
- * @since 10.0.0
  */
 public final class LoggerNaming {
 

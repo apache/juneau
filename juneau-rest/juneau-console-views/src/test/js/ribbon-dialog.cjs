@@ -243,7 +243,7 @@ function anyRowBanner(env) {
 		const text = ribbonRefusalText(env);
 		out.openParse_refusalInRibbonHost = text != null;
 		// The widened name read again: the refusal names the action, not its raw id.
-		out.openParse_refusalNamesActionByTitle = text?.indexOf("'Add project'") >= 0;
+		out.openParse_refusalNamesActionByTitle = text?.includes("'Add project'");
 		out.openParse_noRowBannerAnywhere = !anyRowBanner(env);
 	})();
 
@@ -265,8 +265,8 @@ function anyRowBanner(env) {
 		out.submitRefusal_nothingSent = fetches === 0;
 		const text = ribbonRefusalText(env);
 		out.submitRefusal_inRibbonHost = text != null;
-		out.submitRefusal_namesActionAndReason = text?.indexOf("'Add project'") >= 0
-			&& text.indexOf('not sent') >= 0;
+		out.submitRefusal_namesActionAndReason = text?.includes("'Add project'")
+			&& text.includes('not sent');
 		out.submitRefusal_noRowBannerAnywhere = !anyRowBanner(env);
 	})();
 
@@ -286,7 +286,7 @@ function anyRowBanner(env) {
 		const menu = I.buildRowActionMenu(fx.viewDef, fx.table, tr, fx.ctx);
 		const ids = menu.querySelectorAll('.juneau-view-action-item').map(function (b) { return b.dataset.actionId; });
 		out.catalog_rowMenuIds = ids.join(',');
-		out.catalog_rowMenuExcludesRibbonDialog = ids.indexOf('add-project') < 0;
+		out.catalog_rowMenuExcludesRibbonDialog = !ids.includes('add-project');
 	})();
 
 	// --- 6) An unresolvable ribbon action id is a VISIBLE refusal, not a silent no-op -------------------------
@@ -297,8 +297,8 @@ function anyRowBanner(env) {
 		I.openRibbonDialog('nope-not-here', fx.table, fx.ctx);
 		const text = ribbonRefusalText(env);
 		out.unknownId_refusalInRibbonHost = text != null;
-		out.unknownId_refusalNamesTheId = text?.indexOf("'nope-not-here'") >= 0
-			&& text.indexOf('not available') >= 0;
+		out.unknownId_refusalNamesTheId = text?.includes("'nope-not-here'")
+			&& text.includes('not available');
 		out.unknownId_noDialogOpened = I.dialogLayerCount() === 0;
 	})();
 
@@ -358,7 +358,7 @@ function anyRowBanner(env) {
 		sources[0].fire('result', JSON.stringify({ outcome: 'success', message: 'first done' }));
 		await flush();
 		out.job_oneProgressLeft = env.body.querySelectorAll('.juneau-view-job-progress').length === 1;
-		out.job_outcomeInRibbon = (ribbonOutcome(env)?.textContent || '').indexOf('first done') >= 0;
+		out.job_outcomeInRibbon = (ribbonOutcome(env)?.textContent || '').includes('first done');
 		// tearing the table down closes the stream that is still open
 		I.teardownTable(fx.table, fx.ctx);
 		out.job_teardownClosedStream = sources[1].closed === true;

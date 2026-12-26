@@ -41,8 +41,6 @@ import java.util.*;
  * Callers that need a different or extended header set (for example, an additional
  * internal-trace header) can pass their own name collection to the two-argument overloads
  * rather than being limited to {@link #DEFAULT}.
- *
- * @since 10.0.0
  */
 public final class RedactedHeaders {
 

@@ -140,6 +140,18 @@ class AsyncJobRegistry_Test extends TestBase {
 		assertTrue(r.tryCreate().isPresent(), "tryCreate must sweep expired jobs and reopen a slot");
 	}
 
+	@Test void d03_tryCreateOwnedByBindsTheOwnerBeforeTheJobIsVisible() {
+		var r = registry(new TestClock(T0));
+		var owned = r.tryCreateOwnedBy("alice").orElseThrow();
+		assertEquals("alice", owned.owner());
+		assertEquals("alice", r.get(owned.id()).orElseThrow().owner());
+		assertNull(r.tryCreateOwnedBy(null).orElseThrow().owner());
+		for (var i = 2; i < AsyncJobRegistry.MAX_CONCURRENT_JOBS; i++)
+			r.tryCreateOwnedBy("alice").orElseThrow();
+		assertTrue(r.tryCreateOwnedBy("alice").isEmpty(), "a full registry refuses");
+		assertTrue(r.tryCreate().isEmpty());
+	}
+
 	//------------------------------------------------------------------------------------------------------------------
 	// e) Retention reaping: a terminal job is kept for re-attach, then reaped
 	//------------------------------------------------------------------------------------------------------------------
@@ -419,5 +431,61 @@ class AsyncJobRegistry_Test extends TestBase {
 		} finally {
 			s.shutdownNow();
 		}
+	}
+
+	//------------------------------------------------------------------------------------------------------------------
+	// m) A job is never visible without its owner
+	//------------------------------------------------------------------------------------------------------------------
+
+	@SuppressWarnings("unchecked")
+	@Test void m01_aJobIsNeverVisibleWithoutItsOwner() throws Exception {
+		var f = AsyncJobRegistry.class.getDeclaredField("jobs");
+		f.setAccessible(true);
+		var pool = java.util.concurrent.Executors.newFixedThreadPool(4);
+		var stop = new java.util.concurrent.atomic.AtomicBoolean();
+		var ownerless = new java.util.concurrent.atomic.AtomicInteger();
+		var seen = new java.util.concurrent.atomic.AtomicInteger();
+		try {
+			for (var round = 0; round < 300; round++) {
+				var r = registry(new TestClock(T0));
+				var jobs = (Map<String,AsyncJob>) f.get(r);
+				stop.set(false);
+				var watcher = pool.submit(() -> {
+					while (! stop.get())
+						for (var j : jobs.values()) {
+							seen.incrementAndGet();
+							if (j.owner() == null)
+								ownerless.incrementAndGet();
+						}
+				});
+				var creators = new ArrayList<java.util.concurrent.Future<?>>();
+				for (var i = 0; i < 3; i++)
+					creators.add(pool.submit(() -> { r.tryCreateOwnedBy("alice"); }));
+				for (var c : creators)
+					c.get();
+				stop.set(true);
+				watcher.get();
+			}
+		} finally {
+			pool.shutdownNow();
+		}
+		assertEquals(0, ownerless.get(), "every job a reader could see already had its owner");
+		assertTrue(seen.get() > 0, "the watcher saw at least one job");
+	}
+
+	//------------------------------------------------------------------------------------------------------------------
+	// n) A real timeout also fires through the injected scheduler path (see k) and frees the capability
+	//------------------------------------------------------------------------------------------------------------------
+
+	@Test void n01_aTimedOutJobIsGoneFromTheRunningCountAndKeepsOnlyAGenericOutcome() {
+		var clock = new TestClock(T0);
+		var r = registry(clock);
+		var job = r.tryCreateOwnedBy("alice").orElseThrow();
+		assertEquals(1, r.runningCount());
+		clock.set(T0.plusSeconds(121));
+		r.sweepTimeouts();
+		assertEquals(0, r.runningCount());
+		assertEquals("unknown", job.result().outcome);
+		assertFalse(String.valueOf(job.result().message).contains(job.id()), "the outcome never mentions the capability id");
 	}
 }

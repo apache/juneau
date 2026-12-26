@@ -54,7 +54,6 @@ import java.util.*;
  * </p>
  *
  * @param <T> The row (bean) type.
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192", // Duplicated argument-name literals read more clearly inline than as constants.

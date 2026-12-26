@@ -1661,7 +1661,6 @@ public abstract class MarshallingContextable extends Context {
 		 *
 		 * @param value The active view name.  Use <jk>null</jk> to disable view filtering.
 		 * @return This object.
-		 * @since 10.0.0
 		 */
 		public SELF activeView(String value) {
 			bcBuilder.activeView(value);
@@ -1682,7 +1681,6 @@ public abstract class MarshallingContextable extends Context {
 		 * </ul>
 		 *
 		 * @return This object.
-		 * @since 10.0.0
 		 */
 		public SELF disableDefaultViewInclusion() {
 			bcBuilder.disableDefaultViewInclusion();
@@ -2043,7 +2041,6 @@ public abstract class MarshallingContextable extends Context {
 		 * </ul>
 		 *
 		 * @return This object.
-		 * @since 10.0.0
 		 */
 		public SELF validateSchema() {
 			bcBuilder.validateSchema();
@@ -2055,7 +2052,6 @@ public abstract class MarshallingContextable extends Context {
 		 *
 		 * @param value The value for this setting.
 		 * @return This object.
-		 * @since 10.0.0
 		 */
 		public SELF validateSchema(boolean value) {
 			bcBuilder.validateSchema(value);

@@ -98,7 +98,7 @@ const bannerText = (s) => text(s, '[data-testid="chart-action-banner"]');
 		out.r01_message = done?.message;
 		out.r01_progressGone = q(s, '[data-testid="job-progress"]') === null;
 		out.r01_closed = s.sources[0].closed;
-		out.r01_painted = (bannerText(s) || '').indexOf('all done') >= 0;
+		out.r01_painted = (bannerText(s) || '').includes('all done');
 	}
 
 	// --- r02: a stream error resolves unknown ---------------------------------------------------------------------
@@ -122,7 +122,7 @@ const bannerText = (s) => text(s, '[data-testid="chart-action-banner"]');
 
 	// --- r04: an off-site stream URL opens no stream and says why --------------------------------------------------
 	{
-		const s = setup({ started: { jobId: 'j-2', streamUrl: 'https://evil.example/s', cancelUrl: '/c/j-2' } });
+		const s = setup({ started: { jobId: 'j-2', streamUrl: 'https://other.example/s', cancelUrl: '/c/j-2' } });
 		const r = await s.NS.actions.run(ACTION, { host: s.host, row: ROW });
 		out.r04_opened = s.sources.length;
 		out.r04_outcome = r.outcome;
@@ -139,7 +139,7 @@ const bannerText = (s) => text(s, '[data-testid="chart-action-banner"]');
 
 	// --- r06: an off-site cancel URL shows no cancel button --------------------------------------------------------
 	{
-		const s = setup({ started: { jobId: 'j-3', streamUrl: '/s/j-3', cancelUrl: 'https://evil.example/c' } });
+		const s = setup({ started: { jobId: 'j-3', streamUrl: '/s/j-3', cancelUrl: 'https://other.example/c' } });
 		const p = s.NS.actions.run(ACTION, { host: s.host, row: ROW });
 		await flush();
 		out.r06_progress = q(s, '[data-testid="job-progress"]') != null;
@@ -159,7 +159,7 @@ const bannerText = (s) => text(s, '[data-testid="chart-action-banner"]');
 		await flush();
 		const cancels = s.calls.filter((c) => c.url === '/c/j-1');
 		out.r07_cancelPosts = cancels.length;
-		out.r07_csrf = JSON.stringify(cancels[0]?.headers).indexOf('tok-1') >= 0;
+		out.r07_requestToken = JSON.stringify(cancels[0]?.headers).includes('tok-1');
 		out.r07_disabled = btn.disabled === true;
 		s.sources[0].fire('result', JSON.stringify({ outcome: 'cancelled', message: 'stopped' }));
 		const r = await p;
@@ -196,7 +196,7 @@ const bannerText = (s) => text(s, '[data-testid="chart-action-banner"]');
 		s.sources[0].fire('result', JSON.stringify({ outcome: 'success', message: 'late-text' }));
 		await flush();
 		out.r09_noBannerHostRebuilt = q(s, '[data-testid="ribbon-banner-host"]') === null && q(s, '[data-testid="chart-action-banner"]') === null;
-		out.r09_noLateText = s.env.body.textContent.indexOf('late-text') < 0 && q(s, '[data-testid="job-progress"]') === null;
+		out.r09_noLateText = !s.env.body.textContent.includes('late-text') && q(s, '[data-testid="job-progress"]') === null;
 	}
 
 	// --- r10: a second run after the job settles starts a fresh stream ---------------------------------------------
@@ -239,7 +239,7 @@ const bannerText = (s) => text(s, '[data-testid="chart-action-banner"]');
 
 	// --- r12: job URL shapes that must never be streamed or cancelled -------------------------------------------------
 	{
-		const bad = { backslash: String.raw`/\evil`, lead: ' /s/x', c0: '/s/\u0001x', newline: '/s/x\n', proto: '//evil.example/s', scheme: 'javascript:alert(1)' };
+		const bad = { backslash: String.raw`/\other`, lead: ' /s/x', c0: '/s/\u0001x', newline: '/s/x\n', proto: '//other.example/s', scheme: 'javascript:alert(1)' };
 		for (const k of Object.keys(bad)) {
 			const s = setup({ started: { jobId: 'j-5', streamUrl: bad[k], cancelUrl: '/c/j-5' } });
 			const r = await s.NS.actions.run(ACTION, { host: s.host, row: ROW });
@@ -258,7 +258,7 @@ const bannerText = (s) => text(s, '[data-testid="chart-action-banner"]');
 		await flush();
 		u.sources[0].fire('result', JSON.stringify({ outcome: 'success' }));
 		await up;
-		await u.I.cancelJob({ cancelUrl: '//evil.example/c' }, u.wrapper, u.host, ACTION);
+		await u.I.cancelJob({ cancelUrl: '//other.example/c' }, u.wrapper, u.host, ACTION);
 		out.r12_untrustedCancelText = u.host.textContent || '';
 		const m = setup();
 		out.r12_missingCancel = await m.I.cancelJob({}, m.wrapper, m.env.el('tr'), ACTION);
@@ -288,7 +288,7 @@ const bannerText = (s) => text(s, '[data-testid="chart-action-banner"]');
 		const tr = s.env.el('tr');
 		out.t01_returnsPromise = typeof s.I.cancelJob(started, table, tr, ACTION).then === 'function';
 		out.t02_okTrue = (await s.I.cancelJob(started, table, tr, ACTION)) === true;
-		out.t03_untrustedFalse = (await s.I.cancelJob({ cancelUrl: 'https://evil.example/c' }, table, tr, ACTION)) === false;
+		out.t03_untrustedFalse = (await s.I.cancelJob({ cancelUrl: 'https://other.example/c' }, table, tr, ACTION)) === false;
 		const bad = setup({ cancelResp: () => Promise.resolve(jsonResponse({}, { status: 500 })) });
 		out.t04_nonOkFalse = (await bad.I.cancelJob(started, bad.wrapper, bad.env.el('tr'), ACTION)) === false;
 	}

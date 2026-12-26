@@ -86,6 +86,9 @@ public class RestAnnotation {
 		private String allowedResponseHeaders = "";
 		private String allowCrossSite = "";
 		private String allowedOrigins = "";
+		private String trustForwardedHeaders = "";
+		private String management = "";
+		private String[] managementRoles = {};
 		private String allowedMethodParams = "";
 		private String clientVersionHeader = "";
 		private String config = "";
@@ -175,6 +178,39 @@ public class RestAnnotation {
 		 */
 		public Builder allowedOrigins(String value) {
 			allowedOrigins = value;
+			return this;
+		}
+
+		/**
+		 * Sets the {@link Rest#trustForwardedHeaders()} property on this annotation.
+		 *
+		 * @param value The new value for this property.
+		 * @return This object.
+		 */
+		public Builder trustForwardedHeaders(String value) {
+			trustForwardedHeaders = value;
+			return this;
+		}
+
+		/**
+		 * Sets the {@link Rest#management()} property on this annotation.
+		 *
+		 * @param value The new value for this property.
+		 * @return This object.
+		 */
+		public Builder management(String value) {
+			management = value;
+			return this;
+		}
+
+		/**
+		 * Sets the {@link Rest#managementRoles()} property on this annotation.
+		 *
+		 * @param value The new value for this property.
+		 * @return This object.
+		 */
+		public Builder managementRoles(String...value) {
+			managementRoles = value;
 			return this;
 		}
 
@@ -864,6 +900,9 @@ public class RestAnnotation {
 		private final String allowedResponseHeaders;
 		private final String allowCrossSite;
 		private final String allowedOrigins;
+		private final String trustForwardedHeaders;
+		private final String management;
+		private final String[] managementRoles;
 		private final String allowedMethodParams;
 		private final String clientVersionHeader;
 		private final String config;
@@ -914,6 +953,9 @@ public class RestAnnotation {
 			allowedResponseHeaders = b.allowedResponseHeaders;
 			allowCrossSite = b.allowCrossSite;
 			allowedOrigins = b.allowedOrigins;
+			trustForwardedHeaders = b.trustForwardedHeaders;
+			management = b.management;
+			managementRoles = cp(b.managementRoles);
 			allowedMethodParams = b.allowedMethodParams;
 			authenticator = b.authenticator;
 			children = cp(b.children);
@@ -993,6 +1035,21 @@ public class RestAnnotation {
 		@Override /* Overridden from Rest */
 		public String allowedOrigins() {
 			return allowedOrigins;
+		}
+
+		@Override /* Overridden from Rest */
+		public String trustForwardedHeaders() {
+			return trustForwardedHeaders;
+		}
+
+		@Override /* Overridden from Rest */
+		public String management() {
+			return management;
+		}
+
+		@Override /* Overridden from Rest */
+		public String[] managementRoles() {
+			return managementRoles;
 		}
 
 		@Override /* Overridden from Rest */

@@ -74,6 +74,7 @@ public class ParserPipe implements Closeable {
 	private boolean doClose;
 	private final BinaryFormat binaryFormat;
 	private Positionable positionable;
+	private long maxInput = -1;
 
 	/**
 	 * Shortcut constructor, typically for straight string input.
@@ -154,6 +155,22 @@ public class ParserPipe implements Closeable {
 	}
 
 	/**
+	 * Sets the maximum number of bytes (stream input) or characters (reader input) that may be read from the
+	 * wrapped input.
+	 *
+	 * <p>
+	 * Reading beyond the limit fails with an {@link IOException}.  {@link CharSequence} input is already in memory
+	 * and is not limited.
+	 *
+	 * @param value The maximum input size.  A value &lt;= <c>0</c> means no limit (the default).
+	 * @return This object.
+	 */
+	public ParserPipe setMaxInput(long value) {
+		maxInput = value;
+		return this;
+	}
+
+	/**
 	 * Returns the contents of this pipe as a string.
 	 *
 	 * @return The contents of this pipe as a string.
@@ -209,7 +226,8 @@ public class ParserPipe implements Closeable {
 		if (input == null)
 			return null;
 
-		if (input instanceof InputStream input2) {
+		if (input instanceof InputStream input0) {
+			var input2 = bound(input0);
 			if (debug) {
 				var b = readBytes(input2);
 				inputString = toHex(b);
@@ -219,6 +237,7 @@ public class ParserPipe implements Closeable {
 				doClose = autoCloseStreams;
 			}
 		} else if (input instanceof byte[] input2) {
+			checkSize(input2.length);
 			if (debug)
 				inputString = toHex(input2);
 			inputStream = new ByteArrayInputStream(input2);
@@ -262,7 +281,8 @@ public class ParserPipe implements Closeable {
 		if (input == null)
 			return null;
 
-		if (input instanceof Reader input2) {
+		if (input instanceof Reader input0) {
+			var input2 = bound(input0);
 			if (debug) {
 				inputString = read(input2);
 				reader = new StringReader(inputString);
@@ -276,7 +296,9 @@ public class ParserPipe implements Closeable {
 			doClose = false;
 		} else if (input instanceof InputStream || input instanceof byte[]) {
 			doClose = input instanceof InputStream && autoCloseStreams;
-			InputStream is = (input instanceof InputStream input2 ? input2 : new ByteArrayInputStream((byte[])input));
+			if (input instanceof byte[] bytes)
+				checkSize(bytes.length);
+			InputStream is = (input instanceof InputStream input2 ? bound(input2) : new ByteArrayInputStream((byte[])input));
 			CharsetDecoder cd = charset.newDecoder();
 			if (strict) {
 				cd.onMalformedInput(CodingErrorAction.REPORT);
@@ -326,5 +348,105 @@ public class ParserPipe implements Closeable {
 		if (p == null)
 			return Position.UNKNOWN;
 		return p;
+	}
+
+	private InputStream bound(InputStream in) {
+		return maxInput > 0 ? new BoundedInputStream(in, maxInput) : in;
+	}
+
+	private Reader bound(Reader in) {
+		// A ParserReader is created from an already-bounded pipe, so it is not wrapped again.
+		return maxInput > 0 && ! (in instanceof ParserReader) ? new BoundedReader(in, maxInput) : in;
+	}
+
+	private void checkSize(long size) throws IOException {
+		if (maxInput > 0 && size > maxInput)
+			throw ioex("Input exceeds the maximum allowed size of %s.", maxInput);
+	}
+
+	private static final class BoundedInputStream extends FilterInputStream {
+		private final long max;
+		private long count;
+
+		BoundedInputStream(InputStream in, long max) {
+			super(in);
+			this.max = max;
+		}
+
+		@Override /* Overridden from InputStream */
+		public int read() throws IOException {
+			var i = in.read();
+			if (i >= 0)
+				add(1);
+			return i;
+		}
+
+		@Override /* Overridden from InputStream */
+		public int read(byte[] b, int off, int len) throws IOException {
+			var n = in.read(b, off, len);
+			if (n > 0)
+				add(n);
+			return n;
+		}
+
+		@Override /* Overridden from InputStream */
+		public long skip(long n) throws IOException {
+			var skipped = in.skip(n);
+			if (skipped > 0)
+				add(skipped);
+			return skipped;
+		}
+
+		@Override /* Overridden from InputStream */
+		public boolean markSupported() { return false; }
+
+		private void add(long n) throws IOException {
+			count += n;
+			if (count > max)
+				throw ioex("Input exceeds the maximum allowed size of %s bytes.", max);
+		}
+	}
+
+	private static final class BoundedReader extends FilterReader {
+		private final long max;
+		private long count;
+
+		BoundedReader(Reader in, long max) {
+			super(in);
+			this.max = max;
+		}
+
+		@Override /* Overridden from Reader */
+		public int read() throws IOException {
+			var i = in.read();
+			if (i >= 0)
+				add(1);
+			return i;
+		}
+
+		@Override /* Overridden from Reader */
+		public int read(char[] c, int off, int len) throws IOException {
+			var n = in.read(c, off, len);
+			if (n > 0)
+				add(n);
+			return n;
+		}
+
+		@Override /* Overridden from Reader */
+		public long skip(long n) throws IOException {
+			var skipped = in.skip(n);
+			if (skipped > 0)
+				add(skipped);
+			return skipped;
+		}
+
+		@Override /* Overridden from Reader */
+		public boolean markSupported() { return false; }
+
+		private void add(long n) throws IOException {
+			count += n;
+			if (count > max)
+				throw ioex("Input exceeds the maximum allowed size of %s characters.", max);
+		}
 	}
 }

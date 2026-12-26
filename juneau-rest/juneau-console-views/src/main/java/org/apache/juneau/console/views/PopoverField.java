@@ -27,8 +27,6 @@ import org.apache.juneau.commons.bean.*;
  * Optional {@link #render} is restricted to the text-shaped built-ins ({@code date}, {@code bool},
  * {@code decimal}, {@code datetime}, {@code ts-zulu}).  HTML-shaped renderers are rejected at
  * {@link CellPopover#validate()}.
- *
- * @since 10.0.0
  */
 @BeanType(properties="data,title,render")
 @SuppressWarnings({

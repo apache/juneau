@@ -26,8 +26,6 @@ import org.junit.jupiter.api.*;
 /**
  * Cache-side tests for {@link OAuthIntrospectionValidator}: a cache miss attempts introspection.
  *
- *
- * @since 10.0.0
  */
 class OAuthIntrospectionValidator_Cache_Test extends TestBase {
 

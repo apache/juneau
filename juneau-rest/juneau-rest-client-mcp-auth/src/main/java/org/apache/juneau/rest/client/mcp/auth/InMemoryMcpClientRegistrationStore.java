@@ -29,8 +29,6 @@ import java.util.concurrent.*;
  * <p>
  * Holds credential material in memory only; nothing is persisted across process restarts and nothing is logged
  * ({@link #toString()} discloses only the set of stored issuers, never credential material).
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192" // Duplicated literals (argument/property names) read more clearly inline than as constants

@@ -68,7 +68,8 @@ class PetstoreAssetOrder_Test extends TestBase {
 	private static int cssBandPosition(String href) {
 		if (href.contains("/juneau-console/chrome.css") || href.contains("/juneau-console/themes/"))
 			return CHROME_THEME;
-		if (href.contains("dataTables.dataTables") || href.contains("/webjars/"))
+		// The drawing kit is a base layer the views pack depends on, so its sheet loads ahead of the views sheet.
+		if (href.contains("dataTables.dataTables") || href.contains("/webjars/") || href.contains("/juneau-svg.css"))
 			return VENDOR;
 		if (href.contains("/juneau-views.css"))
 			return VIEWS_BASE;

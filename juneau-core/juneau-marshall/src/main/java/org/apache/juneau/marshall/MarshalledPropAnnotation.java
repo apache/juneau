@@ -305,7 +305,6 @@ public class MarshalledPropAnnotation {
 		 *
 		 * @param value The new value for this property.
 		 * @return This object.
-		 * @since 10.0.0
 		 */
 		public Builder nulls(Nulls value) {
 			nulls = value;

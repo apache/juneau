@@ -134,24 +134,24 @@ class Parsers_InputEdgeCases_Test {
 
 	@Test void d01_xml_shortElementNamesDoNotFailWithIndexErrors() {
 		for (var xml : List.of("<n>1</n>", "<nx>1</nx>", "<n/>", "<o>1</o>", "<s>1</s>")) {
-			try {
-				XmlParser.DEFAULT.read(xml, Object.class);
-			} catch (ParseException e) {
-				// Acceptable: reported as a parse error.
-			} catch (IndexOutOfBoundsException e) {
-				fail("Unexpected index error for " + xml + ": " + e);
-			}
+			assertDoesNotThrow(() -> {
+				try {
+					XmlParser.DEFAULT.read(xml, Object.class);
+				} catch (@SuppressWarnings("unused") ParseException e) {
+					// Acceptable: reported as a parse error.
+				}
+			}, "Unexpected error for " + xml);
 		}
 	}
 
 	@Test void d02_xml_emptyTypeAttribute() {
-		try {
-			XmlParser.DEFAULT.read("<object type=''><a>1</a></object>", Object.class);
-		} catch (ParseException e) {
-			// Acceptable.
-		} catch (IndexOutOfBoundsException e) {
-			fail("Unexpected index error: " + e);
-		}
+		assertDoesNotThrow(() -> {
+			try {
+				XmlParser.DEFAULT.read("<object type=''><a>1</a></object>", Object.class);
+			} catch (@SuppressWarnings("unused") ParseException e) {
+				// Acceptable.
+			}
+		});
 	}
 
 	//-----------------------------------------------------------------------------------------------------------------

@@ -71,8 +71,6 @@ import static org.apache.juneau.commons.utils.Shorts.*;
  * 	<li class='ja'>{@link Mutating}
  * 	<li class='jc'>{@link org.apache.juneau.rest.server.filter.LoopbackBoundary}
  * </ul>
- *
- * @since 10.0.0
  */
 public class MethodSafety {
 
@@ -251,7 +249,6 @@ public class MethodSafety {
 	 * @param javaMethod The Java method implementing the operation.  Must not be <jk>null</jk>.
 	 * @param read Whether the operation is declared {@link RestOp#read() read=true}.
 	 * @throws InternalServerError If the declarations contradict each other or the method.
-	 * @since 10.0.0
 	 */
 	public static void checkOperation(String httpMethod, Method javaMethod, boolean read) {
 		reqnn("javaMethod", javaMethod);

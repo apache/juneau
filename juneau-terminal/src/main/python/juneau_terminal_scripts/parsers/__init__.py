@@ -87,7 +87,7 @@ def _git_command(args):
     return None
 
 
-def program_index(args):
+def program_index(args):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
     """Index of the real program in args, past the launchers in front of it: env (and its options and NAME=value
     pairs), npx/bunx (and their flags), pnpm/yarn (and exec/dlx/run), npm exec (and an optional --).  len(args) when
     nothing follows the launchers.  juneau_terminal carries the same walk as _program_index, for a parser that runs without
@@ -127,7 +127,7 @@ def _unwrap(args):
     return args[program_index(args):]
 
 
-def detect(argv, *, is_pytest=None):
+def detect(argv, *, is_pytest=None):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
     """The parser name for a command line (a list of str or path-like), or None for the generic parser.  is_pytest is
     juneau_terminal's _is_pytest_command (launchers such as `uv run`); launchers in front of the program are looked
     through.  A tool is named only for commands whose output its parser reads: `bazel query` and `playwright install`

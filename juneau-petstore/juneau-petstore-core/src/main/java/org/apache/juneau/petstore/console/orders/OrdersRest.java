@@ -19,10 +19,14 @@ package org.apache.juneau.petstore.console.orders;
 import static org.apache.juneau.commons.utils.Shorts.*;
 
 import java.time.*;
+import java.io.*;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
+import java.util.concurrent.atomic.*;
+import java.util.function.*;
 
 import org.apache.juneau.commons.beanquery.*;
+import org.apache.juneau.console.bus.*;
 import org.apache.juneau.commons.Schema;
 import org.apache.juneau.http.*;
 import org.apache.juneau.http.response.*;
@@ -62,9 +66,56 @@ import org.apache.juneau.console.widgets.*;
 	"java:S110", // Inheritance depth comes from the BasicRestServlet hierarchy, not this page.
 	"java:S1192" // Route paths and field names repeat as inline literals by design.
 })
-public class OrdersRest extends PetstoreConsolePage implements RowDetailMixin {
+public class OrdersRest extends PetstoreConsolePage implements RowDetailMixin, BusEventsMixin, AsyncJobsMixin {
 
 	private static final long serialVersionUID = 1L;
+
+	/**
+	 * Adjusts the Orders table spec the export endpoint uses; <jk>null</jk> (the default) leaves it as the page builds it.
+	 *
+	 * <p>
+	 * A demo and test hook, so a run can lower the background-job threshold or the row ceiling without seeding tens of
+	 * thousands of orders.
+	 */
+	@SuppressWarnings({
+		"java:S3077" // Immutable function reference published via volatile; a test-only seam.
+	})
+	public static volatile UnaryOperator<TableSpec> exportSpecHook;
+
+	private final transient AtomicReference<AsyncJobRegistry> jobs = new AtomicReference<>();
+
+	private final transient ExportLimiter exportLimiter = new ExportLimiter();
+
+	/** The topic the Orders table listens on for live row frames. */
+	public static final String ROWS_TOPIC = OrdersPageBuilders.ROWS_TOPIC;
+
+	@SuppressWarnings({
+		"resource" // The bus lives as long as the application; nothing closes it before the JVM exits.
+	})
+	// The console's own boundary already guards every /console path, so any caller that reaches the bus may read order rows.
+	private static final ServerBus BUS = ServerBus.create(BusPolicy.create().anyCaller().downstream(ROWS_TOPIC, false).build());
+
+	private static final RowFrames ROWS = RowFrames.create(BUS, ROWS_TOPIC);
+
+	@Override
+	@SuppressWarnings({
+		"java:S2384" // The shared application bus is returned by design; the mixin serves sessions on it.
+	})
+	public ServerBus serverBus() {
+		return BUS;
+	}
+
+	/** The row a live frame carries: the same fields the table query returns. */
+	private static Map<String,Object> rowMap(Order o) {
+		var m = new LinkedHashMap<String,Object>();
+		m.put("id", o.getId());
+		m.put("petId", o.getPetId());
+		m.put("shipDate", o.getShipDate());
+		m.put("status", String.valueOf(o.getStatus()));
+		m.put("total", o.getTotal());
+		m.put("expedited", o.isExpedited());
+		return m;
+	}
 
 	/**
 	 * The Orders page.
@@ -100,15 +151,30 @@ public class OrdersRest extends PetstoreConsolePage implements RowDetailMixin {
 	 *
 	 * @param orderId The order id.
 	 * @return The pet.
-	 * @throws NotFound If {@code orderId} is missing or names no order, or its pet is gone.
+	 * @throws NotFound If {@code orderId} is missing or names no order, or the order's pet is gone.
 	 */
 	@RestGet(path="/pet/rows")
 	public List<Pet> petRows(@Query("orderId") Long orderId) {
-		var order = orderId == null ? null : store().getOrder(orderId);
-		var pet = order == null ? null : store().getPet(order.getPetId());
-		if (pet == null)
+		if (orderId == null)
+			throw new NotFound("Missing order id");
+		var order = store().getOrder(orderId);
+		if (order == null)
 			throw new NotFound("Unknown order '%s'", orderId);
+		var pet = store().getPet(order.getPetId());
+		if (pet == null)
+			throw new NotFound("Unknown pet '%s' for order '%s'", order.getPetId(), orderId);
 		return List.of(pet);
+	}
+
+	/** The footer totals the Orders table declares, computed over the rows the filter keeps. */
+	private static final DataTablesAggregates TOTALS = OrdersPageBuilders.ordersTable().aggregateEngine().build();
+
+	/** Names the pre-filter, so cached totals are never shared between two day or window choices. */
+	private static String scope(String day, String start, String end) {
+		var sb = new StringBuilder();
+		for (var v : new String[] { day, start, end })
+			sb.append(v == null ? "~" : v.length() + ":" + v).append(';');
+		return sb.toString();
 	}
 
 	/**
@@ -135,19 +201,91 @@ public class OrdersRest extends PetstoreConsolePage implements RowDetailMixin {
 	@RestPost(path="/query")
 	public DataTablesResults<Order> query(@Content DataTablesRequest req, @Query("day") @Schema(aev=true) String day,
 			@Query("start") @Schema(aev=true) String start, @Query("end") @Schema(aev=true) String end) {
+		var orders = filterOrders(day, start, end);
+		try (var s = PetStore.ORDER_QUERY.getSession(orders)) {
+			return TOTALS.attachGroups(req, s, TOTALS.attach(req, s, DataTablesQuery.run(req, s), null, scope(day, start, end)));
+		} catch (BeanQuerySyntaxException e) {
+			return DataTablesResults.error(req.getDraw(), e.getMessage());
+		}
+	}
+
+	/**
+	 * Server-side export of the filtered orders.
+	 *
+	 * <p>
+	 * Pre-filters exactly like {@link #query}, then hands the session to {@link TableExport}; the framework adds column
+	 * validation, paging, formatting, limits and the background-job path for large results.
+	 *
+	 * @param req The request.
+	 * @param res The response.
+	 * @param body The export envelope.
+	 * @param day The day to keep, or {@code null}.
+	 * @param start The first ship day to keep, or {@code null}.
+	 * @param end The last ship day to keep, or {@code null}.
+	 * @return {@code null} after a synchronous export (the output stream was already obtained, so nothing else is
+	 * 	serialized), or the job reference answered 202.
+	 * @throws IOException On a write failure.
+	 */
+	@RestPost(path="/export")
+	@SuppressWarnings({
+		"resource" // The session is closed by TableExport (ownSession) when the export ends, which may be on a worker thread after this method returns.
+	})
+	public Object export(RestRequest req, RestResponse res, @Content ExportRequest body, @Query("day") @Schema(aev=true) String day,
+			@Query("start") @Schema(aev=true) String start, @Query("end") @Schema(aev=true) String end) throws IOException {
+		var spec = OrdersPageBuilders.ordersTable();
+		var hook = exportSpecHook;
+		if (hook != null)
+			spec = hook.apply(spec);
+		var session = PetStore.ORDER_QUERY.getSession(filterOrders(day, start, end));
+		return TableExport.of(session, spec)
+			.ownSession()
+			.store(exportArtifactStore())
+			.registry(asyncJobRegistry())
+			.limiter(exportLimiter)
+			.run(body, req, res);
+	}
+
+	/** The orders the day and window parameters keep; shared by the query and export endpoints. */
+	private Collection<Order> filterOrders(String day, String start, String end) {
 		var wanted = parseDay(day);
 		var from = shipDay(start);
 		var to = shipDay(end);
 		var orders = store().getOrders();
 		if (wanted != null)
-			orders = orders.stream().filter(o -> wanted.equals(shipDay(o.getShipDate()))).toList();
+			orders = orders.stream().filter(o -> eq(wanted, shipDay(o.getShipDate()))).toList();
 		if (from != null || to != null)
 			orders = orders.stream().filter(o -> inWindow(shipDay(o.getShipDate()), from, to)).toList();
-		try (var s = PetStore.ORDER_QUERY.getSession(orders)) {
-			return DataTablesQuery.run(req, s);
-		} catch (BeanQuerySyntaxException e) {
-			return DataTablesResults.error(req.getDraw(), e.getMessage());
+		return orders;
+	}
+
+	@Override /* AsyncJobsMixin */
+	@SuppressWarnings({
+		"java:S2654", // The registry starts a scheduler thread, so it must be created exactly once.
+		"resource" // The registry is returned to the caller and closed by closeJobs() when the resource is destroyed.
+	})
+	public AsyncJobRegistry asyncJobRegistry() {
+		var j = jobs.get();
+		if (j == null) {
+			synchronized (this) {
+				j = jobs.get();
+				if (j == null) {
+					j = new AsyncJobRegistry();
+					jobs.set(j);
+				}
+			}
 		}
+		return j;
+	}
+
+	/** Stops the registry's timeout scheduler when the resource is destroyed. */
+	@RestDestroy
+	@SuppressWarnings({
+		"resource" // The registry is closed explicitly; a null check keeps a never-created registry from being created here.
+	})
+	public void closeJobs() {
+		var j = jobs.get();
+		if (j != null)
+			j.close();
 	}
 
 	/** Whether a ship day is inside the window; either bound may be {@code null} (open), and no ship day is never inside. */
@@ -222,8 +360,10 @@ public class OrdersRest extends PetstoreConsolePage implements RowDetailMixin {
 			throw new BadRequest("Invalid order fields: '%s'", body.get("fields"));
 		var f = fields != null ? fields : body;
 		var pet = pet(f.getString("petId"));
-		var order = new Order().setPetId(pet.getId()).setShipDate(shipDate(f.getString("shipDate"))).setStatus(OrderStatus.PLACED);
+		var order = new Order().setPetId(pet.getId()).setShipDate(shipDate(f.getString("shipDate"))).setStatus(OrderStatus.PLACED)
+			.setTotal(pet.getPrice());
 		var stored = store().createOrder(order, actor);
+		ROWS.upsert(String.valueOf(stored.getId()), rowMap(stored));
 		return ActionResult.success(stored).message(f("Placed order '%s' for '%s'", stored.getId(), pet.getName()));
 	}
 
@@ -282,7 +422,7 @@ public class OrdersRest extends PetstoreConsolePage implements RowDetailMixin {
 	}
 
 	/**
-	 * The cancel dialog form: a reason and whether to notify the customer.
+	 * The cancel dialog form: a reason.  The demo store sends no messages, so there is no notification choice.
 	 *
 	 * @param id The order id.
 	 * @return The modal.
@@ -293,8 +433,7 @@ public class OrdersRest extends PetstoreConsolePage implements RowDetailMixin {
 		require(id);
 		return ModalDef.create(f("Cancel order '%s'", id))
 			.form(FormDef.create()
-				.field(FormDef.Input.of("reason", "Reason", "text"))
-				.field(FormDef.Input.of("notify", "Notify the customer", "checkbox")));
+				.field(FormDef.Input.of("reason", "Reason", "text")));
 	}
 
 	/**
@@ -312,10 +451,11 @@ public class OrdersRest extends PetstoreConsolePage implements RowDetailMixin {
 		require(id);
 		var reason = reason(req);
 		store().deleteOrder(id, actor, reason);
+		ROWS.remove(String.valueOf(id));
 		return ActionResult.success(null).message(f("Cancelled order '%s'", id));
 	}
 
-	/** The optional body: the cancel dialog envelope {@code {fields:{reason, notify}}}, or {@code {reason}} from a plain API call. */
+	/** The optional body: the cancel dialog envelope {@code {fields:{reason}}}, or {@code {reason}} from a plain API call. */
 	private static String reason(RestRequest req) {
 		try {
 			var text = req.getContent().asString();
@@ -335,8 +475,11 @@ public class OrdersRest extends PetstoreConsolePage implements RowDetailMixin {
 		if (o.getStatus() != from)
 			throw new Conflict("Order '%s' is '%s'; cannot '%s'", id, o.getStatus(), verb);
 		// Update a copy: the live order must not change unless the store accepts the write.
-		var next = new Order().setId(o.getId()).setPetId(o.getPetId()).setShipDate(o.getShipDate()).setStatus(to);
-		return ActionResult.success(store().updateOrder(next, actor)).message(f("Order '%s' %s", id, to));
+		var next = new Order().setId(o.getId()).setPetId(o.getPetId()).setShipDate(o.getShipDate()).setStatus(to)
+			.setTotal(o.getTotal()).setExpedited(o.isExpedited());
+		var stored = store().updateOrder(next, actor);
+		ROWS.upsert(String.valueOf(stored.getId()), rowMap(stored));
+		return ActionResult.success(stored).message(f("Order '%s' %s", id, to));
 	}
 
 	private Order require(long id) {

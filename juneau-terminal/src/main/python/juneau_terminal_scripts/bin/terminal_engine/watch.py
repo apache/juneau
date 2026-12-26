@@ -34,7 +34,7 @@ def tmux_version_ok(text):
     v = text[5:] if text.startswith("tmux ") else text
     if v.startswith("next-"):
         v = v[5:]
-    m = re.match(r"([0-9]+)\.([0-9]*)", v)
+    m = re.match(r"(\d+)\.(\d*)", v)
     if not m:
         return True
     major = int(m.group(1))
@@ -46,7 +46,7 @@ def safe_name(s):
     """juneau-terminal's safe_name: runs of anything but word characters and dots become one `-`, edges trimmed, empty is `run`."""
     s = re.sub(r"[^\w.]+", "-", s)
     s = re.sub(r"^[-.]+", "", s)
-    s = re.sub(r"[-.]+$", "", s)
+    s = s.rstrip("-.")
     return s or "run"
 
 
@@ -143,7 +143,7 @@ def main(argv):
     return rc
 
 
-def _main(argv):
+def _main(argv):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
     no_tail = False
     keep_flag = False
     keep = None
@@ -167,7 +167,8 @@ def _main(argv):
         elif a == "--no-toolbar":
             toolbar = False
         elif a == "--check-tmux-version":
-            return 0 if tmux_version_ok(argv[i + 1] if i + 1 < n else "") else 1
+            version = argv[i + 1] if i + 1 < n else ""
+            return 0 if tmux_version_ok(version) else 1
         elif a == "--print-tail-filter":
             print(TAIL_FILTER)
             return 0
@@ -183,9 +184,9 @@ def _main(argv):
             passthru += [a, argv[i + 1]]
             i += 1
         elif len(a) > 2 and a[0] == "-" and a[1] in "dntkK":
-            if a[:2] == "-t":
+            if a.startswith("-t"):
                 title = a[2:]
-            if a[:2] == "-k":
+            if a.startswith("-k"):
                 keep = a[2:]
             passthru.append(a)
         else:
@@ -219,7 +220,7 @@ def _main(argv):
     logdir = os.path.abspath(logdir)
     base = os.path.join(logdir, "%s-%s-%d" % (stem, time.strftime("%Y%m%d-%H%M%S"), os.getpid()))
     full, board = base + ".log", base + ".board.log"
-    rd = tempfile.mkdtemp(prefix="watch-run.", dir=os.environ.get("TMPDIR") or "/tmp")
+    rd = tempfile.mkdtemp(prefix="watch-run.", dir=os.environ.get("TMPDIR") or "/tmp")  # NOSONAR python:S5443 - mkdtemp creates a private 0700 directory
     result = os.path.join(rd, "result.json")
     try:
         for p in (full, board):

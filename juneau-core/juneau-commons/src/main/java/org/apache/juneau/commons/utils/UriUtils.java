@@ -22,8 +22,6 @@ import java.net.*;
 
 /**
  * Various {@link URI}-related utility methods.
- *
- * @since 10.0.0
  */
 public class UriUtils {
 

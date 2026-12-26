@@ -42,8 +42,6 @@ import static org.apache.juneau.commons.utils.Shorts.*;
  * {@code CallToolRequest} calls {@link ElicitationResponses#toInputResponses(Map)} for the raw payload, then
  * makes its own {@code .setInputResponses(...).setRequestState(...)} call on the concrete bean it already knows
  * it holds.
- *
- * @since 10.0.0
  */
 public final class ElicitationRequests {
 

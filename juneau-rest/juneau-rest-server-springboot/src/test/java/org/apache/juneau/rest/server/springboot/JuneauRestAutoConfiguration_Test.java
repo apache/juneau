@@ -41,8 +41,6 @@ import jakarta.servlet.ServletRegistration;
  * 	<li>The registrar mounts {@code RestServlet} beans at their self-declared paths and skips
  * 		servlets already wired into a manual {@code ServletRegistrationBean}.
  * </ul>
- *
- * @since 10.0.0
  */
 @org.apache.juneau.testing.SpringbootTest
 class JuneauRestAutoConfiguration_Test extends TestBase {

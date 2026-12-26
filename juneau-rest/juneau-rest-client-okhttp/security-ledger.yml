@@ -33,16 +33,16 @@ files:
     depends-on:
       juneau-rest/juneau-rest-client:src/main/java/org/apache/juneau/rest/client/JavaHttpTransportProvider.java: 91a96e73c01aa6ad2c73118ff37ddada7c2e1bd0
   src/main/java/org/apache/juneau/rest/client/okhttp/OkHttpTransport.java:
-    blob: 2f3ecdf343dd3f4601c1f7b85953ccad0ccf75f2
+    blob: b038ae6e82df45e0e8b8a3a4d69d039fa78795ad
     tier: 1
     tier-source: rules
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
-    reviewer: haiku
-    note: Integrates policy enforcement with bounded IP-literal parsing and proxy validation.
+    reviewer: sonnet
+    note: Transport with address pinning and proxy refusal
     depends-on:
       juneau-rest/juneau-rest-client:src/main/java/org/apache/juneau/rest/client/JavaHttpTransportProvider.java: 91a96e73c01aa6ad2c73118ff37ddada7c2e1bd0
   src/main/java/org/apache/juneau/rest/client/okhttp/OkHttpTransportBuilder.java:

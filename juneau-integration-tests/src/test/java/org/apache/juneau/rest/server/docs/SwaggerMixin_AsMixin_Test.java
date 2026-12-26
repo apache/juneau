@@ -38,7 +38,7 @@ import org.junit.jupiter.api.*;
  */
 class SwaggerMixin_AsMixin_Test extends TestBase {
 
-	@Rest(mixins=SwaggerMixin.class)
+	@Rest(mixins=SwaggerMixin.class, management="DELEGATE")
 	public static class A extends BasicRestServlet {
 		private static final long serialVersionUID = 1L;
 		@RestGet(path="/items") public String items() { return "items"; }

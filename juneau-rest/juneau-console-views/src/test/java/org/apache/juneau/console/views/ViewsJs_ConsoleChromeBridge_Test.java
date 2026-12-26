@@ -27,8 +27,6 @@ import org.junit.jupiter.api.*;
 /**
  * C1-D5: {@code juneau-views.js} hydrates a freshly inserted bar slot through {@code JuneauConsole.chrome}, and
  * says so loudly when the shell is not loaded. {@code ConsoleBarSlot_BrowserTest} covers the runtime behavior.
- *
- * @since 10.0.0
  */
 class ViewsJs_ConsoleChromeBridge_Test extends TestBase {
 

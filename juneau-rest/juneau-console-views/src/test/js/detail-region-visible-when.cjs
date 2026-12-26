@@ -96,9 +96,9 @@ function region(env, id, status) {
 	await flush(12);
 
 	out.matchingRegionShown = open.hidden !== true && open.dataset.juneauRegionHidden === undefined;
-	out.matchingRegionFetched = fetches.indexOf('/pets/p1/open') >= 0;
+	out.matchingRegionFetched = fetches.includes('/pets/p1/open');
 	out.otherRegionHidden = closed.hidden === true && closed.dataset.juneauRegionHidden === 'rule';
-	out.otherRegionNotFetched = fetches.indexOf('/pets/p1/closed') < 0;
+	out.otherRegionNotFetched = !fetches.includes('/pets/p1/closed');
 
 	process.stdout.write(JSON.stringify(out));
 })();

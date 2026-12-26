@@ -47,8 +47,6 @@ import org.apache.juneau.http.response.*;
  * 	<li class='link'><a class="doclink" href="https://datatracker.ietf.org/doc/html/rfc7235#section-4.1">RFC 7235 &sect;4.1 &mdash; WWW-Authenticate</a>
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerAuthGuards">AuthN Guards — Bearer / API-Key / JWT</a>
  * </ul>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S110" // Deep inheritance inherent to the exception hierarchy

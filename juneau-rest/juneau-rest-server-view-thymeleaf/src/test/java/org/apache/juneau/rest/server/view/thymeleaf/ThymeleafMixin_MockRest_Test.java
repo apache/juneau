@@ -43,8 +43,6 @@ import org.junit.jupiter.api.*;
  *   /templates/about.html       ← static "About Juneau"
  *   /templates/nested/inner.html ← validates multi-segment paths
  * </pre>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // Closeable test fixtures held in static fields; lifecycle managed by the test/framework, not a real leak.

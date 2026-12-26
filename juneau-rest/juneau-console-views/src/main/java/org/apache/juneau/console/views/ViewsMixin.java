@@ -101,8 +101,6 @@ import org.apache.juneau.console.widgets.*;
  * <ul>
  * 	<li class='jc'>{@link ViewTable}
  * </ul>
- *
- * @since 10.0.0
  */
 // @formatter:off
 @Rest
@@ -155,11 +153,27 @@ public class ViewsMixin {
 	/** The URL path at which the ribbon runtime is served (relative to the host mount). */
 	public static final String RIBBON_JS_PATH = "/juneau-ribbon.js";
 
+	/** The URL path at which the table keyboard-grid logic is served (relative to the host mount). */
+	public static final String GRID_JS_PATH = "/juneau-grid.js";
+
+	/** The URL path at which the table column-layout logic is served (relative to the host mount). */
+	public static final String COLAYOUT_JS_PATH = "/juneau-colayout.js";
+
 	/** The URL path at which the renderer registry is served (relative to the host mount). */
 	public static final String RENDERS_JS_PATH = "/juneau-renders.js";
 
 	/** The URL path at which the base view stylesheet is served (relative to the host mount). */
 	public static final String VIEWS_CSS_PATH = "/juneau-views.css";
+
+	/**
+	 * The URL path at which the SVG drawing kit ({@code window.JuneauSvg}) is served (relative to the host mount).
+	 * This dependency-free {@code <script>} is the whole of the {@code "svg"} toolkit pack; the {@code "views"} pack
+	 * depends on it, so it loads before the bus.
+	 */
+	public static final String SVG_JS_PATH = "/juneau-svg.js";
+
+	/** The URL path at which the SVG drawing kit stylesheet is served (relative to the host mount). */
+	public static final String SVG_CSS_PATH = "/juneau-svg.css";
 
 	/**
 	 * The URL path at which the icon registry is served (relative to the host mount).
@@ -206,7 +220,7 @@ public class ViewsMixin {
 	 * {@code <script>} publishes {@code JuneauViews.bus} &mdash; topic declare/claim, publish/subscribe with optional
 	 * retention, and the frame and source bridges &mdash; and it <b>must</b> load before {@code juneau-views.js},
 	 * {@code juneau-regions.js} and {@code juneau-console.js}, all of which read it.  The {@code "views"} toolkit pack
-	 * lists it first.  A page that wires topics without it fails loud with {@code E-JS-46}.
+	 * lists the {@code "svg"} pack's script first (it has no bus dependency), then the bus.  A page that wires topics without the bus fails loud with {@code E-JS-46}.
 	 *
 	 * <h4 class='section'>Example:</h4>
 	 * <p class='bjava'>
@@ -313,8 +327,6 @@ public class ViewsMixin {
 	 * before {@code juneau-helpers.js}.  It registers its populator with {@code juneau-regions.js} at load time;
 	 * icons are built through {@code JuneauViews.helpers.icon}, which is resolved at call time, so loading before
 	 * {@code juneau-helpers.js} is safe.
-	 *
-	 * @since 10.0.0
 	 */
 	public static final String RUN_VIEW_JS_PATH = "/juneau-terminal-view.js";
 
@@ -421,11 +433,23 @@ public class ViewsMixin {
 	/** Classpath location of the shipped ribbon runtime. */
 	static final String RIBBON_JS_RESOURCE = "/org/apache/juneau/views/juneau-ribbon.js";
 
+	/** Classpath location of the shipped table keyboard-grid logic. */
+	static final String GRID_JS_RESOURCE = "/org/apache/juneau/views/juneau-grid.js";
+
+	/** Classpath location of the shipped table column-layout logic. */
+	static final String COLAYOUT_JS_RESOURCE = "/org/apache/juneau/views/juneau-colayout.js";
+
 	/** Classpath location of the shipped renderer registry. */
 	static final String RENDERS_JS_RESOURCE = "/org/apache/juneau/views/juneau-renders.js";
 
 	/** Classpath location of the shipped base stylesheet. */
 	static final String VIEWS_CSS_RESOURCE = "/org/apache/juneau/views/juneau-views.css";
+
+	/** Classpath location of the shipped SVG drawing kit. */
+	static final String SVG_JS_RESOURCE = "/org/apache/juneau/views/juneau-svg.js";
+
+	/** Classpath location of the shipped SVG drawing kit stylesheet. */
+	static final String SVG_CSS_RESOURCE = "/org/apache/juneau/views/juneau-svg.css";
 
 	/** Classpath location of the shipped icon registry. */
 	static final String ICONS_JS_RESOURCE = "/org/apache/juneau/views/juneau-icons.js";
@@ -568,6 +592,36 @@ public class ViewsMixin {
 	}
 
 	/**
+	 * [GET /juneau-grid.js] &mdash; serve the table keyboard-grid logic.
+	 *
+	 * @return The keyboard-grid script as a JavaScript {@link HttpResource}.
+	 */
+	@RestGet(
+		path=GRID_JS_PATH,
+		summary="Juneau rich-view keyboard grid logic",
+		description="First-party JavaScript holding the pure cell-cursor, range and key-map logic of the table keyboard model.",
+		swagger=@OpSwagger(ignore=true)
+	)
+	public HttpResource getGridScript() {
+		return serve(GRID_JS_RESOURCE, JS_CONTENT_TYPE);
+	}
+
+	/**
+	 * [GET /juneau-colayout.js] &mdash; serve the table column-layout logic.
+	 *
+	 * @return The column-layout script as a JavaScript {@link HttpResource}.
+	 */
+	@RestGet(
+		path=COLAYOUT_JS_PATH,
+		summary="Juneau rich-view column layout logic",
+		description="First-party JavaScript holding the pure frozen-column offset, width clamp and responsive column priority logic of the table layout model.",
+		swagger=@OpSwagger(ignore=true)
+	)
+	public HttpResource getColayoutScript() {
+		return serve(COLAYOUT_JS_RESOURCE, JS_CONTENT_TYPE);
+	}
+
+	/**
 	 * [GET /juneau-renders.js] &mdash; serve the renderer registry.
 	 *
 	 * @return The renderer registry as a JavaScript {@link HttpResource}.
@@ -595,6 +649,36 @@ public class ViewsMixin {
 	)
 	public HttpResource getViewsStylesheet() {
 		return serve(VIEWS_CSS_RESOURCE, CSS_CONTENT_TYPE);
+	}
+
+	/**
+	 * [GET /juneau-svg.js] &mdash; serve the SVG drawing kit.
+	 *
+	 * @return The SVG drawing kit as a JavaScript {@link HttpResource}.
+	 */
+	@RestGet(
+		path=SVG_JS_PATH,
+		summary="Juneau SVG drawing kit",
+		description="First-party, dependency-free JavaScript SVG drawing kit (window.JuneauSvg): scales, ticks, formatting, path builders, series parsing and a safe element tree.",
+		swagger=@OpSwagger(ignore=true)
+	)
+	public HttpResource getSvgScript() {
+		return serve(SVG_JS_RESOURCE, JS_CONTENT_TYPE);
+	}
+
+	/**
+	 * [GET /juneau-svg.css] &mdash; serve the SVG drawing kit stylesheet.
+	 *
+	 * @return The SVG drawing kit stylesheet as a CSS {@link HttpResource}.
+	 */
+	@RestGet(
+		path=SVG_CSS_PATH,
+		summary="Juneau SVG drawing kit stylesheet",
+		description="First-party stylesheet for the SVG drawing kit; colour comes from CSS variables so a theme switch recolours drawn SVG.",
+		swagger=@OpSwagger(ignore=true)
+	)
+	public HttpResource getSvgStylesheet() {
+		return serve(SVG_CSS_RESOURCE, CSS_CONTENT_TYPE);
 	}
 
 	/**
@@ -796,7 +880,6 @@ public class ViewsMixin {
 	 * [GET /juneau-terminal-view.js] &mdash; serve the opt-in terminal-view module.
 	 *
 	 * @return The terminal-view module as a JavaScript {@link HttpResource}.
-	 * @since 10.0.0
 	 */
 	@RestGet(
 		path=RUN_VIEW_JS_PATH,
@@ -846,7 +929,7 @@ public class ViewsMixin {
 	 * @param path One of the asset path constants ({@link #VIEWS_JS_PATH}, {@link #RIBBON_JS_PATH},
 	 * 	{@link #BUS_JS_PATH}, {@link #RENDERS_JS_PATH}, {@link #VIEWS_CSS_PATH}, {@link #ICONS_JS_PATH}, {@link #SYMBOLS_SVG_PATH},
 	 * 	{@link #SYMBOLS_MATERIAL_SVG_PATH}, {@link #SYMBOLS_LUCIDE_SVG_PATH}, {@link #REGIONS_JS_PATH}, {@link #HELPERS_JS_PATH}, {@link #DATA_JS_PATH}, {@link #RUN_VIEW_JS_PATH}, {@link #CONFIG_JS_PATH}, {@link #CONFIG_CSS_PATH},
-	 * 	{@link #CALENDAR_JS_PATH}, {@link #CALENDAR_CSS_PATH}, {@link #DATATABLES_JS_PATH}, {@link #MODEL_JS_PATH}, {@link #MODEL_INLINE_JS_PATH}).
+	 * 	{@link #CALENDAR_JS_PATH}, {@link #CALENDAR_CSS_PATH}, {@link #DATATABLES_JS_PATH}, {@link #MODEL_JS_PATH}, {@link #MODEL_INLINE_JS_PATH}, {@link #SVG_JS_PATH}, {@link #SVG_CSS_PATH}).
 	 * @return The servlet-relative asset URL with the version+content-hash cache-buster appended.
 	 */
 	public static String viewAssetUrl(String path) {
@@ -870,7 +953,7 @@ public class ViewsMixin {
 	 * @param path One of the asset path constants ({@link #VIEWS_JS_PATH}, {@link #RIBBON_JS_PATH},
 	 * 	{@link #BUS_JS_PATH}, {@link #RENDERS_JS_PATH}, {@link #VIEWS_CSS_PATH}, {@link #ICONS_JS_PATH}, {@link #SYMBOLS_SVG_PATH},
 	 * 	{@link #SYMBOLS_MATERIAL_SVG_PATH}, {@link #SYMBOLS_LUCIDE_SVG_PATH}, {@link #REGIONS_JS_PATH}, {@link #HELPERS_JS_PATH}, {@link #DATA_JS_PATH}, {@link #RUN_VIEW_JS_PATH}, {@link #CONFIG_JS_PATH}, {@link #CONFIG_CSS_PATH},
-	 * 	{@link #CALENDAR_JS_PATH}, {@link #CALENDAR_CSS_PATH}, {@link #DATATABLES_JS_PATH}, {@link #MODEL_JS_PATH}, {@link #MODEL_INLINE_JS_PATH}).
+	 * 	{@link #CALENDAR_JS_PATH}, {@link #CALENDAR_CSS_PATH}, {@link #DATATABLES_JS_PATH}, {@link #MODEL_JS_PATH}, {@link #MODEL_INLINE_JS_PATH}, {@link #SVG_JS_PATH}, {@link #SVG_CSS_PATH}).
 	 * @return The absolute asset URL with the version+content-hash cache-buster appended.
 	 */
 	public static String viewAssetUrl(RestRequest req, String path) {
@@ -964,7 +1047,7 @@ public class ViewsMixin {
 			// A symbol that fills with currentColor on its own tag passes that fill to its children through a wrapper group.
 			if (sprite.substring(start, innerStart).contains("fill=\"currentColor\""))
 				inner = "<g class=\"f\">" + inner + "</g>";
-			if (inner.contains("<script"))
+			if (hasScript(inner))
 				break;
 			// A presentation attribute cannot hold a CSS variable, so currentColor becomes a class the embedded stylesheet colours.
 			var svg = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\">"
@@ -973,6 +1056,11 @@ public class ViewsMixin {
 			return ASSET_CACHE.wrap(svg.getBytes(StandardCharsets.UTF_8), SVG_CONTENT_TYPE, CACHE_CONTROL);
 		}
 		throw new NotFound("Unknown symbol: " + name);
+	}
+
+	/** Whether the symbol markup carries a script element, in any letter case. */
+	static boolean hasScript(String markup) {
+		return lcr(markup).contains("<script");
 	}
 
 	/** Reads (and caches) the classpath asset and wraps it as a cacheable {@link HttpResource}. */
@@ -1000,8 +1088,12 @@ public class ViewsMixin {
 	private static String resourceFor(String path) {
 		if (eq(path, VIEWS_JS_PATH)) return VIEWS_JS_RESOURCE;
 		if (eq(path, RIBBON_JS_PATH)) return RIBBON_JS_RESOURCE;
+		if (eq(path, GRID_JS_PATH)) return GRID_JS_RESOURCE;
+		if (eq(path, COLAYOUT_JS_PATH)) return COLAYOUT_JS_RESOURCE;
 		if (eq(path, RENDERS_JS_PATH)) return RENDERS_JS_RESOURCE;
 		if (eq(path, VIEWS_CSS_PATH)) return VIEWS_CSS_RESOURCE;
+		if (eq(path, SVG_JS_PATH)) return SVG_JS_RESOURCE;
+		if (eq(path, SVG_CSS_PATH)) return SVG_CSS_RESOURCE;
 		if (eq(path, ICONS_JS_PATH)) return ICONS_JS_RESOURCE;
 		if (eq(path, SEARCH_JS_PATH)) return SEARCH_JS_RESOURCE;
 		if (eq(path, PAGESTATE_JS_PATH)) return PAGESTATE_JS_RESOURCE;

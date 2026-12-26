@@ -28,8 +28,6 @@ import org.junit.jupiter.api.*;
  * Covers the path-joining helper and the diagnostic-message constant. The
  * {@link JspViewRenderer#process process(...)} dispatch path is exercised end-to-end by the
  * Jetty- / Spring-Boot-flavored integration tests in this package.
- *
- * @since 10.0.0
  */
 class JspViewRenderer_Test extends TestBase {
 

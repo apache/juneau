@@ -32,8 +32,6 @@ import java.util.*;
  * 	String <jv>masked</jv> = RedactedQueryParams.<jsm>redactUri</jsm>(<js>"/a?user=bob&amp;token=abc"</js>);
  * 	<jc>// masked == "/a?user=bob&amp;token=[REDACTED]"</jc>
  * </p>
- *
- * @since 10.0.0
  */
 public final class RedactedQueryParams {
 

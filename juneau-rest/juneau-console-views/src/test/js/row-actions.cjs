@@ -52,7 +52,7 @@ const PROBE = function () {
 	if (!init) return out;
 
 	out.contractVersion = NS.CONTRACT_VERSION;
-	out.defaultCsrfHeader = init.DEFAULT_CSRF_HEADER;
+	out.defaultRequestTokenHeader = init.DEFAULT_CSRF_HEADER;
 
 	// Pure request builder: whitespace, absent, safe-method all refuse; a valid token yields a JSON request.
 	const action = { id: 'ack', label: 'Acknowledge', endpoint: '/x/ack', method: 'POST' };
@@ -118,7 +118,7 @@ const PROBE = function () {
 		out.validTokenUrl = call.url;
 		out.validTokenMethod = call.opts.method;
 		out.validTokenContentType = call.opts.headers['Content-Type'];
-		out.validTokenCsrfHeader = call.opts.headers[init.DEFAULT_CSRF_HEADER];
+		out.validTokenRequestTokenHeader = call.opts.headers[init.DEFAULT_CSRF_HEADER];
 		out.validTokenBody = call.opts.body;
 	}
 	out.validTokenRefusalVisible = rendered(dom2.td.querySelector('.juneau-view-action-refusal'));

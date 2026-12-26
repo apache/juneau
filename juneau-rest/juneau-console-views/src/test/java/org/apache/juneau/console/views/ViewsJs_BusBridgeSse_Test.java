@@ -65,7 +65,7 @@ class ViewsJs_BusBridgeSse_Test extends TestBase {
 		}
 	}
 
-	@Test void a01_sessionPostCarriesCsrfAndTheRequestedGrant() {
+	@Test void a01_sessionPostCarriesRequestTokenAndTheRequestedGrant() {
 		assertJson("""
 			{
 				"method":"POST","url":"/rest/ops/juneau-bus/session",
@@ -152,8 +152,8 @@ class ViewsJs_BusBridgeSse_Test extends TestBase {
 			 "message":"bridge 's': transport 'sse' unavailable: server sent no same-origin sse path"}""", r.get("crossOriginStream"));
 	}
 
-	@Test void a08_csrfHeaderNameBlankTokenAndNoAttribute() {
-		var r = section("csrf");
+	@Test void a08_requestTokenHeaderNameBlankTokenAndNoAttribute() {
+		var r = section("requestToken");
 		assertEquals("tok-9", r.get("customHeader"));
 		assertEquals(true, r.get("defaultAbsent"));
 		// A stamped-but-blank token fails closed before any request.
@@ -206,8 +206,8 @@ class ViewsJs_BusBridgeSse_Test extends TestBase {
 		assertJson("{\"cancelled\":true,\"a\":null,\"bridge\":null}", section("detach"));
 	}
 
-	@Test void a13_csrfFromOptionsAndBlankOptionToken() {
-		var r = section("csrfOpts");
+	@Test void a13_requestTokenFromOptionsAndBlankOptionToken() {
+		var r = section("requestTokenOpts");
 		assertJson("{\"Accept\":\"application/json\",\"Content-Type\":\"application/json\",\"X-Own\":\"tok-own\"}", r.get("headers"));
 		assertJson("{\"fetches\":0,\"state\":\"failed\",\"codes\":[\"E-JS-53\"]}", r.get("blank"));
 	}

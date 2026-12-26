@@ -39,8 +39,6 @@ import jakarta.servlet.http.*;
  * Unit tests for {@link BasicRestDebugFormatter} — secure-by-default body handling (env-gated no-dump), header
  * redaction (all values, widened formatter-local set, separator folding), sanitization/flood bounds, and the status
  * line.
- *
- * @since 10.0.0
  */
 class BasicRestDebugFormatter_Test {
 

@@ -16,35 +16,29 @@
  */
 package org.apache.juneau.rest.server.guard;
 
+import org.apache.juneau.commons.inject.*;
 import org.apache.juneau.rest.server.*;
 
 /**
  * Deny-all {@link RestGuard} &mdash; rejects every request with {@code 403 Forbidden}.
  *
  * <p>
- * Used as the secure-by-default placeholder on operations or resources that require an
- * authentication / authorization chain the importer must explicitly opt into. Without the
- * importer's override, every request is denied; once a user-supplied
- * {@link org.apache.juneau.commons.inject.Bean @Bean} {@link RestGuardList} is registered on the
- * resource, the framework's bean-store override seam <b>replaces</b> the entire
- * annotation-derived guard list (including this deny-all) with the user-supplied chain &mdash;
- * see the {@code RestOpContext.guards} memoizer for the full lookup contract.
+ * A general-purpose guard for operations or resources that must never be reachable.  Because it is listed
+ * in {@link Rest#guards() @Rest(guards)} or {@link RestOp#guards() @RestOp(guards)}, a
+ * {@link Bean @Bean} {@link RestGuardList} registered on the resource
+ * <b>replaces</b> the annotation-derived list (including this guard).
  *
- * <h2 class='figure'>Composition example:</h2>
+ * <p>
+ * The management endpoints (admin, info, version, metrics, OpenAPI, stats, loggers) do not use this guard.  They are
+ * governed by {@link ManagementGuard} and {@link Rest#management() @Rest(management)}, which an application
+ * guard list cannot replace.
+ *
+ * <h2 class='figure'>Example:</h2>
  *
  * <p class='bjava'>
- * 	<jc>// Default-deny on a resource until the importer wires up auth.</jc>
- * 	<ja>@Rest</ja>(path=<js>"/admin"</js>, guards=DenyAllGuard.<jk>class</jk>)
- * 	<jk>public class</jk> AdminResource <jk>extends</jk> RestServlet {
- *
- * 		<jc>// Importer opt-in: register a guard chain that allows authorized callers through.</jc>
- * 		<ja>@Bean</ja>(name=<js>"guards"</js>)
- * 		<jk>public</jk> RestGuardList guards(BeanStore <jv>bs</jv>) {
- * 			<jk>return</jk> RestGuardList.<jsm>create</jsm>(<jv>bs</jv>)
- * 				.append(<jk>new</jk> MyAuthGuard())
- * 				.build();
- * 		}
- * 	}
+ * 	<jc>// An operation that is never reachable.</jc>
+ * 	<ja>@RestGet</ja>(path=<js>"/disabled"</js>, guards=DenyAllGuard.<jk>class</jk>)
+ * 	<jk>public</jk> String disabled() {...}
  * </p>
  *
  * <h2 class='section'>See Also:</h2><ul>
@@ -53,8 +47,6 @@ import org.apache.juneau.rest.server.*;
  * 	<li class='ja'>{@link Rest#guards()}
  * 	<li class='ja'>{@link RestOp#guards()}
  * </ul>
- *
- * @since 10.0.0
  */
 public class DenyAllGuard extends RestGuard {
 

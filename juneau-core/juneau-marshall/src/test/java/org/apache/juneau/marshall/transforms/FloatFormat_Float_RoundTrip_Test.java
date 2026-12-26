@@ -31,6 +31,8 @@ import org.apache.juneau.marshall.hjson.*;
 import org.apache.juneau.marshall.hocon.*;
 import org.apache.juneau.marshall.html.*;
 import org.apache.juneau.marshall.ini.*;
+import org.apache.juneau.marshall.ion.*;
+import org.apache.juneau.marshall.javaprops.*;
 import org.apache.juneau.marshall.jcs.*;
 import org.apache.juneau.marshall.json.*;
 import org.apache.juneau.marshall.json5.*;
@@ -40,6 +42,8 @@ import org.apache.juneau.marshall.msgpack.*;
 import org.apache.juneau.marshall.parquet.*;
 import org.apache.juneau.marshall.prototext.*;
 import org.apache.juneau.marshall.serializer.*;
+import org.apache.juneau.marshall.avro.*;
+import org.apache.juneau.marshall.smile.*;
 import org.apache.juneau.marshall.toml.*;
 import org.apache.juneau.marshall.uon.*;
 import org.apache.juneau.marshall.urlencoding.*;
@@ -222,6 +226,26 @@ class FloatFormat_Float_RoundTrip_Test extends TestBase {
 			.serializer(ParquetSerializer.create().addBeanTypes().floatFormat(fmt))
 			.parser(ParquetParser.create().floatFormat(fmt))
 			.returnOriginalObject()
+			.build(),
+		fmt -> RoundTrip_Tester.create(43, "JavaProps - default | " + fmt)
+			.serializer(JavaPropsSerializer.create().keepNullProperties().addBeanTypes().addRootType().floatFormat(fmt))
+			.parser(JavaPropsParser.create().floatFormat(fmt))
+			.build(),
+		fmt -> RoundTrip_Tester.create(44, "Smile - default | " + fmt)
+			.serializer(SmileSerializer.create().keepNullProperties().addBeanTypes().addRootType().floatFormat(fmt))
+			.parser(SmileParser.create().floatFormat(fmt))
+			.build(),
+		fmt -> RoundTrip_Tester.create(45, "Ion - default | " + fmt)
+			.serializer(IonSerializer.create().keepNullProperties().addBeanTypes().addRootType().floatFormat(fmt))
+			.parser(IonParser.create().floatFormat(fmt))
+			.build(),
+		fmt -> RoundTrip_Tester.create(46, "IonBinary - default | " + fmt)
+			.serializer(IonBinarySerializer.create().keepNullProperties().addBeanTypes().addRootType().floatFormat(fmt))
+			.parser(IonBinaryParser.create().floatFormat(fmt))
+			.build(),
+		fmt -> RoundTrip_Tester.create(47, "Avro - default | " + fmt)
+			.serializer(AvroSerializer.create().keepNullProperties().addBeanTypes().addRootType().floatFormat(fmt))
+			.parser(AvroParser.create().floatFormat(fmt))
 			.build()
 	);
 

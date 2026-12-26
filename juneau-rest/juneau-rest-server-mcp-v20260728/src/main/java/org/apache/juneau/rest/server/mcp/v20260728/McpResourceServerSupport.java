@@ -49,8 +49,6 @@ import jakarta.servlet.http.*;
  * {@link org.apache.juneau.rest.server.auth.oauth.OAuthFilter} (RFC 6750) from
  * {@code juneau-rest-server-auth-oauth}; this class layers on the MCP-specific {@code resource_metadata} challenge
  * parameter, RFC 8707 audience matching ({@link McpAudienceValidator}), and baseline required-scope enforcement.
- *
- * @since 10.0.0
  */
 public final class McpResourceServerSupport {
 

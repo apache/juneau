@@ -29,7 +29,6 @@ package org.apache.juneau.rest.server.auth.saml;
  * Implementations must be thread-safe.
  *
  * @see InMemoryAuthnRequestStore
- * @since 10.0.0
  */
 public interface AuthnRequestStore {
 

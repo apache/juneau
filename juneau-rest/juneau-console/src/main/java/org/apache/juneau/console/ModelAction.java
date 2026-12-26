@@ -26,8 +26,6 @@ import java.util.regex.*;
  * <p class='bjava'>
  *   ModelAction.<jsm>of</jsm>(<js>"archive"</js>).icon(<js>"archive"</js>).label(<js>"Archive"</js>).handler(<js>"orders.archive"</js>);
  * </p>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192", // Contract key names repeat as inline literals by design.

@@ -34,8 +34,6 @@ import com.sun.net.httpserver.*;
 /**
  * Live-stub tests for {@link OAuthIntrospectionValidator}: exercises the full introspect() path
  * via an in-JVM {@code com.sun.net.httpserver.HttpServer}.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S5778"   // assertThrows lambdas with chained calls; intermediate invocations do not throw in practice

@@ -33,8 +33,6 @@ import java.util.regex.*;
  * 	RangeSection.<jsm>quick</jsm>(<js>"7d"</js>, <js>"30d"</js>, <js>"90d"</js>, <js>"ytd"</js>).custom(<jk>true</jk>).defaultPreset(<js>"30d"</js>)
  * 		.publishes(Topics.<jsm>filter</jsm>(<js>"range"</js>));
  * </p>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192" // Repeated literals are contract wire keys; named constants would obscure the contract shape.

@@ -60,19 +60,24 @@ const PROBE = async function () {
 		return table;
 	}
 
+	// A current (schema 3) saved-filter entry; the marker is stored in the filter so a load can be told apart.
+	function entry(name, marker, presetId) { // NOSONAR javascript:S7721 -- must stay nested: page.evaluate(PROBE) ships only the probe's own source into the browser context
+		return NS.config.serializeFilterEntry({ name: name, filter: { search: marker, columns: {} }, sort: [], view: null, preset: presetId ? { id: presetId } : null });
+	}
+
 	// ---- a) localStorage provider round trip (real Web Storage) ----
 	NS.setPersistenceProvider(NS.persistenceProviders.localStorage());
 	const tableA = makeTable('reportsA', 'orders');
 
 	out.a_listEmpty = await NS.persistence.list(tableA);
-	await NS.persistence.save(tableA, 'My View', { schemaVersion: 2, columns: ['x'] });
+	await NS.persistence.save(tableA, 'My View', entry('My View', 'x'));
 	out.a_listAfterSave = await NS.persistence.list(tableA);
 	out.a_loaded = await NS.persistence.load(tableA, 'My View');
 	await NS.persistence.setActive(tableA, 'My View');
 	out.a_activeAfterSetActive = await NS.persistence.getActive(tableA);
 	await NS.persistence.delete(tableA, 'My View');
 	out.a_activeAfterDelete = await NS.persistence.getActive(tableA);   // dangling -> Default
-	await NS.persistence.saveAndActivate(tableA, 'Second View', { schemaVersion: 2, columns: ['y'] });
+	await NS.persistence.saveAndActivate(tableA, 'Second View', entry('Second View', 'y'));
 	out.a_activeAfterSaveAndActivate = await NS.persistence.getActive(tableA);
 
 	// Two tables sharing a view id under different pages must not collide.
@@ -81,7 +86,7 @@ const PROBE = async function () {
 
 	// A reserved/blank name rejects with a typed 'malformed' error (never a thrown raw Error, never a silent no-op).
 	try {
-		await NS.persistence.save(tableA, 'Default', { schemaVersion: 2 });
+		await NS.persistence.save(tableA, 'Default', entry('Default', 'z'));
 		out.a_reservedNameRejection = { threw: false };
 	} catch (error) {
 		out.a_reservedNameRejection = { threw: true, code: error.code };
@@ -90,13 +95,48 @@ const PROBE = async function () {
 	// ---- b) localStorage per-scope quota (MAX_VIEWS_PER_SCOPE = 50) ----
 	const tableC = makeTable('quotaPage', 'quotaView');
 	for (let i = 0; i < NS.config.LOCALSTORAGE_MAX_VIEWS_PER_SCOPE; i++)
-		await NS.persistence.save(tableC, 'v' + i, { schemaVersion: 2 });
+		await NS.persistence.save(tableC, 'v' + i, entry('v' + i, 'q'));
 	try {
-		await NS.persistence.save(tableC, 'oneTooMany', { schemaVersion: 2 });
+		await NS.persistence.save(tableC, 'oneTooMany', entry('oneTooMany', 'q'));
 		out.b_overQuota = { threw: false };
 	} catch (error) {
 		out.b_overQuota = { threw: true, code: error.code };
 	}
+
+	// ---- b2) entry blob v3, pointers, name rules, sweep ----
+	const tableE = makeTable('filtersPage', 'filtersView');
+	const scopeE = NS.config.scopeKey('filtersPage', 'filtersView');
+	await NS.persistence.save(tableE, 'Mine', entry('Mine', 'a'));
+	const mineKeys = Object.keys(localStorage).filter(function (k) { return k.includes(scopeE + '.filters.items.'); });
+	out.e_storedUnderNewInfix = mineKeys.length === 1;
+	out.e_entrySchema = JSON.parse(localStorage.getItem(mineKeys[0])).schemaVersion;
+	out.e_versions = { filter: NS.config.FILTER_SCHEMA_VERSION, settings: NS.config.CURRENT_SCHEMA_VERSION };
+	await NS.persistence.setActive(tableE, 'Default');
+	out.e_defaultPointer = (await NS.persistence.getActive(tableE)).name;
+	await NS.persistence.setActive(tableE, '@preset/open');
+	out.e_presetPointerUnknown = (await NS.persistence.getActive(tableE)).name;
+	NS.persistence.setKnownPresets(tableE, ['open']);
+	out.e_presetPointerKnown = (await NS.persistence.getActive(tableE)).name;
+	await NS.persistence.save(tableE, '@preset/open', entry('@preset/open', 'o', 'open'));
+	out.e_overrideListed = (await NS.persistence.list(tableE)).views.map(function (v) { return v.name; }).includes('@preset/open');
+	async function rejects(fn) { try { await fn(); return false; } catch (error) { return error.code === 'malformed'; } } // NOSONAR javascript:S7721 -- must stay nested: page.evaluate(PROBE) ships only the probe's own source
+	out.e_overrideIdMismatchRejected = await rejects(function () { return NS.persistence.save(tableE, '@preset/open', entry('@preset/open', 'o', 'other')); });
+	out.e_userPresetNameRejected = await rejects(function () { return NS.persistence.save(tableE, '@preset/zzz', entry('@preset/zzz', 'o')); });
+	await NS.persistence.setActive(tableE, 'Gone');
+	out.e_danglingUserName = await NS.persistence.getActive(tableE);
+
+	const sweepProvider = NS.persistenceProviders.localStorage();
+	localStorage.setItem('juneau.view.' + scopeE + '.columns.views.Old', JSON.stringify({ schemaVersion: 2, visible: [] }));
+	localStorage.setItem('juneau.view.' + scopeE + '.columns.active', 'Old');
+	localStorage.setItem('juneau.view.' + scopeE + '.filters.items.Stale', JSON.stringify({ schemaVersion: 2 }));
+	out.e_sweep = sweepProvider.sweep();
+	out.e_afterSweep = {
+		oldViewGone: localStorage.getItem('juneau.view.' + scopeE + '.columns.views.Old') === null,
+		oldActiveGone: localStorage.getItem('juneau.view.' + scopeE + '.columns.active') === null,
+		staleGone: localStorage.getItem('juneau.view.' + scopeE + '.filters.items.Stale') === null,
+		mineKept: (await NS.persistence.list(tableE)).views.some(function (v) { return v.name === 'Mine'; })
+	};
+	out.e_secondSweep = sweepProvider.sweep();
 
 	// ---- c) cross-tab storage-event reconcile (localStorage provider only) ----
 	const lsProvider = NS.persistenceProviders.localStorage();
@@ -105,10 +145,10 @@ const PROBE = async function () {
 	const unwatch = lsProvider.watchExternalChanges(tableD, function (change) { seen.push(change.key); });
 	// A real cross-tab write never fires 'storage' in the SAME document that wrote it, so this dispatches the
 	// native event by hand to simulate what another tab's write would deliver to this one.
-	window.dispatchEvent(new StorageEvent('storage', { key: 'juneau.view.' + NS.config.scopeKey('watchPage', 'watchView') + '.columns.views.someKey', oldValue: null, newValue: '{}' }));
-	window.dispatchEvent(new StorageEvent('storage', { key: 'juneau.view.SOME-OTHER-SCOPE.columns.views.someKey', oldValue: null, newValue: '{}' }));
+	window.dispatchEvent(new StorageEvent('storage', { key: 'juneau.view.' + NS.config.scopeKey('watchPage', 'watchView') + '.filters.items.someKey', oldValue: null, newValue: '{}' }));
+	window.dispatchEvent(new StorageEvent('storage', { key: 'juneau.view.SOME-OTHER-SCOPE.filters.items.someKey', oldValue: null, newValue: '{}' }));
 	unwatch();
-	window.dispatchEvent(new StorageEvent('storage', { key: 'juneau.view.' + NS.config.scopeKey('watchPage', 'watchView') + '.columns.views.afterUnwatch', oldValue: null, newValue: '{}' }));
+	window.dispatchEvent(new StorageEvent('storage', { key: 'juneau.view.' + NS.config.scopeKey('watchPage', 'watchView') + '.filters.items.afterUnwatch', oldValue: null, newValue: '{}' }));
 	out.c_storageEventsSeen = seen;
 
 	return out;

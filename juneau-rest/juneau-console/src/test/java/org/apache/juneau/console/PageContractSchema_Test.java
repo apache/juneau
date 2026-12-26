@@ -30,6 +30,9 @@ import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.*;
 import org.junit.jupiter.params.provider.*;
 
+@SuppressWarnings({
+	"java:S1192" // Fixture names and JSON fragments repeat across tests and read more clearly inline than as constants.
+})
 class PageContractSchema_Test extends TestBase {
 
 	private static String fixture(String name) throws IOException {
@@ -49,7 +52,7 @@ class PageContractSchema_Test extends TestBase {
 		"valid-html-src-sanitize.json", "valid-chart-bare.json", "valid-chart-option.json", "valid-chart-helper.json", "valid-chart-action-visiblewhen.json",
 		"valid-job-log-bare.json", "valid-rowaction-inline.json", "valid-data-sources.json",
 		"valid-job-log-envelope-action.json", "valid-job-log-hidden.json", "valid-job-log-output.json", "valid-datatables-job-log-region.json",
-		"valid-datatables-bare.json", "valid-dashboard.json", "valid-quickstats-kinds.json", "valid-urlstate-day-param.json", "valid-urlstate-config.json", "valid-urlstate-config-ids-max-one.json"})
+		"valid-datatables-bare.json", "valid-dashboard.json", "valid-dashboard-editable.json", "valid-quickstats-kinds.json", "valid-urlstate-day-param.json", "valid-urlstate-config.json", "valid-urlstate-config-ids-max-one.json", "valid-table-filter-presets.json", "valid-connection-status.json"})
 	void a01_validCorpusPasses(String name) throws Exception {
 		var errors = PageContractSchema.get().validate(fixture(name));
 		assertTrue(errors.isEmpty(), () -> name + ": " + errors);
@@ -96,12 +99,14 @@ class PageContractSchema_Test extends TestBase {
 		"invalid-dashboard-span.json|must be one of",
 		"invalid-dashboard-section-kind.json|oneOf",
 		"invalid-dashboard-persist-ns.json|does not match",
+		"invalid-dashboard-layout-version.json|$.dashboard.layoutVersion: less than",
 		"invalid-badge-unknown-key.json|bogus: not allowed",
 		"invalid-badge-refreshms.json|refreshMs",
 		"invalid-legacy-version.json|missing required 'contractVersion'",
 		"invalid-legacy-version.json|$.version: not allowed",
 		"invalid-both-versions.json|$.version: not allowed",
 		"invalid-extra-top.json|$.x: not allowed",
+		"invalid-connection-status.json|$.connectionStatus",
 		"invalid-missing-cards.json|missing required 'cards'",
 		"invalid-navlayout.json|$.navLayout: must be one of",
 		"invalid-id-pattern.json|does not match",
@@ -148,6 +153,7 @@ class PageContractSchema_Test extends TestBase {
 		"invalid-datatables-rows-and-dataurl.json|oneOf",
 		"invalid-datatables-slotmeta.json|oneOf",
 		"invalid-tablecolumn-no-key.json|oneOf",
+		"invalid-table-filter-preset-id.json|oneOf",
 		"invalid-tablecolumn-extra.json|oneOf",
 		"invalid-selection-norowid.json|oneOf",
 		"invalid-bulk-noactions.json|oneOf",
@@ -189,6 +195,18 @@ class PageContractSchema_Test extends TestBase {
 	@Test void a05_c2_schemaIdBumpedTo1_1() throws Exception {
 		var id = JsonMap.ofString(PageContractSchema.get().schemaJson()).getString("$id");
 		assertTrue(id.endsWith("1.1/juneau-page.schema.json") || id.endsWith("1.1"), () -> "expected $id to carry '1.1'; got '" + id + "'");
+	}
+
+	@Test void tableLimits_a01_maximumIsEnforced() throws Exception {
+		var base = fixture("valid-datatables-table.json");
+		for (var prop : new String[] { "maxSortKeys:8:9", "copyMaxRows:100000:100001" }) {
+			var parts = prop.split(":");
+			var ok = base.replace("\"dataUrl\"", "\"" + parts[0] + "\":" + parts[1] + ",\"dataUrl\"");
+			assertNotEquals(base, ok);
+			assertEquals(List.of(), PageContractSchema.get().validate(ok), parts[0]);
+			var bad = base.replace("\"dataUrl\"", "\"" + parts[0] + "\":" + parts[2] + ",\"dataUrl\"");
+			assertFalse(PageContractSchema.get().validate(bad).isEmpty(), parts[0]);
+		}
 	}
 
 	@Test void columnSearchHelpUrl_a01() throws Exception {

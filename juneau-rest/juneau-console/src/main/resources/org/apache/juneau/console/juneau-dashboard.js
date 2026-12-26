@@ -39,7 +39,8 @@
 	const MSG = {
 		"E-JS-97": "%s.register: name '%s' %s",   // the shared, generic registry format; the first %s is the registry path
 		"E-JS-104": "share link rejected: %s; using saved state or defaults",
-		"E-JS-105": "dashboard '%s' uses unknown rail section '%s'; registered: '%s'"
+		"E-JS-105": "dashboard '%s' uses unknown rail section '%s'; registered: '%s'",
+		"E-JS-129": "dashboard '%s' is editable but the layout script did not load; the layout stays as authored"
 	};
 
 	const registries = { section: new Map(), decoder: new Map() };
@@ -156,7 +157,7 @@
 		const body = make(doc, "div", "jc-dash-body");
 		const rail = d.rail || null;
 		body.setAttribute("data-rail", rail ? rail.side : "none");
-		const parts = { root, header, status, live, body, rail: null, splitter: null, sections: [] };
+		const parts = { root, header, status, live, body, rail: null, splitter: null, sections: [], grid: null, cells: [] };
 
 		if (rail) {
 			const railId = "jc-dash-rail-" + d.id;
@@ -211,7 +212,9 @@
 			cell.setAttribute("data-span", String(p.span));
 			cell.appendChild(host);
 			grid.appendChild(cell);
+			parts.cells.push({ spec: p, el: cell, host });
 		}
+		parts.grid = grid;
 		body.appendChild(grid);
 		root.appendChild(body);
 		return parts;
@@ -1169,8 +1172,35 @@
 	}
 
 
+	// Hands the built grid and rail to the layout script when the dashboard is editable.  The Edit layout toggle lands in
+	// the header after the title, status and live region and before the actions wireHeader appends.  Returns true when
+	// the layout script attached; a missing or failing script leaves the dashboard as authored.
+	function attachLayout(doc, parts, d, scope) {
+		if (!d || !d.editable) return false;
+		const api = window.JuneauConsole;
+		const layout = api && api.dashboardLayout;
+		if (!layout || typeof layout.attach !== "function") {
+			console.warn("[juneau-dashboard] " + message("E-JS-129", d.id));
+			return false;
+		}
+		try {
+			layout.attach({
+				doc, parts, dash: d, store: scope,
+				sanitize: v => {
+					const c = sanitize(v);
+					return c === REJECT ? null : c;
+				}
+			});
+			return true;
+		} catch (e) { // NOSONAR javascript:S2486 -- reported on the console; the dashboard still works as authored
+			console.error("[juneau-dashboard] layout editing failed to attach: " + thrown(e));
+			return false;
+		}
+	}
+
 	function start(doc, parts) {
 		ensureRestored();
+		attachLayout(doc, parts, dash, store);
 		if (!NS.bus) return;   // the shell has already reported E-JS-46
 		const current = wireSave(dash, store);   // first, so the sections' first values are tracked
 		mountSections(parts);
@@ -1204,7 +1234,7 @@
 		decoder: Object.freeze({ register: (name, fn) => register("decoder", name, fn) }),
 		// Test seams for ConsoleDashboard_Test (dashboard.cjs); not part of the app-facing contract.
 		_internals: Object.freeze({ names, clampWidth, encodeLink, decodeShareLink, sanitize, checkPayload, resolveInitial,
-			quickRange, parseUtcLocal, BUILTIN, mountSection, statusText, compact, ago, announcer, wireHeader, wireSave,
+			quickRange, parseUtcLocal, BUILTIN, mountSection, statusText, compact, ago, announcer, wireHeader, wireSave, attachLayout,
 			EXTENSION_NAME_RE, MSG })
 	});
 

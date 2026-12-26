@@ -88,6 +88,8 @@ public class OpenApiSerializerSession extends UonSerializerSession {
 		static final AsciiSet PIPE_OR_EQ = AsciiSet.of("|=\\");
 		static final AsciiSet COMMA = AsciiSet.of(",\\");
 		static final AsciiSet COMMA_OR_EQ = AsciiSet.of(",=\\");
+		static final AsciiSet TAB = AsciiSet.of("\t\\");
+		static final AsciiSet TAB_OR_EQ = AsciiSet.of("\t=\\");
 
 		private final StringBuilder sb = new StringBuilder();
 		private final HttpPartCollectionFormat cf;
@@ -113,14 +115,25 @@ public class OpenApiSerializerSession extends UonSerializerSession {
 				sb.append(',');
 		}
 
+		// Elements that contain whitespace, quotes or backslashes are double-quoted (the parser splits space-separated
+		// lists with quote handling), so the delimiter inside an element cannot split it.
+		private static String quoteSpaceSeparated(String e) {
+			var v = ein(e);
+			if (v.isEmpty() || v.chars().anyMatch(c -> c == ' ' || c == '\t' || c == '\'' || c == '"'))
+				return "\"" + v.replace("\\", "\\\\").replace("\"", "\\\"") + "\"";
+			return v;
+		}
+
 		OapiStringBuilder append(Object o) {
 			if (! first)
 				delim(cf);
 			first = false;
 			if (cf == PIPES)
 				sb.append(escapeChars(s(o), PIPE));
-			else if (cf == SSV || cf == TSV)
-				sb.append(s(o));
+			else if (cf == SSV)
+				sb.append(quoteSpaceSeparated(s(o)));
+			else if (cf == TSV)
+				sb.append(escapeChars(s(o), TAB));
 			else
 				sb.append(escapeChars(s(o), COMMA));
 			return this;
@@ -132,8 +145,10 @@ public class OpenApiSerializerSession extends UonSerializerSession {
 			first = false;
 			if (cf == PIPES)
 				sb.append(escapeChars(s(key), PIPE_OR_EQ)).append('=').append(escapeChars(s(val), PIPE_OR_EQ));
-			else if (cf == SSV || cf == TSV)
-				sb.append(escapeChars(s(key), EQ)).append('=').append(escapeChars(s(val), EQ));
+			else if (cf == SSV)
+				sb.append(quoteSpaceSeparated(escapeChars(s(key), EQ) + "=" + escapeChars(s(val), EQ)));
+			else if (cf == TSV)
+				sb.append(escapeChars(s(key), TAB_OR_EQ)).append('=').append(escapeChars(s(val), TAB_OR_EQ));
 			else
 				sb.append(escapeChars(s(key), COMMA_OR_EQ)).append('=').append(escapeChars(s(val), COMMA_OR_EQ));
 			return this;

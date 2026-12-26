@@ -37,13 +37,11 @@ import org.junit.jupiter.api.parallel.*;
  * Uses a fresh inner-class resource per scenario because {@link MockRestClient} caches
  * {@link RestContext} per resource class &mdash; SVL substitution is captured at
  * context-construction time.
- *
- * @since 10.0.0
  */
 @ResourceLock(Resources.SYSTEM_PROPERTIES)
 class VersionMixin_SvlPathOverride_Test extends TestBase {
 
-	@Rest(mixins=VersionMixin.class)
+	@Rest(management="DELEGATE", mixins=VersionMixin.class)
 	public static class A01_OverridePath extends BasicRestServlet {
 		private static final long serialVersionUID = 1L;
 	}
@@ -69,7 +67,7 @@ class VersionMixin_SvlPathOverride_Test extends TestBase {
 		}
 	}
 
-	@Rest(mixins=VersionMixin.class)
+	@Rest(management="DELEGATE", mixins=VersionMixin.class)
 	public static class A02_InfoAliasMigration extends BasicRestServlet {
 		private static final long serialVersionUID = 1L;
 	}
@@ -95,7 +93,7 @@ class VersionMixin_SvlPathOverride_Test extends TestBase {
 		}
 	}
 
-	@Rest(mixins=VersionMixin.class)
+	@Rest(management="DELEGATE", mixins=VersionMixin.class)
 	public static class A03_BareToken extends BasicRestServlet {
 		private static final long serialVersionUID = 1L;
 	}
@@ -113,7 +111,7 @@ class VersionMixin_SvlPathOverride_Test extends TestBase {
 		}
 	}
 
-	@Rest(mixins=VersionMixin.class)
+	@Rest(management="DELEGATE", mixins=VersionMixin.class)
 	public static class A04_LeadingSlash extends BasicRestServlet {
 		private static final long serialVersionUID = 1L;
 	}
@@ -131,7 +129,7 @@ class VersionMixin_SvlPathOverride_Test extends TestBase {
 		}
 	}
 
-	@Rest(mixins=VersionMixin.class)
+	@Rest(management="DELEGATE", mixins=VersionMixin.class)
 	public static class A05_TrailingSlash extends BasicRestServlet {
 		private static final long serialVersionUID = 1L;
 	}
@@ -149,7 +147,7 @@ class VersionMixin_SvlPathOverride_Test extends TestBase {
 		}
 	}
 
-	@Rest(mixins=VersionMixin.class)
+	@Rest(management="DELEGATE", mixins=VersionMixin.class)
 	public static class A06_BothSlashes extends BasicRestServlet {
 		private static final long serialVersionUID = 1L;
 	}
@@ -167,7 +165,7 @@ class VersionMixin_SvlPathOverride_Test extends TestBase {
 		}
 	}
 
-	@Rest(mixins=VersionMixin.class)
+	@Rest(management="DELEGATE", mixins=VersionMixin.class)
 	public static class A07_MultiSegment extends BasicRestServlet {
 		private static final long serialVersionUID = 1L;
 	}

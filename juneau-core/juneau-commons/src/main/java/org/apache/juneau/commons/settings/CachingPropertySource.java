@@ -47,8 +47,6 @@ import java.util.concurrent.*;
  * <p>
  * A {@code null} name skips the cache (it cannot hold a {@code null} key) and goes to the delegate, so each delegate
  * keeps its own {@code null} behavior.
- *
- * @since 10.0.0
  */
 public final class CachingPropertySource implements PropertySource {
 

@@ -35,8 +35,6 @@ import java.util.*;
  * A store holds {@code clientSecret} / registration-access-token material (via {@link McpClientRegistration}).  The
  * default {@link InMemoryMcpClientRegistrationStore} is process-scoped; a durable implementation a caller supplies is
  * responsible for at-rest protection and MUST NOT log credential material.
- *
- * @since 10.0.0
  */
 public interface McpClientRegistrationStore {
 

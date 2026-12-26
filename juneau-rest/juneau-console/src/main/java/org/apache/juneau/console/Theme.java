@@ -148,8 +148,6 @@ import java.util.regex.*;
  * A corollary worth stating: because an alias cannot carry a literal, the alias channel is <b>structurally</b>
  * incapable of smuggling in a colour value, a font stack, or any other palette content. It can only ever point one
  * name at another.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192" // Duplicated literals are CSS custom-property / theme-token values; constants would obscure the token map.
@@ -392,7 +390,7 @@ public final class Theme {
 		.token("--jc-link", "#754d16")
 		.token("--jc-text", "#2e2415")
 		.token("--jc-text-soft", "#2e2415cc")
-		.token("--jc-text-muted", "#7a6a4f")
+		.token("--jc-text-muted", "#6f6048")
 		.token("--jc-border", "#d8cbb0")
 		.token("--jc-border-2", "#977f4e")
 		.token("--jc-chrome-bg", "#efe6d4")
@@ -487,7 +485,7 @@ public final class Theme {
 		.token("--jc-link", "#BF2600")
 		.token("--jc-text", "#172B4D")
 		.token("--jc-text-soft", "#172B4Dcc")
-		.token("--jc-text-muted", "#5E6C84")
+		.token("--jc-text-muted", "#4f5d75")
 		.token("--jc-border", "#DFE1E6")
 		.token("--jc-border-2", "#727f94")
 		// Chrome-scale token consumed by --jc-hover-bg and dialog chrome. Header / page-nav rows stay white
@@ -502,6 +500,7 @@ public final class Theme {
 		// Dark accents: a lighter link and a tint of the chrome red; the accent itself reads on dark unchanged.
 		.dark("--jc-link", "#ff8a70")
 		.dark("--jc-chrome-bg", "#7a1a05")
+		.dark("--jc-text-muted", "#b4b9c2")
 		.dark("--jc-accent-wash", "rgba(255,86,48,0.22)")
 		.dark("--jc-tab-selected-bg", "#54312e")
 		.build();
@@ -531,7 +530,7 @@ public final class Theme {
 		.token("--jc-page-bg", "linear-gradient(180deg, #e8e8e8 0%, #f0f0f0 55%, #ffffff 100%)")
 		.token("--jc-text", "#262626")
 		.token("--jc-text-soft", "#262626cc")
-		.token("--jc-text-muted", "#737373")
+		.token("--jc-text-muted", "#6b6b6b")
 		.token("--jc-border", "#e0e0e0")
 		.token("--jc-border-2", "#8a8a8a")
 		.token("--jc-chrome-bg", "#f4f4f4")

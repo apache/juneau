@@ -30,8 +30,6 @@ import org.junit.jupiter.api.*;
 
 /**
  * {@link PageSpec#view(RestRequest)}, the {@code PageCapture.of(env)} self-seed hook, and the adoption check.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // MockRestClient/RestResponse are closed in try-with-resources; fluent assertStatus returns this.

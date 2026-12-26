@@ -42,8 +42,6 @@ import freemarker.template.TemplateException;
  * {@code FreemarkerMixin_MockRest_Test}; this class fills in the branches that path doesn't reach (missing
  * template, engine failure, an already-set Content-Type, a {@code null} path segment, and a
  * pre-registered {@code Configuration} bean).
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S125", // Comments are explanatory; they are not commented-out code.

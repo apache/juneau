@@ -18,7 +18,9 @@ package org.apache.juneau.console;
 
 import static org.apache.juneau.commons.utils.Shorts.*;
 
+import java.math.*;
 import java.util.*;
+import java.util.concurrent.*;
 import java.util.regex.*;
 
 /**
@@ -36,10 +38,10 @@ final class SchemaSubsetValidator {
 
 	static final Set<String> KEYWORDS = Set.of("$schema", "$id", "$defs", "$ref", "title", "description", "default",
 		"type", "const", "enum", "required", "properties", "additionalProperties", "propertyNames", "items", "pattern",
-		"minLength", "maxLength", "minItems", "minimum", "allOf", "anyOf", "oneOf", "not");
+		"minLength", "maxLength", "minItems", "minimum", "maximum", "allOf", "anyOf", "oneOf", "not");
 
 	private final Map<String,Object> root;
-	private final Map<String,Pattern> patterns = new HashMap<>();
+	private final Map<String,Pattern> patterns = new ConcurrentHashMap<>();
 
 	SchemaSubsetValidator(Map<String,Object> root) {
 		this.root = root;
@@ -84,6 +86,12 @@ final class SchemaSubsetValidator {
 				throw new IllegalStateException(path + ": schema 'minimum' must be a number but was " + s.get("minimum"));
 			if (v instanceof Number n && n.doubleValue() < min.doubleValue())
 				errors.add(path + ": less than " + min);
+		}
+		if (s.containsKey("maximum")) {
+			if (! (s.get("maximum") instanceof Number max))
+				throw isex("%s: schema 'maximum' must be a number but was %s", path, s.get("maximum"));
+			if (v instanceof Number n && n.doubleValue() > max.doubleValue())
+				errors.add(path + ": greater than " + max);
 		}
 		if (v instanceof List<?> list) {
 			if (s.containsKey("minItems") && list.size() < num(s, "minItems"))
@@ -169,10 +177,23 @@ final class SchemaSubsetValidator {
 			case "array" -> v instanceof List;
 			case "string" -> v instanceof String;
 			case "boolean" -> v instanceof Boolean;
-			case "integer" -> v instanceof Integer || v instanceof Long;
+			case "integer" -> isIntegral(v);
 			case "number" -> v instanceof Number;
 			case "null" -> v == null;
 			default -> throw new IllegalStateException("Unsupported type: " + type);
 		};
+	}
+
+	/** JSON Schema reads a number with a zero fractional part (such as {@code 1.0}) as an integer. */
+	private static boolean isIntegral(Object v) {
+		if (v instanceof Integer || v instanceof Long || v instanceof Short || v instanceof Byte || v instanceof BigInteger)
+			return true;
+		if (v instanceof BigDecimal d)
+			return d.signum() == 0 || d.stripTrailingZeros().scale() <= 0;
+		if (v instanceof Double || v instanceof Float) {
+			var d = ((Number)v).doubleValue();
+			return Double.isFinite(d) && d == Math.rint(d);
+		}
+		return false;
 	}
 }

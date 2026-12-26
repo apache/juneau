@@ -85,7 +85,7 @@ out.dialogs = shape(NS?.dialogs, ['open']);
 out.probeSelection = shape(NS?.probeSelection, ['enhance', 'initAll']);
 out.tables = shape(NS?.tables, ['columnIndex', 'ready', 'handle', 'reload']);
 out.status = shape(NS?.status, ['render']);
-out.csrf = shape(NS?.csrf, ['token', 'headerName', 'headers']);
+out.requestToken = shape(NS?.csrf, ['token', 'headerName', 'headers']);
 out.details = shape(NS?.details, ['fillSlots']);
 out.html = shape(NS?.html, ['esc', 'escAttr']);
 out.jobs = shape(NS?.jobs, ['run', 'fetchKey', 'active', 'pending', 'cancel']);
@@ -95,11 +95,11 @@ out.htmlEscOutput = typeof NS?.html?.esc === 'function' ? NS.html.esc('<a>&"\'')
 function fakeTable(attrs, dataset) {
 	return { getAttribute: function (k) { return Object.hasOwn(attrs, k) ? attrs[k] : null; }, dataset: dataset || {} };
 }
-out.csrfHeadersWithToken = NS.csrf.headers(fakeTable({ 'data-juneau-csrf': 'tok' }));
-out.csrfHeadersCustomName = NS.csrf.headers(fakeTable({ 'data-juneau-csrf': 'tok' }, { juneauCsrfHeader: 'X-Mine' }));
-out.csrfHeadersBlank = NS.csrf.headers(fakeTable({ 'data-juneau-csrf': '   ' }));
-out.csrfHeadersNoEl = NS.csrf.headers(null);
-out.csrfToken = NS.csrf.token(fakeTable({ 'data-juneau-csrf': 'tok' }));
+out.requestTokenHeadersWithToken = NS.csrf.headers(fakeTable({ 'data-juneau-csrf': 'tok' }));
+out.requestTokenHeadersCustomName = NS.csrf.headers(fakeTable({ 'data-juneau-csrf': 'tok' }, { juneauCsrfHeader: 'X-Mine' }));
+out.requestTokenHeadersBlank = NS.csrf.headers(fakeTable({ 'data-juneau-csrf': '   ' }));
+out.requestTokenHeadersNoEl = NS.csrf.headers(null);
+out.requestTokenText = NS.csrf.token(fakeTable({ 'data-juneau-csrf': 'tok' }));
 
 // tables.handle / reload against a fake table carrying a __juneauCtx.
 let reloadArgs = null;

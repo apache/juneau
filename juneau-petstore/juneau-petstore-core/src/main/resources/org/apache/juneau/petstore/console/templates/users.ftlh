@@ -37,7 +37,7 @@
       { id: 'active', title: 'Active', symbol: 'user_check', column: 'userStatus', value: '$eq(ACTIVE)' },
       { id: 'inactive', title: 'Inactive', symbol: 'user_x', column: 'userStatus', value: '$eq(INACTIVE)' }
     ] },
-    { type: 'export', id: 'export', group: 'export', buttons: [ 'copy', 'csv' ], optional: [ 'excel', 'pdf' ] },
+    { type: 'export', id: 'export-buttons', group: 'export', mode: 'buttons', buttons: [ 'export-copy', 'csv' ], optional: [ 'excel', 'pdf' ] },
     { type: 'linkButton', id: 'link', group: 'export' },
     { type: 'collapseAll', id: 'collapse', group: 'viewing' },
     { type: 'columnSettings', id: 'columns', group: 'viewing' },

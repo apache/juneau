@@ -57,7 +57,7 @@ function elMatches(node, sel) {
 	if (sel.charAt(0) === '.') {
 		const cls = sel.slice(1);
 		const raw = ' ' + (node.getAttribute('class') || '') + ' ';
-		return raw.indexOf(' ' + cls + ' ') >= 0;
+		return raw.includes(' ' + cls + ' ');
 	}
 	return false;
 }
@@ -175,7 +175,7 @@ function parseAttrs(raw, node) {
 
 // Parse test HTML into a tree.  A <template>'s children are attached to its .content fragment (as browsers do).
 // NOSONAR javascript:S5843 -- this tag/text tokenizer's alternation+quantifier shape is inherent to matching both
-// tag tokens and text runs in one pass; the test fixtures below are hand-written (not attacker-controlled), and
+// tag tokens and text runs in one pass; the test fixtures below are hand-written (not caller-supplied), and
 // simplifying the regex risks subtly changing tokenization without a spec to verify against.
 function parseTestHtml(html) {
 	const root = el('div');
@@ -318,7 +318,7 @@ const sandbox = {
 	fetch: undefined, Promise: Promise, setTimeout: setTimeout
 };
 // NOSONAR javascript:S1523 -- this harness's entire purpose is loading the real juneau-calendar.js (a fixed local
-// file path given on the CLI, never attacker-controlled input) into a sandboxed VM context so its runtime can be
+// file path given on the CLI, never caller-supplied input) into a sandboxed VM context so its runtime can be
 // exercised without a browser; there is no alternative to dynamic evaluation here.
 vm.runInNewContext(fs.readFileSync(path.resolve(calendarJsPath), 'utf8'), sandbox, { filename: 'juneau-calendar.js' }); // NOSONAR javascript:S1523 - loading the production script under test into a VM sandbox is this harness's purpose
 
@@ -427,13 +427,13 @@ out.timeLabel_offset = P.startTimeLabel({ id: 'x', title: 'x', start: '2026-03-0
 const catMap = { team: 'blue', review: 'green' };
 out.color_known = P.colorToken('team', catMap);
 out.color_unknown = P.colorToken('ghost', catMap);           // neutral + warn
-out.color_unknownWarned = warnings.some(function (w) { return w.indexOf('ghost') >= 0; });
+out.color_unknownWarned = warnings.some(function (w) { return w.includes('ghost'); });
 out.color_none = P.colorToken(null, catMap);
 
 out.url_path = P.isSafeDocumentUrl('/events/123');
 out.url_rel = P.isSafeDocumentUrl('events/123?x=1');
-out.url_abs = P.isSafeDocumentUrl('https://evil/x');
-out.url_protoRel = P.isSafeDocumentUrl('//evil/x');
+out.url_abs = P.isSafeDocumentUrl('https://other/x');
+out.url_protoRel = P.isSafeDocumentUrl('//other/x');
 out.url_scheme = P.isSafeDocumentUrl('javascript:alert(1)');
 out.url_dotdot = P.isSafeDocumentUrl('/a/../b');
 
@@ -549,8 +549,8 @@ out.hasInitInstance = typeof NS.initInstance === 'function';
 out.hasFillEventNode = typeof NS.fillEventNode === 'function';
 
 // Event fill uses textContent only - a title of "<img onerror>" is literal text, never parsed.
-const xss = '<img src=x onerror="window.__x=1">';
-const node = NS.fillEventNode(document, { id: 'e', title: xss, categoryId: 'team' }, catMap);
+const script = '<img src=x onerror="window.__x=1">';
+const node = NS.fillEventNode(document, { id: 'e', title: script, categoryId: 'team' }, catMap);
 out.fill_tag = node.tagName;                                 // SPAN (no href)
 out.fill_text = node.textContent;
 out.fill_noChildEls = node.childNodes.filter(function (c) { return c.nodeType === 1; }).length;  // 0
@@ -558,7 +558,7 @@ out.fill_class = node.getAttribute('class');
 const linked = NS.fillEventNode(document, { id: 'e', title: 'x', href: '/events/1', categoryId: 'team' }, catMap);
 out.fill_linkedTag = linked.tagName;                         // A
 out.fill_linkedHref = linked.getAttribute('href');
-const unsafeLink = NS.fillEventNode(document, { id: 'e', title: 'x', href: 'https://evil/x' }, catMap);
+const unsafeLink = NS.fillEventNode(document, { id: 'e', title: 'x', href: 'https://other/x' }, catMap);
 out.fill_unsafeTag = unsafeLink.tagName;                     // SPAN - unsafe href not linked
 out.fill_unsafeNoHref = unsafeLink.getAttribute('href') == null;
 
@@ -638,7 +638,7 @@ out.map_noHeader = !Object.hasOwn(fixMap, 'hdr');
 	const root = buildFixture();
 	NS.initInstance(root);
 	out.seed_weeks = weekCount(root);                        // 6
-	out.seed_painted = paintedTitles(root).indexOf('Team offsite') >= 0;
+	out.seed_painted = paintedTitles(root).includes('Team offsite');
 	out.seed_noFetch = pendingFetches.length === 0;
 	out.seed_todayCell = root.querySelectorAll('.jc-cal-day--today').length === 1;
 }
@@ -705,7 +705,7 @@ function afterLiveNumeric() {
 		root.querySelector('[data-juneau-calendar-next]')._fire('click');
 		settleFetches();
 		drainMicrotasks().then(function () {
-			out.echo_dropped = paintedTitles(root).indexOf('WrongMonth') < 0;
+			out.echo_dropped = !paintedTitles(root).includes('WrongMonth');
 			resolve(afterEcho());
 		});
 	});
@@ -735,8 +735,8 @@ function afterEcho() {
 			events: [{ id: 's', title: 'SepStale', start: '2026-09-05' }] }));
 		drainMicrotasks().then(function () {
 			const titles = paintedTitles(root);
-			out.coalesce_octPainted = titles.indexOf('OctEvent') >= 0;
-			out.coalesce_staleDropped = titles.indexOf('SepStale') < 0;
+			out.coalesce_octPainted = titles.includes('OctEvent');
+			out.coalesce_staleDropped = !titles.includes('SepStale');
 			resolve(afterCoalesce());
 		});
 	});
@@ -870,7 +870,7 @@ function checkPopoverWithoutSharedStack(busySeed) {
 	if (bareMore) {
 		bareMore._fire('click');
 	}
-	out.pop_noStackLoud = errors.some(function (e) { return e.indexOf('pushLayer') >= 0; });
+	out.pop_noStackLoud = errors.some(function (e) { return e.includes('pushLayer'); });
 	out.pop_noStackNoPopover = !bare.querySelector('.jc-cal-popover') && !document.body.querySelector('.jc-cal-popover');
 	out.pop_noStackVisibleError = !!bare.querySelector('.jc-cal-error');
 }

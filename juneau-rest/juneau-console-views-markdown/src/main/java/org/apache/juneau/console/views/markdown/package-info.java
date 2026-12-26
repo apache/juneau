@@ -38,7 +38,5 @@
  * 	<li class='jc'>{@link org.apache.juneau.console.views.markdown.CommonmarkMarkdownRenderer CommonmarkMarkdownRenderer}
  * 	<li class='link'><a class="doclink" href="https://github.com/commonmark/commonmark-java">commonmark-java</a>
  * </ul>
- *
- * @since 10.0.0
  */
 package org.apache.juneau.console.views.markdown;

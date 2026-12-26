@@ -209,7 +209,6 @@ public abstract class RestResource {
 	 *
 	 * @return The runtime-overridden mount paths in any accepted shape, or {@code null} to inherit the
 	 * 	annotation default.
-	 * @since 10.0.0
 	 */
 	public Object getPaths() { return null; }
 

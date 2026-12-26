@@ -114,7 +114,6 @@ public class ResponseAnnotation {
 		 *
 		 * @param value The new value for this property.
 		 * @return This object.
-		 * @since 10.0.0
 		 */
 		public Builder summary(String value) {
 			summary = value;

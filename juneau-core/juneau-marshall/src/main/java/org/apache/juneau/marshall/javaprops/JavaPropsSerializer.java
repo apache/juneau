@@ -1,0 +1,261 @@
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package org.apache.juneau.marshall.javaprops;
+
+import static org.apache.juneau.commons.utils.Shorts.*;
+import static org.apache.juneau.commons.utils.SystemUtils.*;
+
+import java.util.concurrent.*;
+
+import org.apache.juneau.commons.bean.*;
+import org.apache.juneau.commons.collections.*;
+import org.apache.juneau.marshall.*;
+import org.apache.juneau.marshall.serializer.*;
+
+/**
+ * Serializes POJO models to Java properties format.
+ *
+ * <p>
+ * Every scalar leaf of the object tree is written as one <c>key=value</c> line.
+ * Nested names are joined with dots and list positions are written as bracket indices (e.g. <c>a.b[0].c=1</c>).
+ *
+ * <h2 class='topic'>Media types</h2>
+ * <p>
+ * Produces: <bc>text/x-java-properties</bc>
+ * <br>Accepts: <bc>text/x-java-properties, text/properties</bc>
+ *
+ * <h2 class='topic'>Format rules</h2>
+ * <ul class='spaced-list'>
+ * 	<li>The characters <c>\ . [ ]</c> are escaped with a backslash inside property names.
+ * 	<li>The empty key holds a root scalar value (<c>=hello</c>).
+ * 	<li>A null value is written as the key alone (no separator); the empty string is written as <c>key=</c>.
+ * 	<li>Null properties are omitted unless {@link JavaPropsSerializer.Builder#keepNullProperties() keepNullProperties} is enabled.
+ * 	<li>Empty maps and collections produce no lines.
+ * 	<li>Map keys must be non-empty.
+ * </ul>
+ *
+ * <h2 class='section'>Example:</h2>
+ * <p class='bjava'>
+ * 	String <jv>props</jv> = JavaPropsSerializer.<jsf>DEFAULT</jsf>.write(<jv>myBean</jv>);
+ * </p>
+ *
+ * <h2 class='section'>See Also:</h2><ul>
+ * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/JavaProps">Java Properties</a>
+ * </ul>
+ */
+@SuppressWarnings({
+	"java:S110", // Serializer hierarchy is inherently deep.
+	"java:S1192", // Duplicated literals (argument/property names) read more clearly inline than as constants
+	"java:S9149" // Per-format static factories intentionally shadow the parent's.
+})
+public class JavaPropsSerializer extends WriterSerializer implements JavaPropsMetaProvider {
+
+	private final ConcurrentHashMap<ClassMeta<?>,JavaPropsClassMeta> javaPropsClassMetas = new ConcurrentHashMap<>();
+	private final ConcurrentHashMap<BeanPropertyMeta,JavaPropsBeanPropertyMeta> javaPropsBeanPropertyMetas = new ConcurrentHashMap<>();
+
+	/**
+	 * Builder class.
+	 */
+	public static class Builder extends WriterSerializer.Builder<Builder> {
+
+		private static final Cache<HashKey,JavaPropsSerializer> CACHE = Cache.of(HashKey.class, JavaPropsSerializer.class).build();
+
+		private boolean asciiEscape;
+		private boolean spacedSeparator;
+
+		/**
+		 * Constructor, default settings.
+		 */
+		protected Builder() {
+			produces("text/x-java-properties");
+			accept("text/x-java-properties,text/properties");
+			asciiEscape = env("JavaPropsSerializer.asciiEscape", false);
+			spacedSeparator = env("JavaPropsSerializer.spacedSeparator", false);
+		}
+
+		/**
+		 * Copy constructor.
+		 *
+		 * @param copyFrom The builder to copy from.  Must not be <jk>null</jk>.
+		 */
+		protected Builder(Builder copyFrom) {
+			super(reqnn("copyFrom", copyFrom));
+			asciiEscape = copyFrom.asciiEscape;
+			spacedSeparator = copyFrom.spacedSeparator;
+		}
+
+		/**
+		 * Copy constructor.
+		 *
+		 * @param copyFrom The serializer to copy from.  Must not be <jk>null</jk>.
+		 */
+		protected Builder(JavaPropsSerializer copyFrom) {
+			super(reqnn("copyFrom", copyFrom));
+			asciiEscape = copyFrom.asciiEscape;
+			spacedSeparator = copyFrom.spacedSeparator;
+		}
+
+		/**
+		 * ASCII-escape option.
+		 *
+		 * <p>
+		 * When enabled, characters above <c>0x7e</c> are written as <c>&#92;uXXXX</c> sequences, matching the output of
+		 * {@link java.util.Properties#store(java.io.Writer, String)}.
+		 *
+		 * <p>
+		 * Default is <jk>false</jk> (UTF-8 text).
+		 *
+		 * @param value The new value for this property.
+		 * @return This object.
+		 */
+		public Builder asciiEscape(boolean value) {
+			asciiEscape = value;
+			return this;
+		}
+
+		/**
+		 * Same as {@link #asciiEscape(boolean) asciiEscape(true)}.
+		 *
+		 * @return This object.
+		 */
+		public Builder asciiEscape() {
+			return asciiEscape(true);
+		}
+
+		/**
+		 * Spaced separator option.
+		 *
+		 * <p>
+		 * When enabled, entries are written as <c>key = value</c> instead of <c>key=value</c>.
+		 *
+		 * <p>
+		 * Default is <jk>false</jk>.
+		 *
+		 * @param value The new value for this property.
+		 * @return This object.
+		 */
+		public Builder spacedSeparator(boolean value) {
+			spacedSeparator = value;
+			return this;
+		}
+
+		/**
+		 * Same as {@link #spacedSeparator(boolean) spacedSeparator(true)}.
+		 *
+		 * @return This object.
+		 */
+		public Builder spacedSeparator() {
+			return spacedSeparator(true);
+		}
+
+		@Override /* Overridden from Context.Builder<?> */
+		public Builder copy() {
+			return new Builder(this);
+		}
+
+		@Override /* Overridden from Context.Builder<?> */
+		public JavaPropsSerializer build() {
+			return cache(CACHE).build(JavaPropsSerializer.class);
+		}
+
+		@Override /* Overridden from Context.Builder<?> */
+		public HashKey hashKey() {
+			return HashKey.of(super.hashKey(), asciiEscape, spacedSeparator);
+		}
+	}
+
+	/** Default serializer, all default settings. */
+	public static final JavaPropsSerializer DEFAULT = new JavaPropsSerializer(create());
+
+	/** Default serializer writing <c>key = value</c> separators. */
+	public static final JavaPropsSerializer DEFAULT_READABLE = new JavaPropsSerializer(create().spacedSeparator());
+
+	/**
+	 * Creates a new builder for this object.
+	 *
+	 * @return A new builder.
+	 */
+	public static Builder create() {
+		return new Builder();
+	}
+
+	protected final boolean asciiEscape;
+	protected final boolean spacedSeparator;
+
+	/**
+	 * Constructor.
+	 *
+	 * @param builder The builder for this object.
+	 */
+	public JavaPropsSerializer(Builder builder) {
+		super(builder);
+		asciiEscape = builder.asciiEscape;
+		spacedSeparator = builder.spacedSeparator;
+	}
+
+	@Override /* Overridden from Context */
+	public Builder copy() {
+		return new Builder(this);
+	}
+
+	@Override /* Overridden from Context */
+	public JavaPropsSerializerSession.Builder createSession() {
+		return JavaPropsSerializerSession.create(this);
+	}
+
+	@Override /* Overridden from JavaPropsMetaProvider */
+	public JavaPropsBeanPropertyMeta getJavaPropsBeanPropertyMeta(BeanPropertyMeta bpm) {
+		if (bpm == null)
+			return JavaPropsBeanPropertyMeta.DEFAULT;
+		return javaPropsBeanPropertyMetas.computeIfAbsent(bpm, k -> new JavaPropsBeanPropertyMeta(k.getDelegateFor(), this));
+	}
+
+	@Override /* Overridden from JavaPropsMetaProvider */
+	public JavaPropsClassMeta getJavaPropsClassMeta(ClassMeta<?> cm) {
+		return javaPropsClassMetas.computeIfAbsent(cm, k -> new JavaPropsClassMeta(k, this));
+	}
+
+	@Override /* Overridden from Context */
+	public JavaPropsSerializerSession getSession() {
+		return createSession().build();
+	}
+
+	/**
+	 * Returns <jk>true</jk> if non-ASCII characters are written as unicode escapes.
+	 *
+	 * @return <jk>true</jk> if non-ASCII characters are written as unicode escapes.
+	 */
+	public boolean isAsciiEscape() {
+		return asciiEscape;
+	}
+
+	/**
+	 * Returns <jk>true</jk> if entries are written as <c>key = value</c>.
+	 *
+	 * @return <jk>true</jk> if entries are written with spaces around the separator.
+	 */
+	public boolean isSpacedSeparator() {
+		return spacedSeparator;
+	}
+
+	@Override /* Overridden from Context */
+	protected FluentMap<String,Object> properties() {
+		return super.properties()
+			.a("asciiEscape", asciiEscape)
+			.a("spacedSeparator", spacedSeparator);
+	}
+}

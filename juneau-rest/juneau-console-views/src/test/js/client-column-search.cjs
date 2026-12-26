@@ -184,7 +184,7 @@ function visible(t, rows) {
 			const data = t.ctx.optsColumns[ci].data;
 			const cell = row[data];
 			const native = c.appliedValue();
-			if (native !== '' && String(cell == null ? '' : cell).toLowerCase().indexOf(native.toLowerCase()) < 0) return false;
+			if (native !== '' && !String(cell == null ? '' : cell).toLowerCase().includes(native.toLowerCase())) return false;
 			// DataTables passes the column's search-data string as cellData; the predicate must read the RAW row value.
 			return c.fixedFns().every(function (fn) { return fn(cell == null ? '' : String(cell), row, ri) === true; });
 		});
@@ -304,7 +304,7 @@ out.clientFilteredInline = I.isClientFiltered({ viewDef: { dataMode: 'server' },
 	type(input, '$gt(abc)');
 	pressEnter(input);
 	out.popoverStillOpen = !!popEl(t.ctx);
-	out.popoverInvalid = (popEl(t.ctx).className || '').indexOf('is-invalid') >= 0;
+	out.popoverInvalid = (popEl(t.ctx).className || '').includes('is-invalid');
 	out.popoverStatus = popStatus(t.ctx);
 	out.popoverFixedNames = col.fixedNames();            // [] - nothing installed
 	type(input, '$between(2,4)');

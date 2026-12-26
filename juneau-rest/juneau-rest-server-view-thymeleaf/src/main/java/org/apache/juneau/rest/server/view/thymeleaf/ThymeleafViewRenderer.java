@@ -16,6 +16,9 @@
  */
 package org.apache.juneau.rest.server.view.thymeleaf;
 
+import static org.apache.juneau.commons.utils.Shorts.*;
+import static org.apache.juneau.commons.utils.StringUtils.*;
+
 import java.io.*;
 
 import java.util.concurrent.atomic.AtomicReference;
@@ -46,6 +49,8 @@ import org.thymeleaf.context.*;
  * 		{@link ResponseProcessor#NEXT NEXT} so the rest of the chain runs.
  * 	<li>Read the active {@link ThymeleafMixin} from the {@code RestContext} bean store to
  * 		discover the {@link TemplateEngine} (lazy default if no engine bean is registered).
+ * 	<li>Reject a template name whose last segment has an extension other than {@code .html}
+ * 		(extensionless names and {@code .html} names are accepted).
  * 	<li>Build a Thymeleaf {@link Context} populated with the view's attribute map.
  * 	<li>Apply every entry from {@link ThymeleafView#getResponseHeaders()} via
  * 		{@link jakarta.servlet.http.HttpServletResponse#setHeader(String, String)
@@ -65,10 +70,9 @@ import org.thymeleaf.context.*;
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/ResponseProcessors">Response Processors</a>
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/ThymeleafViewSupport">Thymeleaf View Support</a>
  * </ul>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
+	"java:S1192", // The ".html" suffix is inlined at its few uses; a constant would not make them clearer.
 	"resource" // Closeables here are framework-managed and not owned/closed by this class; not a real leak.
 })
 public class ThymeleafViewRenderer implements ViewRenderer {
@@ -123,10 +127,12 @@ public class ThymeleafViewRenderer implements ViewRenderer {
 		// path via '../' segments.  Mirrors the JSP bridge's typed-View gate.
 		String safeName;
 		try {
-			safeName = gateTemplateName(bridge.getBasePath(), content2.getTemplateName());
+			safeName = stripHtmlSuffix(gateTemplateName(bridge.getBasePath(), content2.getTemplateName()));
 		} catch (IllegalArgumentException ex) {
 			throw new InternalServerError(ex, "Thymeleaf template name escapes configured base path: '%s'", content2.getTemplateName());
 		}
+
+		requireAllowedExtension(content2.getTemplateName());
 
 		try {
 			var engine = bridge.resolveTemplateEngine(req);
@@ -159,6 +165,22 @@ public class ThymeleafViewRenderer implements ViewRenderer {
 		var ctx = new Context(req.getLocale());
 		view.getAttributes().forEach(ctx::setVariable);
 		return ctx;
+	}
+
+	// Rejects a typed-View template name whose last segment carries an extension other than .html.  The engine's
+	// resolver appends ".html", so a name is either extensionless or already ends in ".html"; this is the
+	// counterpart of the FreeMarker renderer's allowed-extension check.
+	static void requireAllowedExtension(String templateName) {
+		var name = ein(templateName);
+		var lastSegment = name.substring(name.lastIndexOf('/') + 1);
+		if (lastSegment.indexOf('.') >= 0 && ! ViewTemplateNames.hasAllowedExtension(lastSegment, ".html"))
+			throw new InternalServerError("Thymeleaf template name does not have an allowed extension: '%s'", templateName);
+	}
+
+	// The engine resolver re-adds the ".html" suffix, so a name that already ends in it (any case) has it removed
+	// before rendering; mirrors ThymeleafDispatcher.render.
+	static String stripHtmlSuffix(String name) {
+		return endsWithIgnoreCase(name, ".html") ? name.substring(0, name.length() - ".html".length()) : name;
 	}
 
 	// Rejects '../'-style traversal in a typed-View template name using the same virtual-path gate the raw

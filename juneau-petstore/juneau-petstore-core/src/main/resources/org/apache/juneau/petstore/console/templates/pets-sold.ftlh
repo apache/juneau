@@ -20,6 +20,7 @@
   dataMode: 'client',
   dataUrl: '/console/pets/sold/rows',
   columnConfig: true,
+  keyboardGrid: false,
   detail: {"mode":"bean","endpoint":"/console/pets/row-detail/soldPet/{id}","title":"{name}","columns":3,"labels":{"price":"Price (USD)","id":"Id","name":"Name","species":"Species"},"tabs":[{"id":"details","kind":"fields","title":"Details","fields":["id","name","species","price"]},{"id":"orders","kind":"table","title":"Orders","nested":{"contractVersion":"2","parentScopeParam":"petId","view":{"id":"sold-orders","columns":[{"data":"id","title":"Order","render":{"id":"linked"},"href":"/console/pets/{petId}/orders/{id}","searchType":"numeric"},{"data":"shipDate","title":"Ship date","render":{"id":"date"},"searchType":"text"},{"data":"status","title":"Status","render":{"id":"pill","meta":{"tones":{"PLACED":"info","APPROVED":"warning","DELIVERED":"success"}}},"searchType":"enum"}]},"meta":{"contractVersion":"5","id":"sold-orders","dataUrl":"/console/pets/orders/rows","dataMode":"client","rowType":"Order","columns":[{"data":"id","title":"Order","render":{"id":"linked"},"href":"/console/pets/{petId}/orders/{id}","searchType":"numeric"},{"data":"shipDate","title":"Ship date","render":{"id":"date"},"searchType":"text"},{"data":"status","title":"Status","render":{"id":"pill","meta":{"tones":{"PLACED":"info","APPROVED":"warning","DELIVERED":"success"}}},"searchType":"enum"}]}},"count":"rows"}]},
   columns: [
     { key: 'id', label: 'Id', searchType: 'numeric' },
@@ -33,7 +34,7 @@
       { id: 'dogs', title: 'Dogs', symbol: 'paw_print', column: 'species', value: '$eq(DOG)' },
       { id: 'cats', title: 'Cats', symbol: 'shapes', column: 'species', value: '$eq(CAT)' }
     ] },
-    { type: 'export', id: 'export', group: 'export', buttons: [ 'copy', 'csv' ] },
+    { type: 'export', id: 'export-buttons', group: 'export', mode: 'buttons', buttons: [ 'export-copy', 'csv' ] },
     { type: 'linkButton', id: 'link', group: 'export' },
     { type: 'collapseAll', id: 'collapse', group: 'viewing' },
     { type: 'columnSettings', id: 'columns', group: 'viewing' },

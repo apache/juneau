@@ -82,6 +82,18 @@ final class ExprSegment extends TemplateSegment {
 		}
 	}
 
+	/**
+	 * Expression output is literal text in a var argument, since it is never re-parsed.  Fall-through text is author text.
+	 */
+	@Override
+	void resolveTracked(VarResolverSession session, TrackedText out) {
+		try {
+			out.append(format(session, evaluate(session)), true);
+		} catch (@SuppressWarnings("unused") ExprEvaluator.FallThrough e) {
+			out.append("#{" + source + "}", false);
+		}
+	}
+
 	private String render(VarResolverSession session) {
 		try {
 			return format(session, evaluate(session));
@@ -142,7 +154,8 @@ final class ExprSegment extends TemplateSegment {
 		if (v != null && ! (v instanceof CharSequence || v instanceof Number || v instanceof Boolean))
 			return null;
 		// An expression that reads a var carries data, so its folded text is a value; a pure-literal fold is author text.
-		return new LiteralSegment(format(s, v), hasVarRef(ast));
+		var value = hasVarRef(ast);
+		return new LiteralSegment(format(s, v), value, value);
 	}
 
 	private static boolean hasVarRef(Expr e) {

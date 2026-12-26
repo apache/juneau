@@ -308,8 +308,8 @@ section('a_config', async () => {
 		['boot', 'building', 'builtins', 'config', 'get', 'isHandle', 'put', 'release', 'util']);
 	out.frozen = eq([Object.isFrozen(h.D), Object.isFrozen(h.D.builtins), Object.isFrozen(h.U), Object.isFrozen(h.D.config)],
 		[true, true, true, false]);
-	out.problem = eq(h.U.problem('E-JS-100', 'orders', '//evil.example/x'),
-		{ code: 'E-JS-100', message: "data source 'orders' url is not a same-origin path: '//evil.example/x'" });
+	out.problem = eq(h.U.problem('E-JS-100', 'orders', '//other.example/x'),
+		{ code: 'E-JS-100', message: "data source 'orders' url is not a same-origin path: '//other.example/x'" });
 	out.fmtExtraArgs = eq(h.U.fmt("'%s' %s", 'a', 'b', 'c'), "'a' b");
 
 	// The pre-load queue: read without being consumed, each bad entry logged once, non-data registries skipped.
@@ -320,7 +320,7 @@ section('a_config', async () => {
 	q.U.lookup('parser', 'app.tsv');
 	q.U.lookup('transform', 'app.noop');
 	out.queueFound = eq(found.impl === tsv, true);
-	out.queueNames = eq(found.names.indexOf('app.tsv') >= 0 && found.names.indexOf('tsv') < 0, true);
+	out.queueNames = eq(found.names.includes('app.tsv') && !found.names.includes('tsv'), true);
 	out.queueKept = eq(q.env.window.JuneauConsoleCharts.length, 4);
 	out.queueLogs = eq(q.errors, [
 		"E-JS-97: JuneauCharts.parser.register: name 'tsv' is bare; app names are dotted ('app.tsv')",
@@ -333,7 +333,7 @@ section('a_config', async () => {
 	const c = fresh({ before: w => { w.JuneauCharts = { parser: reg(['app.x']), builder: reg([]), transform: reg([]) }; } });
 	const viaCharts = c.U.lookup('parser', 'app.x');
 	out.chartsImpl = eq(viaCharts.impl === x, true);
-	out.chartsNames = eq(viaCharts.names.indexOf('app.x') >= 0, true);
+	out.chartsNames = eq(viaCharts.names.includes('app.x'), true);
 	out.chartsUnknown = eq(c.U.lookup('parser', 'app.y').impl, null);
 	// A partial JuneauCharts registry (no names) is not used, rather than throwing.
 	const p = fresh({ before: w => { w.JuneauCharts = { parser: { get: () => x } }; } });
@@ -360,7 +360,7 @@ section('c_urls', async () => {
 	out.missingToken = eq(U.resolveUrl('s', '/r/{org}', {}), { missing: true });
 	out.arrayInPath = eq(msg(() => U.resolveUrl('s', '/r/{org}', { org: ['a'] })), E100('/r/{org}'));
 	out.objectInQuery = eq(msg(() => U.resolveUrl('s', '/r', { f: { a: 1 } })), E100('/r'));
-	out.protocolRelative = eq(msg(() => U.resolveUrl('s', '//evil.example/x', {})), E100('//evil.example/x'));
+	out.protocolRelative = eq(msg(() => U.resolveUrl('s', '//other.example/x', {})), E100('//other.example/x'));
 	out.dotDotToken = eq(msg(() => U.resolveUrl('s', '/a/{p}/b', { p: '..' })), E100('/a/../b'));
 	out.notString = eq(msg(() => U.resolveUrl('s', null, {})), E100('null'));
 	out.inheritedNameIsMissing = eq(U.resolveUrl('s', '/r/{constructor}/{toString}', {}), { missing: true });
@@ -1178,7 +1178,7 @@ section('h_source', async () => {
 	nt.U.createSource(SRC({ mode: 'auto', maxRows: 1000 }), nt.bus, {});
 	await idle(nt, 250);
 	out.autoNoEndpointTruncated = eq([nt.last().status, nt.last().mode, nt.last().error,
-		nt.errors.some(e => e.indexOf('E-JS-100') >= 0)], ['ready', 'raw', null, false]);
+		nt.errors.some(e => e.includes('E-JS-100'))], ['ready', 'raw', null, false]);
 	// AGGREGATE: a body that breaks the contract is E-JS-96.
 	const ag = page();
 	ag.routes['/rest/agg'] = () => textResponse('{"schemaVersion":2}');

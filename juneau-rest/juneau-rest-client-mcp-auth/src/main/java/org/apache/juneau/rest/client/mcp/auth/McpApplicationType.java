@@ -32,8 +32,6 @@ import com.nimbusds.openid.connect.sdk.rp.*;
  * which can conflict with native-style (loopback) redirect URIs.  Native apps (desktop, mobile, CLI tools, and
  * locally-hosted web apps accessed via {@code localhost}) <b>SHOULD</b> use {@link #NATIVE}; remote browser-based web
  * apps <b>SHOULD</b> use {@link #WEB}.  Non-OIDC (plain RFC 7591) servers safely ignore the parameter.
- *
- * @since 10.0.0
  */
 public enum McpApplicationType {
 

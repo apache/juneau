@@ -109,7 +109,7 @@ class SubRowsTest(unittest.TestCase):
         end(self.b, "j17", "fail")
         blocks = self.b.apply("step_end", dict(id="verify", status="fail", ms=9000, exit=1, summary=None, totals=None))
         self.assertEqual([x[0] for x in blocks], ["row", "kids"])
-        self.assertTrue(self.b.rows["verify"].kids["j21"].status == "skip")
+        self.assertEqual(self.b.rows["verify"].kids["j21"].status, "skip")
         out = []
         jr.PlainRenderer(out.append, clock=self.clock).render(self.b, blocks)
         self.assertIn("JDK 17", "".join(out))

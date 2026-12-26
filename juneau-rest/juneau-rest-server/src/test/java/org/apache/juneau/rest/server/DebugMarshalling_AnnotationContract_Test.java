@@ -33,8 +33,6 @@ import org.junit.jupiter.api.*;
  * 	<li>each annotation interface defaults {@code debugMarshalling()} to {@code ""} (blank = inherit); and
  * 	<li>each {@code *Annotation} fluent builder stores and exposes {@code "true"}, {@code "false"}, and {@code ""}.
  * </ul>
- *
- * @since 10.0.0
  */
 class DebugMarshalling_AnnotationContract_Test extends TestBase {
 

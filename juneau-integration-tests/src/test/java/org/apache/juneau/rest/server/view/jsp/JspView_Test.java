@@ -33,8 +33,6 @@ import org.junit.jupiter.api.*;
  * {@link JspView#attr(String, Object) attr(...)} / {@link JspView#attrs(Map) attrs(...)} /
  * {@link JspView#header(String, String) header(...)} chaining, and the {@link View}-interface
  * surface ({@code getTemplateName} / {@code getAttributes} / {@code getResponseHeaders}).
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S5778"  // assertThrows lambdas with chained calls; intermediate invocations do not throw in practice

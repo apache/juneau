@@ -34,8 +34,6 @@ import org.apache.juneau.console.views.*;
  * 		.body(<js>"table"</js>, <js>"/rest/releases/data"</js>);
  * 	PageCapture.<jsm>of</jsm>(<jv>env</jv>).addCard(<jv>c</jv>, <js>"&lt;p&gt;Hello&lt;/p&gt;"</js>);
  * </p>
- *
- * @since 10.0.0
  */
 public final class CardSpec implements Handled<CardSpec> {
 

@@ -43,8 +43,6 @@ import static org.apache.juneau.commons.utils.Shorts.*;
  * <p>
  * As an instance, this class also maintains per-<code>(resource, issuer)</code> accumulated state so a step-up driver
  * can carry the growing union across successive challenges for the same resource/AS.  Thread-safe.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192" // Duplicated literals (argument/property names) read more clearly inline than as constants

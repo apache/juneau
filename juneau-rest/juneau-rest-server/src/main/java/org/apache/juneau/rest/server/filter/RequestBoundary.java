@@ -39,8 +39,6 @@ import jakarta.servlet.http.*;
  * 	<li class='jc'>{@link LoopbackBoundary}
  * 	<li class='jc'>{@link RequestBoundaryFilter}
  * </ul>
- *
- * @since 10.0.0
  */
 public interface RequestBoundary {
 

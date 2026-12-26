@@ -26,10 +26,10 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: "AbstractMcpRestServlet: plain library class with accessors and helpers in module juneau-rest-server-mcp"
+    note: Policy check runs before dispatch
     depends-on:
       juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: d8039fb6f12cdeb62bdbe84f8158b5c9e2afbb19
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
@@ -88,12 +88,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-20"
     reviewed-tier: 0
     reviewer: haiku
-    note: Completion SPI for prompt arguments and template variables.
+    note: completer interface declaration
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: d8039fb6f12cdeb62bdbe84f8158b5c9e2afbb19
   src/main/java/org/apache/juneau/rest/server/mcp/McpCompletionRef.java:
     blob: f08ed9e77ac1fffd148d51155b02210c2755203f
     tier: 0
@@ -174,10 +174,10 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: Mixin endpoint that runs the configured request policy check before dispatching the JSON-RPC request.
+    note: Policy check runs before dispatch
     depends-on:
       juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: d8039fb6f12cdeb62bdbe84f8158b5c9e2afbb19
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
@@ -248,12 +248,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-20"
     reviewed-tier: 0
     reviewer: haiku
-    note: Interface with factory method that validates descriptor and name non-blank.
+    note: prompt handler factory with required checks
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: d8039fb6f12cdeb62bdbe84f8158b5c9e2afbb19
   src/main/java/org/apache/juneau/rest/server/mcp/McpPromptMessage.java:
     blob: ea4e8f970eeefd09e7c7059e636097dc6b4493bb
     tier: 0
@@ -297,10 +297,10 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: "Admission policy checks content type, origin and host; unauthenticated use limited to loopback without forwarding headers unless explicitly allowed"
+    note: "Content type, origin, host and caller checks applied before dispatch"
     depends-on:
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/auth/ApiKeyAuthFilter.java: 49b01d15c2fd1ce8404a20de58c267ee9f256acb
@@ -326,12 +326,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-20"
     reviewed-tier: 0
     reviewer: haiku
-    note: Interface with factory method that validates descriptor and URI non-blank.
+    note: resource handler factory with required checks
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: d8039fb6f12cdeb62bdbe84f8158b5c9e2afbb19
   src/main/java/org/apache/juneau/rest/server/mcp/McpResourceOutcome.java:
     blob: 7ffcddcf827a6b95d6d5e2aeca3356f5ab7a3f5c
     tier: 0
@@ -363,12 +363,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-20"
     reviewed-tier: 0
     reviewer: haiku
-    note: "Interface with factory validating descriptor and URI template non-blank, immutable variables map."
+    note: resource template handler interface with defaults
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: d8039fb6f12cdeb62bdbe84f8158b5c9e2afbb19
   src/main/java/org/apache/juneau/rest/server/mcp/McpResourceTemplateSpec.java:
     blob: 79abc68237fae43ec777320a12ffe2cdb83607a8
     tier: 0
@@ -400,12 +400,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-20"
     reviewed-tier: 0
     reviewer: haiku
-    note: Protocol version interface with method declarations only.
+    note: revision interface declaration
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: d8039fb6f12cdeb62bdbe84f8158b5c9e2afbb19
   src/main/java/org/apache/juneau/rest/server/mcp/McpRole.java:
     blob: 751bed77c9ca25481efebda08b80ed09715ebe8f
     tier: 0
@@ -510,12 +510,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-20"
     reviewed-tier: 0
     reviewer: haiku
-    note: Tool handler with descriptor routing and argument dispatch.
+    note: tool handler factory with required checks
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: d8039fb6f12cdeb62bdbe84f8158b5c9e2afbb19
   src/main/java/org/apache/juneau/rest/server/mcp/McpToolOutcome.java:
     blob: 1381ea2853f17d1d3e62d0a3794eba6d1debd6b6
     tier: 0
@@ -547,15 +547,15 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: "McpTypedHandlers: plain library class with accessors and helpers in module juneau-rest-server-mcp"
+    note: Typed adapters with bounded result check and fixed error text
     depends-on:
       juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: d8039fb6f12cdeb62bdbe84f8158b5c9e2afbb19
       juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: 3af33e664f2573d145205bb838fae406eb5d7f5d
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: d5ca36b2be13a24392d5c5c97470ac5a1c53eb24
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: a09db8dcc5f9f33886b16625698ed8f74545ff9d
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 52a07e273d4ada3e0d4a3a7f616867b06c079027
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json/JsonParserSession.java: d2480368982a4e275fe58d656b222644ee2b4006
   src/main/java/org/apache/juneau/rest/server/mcp/McpTypedToolHandler.java:
     blob: 58460e860b2f5296288a7c082c86a5312e3069f1

@@ -27,8 +27,6 @@ package org.apache.juneau.console.views;
  *
  * <p>
  * {@link #SIZE} is part of the colour contract: changing it recolours every categorical value.
- *
- * @since 10.0.0
  */
 public final class PillPalette {
 

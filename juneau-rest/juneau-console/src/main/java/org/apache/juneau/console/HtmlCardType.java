@@ -51,8 +51,6 @@ import org.apache.juneau.marshall.collections.*;
  *     .build();
  *   JsonMap <jv>frag</jv> = <jk>new</jk> HtmlCardType().toFragment(<jv>s</jv>);  <jc>// {"template":"welcome"}</jc>
  * </p>
- *
- * @since 10.0.0
  */
 public final class HtmlCardType implements CardTypeHandler {
 

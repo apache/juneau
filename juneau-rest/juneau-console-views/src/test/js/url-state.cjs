@@ -40,7 +40,7 @@ if (!urlStateJsPath) {
 const window = {};
 // NOSONAR javascript:S1523 -- loading the production juneau-urlstate.js source into a VM sandbox is this harness's
 // intended mechanism for exercising it against a minimal fake window; the input is a fixed local file path
-// supplied by the test, never attacker-controlled data.
+// supplied by the test, never caller-supplied data.
 vm.runInNewContext(fs.readFileSync(path.resolve(urlStateJsPath), 'utf8'), { window: window, console: console }, { filename: 'juneau-urlstate.js' }); // NOSONAR javascript:S1523 -- the harness evaluates the module's own bundled script
 
 const NS = window.JuneauViews;
@@ -67,7 +67,7 @@ out.encoded = U.encode(state);
 const decoded = U.decode(out.encoded);
 out.decodedTab = decoded.tab;
 out.decodedFilters = decoded.filters.map(function (f) { return f.column + '=' + f.expr; });
-out.decodedSort = decoded.sort ? decoded.sort.column + '=' + decoded.sort.dir : null;
+out.decodedSort = decoded.sort.map(function (k) { return k.column + '=' + k.dir; }).join(',');
 
 // The raw $-DSL body (with its own commas and nested parens) survives the round-trip intact.
 out.rawFilterPreserved = decoded.filters[0].expr === '$in(OPEN,CLOSED)';
@@ -94,6 +94,17 @@ out.multiClauseFilters = U.decode('filter(status=$eq(OPEN),name=$in(a,b),score=$
 const kv = U.decode('filter(expr=$eq(a=b))').filters[0];
 out.firstEqualsSplit = kv.column + '|' + kv.expr;
 
+// A filter expression or tab id carrying characters a query string would split on (& # + space %) survives the
+// address bar: the encoded state has no raw separator, and reading it back returns the same values.
+(function () {
+	const st = { tab: 'a&b', filters: [{ column: 'name', expr: '$like(50% a&b#c+d)' }, { column: 'x y', expr: '$eq(1)' }] };
+	const enc = U.encode(st);
+	const search = U.buildSearch('?keep=1', enc);
+	const back = U.readFromSearch(search);
+	out.filterSafeNoRawSeparators = search.indexOf('&', 1) === search.lastIndexOf('&') && !search.includes('#') && !search.includes('+') && !search.includes(' ');
+	out.filterSafeRoundTrip = back.tab + '|' + back.filters.map(function (f) { return f.column + '=' + f.expr; }).join('|');
+})();
+
 // -------------------------------------------------------------------------------------------------------------
 // b) an empty state encodes to "" and empty facets are omitted, never emitted blank
 // -------------------------------------------------------------------------------------------------------------
@@ -103,21 +114,61 @@ out.isEmptyOfDecodedEmpty = U.isEmptyState(U.decode(''));
 out.isEmptyOfDecodedFull = U.isEmptyState(decoded);
 
 // -------------------------------------------------------------------------------------------------------------
+// b2) global search text and multi-key sort: round trip, awkward text, query-safety, caps
+// -------------------------------------------------------------------------------------------------------------
+out.searchRoundTrips = [ 'plain', 'a b', 'x&y#z+w', 'semi;colon(paren)comma,eq=pct%25', '100% sure', 'caf\u00e9 \uD83D\uDE00', ')))', 'sort(id=asc)', String.raw`a\b` ].map(function (t) {
+	const enc = U.encode({ search: t });
+	return { ok: U.decode(enc).search === t, safe: !/[&#+ ]/.test(enc) };
+});
+out.searchAllRoundTrip = out.searchRoundTrips.every(function (r) { return r.ok; });
+out.searchAllQuerySafe = out.searchRoundTrips.every(function (r) { return r.safe; });
+out.searchEmptyIsEmptyState = U.isEmptyState({ search: '' });
+out.searchMakesNonEmpty = U.isEmptyState({ search: 'x' });
+out.searchIsReserved = (function () {
+	const saved = console.error; console.error = function () {};
+	try { return U.registerDirective('search', { parse: String, serialize: String }); } finally { console.error = saved; }
+})();
+out.searchThroughQueryString = (function () {
+	const text = 'a&b#c+d e';
+	const search = U.buildSearch('', U.encode({ search: text }));
+	return U.readFromSearch(search).search === text && !search.includes('&', 1);
+})();
+const multi = U.decode(U.encode({ sort: [ { column: 'shipDate', dir: 'desc' }, { column: 'id', dir: 'asc' } ] }));
+out.multiSortEncoded = U.encode({ sort: [ { column: 'shipDate', dir: 'desc' }, { column: 'id', dir: 'asc' } ] });
+out.multiSort = multi.sort.map(function (k) { return k.column + '=' + k.dir; }).join(',');
+out.singleSortIsArray = U.decode(U.encode({ sort: [ { column: 'id', dir: 'asc' } ] })).sort.length;
+out.noSortIsEmptyArray = U.decode(U.encode({ tab: 't' })).sort.length;
+out.singleObjectStillEncodes = U.encode({ sort: { column: 'id', dir: 'desc' } });
+out.repeatedSortDirectives = U.decode('sort(a=asc);sort(b=desc)').sort.map(function (k) { return k.column + '=' + k.dir; }).join(',');
+out.threeKeySort = (function () {
+	const keys = [ { column: 'shipDate', dir: 'desc' }, { column: 'id', dir: 'asc' }, { column: 'status', dir: 'desc' } ];
+	const enc = U.encode({ sort: keys });
+	const dec = U.decode(enc).sort;
+	return enc + '|' + dec.map(function (k) { return k.column + '=' + k.dir; }).join('+');
+})();
+out.sortCap = U.decode(U.encode({ sort: Array.from({ length: 12 }, function (_, i) { return { column: 'c' + i, dir: 'asc' }; }) })).sort.length;
+out.combined = (function () {
+	const st = U.decode(U.encode({ tab: 't', search: 'a,b', filters: [ { column: 'status', expr: 'placed' } ], sort: [ { column: 'id', dir: 'desc' } ] }));
+	return st.tab + '|' + st.search + '|' + st.filters.length + '|' + st.sort[0].dir;
+})();
+out.sortIsNonEmptyState = U.isEmptyState({ sort: [ { column: 'a', dir: 'asc' } ] });
+
+// -------------------------------------------------------------------------------------------------------------
 // c) unknown directives (e.g. a host-app `subview`, or anything View-Settings-shaped) are dropped on decode
 // -------------------------------------------------------------------------------------------------------------
-const hostile = U.decode('tab(main);subview(nested=xyz);visible(a,b);filter(status=$eq(OK));options(pageSize=50)');
-out.hostileTab = hostile.tab;
-out.hostileFilters = hostile.filters.map(function (f) { return f.column + '=' + f.expr; });
-out.hostileSort = hostile.sort;
+const special = U.decode('tab(main);subview(nested=xyz);visible(a,b);filter(status=$eq(OK));options(pageSize=50)');
+out.specialTab = special.tab;
+out.specialFilters = special.filters.map(function (f) { return f.column + '=' + f.expr; });
+out.specialSort = special.sort.length;
 // Nothing named subview/visible/options ever became a facet.
-out.hostileEncoded = U.encode(hostile);
+out.specialEncoded = U.encode(special);
 
 // -------------------------------------------------------------------------------------------------------------
 // d) readFromSearch pulls `state` out of a full query string; absent -> null
 // -------------------------------------------------------------------------------------------------------------
 out.readFromFull = (function () {
 	const r = U.readFromSearch('?foo=1&state=tab(x);sort(name=asc)&bar=2');
-	return { tab: r.tab, sort: r.sort ? r.sort.column + '=' + r.sort.dir : null };
+	return { tab: r.tab, sort: r.sort.map(function (k) { return k.column + '=' + k.dir; }).join(',') };
 })();
 out.readAbsentIsNull = U.readFromSearch('?foo=1&bar=2') === null;
 out.readEmptyIsNull = U.readFromSearch('') === null;

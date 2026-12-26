@@ -49,7 +49,8 @@ class RibbonItemModel_Test extends TestBase {
 		assertEquals("collapseAll", RibbonItem.collapseAll().toMap().get("id"));
 		assertEquals("pausePolling", RibbonItem.pausePolling().toMap().get("id"));
 		assertEquals("resetDefaults", RibbonItem.resetDefaults().toMap().get("id"));
-		assertEquals("export", RibbonItem.export("copy").toMap().get("id"));
+		assertEquals("export", RibbonItem.export("csv").toMap().get("id"));
+		assertEquals("export-buttons", RibbonItem.exportButtons("export-copy").toMap().get("id"));
 		assertEquals("add", RibbonItem.dialog("add").toMap().get("id"));
 		assertEquals("opt", RibbonItem.option("opt").column("c").value("v").toMap().get("id"));
 	}
@@ -80,7 +81,7 @@ class RibbonItemModel_Test extends TestBase {
 	}
 
 	@Test void a08_modelKeyAllowedOnEveryType() {
-		for (var r : List.of(RibbonItem.refresh(), RibbonItem.collapseAll(), RibbonItem.export("copy"), RibbonItem.divider(),
+		for (var r : List.of(RibbonItem.refresh(), RibbonItem.collapseAll(), RibbonItem.export("csv"), RibbonItem.exportButtons("export-copy"), RibbonItem.divider(),
 				RibbonItem.dialog("d"), RibbonItem.action("a"), RibbonItem.publish("T", "app.x", null).id("p")))
 			assertDoesNotThrow(() -> r.on("activated", "a.b").toMap(), r.toMap().toString());
 	}

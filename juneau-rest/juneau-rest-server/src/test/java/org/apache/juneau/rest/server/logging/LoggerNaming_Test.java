@@ -22,8 +22,6 @@ import org.junit.jupiter.api.*;
 
 /**
  * Unit tests for {@link LoggerNaming}.
- *
- * @since 10.0.0
  */
 class LoggerNaming_Test {
 

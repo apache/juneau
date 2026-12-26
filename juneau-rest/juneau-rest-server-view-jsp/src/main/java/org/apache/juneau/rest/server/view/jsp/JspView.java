@@ -58,8 +58,6 @@ import org.apache.juneau.rest.server.view.*;
  * 	<li class='jc'>{@link JspViewRenderer}
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/JspViewSupport">JSP View Support</a>
  * </ul>
- *
- * @since 10.0.0
  */
 public final class JspView implements View {
 

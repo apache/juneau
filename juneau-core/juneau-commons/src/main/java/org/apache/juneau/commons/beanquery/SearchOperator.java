@@ -55,8 +55,6 @@ import java.util.*;
  * 	<jc>// A later consumer that knows about MySqlRenderer retrieves it back, type-safe, with no cast.</jc>
  * 	Optional&lt;MySqlRenderer&gt; <jv>renderer</jv> = <jv>op</jv>.extension(MySqlRenderer.<jk>class</jk>);
  * </p>
- *
- * @since 10.0.0
  */
 public final class SearchOperator {
 

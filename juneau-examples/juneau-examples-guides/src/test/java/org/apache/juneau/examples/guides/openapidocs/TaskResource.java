@@ -35,7 +35,8 @@ import org.apache.juneau.rest.server.servlet.*;
 @Rest(
 	title="Task API",
 	description="Create and list to-do items.",
-	mixins={SwaggerUiMixin.class, RedocMixin.class}
+	mixins={SwaggerUiMixin.class, RedocMixin.class},
+	management="DELEGATE"  // The documentation pages are denied until a management level is chosen; DELEGATE leaves them to the application's own guards.
 )
 public class TaskResource extends RestServlet implements BasicUniversalConfig {
 

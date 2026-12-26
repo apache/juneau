@@ -18,6 +18,7 @@ package org.apache.juneau.marshall;
 
 import static org.apache.juneau.commons.reflect.ReflectionUtils.*;
 import static org.apache.juneau.commons.utils.Shorts.*;
+import static org.apache.juneau.commons.utils.StringUtils.*;
 
 import org.apache.juneau.marshall.json5.*;
 
@@ -38,6 +39,9 @@ public class InvalidDataConversionException extends BasicRuntimeException {
 
 	private static final long serialVersionUID = 1L;
 
+	// Maximum number of characters of the converted value echoed in the message.
+	private static final int MAX_VALUE_LENGTH = 128;
+
 	private static String name(Class<?> c) {
 		return info(c).getNameFull();
 	}
@@ -49,7 +53,8 @@ public class InvalidDataConversionException extends BasicRuntimeException {
 	private static String value(Object o) {
 		if (o instanceof Class<?> o2)
 			return "'" + name(o2) + "'";
-		return Json5Serializer.DEFAULT == null ? "'" + o.toString() + "'" : Json5Serializer.DEFAULT.toString(o);
+		var s = Json5Serializer.DEFAULT == null ? "'" + o.toString() + "'" : Json5Serializer.DEFAULT.toString(o);
+		return abbreviate(s, MAX_VALUE_LENGTH);
 	}
 
 	/**

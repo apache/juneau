@@ -63,8 +63,6 @@ import jakarta.servlet.http.*;
  *
  * <p>
  * Binds a socket, so it is off by default.  Run it with {@code -Djuneau.busIt=true}, outside the sandbox.
- *
- * @since 10.0.0
  */
 @org.apache.juneau.testing.SpringbootTest
 @EnabledIfSystemProperty(named="juneau.busIt", matches="true",
@@ -118,6 +116,10 @@ class CsrfBoundary_SpringIT {
 
 		@Bean
 		@ConditionalOnProperty("csrf.app-forwarded-filter-order")
+		@SuppressWarnings({
+			"java:S5738", // The test models an application that still registers Spring's ForwardedHeaderFilter.
+			"removal" // The test models an application that still registers Spring's ForwardedHeaderFilter.
+		})
 		public FilterRegistrationBean<ForwardedHeaderFilter> appForwardedHeaderFilter(Environment env) {
 			var reg = new FilterRegistrationBean<>(new ForwardedHeaderFilter());
 			reg.addUrlPatterns("/*");

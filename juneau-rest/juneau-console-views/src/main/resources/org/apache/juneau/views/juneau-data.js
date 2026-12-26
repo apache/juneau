@@ -35,13 +35,13 @@
 	const NS = window.JuneauViews = window.JuneauViews || {};
 	if (NS.data) return;
 
-	const STATUSES = ["loading", "ready", "error", "stale"];
+	const STATUSES = new Set(["loading", "ready", "error", "stale"]);
 	// source -> {version, current, previous, building}
 	const held = new Map();
 
 	function isHandle(h) {
 		return !!h && typeof h === "object" && typeof h.source === "string" && h.source.length > 0
-			&& Number.isInteger(h.version) && h.version >= 0 && STATUSES.indexOf(h.status) >= 0
+			&& Number.isInteger(h.version) && h.version >= 0 && STATUSES.has(h.status)
 			&& Array.isArray(h.dims);
 	}
 
@@ -155,7 +155,7 @@
 
 	// Pinned to BusWiringValidator.EXTENSION_NAME by DataExtensionName_Test.
 	const EXTENSION_NAME_RE = /^[a-z][a-zA-Z0-9]*(\.[a-z][a-zA-Z0-9-]*)*$/;
-	const KINDS = ["parser", "builder", "transform"];
+	const KINDS = new Set(["parser", "builder", "transform"]);
 	// [registry, name, impl] triples juneau-charts.js drains as built-ins.
 	const builtins = [];
 	// The local registry, used when juneau-charts.js is not loaded.
@@ -177,8 +177,9 @@
 	function localRegister(kind, name, impl) {
 		let reason = null;
 		if (typeof name !== "string" || !EXTENSION_NAME_RE.test(name)) reason = "is not a valid name";
-		else if (name.indexOf(".") < 0) reason = "is bare; app names are dotted ('app." + name + "')";
-		else if (local[kind].has(name)) reason = "is already registered";
+		else if (!name.includes(".")) {
+			reason = "is bare; app names are dotted ('app." + name + "')";
+		} else if (local[kind].has(name)) reason = "is already registered";
 		else reason = implProblem(kind, impl);
 		if (reason) {
 			config.log.error(dataError("E-JS-97", "JuneauCharts." + kind, name, reason).message);
@@ -194,7 +195,9 @@
 		for (const t of q) {
 			if (seen.has(t)) continue;
 			seen.add(t);
-			if (Array.isArray(t) && t.length === 3 && KINDS.indexOf(t[0]) >= 0) localRegister(t[0], t[1], t[2]);
+			if (Array.isArray(t) && t.length === 3 && KINDS.has(t[0])) {
+				localRegister(t[0], t[1], t[2]);
+			}
 		}
 	}
 
@@ -238,7 +241,7 @@
 		if (!s || hasUnsafeUrlChars(s) || s.includes("://") || s.startsWith("//")) return false;
 		const colon = s.indexOf(":"), slash = s.indexOf("/");
 		if (colon >= 0 && (slash < 0 || colon < slash)) return false;
-		return s.split("/").indexOf("..") < 0;
+		return !s.split("/").includes("..");
 	}
 
 	const TOKEN_RE = /\{([A-Za-z0-9_.-]+)\}/g;
@@ -253,8 +256,10 @@
 	// path (naming the URL).  extra (the chunk window) wins.
 	// The template's own query stays verbatim and first; a key in both appears twice.  A fragment is E-JS-100.
 	function resolveUrl(id, tpl, params, extra) { // NOSONAR javascript:S3776 - branching mirrors the behavior being implemented; splitting it would obscure the flow
-		if (typeof tpl !== "string" || tpl.indexOf("#") >= 0) throw dataError("E-JS-100", id, String(tpl));
-		const all = { ...params || {}, ...extra || {} };
+		if (typeof tpl !== "string" || tpl.includes("#")) {
+			throw dataError("E-JS-100", id, String(tpl));
+		}
+		const all = { ...params, ...extra };
 		const used = new Set();
 		let missing = false, bad = false;
 		const path = tpl.replaceAll(TOKEN_RE, (m, name) => {
@@ -278,7 +283,7 @@
 		}
 		const q = qs.toString();
 		// A trailing "?" is already a separator; a trailing "&" is one only when the path has a query.
-		const hasQuery = path.indexOf("?") >= 0;
+		const hasQuery = path.includes("?");
 		let sep = hasQuery ? "&" : "?";
 		if (path.endsWith("?") || (hasQuery && path.endsWith('&'))) sep = "";
 		const url = q ? path + sep + q : path;
@@ -357,7 +362,7 @@
 
 	const INFER_ROWS = 100;
 	const NUMBER_RE = /^-?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?$/; // NOSONAR javascript:S8786 - linear in practice on short inputs; JS has no possessive quantifiers
-	const TYPES = ["number", "time", "string", "bool"];
+	const TYPES = new Set(["number", "time", "string", "bool"]);
 	const OWN = Object.prototype.hasOwnProperty;
 
 	// Parse errors carry a record number.  CSV counts data records from 1 (blank lines and the sentinel are not
@@ -870,7 +875,9 @@
 		let len = -1;
 		const seenDims = new Set();
 		for (const d of b.dims) {
-			if (!d || typeof d.name !== "string" || TYPES.indexOf(d.type) < 0) return "a dim is not {name, type}";
+			if (!d || typeof d.name !== "string" || !TYPES.has(d.type)) {
+				return "a dim is not {name, type}";
+			}
 			if (seenDims.has(d.name)) return "duplicate dim '" + d.name + "'";
 			seenDims.add(d.name);
 			const col = OWN.call(b.columns, d.name) ? b.columns[d.name] : null;
@@ -1155,7 +1162,11 @@
 	async function namespace(def, params) {
 		const win = def.chunk ? [def.chunk.start, def.chunk.end] : [];
 		const p = Object.create(null);
-		for (const k of Object.keys(params || {})) if (win.indexOf(k) < 0 && params[k] != null) p[k] = params[k];
+		for (const k of Object.keys(params || {})) {
+			if (!win.includes(k) && params[k] != null) {
+				p[k] = params[k];
+			}
+		}
 		const text = canonicalJson({ url: def.url, params: p, columns: def.columns || null, format: def.parser,
 			chunk: def.chunk ? def.chunk.unit : null, schemaVersion: SCHEMA_VERSION });
 		const subtle = config.platform.subtle, TE = config.platform.TextEncoder;
@@ -1661,7 +1672,11 @@
 			const w = windowOf(st.params, { start: names[0], end: names[1] });
 			if (w.missing) return awaiting(st);
 			const rest = Object.create(null);
-			for (const k of Object.keys(st.params)) if (names.indexOf(k) < 0) rest[k] = st.params[k];
+			for (const k of Object.keys(st.params)) {
+				if (!names.includes(k)) {
+					rest[k] = st.params[k];
+				}
+			}
 			const a = def.aggregate || {};
 			const u = resolveUrl(id, def.aggregateUrl, rest, { start: iso(w.start), end: iso(w.end),
 				bucket: a.bucket || "auto", groupBy: a.groupBy || [], measure: a.measures || [], tz: "UTC" });
@@ -1908,7 +1923,7 @@
 			const exclude = notIn && new Set(notIn.filter(v => typeof v === "string"));
 			const needle = args.contains == null ? null : String(args.contains).toLowerCase();
 			const ok = col.dict.map(s => (!include || include.has(s)) && (!exclude?.has(s))
-				&& (needle === null || s.toLowerCase().indexOf(needle) >= 0));
+				&& (needle === null || s.toLowerCase().includes(needle)));
 			const nullOk = nullOk0 && needle === null;
 			test = i => col.codes[i] < 0 ? nullOk : ok[col.codes[i]];
 		} else {
@@ -1923,7 +1938,7 @@
 			test = i => {
 				const v = readCell(frame, d, i);
 				if (v === null) return nullOk;
-				return (!include || include.indexOf(v) >= 0) && (!exclude || exclude.indexOf(v) < 0)
+				return (!include || include.includes(v)) && !exclude?.includes(v)
 					&& (min === null || v >= min) && (max === null || v <= max);
 			};
 		}
@@ -2028,12 +2043,15 @@
 	// where every row has a value).  A sum that is null (an overflow) stays null, and rows with no bucket are dropped.
 	function rebucket(frame, unit, weekStart) {
 		const from = frame.bucketUnit;
-		if (UNITS.indexOf(from) < 0) throw new Error("'" + from + "' is not a bucket unit");
+		if (!UNITS.includes(from)) {
+			throw new Error("'" + from + "' is not a bucket unit");
+		}
 		if (unit === "auto" || unit === from) return frame;
 		if (UNITS.indexOf(unit) < UNITS.indexOf(from))
 			throw new Error("cannot re-bucket '" + from + "' buckets to the finer '" + unit + "'");
-		if (NESTS[from].indexOf(unit) < 0)
+		if (!NESTS[from].includes(unit)) {
 			throw new Error("'" + from + "' buckets do not nest in '" + unit + "' buckets");
+		}
 		const bucket = dimOf(frame, "bucket");
 		const ops = frame.dims.map(d => d === bucket ? null : measureOp(d));
 		const measures = frame.dims.filter((d, i) => ops[i] !== null && d !== bucket);
@@ -2099,7 +2117,9 @@
 
 	function bucketTransform(frame, args) {
 		const unit = args.unit == null ? "auto" : args.unit;
-		if (unit !== "auto" && UNITS.indexOf(unit) < 0) throw new Error("'" + unit + "' is not a bucket unit");
+		if (unit !== "auto" && !UNITS.includes(unit)) {
+			throw new Error("'" + unit + "' is not a bucket unit");
+		}
 		const weekStart = unit === "week" || unit === "auto" ? weekStartOf(args.weekStart) : 1;
 		if (frame.bucketUnit) return rebucket(frame, unit, weekStart);
 		const t = dimArg(frame, args, "field");
@@ -2194,7 +2214,7 @@
 
 	function isFrame(f) {
 		return !!f && typeof f === "object" && Array.isArray(f.dims) && Number.isInteger(f.rowCount) && f.rowCount >= 0
-			&& !!f.columns && f.dims.every(d => !!d && typeof d.name === "string" && TYPES.indexOf(d.type) >= 0
+			&& !!f.columns && f.dims.every(d => !!d && typeof d.name === "string" && TYPES.has(d.type)
 			&& OWN.call(f.columns, d.name));
 	}
 

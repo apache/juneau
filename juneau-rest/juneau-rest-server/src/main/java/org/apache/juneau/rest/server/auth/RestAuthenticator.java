@@ -42,8 +42,6 @@ import jakarta.servlet.http.*;
  * 	<li class='jc'>{@link AuthResult}
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerAuthenticator">REST Authenticator — Resource-Level Authentication</a>
  * </ul>
- *
- * @since 10.0.0
  */
 public abstract class RestAuthenticator {
 
@@ -92,6 +90,11 @@ public abstract class RestAuthenticator {
 	/**
 	 * Sentinel "unset" type for {@link Rest#authenticator() @Rest(authenticator=...)};
 	 * never authenticates.
+	 *
+	 * <p>
+	 * It is an anonymous passthrough, not a denial: a resource with no authenticator accepts every caller as
+	 * anonymous.  Protect such a resource with {@link Rest#guards() guards}, and set
+	 * {@link Rest#management() @Rest(management)} to control its management endpoints.
 	 */
 	public static final class Null extends RestAuthenticator {
 		@Override public Optional<AuthResult> authenticate(RestRequest req) {

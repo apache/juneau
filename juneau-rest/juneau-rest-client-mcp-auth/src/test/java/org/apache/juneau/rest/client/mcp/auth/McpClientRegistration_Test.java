@@ -28,8 +28,6 @@ import org.junit.jupiter.api.*;
 
 /**
  * Tests for {@link McpClientRegistration} (redaction + defensive copies) and {@link LoopbackRedirectUris}.
- *
- * @since 10.0.0
  */
 class McpClientRegistration_Test extends TestBase {
 

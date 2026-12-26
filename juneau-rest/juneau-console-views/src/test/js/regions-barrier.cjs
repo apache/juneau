@@ -321,7 +321,14 @@ function emitOnce(h, id, msg) {
 		// emit is delivered immediately rather than buffered.  "A page with no regions pays nothing."
 		const h = scene();
 		out.t49f_ii_noTimers = h.clock.pending() === 0;
-		out.t49f_ii_noDocumentListeners = Object.keys(h.env.document).indexOf('DOMContentLoaded') < 0;
+		const docListens = [];
+		const origAdd = h.env.document.addEventListener;
+		h.env.document.addEventListener = function (type) { docListens.push(type); return origAdd.apply(this, arguments); };
+		// A DOMContentLoaded handler registered at load would run (and schedule work) when the event is dispatched.
+		const dcl = { ran: 0 };
+		origAdd.call(h.env.document, 'DOMContentLoaded', function () { dcl.ran++; });
+		h.env.dispatchDocument('DOMContentLoaded');
+		out.t49f_ii_noDocumentListeners = !docListens.includes('DOMContentLoaded') && dcl.ran === 1 && h.clock.pending() === 0;
 		// Enrolling a region is the ONLY thing that arms it - loading the asset does not.
 		out.t49f_ii_assetLoadedButUnarmed = typeof h.R.initRegion === 'function' && h.clock.pending() === 0;
 	}
@@ -460,7 +467,7 @@ function emitOnce(h, id, msg) {
 								ctx.emit({ kind: 'M2' });
 								// HALF ONE, asserted OBSERVABLY: at the instant this handler returns from emit, A has
 								// not yet received M2.  It receives it only after this drain completes.
-								trace.push('A-had-M2-at-emit-return:' + (h.kinds('A').indexOf('M2') >= 0));
+								trace.push('A-had-M2-at-emit-return:' + (h.kinds('A').includes('M2')));
 							}
 						});
 					});
@@ -625,12 +632,12 @@ function emitOnce(h, id, msg) {
 		// it - and exactly one error names C's key, the cap, and the exactly-once failure.
 		const overflow = h.rec.errorsMatching('replay buffer exceeded its cap');
 		out.t49k_iii_exactlyOneOverflowError = overflow.length === 1;
-		out.t49k_iii_namesKey = overflow.length === 1 && overflow[0].indexOf(cCtx.key) >= 0;
-		out.t49k_iii_namesCap = overflow.length === 1 && overflow[0].indexOf(String(cap)) >= 0;
-		out.t49k_iii_namesExactlyOnce = overflow.length === 1 && overflow[0].indexOf('exactly-once') >= 0;
-		out.t49k_iii_saysNotACycle = overflow.length === 1 && overflow[0].indexOf('not an emit cycle') >= 0;
+		out.t49k_iii_namesKey = overflow.length === 1 && overflow[0].includes(cCtx.key);
+		out.t49k_iii_namesCap = overflow.length === 1 && overflow[0].includes(String(cap));
+		out.t49k_iii_namesExactlyOnce = overflow.length === 1 && overflow[0].includes('exactly-once');
+		out.t49k_iii_saysNotACycle = overflow.length === 1 && overflow[0].includes('not an emit cycle');
 		out.t49k_iii_namesOnlyTheOpenWindow = overflow.length === 1
-			&& overflow[0].indexOf('NOT met for: ' + cCtx.key + '.') >= 0;
+			&& overflow[0].includes('NOT met for: ' + cCtx.key + '.');
 		cFetch.resolve();
 		await H.flush();
 		out.t49k_iii_cReceivedNoReplay = h.kinds('C');

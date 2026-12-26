@@ -49,4 +49,22 @@ class SimplePartSerializer_Test extends TestBase {
 		var s = SimplePartSerializer.create().copy().build();
 		assertNotNull(s.getPartSession());
 	}
+
+	@Test void a06_header_rejectsLineBreaks() {
+		var session = SimplePartSerializer.DEFAULT.getPartSession();
+		assertThrows(IllegalArgumentException.class, () -> session.write(HEADER, null, "a\r\nb: c"));
+		assertThrows(IllegalArgumentException.class, () -> session.write(HEADER, null, "a\nb"));
+		assertThrows(IllegalArgumentException.class, () -> session.write(HEADER, null, "a\rb"));
+	}
+
+	@Test void a07_nonHeader_allowsLineBreaks() {
+		var session = SimplePartSerializer.DEFAULT.getPartSession();
+		assertEquals("a\nb", session.write(QUERY, null, "a\nb"));
+		assertEquals("a\nb", session.write(FORMDATA, null, "a\nb"));
+	}
+
+	@Test void a08_header_singleLineAllowed() {
+		var session = SimplePartSerializer.DEFAULT.getPartSession();
+		assertEquals("a b", session.write(HEADER, null, "a b"));
+	}
 }

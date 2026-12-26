@@ -116,7 +116,7 @@ def leader(state_dir):
     return 0
 
 
-def follower(state_dir, index):
+def follower(state_dir, index):  # NOSONAR python:S3516 - 1 is the only status it returns: on success os.execvp replaces the process and never comes back
     state = Path(state_dir)
     spec = _load_json(state / ("follower-%d.json" % index))
     mypane = os.environ.get("TMUX_PANE", "")

@@ -188,6 +188,19 @@ public final class VarTemplate {
 	}
 
 	/**
+	 * Resolves this template, recording which output is literal text (see {@link TrackedText}).
+	 *
+	 * @param session The session to resolve against.  Must not be {@code null}.
+	 * @param out The text to append to.  Must not be {@code null}.
+	 */
+	void resolveTracked(VarResolverSession session, TrackedText out) {
+		if (segments == null)
+			return;
+		for (var seg : segments)
+			seg.resolveTracked(session, out);
+	}
+
+	/**
 	 * Resolves this template, passing each resolved <em>value</em> through {@code valueEncoder}.
 	 *
 	 * <p>

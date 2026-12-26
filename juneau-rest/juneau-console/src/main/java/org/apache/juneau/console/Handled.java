@@ -31,7 +31,6 @@ import java.util.*;
  * </p>
  *
  * @param <T> The builder type.
- * @since 10.0.0
  */
 public interface Handled<T> {
 

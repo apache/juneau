@@ -38,8 +38,6 @@ import java.util.stream.*;
  * 	<jk>boolean</jk> <jv>ok</jv> = StatusTone.<jsm>isValid</jsm>(<js>"warning"</js>);  <jc>// true</jc>
  * 	String <jv>token</jv> = StatusTone.<jsf>WARNING</jsf>.wire();  <jc>// "warning"</jc>
  * </p>
- *
- * @since 10.0.0
  */
 public enum StatusTone {
 

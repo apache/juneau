@@ -54,7 +54,7 @@ class BasicApiDocs_ParentChain_Test extends TestBase {
 		private static final long serialVersionUID = 1L;
 	}
 
-	@Rest(mixins=RedocMixin.class)
+	@Rest(management="DELEGATE", mixins=RedocMixin.class)
 	public static class Child extends Parent {
 		private static final long serialVersionUID = 1L;
 	}

@@ -1368,7 +1368,6 @@ public class JsonSchema<SELF extends JsonSchema<SELF>> {
 	 * This is a Juneau extension. It serializes as the JSON Schema keyword <c>"summary"</c>.
 	 *
 	 * @return The value of the <property>summary</property> property, or <jk>null</jk> if it is not set.
-	 * @since 10.0.0
 	 */
 	public String getSummary() { return summary; }
 
@@ -2236,7 +2235,6 @@ public class JsonSchema<SELF extends JsonSchema<SELF>> {
 	 *
 	 * @param value The new value for the <property>summary</property> property on this bean.
 	 * @return This object.
-	 * @since 10.0.0
 	 */
 	public SELF setSummary(String value) {
 		this.summary = value;
@@ -2372,46 +2370,60 @@ public class JsonSchema<SELF extends JsonSchema<SELF>> {
 		"java:S3776" // Cognitive complexity acceptable for this logic
 	})
 	protected void setMaster(JsonSchema<?> master) {
+		setMaster(master, Collections.newSetFromMap(new IdentityHashMap<>()));
+	}
+
+	private static void setMasterChild(JsonSchema<?> child, JsonSchema<?> master, Set<JsonSchema<?>> visited) {
+		if (nn(child))
+			child.setMaster(master, visited);
+	}
+
+	@SuppressWarnings({
+		"java:S3776" // Cognitive complexity acceptable for this logic
+	})
+	private void setMaster(JsonSchema<?> master, Set<JsonSchema<?>> visited) {
+		if (! visited.add(this))
+			return;
 		this.master = master;
 		if (nn(definitions))
-			definitions.values().forEach(x -> x.setMaster(master));
+			definitions.values().forEach(x -> setMasterChild(x, master, visited));
 		if (nn(defs))
-			defs.values().forEach(x -> x.setMaster(master));
+			defs.values().forEach(x -> setMasterChild(x, master, visited));
 		if (nn(properties))
-			properties.values().forEach(x -> x.setMaster(master));
+			properties.values().forEach(x -> setMasterChild(x, master, visited));
 		if (nn(patternProperties))
-			patternProperties.values().forEach(x -> x.setMaster(master));
+			patternProperties.values().forEach(x -> setMasterChild(x, master, visited));
 		if (nn(dependencies))
-			dependencies.values().forEach(x -> x.setMaster(master));
+			dependencies.values().forEach(x -> setMasterChild(x, master, visited));
 		if (nn(dependentSchemas))
-			dependentSchemas.values().forEach(x -> x.setMaster(master));
+			dependentSchemas.values().forEach(x -> setMasterChild(x, master, visited));
 		if (nn(itemsSchema))
-			itemsSchema.setMaster(master);
+			itemsSchema.setMaster(master, visited);
 		if (nn(itemsSchemaArray))
-			itemsSchemaArray.forEach(x -> x.setMaster(master));
+			itemsSchemaArray.forEach(x -> setMasterChild(x, master, visited));
 		if (nn(prefixItems))
-			prefixItems.forEach(x -> x.setMaster(master));
+			prefixItems.forEach(x -> setMasterChild(x, master, visited));
 		if (nn(additionalItemsSchemaArray))
-			additionalItemsSchemaArray.forEach(x -> x.setMaster(master));
+			additionalItemsSchemaArray.forEach(x -> setMasterChild(x, master, visited));
 		if (nn(unevaluatedItems))
-			unevaluatedItems.setMaster(master);
+			unevaluatedItems.setMaster(master, visited);
 		if (nn(additionalPropertiesSchema))
-			additionalPropertiesSchema.setMaster(master);
+			additionalPropertiesSchema.setMaster(master, visited);
 		if (nn(unevaluatedProperties))
-			unevaluatedProperties.setMaster(master);
+			unevaluatedProperties.setMaster(master, visited);
 		if (nn(allOf))
-			allOf.forEach(x -> x.setMaster(master));
+			allOf.forEach(x -> setMasterChild(x, master, visited));
 		if (nn(anyOf))
-			anyOf.forEach(x -> x.setMaster(master));
+			anyOf.forEach(x -> setMasterChild(x, master, visited));
 		if (nn(oneOf))
-			oneOf.forEach(x -> x.setMaster(master));
+			oneOf.forEach(x -> setMasterChild(x, master, visited));
 		if (nn(not))
-			not.setMaster(master);
+			not.setMaster(master, visited);
 		if (nn(if_))
-			if_.setMaster(master);
+			if_.setMaster(master, visited);
 		if (nn(then_))
-			then_.setMaster(master);
+			then_.setMaster(master, visited);
 		if (nn(else_))
-			else_.setMaster(master);
+			else_.setMaster(master, visited);
 	}
 }

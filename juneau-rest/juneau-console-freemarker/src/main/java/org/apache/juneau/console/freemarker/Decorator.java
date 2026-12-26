@@ -27,8 +27,6 @@ import org.apache.juneau.marshall.collections.*;
  * 	ChartDef.<jsm>line</jsm>(<js>"t"</js>).src(<js>"/s"</js>).x(<js>"d"</js>).series(<js>"v"</js>, <js>"V"</js>)
  * 		.decorate(Markers.<jsm>now</jsm>(<js>"Today"</js>)).decorate(Thresholds.<jsm>at</jsm>(500).label(<js>"SLO"</js>));
  * </p>
- *
- * @since 10.0.0
  */
 public interface Decorator {
 

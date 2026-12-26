@@ -57,8 +57,6 @@ import org.springframework.test.annotation.*;
  * <p>
  * Companion to {@link StaticFilesMixin_Springboot_Test} which exercises the default
  * classpath ({@code static/} + {@code htdocs/}) under the same Spring Boot wiring.
- *
- * @since 10.0.0
  */
 @org.apache.juneau.testing.SpringbootTest
 @SpringBootTest(classes = StaticFilesMixin_SpringbootMetaInf_Test.TestApp.class,

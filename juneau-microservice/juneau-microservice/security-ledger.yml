@@ -52,17 +52,17 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 3
     reviewer: opus
     note: "Microservice bootstrap from operator config and args; console off by default, file names resolved against the working directory, listeners run on start and stop"
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: b040498c328436c6fbbe8e9aa9509bc931ecf732
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: d8039fb6f12cdeb62bdbe84f8158b5c9e2afbb19
       juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/svl/ExprEvaluator.java: 53e31b43b797bfd42d0689812cadc1c30ca961c1
       juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/svl/ExprSegment.java: 5c5cb90636e2e4c10d64070adb18cc7f03564a03
       juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/svl/VarTemplateCompiler.java: 55983fa94eb16201d321f57c9d0d156df5c1df65
       juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/cp/BasicFileFinder.java: 076429638fa6dc2f90c335b4736b4d700f1e9878
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/cp/BasicFileFinder.java: f2ca58278248992eefed8fa256953fab4c7a6324
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/cp/FileFinder.java: 78169df6dbd499296d31371b200770474050ca13
       src/main/java/org/apache/juneau/microservice/logging/TraceContext.java: e5a70236bb7abd3ec28317c74f18df6f26a6f066
   src/main/java/org/apache/juneau/microservice/MicroserviceListener.java:
@@ -85,10 +85,10 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: "Registration builder validating URL patterns, dispatcher types and name before build"
+    note: Filter registration builder validating patterns and names
     depends-on:
       juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: d8039fb6f12cdeb62bdbe84f8158b5c9e2afbb19
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/auth/ApiKeyAuthFilter.java: 49b01d15c2fd1ce8404a20de58c267ee9f256acb
@@ -99,15 +99,15 @@ files:
     blob: 419869667c0ae05fc978b373800f1a9e70530e75
     tier: 1
     tier-source: rules
-    status: needs-review
+    status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: ""
+    note: Operator console command reading and writing config keys from the local console
     depends-on:
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/cp/BasicFileFinder.java: f75b9e499321dab48ae2e6cd594e8ac76a671b14
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/cp/BasicFileFinder.java: f2ca58278248992eefed8fa256953fab4c7a6324
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/cp/FileFinder.java: 78169df6dbd499296d31371b200770474050ca13
       src/main/java/org/apache/juneau/microservice/Microservice.java: b75780059a195dd892696db6919adc68392b7a0e
   src/main/java/org/apache/juneau/microservice/console/ConsoleCommand.java:
@@ -129,12 +129,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: "ExitCommand: plain library class with accessors and helpers in module juneau-microservice"
+    note: Operator console command stopping the service
     depends-on:
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/cp/BasicFileFinder.java: f75b9e499321dab48ae2e6cd594e8ac76a671b14
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/cp/BasicFileFinder.java: f2ca58278248992eefed8fa256953fab4c7a6324
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/cp/FileFinder.java: 78169df6dbd499296d31371b200770474050ca13
       src/main/java/org/apache/juneau/microservice/Microservice.java: b75780059a195dd892696db6919adc68392b7a0e
   src/main/java/org/apache/juneau/microservice/console/HelpCommand.java:
@@ -144,12 +144,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: "HelpCommand: plain library class with accessors and helpers in module juneau-microservice"
+    note: Operator console help listing commands
     depends-on:
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/cp/BasicFileFinder.java: f75b9e499321dab48ae2e6cd594e8ac76a671b14
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/cp/BasicFileFinder.java: f2ca58278248992eefed8fa256953fab4c7a6324
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/cp/FileFinder.java: 78169df6dbd499296d31371b200770474050ca13
       src/main/java/org/apache/juneau/microservice/Microservice.java: b75780059a195dd892696db6919adc68392b7a0e
   src/main/java/org/apache/juneau/microservice/console/RestartCommand.java:
@@ -159,13 +159,13 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-20"
     reviewed-tier: 0
     reviewer: haiku
-    note: "console command to gracefully restart microservice; stops and restarts microservice instance"
+    note: operator console command with no request input
     depends-on:
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/cp/BasicFileFinder.java: 1f9887df0ae3b58bc1e3fca1a6e77e63a23022b5
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/cp/FileFinder.java: efd1a79a717885c1349da363294707f6253d4e0f
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/cp/BasicFileFinder.java: f2ca58278248992eefed8fa256953fab4c7a6324
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/cp/FileFinder.java: 78169df6dbd499296d31371b200770474050ca13
       src/main/java/org/apache/juneau/microservice/Microservice.java: b75780059a195dd892696db6919adc68392b7a0e
   src/main/java/org/apache/juneau/microservice/logging/LogEntryFormatter.java:
     blob: e82de313510e7f24d6764382aac86f75a924fb3a
@@ -199,49 +199,49 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-20"
     reviewed-tier: 0
     reviewer: haiku
-    note: "actuator-style management surface groups endpoints with health, dumps mixins; path from property or annotation"
+    note: "actuator group; dump endpoints are opt-in per their docs"
     depends-on:
-      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/management/DumpsManager.java: 99792e6b14cbd7e8f93b704784be47470377eb62
   src/main/java/org/apache/juneau/microservice/management/InfoManager.java:
     blob: 6cb837396971765bb5cb6e1e2845c94c0063690b
     tier: 1
     tier-source: rules
-    status: needs-review
+    status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: ""
+    note: Manifest map adapter returning sorted entries
     depends-on:
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
   src/main/java/org/apache/juneau/microservice/management/InfoMixin.java:
     blob: 14370d409688bd38cdd1f5e0b33b5ff2a8af9c78
     tier: 0
     tier-source: rules
-    status: reviewed-safe
+    status: needs-review
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-20"
     reviewed-tier: 0
     reviewer: haiku
-    note: mixin REST endpoint delegating to shared InfoManager for manifest data
+    note: ""
     depends-on:
-      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
   src/main/java/org/apache/juneau/microservice/management/InfoResource.java:
     blob: 21e772a20964c9964746b0112ffbcbfbbad3567a
     tier: 0
     tier-source: rules
-    status: reviewed-safe
+    status: needs-review
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-20"
     reviewed-tier: 0
     reviewer: haiku
-    note: child resource REST endpoint delegating to shared InfoManager for manifest data
+    note: ""
     depends-on:
-      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a

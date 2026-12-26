@@ -21,7 +21,6 @@ import org.apache.juneau.commons.inject.*;
 import org.apache.juneau.rest.mock.classic.*;
 import org.apache.juneau.rest.server.*;
 import org.apache.juneau.rest.server.docs.*;
-import org.apache.juneau.rest.server.guard.*;
 import org.apache.juneau.rest.server.servlet.*;
 import org.apache.juneau.rest.server.swagger.*;
 import org.junit.jupiter.api.*;
@@ -34,12 +33,10 @@ import org.junit.jupiter.api.*;
  * The host extends vanilla {@link RestServlet} and mounts the three ops mixins plus
  * {@link OpenApiMixin} (the OpenAPI generator). The generated spec must list the host's
  * own {@code /items} endpoint but NOT the ops-pack paths.
- *
- * @since 10.0.0
  */
 class BasicOps_OpenApiHidden_Test extends TestBase {
 
-	@Rest(
+	@Rest(management="DELEGATE", 
 		mixins={
 			EchoMixin.class,
 			AdminMixin.class,
@@ -54,8 +51,6 @@ class BasicOps_OpenApiHidden_Test extends TestBase {
 		@RestGet(path="/items") public String items() { return "items"; }
 
 		// Allow-all guards so the admin paths can serve at all (independent of OpenAPI hide).
-		@Bean public RestGuardList guards(BeanStore bs) { return RestGuardList.create(bs).build(); }
-
 		// Echo is default-OFF and decoupled from the JUL level; enable it explicitly so a02 can exercise it.
 		@Bean public EchoMixin echo() { return EchoMixin.create().enabled().build(); }
 	}

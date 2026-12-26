@@ -68,8 +68,6 @@ import freemarker.template.*;
  * 			.subscribes(Subscription.<jsm>to</jsm>(Topics.<jsm>filter</jsm>(<js>"changes"</js>)).as(<js>"params"</js>).map(<js>"q"</js>, <js>"search"</js>)))
  * 		.view(<jv>req</jv>);
  * </p>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1845", // Fluent-builder setters intentionally mirror field names (Juneau DSL convention)
@@ -119,6 +117,8 @@ public final class PageSpec implements Handled<PageSpec> {
 	final List<TopicDecl> topics = new ArrayList<>();
 	private final Map<String,Boolean> topicRetain = new LinkedHashMap<>();
 	final Map<String,BridgeDecl> bridges = new LinkedHashMap<>();
+	/** Whether the header connection-status chip and per-card stale markers are shown (default on). */
+	private boolean connectionStatus = true;
 	final Map<String,JsonMap> dataSources = new LinkedHashMap<>();
 	/** The {@code dashboard} contract object, or <jk>null</jk> (see {@link #dashboard(DashboardSpec)}). */
 	private Map<String,Object> dashboard;
@@ -599,7 +599,8 @@ public final class PageSpec implements Handled<PageSpec> {
 	 *
 	 * <p>
 	 * The panel and card-section cards built by the dashboard are added to this page as ordinary cards, and the
-	 * {@code dashboard} toolkit pack is added (just before {@code charts} when that is listed).  A by-id panel
+	 * {@code dashboard} toolkit pack is added (just before {@code charts} when that is listed), followed by the
+	 * {@code dashboard-layout} pack when the dashboard calls {@link DashboardSpec#editableLayout()}.  A by-id panel
 	 * ({@code panel("notes")}) must name a card added <i>before</i> this call, for example with {@link #html(String, String)}.
 	 * </p>
 	 *
@@ -626,6 +627,9 @@ public final class PageSpec implements Handled<PageSpec> {
 			else
 				toolkits.add(pack);
 		}
+		var layoutPack = ToolkitPackRegistry.PACK_DASHBOARD_LAYOUT;
+		if (eq(Boolean.TRUE, json.get("editable")) && ! toolkits.contains(layoutPack))
+			toolkits.add(toolkits.indexOf(pack) + 1, layoutPack);
 		this.dashboard = json;
 		return this;
 	}
@@ -833,6 +837,20 @@ public final class PageSpec implements Handled<PageSpec> {
 		decl.toMap();   // fail at the call site, not at render
 		if (bridges.putIfAbsent(decl.id(), decl) != null)
 			throw iaex("bridge '%s': %s", decl.id(), "duplicate id");
+		return this;
+	}
+
+	/**
+	 * Shows or hides the header connection-status chip and the per-card stale markers.
+	 *
+	 * <p>
+	 * On by default; the chip only appears on pages that declare at least one bridge.
+	 *
+	 * @param v <jk>false</jk> to hide the chip and the markers.
+	 * @return This object.
+	 */
+	public PageSpec connectionStatus(boolean v) {
+		this.connectionStatus = v;
 		return this;
 	}
 
@@ -1062,6 +1080,8 @@ public final class PageSpec implements Handled<PageSpec> {
 			cap.addBadge(b);
 		if (dashboard != null)
 			cap.dashboard(dashboard);
+		if (! connectionStatus)
+			cap.connectionStatus(false);
 		if (! facts.isEmpty())
 			cap.seedJavaFacts(facts);
 	}

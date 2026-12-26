@@ -38,8 +38,6 @@ import org.junit.jupiter.api.*;
  * 		from a classpath resource path.
  * 	<li>The host's own endpoints are unaffected by the mixin.
  * </ul>
- *
- * @since 10.0.0
  */
 class FaviconMixin_AsMixin_Test extends TestBase {
 

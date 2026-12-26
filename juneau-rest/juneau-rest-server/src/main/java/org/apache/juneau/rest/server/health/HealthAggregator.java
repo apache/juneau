@@ -23,6 +23,7 @@ import static org.apache.juneau.commons.utils.StringUtils.*;
 import java.time.*;
 import java.util.*;
 import java.util.concurrent.*;
+import java.util.concurrent.atomic.*;
 
 import org.apache.juneau.rest.server.*;
 
@@ -34,10 +35,9 @@ import org.apache.juneau.rest.server.*;
  * probe response. The {@link HealthServlet} (servlet flavor) and {@link HealthMixin} (mixin flavor) are
  * independent {@code @Rest} classes that each delegate to a {@code HealthAggregator}, so the two
  * deployment forms cannot drift.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
+	"java:S1192", // Repeated status literals read more clearly inline than as constants
 	"resource" // BeanStore is not owned here; its lifecycle is managed by RestContext.
 })
 public class HealthAggregator {
@@ -87,13 +87,41 @@ public class HealthAggregator {
 		return new HealthResponse(status, out);
 	}
 
-	private static ComponentHealth runIndicator(String name, HealthIndicator indicator, long timeoutMillis) {
-		var future = CompletableFuture.supplyAsync(indicator::check);
+	/** Most probes that may run at once across all aggregators; further probes report DOWN until a slot frees. */
+	static final int MAX_CONCURRENT_PROBES = 16;
+
+	private static final AtomicInteger THREAD_COUNT = new AtomicInteger();
+
+	private static final ThreadPoolExecutor PROBES = new ThreadPoolExecutor(0, MAX_CONCURRENT_PROBES, 30, SECONDS, new SynchronousQueue<>(), r -> {
+		var t = new Thread(r, "juneau-health-probe-" + THREAD_COUNT.incrementAndGet());
+		t.setDaemon(true);
+		return t;
+	});
+
+	/** Probes that have started and not yet finished, by indicator; a hung probe is never started a second time. */
+	private static final ConcurrentHashMap<HealthIndicator,Future<Health>> IN_FLIGHT = new ConcurrentHashMap<>();
+
+	static ComponentHealth runIndicator(String name, HealthIndicator indicator, long timeoutMillis) {
+		var task = new FutureTask<>(indicator::check);
+		if (IN_FLIGHT.putIfAbsent(indicator, task) != null)
+			return ComponentHealth.from(Health.down(name, null).detail("error", "Previous health check is still running").build());
 		try {
-			var h = future.get(timeoutMillis, MILLISECONDS);
+			PROBES.execute(() -> {
+				try {
+					task.run();
+				} finally {
+					IN_FLIGHT.remove(indicator, task);
+				}
+			});
+		} catch (RejectedExecutionException e) {
+			IN_FLIGHT.remove(indicator, task);
+			return ComponentHealth.from(Health.down(name, null).detail("error", "Too many health checks are running").build());
+		}
+		try {
+			var h = task.get(timeoutMillis, MILLISECONDS);
 			return ComponentHealth.from(h);
 		} catch (TimeoutException e) {
-			future.cancel(true);
+			task.cancel(true);
 			return ComponentHealth.from(Health.down(name, e).detail("error", "Health check timed out after " + timeoutMillis + "ms").build());
 		} catch (ExecutionException e) {
 			return ComponentHealth.from(Health.down(name, e.getCause()).build());

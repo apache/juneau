@@ -24,8 +24,6 @@ import static org.apache.juneau.commons.utils.Shorts.*;
  * <p>
  * Eviction is independent of {@link CacheMode}, which controls storage.  {@link #FIFO} and {@link #CLOCK} are not
  * available in {@link CacheMode#WEAK} mode.
- *
- * @since 10.0.1
  */
 public enum CacheEviction {
 

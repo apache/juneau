@@ -191,7 +191,7 @@ class ViewsJs_Renders_Test extends TestBase {
 	}
 
 	@Test void b08_unparseableValue_isHtmlEscaped() {
-		assertEquals("&lt;img src=x onerror=alert(1)&gt;", report().get("xss"));
+		assertEquals("&lt;img src=x onerror=alert(1)&gt;", report().get("script"));
 		assertEquals("", report().get("blank"));
 	}
 
@@ -275,12 +275,12 @@ class ViewsJs_Renders_Test extends TestBase {
 		assertEquals(42, ((Number) r.get("progress_sort")).intValue());
 	}
 
-	@Test void c05_progress_hostileInputCanary() {
+	@Test void c05_progress_specialInputCanary() {
 		var r = report();
 		assertEquals(false, r.get("progress_script"));
 		assertEquals(false, r.get("progress_onerror"));
 		assertEquals(false, r.get("progress_onmouse"));
-		assertEquals(true, r.get("progress_hostileEmpty"));
+		assertEquals(true, r.get("progress_specialEmpty"));
 		assertEquals(true, r.get("progress_widthCanary"));
 	}
 
@@ -442,10 +442,10 @@ class ViewsJs_Renders_Test extends TestBase {
 		assertEquals("", r.get("pill_empty"));
 	}
 
-	@Test void d06_pill_hostileInputEscaped() {
+	@Test void d06_pill_specialInputEscaped() {
 		var r = report();
-		assertEquals(false, r.get("pill_hostileScript"));
-		assertEquals(true, r.get("pill_hostileEscaped"));
+		assertEquals(false, r.get("pill_specialScript"));
+		assertEquals(true, r.get("pill_specialEscaped"));
 	}
 
 	// -----------------------------------------------------------------------------------------------------------

@@ -52,7 +52,9 @@ function compileSelector(selector) {
 		return function (n) {
 			if (n?.nodeType !== 1) return false;
 			if (s.tag && n.tagName !== s.tag) return false;
-			if (s.cls && (' ' + (n.className || '') + ' ').indexOf(' ' + s.cls + ' ') < 0) return false;
+			if (s.cls && !(' ' + (n.className || '') + ' ').includes(' ' + s.cls + ' ')) {
+				return false;
+			}
 			if (s.attr) {
 				const has = Object.hasOwn(n.attrs ?? {}, s.attr);
 				if (!has) return false;
@@ -136,7 +138,7 @@ function makeEnv() {
 						write(s);
 						return on;
 					},
-					contains: function (c) { return tokens().indexOf(c) >= 0; }
+					contains: function (c) { return tokens().includes(c); }
 				};
 			},
 			disabled: false,
@@ -275,9 +277,28 @@ function makeEnv() {
 				const l = this._listeners[type] || [];
 				l.slice().forEach(function (fn) { fn(ev); });
 			},
+			// Event-object dispatch (as the DOM's dispatchEvent): this node's listeners for ev.type, then the
+			// ancestors' when the event bubbles.
+			dispatchEvent: function (ev) {
+				ev.target = ev.target || this;
+				this.dispatch(ev.type, ev);
+				// A bubbling event also reaches each ancestor's listeners (capture listeners share the one list).
+				for (let p = ev.bubbles ? this.parentNode : null; p; p = p.parentNode) {
+						if (typeof p.dispatch === 'function') {
+							p.dispatch(ev.type, ev);
+						}
+				}
+				// A harness that gives the document its own dispatchEvent (the console shell harnesses) also sees the event.
+				if (typeof document.dispatchEvent === 'function') {
+					document.dispatchEvent(ev);
+				}
+				return !ev.defaultPrevented;
+			},
 			// Captures this node into the shared `activeElement` tracking var; an arrow function would rebind `this`
 			// to the enclosing `el()` scope and break focus tracking.
 			focus: function () { activeElement = this; }, // NOSONAR javascript:S7740 -- real focus-tracking state, not a self-alias workaround
+			// A programmatic click runs this node's click listeners (a download anchor has none; it just must not throw).
+			click: function () { this.dispatch('click', { type: 'click', bubbles: true, preventDefault: function () { /* none */ } }); },
 			// A text-input `select()` is a no-op here: the shim has no selection model, but popovers call it after
 			// focusing their input, so it must exist to not throw.
 			select: function () { /* no-op */ },
@@ -353,6 +374,15 @@ function makeEnv() {
 		innerWidth: 1024,
 		innerHeight: 768,
 		localStorage: localStorage,
+		// A minimal MouseEvent: the type, its init bag (bubbles/cancelable/shiftKey) and the cancel hook.
+		MouseEvent: function MouseEvent(type, init) {
+			Object.assign(this, init || {});
+			this.type = type;
+			this.defaultPrevented = false;
+			this.preventDefault = function () { this.defaultPrevented = true; };
+			this.stopPropagation = function () { /* no-op */ };
+			this.stopImmediatePropagation = function () { /* no-op */ };
+		},
 		getComputedStyle: function () { return { getPropertyValue: function () { return ''; } }; },
 		addEventListener: function () { /* no-op */ },
 		matchMedia: function () { return { matches: false, addEventListener: function () { /* no-op */ } }; }
@@ -423,20 +453,23 @@ function loadViews(rendersJsPath, viewsJsPath, env, searchJsPath) {
 	env = env || makeEnv();
 	const sandbox = {
 		window: env.window, document: env.document, console: console,
-		setTimeout: function (fn) {
+		// A test that needs real timing (a bounded wait) installs env.realTimers = true; the default fires at once.
+		setTimeout: env.realTimers ? setTimeout : function (fn) {
 			if (typeof fn === 'function') { fn(); }
 			return 0;
 		},
-		clearTimeout: function () { /* no-op */ },
+		clearTimeout: env.realTimers ? clearTimeout : function () { /* no-op */ },
 		setInterval: function () { return 0; },
 		clearInterval: function () { /* no-op */ },
 		Promise: Promise,
 		fetch: function (...args) { return env.callFetch(...args); },
-		EventSource: env.EventSource   // undefined unless a test installs a fake: typeof EventSource stays "undefined"
+		EventSource: env.EventSource,   // undefined unless a test installs a fake: typeof EventSource stays "undefined"
+		// Browser surfaces the copy and download code feature-detects; each is undefined unless a test installs one.
+		navigator: env.navigator, Blob: env.Blob, URL: env.URL, isSecureContext: env.isSecureContext
 	};
 	// NOSONAR javascript:S1523 -- loading the production juneau-renders.js/juneau-views.js sources into a VM
 	// sandbox is this harness's intended mechanism for exercising them under the DOM shim; inputs are fixed local
-	// file paths supplied by the test, never attacker-controlled data.
+	// file paths supplied by the test, never caller-supplied data.
 	vm.runInNewContext(fs.readFileSync(path.resolve(rendersJsPath), 'utf8'), sandbox, { filename: 'juneau-renders.js' }); // NOSONAR javascript:S1523 -- the harness evaluates the module's own bundled script
 	// NOSONAR javascript:S1523 -- same fixed-local-file harness mechanism as above, for juneau-views.js.
 	vm.runInNewContext(fs.readFileSync(path.resolve(viewsJsPath), 'utf8'), sandbox, { filename: 'juneau-views.js' }); // NOSONAR javascript:S1523 -- the harness evaluates the module's own bundled script

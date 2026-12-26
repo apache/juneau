@@ -51,10 +51,13 @@ class ShippedJs_SinkScan_Test extends TestBase {
 		"../juneau-console/src/main/resources/org/apache/juneau/console/juneau-switcher.js",
 		"../juneau-console/src/main/resources/org/apache/juneau/console/juneau-badges.js",
 		"../juneau-console/src/main/resources/org/apache/juneau/console/juneau-dashboard.js",
+		"../juneau-console/src/main/resources/org/apache/juneau/console/juneau-dashboard-layout.js",
+		"../juneau-console/src/main/resources/org/apache/juneau/console/juneau-connection.js",
 		"../juneau-terminal-region/src/main/resources/org/apache/juneau/terminal/juneau-terminal.js",
 		"src/main/resources/org/apache/juneau/views/juneau-regions.js",
 		"src/main/resources/org/apache/juneau/views/juneau-renders.js",
-		"src/main/resources/org/apache/juneau/views/juneau-data.js");
+		"src/main/resources/org/apache/juneau/views/juneau-data.js",
+		"src/main/resources/org/apache/juneau/views/juneau-svg.js");
 
 	/** Example-app and legacy scripts that are intentionally not scanned (see the class javadoc). */
 	private static final List<String> EXCLUDED_SCRIPTS = List.of("petstore.js", "secure.js", "MenuItemWidget.js", "echarts.min.js");

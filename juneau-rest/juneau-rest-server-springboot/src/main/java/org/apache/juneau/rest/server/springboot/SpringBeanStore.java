@@ -125,7 +125,6 @@ public class SpringBeanStore extends BasicBeanStore {
 	 *
 	 * @param appContext The application context.  Can be <jk>null</jk>.
 	 * @return <jk>true</jk> if the context had a registered bridge.
-	 * @since 10.0.0
 	 */
 	public static boolean invalidateEnvironmentCache(ApplicationContext appContext) {
 		return SpringEnvironmentBridges.invalidate(appContext);

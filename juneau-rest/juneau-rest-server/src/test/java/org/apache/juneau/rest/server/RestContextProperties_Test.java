@@ -28,8 +28,6 @@ import org.junit.jupiter.api.*;
 /**
  * Unit tests for {@link RestContextProperties} in isolation, binding directly via
  * {@link ConfigPropertiesBinder} (no {@link RestContext} dependency).
- *
- * @since 10.0.0
  */
 class RestContextProperties_Test extends TestBase {
 

@@ -35,8 +35,6 @@ import org.junit.jupiter.api.*;
  * 	<li>Importer's {@code @Bean WellKnownMixin} factory drives the body content.
  * 	<li>{@code Content-Type: text/plain; charset=UTF-8} when a body is configured.
  * </ul>
- *
- * @since 10.0.0
  */
 class WellKnownMixin_AsMixin_Test extends TestBase {
 

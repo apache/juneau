@@ -34,8 +34,6 @@ import freemarker.template.*;
  * <p>
  * {@code <@page>} is the outermost console directive; it must not be nested or repeated. The chrome template it
  * includes is expected to render exactly one {@code <@console>}, which in turn renders the page contract.
- *
- * @since 10.0.0
  */
 public final class PageDirectiveModel implements TemplateDirectiveModel {
 

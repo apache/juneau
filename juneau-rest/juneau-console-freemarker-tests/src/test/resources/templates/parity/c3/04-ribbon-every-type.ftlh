@@ -17,6 +17,9 @@
 <@card id="t" type="datatables">
 {
   "dataUrl": "/rest/t/data",
+  "dataMode": "server",
+  "rowIdField": "id",
+  "exportUrl": "/rest/t/export",
   "columns": [
     {
       "key": "id",
@@ -31,8 +34,18 @@
     {
       "type": "export",
       "id": "export",
+      "mode": "server",
+      "formats": [
+        "csv",
+        "ndjson"
+      ]
+    },
+    {
+      "type": "export",
+      "id": "export-buttons",
+      "mode": "buttons",
       "buttons": [
-        "copy",
+        "export-copy",
         "csv",
         "print"
       ]

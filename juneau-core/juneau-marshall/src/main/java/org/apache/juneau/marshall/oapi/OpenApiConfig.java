@@ -21,6 +21,7 @@ import static java.lang.annotation.RetentionPolicy.*;
 
 import java.lang.annotation.*;
 
+import org.apache.juneau.commons.httppart.*; // NOSONAR java:S1128 - used only by Javadoc {@link} references
 import org.apache.juneau.marshall.*;
 import org.apache.juneau.marshall.msgpack.*;
 

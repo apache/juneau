@@ -31,8 +31,6 @@ import com.nimbusds.jose.jwk.*;
 
 /**
  * Tests for {@link IdTokenValidatorAdapter} &mdash; OIDC ID-token signature + claim validation via Nimbus.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S5778"  // assertThrows lambdas with chained calls; intermediate invocations do not throw in practice

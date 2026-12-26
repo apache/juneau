@@ -36,8 +36,6 @@ import org.junit.jupiter.api.*;
  * Uses inline {@link HttpTransport} lambdas (not {@code MockHttpTransport}, which lives in the downstream
  * {@code juneau-rest-mock} module): each lambda captures the sent {@code X-Request-Id} into a holder and controls what
  * the response echoes.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource"  // Clients/responses in tests are closed with try-with-resources.

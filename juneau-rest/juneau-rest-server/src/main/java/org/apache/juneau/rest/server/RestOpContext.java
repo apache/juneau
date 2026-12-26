@@ -187,7 +187,7 @@ public class RestOpContext extends Context implements Comparable<RestOpContext> 
 	// The annotation work-list produced during construction.
 	private final AnnotationWorkList appliedAnnotations;
 
-	private RestContext restContext() { return context; }
+	RestContext restContext() { return context; }
 
 	/**
 	 * Returns the {@link RestContext} that owns this operation context.
@@ -199,7 +199,6 @@ public class RestOpContext extends Context implements Comparable<RestOpContext> 
 	 * whether the operation was contributed by a mixin (via {@link RestContext#isMixinContext()}).
 	 *
 	 * @return The owning {@link RestContext} for this operation.
-	 * @since 10.0.0
 	 */
 	public RestContext getContext() { return context; }
 
@@ -560,10 +559,76 @@ public class RestOpContext extends Context implements Comparable<RestOpContext> 
 		}
 
 		var override = bs.createBeanFromMethod(RestGuardList.class, resource(), this::matchesInjectScope).orElse(null);
-		if (override == null)
+		var parentCtx = restContext().getParentContext();
+		if (override == null && restContext().isMixinContext() && nn(parentCtx) && nn(parentCtx.getResource()))
+			// A mixin runs in its own context; the host's method-scoped guard list still applies to its operations.
+			override = bs.createBeanFromMethod(RestGuardList.class, parentCtx.getResource(), this::matchesInjectScope).orElse(null);
+		var inherited = false;
+		if (override == null) {
 			override = bs.getBean(RestGuardList.class).orElse(null);
-		return (nn(override) ? override : b.build()).asArray();
+			inherited = nn(override) && nn(parentCtx) && ! restContext().isMixinContext()
+				&& parentCtx.getBeanStore().getBean(RestGuardList.class).filter(x -> x == bs.getBean(RestGuardList.class).orElse(null)).isPresent();
+		}
+		var own = b.build();
+		RestGuard[] result;
+		if (inherited && own.asArray().length > 0) {
+			// A guard list inherited from a parent context must not erase the guards this resource declares itself.
+			var l = new ArrayList<RestGuard>(Arrays.asList(override.asArray()));
+			l.addAll(Arrays.asList(own.asArray()));
+			result = l.toArray(new RestGuard[0]);
+		} else {
+			result = (nn(override) ? override : own).asArray();
+		}
+		if (! isManagementOp())
+			return result;
+
+		// Management operations: the management guard runs first and survives any application guard list.
+		var rc = restContext();
+		var withManagement = new RestGuard[result.length + 1];
+		withManagement[0] = new ManagementGuard(managementLevel(), rc.getManagementRoles());
+		System.arraycopy(result, 0, withManagement, 1, result.length);
+		return withManagement;
 	});
+
+	/**
+	 * Returns <jk>true</jk> if this operation is a management operation.
+	 *
+	 * <p>
+	 * An operation is a management operation when the class that declares it, or the resource class it is served from,
+	 * is a {@link ManagementEndpoint}.  This keeps an operation inherited from an unmarked base class guarded when it is
+	 * served from a marked subclass.
+	 *
+	 * @return <jk>true</jk> if this operation is a management operation.
+	 */
+	boolean isManagementOp() {
+		return ManagementEndpoint.class.isAssignableFrom(method().getDeclaringClass()) || ManagementEndpoint.class.isAssignableFrom(servedClass());
+	}
+
+	/**
+	 * Returns the level applied to this management operation.
+	 *
+	 * <p>
+	 * The explicit {@code @Rest(management)} level when set; otherwise {@link ManagementLevel#DELEGATE} when every
+	 * management class involved is a {@link ReadOnlyManagementEndpoint}, and {@link ManagementLevel#DENY} otherwise.
+	 *
+	 * @return The management level.
+	 */
+	ManagementLevel managementLevel() {
+		return restContext().getManagementLevel().orElseGet(() -> isReadOnlyManagement() ? ManagementLevel.DELEGATE : ManagementLevel.DENY);
+	}
+
+	private boolean isReadOnlyManagement() {
+		var declaring = method().getDeclaringClass();
+		var served = servedClass();
+		var declaringOk = ! ManagementEndpoint.class.isAssignableFrom(declaring) || ReadOnlyManagementEndpoint.class.isAssignableFrom(declaring);
+		var servedOk = ! ManagementEndpoint.class.isAssignableFrom(served) || ReadOnlyManagementEndpoint.class.isAssignableFrom(served);
+		return declaringOk && servedOk;
+	}
+
+	private Class<?> servedClass() {
+		var c = restContext().getResourceClass();
+		return c == null ? method().getDeclaringClass() : c;
+	}
 
 	/** The depth of the declaring class in the inheritance chain. */
 	private final Memoizer<Integer> hierarchyDepth = memoizer(() -> {
@@ -1653,7 +1718,6 @@ public class RestOpContext extends Context implements Comparable<RestOpContext> 
 	 * @return <jk>true</jk> if this operation is declared a read.
 	 * @throws InternalServerError If <c>read=<jk>true</jk></c> is declared on an inherited <ja>@RestOp</ja> that names
 	 * 	no method.
-	 * @since 10.0.0
 	 */
 	public boolean isRead() { return read.get(); }
 
@@ -1776,7 +1840,6 @@ public class RestOpContext extends Context implements Comparable<RestOpContext> 
 	 * {@code null} when neither the op nor the resource configures an executor (natural completion thread).
 	 *
 	 * @return The executor, or {@code null} if no async-completion executor is configured.
-	 * @since 10.0.0
 	 */
 	public Executor getAsyncCompletionExecutor() { return asyncCompletionExecutor.get(); }
 

@@ -148,7 +148,7 @@ class ConsoleBadges_Test extends TestBase {
 		assertEquals(List.of("/p"), r.get("guard_urls"), "only the badge with a same-origin src fetches");
 		assertSize(() -> "the bad src and the bad href are each logged as E-JS-82", 2, ((List<?>)r.get("guard_errors")));
 		assertEquals(List.of(), r.get("guard_assigned"), "a cross-host href is never navigated to");
-		assertEquals(List.of(List.of("evil", ""), List.of("tab", ""), List.of("ok", "/ok/3")), r.get("guard_rows"),
+		assertEquals(List.of(List.of("other", ""), List.of("tab", ""), List.of("ok", "/ok/3")), r.get("guard_rows"),
 			"a poll-body href that is not a same-origin path is not copied onto the row");
 		assertEquals(2, ((Number)r.get("guard_itemErrors")).intValue());
 	}

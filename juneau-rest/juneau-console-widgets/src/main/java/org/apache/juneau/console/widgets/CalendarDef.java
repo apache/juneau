@@ -39,8 +39,6 @@ import org.apache.juneau.commons.http.*;
  * enhancement); the runtime then computes each month client-side and hydrates events from a same-origin, data-only
  * per-month GET whose envelope is {@code {contractVersion, year, month, events}}.  When {@link #endpoint} is
  * <jk>null</jk> the calendar is seed-only and month navigation is disabled.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1845" // Fluent-builder setters intentionally mirror field names (Juneau DSL convention).

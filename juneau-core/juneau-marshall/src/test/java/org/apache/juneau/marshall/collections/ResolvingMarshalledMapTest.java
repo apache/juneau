@@ -184,4 +184,71 @@ class ResolvingMarshalledMapTest extends TestBase {
 		assertEquals("2", m.get("key2"));
 		assertEquals("3", m.get("key3"));
 	}
+
+	/** Returns a var reference as its value and does not allow its output to be re-resolved. */
+	public static class LVar extends SimpleVar {
+		public LVar() {
+			super("L");
+		}
+		@Override
+		public String resolve(VarResolverSession session, String arg) {
+			return "${X:" + arg + "}";
+		}
+		@Override
+		protected boolean allowRecurse() {
+			return false;
+		}
+	}
+
+	//====================================================================================================
+	// Values read through an inner resolving map are resolved once.
+	//====================================================================================================
+	@Test void b01_innerResolvingMapNotResolvedTwice() {
+		var vr = VarResolver.create().vars(XVar.class, LVar.class).build();
+		var inner = new ResolvingMarshalledMap(vr.createSession());
+		var m = new ResolvingMarshalledMap(vr.createSession()).inner(inner);
+
+		inner.put("foo", "${L:a}");
+		assertEquals("${X:a}", inner.get("foo"));
+		assertEquals("${X:a}", m.get("foo"));
+
+		inner.put("foo", l("${L:a}"));
+		assertList(m.get("foo"), "${X:a}");
+
+		inner.put("foo", m("k1", "${L:a}"));
+		assertBean(m, "foo{k1}", "{${X:a}}");
+	}
+
+	@Test void b02_innerResolvingMapBehindPlainMap() {
+		var vr = VarResolver.create().vars(XVar.class, LVar.class).build();
+		var inner = new ResolvingMarshalledMap(vr.createSession());
+		var middle = new JsonMap();
+		middle.inner(inner);
+		var m = new ResolvingMarshalledMap(vr.createSession()).inner(middle);
+
+		inner.put("foo", "${L:a}");
+		assertEquals("${X:a}", m.get("foo"));
+		assertEquals("${X:a}", m.getString("foo"));
+
+		middle.put("bar", "${X:b}");
+		assertEquals("2", m.get("bar"));
+	}
+
+	@Test void b03_outerValueResolvedOnce() {
+		var vr = VarResolver.create().vars(XVar.class, LVar.class).build();
+		var m = new ResolvingMarshalledMap(vr.createSession()).inner(new JsonMap().append("foo", "${X:b}"));
+
+		m.put("foo", "${L:a}");
+		assertEquals("${X:a}", m.get("foo"));
+
+		m.put("foo", null);
+		assertEquals("2", m.get("foo"));
+	}
+
+	@Test void b04_plainInnerStillResolved() {
+		var vr = VarResolver.create().vars(XVar.class).build();
+		var m = new ResolvingMarshalledMap(vr.createSession()).inner(new JsonMap().append("foo", "${X:c}"));
+		assertEquals("3", m.get("foo"));
+		assertEquals("3", m.getString("foo"));
+	}
 }

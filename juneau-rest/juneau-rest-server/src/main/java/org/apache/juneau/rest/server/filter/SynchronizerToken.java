@@ -66,8 +66,6 @@ import java.util.*;
  * <h2 class='section'>See Also:</h2><ul>
  * 	<li class='jc'>{@link LoopbackBoundary}
  * </ul>
- *
- * @since 10.0.0
  */
 public final class SynchronizerToken {
 

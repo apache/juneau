@@ -67,6 +67,17 @@ class SeriesSource_Test extends TestBase {
 		assertEquals("t,d,n,b\n2026-10-11T01:02:03Z,2026-10-11T00:00:00Z,1.5,true\n", s.text());
 	}
 
+	@Test void a03b_formulaPrefixGuarded() {
+		var s = new Sink();
+		new SeriesSource(SeriesSource.Format.CSV, s).columns("a", "n").write(Stream.of(
+			row("a", "=SUM(A1)", "n", -5),
+			row("a", "+1", "n", 2.5),
+			row("a", "@x", "n", -1.5),
+			row("a", "-cmd", "n", 3),
+			row("a", "ok-dash", "n", 4)));
+		assertEquals("a,n\n'=SUM(A1),-5\n'+1,2.5\n'@x,-1.5\n'-cmd,3\nok-dash,4\n", s.text());
+	}
+
 	@Test void a04_capWritesSentinelOnlyWhenMoreRowsExist() {
 		var pulled = new AtomicInteger();
 		var s = new Sink();

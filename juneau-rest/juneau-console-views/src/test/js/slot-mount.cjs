@@ -153,8 +153,8 @@ function envelope(NS, extra) {
 		env.body.appendChild(shell);
 		await Promise.resolve(NS.init.mountTableSlot(incidents, envelope(NS)));
 		const table = incidents.querySelector('table[data-juneau-view]');
-		out.t10_csrfCopied = table?.dataset.juneauCsrf === 'tok-abc';
-		out.t10_csrfHeaderCopied = table?.dataset.juneauCsrfHeader === 'X-CSRF-Token';
+		out.t10_requestTokenCopied = table?.dataset.juneauCsrf === 'tok-abc';
+		out.t10_requestTokenHeaderCopied = table?.dataset.juneauCsrfHeader === 'X-CSRF-Token';
 	}
 
 	{
@@ -395,8 +395,8 @@ function envelope(NS, extra) {
 		out.t18_sameOriginAbsKept = abs.detail === 'https://app.example.com/ctx/d/{id}';
 		out.t18_noWarnYet = rec.warnsMatching('not same-origin').length === 0;
 		const x1 = await mountOne('s3', {
-			detail: det('https://evil.example.org/d/{id}') });
-		const x2 = await mountOne('s4', { detail: det('//evil.example.org/d') });
+			detail: det('https://other.example.org/d/{id}') });
+		const x2 = await mountOne('s4', { detail: det('//other.example.org/d') });
 		const x3 = await mountOne('s5', { detail: det('http://app.example.com/d/{id}') });
 		out.t18_crossOriginNotStamped = x1.detail === undefined && x2.detail === undefined && x3.detail === undefined;
 		out.t18_warned = rec.warnsMatching('detail.endpoint').length === 3;
@@ -429,15 +429,15 @@ function envelope(NS, extra) {
 		out.tf_headerOnlyRendersId = hdr.text === 'Order 42';
 		out.tf_headerOnlyAllowlist = hdr.allow === 'id';
 		const two = await titleFor(det({ title: '{id} for {customer}' }), { id: '7', customer: 'Ann', secret: 'leak' });
-		out.tf_headerOnlyNamedKeysOnly = two.text === '7 for Ann' && two.text.indexOf('leak') < 0;
+		out.tf_headerOnlyNamedKeysOnly = two.text === '7 for Ann' && !two.text.includes('leak');
 		const unnamed = await titleFor(det({ title: 'Order {id}' }), { secret: 'leak', id: '' });
-		out.tf_unnamedFieldNotLeaked = unnamed.text === 'Order ' && unnamed.text.indexOf('leak') < 0;
+		out.tf_unnamedFieldNotLeaked = unnamed.text === 'Order ' && !unnamed.text.includes('leak');
 		const unnamed2 = await titleFor(det({ title: 'Order {id} {other}' }), { id: '1', other: 'x', secret: 'leak' });
-		out.tf_unlistedPlaceholderInDataNotAllowlisted = unnamed2.allow === 'id,other' && unnamed2.text.indexOf('leak') < 0;
+		out.tf_unlistedPlaceholderInDataNotAllowlisted = unnamed2.allow === 'id,other' && !unnamed2.text.includes('leak');
 		const reg = await titleFor(det({ title: 'Order {id}',
 			region: { id: 'r', type: 'row-detail', titleFields: ['status'] } }), { id: '5', status: 'open' });
-		out.tf_regionTitleFieldsStillWork = reg.allow !== null && reg.allow.split(',').indexOf('status') >= 0
-			&& reg.text.indexOf('open') < 0;
+		out.tf_regionTitleFieldsStillWork = reg.allow !== null && reg.allow.split(',').includes('status')
+			&& !reg.text.includes('open');
 		const regOnly = await titleFor(det({ title: 'State {status}',
 			region: { id: 'r', type: 'row-detail', titleFields: ['status'] } }), { status: 'open', secret: 'leak' });
 		out.tf_regionTitleRenders = regOnly.text === 'State open';

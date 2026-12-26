@@ -75,7 +75,7 @@ class ArgCoercer_Test extends TestBase {
 	}
 
 	private VarResolver vr() {
-		return VarResolver.create()
+		return VarResolver.create().allowFunctions("*")
 			.defaultFunctions().functions(new IntFn(), new LongFn(), new DoubleFn(), new BoolFn(),
 				new ArrFn(), new JsonArrFn(), new ObjFn())
 			.build();

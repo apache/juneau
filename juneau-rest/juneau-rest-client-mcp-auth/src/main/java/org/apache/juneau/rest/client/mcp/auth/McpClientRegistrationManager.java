@@ -48,8 +48,6 @@ import com.nimbusds.oauth2.sdk.http.*;
  * 	<li>If the AS advertises no {@code registration_endpoint} and no matching pre-registered credentials exist, an
  * 		{@link McpAuthException} is thrown (no way to obtain a {@code client_id}; CIMD is a tracked fast-follow).
  * </ul>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192" // Duplicated literals (argument/property names) read more clearly inline than as constants

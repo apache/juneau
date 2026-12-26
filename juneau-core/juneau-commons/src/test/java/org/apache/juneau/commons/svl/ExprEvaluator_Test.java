@@ -91,8 +91,8 @@ class ExprEvaluator_Test extends TestBase {
 		@Override public String resolve(VarResolverSession session, String key) { throw new IllegalStateException("kaboom"); }
 	}
 
-	private static final VarResolver LENIENT = VarResolver.create().defaultVars().defaultFunctions().functions(new Cnt(), new Fall()).vars(new Var_ResolveValue_Test.Multi(), new BoomVar()).build();
-	private static final VarResolver STRICT = VarResolver.create().defaultVars().defaultFunctions().functions(new Cnt(), new Fall()).vars(new Var_ResolveValue_Test.Multi(), new BoomVar()).strict(true).build();
+	private static final VarResolver LENIENT = VarResolver.create().allowFunctions("*").defaultVars().defaultFunctions().functions(new Cnt(), new Fall()).vars(new Var_ResolveValue_Test.Multi(), new BoomVar()).build();
+	private static final VarResolver STRICT = VarResolver.create().allowFunctions("*").defaultVars().defaultFunctions().functions(new Cnt(), new Fall()).vars(new Var_ResolveValue_Test.Multi(), new BoomVar()).strict(true).build();
 
 	private static Map<String,Object> root() {
 		var m = new LinkedHashMap<String,Object>();
@@ -310,11 +310,11 @@ class ExprEvaluator_Test extends TestBase {
 	}
 
 	@Test void e05_limits() {
-		var small = VarResolver.create().defaultFunctions().maxCollectionSize(2).build();
-		var smallStrict = VarResolver.create().defaultFunctions().maxCollectionSize(2).strict(true).build();
+		var small = VarResolver.create().allowFunctions("*").defaultFunctions().maxCollectionSize(2).build();
+		var smallStrict = VarResolver.create().allowFunctions("*").defaultFunctions().maxCollectionSize(2).strict(true).build();
 		assertEquals(List.of(1L, 2L), ev(small, "list.![this]"));
 		assertThrows(ExprException.class, () -> ev(smallStrict, "list.![this]"));
-		var shallow = VarResolver.create().defaultFunctions().maxExprDepth(2).build();
+		var shallow = VarResolver.create().allowFunctions("*").defaultFunctions().maxExprDepth(2).build();
 		var e = assertThrows(ExprException.class, () -> ev(shallow, "people.![list.![list.![this]]]"));
 		assertTrue(e.getMessage().contains("nested too deeply"), e.getMessage());
 	}
@@ -322,8 +322,8 @@ class ExprEvaluator_Test extends TestBase {
 	@Test void e06_selectProjectDeniedBeforeIteration() {
 		// Only $op.project is registered, so $op.select is denied.
 		Cnt.N.set(0);
-		var noSelect = VarResolver.create().functions(new Cnt(), new OpFunctions.Project()).strict(true).build();
-		var noSelectLenient = VarResolver.create().functions(new Cnt(), new OpFunctions.Project()).build();
+		var noSelect = VarResolver.create().allowFunctions("*").functions(new Cnt(), new OpFunctions.Project()).strict(true).build();
+		var noSelectLenient = VarResolver.create().allowFunctions("*").functions(new Cnt(), new OpFunctions.Project()).build();
 		var e = assertThrows(ExprException.class, () -> ev(noSelect, "list.?[cnt(true)]"));
 		assertTrue(e.getMessage().contains("$op.select"), e.getMessage());
 		assertThrows(ExprEvaluator.FallThrough.class, () -> ev(noSelectLenient, "list.?[cnt(true)]"));
@@ -331,7 +331,7 @@ class ExprEvaluator_Test extends TestBase {
 		assertEquals(List.of(1L, 1L, 1L, 1L), ev(noSelectLenient, "list.![cnt(1)]"));
 		assertEquals(4, Cnt.N.get());
 		// Only select registered: project denied.
-		var noProject = VarResolver.create().functions(new Cnt(), new OpFunctions.Select()).build();
+		var noProject = VarResolver.create().allowFunctions("*").functions(new Cnt(), new OpFunctions.Select()).build();
 		Cnt.N.set(0);
 		assertThrows(ExprEvaluator.FallThrough.class, () -> ev(noProject, "list.![cnt(1)]"));
 		assertEquals(0, Cnt.N.get());
@@ -368,8 +368,8 @@ class ExprEvaluator_Test extends TestBase {
 	}
 
 	@Test void f02_deniedOperator() {
-		var bare = VarResolver.create().build();
-		var bareStrict = VarResolver.create().strict(true).build();
+		var bare = VarResolver.create().allowFunctions("*").build();
+		var bareStrict = VarResolver.create().allowFunctions("*").strict(true).build();
 		var e = assertThrows(ExprException.class, () -> ev(bareStrict, "true and false"));
 		assertTrue(e.getMessage().contains("operator '$op.and' is not available"), e.getMessage());
 		assertThrows(ExprEvaluator.FallThrough.class, () -> ev(bare, "true and false"));
@@ -490,8 +490,8 @@ class ExprEvaluator_Test extends TestBase {
 	}
 
 	@Test void l01_deniedOperatorsAllFallThrough() {
-		var bare = VarResolver.create().build();
-		var bareStrict = VarResolver.create().strict(true).build();
+		var bare = VarResolver.create().allowFunctions("*").build();
+		var bareStrict = VarResolver.create().allowFunctions("*").strict(true).build();
 		for (var src : new String[]{"1 + 2", "1 - 2", "1 * 2", "1 / 2", "1 % 2", "1 == 2", "1 != 2", "1 < 2", "1 <= 2", "1 > 2", "1 >= 2",
 				"'a' matches 'a'", "-1", "-a", "+a", "not true", "true and false", "true or false", "true ? 1 : 2", "nul ?: 2", "list.?[true]", "list.![1]"}) {
 			assertThrows(ExprEvaluator.FallThrough.class, () -> ev(bare, src), src);

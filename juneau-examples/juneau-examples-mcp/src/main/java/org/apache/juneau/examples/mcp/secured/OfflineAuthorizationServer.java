@@ -94,8 +94,6 @@ import com.sun.net.httpserver.*;
  * <p>
  * A real deployment would point {@code JwtTokenValidator} at an actual IdP's JWKS URL and issuer, and would
  * never generate or hand out client secrets like {@link #start()} does here.
- *
- * @since 10.0.0
  */
 public final class OfflineAuthorizationServer implements AutoCloseable {
 

@@ -34,8 +34,6 @@ import org.apache.juneau.rest.auth.oauth.flow.*;
  *
  * <p>
  * Implementations must be thread-safe.
- *
- * @since 10.0.0
  */
 public interface TokenCache {
 

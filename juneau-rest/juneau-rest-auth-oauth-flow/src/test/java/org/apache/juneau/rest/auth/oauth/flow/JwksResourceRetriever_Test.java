@@ -28,8 +28,6 @@ import com.sun.net.httpserver.*;
 
 /**
  * Tests for {@link JwksResourceRetriever}.
- *
- * @since 10.0.0
  */
 class JwksResourceRetriever_Test {
 

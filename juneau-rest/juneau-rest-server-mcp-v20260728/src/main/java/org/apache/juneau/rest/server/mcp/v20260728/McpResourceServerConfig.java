@@ -53,8 +53,6 @@ import org.apache.juneau.rest.server.auth.oauth.OAuthFilter;
  * {@link TokenValidator} is supplied to {@link #setTokenValidator(TokenValidator)}:
  * {@code OAuthIntrospectionValidator} (from {@code juneau-rest-server-auth-oauth}) for opaque tokens, or
  * {@code JwtTokenValidator} (from {@code juneau-rest-server-auth-jwt}) for JWT access tokens.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S115", // Constants use UPPER_snakeCase convention (e.g., MSG_scopeMustNotBeNullOrBlank)

@@ -23,6 +23,5 @@ import org.apache.juneau.bean.jsonrpc.*;
  * {@link McpRevision#dispatch} outcome.
  *
  * @param response The JSON-RPC response envelope. Never <jk>null</jk>.
- * @since 10.0.0
  */
 public record McpResponseResult(JsonRpcResponse response) implements McpDispatchResult {}

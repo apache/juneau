@@ -18,8 +18,6 @@ package org.apache.juneau.rest.server.health;
 
 /**
  * Status values returned by {@link HealthIndicator} checks.
- *
- * @since 10.0.0
  */
 public enum HealthStatus {
 	/** Component is healthy. */

@@ -124,6 +124,6 @@ class ExportLoud_BrowserTest extends TestBase {
 	}
 
 	@Test void b02_onlyTheEnabledButtonFires() {
-		assertEquals(List.of("copy"), report.get("triggered"), () -> report.toString());
+		assertEquals(List.of("export-copy"), report.get("triggered"), () -> report.toString());
 	}
 }

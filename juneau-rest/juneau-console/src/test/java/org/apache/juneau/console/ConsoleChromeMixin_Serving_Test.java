@@ -109,6 +109,28 @@ class ConsoleChromeMixin_Serving_Test extends TestBase {
 	}
 
 	@ParameterizedTest
+	@ValueSource(strings={ConsoleChromeMixin.CONNECTION_JS_PATH, ConsoleChromeMixin.CONNECTION_JS_PATH_UNPREFIXED})
+	void a08c_connectionJs_served(String path) throws Exception {
+		var body = C.get(path).run()
+			.assertStatus(200)
+			.assertHeader("Content-Type").isContains("javascript")
+			.assertHeader("Cache-Control").isContains("max-age")
+			.getContent().asString();
+		assertTrue(body.contains("window.JuneauConsole"), () -> "Missing window.JuneauConsole in " + path);
+	}
+
+	@ParameterizedTest
+	@ValueSource(strings={ConsoleChromeMixin.DASHBOARD_LAYOUT_JS_PATH, ConsoleChromeMixin.DASHBOARD_LAYOUT_JS_PATH_UNPREFIXED})
+	void a08b_dashboardLayoutJs_served(String path) throws Exception {
+		var body = C.get(path).run()
+			.assertStatus(200)
+			.assertHeader("Content-Type").isContains("javascript")
+			.assertHeader("Cache-Control").isContains("max-age")
+			.getContent().asString();
+		assertTrue(body.contains("window.JuneauConsole"), () -> "Missing window.JuneauConsole in " + path);
+	}
+
+	@ParameterizedTest
 	@ValueSource(strings={ConsoleChromeMixin.SWITCHER_JS_PATH, ConsoleChromeMixin.SWITCHER_JS_PATH_UNPREFIXED})
 	void a09_switcherJs_served(String path) throws Exception {
 		var body = C.get(path).run()

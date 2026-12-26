@@ -34,8 +34,6 @@ import org.junit.jupiter.api.*;
  * renders with default (empty) decoration even when the host declares class-level {@code @HtmlDocConfig}.
  * These tests cover host-only config, mixin-only config (still wins), and host+mixin-both precedence /
  * list-merge semantics, plus the {@link StatsMixin#getStats} per-method regression guard.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"serial"  // serialVersionUID not required for test classes.
@@ -141,7 +139,7 @@ class MixinHtmlDocInheritance_Test extends TestBase {
 
 	// Regression guard: StatsMixin's per-method @HtmlDocConfig (navlinks back/json, aside=NONE) still renders,
 	// and is not clobbered by the host's class-level decoration.
-	@Rest(mixins=StatsMixin.class)
+	@Rest(management="DELEGATE", mixins=StatsMixin.class)
 	@HtmlDocConfig(navlinks={"home: servlet:/"}, aside={"hostAside"})
 	public static class A06_StatsHost extends BasicRestServlet implements BasicJsonHtmlConfig {}
 
@@ -152,6 +150,20 @@ class MixinHtmlDocInheritance_Test extends TestBase {
 		// aside content must not appear on the /stats page.
 		assertContains(r, "back");
 		assertNotContains(r, "hostAside");
+	}
+
+	@Rest(mixins=StatsMixin.class)
+	public static class A07_StatsDefault extends BasicRestServlet implements BasicJsonHtmlConfig {}
+
+	@Rest(mixins=StatsMixin.class, management="DENY")
+	public static class A07_StatsDenied extends BasicRestServlet implements BasicJsonHtmlConfig {}
+
+	@Test void a07_statsReachableByDefault() throws Exception {
+		MockRestClient.buildLax(A07_StatsDefault.class).get("/stats").run().assertStatus(200);
+	}
+
+	@Test void a07b_statsExplicitDenyCloses() throws Exception {
+		MockRestClient.buildLax(A07_StatsDenied.class).get("/stats").run().assertStatus(403);
 	}
 
 	private static void assertContains(String s, String needle) {

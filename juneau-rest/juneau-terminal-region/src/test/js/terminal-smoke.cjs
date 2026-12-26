@@ -50,7 +50,7 @@ const CASES = [
 			const b = document.querySelector('.juneau-term-badge');
 			const red = Array.from(document.querySelectorAll('.xterm-rows span')).find(function (s) { return s.textContent === 'red tail'; });
 			const rows = Array.from(document.querySelectorAll('.xterm-rows > div')).map(function (d) { return d.textContent.replaceAll('\u00a0', ' ').trimEnd(); });
-			return { badge: b.textContent, kind: b.className, red: red ? red.className : null, progress: rows.indexOf('progress 100%') >= 0 };
+			return { badge: b.textContent, kind: b.className, red: red ? red.className : null, progress: rows.includes('progress 100%') };
 		});
 		expect(r.badge === 'exit 3' && /juneau-term-fail/.test(r.kind), 'badge: ' + r.badge + ' ' + r.kind);
 		expect(/\bxterm-fg-1\b/.test(r.red || ''), 'the last line is red and on screen while following: ' + r.red);
@@ -67,7 +67,7 @@ const CASES = [
 		await page.evaluate(function (h) { window.location.hash = h; }, '#' + ID + '-O' + step.rawOffset);
 		await page.waitForFunction(function () {
 			const r = document.querySelector('.xterm-rows > div');
-			return r && r.textContent.indexOf('Building Demo Module A') >= 0;
+			return r?.textContent.includes('Building Demo Module A');
 		}, null, { timeout: 5000 });
 		expect(!(await page.isChecked('.juneau-term-follow input')), 'a step jump turns follow off');
 	}],

@@ -35,8 +35,6 @@ import org.junit.jupiter.api.*;
  * resolver the Jetty microservice loop and the Spring Boot registration mechanisms use), while the
  * mixin {@code Basic*Resource} forms resolve to no top-level paths (they pin their mount at the op
  * level for composition under a host).
- *
- * @since 10.0.0
  */
 class StandaloneServletPathResolution_Test extends TestBase {
 

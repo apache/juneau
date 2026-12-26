@@ -50,10 +50,10 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: "Template author supplied card holder; messages use short body preview"
+    note: "Card source holder; messages carry id, type and a short preview of developer markup"
     depends-on:
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json5/Json5ParserSession.java: d7e7423d5f4319d5d64277285b3fd9b0ba303de9
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/InputStreamParserSession.java: 617642a5eb387fad157cd0c9c1a256d715dac404
@@ -88,13 +88,13 @@ files:
     blob: 67554e7fd7cc13330778f5070b6df69740024a96
     tier: 1
     tier-source: rules
-    status: reviewed-safe
+    status: needs-review
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: "ConsoleChromeMixin: plain library class with accessors and helpers in module juneau-console"
+    note: ""
     depends-on:
       juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
@@ -258,13 +258,13 @@ files:
     blob: d75cf992d659bff9af53c3f167ef88d0774a66c0
     tier: 1
     tier-source: rules
-    status: reviewed-safe
+    status: needs-review
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: "SeriesAggregator: plain library class with accessors and helpers in module juneau-console"
+    note: ""
     depends-on:
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
   src/main/java/org/apache/juneau/console/data/SeriesSource.java:
@@ -274,7 +274,7 @@ files:
     status: needs-review
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
     note: ""

@@ -49,8 +49,6 @@ import org.apache.juneau.commons.bean.*;
  * 		<jk>return</jk> <jv>result</jv>.build();
  * 	}
  * </p>
- *
- * @since 10.0.0
  */
 @BeanType(properties="contractVersion,succeeded,notFound,failed")
 public final class BulkResult {
@@ -63,7 +61,6 @@ public final class BulkResult {
 	 *
 	 * @param id The submitted id.
 	 * @param message Why it failed.
-	 * @since 10.0.0
 	 */
 	public record Failure(String id, String message) {}
 
@@ -133,8 +130,6 @@ public final class BulkResult {
 
 	/**
 	 * A mutable builder for {@link BulkResult}.
-	 *
-	 * @since 10.0.0
 	 */
 	public static final class Builder {
 

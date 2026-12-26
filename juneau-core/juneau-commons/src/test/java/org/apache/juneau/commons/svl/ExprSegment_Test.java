@@ -95,7 +95,7 @@ class ExprSegment_Test extends TestBase {
 	}
 
 	private static VarResolver.Builder base() {
-		return VarResolver.create().defaultVars().defaultFunctions().functions(new Marker(), new Three(), new Nothing())
+		return VarResolver.create().allowFunctions("*").defaultVars().defaultFunctions().functions(new Marker(), new Three(), new Nothing())
 			.vars(new StableVar(), new StableNum(), new NoBeanVar(), new NullVar(), new UnstableVar(), new StableStreamed());
 	}
 
@@ -224,7 +224,7 @@ class ExprSegment_Test extends TestBase {
 
 	@Test void f02_foldFallThroughNotBakedIn() {
 		// No operator functions registered, so evaluation falls through at fold time.
-		var vr = VarResolver.create().defaultVars().build();
+		var vr = VarResolver.create().allowFunctions("*").defaultVars().build();
 		var s = seg(vr, "1+2");
 		assertNull(s.fold(vr));
 		var sb = new StringBuilder();

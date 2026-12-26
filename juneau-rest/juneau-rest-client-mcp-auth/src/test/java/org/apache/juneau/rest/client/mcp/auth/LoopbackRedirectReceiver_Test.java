@@ -27,9 +27,10 @@ import org.junit.jupiter.api.*;
 
 /**
  * Tests for {@link LoopbackRedirectReceiver}.
- *
- * @since 10.0.0
  */
+@SuppressWarnings({
+	"resource" // Receivers and sockets are closed by the test or time out; exchanges are completed by the handler under test.
+})
 class LoopbackRedirectReceiver_Test extends TestBase {
 
 	@Test void a01_redirectUriIsLoopback() throws IOException {

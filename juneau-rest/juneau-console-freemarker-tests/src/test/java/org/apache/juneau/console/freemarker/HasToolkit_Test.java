@@ -24,8 +24,6 @@ import org.junit.jupiter.api.*;
 
 /**
  * {@code jcHasToolkit(name)}: whether the current {@code <@page toolkit=…>} list contains {@code name}.
- *
- * @since 10.0.0
  */
 class HasToolkit_Test extends TestBase {
 

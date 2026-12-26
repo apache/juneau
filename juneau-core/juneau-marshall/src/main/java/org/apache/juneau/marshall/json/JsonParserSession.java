@@ -831,7 +831,7 @@ public class JsonParserSession extends ReaderParserSession implements TokenReada
 			true /* strict */,
 			isAutoCloseStreams(),
 			isUnbuffered(),
-			getStreamCharset());
+			getStreamCharset()).setMaxInput(getMaxInput());
 		return new JsonTokenReader(pipe, new JsonTokenReader.Settings(isTrimStrings()), this);
 	}
 

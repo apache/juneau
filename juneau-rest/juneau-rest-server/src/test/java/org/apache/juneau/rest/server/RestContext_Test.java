@@ -31,8 +31,6 @@ import org.junit.jupiter.params.provider.*;
  * {@link RestContext#resolveThrownHeader(BasicHttpException, boolean, boolean)},
  * {@link RestContext#isRpcDispatch(RestSession)}, and
  * {@link RestContext#suppressedErrorBodyMessage(BasicHttpException, boolean)}.
- *
- * @since 10.0.0
  */
 class RestContext_Test extends org.apache.juneau.TestBase {
 

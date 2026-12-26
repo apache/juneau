@@ -49,7 +49,5 @@
  * 	<li class='link'><a class="doclink" href="https://opentelemetry.io/docs/specs/semconv/http/http-spans/">OpenTelemetry HTTP semantic conventions</a>
  * 	<li class='link'><a class="doclink" href="https://www.w3.org/TR/trace-context/">W3C Trace Context</a>
  * </ul>
- *
- * @since 10.0.0
  */
 package org.apache.juneau.rest.server.tracing.otel;

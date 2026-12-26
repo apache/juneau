@@ -17,7 +17,6 @@
 package org.apache.juneau.rest.server.ops;
 
 import org.apache.juneau.*;
-import org.apache.juneau.commons.inject.*;
 import org.apache.juneau.rest.mock.classic.*;
 import org.apache.juneau.rest.server.*;
 import org.apache.juneau.rest.server.guard.*;
@@ -41,19 +40,14 @@ import org.junit.jupiter.api.parallel.*;
  * 403 ahead of the path match. Uses a fresh inner-class resource because {@link MockRestClient}
  * caches {@link RestContext} per resource class &mdash; SVL substitution is captured at
  * context-construction time.
- *
- * @since 10.0.0
  */
 @ResourceLock(Resources.SYSTEM_PROPERTIES)
 class AdminMixin_SvlPathOverride_Test extends TestBase {
 
-	@Rest(mixins=AdminMixin.class)
+	@Rest(management="DELEGATE", mixins=AdminMixin.class)
 	public static class A01_OverridePath extends RestServlet {
 		private static final long serialVersionUID = 1L;
 
-		@Bean public RestGuardList guards(BeanStore bs) {
-			return RestGuardList.create(bs).build();
-		}
 	}
 
 	@Test void a01_svlOverrideChangesPathPrefix() throws Exception {
@@ -80,10 +74,9 @@ class AdminMixin_SvlPathOverride_Test extends TestBase {
 		}
 	}
 
-	@Rest(mixins=AdminMixin.class)
+	@Rest(management="DELEGATE", mixins=AdminMixin.class)
 	public static class A02_BareToken extends RestServlet {
 		private static final long serialVersionUID = 1L;
-		@Bean public RestGuardList guards(BeanStore bs) { return RestGuardList.create(bs).build(); }
 	}
 
 	@Test void a02_overrideBareToken() throws Exception {
@@ -99,10 +92,9 @@ class AdminMixin_SvlPathOverride_Test extends TestBase {
 		}
 	}
 
-	@Rest(mixins=AdminMixin.class)
+	@Rest(management="DELEGATE", mixins=AdminMixin.class)
 	public static class A03_LeadingSlash extends RestServlet {
 		private static final long serialVersionUID = 1L;
-		@Bean public RestGuardList guards(BeanStore bs) { return RestGuardList.create(bs).build(); }
 	}
 
 	@Test void a03_overrideLeadingSlash() throws Exception {
@@ -118,10 +110,9 @@ class AdminMixin_SvlPathOverride_Test extends TestBase {
 		}
 	}
 
-	@Rest(mixins=AdminMixin.class)
+	@Rest(management="DELEGATE", mixins=AdminMixin.class)
 	public static class A04_TrailingSlash extends RestServlet {
 		private static final long serialVersionUID = 1L;
-		@Bean public RestGuardList guards(BeanStore bs) { return RestGuardList.create(bs).build(); }
 	}
 
 	@Test void a04_overrideTrailingSlash() throws Exception {
@@ -137,10 +128,9 @@ class AdminMixin_SvlPathOverride_Test extends TestBase {
 		}
 	}
 
-	@Rest(mixins=AdminMixin.class)
+	@Rest(management="DELEGATE", mixins=AdminMixin.class)
 	public static class A05_BothSlashes extends RestServlet {
 		private static final long serialVersionUID = 1L;
-		@Bean public RestGuardList guards(BeanStore bs) { return RestGuardList.create(bs).build(); }
 	}
 
 	@Test void a05_overrideBothSlashes() throws Exception {
@@ -156,10 +146,9 @@ class AdminMixin_SvlPathOverride_Test extends TestBase {
 		}
 	}
 
-	@Rest(mixins=AdminMixin.class)
+	@Rest(management="DELEGATE", mixins=AdminMixin.class)
 	public static class A06_WildcardSuffix extends RestServlet {
 		private static final long serialVersionUID = 1L;
-		@Bean public RestGuardList guards(BeanStore bs) { return RestGuardList.create(bs).build(); }
 	}
 
 	@Test void a06_overrideWildcardSuffix() throws Exception {
@@ -175,10 +164,9 @@ class AdminMixin_SvlPathOverride_Test extends TestBase {
 		}
 	}
 
-	@Rest(mixins=AdminMixin.class)
+	@Rest(management="DELEGATE", mixins=AdminMixin.class)
 	public static class A07_MultiSegment extends RestServlet {
 		private static final long serialVersionUID = 1L;
-		@Bean public RestGuardList guards(BeanStore bs) { return RestGuardList.create(bs).build(); }
 	}
 
 	@Test void a07_overrideMultiSegment() throws Exception {

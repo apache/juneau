@@ -46,8 +46,6 @@ import org.junit.jupiter.api.*;
  * call) whose {@code getRequestDispatcher(...)} returns a {@link RequestDispatcher} test double that
  * forwards successfully or throws each of the exception types {@code render(...)} specifically catches,
  * without needing a real JSP engine or servlet container.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // Closeable test fixtures held in static fields; lifecycle managed by the test/framework, not a real leak.

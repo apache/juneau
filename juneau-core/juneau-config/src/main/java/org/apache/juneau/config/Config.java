@@ -286,7 +286,6 @@ public class Config extends Context implements ConfigEventListener {
 		 * 	<br>May be empty.
 		 * 	<br>Can be <jk>null</jk> (treated as no active profiles).
 		 * @return This object.
-		 * @since 10.0.0
 		 */
 		public Builder profiles(String...value) {
 			profiles = value == null ? list() : list(value);

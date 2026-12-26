@@ -101,7 +101,7 @@ class VarTemplateCompiler_Test extends TestBase {
 	}
 
 	private static VarResolver vr() {
-		return VarResolver.create()
+		return VarResolver.create().allowFunctions("*")
 			.vars(EchoVar.class)
 			.defaultFunctions()
 			.functions(new UpperFn(), new IdFn())
@@ -110,7 +110,7 @@ class VarTemplateCompiler_Test extends TestBase {
 
 	/** Same fixtures as {@link #vr()} but strict: malformed or unknown expressions throw {@link ExprException}. */
 	private static VarResolver svr() {
-		return VarResolver.create()
+		return VarResolver.create().allowFunctions("*")
 			.vars(EchoVar.class)
 			.defaultFunctions()
 			.functions(new UpperFn(), new IdFn())
@@ -304,7 +304,7 @@ class VarTemplateCompiler_Test extends TestBase {
 	}
 
 	@Test void d05_dollarBraceShortcut() {
-		var vr = VarResolver.create().defaultVars().build();
+		var vr = VarResolver.create().allowFunctions("*").defaultVars().build();
 		// "${user.home}" — empty-prefix triggers PropertyVar dispatch (DOLLAR_BRACE_VAR fallback).
 		var tpl = vr.compile("${user.home}");
 		var resolved = tpl.resolve(vr.createSession());
@@ -323,7 +323,7 @@ class VarTemplateCompiler_Test extends TestBase {
 		//   "${missing.key{a:b}}" -> ':' nested inside braces (depth>0) -> not translated (lines 327, 329);
 		//   "${{a}:fallback}"     -> brace opens then closes before ':' (line 327 decrement) -> ':' fires at depth 0.
 		// In every case we assert the resolver does not crash and produces a value.
-		var vr = VarResolver.create().defaultVars().build();
+		var vr = VarResolver.create().allowFunctions("*").defaultVars().build();
 		var tpl = vr.compile(template);
 		assertNotNull(tpl.resolve(vr.createSession()));
 	}
@@ -333,7 +333,7 @@ class VarTemplateCompiler_Test extends TestBase {
 	// =========================================================================
 
 	@Test void f01_stableVarThatThrowsFallsBackToDispatch() {
-		var vr = VarResolver.create().vars(new ThrowingStableVar()).build();
+		var vr = VarResolver.create().allowFunctions("*").vars(new ThrowingStableVar()).build();
 		// Compile must NOT throw — the fold path catches the exception (line 406-407).
 		var tpl = vr.compile("${TH:x}");
 		// Resolve invokes the dispatch which DOES throw at runtime.
@@ -341,7 +341,7 @@ class VarTemplateCompiler_Test extends TestBase {
 	}
 
 	@Test void f02_stableVarReturningNullDoesNotFold() {
-		var vr = VarResolver.create().vars(new NullStableVar()).build();
+		var vr = VarResolver.create().allowFunctions("*").vars(new NullStableVar()).build();
 		// resolve(...) returns null -> tryFoldStableVar returns null (line 395-396).
 		// The dispatch segment is emitted instead. At runtime, the dispatch path
 		// handles null by treating it as empty string (observed legacy behavior).
@@ -350,7 +350,7 @@ class VarTemplateCompiler_Test extends TestBase {
 	}
 
 	@Test void f03_stableVarCannotResolveSkipsFolding() {
-		var vr = VarResolver.create().vars(new CannotResolveVar()).build();
+		var vr = VarResolver.create().allowFunctions("*").vars(new CannotResolveVar()).build();
 		// canResolve false -> tryFoldStableVar returns null (line 390-391).
 		var tpl = vr.compile("${CR:x}");
 		// The dispatch segment is emitted; resolve at runtime would also short-circuit
@@ -362,7 +362,7 @@ class VarTemplateCompiler_Test extends TestBase {
 
 	@Test void f04_stableRecursiveVarWithDollarInOutputDoesNotFold() {
 		// allowRecurse + resolved value contains '$' -> skip folding (line 403).
-		var vr = VarResolver.create().vars(new RecursiveStableVar(), new EchoVar()).build();
+		var vr = VarResolver.create().allowFunctions("*").vars(new RecursiveStableVar(), new EchoVar()).build();
 		var tpl = vr.compile("${RS:x}");
 		// Because folding was skipped, the dispatch happens at resolve time; the result
 		// is "${E:x}" which then gets recursively resolved (allowRecurse=true) to "[x]".
@@ -378,7 +378,7 @@ class VarTemplateCompiler_Test extends TestBase {
 
 	@Test void f06_stableVarWithInternalVarNotFolded() {
 		// hasInternalVar=true via inner '{' -> line 384 short-circuits ('hasInternalVar' branch).
-		var vr = VarResolver.create().vars(new RecursiveStableVar()).build();
+		var vr = VarResolver.create().allowFunctions("*").vars(new RecursiveStableVar()).build();
 		var tpl = vr.compile("${RS:a{b}c}");
 		assertNotNull(tpl.resolve(vr.createSession()));
 	}
@@ -421,7 +421,7 @@ class VarTemplateCompiler_Test extends TestBase {
 	}
 
 	@Test void g06_validFunctionNameWithUnderscoreAfterStart() {
-		var vr = VarResolver.create().functions(new IdFn()).build();
+		var vr = VarResolver.create().allowFunctions("*").functions(new IdFn()).build();
 		// Underscore inside the name is fine (line 441 condition allows '_').
 		// Also covers digits-after-letter.
 		// id1 is unknown: lenient keeps the literal text, strict fails at compile time naming the function.
@@ -588,7 +588,7 @@ class VarTemplateCompiler_Test extends TestBase {
 
 	@Test void k01_nestedDollarVar() {
 		// Need PropertyVar registration via defaultVars + custom IdFn.
-		var vr = VarResolver.create().defaultVars().functions(new IdFn()).build();
+		var vr = VarResolver.create().allowFunctions("*").defaultVars().functions(new IdFn()).build();
 		// PropertyVar with default — ${unset.key:fallback} -> "fallback".
 		assertEquals("fallback", vr.resolve("#{id(${unset.key.x.y.z:fallback})}"));
 	}
@@ -728,7 +728,7 @@ class VarTemplateCompiler_Test extends TestBase {
 	@Test void o01_stableVarFoldsAtCompileTime() {
 		// CountingStable returns its arg uppercased. Stable -> folded once.
 		var counter = new AtomicInteger();
-		var vr = VarResolver.create().vars(new CountingStable(counter)).build();
+		var vr = VarResolver.create().allowFunctions("*").vars(new CountingStable(counter)).build();
 		var tpl = vr.compile("hello ${CS:world}");
 		assertEquals(1, counter.get(), "Stable var folded once at compile time");
 		for (var i = 0; i < 5; i++)
@@ -764,7 +764,7 @@ class VarTemplateCompiler_Test extends TestBase {
 
 	@Test void p01_stableStreamedVarIsNotFolded() {
 		// Even though the var is stable, it's a StreamedVar so the fold path skips it.
-		var vr = VarResolver.create().vars(new StableStreamedVar()).build();
+		var vr = VarResolver.create().allowFunctions("*").vars(new StableStreamedVar()).build();
 		var tpl = vr.compile("${SS:x}");
 		// Resolution still works at runtime via streaming dispatch.
 		assertEquals("[x]", tpl.resolve(vr.createSession()));

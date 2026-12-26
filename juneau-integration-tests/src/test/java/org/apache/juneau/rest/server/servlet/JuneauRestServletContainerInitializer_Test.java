@@ -31,8 +31,6 @@ import jakarta.servlet.*;
  * Validates the non-Spring {@link JuneauRestServletContainerInitializer}: it auto-mounts concrete
  * {@code @Rest}-annotated servlets that self-declare top-level paths, but only when the webapp opts
  * in via the {@code juneau.rest.auto-register} context init parameter.
- *
- * @since 10.0.0
  */
 class JuneauRestServletContainerInitializer_Test extends TestBase {
 

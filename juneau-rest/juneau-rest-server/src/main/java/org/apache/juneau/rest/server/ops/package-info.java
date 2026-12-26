@@ -21,8 +21,8 @@
  *
  * <p>
  * Three sibling mixins compose into the host {@code @Rest}-annotated resource. Each mixin owns
- * its default mount paths, ships secure-by-default (disabled-by-default for echo, deny-all-guard for
- * admin), and is independently mountable; the three together drop in as a pack via
+ * its default mount paths, ships secure-by-default (disabled-by-default for echo, denied-by-default for
+ * admin until {@code @Rest(management)} is set), and is independently mountable; the three together drop in as a pack via
  * {@code @Rest(mixins={EchoMixin.class, AdminMixin.class, RouteIndexMixin.class})}.
  * </p>
  *
@@ -33,8 +33,8 @@
  * 	<li class='jc'>{@link org.apache.juneau.rest.server.ops.AdminMixin AdminMixin} —
  * 		{@code /admin/threads}, {@code /admin/heap}, {@code /admin/cache/flush} (POST), and
  * 		{@code /admin/ratelimit}; default-deny via
- * 		{@link org.apache.juneau.rest.server.guard.DenyAllGuard} until the importer registers an
- * 		{@code @Bean RestGuardList} factory.
+ * 		{@link org.apache.juneau.rest.server.guard.ManagementGuard} until the host sets
+ * 		{@link org.apache.juneau.rest.server.Rest#management() @Rest(management)}.
  * 	<li class='jc'>{@link org.apache.juneau.rest.server.ops.RouteIndexMixin RouteIndexMixin} —
  * 		{@code /options} (SVL-configurable mount) returning a JSON list of every
  * 		{@code @RestOp}-annotated method on the host (plus mixins), excluding
@@ -46,6 +46,8 @@
  * <p class='bjava'>
  * 	<ja>@Rest</ja>(
  * 		path=<js>"/api"</js>,
+ * 		management=<js>"ROLES"</js>,
+ * 		managementRoles=<js>"ops"</js>,
  * 		mixins={
  * 			EchoMixin.<jk>class</jk>,
  * 			AdminMixin.<jk>class</jk>,
@@ -54,13 +56,7 @@
  * 	)
  * 	<jk>public class</jk> ApiResource <jk>extends</jk> RestServlet {
  *
- * 		<jc>// Required: register an auth guard chain; replaces the deny-all default.</jc>
- * 		<ja>@Bean</ja>(name=<js>"guards"</js>)
- * 		<jk>public</jk> RestGuardList guards(BeanStore <jv>bs</jv>) {
- * 			<jk>return</jk> RestGuardList.<jsm>create</jsm>(<jv>bs</jv>)
- * 				.append(<jk>new</jk> MyAuthGuard())
- * 				.build();
- * 		}
+ * 		<jc>// Required: the management level above; AdminMixin is denied until one is chosen.</jc>
  *
  * 		<ja>@Bean</ja> AdminMixin admin() {
  * 			<jk>return</jk> AdminMixin.<jsm>create</jsm>()
@@ -80,7 +76,5 @@
  * <h2 class='section'>See Also:</h2><ul>
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerComposition">REST Server — Mixins and Multi-Mount Paths</a>
  * </ul>
- *
- * @since 10.0.0
  */
 package org.apache.juneau.rest.server.ops;

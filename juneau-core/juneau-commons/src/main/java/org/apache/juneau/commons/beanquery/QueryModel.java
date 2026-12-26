@@ -51,7 +51,6 @@ import org.apache.juneau.commons.bean.*;
  * </p>
  *
  * @param <T> The bean type.
- * @since 10.0.0
  */
 public final class QueryModel<T> {
 

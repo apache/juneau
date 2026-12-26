@@ -37,7 +37,7 @@ import org.junit.jupiter.api.*;
  */
 class OpenApiMixin_AsMixin_Test extends TestBase {
 
-	@Rest(mixins=OpenApiMixin.class)
+	@Rest(management="DELEGATE", mixins=OpenApiMixin.class)
 	public static class A extends BasicRestServlet {
 		private static final long serialVersionUID = 1L;
 		@RestGet(path="/items") public String items() { return "items"; }
@@ -89,5 +89,18 @@ class OpenApiMixin_AsMixin_Test extends TestBase {
 			.run()
 			.assertStatus(200)
 			.assertContent().asString().isContains("items");
+	}
+
+	@Rest(mixins=OpenApiMixin.class)
+	public static class DeniedHost extends BasicRestServlet {
+		private static final long serialVersionUID = 1L;
+		@RestGet(path="/items") public String items() { return "items"; }
+	}
+
+	@Test void d01_openapiDeniedUntilGuardsOptIn() throws Exception {
+		var d = MockRestClient.buildLax(DeniedHost.class);
+		d.get("/openapi.json").run().assertStatus(403);
+		d.get("/openapi.yaml").run().assertStatus(403);
+		d.get("/items").run().assertStatus(200); // The host's own endpoints are unaffected.
 	}
 }

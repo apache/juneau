@@ -33,8 +33,6 @@ import org.junit.jupiter.api.*;
 
 /**
  * End-to-end REST debug capture tests through {@code mock.classic.MockRestClient}.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // MockRestClient instances are short-lived test fixtures.

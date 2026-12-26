@@ -41,8 +41,6 @@ import org.junit.jupiter.api.*;
  * <p>
  * Real JSP rendering is exercised by {@code JspMixin_JettyMicroservice_Test} and
  * {@code JspMixin_Springboot_Test}, which boot real servlet containers with a JSP engine.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // Closeable test fixtures held in static fields; lifecycle managed by the test/framework, not a real leak.

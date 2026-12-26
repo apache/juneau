@@ -27,8 +27,6 @@ package org.apache.juneau.bct.junit;
  * 	<li class='ja'>{@link TestBean} - The annotation that carries this scope.
  * 	<li class='jc'>{@link JuneauBeanStoreExtension} - The JUnit 5 extension that honors this scope.
  * </ul>
- *
- * @since 10.0.0
  */
 public enum Scope {
 

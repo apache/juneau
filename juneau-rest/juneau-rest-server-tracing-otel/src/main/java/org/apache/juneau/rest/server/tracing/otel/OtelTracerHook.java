@@ -90,8 +90,6 @@ import io.opentelemetry.context.propagation.*;
  * 	<li class='link'><a class="doclink" href="https://opentelemetry.io/docs/specs/semconv/http/http-spans/">OpenTelemetry HTTP semantic conventions</a>
  * 	<li class='link'><a class="doclink" href="https://www.w3.org/TR/trace-context/">W3C Trace Context</a>
  * </ul>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192", // Duplicated literals (argument/property names) read more clearly inline than as constants

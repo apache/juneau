@@ -27,8 +27,6 @@ import org.junit.jupiter.api.*;
 
 /**
  * Tests for the {@link McpProtectedResourceMetadata} record.
- *
- * @since 10.0.0
  */
 class McpProtectedResourceMetadata_Test extends TestBase {
 

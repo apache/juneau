@@ -55,8 +55,9 @@ class ExtractContainmentTest(unittest.TestCase):
 
     def test_absolute_and_backslash_entries_are_rejected(self):
         for name in ("juneau_terminal_scripts/bin//etc/x", "juneau_terminal_scripts/bin/a\\..\\b"):
+            archive = self._zip(name)
             with self.subTest(name=name), self.assertRaises(bootstrap.BootstrapError):
-                bootstrap._extract_bin(self._zip(name), self.tmp / "d2")
+                bootstrap._extract_bin(archive, self.tmp / "d2")
 
     def test_a_normal_nested_entry_still_extracts(self):
         src = self._zip("juneau_terminal_scripts/bin/terminal_engine/mouse.py")

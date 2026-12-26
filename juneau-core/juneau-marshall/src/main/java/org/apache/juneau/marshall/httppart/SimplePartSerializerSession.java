@@ -16,6 +16,8 @@
  */
 package org.apache.juneau.marshall.httppart;
 
+import static org.apache.juneau.commons.utils.Shorts.*;
+
 import org.apache.juneau.commons.conversion.*;
 import org.apache.juneau.commons.httppart.*;
 
@@ -34,6 +36,10 @@ import org.apache.juneau.commons.httppart.*;
 public class SimplePartSerializerSession extends BaseHttpPartSerializerSession {
 	@Override /* Overridden from PartSerializer */
 	public String write(HttpPartType type, HttpPartSchema schema, Object value) {
-		return BasicConverter.INSTANCE.to(value, String.class);
+		var s = BasicConverter.INSTANCE.to(value, String.class);
+		// Header values must be a single line.
+		if (type == HttpPartType.HEADER && nn(s) && (s.indexOf('\r') != -1 || s.indexOf('\n') != -1))
+			throw iaex("Header value cannot contain line breaks.");
+		return s;
 	}
 }

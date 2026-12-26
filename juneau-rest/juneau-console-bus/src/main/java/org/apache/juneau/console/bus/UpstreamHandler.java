@@ -29,8 +29,6 @@ import org.apache.juneau.marshall.collections.*;
  *   };
  *   BusPolicy.<jsm>create</jsm>().upstream(<js>"ops.cancel-all"</js>, <jv>cancelAll</jv>);
  * </p>
- *
- * @since 10.0.0
  */
 @FunctionalInterface
 public interface UpstreamHandler {

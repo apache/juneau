@@ -56,6 +56,8 @@ import org.apache.juneau.commons.utils.*;
 })
 public class BeanRegistry implements BeanRegistryLookup {
 
+	private static final int MAX_ARRAY_DIMENSIONS = 255;
+
 	private final Map<String,ClassMeta<?>> map;
 	private final Map<Class<?>,String> reverseMap;
 	private final MarshallingContext bc;
@@ -91,15 +93,24 @@ public class BeanRegistry implements BeanRegistryLookup {
 		var cm = map.get(typeName);
 		if (nn(cm))
 			return cm;
-		if (typeName.charAt(typeName.length() - 1) == '^') {
-			cm = getClassMeta(typeName.substring(0, typeName.length() - 1));
-			if (nn(cm)) {
-				cm = bc.getClassMeta(Array.newInstance(cm.inner(), 1).getClass());
-				map.put(typeName, cm);
-			}
-			return cm;
+		var n = 0;
+		var end = typeName.length();
+		while (end > 0 && typeName.charAt(end - 1) == '^') {
+			end--;
+			n++;
 		}
-		return null;
+		// The JVM limits arrays to 255 dimensions.
+		if (n == 0 || n > MAX_ARRAY_DIMENSIONS)
+			return null;
+		var base = typeName.substring(0, end);
+		cm = map.get(base);
+		if (cm == null)
+			return null;
+		for (var i = 1; i <= n; i++) {
+			cm = bc.getClassMeta(Array.newInstance(cm.inner(), 0).getClass());
+			map.put(base + "^".repeat(i), cm);
+		}
+		return cm;
 	}
 
 	/**

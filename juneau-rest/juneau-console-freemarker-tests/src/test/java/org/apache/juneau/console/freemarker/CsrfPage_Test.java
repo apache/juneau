@@ -37,8 +37,6 @@ import org.junit.jupiter.api.*;
  * jakarta.servlet.FilterChain) doFilter} on the real filter itself, with a no-op chain, before it renders.  That
  * publishes the same request attributes a deployed filter would.  What this proves is the page's own response
  * headers; whether the filter blocks anything is proven elsewhere, over a mocked chain and a real socket.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // MockRestClient/RestResponse are closed in try-with-resources; fluent assertStatus returns this.

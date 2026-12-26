@@ -25,8 +25,6 @@ import static org.apache.juneau.commons.utils.Shorts.*;
  * <p>
  * These names are transport-neutral on purpose; a request-facing adapter maps them to its own vocabulary (for example
  * a DataTables adapter maps {@code total}&rarr;{@code recordsTotal} and {@code matched}&rarr;{@code recordsFiltered}).
- *
- * @since 10.0.0
  */
 public final class Counts {
 

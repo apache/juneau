@@ -28,7 +28,7 @@ import org.junit.jupiter.api.*;
 })
 class DateFunctions_Test extends TestBase {
 
-	private final VarResolver vr = VarResolver.create().functions(DateFunctions.ALL).build();
+	private final VarResolver vr = VarResolver.create().allowFunctions("*").functions(DateFunctions.ALL).build();
 
 	@Test void a01_now_isANumber() {
 		var s = vr.resolve("#{now()}");

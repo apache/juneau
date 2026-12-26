@@ -35,8 +35,6 @@ import org.junit.jupiter.api.*;
  * detection against the page's own assets, and the vendor/runtime split.  The per-pack
  * {@link ToolkitPackRegistry.AssetUrlResolver} seam (the same seam
  * {@code ConsoleFreemarkerMixin.Builder.registerToolkitPack} feeds) is honored.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // MockRestClient/RestResponse are closed in try-with-resources; fluent run() returns this.
@@ -84,24 +82,39 @@ class ToolkitPackRegistry_Test extends TestBase {
 
 	@Test void a01_views_runtimeOrder_helpersLast_noGlue() throws Exception {
 		var r = new ToolkitPackRegistry().resolve(List.of(ToolkitPackRegistry.PACK_VIEWS), dummyRequest(), List.of(), "");
-		assertList(files(r.runtimeCss()), "juneau-views.css", "juneau-config.css");
-		// JS load order is a contract: bus FIRST (dependency-free; views, regions and the console shell all read
-		// JuneauViews.bus), then the client object model (right after the bus, ahead of every consumer), renders, icons, search, pagestate, urlstate (Copy link), ribbon, views, config,
+		assertList(files(r.runtimeCss()), "juneau-svg.css", "juneau-views.css", "juneau-config.css");
+		// JS load order is a contract: the dependency-free svg kit (the views pack depends on the svg pack), then the bus
+		// (views, regions and the console shell all read JuneauViews.bus), then the client object model (right after the bus, ahead of every consumer), renders, icons, search, pagestate, urlstate (Copy link), ribbon, grid, colayout, views, config,
 		// regions, terminal-view, helpers LAST.  The DataTables glue is its own pack now.
 		assertList(files(r.runtimeJs()),
-			"juneau-bus.js", "juneau-model.js", "juneau-renders.js", "juneau-icons.js", "juneau-search.js", "juneau-pagestate.js", "juneau-urlstate.js",
-			"juneau-ribbon.js", "juneau-views.js", "juneau-config.js", "juneau-regions.js",
+			"juneau-svg.js", "juneau-bus.js", "juneau-model.js", "juneau-renders.js", "juneau-icons.js", "juneau-search.js", "juneau-pagestate.js", "juneau-urlstate.js",
+			"juneau-ribbon.js", "juneau-grid.js", "juneau-colayout.js", "juneau-views.js", "juneau-config.js", "juneau-regions.js",
 			"juneau-terminal-view.js", "juneau-helpers.js");
-		// The bus is the very first runtime JS entry.
-		assertTrue(r.runtimeJs().get(0).contains("juneau-bus.js"), () -> r.runtimeJs().toString());
+		// The svg kit is the very first runtime JS entry, immediately followed by the bus.
+		assertTrue(r.runtimeJs().get(0).contains("juneau-svg.js"), () -> r.runtimeJs().toString());
+		assertTrue(r.runtimeJs().get(1).contains("juneau-bus.js"), () -> r.runtimeJs().toString());
 		assertEmpty(r.vendorCss());
+		assertEmpty(r.vendorJs());
+	}
+
+	@Test void a01b_svg_isBuiltIn_viewsDependsOnIt() throws Exception {
+		var reg = new ToolkitPackRegistry();
+		assertTrue(reg.contains(ToolkitPackRegistry.PACK_SVG));
+		assertTrue(reg.reaches(ToolkitPackRegistry.PACK_VIEWS, ToolkitPackRegistry.PACK_SVG));
+		assertFalse(reg.reaches(ToolkitPackRegistry.PACK_SVG, ToolkitPackRegistry.PACK_VIEWS));
+		var r = reg.resolve(List.of(ToolkitPackRegistry.PACK_SVG), dummyRequest(), List.of(), "");
+		assertList(files(r.runtimeJs()), "juneau-svg.js");
+		assertList(files(r.runtimeCss()), "juneau-svg.css");
 		assertEmpty(r.vendorJs());
 	}
 
 	@Test void a02_calendar_isBuiltIn_resolvesThroughWidgetsMixin() throws Exception {
 		var r = new ToolkitPackRegistry().resolve(List.of(ToolkitPackRegistry.PACK_CALENDAR), dummyRequest(), List.of(), "");
-		assertList(files(r.runtimeCss()), "juneau-calendar.css");
-		assertList(files(r.runtimeJs()), "juneau-calendar.js");
+		var css = files(r.runtimeCss());
+		var js = files(r.runtimeJs());
+		assertEquals("juneau-calendar.css", css.get(css.size() - 1));
+		assertEquals("juneau-calendar.js", js.get(js.size() - 1));
+		assertTrue(js.indexOf("juneau-views.js") >= 0 && js.indexOf("juneau-views.js") < js.indexOf("juneau-calendar.js"), () -> "views loads first: " + js);
 	}
 
 	@Test void a03_viewsThenCalendar_authorOrder() throws Exception {
@@ -163,7 +176,8 @@ class ToolkitPackRegistry_Test extends TestBase {
 		assertList(files(r.vendorJs()), "echarts.min.js");
 		assertContains("/webjars/echarts/6.1.0/dist/echarts.min.js", r.vendorJs().get(0));
 		var rt = files(r.runtimeJs());
-		assertEquals("juneau-bus.js", rt.get(0));
+		assertEquals("juneau-svg.js", rt.get(0));
+		assertEquals("juneau-bus.js", rt.get(1));
 		assertEquals(List.of("juneau-helpers.js", "juneau-data.js", "juneau-charts.js"), rt.subList(rt.size() - 3, rt.size()));
 	}
 
@@ -255,6 +269,24 @@ class ToolkitPackRegistry_Test extends TestBase {
 		assertTrue(js.indexOf("juneau-bus.js") >= 0, () -> "views pack present: " + js);
 		assertEmpty(r.vendorJs());
 		assertContains("/juneau-console/juneau-dashboard.js?v=", r.runtimeJs().get(js.size() - 1));
+	}
+
+	@Test void a21b_dashboardLayoutPack_dependsOnDashboard() throws Exception {
+		var r = new ToolkitPackRegistry().resolve(List.of(ToolkitPackRegistry.PACK_DASHBOARD_LAYOUT), dummyRequest(), List.of(), "");
+		var js = files(r.runtimeJs());
+		assertEquals("juneau-dashboard-layout.js", js.get(js.size() - 1));
+		assertTrue(js.indexOf("juneau-dashboard.js") >= 0, () -> "dashboard pack present: " + js);
+		assertTrue(js.indexOf("juneau-dashboard-layout.js") > js.indexOf("juneau-dashboard.js"), () -> "dashboard before layout: " + js);
+		assertContains("/juneau-console/juneau-dashboard-layout.js?v=", r.runtimeJs().get(js.size() - 1));
+	}
+
+	@Test void a21c_connectionPack_dependsOnViews() throws Exception {
+		var r = new ToolkitPackRegistry().resolve(List.of(ToolkitPackRegistry.PACK_CONNECTION), dummyRequest(), List.of(), "");
+		var js = files(r.runtimeJs());
+		assertEquals("juneau-connection.js", js.get(js.size() - 1));
+		assertTrue(js.indexOf("juneau-bus.js") >= 0, () -> "views pack present: " + js);
+		assertEmpty(r.vendorJs());
+		assertContains("/juneau-console/juneau-connection.js?v=", r.runtimeJs().get(js.size() - 1));
 	}
 
 	@Test void a22_switcherPack_runtimeJsOnly_dependsOnViews() throws Exception {

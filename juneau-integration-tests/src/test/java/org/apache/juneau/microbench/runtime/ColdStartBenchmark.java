@@ -34,8 +34,6 @@ import org.openjdk.jmh.annotations.*;
  * <pre class='bconsole'>
  * 	$ python3 scripts/microbench.py runtime --include ColdStartBenchmark
  * </pre>
- *
- * @since 10.0.0
  */
 @State(Scope.Benchmark)
 @BenchmarkMode(Mode.SingleShotTime)

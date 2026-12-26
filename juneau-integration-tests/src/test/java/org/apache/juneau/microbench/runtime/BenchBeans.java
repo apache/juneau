@@ -32,8 +32,6 @@ import java.util.*;
  * <p>
  * {@link Order} and {@link Customer} use getters and setters, while {@link LineItem} and {@link Address} use
  * public fields, so both bean-property access paths are on the measured path.
- *
- * @since 10.0.0
  */
 public final class BenchBeans {
 

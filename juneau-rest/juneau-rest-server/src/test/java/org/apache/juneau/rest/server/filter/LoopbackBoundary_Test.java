@@ -36,8 +36,6 @@ import jakarta.servlet.http.*;
  * check has been accidentally removed, so every rule below is asserted from both directions: the legitimate
  * request must succeed, <i>and</i> a request violating exactly that one rule must be refused with the specific
  * reason and status that rule is supposed to produce.
- *
- * @since 10.0.0
  */
 class LoopbackBoundary_Test extends TestBase {
 

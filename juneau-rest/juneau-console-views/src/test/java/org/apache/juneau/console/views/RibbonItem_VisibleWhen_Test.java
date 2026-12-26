@@ -25,8 +25,6 @@ import org.junit.jupiter.api.*;
 
 /**
  * {@code RibbonItem.visibleWhen} serialization tests.
- *
- * @since 10.0.0
  */
 class RibbonItem_VisibleWhen_Test {
 

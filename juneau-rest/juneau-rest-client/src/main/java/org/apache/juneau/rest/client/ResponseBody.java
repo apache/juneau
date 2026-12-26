@@ -47,6 +47,15 @@ import org.apache.juneau.marshall.stream.*;
 })
 public final class ResponseBody {
 
+	/**
+	 * The default cap, in bytes, on a body read fully into memory by {@link #asString()}, {@link #asString(Charset)}
+	 * and {@link #asBytes()}.
+	 *
+	 * <p>
+	 * Use {@link #asBytes(int)} for a different limit, or {@link #asStream()} to read without buffering.
+	 */
+	public static final long DEFAULT_MAX_BYTES = 256L * 1024 * 1024;
+
 	private final RestResponse response;
 
 	ResponseBody(RestResponse response) {
@@ -57,7 +66,7 @@ public final class ResponseBody {
 	 * Returns the response body as a UTF-8 string.
 	 *
 	 * @return The body string, or <jk>null</jk> if the response has no body.
-	 * @throws IOException If an I/O error occurs reading the body.
+	 * @throws IOException If an I/O error occurs reading the body, or the body is longer than {@link #DEFAULT_MAX_BYTES}.
 	 */
 	public String asString() throws IOException {
 		return response.getBodyAsString();
@@ -74,7 +83,7 @@ public final class ResponseBody {
 		var stream = response.getBodyStream();
 		if (stream == null)
 			return null;
-		return new String(stream.readAllBytes(), charset);
+		return new String(RestResponse.readBounded(stream, DEFAULT_MAX_BYTES), charset);
 	}
 
 	/**
@@ -90,7 +99,29 @@ public final class ResponseBody {
 		var stream = response.getBodyStream();
 		if (stream == null)
 			return null;
-		return stream.readAllBytes();
+		return RestResponse.readBounded(stream, DEFAULT_MAX_BYTES);
+	}
+
+	/**
+	 * Returns the response body as a byte array, refusing bodies longer than the given limit.
+	 *
+	 * @param maxBytes The maximum number of bytes to accept.  Must be positive.
+	 * @return The body bytes, or <jk>null</jk> if the response has no body.
+	 * @throws IOException If an I/O error occurs reading the body, or the body is longer than <c>maxBytes</c>.
+	 */
+	@SuppressWarnings({
+		"java:S1168" // 'null' is the documented 'no response body' sentinel, as in asBytes().
+	})
+	public byte[] asBytes(int maxBytes) throws IOException {
+		if (maxBytes <= 0)
+			throw iaex("maxBytes must be positive.");
+		var stream = response.getBodyStream();
+		if (stream == null)
+			return null;
+		var b = stream.readNBytes(maxBytes + 1);
+		if (b.length > maxBytes)
+			throw ioex("Response body exceeds the maximum allowed length of %s bytes.", maxBytes);
+		return b;
 	}
 
 	/**

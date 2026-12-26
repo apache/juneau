@@ -27,7 +27,6 @@ import java.util.concurrent.atomic.*;
 
 import org.apache.jena.rdf.model.*;
 import org.apache.jena.riot.*;
-import org.apache.jena.util.iterator.*;
 import org.apache.juneau.commons.bean.*;
 import org.apache.juneau.commons.reflect.*;
 import org.apache.juneau.marshall.*;

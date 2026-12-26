@@ -67,7 +67,7 @@ class RibbonPreset_BrowserTest extends TestBase {
 		+ "const r = id => { const b = document.querySelector('#%s-body [data-juneau-ribbon-id=' + id + ']'); const g = b && b.closest('.juneau-view-ribbon-group'); if (!g) return null;"
 		+ " const k = [...g.querySelectorAll('.juneau-view-ribbon-btn')]; const f = getComputedStyle(k[0]), l = getComputedStyle(k[k.length - 1]);"
 		+ " return [f.borderTopLeftRadius, f.borderBottomLeftRadius, l.borderTopRightRadius, l.borderBottomRightRadius, k.length > 1 ? getComputedStyle(k[1]).borderTopLeftRadius : '0px'].join(','); };"
-		+ "return { exportGroup: r('copy'), viewingGroup: r('columns') }; })()";
+		+ "return { exportGroup: r('export-copy'), viewingGroup: r('columns') }; })()";
 
 	/** Opens the ribbon's columns button, removes a column in the dialog, applies, and reloads. */
 	private static Map<String,Object> columnsCase(String name, String path, String body, String col, String label) {
@@ -109,7 +109,7 @@ class RibbonPreset_BrowserTest extends TestBase {
 				"geom", String.format(GEOM, body),
 				"collapseAnywhere", "document.querySelectorAll('[data-juneau-ribbon-id=collapse]').length",
 				"stale", "(() => { const e = document.querySelector('#" + body + "-body .juneau-view-staleness'); return e ? [e.getAttribute('role'), e.getAttribute('aria-label'), e.getAttribute('data-jc-tip')].join('|') : null; })()",
-				"filterIcons", "[...document.querySelectorAll('#" + body + "-body .juneau-view-ribbon-btn[data-juneau-ribbon-id]')].filter(b => b.querySelector('use') && !['copy','csv','excel','pdf','link','columns','reset','refresh','search','add-pet'].includes(b.getAttribute('data-juneau-ribbon-id'))).map(b => b.getAttribute('data-juneau-ribbon-id') + '=' + b.querySelector('use').getAttribute('href'))"));
+				"filterIcons", "[...document.querySelectorAll('#" + body + "-body .juneau-view-ribbon-btn[data-juneau-ribbon-id]')].filter(b => b.querySelector('use') && !['export-copy','csv','excel','pdf','link','columns','reset','refresh','search','add-pet'].includes(b.getAttribute('data-juneau-ribbon-id'))).map(b => b.getAttribute('data-juneau-ribbon-id') + '=' + b.querySelector('use').getAttribute('href'))"));
 	}
 
 	private static String q(String name, String key) {
@@ -119,7 +119,7 @@ class RibbonPreset_BrowserTest extends TestBase {
 	@Test void a01_petsSlotOrderCarriesCollapseBecauseRowsExpand() {
 		for (var n : new String[] {"pets", "petsBuilder"}) {
 			var ids = q(n, "ids");
-			var order = List.of("search", "add-pet", "status", "species", "copy", "csv", "excel", "pdf", "link", "collapse", "columns", "reset", "refresh");
+			var order = List.of("search", "add-pet", "status", "species", "export-copy", "csv", "excel", "pdf", "link", "collapse", "columns", "reset", "refresh");
 			var last = -1;
 			for (var id : order) {
 				var i = Arrays.asList(ids.split(",")).indexOf(id);

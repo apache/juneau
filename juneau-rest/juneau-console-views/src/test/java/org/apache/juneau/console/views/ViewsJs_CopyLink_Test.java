@@ -155,6 +155,10 @@ class ViewsJs_CopyLink_Test extends TestBase {
 		assertBean(report(), "clickCalledExportedFnWithTableAndCtx", "true");
 	}
 
+	@Test void a09_aLinkPastTheCap_isRefusedWithoutCopying() {
+		assertBean(report(), "tooLongReason,tooLongNotOk,tooLongNotCopied,withinCapCopied", "too-long,true,true,true");
+	}
+
 	@Test void a08_noUrlStateModule_rendersNoButton() {
 		assertBean(report(), "noUrlStateNoButton", "true");
 	}

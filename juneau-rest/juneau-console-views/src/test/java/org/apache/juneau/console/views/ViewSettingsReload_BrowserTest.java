@@ -59,8 +59,6 @@ import com.sun.net.httpserver.*;
  * 	<li class='jc'>{@link ViewsServerNested_BrowserTest} &mdash; the sibling real-server canary this one borrows its
  * 		HTTP fixture from.
  * </ul>
- *
- * @since 10.0.0
  */
 @EnabledIfSystemProperty(named=ViewSettingsReload_BrowserTest.GATE, matches="true",
 	disabledReason="JS-execution harness is opt-in; run with `mvn -Pjs-tests -f juneau-rest/juneau-console-views/pom.xml test`")

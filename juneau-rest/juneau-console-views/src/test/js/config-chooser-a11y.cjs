@@ -67,7 +67,7 @@ NS.config.closeChooserDialog(second.ctx);
 out.firstIdsUnique = new Set(firstIds).size === firstIds.length;
 out.secondIdsUnique = new Set(secondIds).size === secondIds.length;
 out.idsNonEmpty = firstIds.concat(secondIds).every(function (id) { return typeof id === 'string' && id.length > 0; });
-out.noOverlapAcrossDialogs = firstIds.every(function (id) { return secondIds.indexOf(id) < 0; });
+out.noOverlapAcrossDialogs = firstIds.every(function (id) { return !secondIds.includes(id); });
 
 // ARIA wiring on a fresh dialog: role=tablist, one role=tab per CONFIG_TABS entry (in order), each
 // aria-controls a role=tabpanel with a matching aria-labelledby, and the View tab (the initial selection) is the
@@ -158,7 +158,7 @@ NS.config.selectConfigTab(sortDialog.ctx, 'sort');
 // matching - so rows are found by class and narrowed by data-col in JS, then queried for their own controls.)
 const sortRowEls = function (unsorted) {
 	return env.document.querySelectorAll('.juneau-config-sort-row').filter(function (row) {
-		return ((' ' + row.className + ' ').indexOf(' juneau-config-sort-row-unsorted ') >= 0) === unsorted;
+		return ((' ' + row.className + ' ').includes(' juneau-config-sort-row-unsorted ')) === unsorted;
 	});
 };
 const sortRows = function () { return sortRowEls(false).map(function (row) { return row.dataset.col; }); };
@@ -210,7 +210,7 @@ function openDragDialog() {
 const leftDlg = openDragDialog();
 out.findPlaceholder = env.document.querySelector('.juneau-config-find').placeholder;
 const availTitle = env.document.querySelector('.juneau-config-pane-title');
-out.paneTitleHidden = availTitle.className.indexOf('juneau-config-sr-only') >= 0;
+out.paneTitleHidden = availTitle.className.includes('juneau-config-sr-only');
 out.listboxStillLabelled = env.document.querySelector('.juneau-config-avail-list').getAttribute('aria-labelledby') === availTitle.id;
 const availRows = env.document.querySelectorAll('.juneau-config-avail');
 out.availKeys = availRows.map(function (r) { return r.dataset.col; });
@@ -288,39 +288,39 @@ out.detailSelected = strip.textContent;
 dAvail('danger').dispatch('click');
 out.detailAvail = strip.textContent;
 out.detailAvailKey = detCtx._configDetailKey;
-out.detailHostileIsText = strip.querySelectorAll('img').length === 0;
+out.detailSpecialIsText = strip.querySelectorAll('img').length === 0;
 dSel('id').dispatch('click');
 out.detailPinned = strip.textContent;
 NS.config.closeChooserDialog(detCtx);
 out.detailKeyCleared = detCtx._configDetailKey == null;
 out.detailTextHelperNoCol = NS.config.columnDetailText(null);
-out.detailSearchableFlag = NS.config.columnDetailText({ data: 'q', searchable: true }).indexOf('not searchable') < 0;
+out.detailSearchableFlag = !NS.config.columnDetailText({ data: 'q', searchable: true }).includes('not searchable');
 const rep = env.document.createElement('table');
 const repCtx = { viewDef: { columns: [{ data: 'a', title: 'A' }, { data: 'b', title: 'B', defaultVisible: false, description: 'old' }], defaultOrder: [{ data: 'a', dir: 'asc' }] } };
 NS.config.openChooser(rep, repCtx);
 dAvail('b').dispatch('click');
 repCtx.viewDef.columns[1].description = 'fresh';
 dAvail('b').dispatch('dblclick');
-out.detailRepaintedAfterAdd = env.document.querySelector('.juneau-config-detail').textContent.indexOf('fresh') >= 0;
+out.detailRepaintedAfterAdd = env.document.querySelector('.juneau-config-detail').textContent.includes('fresh');
 NS.config.closeChooserDialog(repCtx);
 
 // Reset button.
 const resetDlg = openDragDialog();
 const resetEl = env.document.querySelector('.juneau-config-reset');
-out.resetNotLink = resetEl.className.indexOf('jc-btn-link') < 0 && resetEl.className.indexOf('jc-btn') >= 0;
+out.resetNotLink = !resetEl.className.includes('jc-btn-link') && resetEl.className.includes('jc-btn');
 resetDlg.ctx._configDraft.visible = ['name'];
 resetEl.dispatch('click');
 out.resetDraftsDefaults = resetDlg.ctx._configDraft.visible.join('/');
 NS.config.closeChooserDialog(resetDlg.ctx);
 
 (async function () {
-	// Compact saved-views row.
+	// Compact saved-filters row.
 	NS.persistence = { list: function () { return Promise.resolve({ views: [] }); } };
 	const compactDlg = openDragDialog();
 	await Promise.resolve(); await Promise.resolve();
-	const bar = env.document.querySelector('.juneau-config-saved-bar');
+	const bar = env.document.querySelector('.juneau-config-filters-bar');
 	const kids = Array.prototype.slice.call(bar.childNodes);
-	const idx = function (cls) { return kids.findIndex(function (k) { return k.className.indexOf(cls) >= 0; }); };
+	const idx = function (cls) { return kids.findIndex(function (k) { return k.className.includes(cls); }); };
 	out.rowHoldsSaveAndSaveAs = bar.querySelectorAll('.juneau-config-save').length === 1
 		&& bar.querySelectorAll('.juneau-config-saveas').length === 1;
 	out.noMenuOrMoreButton = env.document.querySelector('.juneau-config-saved-more') == null

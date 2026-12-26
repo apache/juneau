@@ -37,7 +37,6 @@ import org.apache.juneau.marshall.collections.*;
  *
  * @see JsonSchemaValidator
  * @see PropertyValidatorFactory
- * @since 10.0.0
  */
 public final class JsonSchemaPropertyValidatorFactory implements PropertyValidatorFactory {
 

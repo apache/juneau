@@ -29,8 +29,6 @@ import jakarta.servlet.http.*;
 /**
  * Tests for {@link CachingHttpServletRequest} &mdash; capture-cap enforcement (independent of downstream
  * consumption) and the teeing {@link CachingHttpServletRequest#getReader()} path.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // Mockito mocks / in-memory streams; nothing to close.

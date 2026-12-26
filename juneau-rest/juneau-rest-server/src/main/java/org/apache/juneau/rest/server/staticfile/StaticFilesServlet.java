@@ -56,7 +56,6 @@ import org.apache.juneau.rest.server.servlet.*;
  * </ul>
  *
  * @serial exclude
- * @since 10.0.0
  */
 // @formatter:off
 @Rest(paths="/static/*")

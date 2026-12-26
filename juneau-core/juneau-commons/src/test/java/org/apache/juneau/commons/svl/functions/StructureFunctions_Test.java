@@ -48,7 +48,7 @@ class StructureFunctions_Test extends TestBase {
 	}
 
 	private static VarResolver vr() {
-		return VarResolver.create().defaultFunctions().functions(new Items(), new Rows()).strict(true).build();
+		return VarResolver.create().allowFunctions("*").defaultFunctions().functions(new Items(), new Rows()).strict(true).build();
 	}
 
 	private static Object val(String expr) {
@@ -124,7 +124,7 @@ class StructureFunctions_Test extends TestBase {
 	}
 
 	@Test void c03_tableRowWidthMismatch() {
-		var vr = VarResolver.create().defaultFunctions().strict(true)
+		var vr = VarResolver.create().allowFunctions("*").defaultFunctions().strict(true)
 			.functions(new Bad("hdr", List.of("a", "b")), new Bad("badrows", List.of(List.of("1", "2"), List.of("3"))),
 				new Bad("nullhdr", Arrays.asList("a", null)), new Bad("okrows", List.of(List.of("1", "2")))).build();
 		var ex = assertThrows(ExprException.class, () -> vr.resolve("#{table(hdr(), badrows())}"));
@@ -146,8 +146,8 @@ class StructureFunctions_Test extends TestBase {
 		assertThrows(ExprException.class, () -> vr.resolve("#{table(items().![name], 'b')}"));
 	}
 
-	@Test void d01_allowFunctionsDeniesStructure() {
-		var vr = VarResolver.create().defaultFunctions().functions(new Items()).strict(true).allowFunctions("upper").build();
+	@Test void d01_allowOnlyFunctionsDeniesStructure() {
+		var vr = VarResolver.create().allowFunctions("*").defaultFunctions().functions(new Items()).strict(true).allowOnlyFunctions("upper").build();
 		assertEquals("A", vr.resolve("#{upper('a')}"));
 		var ex = assertThrows(ExprException.class, () -> vr.resolve("#{ul('a')}"));
 		assertTrue(ex.getMessage().contains("not permitted"), ex.getMessage());

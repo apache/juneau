@@ -39,8 +39,6 @@ import jakarta.servlet.http.*;
  * Tests for {@link RestServlet} — covers lifecycle (init / destroy / destroy-after-failed-init),
  * dispatch and uninitialized-service paths, accessors (context / builder / path / paths), logging
  * overrides, and the static {@link RestServlet#builder(Class)} factory.
- *
- * @since 10.0.0
  */
 class RestServlet_Test extends TestBase {
 

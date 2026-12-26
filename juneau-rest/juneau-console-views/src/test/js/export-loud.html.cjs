@@ -44,10 +44,10 @@ const PROBE = async function () {
 	const calls = [];
 	const ctx = { dataTable: { button: function (sel) {
 		const m = /^(.+):name$/.exec(String(sel));
-		const hit = m && names.indexOf(m[1]) >= 0 ? m[1] : 'unmatched:' + sel;
+		const hit = m && names.includes(m[1]) ? m[1] : 'unmatched:' + sel;
 		return { trigger: function () { calls.push(hit); } };
 	} }, redraw: function () {} };
-	const bar = NS.ribbon.build({ ribbon: [{ type: 'export', buttons: ['copy', 'excel'] }] }, ctx);
+	const bar = NS.ribbon.build({ ribbon: [{ type: 'export', buttons: ['export-copy', 'excel'] }] }, ctx);
 	document.body.appendChild(bar);
 	const buttons = Array.from(bar.querySelectorAll('button')).map(function (b) {
 		const r = b.getBoundingClientRect();

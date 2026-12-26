@@ -33,7 +33,7 @@ UPSTREAM = Check("upstream", lambda: True)
 UNREVIEWED = Check("unreviewed", lambda: Verdict("fail", "2 unreviewed paths", ("a.txt", "b.txt")))
 
 
-class ConsoleCase(unittest.TestCase):
+class ConsoleCase:
     """juneau_terminal loaded with a plain-screen console subscribed, and every bus event recorded in self.seen."""
 
     def setUp(self):
@@ -69,7 +69,7 @@ class VerdictTest(unittest.TestCase):
         self.assertIn("not a Verdict", checks.evaluate(Check("a", lambda: "yes")).reason)
 
 
-class ChecksTest(ConsoleCase):
+class ChecksTest(ConsoleCase, unittest.TestCase):
     def test_one_cell_per_check(self):
         run.checks("pre", "Prechecks", [IDENTITY, UPSTREAM, UNREVIEWED])
         self.assertEqual(self.of("units"), [{"step": "pre", "total": 3, "kind": "checks"}])
@@ -199,7 +199,7 @@ class PlainRunTest(unittest.TestCase):
                                          "  identity: set it:\n    git config user.email a@b\n")
 
 
-class SessionChecksTest(SessionCase):
+class SessionChecksTest(SessionCase, unittest.TestCase):
     def test_session_checks_ends_session_silently(self):
         ran = []
 
@@ -218,7 +218,7 @@ class SessionChecksTest(SessionCase):
         self.assertEqual((s.code, body.result.ok), (0, True))
 
 
-class RegistryChecksTest(ConsoleCase):
+class RegistryChecksTest(ConsoleCase, unittest.TestCase):
     def test_registry_checks_step(self):
         reg = steps.Registry()
         reg.checks("prechecks", "Prechecks", lambda ctx: [UPSTREAM, ctx])

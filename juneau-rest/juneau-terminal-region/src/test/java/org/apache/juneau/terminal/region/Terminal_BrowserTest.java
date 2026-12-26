@@ -40,8 +40,6 @@ import org.junit.jupiter.api.condition.*;
  * <p>
  * Disabled unless the {@value #GATE} system property is set, which only the module's opt-in {@code js-tests} Maven
  * profile does.
- *
- * @since 10.0.0
  */
 @EnabledIfSystemProperty(named=Terminal_BrowserTest.GATE, matches="true",
 	disabledReason="JS-execution harness is opt-in; run with -Pjs-tests")

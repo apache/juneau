@@ -37,8 +37,6 @@ import com.sun.net.httpserver.*;
  * Tests for {@link McpTokenProvider}: static / client-credentials / refresh-token modes, RFC 8707 resource-indicator
  * emission, caching + expiry re-acquisition, rotated-refresh-token capture (SEP-2207), builder validation, and
  * secret redaction.
- *
- * @since 10.0.0
  */
 class McpTokenProvider_Test extends TestBase {
 

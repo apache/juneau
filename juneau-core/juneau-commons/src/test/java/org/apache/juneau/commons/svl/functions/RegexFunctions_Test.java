@@ -25,7 +25,7 @@ import org.junit.jupiter.api.*;
 /** Tests for {@link RegexFunctions}. */
 class RegexFunctions_Test extends TestBase {
 
-	private final VarResolver vr = VarResolver.create().functions(RegexFunctions.ALL).build();
+	private final VarResolver vr = VarResolver.create().allowFunctions("*").functions(RegexFunctions.ALL).build();
 
 	@Test void a01_match_true() { assertEquals("true", vr.resolve("#{match('hello123', '\\d+')}")); }
 	@Test void a02_match_false() { assertEquals("false", vr.resolve("#{match('hello', '\\d+')}")); }

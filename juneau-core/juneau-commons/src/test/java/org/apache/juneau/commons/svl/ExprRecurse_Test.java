@@ -30,7 +30,7 @@ import org.junit.jupiter.api.*;
 class ExprRecurse_Test extends TestBase {
 
 	static VarResolver resolver(boolean strict) {
-		return VarResolver.create().defaultFunctions().vars(SystemPropertiesVar.class).strict(strict)
+		return VarResolver.create().allowFunctions("*").defaultFunctions().vars(SystemPropertiesVar.class).strict(strict)
 			.functions(ValueFormatter_Test.fn("txt", () -> "${S:x}"))
 			.functions(ValueFormatter_Test.fn("st", () -> Structure.ul(List.of("${S:x}"))))
 			.functions(ValueFormatter_Test.fn("lst", () -> List.of("${S:x}", "#{1+1}")))

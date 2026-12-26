@@ -16,6 +16,8 @@
  */
 package org.apache.juneau.commons.collections;
 
+import static org.apache.juneau.commons.utils.Shorts.*;
+
 /** Package-private helpers for resolving cache builder defaults. */
 final class CacheDefaults {
 
@@ -49,7 +51,8 @@ final class CacheDefaults {
 	static CacheEviction resolveEviction(CacheEviction caller, CacheEviction env, CacheMode mode, boolean modeSetByCaller, int maxSize, boolean maxSizeSetByCaller) {
 		if (mode == CacheMode.NONE)
 			return CacheEviction.CLEAR_ALL;
-		var eff = caller != null ? caller : (env != null ? env : CacheEviction.CLEAR_ALL);
+		var fallback = or(env, CacheEviction.CLEAR_ALL);
+		var eff = or(caller, fallback);
 		if (eff == CacheEviction.CLEAR_ALL)
 			return eff;
 		if (mode == CacheMode.WEAK) {

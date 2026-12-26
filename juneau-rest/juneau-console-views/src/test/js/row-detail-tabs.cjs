@@ -168,7 +168,7 @@ async function scenario(detail, opts) {
 		mode: 'inline', title: 'T',
 		actions: [
 			{ id: 'open', type: 'link', label: 'Open', href: '/pets/{id}/{name}' },
-			{ id: 'bad', type: 'link', label: 'Bad', href: 'https://evil.example/x' },
+			{ id: 'bad', type: 'link', label: 'Bad', href: 'https://other.example/x' },
 			{ id: 'rm', type: 'row-action', label: 'Remove' }
 		],
 		tabs: [{ id: 'a', kind: 'fields', title: 'A', fields: ['name'] }]
@@ -179,12 +179,12 @@ async function scenario(detail, opts) {
 	out.actions_buttonCount = act.panel.querySelectorAll('[data-juneau-detail-header-action]').length;
 
 	// --- script payloads inert
-	const xss = await scenario({
+	const script = await scenario({
 		mode: 'inline', title: '<img src=x onerror=alert(1)>',
 		tabs: [{ id: 'a', kind: 'fields', title: '<script>alert(1)</script>', fields: ['name'] }]
 	}, { rowData: { id: 's-7', name: '<script>alert(2)</script>' } });
-	out.xss_noScriptEl = xss.panel.querySelectorAll('script').length === 0 && xss.panel.querySelectorAll('img').length === 0;
-	out.xss_valueIsText = xss.panel.querySelectorAll('[data-juneau-field]').map(n => n.textContent).join('') === '<script>alert(2)</script>';
+	out.script_noScriptEl = script.panel.querySelectorAll('script').length === 0 && script.panel.querySelectorAll('img').length === 0;
+	out.script_valueIsText = script.panel.querySelectorAll('[data-juneau-field]').map(n => n.textContent).join('') === '<script>alert(2)</script>';
 
 	// --- nested sidecar helper
 	{

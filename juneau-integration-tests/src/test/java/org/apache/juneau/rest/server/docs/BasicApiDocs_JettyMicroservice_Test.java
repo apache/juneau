@@ -24,6 +24,7 @@ import java.time.*;
 import org.apache.juneau.*;
 import org.apache.juneau.commons.inject.*;
 import org.apache.juneau.microservice.*;
+import org.apache.juneau.rest.server.*;
 import org.apache.juneau.rest.server.servlet.*;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.api.extension.*;
@@ -61,13 +62,12 @@ import jakarta.servlet.*;
  * 		instances are resolved through the actual {@code @Bean Servlet} auto-mount + bean-store
  * 		lookup path rather than {@code MockRest}'s simplified mount.
  * </ul>
- *
- * @since 10.0.0
  */
 @org.apache.juneau.testing.JettyMicroserviceTest
 class BasicApiDocs_JettyMicroservice_Test extends TestBase {
 
 	/** Test host: vanilla {@link BasicRestServlet} subclass; inherits the four-mixin pack. */
+	@Rest(management="DELEGATE")
 	public static class Host extends BasicRestServlet {
 		private static final long serialVersionUID = 1L;
 	}

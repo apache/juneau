@@ -98,11 +98,11 @@ const FORM = { contractVersion: CURRENT, fields: FIELDS };
 	out.staleModalCurrentForm_noOpen = I.dialogLayerCount() === 0;
 	out.staleModalCurrentForm_refusal = refusalState(tr3b) === 'refusal';
 	out.staleModalCurrentForm_message = refusalText(tr3b);
-	out.staleModalCurrentForm_namesTheMismatch = refusalText(tr3b).indexOf('dialog-form contract mismatch') >= 0;
+	out.staleModalCurrentForm_namesTheMismatch = refusalText(tr3b).includes('dialog-form contract mismatch');
 	// The message quotes all three so an operator can see which one is behind.
-	out.staleModalCurrentForm_quotesAllThree = refusalText(tr3b).indexOf("modal='" + STALE + "'") >= 0
-		&& refusalText(tr3b).indexOf("form='" + CURRENT + "'") >= 0
-		&& refusalText(tr3b).indexOf("runtime='" + CURRENT + "'") >= 0;
+	out.staleModalCurrentForm_quotesAllThree = refusalText(tr3b).includes("modal='" + STALE + "'")
+		&& refusalText(tr3b).includes("form='" + CURRENT + "'")
+		&& refusalText(tr3b).includes("runtime='" + CURRENT + "'");
 	drain();
 
 	// Case 3c: the mirror image - a form left on the stale version under a current modal.  Both halves of the

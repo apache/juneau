@@ -73,6 +73,7 @@ function fakeCol(idx, data, searchVal = '') {
 
 function fakeDt(cols, order) {
 	let _order = order || [];
+	let _search = '';
 	const listeners = {};
 	return {
 		columns: function () {
@@ -82,6 +83,10 @@ function fakeDt(cols, order) {
 		order: function (v) {
 			if (arguments.length) { _order = v; return this; }
 			return _order;
+		},
+		search: function (v) {
+			if (arguments.length) { _search = String(v); return this; }
+			return _search;
 		},
 		draw: function () { return this; },
 		on: function (ev, fn) {
@@ -126,18 +131,18 @@ I.wireShareableUrlState(table, ctx);
 cols[0].search('$in(OPEN,CLOSED)');
 dt._emit('search.dt', table);
 out.syncedAfterFilter = historyCalls.length > 0
-	&& String(historyCalls.at(-1)).indexOf('state=') >= 0
-	&& String(historyCalls.at(-1)).indexOf('filter(status=$in(OPEN,CLOSED))') >= 0;
+	&& String(historyCalls.at(-1)).includes('state=')
+	&& String(historyCalls.at(-1)).includes('filter(status=$in(OPEN,CLOSED))');
 
 dt.order([[1, 'desc']]);
 dt._emit('order.dt', table);
 out.syncedAfterSort = historyCalls.length > 0
-	&& String(historyCalls.at(-1)).indexOf('sort(name=desc)') >= 0;
+	&& String(historyCalls.at(-1)).includes('sort(name=desc)');
 
 const shareUrl = I.buildShareableUrl(table, ctx);
-out.shareUrlCarriesState = shareUrl.indexOf('state=') >= 0
-	&& shareUrl.indexOf('filter(status=$in(OPEN,CLOSED))') >= 0
-	&& shareUrl.indexOf('sort(name=desc)') >= 0;
+out.shareUrlCarriesState = shareUrl.includes('state=')
+	&& shareUrl.includes('filter(status=$in(OPEN,CLOSED))')
+	&& shareUrl.includes('sort(name=desc)');
 
 historyCalls.length = 0;
 window.location.search = '';
@@ -157,7 +162,7 @@ ctx.viewDef.primary = false;
 I.wireShareableUrlState(cleanTable, cleanCtx);
 cleanDt._emit('search.dt', cleanTable);
 out.cleanAddressBarUntouched = historyCalls.length === 0;
-out.cleanShareUrlHasState = I.buildShareableUrl(cleanTable, cleanCtx).indexOf('state=filter(status=OPEN)') >= 0;
+out.cleanShareUrlHasState = I.buildShareableUrl(cleanTable, cleanCtx).includes('state=filter(status=OPEN)');
 
 window.location.search = '?state=tab(setup);filter(status=$eq(OK));sort(name=asc)';
 historyCalls.length = 0;
@@ -210,6 +215,42 @@ I.applyShareableOpenState(badTable, badCtx, {
 });
 out.incompleteSkippedKeptPrior = badCols[0].search() === 'KEEP';
 out.validSiblingApplied = badCols[1].search() === '$eq(ok)';
+
+
+// saved filters: the live state carries the global search and EVERY sort key, and a table at its authored order adds none.
+(function () {
+	const t = env.el('table');
+	t.dataset.juneauView = 'live2';
+	const c3 = [fakeCol(0, 'id', ''), fakeCol(1, 'status', ''), fakeCol(2, 'petId', '')];
+	const d3 = fakeDt(c3, [[0, 'asc']]);
+	const x3 = {
+		table: t, dataTable: d3,
+		viewDef: { id: 'live2', defaultOrder: [{ data: 'id', dir: 'asc' }] },
+		optsColumns: [{ data: 'id' }, { data: 'status' }, { data: 'petId' }]
+	};
+	t.__juneauCtx = x3;
+	out.liveDefaultOrderEmpty = I.collectLiveUrlState(t, x3).sort.length === 0;
+	d3.order([[2, 'desc'], [0, 'asc']]);
+	d3.search('a&b');
+	const st = I.collectLiveUrlState(t, x3);
+	out.liveSearch = st.search;
+	out.liveSortKeys = st.sort.map(function (k) { return k.column + ':' + k.dir; }).join(',');
+	out.liveEncodes = NS.urlState.encode(st);
+
+	// the seam seeds the constructor options (search, order and server column searches) and records what it seeded
+	const opts = { serverSide: true, columns: [{ data: 'id' }, { data: 'status' }, { data: 'petId' }] };
+	const sc = { initialState: { search: 'urgent', order: [{ column: 'petId', dir: 'desc' }], columns: { status: 'placed', gone: 'x' } } };
+	I.seedInitialState(t, opts, x3.viewDef, sc);
+	out.seed = {
+		search: opts.search?.search, order: JSON.stringify(opts.order),
+		status: opts.searchCols?.[1]?.search, other: opts.searchCols[2] === null,
+		seededColumns: sc._seeded.columns.join(','), consumed: sc.initialState === null
+	};
+	const clientOpts = { serverSide: false, columns: [{ data: 'id' }, { data: 'status' }] };
+	const cc = { initialState: { search: '', order: [], columns: { status: 'placed' } } };
+	I.seedInitialState(t, clientOpts, x3.viewDef, cc);
+	out.seedClient = { search: clientOpts.search === undefined, order: clientOpts.order === undefined, status: clientOpts.searchCols === undefined };
+}());
 
 const nestWrap = env.el('div');
 nestWrap.dataset.juneauNested = '1';
@@ -295,7 +336,7 @@ I.setColumnExpr(dslCtx, dslCols[0], '$in(Triaged,New)');
 out.dslNativeStaysEmpty = dslCols[0].search() === '';
 out.dslCollectReadsStore = JSON.stringify(I.collectLiveUrlState(dslTable, dslCtx).filters)
 	=== JSON.stringify([{ column: 'status', expr: '$in(Triaged,New)' }]);
-out.dslShareUrlCarriesFilter = I.buildShareableUrl(dslTable, dslCtx).indexOf('filter(status=$in(Triaged,New))') >= 0;
+out.dslShareUrlCarriesFilter = I.buildShareableUrl(dslTable, dslCtx).includes('filter(status=$in(Triaged,New))');
 I.applyShareableOpenState(dslTable, dslCtx, { tab: null, filters: [{ column: 'status', expr: '$in(New)' }], sort: null });
 out.dslRestoreWritesStore = I.getColumnExpr(dslCtx, dslCols[0]) === '$in(New)' && dslCols[0].search() === '';
 

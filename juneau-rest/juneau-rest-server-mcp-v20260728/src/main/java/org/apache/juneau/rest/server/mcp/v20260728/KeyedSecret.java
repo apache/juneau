@@ -35,7 +35,6 @@ import static org.apache.juneau.commons.utils.Shorts.*;
  * 	(see {@code AeadRequestStateCodec}'s versioned wire format) stays bounded.
  * @param key The key material. Must not be <jk>null</jk>. The AEAD codec is AES-GCM-specific by design, so
  * 	non-AES key material fails at cipher-init time in {@code AeadRequestStateCodec}, not here.
- * @since 10.0.0
  */
 public record KeyedSecret(String keyId, SecretKey key) {
 

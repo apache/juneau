@@ -32,8 +32,6 @@ import static org.apache.juneau.commons.utils.Shorts.*;
  * revision-neutral wire representation - never projected into a typed request bean - since the set of
  * server-initiated methods (for example {@code sampling/createMessage}; illustrative only, as sampling is
  * deprecated per SEP-2577) is revision- and deployment-specific and this dispatcher has no knowledge of it.
- *
- * @since 10.0.0
  */
 public class McpDuplexDispatcher {
 

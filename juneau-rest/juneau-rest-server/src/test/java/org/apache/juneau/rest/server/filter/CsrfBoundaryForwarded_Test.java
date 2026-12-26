@@ -36,8 +36,6 @@ import org.junit.jupiter.params.provider.*;
  *
  * <p>
  * Reasons are asserted by direct calls, because the bus configurator collapses every handshake refusal to 4403.
- *
- * @since 10.0.0
  */
 class CsrfBoundaryForwarded_Test extends TestBase {
 

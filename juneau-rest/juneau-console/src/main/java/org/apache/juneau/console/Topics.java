@@ -30,8 +30,6 @@ import java.util.regex.*;
  *   Topics.<jsm>cmd</jsm>(<js>"tasks"</js>);           <jc>// "cmd:tasks"</jc>
  *   Topics.<jsm>job</jsm>(<jv>ref</jv>.id());          <jc>// "job:j-91"</jc>
  * </p>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192" // Repeated literals are contract wire keys; named constants would obscure the contract shape.

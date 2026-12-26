@@ -26,13 +26,13 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-20"
     reviewed-tier: 0
     reviewer: haiku
-    note: HAL Link bean with eight simple string and boolean properties.
+    note: bean with link attribute properties and a JSON string form
     depends-on:
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: a09db8dcc5f9f33886b16625698ed8f74545ff9d
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 52a07e273d4ada3e0d4a3a7f616867b06c079027
   src/main/java/org/apache/juneau/bean/hal/HalLinkArray.java:
     blob: ccbc5aec604977339d5f21db6dc80878e62e4716
     tier: 0
@@ -96,13 +96,13 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: Swap that converts map values to typed resource beans using fixed target types.
+    note: "HalResourceOrArraySwap: reviewed against rubric v3, bounded and no supplied-value handling of concern in module juneau-bean-hal"
     depends-on:
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: 3af33e664f2573d145205bb838fae406eb5d7f5d
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: d5ca36b2be13a24392d5c5c97470ac5a1c53eb24
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: a09db8dcc5f9f33886b16625698ed8f74545ff9d
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 52a07e273d4ada3e0d4a3a7f616867b06c079027
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/InputStreamParserSession.java: 617642a5eb387fad157cd0c9c1a256d715dac404
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/ParserSession.java: 5016af0cd6d96ce6ce517a6972ab5671aed48332
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/parser/ReaderParser.java: 3cf5c9e2dc29951578e02c9ca511677bb2515f14

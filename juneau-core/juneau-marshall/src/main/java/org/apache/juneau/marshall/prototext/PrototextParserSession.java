@@ -263,6 +263,11 @@ public class PrototextParserSession extends ReaderParserSession implements Recor
 				var next = t.peek();
 				if (next.type() != PrototextToken.TokenType.STRING)
 					break;
+				// A quoted string followed by ':' or a message opener is the next field name, not a continuation.
+				t.skipWhitespaceAndComments();
+				var after = t.peekChar();
+				if (after == ':' || after == '{' || after == '<')
+					break;
 				t.read();
 				sb.append(next.stringValue());
 			}

@@ -110,8 +110,8 @@ const LEGEND_STATE = sel => {
 				hrefs: segs.map(s => s.getAttribute('href')),
 				tooltips: segs.map(s => s.getAttribute('title')),
 				// A clipped edge is flagged so the user can tell the bar continues past the week boundary.
-				continuations: segs.map(s => (s.className.indexOf('continues-right') >= 0 ? 'r' : '')
-					+ (s.className.indexOf('continues-left') >= 0 ? 'l' : ''))
+				continuations: segs.map(s => (s.className.includes('continues-right') ? 'r' : '')
+					+ (s.className.includes('continues-left') ? 'l' : ''))
 			};
 		}, BAR_SEGMENTS);
 

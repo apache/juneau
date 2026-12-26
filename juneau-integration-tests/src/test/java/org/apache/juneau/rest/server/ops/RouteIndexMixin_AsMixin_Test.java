@@ -48,8 +48,6 @@ import org.junit.jupiter.api.*;
  * (formerly a dual default on a single op) is now reached via
  * {@code -Djuneau.routeindex.path=routes}; that behavior is covered by
  * {@code RouteIndexMixin_SvlPathOverride_Test}.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"unchecked" // Unchecked cast required for generic test utility.

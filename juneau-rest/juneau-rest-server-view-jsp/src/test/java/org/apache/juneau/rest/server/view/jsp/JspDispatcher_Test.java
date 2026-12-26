@@ -33,8 +33,6 @@ import org.junit.jupiter.api.*;
  * {@code null}/blank to the default), so this test reaches it directly via the package-private
  * {@code basePath} field, exercising the guard as a defense against a future subclass or same-package
  * caller that mutates the field without going through the setter.
- *
- * @since 10.0.0
  */
 class JspDispatcher_Test extends TestBase {
 

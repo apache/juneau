@@ -45,8 +45,6 @@ import jakarta.servlet.http.*;
  * return <jk>null</jk> from {@code getHeaders} only for a header that is absent.  The boundary counts headers through
  * {@code getHeaders}, so a mock that stubbed only {@code getHeader} would make every happy-path request look like it
  * had no headers at all.
- *
- * @since 10.0.0
  */
 class CsrfBoundary_Test extends TestBase {
 

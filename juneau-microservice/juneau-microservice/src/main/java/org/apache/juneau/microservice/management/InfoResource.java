@@ -18,6 +18,7 @@ package org.apache.juneau.microservice.management;
 
 import org.apache.juneau.marshall.collections.*;
 import org.apache.juneau.rest.server.*;
+import org.apache.juneau.rest.server.guard.*;
 import org.apache.juneau.rest.server.servlet.*;
 
 /**
@@ -29,15 +30,22 @@ import org.apache.juneau.rest.server.servlet.*;
  * {@link InfoMixin mixin} flavor uses, so the two forms cannot drift.  Extends {@link BasicRestResource} so
  * the returned bean serializes via the {@code BasicUniversalConfig} set (mirrors {@code HealthResource}).
  *
+ * <h2 class='section'>Default-deny security posture:</h2>
+ *
+ * <p>
+ * This class implements {@link ReadOnlyManagementEndpoint}, so it is reachable by default (the management level is
+ * {@code DELEGATE}) and the application's own guards decide.  Set {@link Rest#management() @Rest(management)} to
+ * <js>"DENY"</js>, <js>"AUTHENTICATED"</js> or <js>"ROLES"</js> to restrict it.  The management check runs in front of any
+ * {@link RestGuardList} the application registers, and both must pass.  A refused request receives a bare
+ * {@code 403 Forbidden}.
+ *
  * <h2 class='section'>See Also:</h2><ul>
  * 	<li class='jc'>{@link InfoMixin}
  * 	<li class='jc'>{@link InfoManager}
  * </ul>
- *
- * @since 10.0.0
  */
 @Rest(path="/info")
-public class InfoResource extends BasicRestResource {
+public class InfoResource extends BasicRestResource implements ReadOnlyManagementEndpoint {
 
 	private final InfoManager manager = new InfoManager();
 

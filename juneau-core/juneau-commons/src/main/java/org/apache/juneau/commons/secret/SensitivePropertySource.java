@@ -27,7 +27,5 @@ import org.apache.juneau.commons.settings.*;
  * secrets: a dump/log path that iterates {@link PropertySource}s should test
  * {@code src instanceof SensitivePropertySource} and redact rather than print resolved values.  The marker is scoped
  * to the bridge on purpose &mdash; it is not forced across all of {@code Settings}.
- *
- * @since 10.0.0
  */
 public interface SensitivePropertySource extends PropertySource {}

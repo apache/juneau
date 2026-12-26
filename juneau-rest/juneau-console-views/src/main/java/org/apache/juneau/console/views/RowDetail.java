@@ -44,8 +44,6 @@ import org.apache.juneau.marshall.marshaller.Json;
  * 		<jk>return</jk> RowDetail.<jsm>response</jsm>(<jv>store</jv>.fields(<jv>id</jv>));
  * 	}
  * </p>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192", // Map keys read more clearly inline than as constants.
@@ -523,9 +521,13 @@ public final class RowDetail implements Handled<RowDetail> {
 		var all = new ArrayList<Map<String,Object>>();
 		for (var a : actions) {
 			a.validateLink();
-			if (a.href == null && ib(a.label) || ib(a.label) && ! ib(a.icon))
+			if (ib(a.label))
 				throw iaex("RowDetail action '%s' needs a label (an icon-only action has no accessible name).", a.id);
-			var am = new LinkedHashMap<String,Object>(Json.to(Json.of(a), Map.class));
+			@SuppressWarnings({
+				"unchecked" // The JSON round-trip of an action bean yields a string-keyed map of values.
+			})
+			Map<String,Object> actionMap = Json.to(Json.of(a), Map.class);
+			var am = new LinkedHashMap<String,Object>(actionMap);
 			am.put("type", a.href != null ? "link" : "row-action");
 			all.add(am);
 		}

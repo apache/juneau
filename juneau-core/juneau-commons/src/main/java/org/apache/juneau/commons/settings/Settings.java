@@ -168,8 +168,6 @@ public class Settings {
 	 * <p>
 	 * Its runtime class is a {@link CachingPropertySource} wrapping the relaxed source.  The environment is immutable
 	 * inside the JVM, so caching is safe, and every chain that uses this constant shares one cache.
-	 *
-	 * @since 10.0.0
 	 */
 	public static final PropertySource RELAXED_SYSTEM_ENV_SOURCE = CachingPropertySource.of(new RelaxedPropertySource(SYSTEM_ENV_SOURCE));
 

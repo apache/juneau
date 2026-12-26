@@ -31,8 +31,6 @@ import org.junit.jupiter.api.*;
 /**
  * Free markup in a {@code <@page>} body becomes ordered {@code jc-seg-N} bare html cards between the authored cards
  *, and {@code <@card>} without {@code id=} gets {@code jc-card-N}.
- *
- * @since 10.0.0
  */
 class PageCapture_Segments_Test extends TestBase {
 

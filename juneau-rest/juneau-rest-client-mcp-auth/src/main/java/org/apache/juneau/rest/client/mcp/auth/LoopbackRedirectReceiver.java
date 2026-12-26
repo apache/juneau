@@ -41,8 +41,6 @@ import static org.apache.juneau.commons.utils.Shorts.*;
  *
  * <p>
  * Use with try-with-resources so the underlying server is always stopped.
- *
- * @since 10.0.0
  */
 public class LoopbackRedirectReceiver implements AutoCloseable {
 
@@ -106,17 +104,18 @@ public class LoopbackRedirectReceiver implements AutoCloseable {
 		port = svr.getAddress().getPort();
 		host = hostLiteral(svr.getAddress().getAddress());
 		svr.createContext(path, ex -> {
-			if (! acceptable(ex)) {
-				ex.sendResponseHeaders(400, -1);
-				ex.close();
-				return;
-			}
-			var full = URI.create("http://" + host + ":" + port + ex.getRequestURI().toString());
-			callback.complete(full);
-			ex.getResponseHeaders().add("Content-Type", "text/html; charset=utf-8");
-			ex.sendResponseHeaders(200, html.length);
-			try (var os = ex.getResponseBody()) {
-				os.write(html);
+			try (ex) {
+				if (! acceptable(ex)) {
+					ex.sendResponseHeaders(400, -1);
+					return;
+				}
+				var full = URI.create("http://" + host + ":" + port + ex.getRequestURI().toString());
+				callback.complete(full);
+				ex.getResponseHeaders().add("Content-Type", "text/html; charset=utf-8");
+				ex.sendResponseHeaders(200, html.length);
+				try (var os = ex.getResponseBody()) {
+					os.write(html);
+				}
 			}
 		});
 		svr.start();
@@ -139,6 +138,9 @@ public class LoopbackRedirectReceiver implements AutoCloseable {
 		return this;
 	}
 
+	@SuppressWarnings({
+		"resource" // The exchange is closed by the handler that received it; this method only reads it.
+	})
 	private boolean acceptable(HttpExchange ex) {
 		if (neq("GET", ex.getRequestMethod()))
 			return false;

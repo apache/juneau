@@ -46,7 +46,5 @@
  * 	<li class='link'><a class="doclink" href="https://datatracker.ietf.org/doc/html/rfc7662">RFC 7662 &mdash; Token Introspection</a>
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/OAuthAuthSupport">OAuth 2.0 / OIDC AuthN Support (juneau-rest-server-auth-oauth)</a>
  * </ul>
- *
- * @since 10.0.0
  */
 package org.apache.juneau.rest.server.auth.oauth;

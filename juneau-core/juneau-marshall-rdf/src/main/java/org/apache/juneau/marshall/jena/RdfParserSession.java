@@ -30,7 +30,6 @@ import org.apache.jena.rdf.model.Property;
 import org.apache.jena.riot.*;
 import org.apache.jena.riot.lang.*;
 import org.apache.jena.sparql.util.Context;
-import org.apache.jena.util.iterator.*;
 import org.apache.juneau.commons.bean.*;
 import org.apache.juneau.commons.reflect.*;
 import org.apache.juneau.marshall.*;

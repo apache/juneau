@@ -50,9 +50,9 @@ class MarshallerStreamShortcutDrift_Test extends TestBase {
 	static List<Class<? extends Marshaller>> marshallerClasses() {
 		return List.of(
 			Json.class, Json5.class, Json5l.class, Jsonl.class, Xml.class, Html.class,
-			Uon.class, UrlEncoding.class, OpenApi.class, MsgPack.class, Bson.class, Cbor.class,
+			Uon.class, UrlEncoding.class, OpenApi.class, MsgPack.class, Bson.class, Cbor.class, Smile.class, Avro.class, Ion.class, IonBinary.class,
 			Protobuf.class, Prototext.class, Parquet.class, Csv.class, Toml.class, Yaml.class,
-			Hjson.class, Hocon.class, Jcs.class, Ini.class, Markdown.class, MarkdownDoc.class,
+			Hjson.class, Hocon.class, Jcs.class, Ini.class, JavaProps.class, Markdown.class, MarkdownDoc.class,
 			Sse.class, PlainText.class);
 	}
 

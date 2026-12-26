@@ -26,8 +26,6 @@ import org.junit.jupiter.api.*;
 /**
  * Contract text cannot break out of the {@code #juneau-page} island: every {@code <} is written as the JSON unicode
  * escape, and the parsed value is the author's literal string.
- *
- * @since 10.0.0
  */
 class PageCapture_ScriptSafety_Test extends TestBase {
 

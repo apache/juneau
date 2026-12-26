@@ -73,15 +73,11 @@ import java.util.*;
  * 	<li class='jc'>{@link BulkMutateDef}
  * 	<li class='jc'>{@link ViewTable}
  * </ul>
- *
- * @since 10.0.0
  */
 public final class SelectionDef {
 
 	/**
 	 * Where a {@link SelectionDef}'s row selection lives across a view's lifetime.
-	 *
-	 * @since 10.0.0
 	 */
 	public enum Scope {
 

@@ -186,7 +186,7 @@ def _load_run(path, forced):
     return module
 
 
-def load(pom="pom.xml", version=None, *, terminal=None, cache_dir="target/juneau-terminal"):
+def load(pom="pom.xml", version=None, *, terminal=None, cache_dir="target/juneau-terminal"):  # NOSONAR python:S1192 - a default path repeated in the signatures that mirror each other
     """(juneau_terminal module or None, juneau_terminal_scripts package).  Idempotent within a process: the toolkit is located,
     copied and imported once; only the juneau_terminal decision is made again on each call."""
     global _located
@@ -202,7 +202,7 @@ BIN_DIR = "juneau_terminal_scripts/bin"
 _TEMP_TTL = 3600     # seconds a leftover dot-prefixed temp file survives before the next extract removes it
 
 
-def _extract_bin(zip_path, dest):
+def _extract_bin(zip_path, dest):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
     """Extract every juneau_terminal_scripts/bin/ file (subdirectories included) into dest, replacing each atomically;
     returns the names of the top-level files (the scripts and engine.py), sorted."""
     dest.mkdir(parents=True, exist_ok=True)
@@ -227,7 +227,7 @@ def _extract_bin(zip_path, dest):
         try:
             with os.fdopen(fd, "wb") as f:
                 f.write(data)
-            os.chmod(tmp, 0o755)
+            os.chmod(tmp, 0o755)  # NOSONAR python:S2612 - the toolkit scripts are public, non-secret code that must be executable
             os.replace(tmp, target)      # atomic; a running interpreter keeps the inode it opened
         except BaseException:
             try:
@@ -264,7 +264,7 @@ def _bin_version(source, version):
     return "sha-" + digest[:12], digest
 
 
-def bin_path(name, pom="pom.xml", version=None, cache_dir="target/juneau-terminal", *, bin_root=None, source=None):
+def bin_path(name, pom="pom.xml", version=None, cache_dir="target/juneau-terminal", *, bin_root=None, source=None):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
     """Path of a juneau_terminal_scripts/bin/ script: in place for a directory source, extracted from a zip otherwise."""
     global _located
     if source is None:

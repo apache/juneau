@@ -19,8 +19,6 @@ package org.apache.juneau.rest.client.mcp.v20260728;
 /**
  * Discriminates which MCP {@code 2026-07-28} list-changed notification a
  * {@link McpSubscriptionListener#onListChanged(McpListChangedKind)} callback is reporting.
- *
- * @since 10.0.0
  */
 public enum McpListChangedKind {
 

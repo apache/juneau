@@ -45,7 +45,7 @@ class ViewsJs_InlineEdit_Test extends TestBase {
 		for (var e : map("markup").entrySet())
 			assertEquals(Boolean.TRUE, e.getValue(), () -> "markup." + e.getKey());
 		assertEquals(Boolean.TRUE, report().get("noActionPlain"));
-		assertEquals(Boolean.TRUE, report().get("hostileActionEscaped"));
+		assertEquals(Boolean.TRUE, report().get("specialActionEscaped"));
 		assertEquals(Boolean.TRUE, report().get("wrapClass"));
 	}
 

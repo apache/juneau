@@ -33,8 +33,6 @@ import org.junit.jupiter.api.*;
  * {@code ADD} role-augmentation vs {@code REPLACE} principal-override merge semantics, {@code noInherit} subtree
  * opt-out, anonymous passthrough, {@code 401} on failure, and dependency-injected authenticators (constructor +
  * {@code @Bean} factory).
- *
- * @since 10.0.0
  */
 class RestAuthenticatorE2E_Test extends TestBase {
 

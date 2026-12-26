@@ -56,7 +56,7 @@ class VarFunctionDiscovery_Test extends TestBase {
 	}
 
 	@Test void loadServicesIsOptInAndNeverOverridesBuiltins() {
-		var vr = VarResolver.create().defaultFunctions().loadServices().build();
+		var vr = VarResolver.create().defaultFunctions().loadServices().allowFunctions("serviceExtra").build();
 		assertEquals("extra:x", vr.resolve("#{serviceExtra('x')}"));
 		assertEquals("FOO", vr.resolve("#{upper('foo')}"));
 	}
@@ -68,8 +68,11 @@ class VarFunctionDiscovery_Test extends TestBase {
 		assertEquals("5", VarResolver.DEFAULT.resolve("#{add(2, 3)}"));       // arithmetic
 		assertEquals("true", VarResolver.DEFAULT.resolve("#{eq('a', 'a')}"));     // boolean
 		assertEquals("yes", VarResolver.DEFAULT.resolve("#{if(true, 'yes', 'no')}"));  // conditional
-		assertEquals("true", VarResolver.DEFAULT.resolve("#{match('abc', \"a.c\")}")); // regex
-		assertEquals("Zm9v", VarResolver.DEFAULT.resolve("#{base64Encode('foo')}"));   // encoding
+		// Registered but outside the default allow list: kept verbatim until allowed.
+		assertEquals("#{match('abc', \"a.c\")}", VarResolver.DEFAULT.resolve("#{match('abc', \"a.c\")}"));
+		var all = VarResolver.DEFAULT.copy().allowFunctions("*").build();
+		assertEquals("true", all.resolve("#{match('abc', \"a.c\")}")); // regex
+		assertEquals("Zm9v", all.resolve("#{base64Encode('foo')}"));   // encoding
 	}
 
 	@Test void explicitRegistrationOverridesBuiltin() {

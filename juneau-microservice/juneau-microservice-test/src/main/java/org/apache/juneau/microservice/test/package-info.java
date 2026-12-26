@@ -28,7 +28,5 @@
  * <p>
  * Use it for genuine full-microservice integration tests (real server, connectors, lifecycle, over HTTP). For an
  * in-JVM single-{@code @Rest}-resource test, use {@code MockRestClient} directly.
- *
- * @since 10.0.0
  */
 package org.apache.juneau.microservice.test;

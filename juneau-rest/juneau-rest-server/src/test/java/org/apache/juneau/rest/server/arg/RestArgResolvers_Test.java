@@ -64,8 +64,6 @@ import jakarta.servlet.http.*;
  * Note: {@code MockRestClient} is intentionally absent from this module's test scope to avoid Maven
  * reactor cycles (see {@link TestUtils} javadoc). Runtime {@code resolve()} behaviour
  * is covered by integration tests in higher-level modules.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S5778" // assertThrows lambdas with chained calls; intermediate invocations do not throw in practice.

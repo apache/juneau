@@ -24,7 +24,6 @@ import org.apache.juneau.*;
 import org.apache.juneau.commons.inject.*;
 import org.apache.juneau.rest.mock.classic.*;
 import org.apache.juneau.rest.server.*;
-import org.apache.juneau.rest.server.guard.*;
 import org.apache.juneau.rest.server.servlet.*;
 import org.junit.jupiter.api.*;
 
@@ -36,12 +35,9 @@ class Loggers_Test extends TestBase {
 
 	private static final String L_NAME = "org.apache.juneau.test.loggers.Probe";
 
-	@Rest(mixins={LoggersMixin.class})
+	@Rest(management="DELEGATE", mixins={LoggersMixin.class})
 	public static class A extends BasicRestServlet {
 		private static final long serialVersionUID = 1L;
-		@Bean public RestGuardList guards(BeanStore bs) {
-			return RestGuardList.create(bs).build();
-		}
 		@Bean public LoggersSettings loggersSettings() {
 			return LoggersSettings.create().enableWrite().build();
 		}
@@ -169,11 +165,8 @@ class Loggers_Test extends TestBase {
 
 	// A routed child resolves beans from its own bean store, so LoggersSettings is declared on the child
 	// subclass — mirroring the HealthResource child-flavor test precedent.
-	@Rest(path="/loggers")
+	@Rest(management="DELEGATE", path="/loggers")
 	public static class LoggersChild extends LoggersResource {
-		@Bean public RestGuardList guards(BeanStore bs) {
-			return RestGuardList.create(bs).build();
-		}
 		@Bean public LoggersSettings loggersSettings() {
 			return LoggersSettings.create().enableWrite().build();
 		}
@@ -203,12 +196,8 @@ class Loggers_Test extends TestBase {
 	}
 
 	// Resource child with no LoggersSettings bean -> write denied.
-	@Rest(path="/loggers")
-	public static class LoggersChildReadOnly extends LoggersResource {
-		@Bean public RestGuardList guards(BeanStore bs) {
-			return RestGuardList.create(bs).build();
-		}
-	}
+	@Rest(management="DELEGATE", path="/loggers")
+	public static class LoggersChildReadOnly extends LoggersResource {}
 
 	@Rest(children={LoggersChildReadOnly.class})
 	public static class E extends BasicRestServlet {
@@ -227,12 +216,9 @@ class Loggers_Test extends TestBase {
 	// D. Write deny-by-default (no LoggersSettings bean)
 	// =================================================================================
 
-	@Rest(mixins={LoggersMixin.class})
+	@Rest(management="DELEGATE", mixins={LoggersMixin.class})
 	public static class C extends BasicRestServlet {
 		private static final long serialVersionUID = 1L;
-		@Bean public RestGuardList guards(BeanStore bs) {
-			return RestGuardList.create(bs).build();
-		}
 	}
 
 	// Without a guard bean, every logger endpoint is denied.

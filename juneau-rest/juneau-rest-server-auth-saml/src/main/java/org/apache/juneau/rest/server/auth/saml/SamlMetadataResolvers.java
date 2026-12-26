@@ -66,8 +66,6 @@ import net.shibboleth.shared.xml.impl.*;
  * time and wraps the parsed DOM in a {@link DOMMetadataResolver}.  No background refresh is performed; applications
  * that need periodic refresh should construct their own {@code HTTPMetadataResolver} (from
  * {@code opensaml-saml-impl}) with an Apache HttpClient + refresh policy.
- *
- * @since 10.0.0
  */
 public final class SamlMetadataResolvers {
 

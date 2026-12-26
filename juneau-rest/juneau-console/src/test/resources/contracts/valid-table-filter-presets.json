@@ -1,0 +1,6 @@
+{"contractVersion":"1","title":"T","nav":[],"activeNav":[],"cards":[
+  {"id":"orders","type":"datatables","table":{"dataUrl":"/rest/orders/data","columns":[{"key":"status","label":"Status"},{"key":"id","label":"Id"}],
+    "columnConfig":true,
+    "filterPresets":[{"id":"open","label":"Open","revision":2,"filter":{"search":"x","columns":{"status":"placed"},"options":{"mine":true}},"sort":[{"column":"id","dir":"asc"}],"view":{"visible":["id"],"order":["id"]}}],
+    "defaultFilter":"open","savedFiltersInRibbon":false}}
+]}

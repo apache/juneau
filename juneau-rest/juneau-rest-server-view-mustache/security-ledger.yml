@@ -26,10 +26,10 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: "MustacheDispatcher: plain library class with accessors and helpers in module juneau-rest-server-view-mustache"
+    note: "Template path gated by base path, plain name and extension checks"
     depends-on:
       juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
@@ -37,41 +37,41 @@ files:
     blob: 1452acbca94be178cc4d377ef2a1e90e815ef8aa
     tier: 0
     tier-source: rules
-    status: reviewed-safe
+    status: needs-review
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-20"
     reviewed-tier: 0
     reviewer: haiku
-    note: "Composition mixin that delegates to MustacheDispatcher worker; correct mergeResponseProcessorsIntoHost declaration."
+    note: ""
     depends-on:
-      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
   src/main/java/org/apache/juneau/rest/server/view/mustache/MustacheResource.java:
     blob: 1ce15586dadb4f199060bee9fa956ef5aff9e9d8
     tier: 0
     tier-source: rules
-    status: reviewed-safe
+    status: needs-review
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-20"
     reviewed-tier: 0
     reviewer: haiku
-    note: "Child-resource flavor that extends ViewResource and delegates to MustacheDispatcher; simple composition wrapper."
+    note: ""
     depends-on:
-      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
   src/main/java/org/apache/juneau/rest/server/view/mustache/MustacheServlet.java:
     blob: 29748b30242272a1eccf5cc840595247d4efff33
     tier: 0
     tier-source: rules
-    status: reviewed-safe
+    status: needs-review
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-20"
     reviewed-tier: 0
     reviewer: haiku
-    note: "Servlet companion that extends ViewServlet and delegates to MustacheDispatcher; simple composition wrapper."
+    note: ""
     depends-on:
-      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
   src/main/java/org/apache/juneau/rest/server/view/mustache/MustacheView.java:
     blob: 2a71ba0047139b8eb04948d73e59971d42ceccd5
     tier: 1
@@ -91,10 +91,10 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: "MustacheViewRenderer: plain library class with accessors and helpers in module juneau-rest-server-view-mustache"
+    note: Developer-chosen template names gated by base path checks
     depends-on:
       juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a

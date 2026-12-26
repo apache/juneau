@@ -286,7 +286,7 @@ const SCENARIOS = {
 
 		await P.waitFor(() => T.streams.length === 1);
 		const post = P.lastFetch(f => f.path.endsWith('/juneau-bus/session'));
-		out.sessionPost = { path: post.path, method: post.method, csrf: post.headers['x-csrf-token'] || null, body: post.request };
+		out.sessionPost = { path: post.path, method: post.method, requestToken: post.headers['x-csrf-token'] || null, body: post.request };
 
 		resync(T.streams[0], 1, []);
 		await P.waitFor(() => state() === 'open');

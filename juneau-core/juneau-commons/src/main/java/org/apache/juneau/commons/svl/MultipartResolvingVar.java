@@ -19,6 +19,8 @@ package org.apache.juneau.commons.svl;
 import static org.apache.juneau.commons.utils.Shorts.*;
 import static org.apache.juneau.commons.utils.StringUtils.*;
 
+import java.util.*;
+
 /**
  * Interface for the resolution of vars that can have one or more keys where the first non-null resolution is returned.
  *
@@ -47,6 +49,9 @@ public abstract class MultipartResolvingVar extends SimpleVar {
 		super(name);
 	}
 
+	// False if a subclass replaces the argument handling, in which case the literal-aware split is not used.
+	private final boolean literalAware = isDeclaredBy(getClass(), MultipartResolvingVar.class, "doResolve");
+
 	@Override /* Overridden from Var */
 	public String doResolve(VarResolverSession session, String s) throws Exception {
 		var i = s.indexOf(',');
@@ -67,6 +72,34 @@ public abstract class MultipartResolvingVar extends SimpleVar {
 			return resolveValue(session, VarSplit.restoreCommas(s.trim()));
 		for (var s2 : splita(s)) {
 			var v = resolveValue(session, VarSplit.restoreCommas(s2));
+			if (nn(v))
+				return v;
+		}
+		return null;
+	}
+
+	@Override /* Overridden from Var */
+	String doResolve(VarResolverSession session, String s, BitSet literal) throws Exception {
+		if (! literalAware)
+			return doResolve(session, s);
+		var s2 = VarSplit.splitArgs(s, literal);
+		if (s2 == null)
+			return resolve(session, VarSplit.restoreCommas(s, literal, 0, s.length()).trim());
+		for (var s3 : s2) {
+			var v = resolve(session, s3);
+			if (nn(v))
+				return v;
+		}
+		return null;
+	}
+
+	@Override /* Overridden from Var */
+	Object doResolveValue(VarResolverSession session, String s, BitSet literal) throws Exception {
+		var s2 = VarSplit.splitArgs(s, literal);
+		if (s2 == null)
+			return resolveValue(session, VarSplit.restoreCommas(s, literal, 0, s.length()).trim());
+		for (var s3 : s2) {
+			var v = resolveValue(session, s3);
 			if (nn(v))
 				return v;
 		}

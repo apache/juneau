@@ -762,6 +762,35 @@ const tick = () => new Promise(res => setImmediate(res));
 		out.encodeGuard = { threw: false, t: I.decodeShareLink(frag, P).t };
 	} catch (e) { out.encodeGuard = { crash: String(e?.stack || e) }; }
 
+	// 13. The layout hook: a dashboard that is not editable is untouched; an editable one without the layout script warns once.
+	try {
+		const parts = { grid: {}, cells: [], sections: [] };
+		const scope = { get() {}, set() {}, remove() {} };
+		const res = {};
+		const r1 = load(), attach1 = r1.I.attachLayout;
+		res.notEditable = attach1({}, parts, { id: 'd', panels: [] }, scope);
+		res.notEditableWarnings = r1.warnings.length;
+		res.missingAsset = attach1({}, parts, { id: 'd', editable: true, panels: [] }, scope);
+		res.missingAssetWarnings = r1.warnings.filter(l => l.includes('E-JS-129')).length;
+		res.missingAssetText = r1.warnings[0];
+		r1.w.JuneauConsole = {};
+		res.noLayoutObject = attach1({}, parts, { id: 'd', editable: true, panels: [] }, scope);
+		let got = null;
+		const r2 = load();
+		r2.w.JuneauConsole = { dashboardLayout: { attach: c => { got = c; return {}; } } };
+		res.attached = r2.I.attachLayout({ x: 1 }, parts, { id: 'd', editable: true, panels: [] }, scope);
+		res.ctxKeys = got ? Object.keys(got).sort((a, b) => a.localeCompare(b)).join(',') : '';
+		res.ctxDocPassed = got ? got.doc.x : null;
+		res.sanitizeRejects = got ? got.sanitize({ __proto__: null, a() {} }) : 'none';
+		res.sanitizeBanned = got ? got.sanitize(JSON.parse('{"__proto__":1}')) : 'none';
+		res.sanitizeOk = got ? JSON.stringify(got.sanitize({ a: [1, { b: 2 }] })) : 'none';
+		const r3 = load();
+		r3.w.JuneauConsole = { dashboardLayout: { attach: () => { throw new Error('boom'); } } };
+		res.throwing = r3.I.attachLayout({}, parts, { id: 'd', editable: true, panels: [] }, scope);
+		res.throwingError = r3.errors[0];
+		out.layoutHook = res;
+	} catch (e) { out.layoutHook = { crash: String(e?.stack || e) }; }
+
 	// ---- harness sections ----
 
 	process.stdout.write(JSON.stringify(out));

@@ -36,8 +36,6 @@ import jakarta.servlet.http.*;
  * Tests for {@link AuthFilter} — covers the three-state {@code doFilter} contract
  * (success / empty / failure), {@code init}/{@code destroy} no-ops, and the static
  * {@code sendChallenge} helper (with and without WWW-Authenticate header / message body).
- *
- * @since 10.0.0
  */
 class AuthFilter_Test extends TestBase {
 

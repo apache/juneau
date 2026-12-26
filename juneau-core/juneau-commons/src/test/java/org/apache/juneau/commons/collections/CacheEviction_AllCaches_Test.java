@@ -207,17 +207,25 @@ class CacheEviction_AllCaches_Test {
 	}
 
 	@Test void b01_explicitWeakWithExplicitEvictionThrows() {
-		assertThrows(IllegalArgumentException.class, () -> Cache2.of(Integer.class, String.class, Integer.class).weak().fifo().build());
-		assertThrows(IllegalArgumentException.class, () -> Cache3.of(Integer.class, String.class, String.class, Integer.class).clock().cacheMode(CacheMode.WEAK).build());
-		assertThrows(IllegalArgumentException.class, () -> Cache4.of(Integer.class, String.class, String.class, String.class, Integer.class).weak().clock().build());
-		assertThrows(IllegalArgumentException.class, () -> Cache5.of(Integer.class, String.class, String.class, String.class, String.class, Integer.class).fifo().weak().build());
+		var b1 = Cache2.of(Integer.class, String.class, Integer.class).weak().fifo();
+		assertThrows(IllegalArgumentException.class, b1::build);
+		var b2 = Cache3.of(Integer.class, String.class, String.class, Integer.class).clock().cacheMode(CacheMode.WEAK);
+		assertThrows(IllegalArgumentException.class, b2::build);
+		var b3 = Cache4.of(Integer.class, String.class, String.class, String.class, Integer.class).weak().clock();
+		assertThrows(IllegalArgumentException.class, b3::build);
+		var b4 = Cache5.of(Integer.class, String.class, String.class, String.class, String.class, Integer.class).fifo().weak();
+		assertThrows(IllegalArgumentException.class, b4::build);
 	}
 
 	@Test void b02_explicitMaxSizeBelowOneWithExplicitEvictionThrows() {
-		assertThrows(IllegalArgumentException.class, () -> Cache2.of(Integer.class, String.class, Integer.class).maxSize(0).fifo().build());
-		assertThrows(IllegalArgumentException.class, () -> Cache3.of(Integer.class, String.class, String.class, Integer.class).clock().maxSize(-1).build());
-		assertThrows(IllegalArgumentException.class, () -> Cache4.of(Integer.class, String.class, String.class, String.class, Integer.class).maxSize(0).clock().build());
-		assertThrows(IllegalArgumentException.class, () -> Cache5.of(Integer.class, String.class, String.class, String.class, String.class, Integer.class).fifo().maxSize(0).build());
+		var b5 = Cache2.of(Integer.class, String.class, Integer.class).maxSize(0).fifo();
+		assertThrows(IllegalArgumentException.class, b5::build);
+		var b6 = Cache3.of(Integer.class, String.class, String.class, Integer.class).clock().maxSize(-1);
+		assertThrows(IllegalArgumentException.class, b6::build);
+		var b7 = Cache4.of(Integer.class, String.class, String.class, String.class, Integer.class).maxSize(0).clock();
+		assertThrows(IllegalArgumentException.class, b7::build);
+		var b8 = Cache5.of(Integer.class, String.class, String.class, String.class, String.class, Integer.class).fifo().maxSize(0);
+		assertThrows(IllegalArgumentException.class, b8::build);
 	}
 
 	@Test void b03_noneModeIgnoresEviction() {

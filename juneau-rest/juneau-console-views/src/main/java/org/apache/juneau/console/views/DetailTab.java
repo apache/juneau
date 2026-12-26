@@ -37,8 +37,6 @@ import org.apache.juneau.console.*;
  * 		.tab(DetailTab.<jsm>fields</jsm>(<js>"Details"</js>, <js>"id"</js>, <js>"name"</js>, <js>"price"</js>).columns(3))
  * 		.tab(DetailTab.<jsm>client</jsm>(<js>"Labels"</js>, <js>"pet-labels"</js>).endpoint(<js>"/pets/{id}/labels"</js>));
  * </p>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192", // Map keys read more clearly inline than as constants.

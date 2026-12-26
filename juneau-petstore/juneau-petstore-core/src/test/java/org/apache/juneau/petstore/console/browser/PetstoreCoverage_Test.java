@@ -77,6 +77,7 @@ class PetstoreCoverage_Test extends TestBase {
 		PetstoreTwins_BrowserTest.class,
 		PetstoreHookRegistry_BrowserTest.class,
 		PetstoreSwaggerUi_BrowserTest.class,
+		PetstoreServerExport_BrowserTest.class, PetstoreSortSticky_BrowserTest.class, PetstoreCopy_BrowserTest.class,
 		RibbonPreset_BrowserTest.class);
 
 	/** Parity ids not yet covered, each with what it waits on.  Remove a row when its browser test lands. */

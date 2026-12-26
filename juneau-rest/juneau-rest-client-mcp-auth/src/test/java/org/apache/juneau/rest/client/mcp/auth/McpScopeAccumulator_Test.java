@@ -26,8 +26,6 @@ import org.junit.jupiter.api.*;
 
 /**
  * Tests for {@link McpScopeAccumulator} (SEP-2350 order-preserving, exact-string-dedup scope union).
- *
- * @since 10.0.0
  */
 class McpScopeAccumulator_Test extends TestBase {
 

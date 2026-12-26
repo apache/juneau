@@ -47,8 +47,6 @@ import org.junit.jupiter.params.provider.*;
  * theme override path, and the CSRF document-shell channel. An app chrome authors only the thin
  * {@code <@console>…</@console>}; Juneau emits the whole {@code <!DOCTYPE html>} document, its head cascade, and its
  * body scaffold.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // MockRestClient/RestResponse are closed in try-with-resources; fluent assertStatus returns this.

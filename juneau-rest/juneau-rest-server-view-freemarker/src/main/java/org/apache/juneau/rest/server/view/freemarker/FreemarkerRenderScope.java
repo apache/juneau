@@ -27,8 +27,6 @@ import org.apache.juneau.rest.server.*;
  * always closes it in a {@code finally}, so directives such as {@code <@page toolkit=...>} can reach
  * the in-flight {@link RestRequest} (e.g. to call {@code ViewsMixin.viewAssetUrl}) without threading
  * it through every template model.
- *
- * @since 10.0.0
  */
 public final class FreemarkerRenderScope {
 

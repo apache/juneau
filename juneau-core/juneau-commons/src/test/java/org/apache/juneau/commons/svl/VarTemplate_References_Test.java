@@ -27,7 +27,7 @@ import org.junit.jupiter.api.*;
 /** Tests for {@link VarTemplate#references()}. */
 class VarTemplate_References_Test extends TestBase {
 
-	private static final VarResolver VR = VarResolver.create().defaultFunctions().allowFunctions("upper", "join", "$op.*").build();
+	private static final VarResolver VR = VarResolver.create().defaultFunctions().allowOnlyFunctions("upper", "join", "$op.*").build();
 
 	private static List<TemplateReference> refs(String t) {
 		return VR.compile(t).references();

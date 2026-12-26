@@ -99,7 +99,7 @@ function slot(env, id) {
 			message = String(error?.message ? error.message : error);
 		}
 		out.t2_threw = threw;
-		out.t2_namesMissingId = message.indexOf("id 'details'") >= 0;
+		out.t2_namesMissingId = message.includes("id 'details'");
 		out.t2_consoleError = rec.errorsMatching("id 'details'").length >= 1;
 		out.t2_probesNotStamped = probes.dataset.juneauRegion == null;
 		out.t2_probesNotEnrolled = probes.dataset.juneauRegionState == null;
@@ -125,7 +125,7 @@ function slot(env, id) {
 			message = String(error?.message ? error.message : error);
 		}
 		out.t3_threw = threw;
-		out.t3_namesBadPopulator = message.indexOf('no-such-populator') >= 0;
+		out.t3_namesBadPopulator = message.includes('no-such-populator');
 		out.t3_consoleError = rec.errorsMatching('no-such-populator').length >= 1;
 		out.t3_probesNotStamped = probes.dataset.juneauRegion == null;
 		out.t3_detailsNotStamped = details.dataset.juneauRegion == null;
@@ -219,11 +219,11 @@ function slot(env, id) {
 			&& settings.getAttribute('aria-current') === 'page'
 			&& instances.getAttribute('aria-current') !== 'page'
 			&& dash.getAttribute('aria-current') !== 'page';
-		out.t6_noSelectedClass = runtime.className.indexOf('selected') < 0
-			&& settings.className.indexOf('selected') < 0
-			&& instances.className.indexOf('selected') < 0
-			&& dash.className.indexOf('selected') < 0;
-		out.t6_noPillClass = nav.className.indexOf('jc-subtab') < 0 && settings.className.indexOf('jc-subtab') < 0;
+		out.t6_noSelectedClass = !runtime.className.includes('selected')
+			&& !settings.className.includes('selected')
+			&& !instances.className.includes('selected')
+			&& !dash.className.includes('selected');
+		out.t6_noPillClass = !nav.className.includes('jc-subtab') && !settings.className.includes('jc-subtab');
 	}
 
 	// =================================================================================================================
@@ -241,7 +241,7 @@ function slot(env, id) {
 		} catch (error) {
 			tableMessage = String(error?.message ? error.message : error);
 		}
-		out.t7_tableFormRejectedAsUnrecognized = tableMessage.indexOf('has an unrecognized binding') >= 0
+		out.t7_tableFormRejectedAsUnrecognized = tableMessage.includes('has an unrecognized binding')
 			&& rec.errorsMatching('unrecognized binding').length >= 1;
 		let stringMessage = '';
 		try {
@@ -250,7 +250,7 @@ function slot(env, id) {
 			stringMessage = String(error?.message ? error.message : error);
 		}
 		out.t7_juneauTableStringRejectedAsUnknownPopulator
-			= stringMessage.indexOf("no populator is registered under the name 'juneau-table'") >= 0
+			= stringMessage.includes("no populator is registered under the name 'juneau-table'")
 			&& rec.errorsMatching('juneau-table').length >= 1;
 		out.t7_notStamped = incidents.dataset.juneauRegion == null;
 		out.t7_defaultDidNotRun = defaultRan === false;

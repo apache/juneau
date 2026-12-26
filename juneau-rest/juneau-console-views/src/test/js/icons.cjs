@@ -136,19 +136,19 @@ async function runScenario(opts) {
 
 	env.setFetch(function (url) {
 		url = String(url);
-		if (url.indexOf('repl') !== -1) {
+		if (url.includes('repl')) {
 			if (opts.failReplacement) return Promise.reject(new Error('network blocked'));
 			if (opts.notFoundReplacement) return Promise.resolve(jsonResponse('', { status: 404 }));
 			return Promise.resolve(jsonResponse(opts.replacementSvg || ''));
 		}
-		if (url.indexOf('ovr') !== -1) return Promise.resolve(jsonResponse(opts.overrideSvg || ''));
-		if (url.indexOf('juneau-symbols-lucide.svg') !== -1) {
+		if (url.includes('ovr')) { return Promise.resolve(jsonResponse(opts.overrideSvg || '')); }
+		if (url.includes('juneau-symbols-lucide.svg')) {
 			if (opts.lucide404) return Promise.resolve(jsonResponse('', { status: 404 }));
 			return Promise.resolve(jsonResponse(LUCIDE_SVG));
 		}
-		if (url.indexOf('juneau-symbols-material.svg') !== -1)
+		if (url.includes('juneau-symbols-material.svg'))
 			return Promise.resolve(opts.materialGate).then(function () { return jsonResponse(MATERIAL_SVG); });
-		if (url.indexOf('juneau-symbols.svg') !== -1) return Promise.resolve(jsonResponse(SHIPPED_SVG));
+		if (url.includes('juneau-symbols.svg')) { return Promise.resolve(jsonResponse(SHIPPED_SVG)); }
 		return Promise.resolve(jsonResponse('', { status: 404 }));
 	});
 
@@ -243,12 +243,12 @@ const OVR_SVG =
 			w_search: r.stems.search,
 			w_settings: r.stems.settings,
 			namesCount: r.names.length,
-			hasSort: r.names.indexOf('sort') !== -1,
-			hasFirstPage: r.names.indexOf('first_page') !== -1,
-			hasLastPage: r.names.indexOf('last_page') !== -1,
-			hasChevronleft: r.names.indexOf('chevronleft') !== -1,
-			hasSearchStem: r.names.indexOf('search') !== -1,
-			hasTrash: r.names.indexOf('trash') !== -1,
+			hasSort: r.names.includes('sort'),
+			hasFirstPage: r.names.includes('first_page'),
+			hasLastPage: r.names.includes('last_page'),
+			hasChevronleft: r.names.includes('chevronleft'),
+			hasSearchStem: r.names.includes('search'),
+			hasTrash: r.names.includes('trash'),
 			trashMarkup: probe.NS.icons.resolveIcon('trash') || null,
 			stemsCount: probe.NS.icons.stems().length,
 			nameToStem: {
@@ -269,7 +269,7 @@ const OVR_SVG =
 			w_settings: s.report.stems.settings,
 			w_close: s.report.stems.close,
 			w_brandnew: s.report.stems.brandnew,
-			hasClose: s.report.names.indexOf('close') !== -1
+			hasClose: s.report.names.includes('close')
 		};
 	}
 
@@ -298,7 +298,7 @@ const OVR_SVG =
 			layers: s.report.layers,
 			w_settings: s.report.stems.settings,
 			w_search: s.report.stems.search,
-			warned: s.warns.some(function (w) { return w.indexOf('replacement sprite failed') !== -1; })
+			warned: s.warns.some(function (w) { return w.includes('replacement sprite failed'); })
 		};
 	}
 
@@ -316,8 +316,8 @@ const OVR_SVG =
 			searchEqPrefixed: icons.resolveIcon('search') === icons.resolveIcon('juneau-sym-search'),
 			searchNotNull: icons.resolveIcon('search') != null,
 			unknownNull: icons.resolveIcon('definitely-not-an-icon') === null,
-			unknownWarned: s.warns.some(function (w) { return w.indexOf("unknown icon 'definitely-not-an-icon'") !== -1; }),
-			newStemResolved: typeof icons.resolveIcon('brandnew') === 'string' && icons.resolveIcon('brandnew').indexOf('#juneau-sym-brandnew') !== -1
+			unknownWarned: s.warns.some(function (w) { return w.includes("unknown icon 'definitely-not-an-icon'"); }),
+			newStemResolved: typeof icons.resolveIcon('brandnew') === 'string' && icons.resolveIcon('brandnew').includes('#juneau-sym-brandnew')
 		};
 	}
 
@@ -329,7 +329,7 @@ const OVR_SVG =
 		out.s_late = {
 			sameReport: lateReport === before,
 			w_search_unchanged: lateReport.stems.search,
-			warned: s.warns.some(function (w) { return w.indexOf('after the sprite load began') !== -1; })
+			warned: s.warns.some(function (w) { return w.includes('after the sprite load began'); })
 		};
 	}
 
@@ -353,12 +353,12 @@ const OVR_SVG =
 		const after = s.NS.icons.resolveIcon('sort');
 		const winner = s.sprite().childNodes.find(function (c) { return c.attrs.id === 'juneau-sym-sort'; });
 		out.s_sort = {
-			useBeforeLoad: before.indexOf('<use href="#juneau-sym-sort"') !== -1,
-			noInlineArtBeforeLoad: before.indexOf('<path') === -1 && before.indexOf(' d=') === -1,
+			useBeforeLoad: before.includes('<use href="#juneau-sym-sort"'),
+			noInlineArtBeforeLoad: !before.includes('<path') && !before.includes(' d='),
 			prefixedSame: before === beforePrefixed,
 			sameMarkupAfterLoad: before === after,
 			winnerLayer: report.stems.sort,
-			spriteHoldsOverrideArt: winner?.innerHTML.indexOf('M1 1') !== -1
+			spriteHoldsOverrideArt: winner?.innerHTML.includes('M1 1')
 		};
 	}
 
@@ -371,7 +371,7 @@ const OVR_SVG =
 		out.s_newGlyphs = {
 			plus: n2s.plus, play: n2s.play, restore: n2s.restore, tune: n2s.tune, columns: n2s.columns, settings: n2s.settings,
 			unknownNull: icons.resolveIcon('no-such-glyph-j1080') === null,
-			unknownWarned: s.warns.some(function (w) { return w.indexOf('no-such-glyph-j1080') !== -1; })
+			unknownWarned: s.warns.some(function (w) { return w.includes('no-such-glyph-j1080'); })
 		};
 	}
 
@@ -400,7 +400,7 @@ const OVR_SVG =
 		shipped.sort(byCodePoint);
 		out.s_catalog = {
 			stemsMatchShipped: JSON.stringify(stems) === JSON.stringify(shipped),
-			brandnewInStems: stems.indexOf('brandnew') !== -1,
+			brandnewInStems: stems.includes('brandnew'),
 			brandnewResolves: typeof s.NS.icons.resolveIcon('brandnew') === 'string'
 		};
 	}
@@ -442,7 +442,7 @@ const OVR_SVG =
 			staleResolvesToCurrent: staleReport === freshReport,
 			stemsStillShipped: s.NS.icons.stems().length,
 			spriteSymbols: s.sprite().childNodes.length,
-			gateStaysClosed: lateReport === freshReport && s.warns.some(function (w) { return w.indexOf('after the sprite load began') !== -1; })
+			gateStaysClosed: lateReport === freshReport && s.warns.some(function (w) { return w.includes('after the sprite load began'); })
 		};
 	}
 
@@ -455,7 +455,7 @@ const OVR_SVG =
 			replacementLayer: report.layers.replacement,
 			searchWinner: report.stems.search,
 			copyWinner: report.stems.copy,
-			spriteHasSearch: s.NS.icons.stems().indexOf('search') !== -1,
+			spriteHasSearch: s.NS.icons.stems().includes('search'),
 			noWarn: s.warns.length === 0
 		};
 	}
@@ -468,7 +468,7 @@ const OVR_SVG =
 			circleWinner: s.report.stems.circle_check,
 			searchWinner: s.report.stems.search,
 			circleResolves: s.NS.icons.nameToStem().circle_check,
-			shippedExcludesLucide: s.NS.icons.stems().indexOf('circle_check') === -1,
+			shippedExcludesLucide: !s.NS.icons.stems().includes('circle_check'),
 			noWarn: s.warns.length === 0
 		};
 		const f = await runScenario({ dev: true, lucide404: true });

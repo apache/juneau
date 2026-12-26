@@ -62,8 +62,6 @@ import org.apache.http.protocol.*;
  * <p>
  * A guarded lease on a proxy route is refused: the pin would check the proxy's address, not the target's, and the
  * proxy then connects to the target unchecked.
- *
- * @since 10.0.0
  */
 final class SsrfGuardConnectionManager implements HttpClientConnectionManager {
 

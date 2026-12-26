@@ -39,8 +39,6 @@ import org.junit.jupiter.api.*;
  * {@code REQUEST_ID}/{@code getRequestId}/{@code X-Request-Id}).  The final case is the documented <b>anti-pattern</b>:
  * pointing an auth guard at {@code X-Request-Id} turns a client-supplied correlation id into the credential &mdash;
  * "this is how you shoot yourself in the foot", and is out-of-contract / unsupported.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource"  // MockRestClient instances are short-lived test fixtures.

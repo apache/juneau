@@ -82,6 +82,7 @@ import org.apache.juneau.http.classic.remote.RrpcInterfaceMeta;
 import org.apache.juneau.http.classic.resource.*;
 import org.apache.juneau.http.remote.*;
 import org.apache.juneau.marshall.*;
+import org.apache.juneau.marshall.avro.*;
 import org.apache.juneau.marshall.bson.*;
 import org.apache.juneau.marshall.cbor.*;
 import org.apache.juneau.marshall.hjson.*;
@@ -89,6 +90,8 @@ import org.apache.juneau.marshall.hocon.*;
 import org.apache.juneau.marshall.html.*;
 import org.apache.juneau.marshall.httppart.*;
 import org.apache.juneau.marshall.ini.*;
+import org.apache.juneau.marshall.ion.*;
+import org.apache.juneau.marshall.javaprops.*;
 import org.apache.juneau.marshall.jcs.*;
 import org.apache.juneau.marshall.json.*;
 import org.apache.juneau.marshall.json5.*;
@@ -105,6 +108,7 @@ import org.apache.juneau.marshall.parser.ParseException;
 import org.apache.juneau.marshall.plaintext.*;
 import org.apache.juneau.marshall.prototext.*;
 import org.apache.juneau.marshall.serializer.*;
+import org.apache.juneau.marshall.smile.*;
 import org.apache.juneau.marshall.toml.*;
 import org.apache.juneau.marshall.uon.*;
 import org.apache.juneau.marshall.urlencoding.*;
@@ -5571,13 +5575,18 @@ public class RestClient extends MarshallingContextable implements HttpClient, Cl
 					OpenApiSerializer.class,
 					BsonSerializer.class,
 					CborSerializer.class,
+					SmileSerializer.class,
+					IonSerializer.class,
+					IonBinarySerializer.class,
 					MsgPackSerializer.class,
 					ParquetSerializer.class,
+					AvroSerializer.class,
 					PlainTextSerializer.class,
 					TomlSerializer.class,
 					HjsonSerializer.class,
 					HoconSerializer.class,
 					IniSerializer.class,
+					JavaPropsSerializer.class,
 					PrototextSerializer.class,
 					MarkdownSerializer.class
 				)
@@ -5593,13 +5602,18 @@ public class RestClient extends MarshallingContextable implements HttpClient, Cl
 					OpenApiParser.class,
 					BsonParser.class,
 					CborParser.class,
+					SmileParser.class,
+					IonParser.class,
+					IonBinaryParser.class,
 					MsgPackParser.class,
 					ParquetParser.class,
+					AvroParser.class,
 					PlainTextParser.class,
 					TomlParser.class,
 					HjsonParser.class,
 					HoconParser.class,
 					IniParser.class,
+					JavaPropsParser.class,
 					PrototextParser.class,
 					MarkdownParser.class
 				);

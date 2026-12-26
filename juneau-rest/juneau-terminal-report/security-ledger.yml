@@ -129,16 +129,16 @@ files:
     note: ReportReaders selects readers from fixed kind set via switch with no defaults.
     depends-on: {}
   src/main/java/org/apache/juneau/terminal/report/ReportResult.java:
-    blob: 8657f3a0d990f27e43ce88e1f3f42de11f30273c
+    blob: fd5d2db1af693c1b969fd8d5b2afa5d3da240b4e
     tier: 1
     tier-source: rules
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
-    reviewer: haiku
-    note: ReportResult validates fw against pattern and clips all string outputs within bounds.
+    reviewer: sonnet
+    note: Record with pattern-checked framework id and clipped text
     depends-on: {}
   src/main/java/org/apache/juneau/terminal/report/ReportTest.java:
     blob: c8db2002d5da2b9ca6d25db654a8a3f5d259c55b
@@ -181,13 +181,13 @@ files:
     blob: ecede8c19b362c06c2b1fb275eed44a14bf8deb4
     tier: 1
     tier-source: rules
-    status: reviewed-safe
+    status: needs-review
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: "TerminalEvent: plain library class with accessors and helpers in module juneau-terminal-report"
+    note: ""
     depends-on:
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json/JsonParserSession.java: d2480368982a4e275fe58d656b222644ee2b4006
   src/main/java/org/apache/juneau/terminal/report/TerminalViewChecks.java:

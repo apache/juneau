@@ -30,8 +30,6 @@ import org.apache.juneau.rest.server.guard.*;
  * 	<li class='ja'>{@link Child}
  * 	<li class='ja'>{@link Rest#childrenDefs()}
  * </ul>
- *
- * @since 10.0.0
  */
 public class ChildAnnotation {
 

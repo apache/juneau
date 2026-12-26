@@ -27,8 +27,6 @@ import java.util.function.*;
  * <p>
  * Mirrors the semantics of {@code BasicStringPart} from {@code juneau-rest-common-classic} without
  * the Apache HttpCore dependency.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S9149" // Public Juneau DSL factory; hiding parent of()/create() is intentional.

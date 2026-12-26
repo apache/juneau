@@ -26,8 +26,6 @@ import org.junit.jupiter.api.*;
 
 /**
  * Tests for {@link HandshakeHosts}.
- *
- * @since 10.0.0
  */
 class HandshakeHosts_Test extends TestBase {
 

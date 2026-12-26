@@ -25,7 +25,7 @@ import org.junit.jupiter.api.*;
 /** Tests for {@link EncodingFunctions}. */
 class EncodingFunctions_Test extends TestBase {
 
-	private final VarResolver vr = VarResolver.create().functions(EncodingFunctions.ALL).build();
+	private final VarResolver vr = VarResolver.create().allowFunctions("*").functions(EncodingFunctions.ALL).build();
 
 	@Test void a01_base64_roundtrip() {
 		var encoded = vr.resolve("#{base64Encode('hello')}");

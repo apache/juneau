@@ -35,8 +35,6 @@ import com.sun.net.httpserver.*;
  * The live HTTP and happy-path file paths require OpenSAML to be fully initialized with a real
  * metadata XML document; those are tested in the validator integration tests.  This class covers
  * the defensive guard branches that execute before any OpenSAML call.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S5778"  // assertThrows lambdas with chained calls; intermediate invocations do not throw in practice

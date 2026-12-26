@@ -112,27 +112,27 @@ public final class StorePageBuilders {
 				.view("recent", "Recent orders", v -> v.section(SwitcherCards.table(recentOrders(qs))))
 				.view("revenue", "Revenue", v -> v
 					.section("chart", "Chart", ChartDef.line("revenue-chart").src("/console/store/stats/revenue")
-						.x("day", null, "Day").series("revenue", "Revenue").toCardSpec())
+						.x("day", null, "Day").series("revenue", "Revenue").a11y("Line chart of revenue per day", true).toCardSpec())
 					.section("data", "Data", dataCard("revenue-data", "/console/store/stats/revenue", "day", "Day", "revenue", "Revenue"))
 					.initialSection("chart"))
 				.view("orders", "Orders", v -> v
 					.section("chart", "Chart", ChartDef.line("orders-trend").src("/console/store/stats/daily")
 						.x("day", null, "Day").series("placed", "Placed").series("delivered", "Delivered", "ok")
-						.onClickHref("/console/orders?state=day({day})").toCardSpec())
+						.onClickHref("/console/orders?state=day({day})").a11y("Line chart of orders placed and delivered per day", true).toCardSpec())
 					.section("data", "Data", dataCard("orders-data", "/console/store/stats/daily", "day", "Day", "placed", "Placed", "delivered", "Delivered"))
 					.initialSection("chart"))
 				.view("pets", "Pets", v -> v
 					.section("species", "Species", ChartDef.donut("by-species").src("/console/store/stats/species")
-						.label("species").value("count").center("total").dataTab().toCardSpec())
+						.label("species").value("count").center("total").dataTab().a11y("Donut chart of pets by species", true).toCardSpec())
 					.section("status", "Status", ChartDef.bar("by-status").src("/console/store/stats/status")
-						.x("status").series("count", "Pets").dataTab().toCardSpec())
+						.x("status").series("count", "Pets").dataTab().a11y("Bar chart of pets by status", true).toCardSpec())
 					.section("treemap", "Treemap", ChartDef.treemap("pets-map").src("/console/store/stats/pets")
 						.groupBy("species", "status").label("name")
 						.colorBy("status", ChartDef.legendItem("AVAILABLE", "Available", "ok"),
 							ChartDef.legendItem("PENDING", "Pending", "warning"),
 							ChartDef.legendItem("SOLD", "Sold", null))
 						.tileFields("id", "name", "species", "status")
-						.onClickAction(PetsPageBuilders.editPetAction(OnSuccess.REDRAW)).dataTab().toCardSpec())
+						.onClickAction(PetsPageBuilders.editPetAction(OnSuccess.REDRAW)).dataTab().a11y("Treemap of pets grouped by species and status", true).toCardSpec())
 					.initialSection("species"))
 				.view("hours", "Store hours", v -> v.section(CardSpec.html("hours").title("Store hours").src("/console/store/fragments/hours")))
 				.toCardSpec());
@@ -148,10 +148,10 @@ public final class StorePageBuilders {
 					Column.create("shipDate").label("Ship date").render("date"),
 					Column.create("status").label("Status").render(PillRenders.orderStatus()))
 				.columnConfig(true)
-				.ribbon(Ribbons.standard()
+				.ribbon(Ribbons.standard().exportButtons("export-copy", "csv")
 					.create(RibbonItem.dialog("new-order").title("+ New order").symbol("plus")
 						.form("/console/orders/new-form").endpoint("/console/orders").method(Method.POST).onSuccess(OnSuccess.REDRAW))
-					.export("excel", "pdf")
+					.exportOptional("excel", "pdf")
 					.build())
 				.quickStats("store", storeQuickStats(qs));
 	}

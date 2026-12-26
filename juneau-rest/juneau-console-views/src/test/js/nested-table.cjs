@@ -65,7 +65,7 @@ function elMatchesCompound(node, sel) {
 		matchedSomething = true;
 		if (tok.startsWith('.')) {
 			const raw = ' ' + (node.className || node.getAttribute('class') || '') + ' ';
-			if (raw.indexOf(' ' + tok.slice(1) + ' ') < 0) return false;
+			if (!raw.includes(' ' + tok.slice(1) + ' ')) { return false; }
 		} else if (tok.startsWith('[')) {
 			const am = /^\[([\w:-]+)(?:="([^"]*)")?\]$/.exec(tok);
 			const v = node.getAttribute(am[1]);
@@ -233,8 +233,8 @@ const optsS = { ajax: { beforeSend: function (jqXHR, settings) { settings.url = 
 I.applyNestedScope(optsS, { param: 'parentId', parentId: function () { return 'a1'; } });
 const settingsS = { url: '/d' };
 optsS.ajax.beforeSend(null, settingsS);
-out.scope_server_ribbonKept = settingsS.url.indexOf('rb=1') >= 0;
-out.scope_server_paramAdded = settingsS.url.indexOf('parentId=a1') >= 0;
+out.scope_server_ribbonKept = settingsS.url.includes('rb=1');
+out.scope_server_paramAdded = settingsS.url.includes('parentId=a1');
 
 // Client-mode-like: no pre-existing beforeSend or data fn -> a data fn is installed that adds the scope param.
 const optsC = { ajax: { dataSrc: '' } };
@@ -293,31 +293,31 @@ out.bo_server_hasBeforeSend = typeof optsSv.ajax.beforeSend === 'function';
 out.bo_server_hasJsonDataFn = typeof optsSv.ajax.data === 'function';
 const settingsSv = { url: '/d' };
 optsSv.ajax.beforeSend(null, settingsSv);
-out.bo_server_urlHasRibbon = settingsSv.url.indexOf('rb=1') >= 0;
-out.bo_server_urlHasScope = settingsSv.url.indexOf('parentId=a1') >= 0;
+out.bo_server_urlHasRibbon = settingsSv.url.includes('rb=1');
+out.bo_server_urlHasScope = settingsSv.url.includes('parentId=a1');
 
 // CSRF on the server-mode data request: the token rides beforeSend's jqXHR.setRequestHeader, resolved per request.
-function csrfHeadersFor(tableEl) {
+function requestTokenHeadersFor(tableEl) {
 	const o = I.buildOptions(serverView, { table: tableEl });
 	const sent = {};
 	o.ajax.beforeSend({ setRequestHeader: function (k, v) { sent[k] = v; } }, { url: '/d' });
 	return sent;
 }
-const csrfTable = el('table');
-csrfTable.dataset.juneauCsrf = 'tok-table';
-out.bo_csrf_table = csrfHeadersFor(csrfTable);
-const csrfTableCustom = el('table');
-csrfTableCustom.dataset.juneauCsrf = 'tok-c';
-csrfTableCustom.dataset.juneauCsrfHeader = 'X-My-Csrf';
-out.bo_csrf_customHeader = csrfHeadersFor(csrfTableCustom);
-out.bo_csrf_none = csrfHeadersFor(el('table'));
-out.bo_csrf_blank = (function () { const t = el('table'); t.dataset.juneauCsrf = '  '; return csrfHeadersFor(t); })();
+const requestTokenTable = el('table');
+requestTokenTable.dataset.juneauCsrf = 'tok-table';
+out.bo_requestToken_table = requestTokenHeadersFor(requestTokenTable);
+const requestTokenTableCustom = el('table');
+requestTokenTableCustom.dataset.juneauCsrf = 'tok-c';
+requestTokenTableCustom.dataset.juneauCsrfHeader = 'X-My-Csrf';
+out.bo_requestToken_customHeader = requestTokenHeadersFor(requestTokenTableCustom);
+out.bo_requestToken_none = requestTokenHeadersFor(el('table'));
+out.bo_requestToken_blank = (function () { const t = el('table'); t.dataset.juneauCsrf = '  '; return requestTokenHeadersFor(t); })();
 const savedDocQs = document.querySelector;
 document.querySelector = function (sel) {
 	return sel === 'meta[name="csrf-token"]' ? { getAttribute: function () { return 'tok-meta'; } } : null;
 };
-out.bo_csrf_metaFallback = csrfHeadersFor(el('table'));
-out.bo_csrf_tableBeatsMeta = csrfHeadersFor(csrfTable);
+out.bo_requestToken_metaFallback = requestTokenHeadersFor(el('table'));
+out.bo_requestToken_tableBeatsMeta = requestTokenHeadersFor(requestTokenTable);
 document.querySelector = savedDocQs;
 
 // Column-scoped ribbon filters: ribbon.ribbonColumnSearches's output lands in the
@@ -747,7 +747,7 @@ out.td_markerCleared1 = t1.table.dataset.juneauNestedInit == null;
 out.td_ctxNulled1 = t1.table.__juneauCtx == null;
 out.td_plainUntouched = plainTable.__juneauCtx == null && plainTable.dataset.juneauNestedInit == null;
 // Zero live handles afterwards: every poll timer cleared, every job stream closed.
-out.td_timersCleared = clearedIntervals.indexOf(t1.timerId) >= 0 && clearedIntervals.indexOf(t2.timerId) >= 0;
+out.td_timersCleared = clearedIntervals.includes(t1.timerId) && clearedIntervals.includes(t2.timerId);
 out.td_streamsClosed = t1.closed() === 1 && t2.closed() === 1;
 
 // Depth-first: a table inside another table's open detail panel is destroyed BEFORE the table that holds it.

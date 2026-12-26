@@ -26,35 +26,35 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-20"
     reviewed-tier: 0
     reviewer: haiku
-    note: configuration interface extending BasicUniversalConfig with RDF marshallers
+    note: serializer and parser list for RDF config
     depends-on:
-      juneau-core/juneau-marshall-rdf:src/main/java/org/apache/juneau/marshall/jena/RdfParserSession.java: a64da7155ffc6a8a2d0e4ad98da3b94756e2b694
-      juneau-core/juneau-marshall-rdf:src/main/java/org/apache/juneau/marshall/jena/RdfStreamParserSession.java: e00fd48953842ac631ad8f5b9d35e25ad693f77f
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+      juneau-core/juneau-marshall-rdf:src/main/java/org/apache/juneau/marshall/jena/RdfParserSession.java: 98bfa33c9e7fb39a565cbfbbc9dee178a1e3879d
+      juneau-core/juneau-marshall-rdf:src/main/java/org/apache/juneau/marshall/jena/RdfStreamParserSession.java: 386c752bd3c9e54ec7c8a3c7bb44cbee1fff8b4f
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: a09db8dcc5f9f33886b16625698ed8f74545ff9d
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 52a07e273d4ada3e0d4a3a7f616867b06c079027
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlDocSerializerSession.java: df3382ca8bb8ae2980790c11504d61383686a01b
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlParserSession.java: 8d570291a033f79b96298fd2ddb9b583a4e8330f
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlSchemaDocSerializerSession.java: f13ebddbc690c6f3389106589865303df9f33b30
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlSchemaSerializerSession.java: 78933938934991e37e6f3b01d62b04d8c285ff15
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlSerializerSession.java: 4329f3aafee7c2e99715bd5cbf3e23786a7e6d68
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlStrippedDocSerializerSession.java: 5e93a0c74f8f09641e8228544c0dc4a6433ebad8
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlTag.java: f7c1b2db187f4a60a5294a08824c1f01f9d791b8
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json/JsonParserSession.java: 35438fdc29f732c178d50a342fde1cc7abbcda0a
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json5/Json5ParserSession.java: 4ce65dd559533f6cb26ecc190e2496cfc4084d6d
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/msgpack/MsgPackParserSession.java: fb8118dccace3326548925325fe02355814ac693
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/oapi/OpenApiParserSession.java: 28a3533ef347bd831cfbfbc97b030785588556aa
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlTag.java: e8690d31054cef26101b331fa5ba0cc69550cfdd
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json/JsonParserSession.java: d2480368982a4e275fe58d656b222644ee2b4006
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json5/Json5ParserSession.java: d7e7423d5f4319d5d64277285b3fd9b0ba303de9
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/msgpack/MsgPackParserSession.java: db9b482d24de9b8787095989b1c665f314da0ab0
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/oapi/OpenApiParserSession.java: d7c6bbccb7e259224099b6a424b3adedb30c0fc1
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/plaintext/PlainTextParserSession.java: 13f24d2c7d569bc1475f17d274e4ca5a80351df6
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/uon/UonParserSession.java: 32e956c0747401ad0ec903312978844441ab3c13
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/uon/UonParserSession.java: 3250ba8cc57ff9a1b4a373123187be272fdd6d64
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/urlencoding/UrlEncodingParserSession.java: 5dbe64bebb5017f95565c807b683a5cc70b0690d
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlConfig.java: 4ddabd72a42a9969d741c190a0613609a44b1c25
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlEventAllocator.java: 7ed203cba0fae4f35941fabb8911e27d806e6050
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlParser.java: e4ffd068f47e017f1e857762423d1c8995ffbc1c
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlParserSession.java: c6e1c5f8c7861509b518b552ffb8687cb766d306
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlReader.java: afb9640703ee8f57eb627f596fc4c0a22d11a873
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlParserSession.java: d51ec6bbb5f2c83b658cb4a3a93d25896d088c75
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlReader.java: f6cb3a6aa0c043d4018b44d5cf0c24b369b69e44
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlReporter.java: e75501a3b9a8e15e5c092ab210b94d908ac767bb
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlResolver.java: 19ba3ae5782790eb4a733364f7c736f0e073379c
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/xml/XmlUtils.java: 7923d15b043cf1c76d17d949a004390d3b06d766
-      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a

@@ -52,8 +52,6 @@ import org.junit.jupiter.api.*;
  * <p class='bconsole'>
  * 	mvn -pl juneau-rest/juneau-console-views test -Dtest=ViewsJs_NestedTable_Test
  * </p>
- *
- * @since 10.0.0
  */
 class ViewsJs_NestedTable_Test extends TestBase {
 
@@ -162,13 +160,13 @@ class ViewsJs_NestedTable_Test extends TestBase {
 		assertBean(report(), "bo_server_urlHasRibbon,bo_server_urlHasScope", "true,true");
 	}
 
-	@Test void a02b_serverMode_dataRequestCarriesCsrfHeader() {
-		assertBean(report(), "bo_csrf_table,bo_csrf_customHeader,bo_csrf_metaFallback,bo_csrf_tableBeatsMeta",
+	@Test void a02b_serverMode_dataRequestCarriesRequestTokenHeader() {
+		assertBean(report(), "bo_requestToken_table,bo_requestToken_customHeader,bo_requestToken_metaFallback,bo_requestToken_tableBeatsMeta",
 			"{X-Csrf-Token=tok-table},{X-My-Csrf=tok-c},{X-Csrf-Token=tok-meta},{X-Csrf-Token=tok-table}");
 	}
 
-	@Test void a02c_serverMode_noCsrfHeaderWithoutToken() {
-		assertBean(report(), "bo_csrf_none,bo_csrf_blank", "{},{}");
+	@Test void a02c_serverMode_noRequestTokenHeaderWithoutToken() {
+		assertBean(report(), "bo_requestToken_none,bo_requestToken_blank", "{},{}");
 	}
 
 	@Test void a03_applyNestedScope_server_wrapsBeforeSend_keepsRibbonAppendsScope() {

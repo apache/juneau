@@ -226,7 +226,7 @@ class ViewsJs_RibbonNormalize_Test extends TestBase {
 
 	@Test void d02_printSurvivesExportButtonResolutionWithNoExtraDepsPresent() {
 		var r = report();
-		assertEquals("copy,print", r.get("pure_print_resolvedFromAlwaysOnButtons"),
+		assertEquals("export-copy,print", r.get("pure_print_resolvedFromAlwaysOnButtons"),
 			() -> "print needs no extra dep (unlike excel/pdf), so it must resolve from an always-on `buttons` "
 				+ "list even with jszip/pdfmake both absent: " + r);
 	}
@@ -241,7 +241,7 @@ class ViewsJs_RibbonNormalize_Test extends TestBase {
 		var r = report();
 		// print must render as its own button, not be silently dropped. dom_print_buttonTitles's value embeds a
 		// comma ("copy,print") - harmless, see note on b02 above.
-		assertBean(r, "dom_print_groupCount,dom_print_buttonCount,dom_print_buttonTitles", "1,2,copy,print");
+		assertBean(r, "dom_print_groupCount,dom_print_buttonCount,dom_print_buttonTitles", "1,2,export-copy,print");
 	}
 
 	@Test void d05_collapseAllRendersOneButtonThatInvokesCtxCollapseAllDetailRowsOnClick() {
@@ -432,7 +432,7 @@ class ViewsJs_RibbonNormalize_Test extends TestBase {
 	}
 
 	@Test void j05_everyRenderedButtonCarriesItsRibbonId() {
-		assertEquals("search,copy,csv,link,collapse,columns,reset,refresh", report().get("ids_all"));
+		assertEquals("search,export-copy,csv,link,collapse,columns,reset,refresh", report().get("ids_all"));
 	}
 
 	@Test void j06_ownershipIsResetOnEachBuild() {

@@ -67,8 +67,6 @@ import jakarta.servlet.annotation.*;
  * 	<li class='jm'>{@link RestContext#resolveTopLevelPaths(Class, Object, org.apache.juneau.commons.inject.BeanStore)}
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerComposition">REST Server — Mixins and Multi-Mount Paths</a>
  * </ul>
- *
- * @since 10.0.0
  */
 @HandlesTypes(RestServlet.class)
 public class JuneauRestServletContainerInitializer implements ServletContainerInitializer {

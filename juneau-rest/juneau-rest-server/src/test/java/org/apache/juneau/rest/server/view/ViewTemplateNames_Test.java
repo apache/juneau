@@ -23,8 +23,6 @@ import org.junit.jupiter.api.*;
 
 /**
  * Unit tests for {@link ViewTemplateNames}.
- *
- * @since 10.0.0
  */
 class ViewTemplateNames_Test extends TestBase {
 

@@ -37,6 +37,10 @@ import org.apache.juneau.marshall.*;
  * <p>
  * All other data types are left as-is.
  *
+ * <p>
+ * Each value is resolved once.  A value read through an inner map (see {@link #inner(Map)}) that is itself a
+ * {@link ResolvingMarshalledMap} has already been resolved by that map and is returned as-is.
+ *
  * <h2 class='section'>See Also:</h2><ul>
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/MarshallSimpleVariableLanguage">Marshall Simple Variable Language</a>
  * </ul>
@@ -93,7 +97,14 @@ public class ResolvingMarshalledMap extends MarshalledMap {
 
 	@Override /* Overridden from Map */
 	public Object get(Object key) {
-		return varResolver.resolve(super.get(key));
+		// A value read through an inner ResolvingMarshalledMap was already resolved there, so it is not resolved again.
+		var o = super.get(key);
+		return super.isResolvedValue(key) ? o : varResolver.resolve(o);
+	}
+
+	@Override /* Overridden from MarshalledMap */
+	boolean isResolvedValue(Object key) {
+		return true;
 	}
 
 	@Override /* Overridden from MarshalledMap */

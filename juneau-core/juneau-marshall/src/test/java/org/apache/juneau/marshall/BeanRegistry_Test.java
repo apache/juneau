@@ -41,4 +41,23 @@ class BeanRegistry_Test extends TestBase {
 		assertNull(reg.getTypeName((ClassMeta<?>)null));
 		assertNull(reg.getTypeName((Class<?>)null));
 	}
+
+	@Test void getClassMeta_arrayDimensions() {
+		var bc = MarshallingContext.create().beanDictionary(A.class).build();
+		var reg = bc.getBeanRegistry();
+
+		assertEquals(A[].class, reg.getClassMeta("A^").inner());
+		assertEquals(A[][].class, reg.getClassMeta("A^^").inner());
+		assertNull(reg.getClassMeta("B^^"));
+		assertNull(reg.getClassMeta("^^^"));
+	}
+
+	@Test void getClassMeta_excessiveArrayDimensions() {
+		var bc = MarshallingContext.create().beanDictionary(A.class).build();
+		var reg = bc.getBeanRegistry();
+
+		assertNull(reg.getClassMeta("A" + "^".repeat(256)));
+		assertNull(reg.getClassMeta("A" + "^".repeat(200_000)));
+		assertNotNull(reg.getClassMeta("A" + "^".repeat(255)));
+	}
 }

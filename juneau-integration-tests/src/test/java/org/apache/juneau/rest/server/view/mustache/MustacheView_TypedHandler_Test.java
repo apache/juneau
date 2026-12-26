@@ -51,8 +51,6 @@ import org.junit.jupiter.api.*;
  * <h5 class='section'>See Also:</h5><ul>
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/MustacheViewSupport">Mustache View Support</a>
  * </ul>
- *
- * @since 10.0.0
  */
 class MustacheView_TypedHandler_Test extends ViewIntegrationTestBase {
 

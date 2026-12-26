@@ -112,8 +112,6 @@ public class Range extends HttpStringHeader {
 	 * 	<li class='jc'>{@link Range}
 	 * 	<li class='extlink'><a class='doclink' href='https://www.rfc-editor.org/rfc/rfc7233'>RFC 7233 - HTTP/1.1 Range Requests</a>
 	 * </ul>
-	 *
-	 * @since 10.0.0
 	 */
 	public static class Builder {
 

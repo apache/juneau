@@ -18,8 +18,6 @@ package org.apache.juneau.rest.auth.oauth.oidc;
 
 /**
  * Thrown by {@link OidcDiscoveryClient#discover()} when the IdP returns metadata that cannot be parsed.
- *
- * @since 10.0.0
  */
 public class OidcDiscoveryException extends Exception {
 

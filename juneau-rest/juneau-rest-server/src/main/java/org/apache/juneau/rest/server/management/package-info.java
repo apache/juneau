@@ -26,15 +26,13 @@
  * <p>
  * <b>Exposure policy (deny-by-default for mutating/sensitive ops):</b> the {@code /loggers} read endpoints are
  * always on, but the set-level writes are deny-by-default via {@link org.apache.juneau.rest.server.management.LoggersSettings LoggersSettings};
- * the {@code /threaddump} and {@code /heapdump} diagnostics are deny-by-default via
- * {@link org.apache.juneau.rest.server.management.DumpsSettings DumpsSettings}.  No auth provider is auto-wired &mdash; a
- * consumer opts each sensitive op in explicitly by registering the corresponding settings bean.
+ * the {@code /threaddump} and {@code /heapdump} diagnostics are deny-by-default via the
+ * management level ({@link org.apache.juneau.rest.server.Rest#management() @Rest(management)}).  No auth provider is auto-wired &mdash; a
+ * consumer opts in explicitly by setting the level on the host resource.
  *
  * <p>
  * The {@code /metrics} Micrometer-registry adapter lives in the {@code juneau-rest-server-metrics-micrometer}
  * module; the {@code /info} endpoint and the convenience {@code BasicActuatorGroup} assembly live in the
  * {@code juneau-microservice} module, where the manifest/build metadata they surface is available.
- *
- * @since 10.0.0
  */
 package org.apache.juneau.rest.server.management;

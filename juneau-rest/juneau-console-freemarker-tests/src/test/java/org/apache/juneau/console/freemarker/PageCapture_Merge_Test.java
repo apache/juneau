@@ -27,8 +27,6 @@ import freemarker.template.*;
 
 /**
  * {@link PageCapture}'s merge-aware setters: single-value conflict fields and union fields.
- *
- * @since 10.0.0
  */
 class PageCapture_Merge_Test extends TestBase {
 

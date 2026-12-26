@@ -41,10 +41,10 @@ import org.apache.juneau.rest.server.servlet.*;
  * <h2 class='section'>Default-deny security posture:</h2>
  *
  * <p>
- * Like the mixin, this servlet is annotated {@link Rest#guards() @Rest(guards=DenyAllGuard.class)},
- * so every admin path returns {@code 403 Forbidden} until the importer registers a
- * {@link RestGuardList} factory. Pair the servlet with whatever authentication / authorization
- * story your service uses.
+ * This class implements {@link ManagementEndpoint}, so every request is refused with {@code 403 Forbidden} until the
+ * host enables management endpoints with {@link Rest#management() @Rest(management)} (<js>"AUTHENTICATED"</js>,
+ * <js>"ROLES"</js> or <js>"DELEGATE"</js>).  The check runs in front of any {@link RestGuardList} the application
+ * registers, and both must pass.
  *
  * <h2 class='figure'>Microservice registration:</h2>
  *
@@ -57,20 +57,18 @@ import org.apache.juneau.rest.server.servlet.*;
  * <h2 class='section'>See Also:</h2><ul>
  * 	<li class='jc'>{@link AdminMixin}
  * 	<li class='jc'>{@link AdminProvider}
- * 	<li class='jc'>{@link DenyAllGuard}
+ * 	<li class='jc'>{@link ManagementLevel}
  * 	<li class='jc'>{@link RestGuardList}
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerComposition">REST Server — Mixins and Multi-Mount Paths</a>
  * </ul>
  *
  * @serial exclude
- * @since 10.0.0
  */
 // @formatter:off
 @Rest(
-	paths="/admin/*",
-	guards=DenyAllGuard.class
+	paths="/admin/*"
 )
-public class AdminServlet extends RestServlet {
+public class AdminServlet extends RestServlet implements ManagementEndpoint {
 
 	private static final long serialVersionUID = 1L;
 

@@ -25,6 +25,7 @@ import java.util.*;
 import java.util.stream.*;
 
 import org.apache.juneau.marshall.*;
+import org.apache.juneau.marshall.parser.ParserSession;
 
 /**
  * Format-neutral POJO walker that re-emits an arbitrary object graph through a {@link TokenWriter}.
@@ -47,6 +48,7 @@ import org.apache.juneau.marshall.*;
  * 		{@link Options#context()}) so swaps / bean-filters / locale / timezone honor the same
  * 		per-invocation configuration as {@code serialize(...)}; it falls back to
  * 		{@link MarshallingContext#DEFAULT} only when no context is supplied.
+ * 	<li>Nesting deeper than {@link #MAX_WALK_DEPTH} throws {@link IllegalStateException} instead of exhausting the stack.
  * 	<li>Self-referencing graphs are guarded by an identity-based ancestor check: re-entering an
  * 		object already on the current walk path throws {@link IllegalStateException} rather than
  * 		recursing until the stack overflows.  (Shared but acyclic references &mdash; the same node
@@ -58,6 +60,14 @@ import org.apache.juneau.marshall.*;
 	"resource" // TokenWriter is a fluent Closeable returning itself; discarding the chained return value is intentional, and the writer is the caller's to close.
 })
 public final class PojoWalker {
+
+	/**
+	 * Maximum nesting depth of containers and beans walked before the walk fails.
+	 *
+	 * <p>
+	 * Matches the default parse depth of {@link ParserSession}.
+	 */
+	public static final int MAX_WALK_DEPTH = 500;
 
 	/**
 	 * Databind-level settings honored by {@link PojoWalker}.
@@ -230,10 +240,17 @@ public final class PojoWalker {
 		w.string(value.toString());
 	}
 
-	/** Adds the value to the ancestor set, throwing if it is already on the current walk path. */
+	/**
+	 * Adds the value to the ancestor set, throwing if it is already on the current walk path or if the walk path is
+	 * deeper than {@link #MAX_WALK_DEPTH}.
+	 */
 	private static void enterAncestor(Object value, Set<Object> ancestors) {
 		if (!ancestors.add(value))
-			throw isex("Recursion detected while walking a self-referencing object graph.  Offending type: %s", value.getClass().getName());
+			throw isex("Recursion detected while walking a self-referencing object graph.  Offending type: %s", cn(value));
+		if (ancestors.size() > MAX_WALK_DEPTH) {
+			ancestors.remove(value);
+			throw isex("Maximum walk depth exceeded (%s).", MAX_WALK_DEPTH);
+		}
 	}
 
 	private static void writeNumber(TokenWriter w, Number n) throws IOException {

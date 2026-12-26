@@ -64,8 +64,6 @@ import org.apache.juneau.commons.beanquery.*;
  * 	<li class='jc'>{@link org.apache.juneau.commons.beanquery.BeanQueryContext.Builder BeanQueryContext.Builder}
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/Converters">Converters</a>
  * </ul>
- *
- * @since 10.0.0
  */
 public class QueryableSettings {
 

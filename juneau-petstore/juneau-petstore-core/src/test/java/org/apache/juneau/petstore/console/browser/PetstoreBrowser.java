@@ -90,6 +90,31 @@ public final class PetstoreBrowser {
 	}
 
 	/**
+	 * Runs the cases with every table opening on its Default saved filter, as a visitor who chose Default last would.
+	 *
+	 * <p>
+	 * A table that ships a default filter opens on it, which hides rows these cases act on. The init script answers
+	 * "no saved choice" with Default, so the table opens unfiltered and the case keeps its intent.
+	 *
+	 * @param suite A short name for the files this run writes under {@code target/js}.
+	 * @param baseUrl The server base URL.
+	 * @param cases The cases; a case's own {@code initScript} is kept.
+	 * @return Case name to that case's report.
+	 * @throws Exception If the harness can't run or exits non-zero.
+	 */
+	public static Map<String,Map<String,Object>> runOnDefaultFilter(String suite, String baseUrl, List<Map<String,Object>> cases) throws Exception {
+		var pick = "(() => { const get = Storage.prototype.getItem;"
+			+ " Storage.prototype.getItem = function(k) { const v = get.call(this, k); return v == null && String(k).endsWith('.filters.active') ? 'Default' : v; }; })();";
+		var withPick = new ArrayList<Map<String,Object>>();
+		for (var c : cases) {
+			var m = new LinkedHashMap<>(c);
+			m.merge("initScript", pick, (mine, mineToo) -> pick + ";" + mine);
+			withPick.add(m);
+		}
+		return run(suite, baseUrl, withPick);
+	}
+
+	/**
 	 * @param suite A short name for the files this run writes under {@code target/js}.
 	 * @param baseUrl The server base URL.
 	 * @param cases The cases.

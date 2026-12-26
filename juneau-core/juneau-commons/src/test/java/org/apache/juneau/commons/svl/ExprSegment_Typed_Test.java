@@ -43,13 +43,13 @@ class ExprSegment_Typed_Test extends TestBase {
 	}
 
 	@Test void a01_typedResultFeedsOperators() {
-		var vr = VarResolver.create().defaultFunctions().functions(new SumFn()).build();
+		var vr = VarResolver.create().allowFunctions("*").defaultFunctions().functions(new SumFn()).build();
 		// The typed Long (3) flows into arithmetic; a String "legacy:1,2" could not.
 		assertEquals("4", vr.resolve("#{sum(1,2) + 1}"));
 	}
 
 	@Test void a02_renderedResultIsTypedValueStringified() {
-		var vr = VarResolver.create().functions(new SumFn()).build();
+		var vr = VarResolver.create().allowFunctions("*").functions(new SumFn()).build();
 		assertEquals("3", vr.compile("#{sum(1,2)}").resolve(vr.createSession()));
 	}
 }

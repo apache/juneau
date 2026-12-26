@@ -135,13 +135,13 @@ class ViewsJs_Hooks_Test extends TestBase {
 		assertEquals("&lt;a&gt;&amp;&quot;&#39;", report().get("htmlEscOutput"));
 	}
 
-	@Test void b04_csrfHeaders() {
+	@Test void b04_requestTokenHeaders() {
 		var r = report();
-		assertEquals(Map.of("X-Csrf-Token", "tok"), r.get("csrfHeadersWithToken"));
-		assertEquals(Map.of("X-Mine", "tok"), r.get("csrfHeadersCustomName"));
-		assertEquals(Map.of(), r.get("csrfHeadersBlank"));
-		assertEquals(Map.of(), r.get("csrfHeadersNoEl"));
-		assertEquals("tok", r.get("csrfToken"));
+		assertEquals(Map.of("X-Csrf-Token", "tok"), r.get("requestTokenHeadersWithToken"));
+		assertEquals(Map.of("X-Mine", "tok"), r.get("requestTokenHeadersCustomName"));
+		assertEquals(Map.of(), r.get("requestTokenHeadersBlank"));
+		assertEquals(Map.of(), r.get("requestTokenHeadersNoEl"));
+		assertEquals("tok", r.get("requestTokenText"));
 	}
 
 	@Test void b05_tablesHandleAndReload() {

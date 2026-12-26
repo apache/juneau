@@ -71,8 +71,6 @@ import freemarker.template.*;
  * 	&lt;@token name="--jc-x"/&gt;
  * 	&lt;@token name="--jc-chrome-control-height" value="26px"/&gt;
  * </p>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192", // Duplicated literals read more clearly inline than as constants

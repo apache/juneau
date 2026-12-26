@@ -35,8 +35,6 @@ import org.junit.jupiter.api.*;
  * 	<li>A missing path returns {@code 404}.
  * 	<li>{@code HEAD} mirrors GET headers with an empty body.
  * </ul>
- *
- * @since 10.0.0
  */
 class StaticFilesServlet_Test extends TestBase {
 

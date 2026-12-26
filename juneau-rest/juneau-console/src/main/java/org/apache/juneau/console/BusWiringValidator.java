@@ -46,8 +46,6 @@ import org.apache.juneau.marshall.collections.*;
  *     System.<jsf>err</jsf>.println(<jv>p</jv>.code() + <js>" "</js> + <jv>p</jv>.message());
  *   <jc>// E-41 card 'tasks' subscribes to 'selection:changes' but nothing publishes it; card 'changes' does not enable selection</jc>
  * </p>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192", // Repeated literals are contract wire keys; named constants would obscure the contract shape.
@@ -65,7 +63,7 @@ public final class BusWiringValidator {
 	 *   <jv>p</jv>.toString();   <jc>// "E-52 topic 'ops.jobs' is declared ..."</jc>
 	 * </p>
 	 *
-	 * @param code The Java code, {@code E-40}..{@code E-54}, {@code E-58} or {@code E-71}..{@code E-77}.
+	 * @param code The Java code, {@code E-40}..{@code E-54}, {@code E-58} or {@code E-71}..{@code E-78}.
 	 * @param message The message, without the code.
 	 */
 	public record Problem(String code, String message) {
@@ -102,6 +100,8 @@ public final class BusWiringValidator {
 	static final String E76 = "data source '%s': %s";
 	/** E-77 text; {@code DashboardSpec}, {@code Section} and {@code PersistSpec} (console-ui-freemarker) throw it too. */
 	public static final String E77 = "dashboard '%s': %s";
+	/** E-78 text: a card with the {@code rows} role needs a table-level {@code rowIdField}. */
+	static final String E78 = "card '%s' subscribes with role 'rows' but its table does not declare rowIdField";
 	static final String E71 = "topic '%s' needs exactly one source publisher; found %s";
 
 	/** Names for $fn, decorators, sections, parsers, builders and transforms (rule R-E5); juneau-charts.js has the same literal. */
@@ -692,8 +692,16 @@ public final class BusWiringValidator {
 			if (type == null || ! registry.isRegistered(type))
 				return;
 			var roles = registry.handler(type).acceptedRoles();
-			if (roles == null || roles.contains(as))
+			if (roles == null)
 				return;
+			if (roles.contains(as)) {
+				if (eq("rows", as)) {
+					var view = card.get("table") instanceof Map<?,?> t ? t : card;
+					if (! (view.get("rowIdField") instanceof String rid) || rid.isBlank())
+						add("E-78", E78, str(card.get("id")));
+				}
+				return;
+			}
 			var accepted = new TreeSet<>(SHELL_ROLES);
 			accepted.addAll(roles);
 			add("E-44", E44, str(card.get("id")), type, as, String.join(", ", accepted));

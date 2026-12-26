@@ -40,8 +40,6 @@ import java.util.*;
  * For {@code search}, the key is a column name and the value is a raw {@code $}-expression handed to
  * {@link SearchExpressionParser}.  For {@code opts}, the key is an option name and the value is a plain string.  A
  * session decodes these strings when the query runs; the {@link BeanQuery} bean itself never parses them.
- *
- * @since 10.0.0
  */
 public final class ClauseParser {
 

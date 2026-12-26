@@ -68,8 +68,6 @@ import org.apache.juneau.commons.http.*;
  * ({@code yyyy-MM-ddTHH:mm}).  A trailing offset or {@code Z} is <b>fail-soft ignored, never rejected</b> &mdash; a
  * seeded {@code 2026-03-02T09:00:00Z} keeps validating and keeps rendering at 09:00 in the server's injected clock
  * zone.  The same parse applies on the seed path and on the per-month GET path.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1845" // Fluent-builder setters intentionally mirror field names (Juneau DSL convention).

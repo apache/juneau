@@ -46,7 +46,7 @@ function withBus() {
 }
 
 function mk(h, id, populate, opts) {
-	const el = H.mkRegion(h.env, { id: id, type: 'card-body', populate: populate, ...opts || {} });
+	const el = H.mkRegion(h.env, { id: id, type: 'card-body', populate: populate, ...opts });
 	h.R.initRegion(el);
 	return el;
 }

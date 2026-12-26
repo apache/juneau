@@ -104,8 +104,6 @@ import org.junit.jupiter.api.extension.*;
  * 	<li class='jc'>{@link MicroserviceExtension}
  * 	<li class='jc'>{@link org.apache.juneau.bct.junit.TestBean}
  * </ul>
- *
- * @since 10.0.0
  */
 @Documented
 @Retention(RUNTIME)

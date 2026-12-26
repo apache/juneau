@@ -87,6 +87,7 @@ class Theme_DarkChannel_Test extends TestBase {
 		assertEquals(map(
 			"--jc-link", "#ff8a70",
 			"--jc-chrome-bg", "#7a1a05",
+			"--jc-text-muted", "#b4b9c2",
 			"--jc-accent-wash", "rgba(255,86,48,0.22)",
 			"--jc-tab-selected-bg", "#54312e"), Theme.RED.getDarkTokens());
 	}

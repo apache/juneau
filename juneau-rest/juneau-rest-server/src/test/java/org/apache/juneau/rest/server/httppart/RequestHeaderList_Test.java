@@ -34,8 +34,6 @@ import jakarta.servlet.http.*;
  * Tests for {@link RequestHeaderList}, exercised via a minimally-mocked {@link RestRequest}/{@link RestContext}
  * pair (mirroring {@code RestRequest_Test}'s harness, since this module excludes {@code MockRestClient} -- see
  * {@code RequestHeader_Test}'s note) rather than a full servlet-container round trip.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S3415" // Equals-contract tests pass the same instance or a peer fixture as both arguments; swapping is a no-op.

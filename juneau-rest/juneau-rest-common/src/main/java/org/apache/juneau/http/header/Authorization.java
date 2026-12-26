@@ -153,8 +153,6 @@ public class Authorization extends HttpStringHeader {
 	 * 	<li class='jc'>{@link Authorization}
 	 * 	<li class='extlink'><a class='doclink' href='https://www.rfc-editor.org/rfc/rfc7235'>RFC 7235 - HTTP/1.1 Authentication</a>
 	 * </ul>
-	 *
-	 * @since 10.0.0
 	 */
 	public static class Builder {
 

@@ -48,9 +48,10 @@
     },
     {
       "type": "export",
-      "id": "export",
+      "id": "export-buttons",
+      "mode": "buttons",
       "buttons": [
-        "copy",
+        "export-copy",
         "csv"
       ]
     }

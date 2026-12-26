@@ -57,8 +57,6 @@ import jakarta.servlet.*;
  * 		classloader for {@code htdocs/themes/devops.css} (contributed by {@code juneau-rest-server}'s
  * 		main resources) so the URL routing flows end-to-end through the real network stack.
  * </ul>
- *
- * @since 10.0.0
  */
 @org.apache.juneau.testing.JettyMicroserviceTest
 class StaticFilesMixin_JettyMicroservice_Test extends TestBase {

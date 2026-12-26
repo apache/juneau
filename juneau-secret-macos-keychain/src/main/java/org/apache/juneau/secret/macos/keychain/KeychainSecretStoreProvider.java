@@ -26,8 +26,6 @@ import org.apache.juneau.commons.secret.*;
  * The service name defaults to {@value #DEFAULT_SERVICE} but can be overridden via the
  * {@value #SERVICE_PROPERTY} system property; the fail mode defaults to {@link FailMode#FAIL_CLOSED}.  On a
  * non-macOS host (or when the keychain CLI is absent) {@link #create()} returns <jk>null</jk> so discovery skips it.
- *
- * @since 10.0.0
  */
 public class KeychainSecretStoreProvider implements SecretStoreProvider {
 

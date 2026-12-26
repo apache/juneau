@@ -18,7 +18,6 @@ package org.apache.juneau.rest.server.management;
 
 import java.util.*;
 
-import org.apache.juneau.commons.inject.*;
 import org.apache.juneau.http.*;
 import org.apache.juneau.http.response.*;
 import org.apache.juneau.rest.server.*;
@@ -34,12 +33,11 @@ import org.apache.juneau.rest.server.servlet.*;
  * worker so the mixin and {@link LoggersResource resource} flavors cannot drift.
  *
  * <p>
- * The mixin is annotated with {@link Rest#guards() @Rest(guards=DenyAllGuard.class)}, so every logger path returns
- * {@code 403 Forbidden} until the importer registers a {@link Bean @Bean}
- * {@link RestGuardList} factory on the host; that list <b>replaces</b> the annotation-derived deny-all, so pair the
- * mixin with whatever authentication/authorization the app applies to its management endpoints. Changing a level
- * through the {@code PUT}/{@code POST} set-level endpoint additionally requires a {@link LoggersSettings} bean with
- * writes enabled.
+ * This class implements {@link ManagementEndpoint}, so every logger path returns {@code 403 Forbidden} until the host
+ * enables management endpoints with {@link Rest#management() @Rest(management)} (<js>"AUTHENTICATED"</js>,
+ * <js>"ROLES"</js> or <js>"DELEGATE"</js>).  The check runs in front of any {@link RestGuardList} the application
+ * registers, and both must pass.  Changing a level through the {@code PUT}/{@code POST} set-level endpoint
+ * additionally requires a {@link LoggersSettings} bean with writes enabled.
  *
  * <h2 class='section'>Backend:</h2><ul>
  * 	<li>Drives {@link JulLogBackend java.util.logging} by default; declare a Logback / Log4j2 backend
@@ -51,13 +49,9 @@ import org.apache.juneau.rest.server.servlet.*;
  * 	<li class='jc'>{@link LoggersManager}
  * 	<li class='jc'>{@link LogBackend}
  * </ul>
- *
- * @since 10.0.0
  */
-@Rest(
-	guards=DenyAllGuard.class
-)
-public class LoggersMixin extends RestMixin {
+@Rest
+public class LoggersMixin extends RestMixin implements ManagementEndpoint {
 
 	private final LoggersManager manager = new LoggersManager();
 

@@ -335,7 +335,7 @@ class RowSelectionBulk_BrowserTest extends TestBase {
 		assertEquals(List.of("1", "2", "3"), bulk.get("requestBody_ids"), () -> report.toString());
 		assertNotNull(bulk.get("requestBody_idempotencyKey"), () -> report.toString());
 		assertEquals(List.of("idempotencyKey", "ids"), bulk.get("requestBodyKeys"), () -> report.toString());
-		assertEquals(Boolean.TRUE, bulk.get("requestHadCsrfHeader"), () -> report.toString());
+		assertEquals(Boolean.TRUE, bulk.get("requestHadRequestTokenHeader"), () -> report.toString());
 	}
 
 	@Test void i02_aggregateMode_appliesTheReturnedBulkResult() {

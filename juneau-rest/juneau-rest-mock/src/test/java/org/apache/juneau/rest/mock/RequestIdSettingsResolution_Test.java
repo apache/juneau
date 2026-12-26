@@ -30,8 +30,6 @@ import org.junit.jupiter.api.*;
  * {@code createBeanFromMethod} &rarr; default), and that its knobs &mdash; unlike the {@link org.apache.juneau.rest.server.filter.RequestIdFilter}
  * façade's no-op knobs &mdash; genuinely govern resolution: a strict validator reject-and-remints, a custom
  * {@code attributeKey} moves storage, and a custom {@code idSupplier} mints the id.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // MockRestClient instances are short-lived test fixtures.

@@ -45,8 +45,6 @@ import org.junit.jupiter.api.*;
  * href (that substring also matches the buggy {@code /rest/setup/juneau-console/chrome.css}
  * form). Juneau has no Playwright e2e suite; this is the closest existing harness
  * ({@link MockRestClient} against the console-ui-freemarker module).
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S8786", // Test-only patterns scan small rendered pages; the scan-to-attribute shape needs backtracking.

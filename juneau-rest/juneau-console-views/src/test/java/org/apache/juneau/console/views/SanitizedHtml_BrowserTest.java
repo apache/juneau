@@ -30,7 +30,7 @@ import org.junit.jupiter.api.*;
 import org.junit.jupiter.api.condition.*;
 
 /**
- * Opt-in Chromium XSS canary for {@link FieldFormat#SANITIZED_HTML}.
+ * Opt-in Chromium script canary for {@link FieldFormat#SANITIZED_HTML}.
  *
  * <p>
  * {@link ViewsJs_RowDetail_Test}'s {@code b17*} battery already proves the copier's behavior against this
@@ -111,10 +111,10 @@ class SanitizedHtml_BrowserTest extends TestBase {
 	}
 
 	@Test void a02_scriptAndOnerrorPayload_doNotExecute_realParser() {
-		assertEquals(Boolean.FALSE, report.get("xssFired"), () -> report.toString());
+		assertEquals(Boolean.FALSE, report.get("scriptFired"), () -> report.toString());
 		assertEquals(Boolean.FALSE, report.get("hasScript"), () -> report.toString());
 		assertEquals(Boolean.TRUE, report.get("survivorBold"),
-			() -> "a benign <b> beside the dropped hostile markup must survive: " + report);
+			() -> "a benign <b> beside the dropped script-bearing markup must survive: " + report);
 	}
 
 	@Test void a03_benignMarkup_rendersAsRealElements_notEscapedText() {

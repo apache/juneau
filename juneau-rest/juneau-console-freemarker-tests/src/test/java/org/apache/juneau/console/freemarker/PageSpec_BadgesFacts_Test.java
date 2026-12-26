@@ -35,8 +35,6 @@ import org.junit.jupiter.api.*;
 /**
  * Header badges and page facts: {@code PageSpec}-seeded sets, the {@code <@badge>} and {@code <@facts>} twins, the
  * {@code <@console facts=>} attribute, badge-table validation and fact collisions.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // MockRestClient/RestResponse are closed in try-with-resources; fluent assertStatus returns this.

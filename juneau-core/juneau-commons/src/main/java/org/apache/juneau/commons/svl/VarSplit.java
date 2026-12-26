@@ -18,6 +18,8 @@ package org.apache.juneau.commons.svl;
 
 import java.util.*;
 
+import org.apache.juneau.commons.utils.*; // NOSONAR java:S1128 - used only by Javadoc {@link} references
+
 /**
  * The one scanner for SVL markers: finds the close of a <c>${...}</c> body or a <c>#{...}</c> expression, and the
  * top-level separators of a <c>${...}</c> body.  The template compiler, the expression lexer and the colon split all use
@@ -51,6 +53,7 @@ import java.util.*;
  * is iterative, so arbitrarily deep nesting cannot overflow the stack.
  */
 @SuppressWarnings({
+	"java:S1168", // splitArgs() returns null to signal 'no separator'; callers treat that as a single argument.
 	"java:S135", // The scanner loop uses continue and break for state transitions,
 	"java:S3776" // The scanner is a single state machine
 })
@@ -82,6 +85,98 @@ final class VarSplit {
 	static final char BACKSLASH = '\uE001';
 
 	private VarSplit() {}
+
+	/**
+	 * Same as {@link #restoreCommas(String)} for the characters in {@code [start,end)}, except that characters in the
+	 * literal text (see {@link TrackedText}) are left unchanged.
+	 *
+	 * @param s The text.
+	 * @param literal The positions of the literal text in {@code s}.
+	 * @param start The start index (inclusive).
+	 * @param end The end index (exclusive).
+	 * @return The restored text.
+	 */
+	static String restoreCommas(String s, BitSet literal, int start, int end) {
+		var sb = new StringBuilder(end - start);
+		for (var i = start; i < end; i++)
+			sb.append(literal.get(i) ? s.charAt(i) : restore(s.charAt(i)));
+		return sb.toString();
+	}
+
+	private static char restore(char c) {
+		if (c == COMMA)
+			return ',';
+		return c == BACKSLASH ? '\\' : c;
+	}
+
+	/**
+	 * Returns the index of the first comma in the internal comma form that is not part of the literal text, or <c>-1</c>.
+	 *
+	 * @param s The text.
+	 * @param literal The positions of the literal text in {@code s}.
+	 * @return The index, or <c>-1</c> if none.
+	 */
+	static int firstSeparator(String s, BitSet literal) {
+		for (var i = s.indexOf(','); i != -1; i = s.indexOf(',', i + 1))
+			if (! literal.get(i))
+				return i;
+		return -1;
+	}
+
+	/**
+	 * Splits the internal comma form the same way as {@link StringUtils#splita(String)} followed by
+	 * {@link #restoreCommas(String)}, except that characters in the literal text are never separators or escape
+	 * characters and are never restored.
+	 *
+	 * @param s The text.
+	 * @param literal The positions of the literal text in {@code s}.
+	 * @return The trimmed arguments, or <jk>null</jk> if there is no comma outside the literal text.
+	 */
+	static String[] splitArgs(String s, BitSet literal) {
+		if (firstSeparator(s, literal) == -1)
+			return null;
+		var l = new ArrayList<String>();
+		var start = 0;
+		var escapes = 0;
+		var n = s.length();
+		for (var i = 0; i < n; i++) {
+			var c = s.charAt(i);
+			var lit = literal.get(i);
+			if (! lit && c == '\\') {
+				escapes++;
+				continue;
+			}
+			if (! lit && c == ',' && escapes % 2 == 0) {
+				l.add(unescapeArg(s, literal, start, i));
+				start = i + 1;
+			}
+			escapes = 0;
+		}
+		l.add(unescapeArg(s, literal, start, n));
+		return l.toArray(new String[l.size()]);
+	}
+
+	/*
+	 * Removes a backslash before a comma or backslash, restores the internal commas, and trims, for the characters
+	 * that are not literal text.
+	 */
+	private static String unescapeArg(String s, BitSet literal, int start, int end) {
+		var sb = new StringBuilder(end - start);
+		var i = start;
+		while (i < end) {
+			var c = s.charAt(i);
+			if (literal.get(i)) {
+				sb.append(c);
+			} else if (c == '\\' && i + 1 < end && ! literal.get(i + 1) && (s.charAt(i + 1) == ',' || s.charAt(i + 1) == '\\')) {
+				sb.append(s.charAt(i + 1));
+				i++;
+			} else {
+				sb.append(restore(c));
+			}
+			i++;
+		}
+		return sb.toString().trim();
+	}
 
 	/**
 	 * Returns the index of the first top-level occurrence of <c>c</c>, or <c>-1</c>.

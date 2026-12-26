@@ -51,8 +51,6 @@ import org.apache.juneau.marshall.marshaller.*;
  * expanded row</b> &mdash; a stamped {@code id} would collide across every open panel. This is exactly the split
  * {@link org.apache.juneau.console.widgets.BarSlot} already makes, for the same
  * reason.
- *
- * @since 10.0.0
  */
 public class RegionTable {
 

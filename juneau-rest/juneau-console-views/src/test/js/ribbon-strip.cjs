@@ -262,7 +262,7 @@ out.depth_thirdRefused = I.dialogLayerCount() === 2;
 const topEl = I.topLayer() ? I.topLayer().el : null;
 const refusal = topEl ? topEl.querySelector('.juneau-view-dialog-depth-refusal') : null;
 out.depth_refusalInTopDialog = refusal != null;
-out.depth_refusalNamesTheCap = refusal != null && String(refusal.textContent).indexOf('2') >= 0;
+out.depth_refusalNamesTheCap = refusal != null && String(refusal.textContent).includes('2');
 out.depth_buildDetailStripNeverCalled = typeof I.buildDetailStrip !== 'function';
 while (I.topLayer()) I.popLayer();
 

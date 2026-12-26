@@ -18,6 +18,7 @@ package org.apache.juneau.rest.server.metrics.micrometer;
 
 import org.apache.juneau.http.response.*;
 import org.apache.juneau.rest.server.*;
+import org.apache.juneau.rest.server.guard.*;
 import org.apache.juneau.rest.server.servlet.*;
 
 /**
@@ -34,10 +35,19 @@ import org.apache.juneau.rest.server.servlet.*;
  * 	<li class='jc'>{@link MetricsManager}
  * </ul>
  *
- * @since 10.0.0
+ * <h2 class='section'>Default-deny security posture:</h2>
+ *
+ * <p>
+ * This class implements {@link ReadOnlyManagementEndpoint}, so it is reachable by default (the management level is
+ * {@code DELEGATE}) and the application's own guards decide.  Set {@link Rest#management() @Rest(management)} to
+ * <js>"DENY"</js>, <js>"AUTHENTICATED"</js> or <js>"ROLES"</js> to restrict it.  The management check runs in front of any
+ * {@link RestGuardList} the application registers, and both must pass.  A refused request receives a bare
+ * {@code 403 Forbidden}.
  */
-@Rest(path="/metrics")
-public class MetricsResource extends BasicRestResource {
+@Rest(
+	path="/metrics"
+)
+public class MetricsResource extends BasicRestResource implements ReadOnlyManagementEndpoint {
 
 	private final MetricsManager manager = new MetricsManager();
 

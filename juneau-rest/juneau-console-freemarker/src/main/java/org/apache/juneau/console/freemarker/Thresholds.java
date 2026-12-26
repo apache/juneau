@@ -30,8 +30,6 @@ import org.apache.juneau.marshall.collections.*;
  * <p class='bjava'>
  * 	Thresholds.<jsm>at</jsm>(500).label(<js>"SLO"</js>).tone(<js>"danger"</js>);
  * </p>
- *
- * @since 10.0.0
  */
 public final class Thresholds implements Decorator {
 

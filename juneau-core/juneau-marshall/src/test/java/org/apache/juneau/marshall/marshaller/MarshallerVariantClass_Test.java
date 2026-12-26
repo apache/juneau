@@ -31,12 +31,16 @@ import org.apache.juneau.marshall.hjson.*;
 import org.apache.juneau.marshall.hocon.*;
 import org.apache.juneau.marshall.html.*;
 import org.apache.juneau.marshall.ini.*;
+import org.apache.juneau.marshall.ion.*;
+import org.apache.juneau.marshall.javaprops.*;
 import org.apache.juneau.marshall.json.*;
 import org.apache.juneau.marshall.json5.*;
 import org.apache.juneau.marshall.msgpack.*;
 import org.apache.juneau.marshall.parser.*;
 import org.apache.juneau.marshall.prototext.*;
 import org.apache.juneau.marshall.serializer.*;
+import org.apache.juneau.marshall.avro.*;
+import org.apache.juneau.marshall.smile.*;
 import org.apache.juneau.marshall.toml.*;
 import org.apache.juneau.marshall.uon.*;
 import org.apache.juneau.marshall.urlencoding.*;
@@ -74,6 +78,8 @@ class MarshallerVariantClass_Test extends TestBase {
 			// Pre-existing (Group-1) variants.
 			arguments(Json5R.class, Json5.class, Json5Serializer.DEFAULT_READABLE, Json5Parser.DEFAULT),
 			arguments(IniR.class, Ini.class, IniSerializer.DEFAULT_READABLE, IniParser.DEFAULT),
+			arguments(JavaPropsR.class, JavaProps.class, JavaPropsSerializer.DEFAULT_READABLE, JavaPropsParser.DEFAULT),
+			arguments(IonR.class, Ion.class, IonSerializer.DEFAULT_READABLE, IonParser.DEFAULT),
 			arguments(HjsonC.class, Hjson.class, HjsonSerializer.DEFAULT_COMPACT, HjsonParser.DEFAULT),
 			// B-marshall-7 additive symmetry variants.
 			arguments(JsonR.class, Json.class, JsonSerializer.DEFAULT_READABLE, JsonParser.DEFAULT),
@@ -100,6 +106,12 @@ class MarshallerVariantClass_Test extends TestBase {
 			arguments(CborSpacedHex.class, Cbor.class, CborSerializer.DEFAULT_SPACED_HEX, CborParser.DEFAULT_SPACED_HEX),
 			arguments(CborBase64.class, Cbor.class, CborSerializer.DEFAULT_BASE64, CborParser.DEFAULT_BASE64),
 			arguments(CborNative.class, Cbor.class, CborSerializer.DEFAULT, CborParser.DEFAULT_NATIVE),
+			arguments(SmileSpacedHex.class, Smile.class, SmileSerializer.DEFAULT_SPACED_HEX, SmileParser.DEFAULT_SPACED_HEX),
+			arguments(SmileBase64.class, Smile.class, SmileSerializer.DEFAULT_BASE64, SmileParser.DEFAULT_BASE64),
+			arguments(AvroSpacedHex.class, Avro.class, AvroSerializer.DEFAULT_SPACED_HEX, AvroParser.DEFAULT_SPACED_HEX),
+			arguments(AvroBase64.class, Avro.class, AvroSerializer.DEFAULT_BASE64, AvroParser.DEFAULT_BASE64),
+			arguments(IonBinarySpacedHex.class, IonBinary.class, IonBinarySerializer.DEFAULT_SPACED_HEX, IonBinaryParser.DEFAULT_SPACED_HEX),
+			arguments(IonBinaryBase64.class, IonBinary.class, IonBinarySerializer.DEFAULT_BASE64, IonBinaryParser.DEFAULT_BASE64),
 			arguments(MsgPackSpacedHex.class, MsgPack.class, MsgPackSerializer.DEFAULT_SPACED_HEX, MsgPackParser.DEFAULT_SPACED_HEX),
 			arguments(MsgPackBase64.class, MsgPack.class, MsgPackSerializer.DEFAULT_BASE64, MsgPackParser.DEFAULT_BASE64),
 			arguments(MsgPackNative.class, MsgPack.class, MsgPackSerializer.DEFAULT, MsgPackParser.DEFAULT_NATIVE));
@@ -386,6 +398,62 @@ class MarshallerVariantClass_Test extends TestBase {
 		assertArrayEquals(Cbor.of(bean), out);
 		var m = CborNative.to(out, Map.class);
 		assertBean(m, "a", "1");
+	}
+
+	@Test void b27a_smileSpacedHexRoundTrip() throws Exception {
+		var bean = Map.of("a", new byte[]{1, 2, 3});
+		var out = SmileSpacedHex.of(bean);
+		assertArrayEquals(SmileSerializer.DEFAULT_SPACED_HEX.write(bean), out);
+		assertFalse(Arrays.equals(Smile.of(bean), out), "SpacedHex output should differ from the native binary output");
+		Map<String,byte[]> m = SmileSpacedHex.to(out, Map.class, String.class, byte[].class);
+		assertArrayEquals(new byte[]{1, 2, 3}, m.get("a"));
+	}
+
+	@Test void b27b_smileBase64RoundTrip() throws Exception {
+		var bean = Map.of("a", new byte[]{1, 2, 3});
+		var out = SmileBase64.of(bean);
+		assertArrayEquals(SmileSerializer.DEFAULT_BASE64.write(bean), out);
+		assertFalse(Arrays.equals(Smile.of(bean), out), "Base64 output should differ from the native binary output");
+		Map<String,byte[]> m = SmileBase64.to(out, Map.class, String.class, byte[].class);
+		assertArrayEquals(new byte[]{1, 2, 3}, m.get("a"));
+	}
+
+	@Test void b27ba_avroSpacedHexRoundTrip() throws Exception {
+		var bean = Map.of("a", new byte[]{1, 2, 3});
+		var out = AvroSpacedHex.of(bean);
+		// The sync marker is random per write, so only the length is stable.
+		assertEquals(AvroSerializer.DEFAULT_SPACED_HEX.write(bean).length, out.length);
+		assertFalse(Arrays.equals(Avro.of(bean), out), "SpacedHex output should differ from the native binary output");
+		Map<String,byte[]> m = AvroSpacedHex.to(out, Map.class, String.class, byte[].class);
+		assertArrayEquals(new byte[]{1, 2, 3}, m.get("a"));
+	}
+
+	@Test void b27bb_avroBase64RoundTrip() throws Exception {
+		var bean = Map.of("a", new byte[]{1, 2, 3});
+		var out = AvroBase64.of(bean);
+		// The sync marker is random per write, so only the length is stable.
+		assertEquals(AvroSerializer.DEFAULT_BASE64.write(bean).length, out.length);
+		assertFalse(Arrays.equals(Avro.of(bean), out), "Base64 output should differ from the native binary output");
+		Map<String,byte[]> m = AvroBase64.to(out, Map.class, String.class, byte[].class);
+		assertArrayEquals(new byte[]{1, 2, 3}, m.get("a"));
+	}
+
+	@Test void b27c_ionBinarySpacedHexRoundTrip() throws Exception {
+		var bean = Map.of("a", new byte[]{1, 2, 3});
+		var out = IonBinarySpacedHex.of(bean);
+		assertArrayEquals(IonBinarySerializer.DEFAULT_SPACED_HEX.write(bean), out);
+		assertFalse(Arrays.equals(IonBinary.of(bean), out), "SpacedHex output should differ from the native binary output");
+		Map<String,byte[]> m = IonBinarySpacedHex.to(out, Map.class, String.class, byte[].class);
+		assertArrayEquals(new byte[]{1, 2, 3}, m.get("a"));
+	}
+
+	@Test void b27d_ionBinaryBase64RoundTrip() throws Exception {
+		var bean = Map.of("a", new byte[]{1, 2, 3});
+		var out = IonBinaryBase64.of(bean);
+		assertArrayEquals(IonBinarySerializer.DEFAULT_BASE64.write(bean), out);
+		assertFalse(Arrays.equals(IonBinary.of(bean), out), "Base64 output should differ from the native binary output");
+		Map<String,byte[]> m = IonBinaryBase64.to(out, Map.class, String.class, byte[].class);
+		assertArrayEquals(new byte[]{1, 2, 3}, m.get("a"));
 	}
 
 	@Test void b28_msgPackSpacedHexRoundTrip() throws Exception {

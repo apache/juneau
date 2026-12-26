@@ -93,6 +93,18 @@
 	--jc-popover-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
 	--jc-popover-z: 1200;
 	/*
+	 * Sticky table header: the scroll region's maximum height (a theme or page may re-value it for every table; an
+	 * explicit TableSpec.stickyHeader(String) sets it inline on one region) and the header layer.  The ladder keeps
+	 * room for frozen columns: body cells 1, frozen body cells 2, header cells 3, a frozen column's header cell 4.
+	 * Every layer stays below the tip, popover, dialog and toast tokens.
+	 */
+	--jc-table-max-height: 75vh;
+	--jc-table-sticky-z: 3;
+	--jc-z-frozen: 2;
+	--jc-z-head: var(--jc-table-sticky-z);
+	--jc-z-frozen-head: 4;
+	--jc-z-handle: 5;
+	/*
 	 * Cursor tooltip for icon-only ribbon/paging chrome (.jc-tip).  Sits above dialogs (1000) and cell
 	 * popovers (1200) so a paging chevron label is never clipped under an open layer.
 	 */
@@ -1262,6 +1274,165 @@ table.dataTable thead .sorting_desc_disabled:after {
 .dt-layout-row.dt-layout-table > .dt-layout-cell { overflow-x: auto; min-width: 0; }
 .dataTables_wrapper, .dt-container { min-width: 0; }
 .juneau-view-table-scroll { overflow-x: auto; min-width: 0; }
+
+/*
+ * Sticky header.  The scroll region (the DT2 layout cell or the DT1 wrap) is marked data-juneau-sticky by
+ * juneau-views.js; it then scrolls vertically inside a bounded height and the header cells pin to its top edge.
+ * The child combinators anchor every rule to the region's own table, so a nested table (inside a detail panel)
+ * is never matched.  Collapsed borders do not travel with a sticky cell, so the bottom rule is drawn as an inset
+ * shadow in the same colour the header's own bottom border uses.  The header background must be opaque.
+ */
+@supports (height: 1dvh) {
+	:root { --jc-table-max-height: 75dvh; }
+}
+[data-juneau-sticky="true"] {
+	max-height: var(--jc-table-max-height);
+	overflow-y: auto;
+	overscroll-behavior: contain;
+}
+[data-juneau-sticky="true"] > table > thead > tr > th,
+[data-juneau-sticky="true"] > table > thead > tr > td {
+	position: sticky;
+	top: 0;
+	z-index: var(--jc-table-sticky-z);
+	/* Rows scroll beneath the header, so it must be opaque even when a host sets a translucent token: the token is layered over a solid Canvas base. */
+	background-color: Canvas;
+	background-image: linear-gradient(var(--jc-table-header-bg, #fff), var(--jc-table-header-bg, #fff));
+	box-shadow: inset 0 -1px 0 var(--jc-table-head-border-bottom, #6b6b6b);
+}
+/* Keep the focus ring inside the header cell so the region edge never clips it. */
+[data-juneau-sticky="true"] > table > thead :focus-visible { outline-offset: -2px; }
+@media print {
+	[data-juneau-sticky="true"] { max-height: none; overflow: visible; }
+	[data-juneau-sticky="true"] > table > thead > tr > th,
+	[data-juneau-sticky="true"] > table > thead > tr > td { position: static; box-shadow: none; }
+}
+@media (forced-colors: active) {
+	[data-juneau-sticky="true"] > table > thead > tr > th,
+	[data-juneau-sticky="true"] > table > thead > tr > td {
+		background-color: Canvas;
+		background-image: none;
+		box-shadow: none;
+		border-bottom: 1px solid CanvasText;
+	}
+}
+
+/*
+ * Column layout: frozen columns, resize handles and responsive collapse.  juneau-views.js stamps `juneau-col-frozen`
+ * (with its start offset in `--jc-fz-left`) on the cells of the frozen prefix, `juneau-col-collapsed` on the cells of
+ * a column folded into the row details, and `data-juneau-fixed` once the widths are fixed.  The offsets are logical,
+ * so a right-to-left table pins its frozen columns to the right.  A frozen cell takes its row's own background (opaque
+ * in every row state) so scrolling content never shows through it.
+ */
+table[data-juneau-view] > tbody > tr:not(.child) > .juneau-col-frozen,
+table.dataTable > tbody > tr:not(.child) > .juneau-col-frozen {
+	position: sticky;
+	inset-inline-start: var(--jc-fz-left, 0);
+	z-index: var(--jc-z-frozen);
+	background-color: inherit;
+}
+table[data-juneau-view] > thead > tr > .juneau-col-frozen,
+table.dataTable > thead > tr > .juneau-col-frozen {
+	position: sticky;
+	inset-inline-start: var(--jc-fz-left, 0);
+	z-index: var(--jc-z-frozen-head);
+}
+[data-juneau-sticky="true"] > table > thead > tr > .juneau-col-frozen { z-index: var(--jc-z-frozen-head); }
+/* A rule between the frozen block and the scrolling columns, so the seam is visible when content slides under it. */
+table[data-juneau-frozen] > tbody > tr:not(.child) > .juneau-col-frozen:not(:has(~ .juneau-col-frozen)) { box-shadow: inset -1px 0 0 var(--jc-table-rule, #bbbbbb); }
+table[data-juneau-frozen] > thead > tr > .juneau-col-frozen:not(:has(~ .juneau-col-frozen)) {
+	box-shadow: inset -1px 0 0 var(--jc-table-rule, #bbbbbb), inset 0 -1px 0 var(--jc-table-head-border-bottom, #6b6b6b);
+}
+table[data-juneau-frozen]:dir(rtl) > tbody > tr:not(.child) > .juneau-col-frozen:not(:has(~ .juneau-col-frozen)) { box-shadow: inset 1px 0 0 var(--jc-table-rule, #bbbbbb); }
+table[data-juneau-frozen]:dir(rtl) > thead > tr > .juneau-col-frozen:not(:has(~ .juneau-col-frozen)) {
+	box-shadow: inset 1px 0 0 var(--jc-table-rule, #bbbbbb), inset 0 -1px 0 var(--jc-table-head-border-bottom, #6b6b6b);
+}
+/* An open detail row stays at the region's start edge instead of scrolling away with the wide table. */
+table[data-juneau-frozen] > tbody > tr.child > td {
+	position: sticky;
+	inset-inline-start: 0;
+	z-index: var(--jc-z-frozen);
+}
+table[data-juneau-frozen] > tbody > tr.child > td > * {
+	max-width: var(--jc-region-w, 100%);
+	box-sizing: border-box;
+}
+.juneau-col-collapsed { display: none; }
+
+/* Fixed layout: the columns keep the widths the browser laid out (or the stored ones) and the cell clamp is lifted. */
+.juneau-view-table[data-juneau-fixed] { table-layout: fixed; }
+.juneau-view-table[data-juneau-fixed] td { max-width: none; }
+.juneau-view-table[data-juneau-fixed] th { overflow: hidden; text-overflow: ellipsis; }
+:where(table[data-juneau-resizable] > thead > tr > th) { position: relative; }
+
+.juneau-col-resize-handle {
+	position: absolute;
+	inset-block: 0;
+	inset-inline-end: 0;
+	inline-size: 6px;
+	cursor: col-resize;
+	touch-action: none;
+	z-index: var(--jc-z-handle);
+	user-select: none;
+}
+.juneau-col-resize-handle::after {
+	content: "";
+	position: absolute;
+	inset-block: 25%;
+	inset-inline-end: 2px;
+	inline-size: 1px;
+	background: var(--jc-table-rule, #bbbbbb);
+}
+.juneau-col-resize-handle:hover::after,
+.juneau-col-resize-handle:focus-visible::after,
+.juneau-col-resizing::after { inline-size: 2px; background: var(--jc-focus, currentColor); }
+.juneau-col-resize-handle:focus-visible { outline: 2px solid var(--jc-focus, currentColor); outline-offset: -2px; }
+@media (pointer: coarse) {
+	.juneau-col-resize-handle { inline-size: 16px; }
+}
+
+/* The collapsed columns of an open row, listed above its detail. */
+.juneau-view-folded {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(12em, 1fr));
+	gap: var(--jc-space-2) var(--jc-space-3);
+	margin: 0 0 var(--jc-space-2);
+	padding: 0 0 var(--jc-space-2);
+	border-block-end: 1px solid var(--jc-table-rule, #bbbbbb);
+	white-space: normal;
+}
+.juneau-view-folded > div { min-inline-size: 0; }
+.juneau-view-folded dt { font-weight: 600; font-size: var(--jc-chrome-font-size-2, 0.85em); }
+.juneau-view-folded dd { margin: 0; overflow-wrap: anywhere; }
+.juneau-view-fold-host { padding: var(--jc-space-2) var(--jc-space-3); background-color: var(--jc-card-bg); }
+
+@media print {
+	table[data-juneau-view] .juneau-col-frozen,
+	table.dataTable .juneau-col-frozen,
+	table[data-juneau-frozen] > tbody > tr.child > td { position: static; box-shadow: none; }
+	.juneau-col-resize-handle { display: none; }
+}
+@media (forced-colors: active) {
+	table[data-juneau-view] > tbody > tr:not(.child) > .juneau-col-frozen,
+	table.dataTable > tbody > tr:not(.child) > .juneau-col-frozen { background-color: Canvas; }
+	.juneau-col-resize-handle::after { background: ButtonText; }
+	.juneau-col-resize-handle:focus-visible { outline-color: Highlight; }
+}
+
+/*
+ * Multi-column sort: the position numeral beside the sort control of every key when more than one column is sorted.
+ * It is text, so it never depends on colour; the sort control itself is clipped (overflow hidden) and its
+ * pseudo-elements are cleared above, so the numeral is its own small element next to it.
+ */
+.juneau-view-sort-pos {
+	flex: 0 0 auto;
+	margin-inline-start: -2px;
+	font-size: 0.75em;
+	font-weight: 600;
+	line-height: 1;
+	font-variant-numeric: tabular-nums;
+	user-select: none;
+}
 
 /*
  * DataTables 2.1.8 pins an unowned .75em vertical margin on this row (Juneau vendors nothing here - each
@@ -3444,6 +3615,109 @@ input[type="checkbox"].jc-editable-field-input {
 }
 
 /*
+ * Live rows (the `rows` card role).  A patched row is marked for a short while, a removed row is struck through in
+ * place, and rows that arrived off screen wait behind a "Show" banner.
+ */
+.juneau-row-live {
+	animation: juneau-row-live-fade 2.5s ease-out;
+}
+
+@keyframes juneau-row-live-fade {
+	from { background-color: color-mix(in srgb, var(--jc-tone-info) 22%, transparent); }
+	to { background-color: transparent; }
+}
+
+.juneau-row-removed {
+	opacity: 0.55;
+	text-decoration: line-through;
+}
+
+.juneau-row-removed .juneau-sr-only {
+	text-decoration: none;
+}
+
+.juneau-live-pending {
+	display: flex;
+	align-items: center;
+	gap: var(--jc-space-2, 8px);
+	padding: 4px 8px;
+	margin: 0 0 4px;
+	border: 1px solid var(--jc-tone-info);
+	border-radius: 4px;
+	font-size: 0.85em;
+}
+
+.juneau-live-show {
+	cursor: pointer;
+}
+
+.juneau-live-show:focus-visible {
+	outline: 2px solid var(--jc-tone-info);
+	outline-offset: 1px;
+}
+
+/* Visually hidden, still read by assistive technology; the same recipe as .juneau-view-announcer. */
+.juneau-sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* No animation under reduced motion: a static marker (inline-start bar and light tint) holds for the same time. */
+@media (prefers-reduced-motion: reduce) {
+	.juneau-row-live {
+		animation: none;
+		box-shadow: inset 3px 0 0 var(--jc-tone-info);
+		background-color: color-mix(in srgb, var(--jc-tone-info) 12%, transparent);
+	}
+}
+
+/* Forced colors drop background tints, so the marker is an outline. */
+@media (forced-colors: active) {
+	.juneau-row-live {
+		animation: none;
+		outline: 2px solid Highlight;
+		outline-offset: -2px;
+	}
+}
+
+/*
+ * Keyboard grid (keyboardGrid, on by default): the cell holding the roving tab stop shows an inset focus ring so it
+ * is not clipped by the table's scroll region, and the shortcut overlay (opened with ?) lists key / action pairs.
+ */
+.juneau-view-table td:focus-visible,
+.juneau-view-table th:focus-visible {
+	outline: 2px solid var(--jc-focus, currentColor);
+	outline-offset: -2px;
+}
+
+.juneau-view-grid-help-list {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: 0.35em 1em;
+	margin: 0;
+	padding: 0.75em 1em;
+	overflow: auto;
+}
+
+.juneau-view-grid-help-list dt {
+	font-family: ui-monospace, monospace;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.juneau-view-grid-help-list dd {
+	margin: 0;
+}
+
+.juneau-view-grid-help-close {
+	margin: 0 1em 0.75em auto;
+}
+
+/*
  * Terminal view (juneau-terminal-view.js).
  *
  * A live test and build run summary: headline, counts, a failures list, then one record per step with a row per
@@ -3661,4 +3935,57 @@ input[type="checkbox"].jc-editable-field-input {
 
 .juneau-rv [hidden] {
 	display: none !important;
+}
+
+/* Footer totals: a read-only tfoot under the table body; stale and approximate totals are marked. */
+.juneau-view-foot td,
+.juneau-view-foot th {
+	font-weight: 600;
+	border-top: 2px solid var(--jc-table-rule);
+	font-variant-numeric: tabular-nums;
+}
+.juneau-view-foot th { text-align: start; }
+.juneau-view-foot[aria-busy="true"] { opacity: 0.6; }
+.juneau-view-foot-cell--stale { font-style: italic; opacity: 0.75; }
+.juneau-view-foot-cell--approx .juneau-view-foot-value { text-decoration: underline dotted; }
+
+/* Row grouping: a header row above each run of rows (one cell across the table); collapsed rows are hidden. */
+[data-juneau-grouphide] { display: none; }
+tr.juneau-view-group > th {
+	text-align: start;
+	font-weight: 600;
+	border-top: 1px solid var(--jc-table-rule);
+	background: color-mix(in srgb, currentColor 6%, transparent);
+}
+tr.juneau-view-group--l2 > th { padding-inline-start: 1.5em; font-weight: 500; }
+tr.juneau-view-group--stale .juneau-view-group-count,
+tr.juneau-view-group--stale .juneau-view-group-aggs,
+tr.juneau-view-group--partial .juneau-view-group-count,
+tr.juneau-view-group--partial .juneau-view-group-aggs { font-style: italic; opacity: 0.75; }
+.juneau-view-group-toggle,
+.juneau-view-group-select {
+	font: inherit;
+	background: none;
+	border: 0;
+	padding: 0.1em 0.3em;
+	cursor: pointer;
+	color: inherit;
+}
+.juneau-view-group-select { margin-inline-start: 0.75em; text-decoration: underline; font-size: var(--jc-chrome-font-size-2); }
+.juneau-view-group-toggle:focus-visible,
+.juneau-view-group-select:focus-visible { outline: 2px solid var(--jc-tone-info); outline-offset: 1px; }
+.juneau-view-group-chevron { display: inline-block; width: 1.2em; }
+.juneau-view-group-aggs,
+.juneau-view-group-continued { margin-inline-start: 1em; font-weight: 400; font-size: var(--jc-chrome-font-size-2); font-variant-numeric: tabular-nums; }
+.juneau-view-group-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5em;
+	margin-bottom: 0.5em;
+	font-size: var(--jc-chrome-font-size-2);
+}
+.juneau-view-group-field { display: inline-flex; align-items: center; gap: 0.35em; }
+@media (forced-colors: active) {
+	tr.juneau-view-group > th { border-top-color: CanvasText; }
 }

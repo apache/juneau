@@ -30,8 +30,6 @@ import java.util.*;
  * <p class='bjava'>
  * 	CardSection.<jsm>of</jsm>(ChartDef.<jsm>donut</jsm>(<js>"share"</js>).src(<js>"/stats/share"</js>).label(<js>"reason"</js>).value(<js>"count"</js>));
  * </p>
- *
- * @since 10.0.0
  */
 public final class CardSection extends Section {
 

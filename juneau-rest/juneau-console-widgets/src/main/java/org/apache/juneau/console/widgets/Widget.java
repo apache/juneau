@@ -34,8 +34,6 @@ package org.apache.juneau.console.widgets;
  * server-side emitter that already validates on the way in; a non-REST producer (a direct {@code Json.of(...)}
  * serialization, for example) is untouched by construction and still relies on an explicit {@code validate()} /
  * {@code checked()} call.
- *
- * @since 10.0.0
  */
 public interface Widget {
 

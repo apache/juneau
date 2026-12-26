@@ -56,8 +56,6 @@ import org.junit.jupiter.api.*;
  * encoder/parser/serializer/schema-generator/response-processor/rest-op-arg builders, {@code convertThrowable}/
  * {@code unwrap}, the observability and async-completion-executor startup checks, mixin bare-vs-rich
  * upgrade + {@code noInherit} handling, and parent-inheritance fallbacks for context-level attributes.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S125", // Comments are explanatory; they are not commented-out code.

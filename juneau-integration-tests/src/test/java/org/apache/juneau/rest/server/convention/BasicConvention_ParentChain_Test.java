@@ -43,12 +43,10 @@ import org.junit.jupiter.api.*;
  * 		about, .well-known/security.txt).
  * 	<li>Host's own {@code /items} endpoint is unaffected.
  * </ul>
- *
- * @since 10.0.0
  */
 class BasicConvention_ParentChain_Test extends TestBase {
 
-	@Rest(mixins={
+	@Rest(management="DELEGATE", mixins={
 		FaviconMixin.class,
 		SeoMixin.class,
 		VersionMixin.class,

@@ -50,8 +50,6 @@ import com.nimbusds.oauth2.sdk.http.*;
  * Plain <c>http</c> is accepted only when explicitly allowed, or for loopback hosts when private targets are allowed.
  * The connection-time address check applies to <c>https</c> only; for <c>http</c> only the resolve-time check applies.
  * Neither check is applied when the request is routed through an explicit proxy.
- *
- * @since 10.0.0
  */
 public final class OAuthHttpPolicy {
 
@@ -203,6 +201,9 @@ public final class OAuthHttpPolicy {
 	}
 
 	/** Socket factory that refuses a connection whose established peer address is reserved. */
+	@SuppressWarnings({
+		"resource" // Every socket created here is returned to the caller, who owns and closes it; check() only validates its address.
+	})
 	private static final class AddressCheckingSocketFactory extends SSLSocketFactory {
 
 		private final SSLSocketFactory delegate;

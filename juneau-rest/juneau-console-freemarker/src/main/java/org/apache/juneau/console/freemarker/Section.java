@@ -39,8 +39,6 @@ import org.apache.juneau.console.*;
  * 		SearchSection.<jsm>create</jsm>().publishes(Topics.<jsm>filter</jsm>(<js>"search"</js>)),
  * 		Section.<jsm>custom</jsm>(<js>"app.goto"</js>, JsonMap.<jsm>of</jsm>()).publishes(Topics.<jsm>filter</jsm>(<js>"goto"</js>)));
  * </p>
- *
- * @since 10.0.0
  */
 public abstract class Section {
 
@@ -177,8 +175,6 @@ public abstract class Section {
 	 * <p class='bjava'>
 	 * 	Section.<jsm>custom</jsm>(<js>"app.goto"</js>, JsonMap.<jsm>of</jsm>()).publishes(Topics.<jsm>filter</jsm>(<js>"goto"</js>));
 	 * </p>
-	 *
-	 * @since 10.0.0
 	 */
 	public static final class Custom extends Section {
 

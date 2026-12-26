@@ -57,7 +57,7 @@ out.hasResolveExportButtons = typeof probe.NS?.ribbon?.resolveExportButtons === 
 out.hasBuild = typeof probe.NS?.ribbon?.build === 'function';
 if (!out.hasResolveExportButtons || !out.hasBuild) { process.stdout.write(JSON.stringify(out)); process.exit(0); }
 
-function exportAction(extra) { return { type: 'export', ...extra || {} }; }
+function exportAction(extra) { return { type: 'export', id: 'export-buttons', mode: 'buttons', ...extra }; }
 function resolve(scenario, action) {
 	const r = loadRibbon(scenario);
 	return r.NS.ribbon.resolveExportButtons(action, r.NS.ribbon.detectExportFeatures(r.env.window));
@@ -71,9 +71,9 @@ function disabledButtons(node) {
 	return found;
 }
 
-out.noButtonsExtension = resolve({ buttons: false }, exportAction({ buttons: ['copy', 'excel'] }));
-out.plainButtons = resolve({ buttons: true }, exportAction({ buttons: ['copy', 'csv'] }));
-out.hardExcelNoJszip = resolve({ buttons: true }, exportAction({ buttons: ['copy', 'excel'] }));
+out.noButtonsExtension = resolve({ buttons: false }, exportAction({ buttons: ['export-copy', 'excel'] }));
+out.plainButtons = resolve({ buttons: true }, exportAction({ buttons: ['export-copy', 'csv'] }));
+out.hardExcelNoJszip = resolve({ buttons: true }, exportAction({ buttons: ['export-copy', 'excel'] }));
 out.optionalExcelNoJszip = resolve({ buttons: true }, exportAction({ optional: ['excel'] }));
 out.hardPdfWithPdfmake = resolve({ buttons: true, pdfmake: true }, exportAction({ buttons: ['pdf'] }));
 out.optionalExcelWithJszip = resolve({ buttons: true, jszip: true }, exportAction({ optional: ['excel'] }));
@@ -81,13 +81,13 @@ out.optionalExcelWithJszip = resolve({ buttons: true, jszip: true }, exportActio
 {
 	const r = loadRibbon({ buttons: true });
 	const ctx = { dataTable: null, redraw: function () {} };
-	const bar = r.NS.ribbon.build({ ribbon: [exportAction({ buttons: ['copy', 'excel'] }), exportAction({ buttons: ['pdf'] })] }, ctx);
+	const bar = r.NS.ribbon.build({ ribbon: [exportAction({ buttons: ['export-copy', 'excel'] }), exportAction({ buttons: ['pdf'] })] }, ctx);
 	const disabled = disabledButtons(bar);
 	out.disabledButtonCount = disabled.length;
 	out.disabledButtonTip = disabled.length ? (disabled[0].dataset.jcTip || '') : null;
 	out.disabledTitleAttr = disabled.length ? (disabled[0].getAttribute('title') ?? null) : null;
-	out.errorCountAcrossBothActions = r.errors.filter(function (m) { return m.indexOf('E-JS-69') >= 0; }).length;
-	out.errorText = r.errors.find(function (m) { return m.indexOf('E-JS-69') >= 0; }) ?? null;
+	out.errorCountAcrossBothActions = r.errors.filter(function (m) { return m.includes('E-JS-69'); }).length;
+	out.errorText = r.errors.find(function (m) { return m.includes('E-JS-69'); }) ?? null;
 	out.ctxFlagSet = ctx.__exportLibWarned === true;
 }
 

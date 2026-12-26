@@ -67,4 +67,9 @@ class StringRange_Test extends TestBase {
 	private static StringRange of(String val) {
 		return new StringRange(val);
 	}
+
+	@Test void a99_malformedQValue() {
+		for (var q : new String[]{"abc", "", "NaN", "Infinity", "1e999x"})
+			assertEquals(1f, of("foo;q=" + q).getQValue(), 0.0001f, q);
+	}
 }

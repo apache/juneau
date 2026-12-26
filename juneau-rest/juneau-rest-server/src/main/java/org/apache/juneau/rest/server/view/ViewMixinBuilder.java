@@ -49,7 +49,6 @@ package org.apache.juneau.rest.server.view;
  * </ul>
  *
  * @param <B> The implementing builder's own concrete type.
- * @since 10.0.0
  */
 public interface ViewMixinBuilder<B extends ViewMixinBuilder<B>> {
 

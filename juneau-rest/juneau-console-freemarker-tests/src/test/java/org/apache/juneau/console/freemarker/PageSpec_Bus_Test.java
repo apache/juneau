@@ -57,6 +57,34 @@ class PageSpec_Bus_Test extends TestBase {
 			Json5.DEFAULT.write(cap.unplacedCards().get(0).toMap().get("subscribes")));
 	}
 
+	private static JsonMap contractOf(PageSpec spec) throws Exception {
+		var cap = new PageCapture();
+		spec.applyTo(cap, MODEL);
+		return JsonMap.ofString(cap.toContractJson());
+	}
+
+	@Test void a04_connectionStatus_defaultsToOn_andIsNotEmitted() throws Exception {
+		var c = contractOf(PageSpec.create().bridge(BridgeDecl.sse("b", "/s").downstream("data.x")));
+		assertFalse(c.containsKey("connectionStatus"));
+	}
+
+	@Test void a05_connectionStatus_false_isEmitted() throws Exception {
+		var c = contractOf(PageSpec.create().connectionStatus(false).bridge(BridgeDecl.sse("b", "/s").downstream("data.x")));
+		assertEquals(false, c.get("connectionStatus"));
+	}
+
+	@Test void a06_pageWithBridge_requiresConnectionPack_unlessDisabled() throws Exception {
+		var on = new PageCapture();
+		PageSpec.create().bridge(BridgeDecl.sse("b", "/s").downstream("data.x")).applyTo(on, MODEL);
+		assertTrue(on.requiredPacks().contains(ToolkitPackRegistry.PACK_CONNECTION), on.requiredPacks().toString());
+		var off = new PageCapture();
+		PageSpec.create().connectionStatus(false).bridge(BridgeDecl.sse("b", "/s").downstream("data.x")).applyTo(off, MODEL);
+		assertFalse(off.requiredPacks().contains(ToolkitPackRegistry.PACK_CONNECTION), off.requiredPacks().toString());
+		var none = new PageCapture();
+		PageSpec.create().html("c", "<p>c</p>").applyTo(none, MODEL);
+		assertFalse(none.requiredPacks().contains(ToolkitPackRegistry.PACK_CONNECTION), none.requiredPacks().toString());
+	}
+
 	@Test void a03_liftedTable_keepsWiring() throws Exception {
 		var cap = new PageCapture();
 		PageSpec.create()

@@ -40,7 +40,7 @@ import org.junit.jupiter.api.*;
  */
 class RedocMixin_AsMixin_Test extends TestBase {
 
-	@Rest(mixins=RedocMixin.class)
+	@Rest(management="DELEGATE", mixins=RedocMixin.class)
 	public static class A extends BasicRestServlet {
 		private static final long serialVersionUID = 1L;
 		@RestGet(path="/items") public String items() { return "items"; }

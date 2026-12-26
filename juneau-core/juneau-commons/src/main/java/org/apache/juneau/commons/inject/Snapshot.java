@@ -47,8 +47,6 @@ package org.apache.juneau.commons.inject;
  * 	<li class='jc'>{@link WritableBeanStore} - The interface that produces and consumes {@code Snapshot} instances.
  * 	<li class='jc'>{@link StackOverlay} - The underlying stack-overlay primitive {@code BasicBeanStore} composes with.
  * </ul>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // owner and frame are not owned by Snapshot; their lifecycle is managed externally.

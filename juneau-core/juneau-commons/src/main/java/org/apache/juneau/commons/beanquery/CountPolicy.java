@@ -37,8 +37,6 @@ package org.apache.juneau.commons.beanquery;
  * 		<jk>long</jk> <jv>matched</jv> = <jv>session</jv>.find(<jv>query</jv>).matched().getAsLong();
  * 	}
  * </p>
- *
- * @since 10.0.0
  */
 public enum CountPolicy {
 

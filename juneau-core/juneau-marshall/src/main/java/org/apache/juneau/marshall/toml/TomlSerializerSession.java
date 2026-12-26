@@ -192,7 +192,7 @@ public class TomlSerializerSession extends WriterSerializerSession implements Re
 			Object value = e.getValue();
 			BeanPropertyMeta pMeta = e.getKey();
 			ClassMeta<?> cMeta = (ClassMeta<?>) pMeta.getBeanInfo();
-			String newPath = tablePath.isEmpty() ? key : tablePath + "." + key;
+			String newPath = tablePath.isEmpty() ? w.pathSegment(key) : tablePath + "." + w.pathSegment(key);
 
 			if (nn(value)) {
 				w.blankLine();
@@ -430,7 +430,7 @@ public class TomlSerializerSession extends WriterSerializerSession implements Re
 			Object v = e.getValue();
 			if (!checkNull.test(v))
 				return;
-			writeMapEntry(w, path.isEmpty() ? k : path + "." + k, k, v, type);
+			writeMapEntry(w, path.isEmpty() ? w.pathSegment(k) : path + "." + w.pathSegment(k), k, v, type);
 		});
 	}
 

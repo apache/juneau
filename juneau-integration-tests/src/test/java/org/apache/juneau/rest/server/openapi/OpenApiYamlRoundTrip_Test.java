@@ -91,7 +91,7 @@ class OpenApiYamlRoundTrip_Test extends TestBase {
 	// IOException: Buffer underflow; that latent ParserReader limitation was fixed by widening the
 	// reader's no-mark unread-lookback window (see ParserReader.UNMARKED_LOOKBACK_CHARS), so c01
 	// now asserts against the FULL mixin-pack mount surface.
-	@Rest
+	@Rest(management="DELEGATE")
 	public static class B extends BasicRestServlet {
 		private static final long serialVersionUID = 1L;
 		@RestGet(path="/pet") public Pet getPet() { return new Pet(); }

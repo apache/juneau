@@ -28,7 +28,6 @@ import java.util.*;
 import java.util.logging.*;
 
 import org.apache.juneau.commons.inject.*;
-import org.apache.juneau.commons.utils.*;
 import org.apache.juneau.rest.auth.oauth.flow.*;
 import org.apache.juneau.rest.server.auth.*;
 
@@ -102,8 +101,6 @@ import com.nimbusds.jwt.proc.*;
  * 	<li class='link'><a class="doclink" href="https://datatracker.ietf.org/doc/html/rfc7517">RFC 7517 — JSON Web Key</a>
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerAuthGuards">AuthN Guards — Bearer / API-Key / JWT</a>
  * </ul>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192" // Duplicate string literals are JWT claim names and algorithm identifiers; intentional

@@ -34,12 +34,16 @@ import org.apache.juneau.marshall.cbor.*;
 import org.apache.juneau.marshall.csv.*;
 import org.apache.juneau.marshall.hjson.*;
 import org.apache.juneau.marshall.html.*;
+import org.apache.juneau.marshall.ion.*;
+import org.apache.juneau.marshall.javaprops.*;
 import org.apache.juneau.marshall.jcs.*;
 import org.apache.juneau.marshall.jena.*;
 import org.apache.juneau.marshall.json.*;
 import org.apache.juneau.marshall.json5.*;
 import org.apache.juneau.marshall.markdown.*;
 import org.apache.juneau.marshall.msgpack.*;
+import org.apache.juneau.marshall.avro.*;
+import org.apache.juneau.marshall.smile.*;
 import org.apache.juneau.marshall.uon.*;
 import org.apache.juneau.marshall.urlencoding.*;
 import org.apache.juneau.marshall.xml.*;
@@ -168,6 +172,31 @@ class RoundTripBeanMaps_Test extends TestBase {
 		tester(26, "Cbor - default")
 			.serializer(CborSerializer.create().keepNullProperties().addBeanTypes().addRootType())
 			.parser(CborParser.create().disableInterfaceProxies())
+			.build(),
+		tester(27, "JavaProps - default")
+			.serializer(JavaPropsSerializer.create().keepNullProperties().addBeanTypes().addRootType())
+			.parser(JavaPropsParser.create().disableInterfaceProxies())
+			.skipIf(RoundTripTest_Base::isJavaPropsIncompatible)
+			.build(),
+		tester(28, "Smile - default")
+			.serializer(SmileSerializer.create().keepNullProperties().addBeanTypes().addRootType())
+			.parser(SmileParser.create().disableInterfaceProxies())
+			.build(),
+		tester(29, "Smile - shared strings, raw binary")
+			.serializer(SmileSerializer.create().sharedStrings().rawBinary().keepNullProperties().addBeanTypes().addRootType())
+			.parser(SmileParser.create().disableInterfaceProxies())
+			.build(),
+		tester(30, "Ion - default")
+			.serializer(IonSerializer.create().keepNullProperties().addBeanTypes().addRootType())
+			.parser(IonParser.create().disableInterfaceProxies())
+			.build(),
+		tester(31, "IonBinary - default")
+			.serializer(IonBinarySerializer.create().keepNullProperties().addBeanTypes().addRootType())
+			.parser(IonBinaryParser.create().disableInterfaceProxies())
+			.build(),
+		tester(32, "Avro - default")
+			.serializer(AvroSerializer.create().keepNullProperties().addBeanTypes().addRootType())
+			.parser(AvroParser.create().disableInterfaceProxies())
 			.build(),
 	};
 

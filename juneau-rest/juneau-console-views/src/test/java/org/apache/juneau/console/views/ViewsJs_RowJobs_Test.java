@@ -41,7 +41,7 @@ class ViewsJs_RowJobs_Test {
 	private static void yes(String...keys) { for (var k : keys) assertEquals(true, r().get(k), k); }
 
 	@Test void j01_actionEnvelopeFromAPanelKeysSubmitsStreamsFromStartAndReleases() {
-		yes("j01_triggerDisabled", "j01_pendingHoldsPoll", "j01_keyCall", "j01_keyCsrf");
+		yes("j01_triggerDisabled", "j01_pendingHoldsPoll", "j01_keyCall", "j01_keyRequestToken");
 		assertEquals("{}", s("j01_keyBody"));
 		assertEquals("/species/r1/restock", s("j01_submitUrl"));
 		assertEquals(Map.of("action", "restock-species", "targetId", "r1", "idempotencyKey", "k-1", "fields", Map.of("count", 2)), o("j01_submitBody"));

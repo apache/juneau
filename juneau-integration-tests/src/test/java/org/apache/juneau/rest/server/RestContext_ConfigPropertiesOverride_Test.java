@@ -50,8 +50,6 @@ import org.junit.jupiter.api.parallel.*;
  * 		reaches the getter; for settings {@code DefaultConfig} fixes to a non-blank value (e.g.
  * 		{@code clientVersionHeader}) that annotation value wins in the getter.
  * </ul>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S5976" // Each d0x/e0x/i0x test pins a distinct named scenario (blank/invalid/mis-cased/whitespace/SVL) as its own discoverable, individually-runnable test; collapsing them into one @ParameterizedTest would trade per-scenario failure clarity for a marginal LOC reduction.

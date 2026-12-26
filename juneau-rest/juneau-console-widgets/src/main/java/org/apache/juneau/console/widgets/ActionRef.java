@@ -27,8 +27,6 @@ import java.util.*;
  * This type deliberately does <b>not</b> import any views-module type.  Existence of the named action on the
  * enclosing view's action catalog is checked in views ({@code RegionDef} / serving-path validation), never
  * here.  The bar does not grow its own write protocol (no endpoint / method / csrf fields).
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1845" // Fluent-builder setters intentionally mirror field names (Juneau DSL convention).

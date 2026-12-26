@@ -127,6 +127,17 @@ class SeriesAggregator_Test extends TestBase {
 		assertEquals(List.of(24L), r.columns().get("count"), "the aggregator does not apply app filters");
 	}
 
+	@Test void a07b_rowCapStopsTheScan() {
+		var pulled = new AtomicInteger();
+		var r = agg().maxRows(3)
+			.aggregate(SeriesAggregator.Request.of(q("start", T0.toString(), "end", iso(T0.toEpochMilli() + DAY),
+			"bucket", "hour")), hourly(10).peek(x -> pulled.incrementAndGet()));
+		assertEquals(List.of(1L, 1L, 1L), r.columns().get("count"));
+		assertTrue(r.truncated());
+		assertTrue(pulled.get() <= 4, "the scan stops at the cap, after at most one look-ahead");
+		assertEquals(10_000_000L, SeriesAggregator.DEFAULT_MAX_ROWS);
+	}
+
 	@Test void a07_cellCapStopsNewCellsOnly() {
 		var pulled = new AtomicInteger();
 		var r = agg().maxBuckets(2)

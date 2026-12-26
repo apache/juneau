@@ -67,8 +67,6 @@ import jakarta.servlet.http.HttpServletResponse;
  * Binds a loopback socket, so it is off by default, including under {@code -Pjs-tests}.  Run it with
  * {@code -Pjs-tests -Dtest='TerminalInput_BrowserTest' -D}{@value #GATE}{@code =true}, outside the sandbox; the profile
  * supplies the node, harness and browser properties.
- *
- * @since 10.0.0
  */
 @DisabledOnOs(OS.WINDOWS)
 @EnabledIfSystemProperty(named=TerminalInput_BrowserTest.GATE, matches="true",

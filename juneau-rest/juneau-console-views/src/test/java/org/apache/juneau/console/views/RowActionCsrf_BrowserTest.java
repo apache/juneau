@@ -130,7 +130,7 @@ class RowActionCsrf_BrowserTest extends TestBase {
 
 	@Test void a01_runtimeLoadedAtCurrentContractVersion() {
 		// Page contract is now version 5 (JUNEAU_VIEW_CONTRACT_VERSION); the old literal "4" here was stale.
-		assertBean(report, "hasInit,contractVersion,defaultCsrfHeader,jsFailures",
+		assertBean(report, "hasInit,contractVersion,defaultRequestTokenHeader,jsFailures",
 			"true,5," + LoopbackBoundary.DEFAULT_CSRF_HEADER + ",[]");
 	}
 
@@ -153,7 +153,7 @@ class RowActionCsrf_BrowserTest extends TestBase {
 		assertEquals("safe-method", req("reqSafeMethod").get("reason"), () -> report.toString());
 	}
 
-	@Test void b04_validTokenYieldsJsonRequestWithCsrfHeader() {
+	@Test void b04_validTokenYieldsJsonRequestWithRequestTokenHeader() {
 		var r = req("reqValid");
 		// A non-refused request omits the "refuse" key entirely, which BCT reports as a missing property rather than null.
 		assertFalse(r.containsKey("refuse"), () -> report.toString());
@@ -173,7 +173,7 @@ class RowActionCsrf_BrowserTest extends TestBase {
 
 	@Test void c02_validTokenIssuesTheRequestWithNoRefusal() {
 		assertBean(report,
-			"validTokenFetchIssued,validTokenMethod,validTokenContentType,validTokenCsrfHeader,validTokenRefusalVisible",
+			"validTokenFetchIssued,validTokenMethod,validTokenContentType,validTokenRequestTokenHeader,validTokenRefusalVisible",
 			"true,POST,application/json,tok-123,false");
 	}
 

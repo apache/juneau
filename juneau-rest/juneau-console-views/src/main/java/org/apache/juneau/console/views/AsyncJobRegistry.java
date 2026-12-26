@@ -84,8 +84,6 @@ import java.util.concurrent.*;
  * 	<li class='jc'>{@link IdempotencyKey}
  * 	<li class='jc'>{@link JobKeyLedger}
  * </ul>
- *
- * @since 10.0.0
  */
 public final class AsyncJobRegistry implements AutoCloseable {
 
@@ -205,6 +203,40 @@ public final class AsyncJobRegistry implements AutoCloseable {
 	}
 
 	/**
+	 * Attempts to create and register a new job that is already bound to the specified owner.
+	 *
+	 * <p>
+	 * Behaves like {@link #tryCreate()}, except the owner is set <b>before</b> the job becomes visible to
+	 * {@link #get(String)}, so no caller can observe the job without its owner (a job with no owner is reachable by its
+	 * id alone).
+	 *
+	 * @param owner The principal name to bind the job to; <jk>null</jk> leaves it unbound, like {@link #tryCreate()}.
+	 * @return The new job, or empty if {@link #MAX_CONCURRENT_JOBS} concurrent jobs are already running.
+	 */
+	public Optional<AsyncJob> tryCreateOwnedBy(String owner) {
+		sweepTimeouts();
+		return Optional.ofNullable(newJobIfRoom(owner, null));
+	}
+
+	/**
+	 * Attempts to create and register a new owned job with its own hard timeout.
+	 *
+	 * <p>
+	 * Behaves like {@link #tryCreateOwnedBy(String)}, except the job times out after {@code jobTimeout} instead of this
+	 * registry's default.  The override is per job; other jobs keep the registry default.
+	 *
+	 * @param owner The principal name to bind the job to; <jk>null</jk> leaves it unbound.
+	 * @param jobTimeout The hard timeout for this job, or <jk>null</jk> for the registry default.  Must be positive when set.
+	 * @return The new job, or empty if {@link #MAX_CONCURRENT_JOBS} concurrent jobs are already running.
+	 * @throws IllegalArgumentException If {@code jobTimeout} is zero or negative.
+	 */
+	public Optional<AsyncJob> tryCreateOwnedBy(String owner, Duration jobTimeout) {
+		var t = jobTimeout == null ? null : requirePositiveTimeout(jobTimeout);
+		sweepTimeouts();
+		return Optional.ofNullable(newJobIfRoom(owner, t));
+	}
+
+	/**
 	 * Atomically checks the running-job cap and registers a new job, or returns <jk>null</jk> when the cap is reached.
 	 *
 	 * <p>
@@ -214,11 +246,16 @@ public final class AsyncJobRegistry implements AutoCloseable {
 	 * Lock order is key bucket ({@code byKey.compute}) then {@code admission}, never the reverse.
 	 */
 	private AsyncJob newJobIfRoom() {
+		return newJobIfRoom(null, null);
+	}
+
+	private AsyncJob newJobIfRoom(String owner, Duration jobTimeout) {
 		AsyncJob job;
 		synchronized (admission) {
 			if (runningCount() >= MAX_CONCURRENT_JOBS)
 				return null;
-			job = new AsyncJob(mintId(), clock.instant(), timeout, maxOutputBytes, maxSubscribers);
+			job = new AsyncJob(mintId(), clock.instant(), jobTimeout == null ? timeout : jobTimeout, maxOutputBytes, maxSubscribers);
+			job.owner(owner);   // bound before the job becomes visible to get(...)
 			jobs.put(job.id(), job);
 		}
 		scheduleTimeout(job);

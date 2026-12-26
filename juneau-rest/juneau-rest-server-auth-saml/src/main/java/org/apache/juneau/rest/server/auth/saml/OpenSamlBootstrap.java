@@ -28,8 +28,6 @@ import org.opensaml.core.config.*;
  * and signature/encryption support.  It is a global, idempotent-but-not-thread-safe operation; the safe
  * pattern is double-checked locking from a single shared entry point.  Every class in this package that
  * needs to unmarshal or build OpenSAML objects calls {@link #ensureInitialized()} in its constructor.
- *
- * @since 10.0.0
  */
 final class OpenSamlBootstrap {
 

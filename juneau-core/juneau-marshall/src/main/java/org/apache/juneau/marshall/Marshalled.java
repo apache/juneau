@@ -86,7 +86,6 @@ public @interface Marshalled {
 	 * for the canonical definition; this field is the type-level counterpart.
 	 *
 	 * @return The annotation value.
-	 * @since 10.0.0
 	 */
 	String summary() default "";
 

@@ -40,7 +40,7 @@ if (!viewsJsPath) {
 /** Minimal CSS-selector matcher: tag, `.class`, `[attr]` / `[attr="v"]`, comma lists, and tag[attr] combos. */
 function elMatches(node, sel) {
 	if (node?.nodeType !== 1) return false;
-	if (sel.indexOf(',') >= 0)
+	if (sel.includes(','))
 		return sel.split(',').some(function (part) { return elMatches(node, part.trim()); });
 	let rest = sel;
 	// Tag-name prefix only; the remainder is sliced off by length rather than captured by a second `(.*)$` group,
@@ -54,7 +54,7 @@ function elMatches(node, sel) {
 	if (rest.charAt(0) === '.') {
 		const cls = rest.slice(1);
 		const raw = ' ' + (node.className || node.getAttribute('class') || '') + ' ';
-		return raw.indexOf(' ' + cls + ' ') >= 0;
+		return raw.includes(' ' + cls + ' ');
 	}
 	const m = /^\[([\w:-]+)(?:="([^"]*)")?\]$/.exec(rest);
 	if (m) {
@@ -248,7 +248,8 @@ function parseTestHtml(html) {
 // Constructor intentionally empty: DOMParser only needs a working parseFromString(), added via the prototype below.
 function DOMParser() { /* test-harness stub; parseFromString lives on the prototype */ }
 DOMParser.prototype.parseFromString = function (str) {
-	return { body: { firstChild: parseTestHtml(str) } };
+	// Like a real parser, the fragment's nodes are the children of body (the explicit <body> start tag is consumed).
+	return { body: parseTestHtml(String(str).replace(/^<body>/i, '')) };
 };
 
 const document = {
@@ -266,7 +267,7 @@ const window = { document: document, console: console, jQuery: undefined, DOMPar
 const sandbox = { window: window, document: document, console: console, DOMParser: DOMParser };
 const rendersJsPath = process.argv[3];
 // NOSONAR javascript:S1523 -- this harness's entire purpose is to load the production runtime under test (a
-// repo-local file path from argv, not attacker-controlled input) into an isolated VM sandbox; that IS the test.
+// repo-local file path from argv, not caller-supplied input) into an isolated VM sandbox; that IS the test.
 if (rendersJsPath)
 	vm.runInNewContext(fs.readFileSync(path.resolve(rendersJsPath), 'utf8'), sandbox, { filename: 'juneau-renders.js' }); // NOSONAR javascript:S1523 -- the harness evaluates the module's own bundled script
 // NOSONAR javascript:S1523 -- same rationale: loading the production juneau-views.js under test into the sandbox.
@@ -284,16 +285,16 @@ out.contractVersion = I.JUNEAU_ROW_DETAIL_CONTRACT_VERSION;
 
 out.url_pathOk = I.isSafeDetailUrl('/data/alerts/{id}');
 out.url_relativeOk = I.isSafeDetailUrl('data/{id}');
-out.url_absolute = I.isSafeDetailUrl('https://evil/{id}');
-out.url_protoRel = I.isSafeDetailUrl('//evil/{id}');
+out.url_absolute = I.isSafeDetailUrl('https://other/{id}');
+out.url_protoRel = I.isSafeDetailUrl('//other/{id}');
 out.url_scheme = I.isSafeDetailUrl('servlet:/data/{id}');
 out.url_dotdot = I.isSafeDetailUrl('/data/../x/{id}');
 
 // NOSONAR javascript:S5332 -- fixture URL, not a production endpoint.
-const hostile = '../etc/passwd?x=http://evil';
-out.sub_hostile = I.substituteDetailUrl('/data/alerts/{id}', hostile);
-out.sub_hostileEncoded = out.sub_hostile === '/data/alerts/' + encodeURIComponent(hostile);
-out.sub_absoluteTpl = I.substituteDetailUrl('https://evil/{id}', 'a1');
+const special = '../etc/passwd?x=http://other';
+out.sub_special = I.substituteDetailUrl('/data/alerts/{id}', special);
+out.sub_specialEncoded = out.sub_special === '/data/alerts/' + encodeURIComponent(special);
+out.sub_absoluteTpl = I.substituteDetailUrl('https://other/{id}', 'a1');
 out.sub_plain = I.substituteDetailUrl('/data/alerts/{id}', 'a1');
 
 out.scalar_str = I.scalarFieldValue('hi');
@@ -312,7 +313,7 @@ function slot(key) {
 		get textContent() { return this._text; }
 	};
 }
-const xss = '<img src=x onerror="window.__juneauDetailXss=1">';
+const script = '<img src=x onerror="window.__juneauDetailScript=1">';
 const title = slot('title');
 const notes = slot('notes');
 const extra = slot('extra');
@@ -322,11 +323,11 @@ const root = {
 		return [];
 	}
 };
-I.fillDetailSlots(root, { title: xss, notes: 42, nested: { a: 1 } });
-out.fill_xss = title.textContent;
+I.fillDetailSlots(root, { title: script, notes: 42, nested: { a: 1 } });
+out.fill_script = title.textContent;
 out.fill_num = notes.textContent;
 out.fill_missing = extra.textContent;
-out.fill_xssNotInterpreted = title.textContent === xss;
+out.fill_scriptNotInterpreted = title.textContent === script;
 
 const titleWrap = el('div');
 titleWrap.dataset.juneauTitleFields = 'number';
@@ -338,16 +339,16 @@ titleWrap.appendChild(titleH2);
 I.fillDetailSlots(titleWrap, { number: '42' });
 out.title_filled = titleH2.textContent;
 
-const titleXssWrap = el('div');
-titleXssWrap.dataset.juneauTitleFields = 'number';
-const titleXss = el('h2');
-titleXss.dataset.juneauDetailTitle = '1';
-titleXss.dataset.juneauDetailTitleTemplate = 'Incident #{number}';
-titleXssWrap.appendChild(titleXss);
-const titleXssPayload = '<img src=x onerror="window.__juneauTitleXss=1">';
-I.fillDetailSlots(titleXssWrap, { number: titleXssPayload });
-out.title_xss = titleXss.textContent;
-out.title_xssNotInterpreted = titleXss.textContent === 'Incident #' + titleXssPayload;
+const titleScriptWrap = el('div');
+titleScriptWrap.dataset.juneauTitleFields = 'number';
+const titleScript = el('h2');
+titleScript.dataset.juneauDetailTitle = '1';
+titleScript.dataset.juneauDetailTitleTemplate = 'Incident #{number}';
+titleScriptWrap.appendChild(titleScript);
+const titleScriptPayload = '<img src=x onerror="window.__juneauTitleScript=1">';
+I.fillDetailSlots(titleScriptWrap, { number: titleScriptPayload });
+out.title_script = titleScript.textContent;
+out.title_scriptNotInterpreted = titleScript.textContent === 'Incident #' + titleScriptPayload;
 
 out.hasPaintActionMessageIntoDetail = typeof I.paintActionMessageIntoDetail === 'function';
 if (out.hasPaintActionMessageIntoDetail) {
@@ -365,7 +366,7 @@ if (out.hasPaintActionMessageIntoDetail) {
 	const paintMsg = '<b>disk full</b>';
 	I.paintActionMessageIntoDetail(paintTr, 'diagnose', paintMsg);
 	out.paint_text = paintSlot.textContent;
-	out.paint_xssNotInterpreted = paintSlot.textContent === paintMsg;
+	out.paint_scriptNotInterpreted = paintSlot.textContent === paintMsg;
 
 	// A field-hosted bar paints into its OWN field's slot, not the section's first field.
 	// Two fields in the section, the SECOND one hosting the bar, so "first field happens to be the bar's own
@@ -460,15 +461,15 @@ I.fillDetailSlots(mdWrap, { body:
 });
 const mdTags = collectTags(mdSlot, []);
 out.md_tags = mdTags.join(',');
-out.md_hasScript = mdTags.indexOf('SCRIPT') >= 0;
-out.md_hasImg = mdTags.indexOf('IMG') >= 0;
+out.md_hasScript = mdTags.includes('SCRIPT');
+out.md_hasImg = mdTags.includes('IMG');
 const anchors = findTag(mdSlot, 'A', []);
-out.md_jsHref = anchors.some(function (a) { return String(a.getAttribute('href') || '').indexOf('javascript:') >= 0; });
+out.md_jsHref = anchors.some(function (a) { return String(a.getAttribute('href') || '').includes('javascript:'); });
 out.md_httpsHref = anchors.some(function (a) { return a.getAttribute('href') === 'https://ok'; });
-out.md_textHasOk = mdSlot.textContent.indexOf('ok') >= 0;
-out.md_textHasX = mdSlot.textContent.indexOf('x') >= 0;
-out.md_textHasY = mdSlot.textContent.indexOf('y') >= 0;
-out.md_textHasAlert = mdSlot.textContent.indexOf('alert(1)') >= 0;
+out.md_textHasOk = mdSlot.textContent.includes('ok');
+out.md_textHasX = mdSlot.textContent.includes('x');
+out.md_textHasY = mdSlot.textContent.includes('y');
+out.md_textHasAlert = mdSlot.textContent.includes('alert(1)');
 out.href_js = I.isSafeMarkdownHref('javascript:alert(1)');
 out.href_https = I.isSafeMarkdownHref('https://x');
 out.href_data = I.isSafeMarkdownHref('data:text/html,x');
@@ -477,13 +478,13 @@ out.href_data = I.isSafeMarkdownHref('data:text/html,x');
 // obfuscated -- resolve to a THIRD-PARTY origin under the WHATWG URL parser, not the same-site relative path a
 // bare single leading "/" is.  All of these must be rejected.  '\u005C\u005C' below is two literal backslash
 // characters (the classic "\\host" bypass, equivalent to "//host").
-out.href_protoRel = I.isSafeMarkdownHref('//evil.example/x');
-out.href_backslash = I.isSafeMarkdownHref('\u005C\u005Cevil.example');
-out.href_tabObfuscated = I.isSafeMarkdownHref('/\t/evil.example');
-out.href_lfObfuscated = I.isSafeMarkdownHref('/\n/evil.example');
-out.href_crObfuscated = I.isSafeMarkdownHref('/\r/evil.example');
-out.href_tripleSlash = I.isSafeMarkdownHref('///evil.example');
-out.href_leadingSpaceProtoRel = I.isSafeMarkdownHref('   //evil.example');
+out.href_protoRel = I.isSafeMarkdownHref('//other.example/x');
+out.href_backslash = I.isSafeMarkdownHref('\u005C\u005Cother.example');
+out.href_tabObfuscated = I.isSafeMarkdownHref('/\t/other.example');
+out.href_lfObfuscated = I.isSafeMarkdownHref('/\n/other.example');
+out.href_crObfuscated = I.isSafeMarkdownHref('/\r/other.example');
+out.href_tripleSlash = I.isSafeMarkdownHref('///other.example');
+out.href_leadingSpaceProtoRel = I.isSafeMarkdownHref('   //other.example');
 // Legit cases that must NOT regress: a true single-leading-slash path, a scheme-less relative path, the
 // allowlisted mailto: scheme, and a bare fragment.
 out.href_singleSlashPath = I.isSafeMarkdownHref('/path/to/thing');
@@ -519,9 +520,9 @@ function sanitizedPaint(html) {
 
 out.hasFillSanitizedHtmlSlot = typeof I.fillSanitizedHtmlSlot === 'function';
 
-// 1. The full hostile battery in one document: script, event handler, javascript:/data: URLs, svg/onload,
+// 1. The full markup-bearing battery in one document: script, event handler, javascript:/data: URLs, svg/onload,
 //    iframe, form controls, template/noscript, style attribute, protocol-relative image.
-const shXss = sanitizedPaint(
+const shScript = sanitizedPaint(
 	'<p>lead</p>'
 	+ '<script>alert(1)</script>'
 	+ '<ScRiPt>alert(2)</ScRiPt>'
@@ -535,57 +536,57 @@ const shXss = sanitizedPaint(
 	+ '<template><img src=y onerror="alert(9)"></template>'
 	+ '<noscript><img src=z onerror="alert(10)"></noscript>'
 	+ '<p style="background:url(javascript:alert(11))" onclick="alert(12)">styled</p>'
-	+ '<img src="//evil.example/pixel.png">'
+	+ '<img src="//other.example/pixel.png">'
 	+ '<object data="javascript:alert(13)"></object>'
 	// <embed> LAST, deliberately: this fixture's parser does not know <embed> is a void element, so it pushes
 	// it and swallows everything that follows into its (dropped) subtree.  Anything appended after this line
 	// would be silently untested.  The nested-survivor case is a separate paint below for exactly that reason.
 	+ '<embed src="javascript:alert(14)">'
 );
-const xssTags = collectTags(shXss, []);
-const xssAttrs = collectAttrNames(shXss, []);
-out.sh_hasScript = xssTags.indexOf('SCRIPT') >= 0;
-out.sh_hasSvg = xssTags.indexOf('SVG') >= 0;
-out.sh_hasIframe = xssTags.indexOf('IFRAME') >= 0;
-out.sh_hasForm = xssTags.indexOf('FORM') >= 0;
-out.sh_hasInput = xssTags.indexOf('INPUT') >= 0;
-out.sh_hasTemplate = xssTags.indexOf('TEMPLATE') >= 0;
-out.sh_hasNoscript = xssTags.indexOf('NOSCRIPT') >= 0;
-out.sh_hasObject = xssTags.indexOf('OBJECT') >= 0;
-out.sh_hasEmbed = xssTags.indexOf('EMBED') >= 0;
+const scriptTags = collectTags(shScript, []);
+const scriptAttrs = collectAttrNames(shScript, []);
+out.sh_hasScript = scriptTags.includes('SCRIPT');
+out.sh_hasSvg = scriptTags.includes('SVG');
+out.sh_hasIframe = scriptTags.includes('IFRAME');
+out.sh_hasForm = scriptTags.includes('FORM');
+out.sh_hasInput = scriptTags.includes('INPUT');
+out.sh_hasTemplate = scriptTags.includes('TEMPLATE');
+out.sh_hasNoscript = scriptTags.includes('NOSCRIPT');
+out.sh_hasObject = scriptTags.includes('OBJECT');
+out.sh_hasEmbed = scriptTags.includes('EMBED');
 // The structural assertion: NO attribute anywhere in the output begins with "on", and no style/id/class rode along.
-out.sh_anyOnAttr = xssAttrs.some(function (a) { return a.startsWith('on'); });
-out.sh_anyStyleAttr = xssAttrs.indexOf('style') >= 0;
-out.sh_anyClassAttr = xssAttrs.indexOf('class') >= 0;
-out.sh_attrNames = xssAttrs.slice().sort((a, b) => Number(a > b) - Number(a < b)).join(',');
+out.sh_anyOnAttr = scriptAttrs.some(function (a) { return a.startsWith('on'); });
+out.sh_anyStyleAttr = scriptAttrs.includes('style');
+out.sh_anyClassAttr = scriptAttrs.includes('class');
+out.sh_attrNames = scriptAttrs.slice().sort((a, b) => Number(a > b) - Number(a < b)).join(',');
 // No alert(...) payload survived as TEXT either (a dropped <script> must not become visible text).
-out.sh_textHasAlert = /alert\(\d+\)/.test(shXss.textContent);
+out.sh_textHasAlert = /alert\(\d+\)/.test(shScript.textContent);
 // Anchors: neither the plain nor the entity-encoded javascript: URL kept an href.
-const xssAnchors = findTag(shXss, 'A', []);
-out.sh_anchorCount = xssAnchors.length;
-out.sh_anyJsHref = xssAnchors.some(function (a) { return a.getAttribute('href') != null; });
-out.sh_anchorTextKept = shXss.textContent.indexOf('jslink') >= 0 && shXss.textContent.indexOf('entlink') >= 0;
+const scriptAnchors = findTag(shScript, 'A', []);
+out.sh_anchorCount = scriptAnchors.length;
+out.sh_anyJsHref = scriptAnchors.some(function (a) { return a.getAttribute('href') != null; });
+out.sh_anchorTextKept = shScript.textContent.includes('jslink') && shScript.textContent.includes('entlink');
 // Images: the onerror/data:/protocol-relative ones all lost their src.
-const xssImgs = findTag(shXss, 'IMG', []);
-out.sh_imgCount = xssImgs.length;
-out.sh_imgSrcs = xssImgs.map(function (i) { return String(i.getAttribute('src')); }).join('|');
-out.sh_dataUriSrc = xssImgs.some(function (i) { return String(i.getAttribute('src') || '').startsWith('data:'); });
-out.sh_protoRelSrc = xssImgs.some(function (i) { return String(i.getAttribute('src') || '').startsWith('//'); });
-out.sh_textHasStyled = shXss.textContent.indexOf('styled') >= 0;
+const scriptImgs = findTag(shScript, 'IMG', []);
+out.sh_imgCount = scriptImgs.length;
+out.sh_imgSrcs = scriptImgs.map(function (i) { return String(i.getAttribute('src')); }).join('|');
+out.sh_dataUriSrc = scriptImgs.some(function (i) { return String(i.getAttribute('src') || '').startsWith('data:'); });
+out.sh_protoRelSrc = scriptImgs.some(function (i) { return String(i.getAttribute('src') || '').startsWith('//'); });
+out.sh_textHasStyled = shScript.textContent.includes('styled');
 
-// 1b. Benign markup nested INSIDE and BESIDE hostile markup survives - its own paint so no earlier vector's
+// 1b. Benign markup nested INSIDE and BESIDE markup-bearing content survives - its own paint so no earlier vector's
 //     parse can swallow it (see the <embed> note above).
 const shNested = sanitizedPaint(
 	'<div><p><script>alert(15)</script><b>survivor</b></p>'
 	+ '<blockquote><em>deep</em><img src=q onerror="alert(16)"></blockquote></div>'
 );
 out.sh_survivorBold = findTag(shNested, 'B', []).length === 1;
-out.sh_textHasSurvivor = shNested.textContent.indexOf('survivor') >= 0;
-out.sh_nestedNoScript = collectTags(shNested, []).indexOf('SCRIPT') < 0;
+out.sh_textHasSurvivor = shNested.textContent.includes('survivor');
+out.sh_nestedNoScript = !collectTags(shNested, []).includes('SCRIPT');
 out.sh_nestedNoAlert = /alert\(\d+\)/.test(shNested.textContent) === false;
 out.sh_nestedDeepKept = findTag(shNested, 'EM', []).length === 1
-	&& shNested.textContent.indexOf('deep') >= 0;
-out.sh_nestedNoOnAttr = collectAttrNames(shNested, []).some(function (a) { return a.startsWith('on'); });
+	&& shNested.textContent.includes('deep');
+out.sh_nestedNoOnAttr = !collectAttrNames(shNested, []).some(function (a) { return a.startsWith('on'); });
 
 // 1c. Recursion-depth bound: appendSanitizedHtmlChild/copySanitizedHtmlChildren are mutually recursive, one
 //     call-frame pair per level of input nesting.  A payload nested far beyond any real document (here: a
@@ -626,20 +627,20 @@ const ok = sanitizedPaint(
 );
 const okTags = collectTags(ok, []);
 out.sh_ok_tags = okTags.join(',');
-out.sh_ok_hasB = okTags.indexOf('B') >= 0;
-out.sh_ok_hasI = okTags.indexOf('I') >= 0;
-out.sh_ok_hasList = okTags.indexOf('UL') >= 0 && okTags.indexOf('LI') >= 0;
-out.sh_ok_hasTable = okTags.indexOf('TABLE') >= 0 && okTags.indexOf('THEAD') >= 0
-	&& okTags.indexOf('TBODY') >= 0 && okTags.indexOf('TH') >= 0 && okTags.indexOf('TD') >= 0
-	&& okTags.indexOf('CAPTION') >= 0;
-out.sh_ok_hasImg = okTags.indexOf('IMG') >= 0;
-out.sh_ok_hasBlockquote = okTags.indexOf('BLOCKQUOTE') >= 0;
-out.sh_ok_hasPreCode = okTags.indexOf('PRE') >= 0 && okTags.indexOf('CODE') >= 0;
-out.sh_ok_hasHr = okTags.indexOf('HR') >= 0;
+out.sh_ok_hasB = okTags.includes('B');
+out.sh_ok_hasI = okTags.includes('I');
+out.sh_ok_hasList = okTags.includes('UL') && okTags.includes('LI');
+out.sh_ok_hasTable = okTags.includes('TABLE') && okTags.includes('THEAD')
+	&& okTags.includes('TBODY') && okTags.includes('TH') && okTags.includes('TD')
+	&& okTags.includes('CAPTION');
+out.sh_ok_hasImg = okTags.includes('IMG');
+out.sh_ok_hasBlockquote = okTags.includes('BLOCKQUOTE');
+out.sh_ok_hasPreCode = okTags.includes('PRE') && okTags.includes('CODE');
+out.sh_ok_hasHr = okTags.includes('HR');
 // It is real markup, not text: the slot's own textContent must not contain the angle brackets.
-out.sh_ok_textHasMarkup = ok.textContent.indexOf('<b>') >= 0 || ok.textContent.indexOf('<table') >= 0;
-out.sh_ok_textHasWords = ok.textContent.indexOf('intro') >= 0 && ok.textContent.indexOf('bold') >= 0
-	&& ok.textContent.indexOf('quoted') >= 0;
+out.sh_ok_textHasMarkup = ok.textContent.includes('<b>') || ok.textContent.includes('<table');
+out.sh_ok_textHasWords = ok.textContent.includes('intro') && ok.textContent.includes('bold')
+	&& ok.textContent.includes('quoted');
 const okA = findTag(ok, 'A', [])[0];
 out.sh_ok_href = okA ? okA.getAttribute('href') : null;
 out.sh_ok_title = okA ? okA.getAttribute('title') : null;
@@ -665,8 +666,8 @@ out.sh_badHeight = spanImg ? spanImg.getAttribute('height') : 'MISSING-IMG';
 
 // 4. Unknown tags are UNWRAPPED (children kept), matching the markdown copier's contract.
 const unk = sanitizedPaint('<unknowntag><b>kept</b>tail</unknowntag>');
-out.sh_unknownUnwrapped = collectTags(unk, []).indexOf('UNKNOWNTAG') < 0;
-out.sh_unknownChildKept = findTag(unk, 'B', []).length === 1 && unk.textContent.indexOf('tail') >= 0;
+out.sh_unknownUnwrapped = !collectTags(unk, []).includes('UNKNOWNTAG');
+out.sh_unknownChildKept = findTag(unk, 'B', []).length === 1 && unk.textContent.includes('tail');
 
 // 5. Empty / null / whitespace inputs clear the slot without throwing.
 const blank = sanitizedPaint('<b>x</b>');
@@ -682,7 +683,7 @@ out.shSrc_http = I.isSafeImageSrc('http://x/p.png'); // NOSONAR javascript:S5332
 out.shSrc_data = I.isSafeImageSrc('data:image/png;base64,AAA');
 out.shSrc_js = I.isSafeImageSrc('javascript:alert(1)');
 out.shSrc_vbscript = I.isSafeImageSrc('vbscript:msgbox(1)');
-out.shSrc_protoRel = I.isSafeImageSrc('//evil.example/p.png');
+out.shSrc_protoRel = I.isSafeImageSrc('//other.example/p.png');
 out.shSrc_absPath = I.isSafeImageSrc('/img/p.png');
 out.shSrc_relative = I.isSafeImageSrc('p.png');
 out.shSrc_fragment = I.isSafeImageSrc('#x');
@@ -694,12 +695,12 @@ out.shSrc_null = I.isSafeImageSrc(null);
 // same protocol-relative variant list as isSafeMarkdownHref above (literal "//" is already rejected
 // by shSrc_protoRel above -- that predates this item -- but the backslash/tab/CR/LF-obfuscated variants are not,
 // per the adversarial review that widened this item to isSafeImageSrc too).
-out.shSrc_backslashProtoRel = I.isSafeImageSrc('\u005C\u005Cevil.example');
-out.shSrc_tabProtoRel = I.isSafeImageSrc('/\t/evil.example');
-out.shSrc_lfProtoRel = I.isSafeImageSrc('/\n/evil.example');
-out.shSrc_crProtoRel = I.isSafeImageSrc('/\r/evil.example');
-out.shSrc_tripleSlashProtoRel = I.isSafeImageSrc('///evil.example');
-out.shSrc_leadingSpaceProtoRel = I.isSafeImageSrc('   //evil.example');
+out.shSrc_backslashProtoRel = I.isSafeImageSrc('\u005C\u005Cother.example');
+out.shSrc_tabProtoRel = I.isSafeImageSrc('/\t/other.example');
+out.shSrc_lfProtoRel = I.isSafeImageSrc('/\n/other.example');
+out.shSrc_crProtoRel = I.isSafeImageSrc('/\r/other.example');
+out.shSrc_tripleSlashProtoRel = I.isSafeImageSrc('///other.example');
+out.shSrc_leadingSpaceProtoRel = I.isSafeImageSrc('   //other.example');
 
 // 7. End-to-end through fillDetailSlots: the wire token "sanitizedHtml" must actually dispatch to the
 //    sanitized painter (not silently fall through to textContent, which would look "safe" but prove nothing).
@@ -711,8 +712,8 @@ const e2eWrap = {
 };
 I.fillDetailSlots(e2eWrap, { body: '<b>bold</b><script>alert(1)</script>' });
 out.sh_e2e_renderedAsHtml = findTag(e2eSlot, 'B', []).length === 1;
-out.sh_e2e_scriptDropped = collectTags(e2eSlot, []).indexOf('SCRIPT') < 0;
-out.sh_e2e_textNoAlert = e2eSlot.textContent.indexOf('alert(1)') < 0;
+out.sh_e2e_scriptDropped = !collectTags(e2eSlot, []).includes('SCRIPT');
+out.sh_e2e_textNoAlert = !e2eSlot.textContent.includes('alert(1)');
 
 // 8. An UNKNOWN format token must still fall back to textContent (fail-safe default preserved).
 const unkFmtSlot = el('div');
@@ -722,7 +723,7 @@ const unkFmtWrap = {
 	querySelectorAll: function (sel) { return sel === '[data-juneau-field]' ? [unkFmtSlot] : []; }
 };
 I.fillDetailSlots(unkFmtWrap, { body: '<b>bold</b>' });
-out.sh_unknownFormatIsText = collectTags(unkFmtSlot, []).indexOf('B') < 0
+out.sh_unknownFormatIsText = !collectTags(unkFmtSlot, []).includes('B')
 	&& unkFmtSlot.textContent === '<b>bold</b>';
 out.hasFillMarkdown = typeof I.fillMarkdownSlot === 'function';
 
@@ -771,10 +772,10 @@ if (out.hasFillRender) {
 	}
 	const tagSlot = renderSlot('tag', { 'data-juneau-field-render-meta': '{"field":"status"}' });
 	I.fillDetailSlots(wrap(tagSlot), { v: 'Released' });
-	out.rr_tagHasClass = collectTags(tagSlot, []).indexOf('SPAN') >= 0
-		&& String(tagSlot.textContent).indexOf('Released') >= 0
+	out.rr_tagHasClass = collectTags(tagSlot, []).includes('SPAN')
+		&& String(tagSlot.textContent).includes('Released')
 		&& findTag(tagSlot, 'SPAN', []).some(function (n) {
-			return String(n.getAttribute('class') || '').indexOf('tag') >= 0;
+			return String(n.getAttribute('class') || '').includes('tag');
 		});
 
 	const progSlot = renderSlot('progress', { 'data-juneau-field-render-meta': '{"max":"100"}' });
@@ -791,25 +792,25 @@ if (out.hasFillRender) {
 	const badLink = renderSlot('linked', { 'data-juneau-field-render-href': 'javascript:alert(1)' });
 	I.fillDetailSlots(wrap(badLink), { v: 'n1' });
 	out.rr_jsHref = findTag(badLink, 'A', []).some(function (a) {
-		return String(a.getAttribute('href') || '').indexOf('javascript:') >= 0;
+		return String(a.getAttribute('href') || '').includes('javascript:');
 	});
 
-	window.JuneauViews.registerRenderer('evil-script', {
+	window.JuneauViews.registerRenderer('other-script', {
 		display: function () { return '<script>alert(1)</script><span>ok</span>'; }
 	});
-	const hostile = renderSlot('evil-script');
-	I.fillRenderSlot(hostile, 'x', 'evil-script', {}, null, {});
-	out.rr_hasScript = collectTags(hostile, []).indexOf('SCRIPT') >= 0
-		|| String(hostile.textContent).indexOf('alert(1)') >= 0;
+	const special = renderSlot('other-script');
+	I.fillRenderSlot(special, 'x', 'other-script', {}, null, {});
+	out.rr_hasScript = collectTags(special, []).includes('SCRIPT')
+		|| String(special.textContent).includes('alert(1)');
 
-	window.JuneauViews.registerRenderer('evil-style', {
+	window.JuneauViews.registerRenderer('other-style', {
 		display: function () { return '<span style="color:red;width:50%">x</span>'; }
 	});
-	const styleSlot = renderSlot('evil-style');
-	I.fillRenderSlot(styleSlot, 'x', 'evil-style', {}, null, {});
-	out.rr_hostileStyle = findTag(styleSlot, 'SPAN', []).some(function (n) {
+	const styleSlot = renderSlot('other-style');
+	I.fillRenderSlot(styleSlot, 'x', 'other-style', {}, null, {});
+	out.rr_specialStyle = findTag(styleSlot, 'SPAN', []).some(function (n) {
 		const st = n.getAttribute('style');
-		return st?.indexOf('color') >= 0;
+		return st?.includes('color');
 	});
 
 	// javascript:S5852 guard on copyRenderStyle's width pattern.  Written as `\s*%?\s*;?\s*$` the three
@@ -835,11 +836,11 @@ if (out.hasFillRender) {
 
 	const jsonSlot = renderSlot('json');
 	I.fillDetailSlots(wrap(jsonSlot), { v: 'hi' });
-	out.rr_jsonCode = collectTags(jsonSlot, []).indexOf('CODE') >= 0;
+	out.rr_jsonCode = collectTags(jsonSlot, []).includes('CODE');
 
 	const badMeta = renderSlot('tag', { 'data-juneau-field-render-meta': '{not json' });
 	I.fillDetailSlots(wrap(badMeta), { v: 'X' });
-	out.rr_malformedMetaOk = String(badMeta.textContent).indexOf('X') >= 0;
+	out.rr_malformedMetaOk = String(badMeta.textContent).includes('X');
 
 	const missing = renderSlot('tag');
 	I.fillDetailSlots(wrap(missing), {});
@@ -851,7 +852,7 @@ if (out.hasFillRender) {
 	both.attrs['data-juneau-field-format'] = 'markdown';
 	I.fillDetailSlots(wrap(both), { v: 'Released' });
 	out.rr_dispatchRenderFirst = findTag(both, 'SPAN', []).some(function (n) {
-		return String(n.getAttribute('class') || '').indexOf('tag') >= 0;
+		return String(n.getAttribute('class') || '').includes('tag');
 	});
 }
 
@@ -888,7 +889,7 @@ const tabButtons = tabButtonsOf(strip);
 out.strip_built = !!strip;
 out.strip_role = strip.getAttribute('role');
 out.strip_mode = strip.dataset.juneauStripMode;
-out.strip_hasRibbonGroupClass = (strip.className || '').indexOf('juneau-view-ribbon-group') >= 0;
+out.strip_hasRibbonGroupClass = (strip.className || '').includes('juneau-view-ribbon-group');
 out.strip_tabCount = tabButtons.length;
 out.strip_labels = tabButtons.map(function (b) { return b.textContent; }).join(',');
 out.strip_btnClass = tabButtons[0].className;

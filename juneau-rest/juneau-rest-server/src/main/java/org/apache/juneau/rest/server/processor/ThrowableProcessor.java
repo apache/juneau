@@ -52,10 +52,27 @@ public class ThrowableProcessor implements ResponseProcessor {
 		RestResponse res = opSession.getResponse();
 		Throwable t = res.getContent(Throwable.class);
 		if (t != null && isExposable(opSession, t))
-			res.addHeader(t instanceof BasicHttpException t2 && t2.isCauseMessageHidden()
-				? Thrown.of(urlEncode(UnmodifiableBean.logicalType(t2).getName()) + ";" + urlEncode(t2.getResponseMessage()))
-				: Thrown.of(t));
+			res.addHeader(thrownHeader(t, opSession.getRestContext().isRenderResponseStackTraces()));
 		return NEXT; // Continue processing as bean.
+	}
+
+	/**
+	 * Builds the <c>Thrown</c> header for a returned exception.
+	 *
+	 * <p>
+	 * Applies the same rule as for exceptions that are thrown: the full class name and message are included only when
+	 * response stack-trace rendering is on; otherwise only the class name is included.
+	 *
+	 * @param t The exception.  Must not be <jk>null</jk>.
+	 * @param renderResponseStackTraces The resolved <c>renderResponseStackTraces</c> setting.
+	 * @return The header.  Never <jk>null</jk>.
+	 */
+	static Thrown thrownHeader(Throwable t, boolean renderResponseStackTraces) {
+		if (! renderResponseStackTraces)
+			return Thrown.of(urlEncode(UnmodifiableBean.logicalType(t).getName()) + ";");
+		return t instanceof BasicHttpException t2 && t2.isCauseMessageHidden()
+			? Thrown.of(urlEncode(UnmodifiableBean.logicalType(t2).getName()) + ";" + urlEncode(t2.getResponseMessage()))
+			: Thrown.of(t);
 	}
 
 	private static boolean isExposable(RestOpSession opSession, Throwable t) {

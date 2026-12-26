@@ -127,7 +127,7 @@ const CONTRAST = function (entries) { // NOSONAR javascript:S3776 - branching mi
 	};
 	const NON_RGB = /\b(?:color|lab|lch|oklab|oklch|hwb|hsla?|color-mix)\(|#[0-9a-f]{3,8}\b/i;
 	const stops = function (img) {
-		if (!img || img.indexOf('gradient(') < 0) return null;
+		if (!img?.includes('gradient(')) return null;
 		const all = img.match(/rgba?\([^)]*\)/g) || [];
 		if (all.length < 2 || NON_RGB.test(img)) throw unparseable('background', img);
 		return [parse(all[0]), parse(all.at(-1))];

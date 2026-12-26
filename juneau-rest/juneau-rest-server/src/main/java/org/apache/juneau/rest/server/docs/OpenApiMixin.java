@@ -27,6 +27,7 @@ import org.apache.juneau.marshall.json.*;
 import org.apache.juneau.marshall.jsonschema.*;
 import org.apache.juneau.marshall.yaml.*;
 import org.apache.juneau.rest.server.*;
+import org.apache.juneau.rest.server.guard.*;
 
 /**
  * Mixin that publishes the OpenAPI 3.1 spec endpoints for a resource.
@@ -97,7 +98,13 @@ import org.apache.juneau.rest.server.*;
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerComposition">REST Server — Mixins and Multi-Mount Paths</a>
  * </ul>
  *
- * @since 10.0.0
+ * <h2 class='section'>Default-deny security posture:</h2>
+ *
+ * <p>
+ * This class implements {@link ManagementEndpoint}, so every request is refused with {@code 403 Forbidden} until the
+ * host enables management endpoints with {@link Rest#management() @Rest(management)} (<js>"AUTHENTICATED"</js>,
+ * <js>"ROLES"</js> or <js>"DELEGATE"</js>).  The check runs in front of any {@link RestGuardList} the application
+ * registers, and both must pass.
  */
 // @formatter:off
 @Rest(
@@ -109,7 +116,7 @@ import org.apache.juneau.rest.server.*;
 	ignoreTypes="OpenApi,org.apache.juneau.bean.html5.*",
 	useBeanDefs="true"
 )
-public class OpenApiMixin {
+public class OpenApiMixin implements ManagementEndpoint {
 
 	/**
 	 * [GET /openapi] &mdash; emit the OpenAPI 3.1 document for this resource.

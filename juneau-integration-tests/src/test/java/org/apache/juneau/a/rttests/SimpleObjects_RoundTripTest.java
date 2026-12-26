@@ -41,6 +41,11 @@ class SimpleObjects_RoundTripTest extends RoundTripTest_Base {
 		return p != null && cn(p).contains(".jena.Rdf");
 	}
 
+	// The Java properties format stores every leaf as a string, so numbers in an untyped map read back as strings.
+	private static boolean isJavaProps(RoundTrip_Tester t) {
+		return t.label.contains("JavaProps");
+	}
+
 	private static boolean isHjson(RoundTrip_Tester t) {
 		return t.label.contains("Hjson");
 	}
@@ -483,7 +488,7 @@ class SimpleObjects_RoundTripTest extends RoundTripTest_Base {
 	@ParameterizedTest
 	@MethodSource("testers")
 	void a53_treeMap(RoundTrip_Tester t) throws Exception {
-		if (isRdf(t))
+		if (isRdf(t) || isJavaProps(t))
 			return;
 		var x = new TreeMap<String,Object>();
 		x.put("a", 1);

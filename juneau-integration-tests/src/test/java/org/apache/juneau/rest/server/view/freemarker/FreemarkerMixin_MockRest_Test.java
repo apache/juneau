@@ -57,8 +57,6 @@ import org.junit.jupiter.api.*;
  *   /freemarker-templates/about.ftlh        ← static "About Juneau"
  *   /freemarker-templates/nested/inner.ftlh ← validates multi-segment paths
  * </pre>
- *
- * @since 10.0.0
  */
 class FreemarkerMixin_MockRest_Test extends TestBase {
 

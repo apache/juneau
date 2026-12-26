@@ -20,6 +20,7 @@ import java.io.*;
 
 import org.apache.juneau.http.response.*;
 import org.apache.juneau.rest.server.*;
+import org.apache.juneau.rest.server.guard.*;
 import org.apache.juneau.rest.server.servlet.*;
 
 /**
@@ -30,23 +31,21 @@ import org.apache.juneau.rest.server.servlet.*;
  * shared {@link DumpsManager} worker so the mixin and {@link DumpsResource resource} flavors cannot drift.
  *
  * <p>
- * <b>Both dumps are deny-by-default</b> &mdash; they respond {@code 403 Forbidden} unless a
- * {@link DumpsSettings} bean enabling them is registered in the bean store.  {@code /heapdump} additionally
- * degrades to {@code 501 Not Implemented} on a JVM without HotSpot heap-dump support.
+ * <b>Both dumps are deny-by-default.</b>  This class implements {@link ManagementEndpoint}, so both endpoints return
+ * {@code 403 Forbidden} until the host sets {@link Rest#management() @Rest(management)} (see {@link ManagementEndpoint}).
+ * {@code /heapdump} additionally degrades to {@code 501 Not Implemented} on a JVM without HotSpot heap-dump support.
  *
  * <h2 class='section'>See Also:</h2><ul>
  * 	<li class='jc'>{@link DumpsResource}
  * 	<li class='jc'>{@link DumpsManager}
- * 	<li class='jc'>{@link DumpsSettings}
+ * 	<li class='jc'>{@link ManagementEndpoint}
  * </ul>
- *
- * @since 10.0.0
  */
 @Rest
 @SuppressWarnings({
 	"resource" // The heap dump InputStream is returned to the REST framework, which streams and closes it
 })
-public class DumpsMixin extends RestMixin {
+public class DumpsMixin extends RestMixin implements ManagementEndpoint {
 
 	private final DumpsManager defaultManager = new DumpsManager();
 
@@ -65,48 +64,37 @@ public class DumpsMixin extends RestMixin {
 	/**
 	 * [GET /threaddump] - Full thread dump from the {@link java.lang.management.ThreadMXBean ThreadMXBean}.
 	 *
-	 * <p>
-	 * <b>Deny-by-default:</b> responds {@code 403} unless enabled via {@link DumpsSettings}.
-	 *
 	 * @param req The HTTP request.
 	 * @return The thread dump text.
-	 * @throws Forbidden If the thread-dump endpoint is not enabled.
 	 */
 	@RestGet(
 		path="/threaddump",
 		summary="Thread dump",
-		description="Renders a full thread dump from the JVM ThreadMXBean.  Disabled by default; opt in via DumpsSettings."
+		description="Renders a full thread dump from the JVM ThreadMXBean..  Denied unless the host sets @Rest(management)."
 	)
 	public String getThreadDump(RestRequest req) {
-		var manager = manager(req);
-		if (! manager.resolveSettings(req.getContext()).isThreadDumpEnabled())
-			throw new Forbidden("The /threaddump endpoint is disabled.  Register a DumpsSettings bean with threadDump enabled to use it.");
-		return manager.threadDump();
+		return manager(req).threadDump();
 	}
 
 	/**
 	 * [GET /heapdump] - HotSpot heap dump (hprof) stream.
 	 *
 	 * <p>
-	 * <b>Deny-by-default:</b> responds {@code 403} unless enabled via {@link DumpsSettings}; {@code 501} on a
-	 * JVM without HotSpot heap-dump support.
+	 * Responds {@code 501} on a JVM without HotSpot heap-dump support.
 	 *
 	 * @param req The HTTP request.
 	 * @param res The HTTP response.
 	 * @return A self-deleting stream over the hprof file.
-	 * @throws Forbidden If the heap-dump endpoint is not enabled.
 	 * @throws NotImplemented If this JVM has no HotSpot heap-dump support.
 	 * @throws IOException If the dump could not be produced.
 	 */
 	@RestGet(
 		path="/heapdump",
 		summary="Heap dump",
-		description="Produces a HotSpot heap dump (hprof).  Disabled by default; opt in via DumpsSettings."
+		description="Produces a HotSpot heap dump (hprof)..  Denied unless the host sets @Rest(management)."
 	)
 	public InputStream getHeapDump(RestRequest req, RestResponse res) throws IOException {
 		var manager = manager(req);
-		if (! manager.resolveSettings(req.getContext()).isHeapDumpEnabled())
-			throw new Forbidden("The /heapdump endpoint is disabled.  Register a DumpsSettings bean with heapDump enabled to use it.");
 		var stream = manager.heapDumpStream(true);
 		if (stream == null)  // HTT: null only on a non-HotSpot JVM — not reproducible on HotSpot CI.
 			throw new NotImplemented("Heap dumps are not supported on this JVM (no HotSpotDiagnosticMXBean).");

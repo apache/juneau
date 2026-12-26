@@ -241,6 +241,14 @@ class MarshallingContext_ValidateSchema_Test extends TestBase {
 		assertNotNull(org.apache.juneau.marshall.prototext.PrototextParser.create().validateSchema().build());
 		assertNotNull(org.apache.juneau.marshall.cbor.CborSerializer.create().validateSchema().build());
 		assertNotNull(org.apache.juneau.marshall.cbor.CborParser.create().validateSchema().build());
+		assertNotNull(org.apache.juneau.marshall.smile.SmileSerializer.create().validateSchema().build());
+		assertNotNull(org.apache.juneau.marshall.smile.SmileParser.create().validateSchema().build());
+		assertNotNull(org.apache.juneau.marshall.avro.AvroSerializer.create().validateSchema().build());
+		assertNotNull(org.apache.juneau.marshall.avro.AvroParser.create().validateSchema().build());
+		assertNotNull(org.apache.juneau.marshall.ion.IonSerializer.create().validateSchema().build());
+		assertNotNull(org.apache.juneau.marshall.ion.IonParser.create().validateSchema().build());
+		assertNotNull(org.apache.juneau.marshall.ion.IonBinarySerializer.create().validateSchema().build());
+		assertNotNull(org.apache.juneau.marshall.ion.IonBinaryParser.create().validateSchema().build());
 		assertNotNull(org.apache.juneau.marshall.bson.BsonSerializer.create().validateSchema().build());
 		assertNotNull(org.apache.juneau.marshall.bson.BsonParser.create().validateSchema().build());
 		assertNotNull(org.apache.juneau.marshall.parquet.ParquetSerializer.create().validateSchema().build());

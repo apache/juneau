@@ -59,8 +59,6 @@ import org.apache.juneau.rest.server.*;
  * 		}
  * 	}
  * </p>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192", // Repeated literals are contract wire keys; named constants would obscure the contract shape.
@@ -77,11 +75,15 @@ public final class SeriesAggregator {
 	/** Query parameters that are part of the contract and never app filters. */
 	static final Set<String> RESERVED = Set.of("start", "end", "bucket", "tz", "groupBy", "measure");
 
+	/** The default cap on the rows scanned in one pass. */
+	static final long DEFAULT_MAX_ROWS = 10_000_000L;
+
 	private static final Pattern MEASURE = Pattern.compile("^(sum|avg|min|max)\\(([^()]+)\\)$");
 
 	private String timeField = "time";
 	private DayOfWeek weekStart = DayOfWeek.MONDAY;
 	private int maxBuckets = 10_000;
+	private long maxRows = DEFAULT_MAX_ROWS;
 	private final Set<String> allowed = new LinkedHashSet<>();
 
 	private SeriesAggregator() {}
@@ -115,6 +117,20 @@ public final class SeriesAggregator {
 	 */
 	public SeriesAggregator weekStart(DayOfWeek value) {
 		weekStart = value;
+		return this;
+	}
+
+	/**
+	 * The most rows read from the stream in one pass.
+	 *
+	 * <p>
+	 * When the stream holds more rows, reading stops and the result is marked truncated.
+	 *
+	 * @param value The cap.  A value of <c>0</c> or less means unlimited.  The default is 10,000,000.
+	 * @return This object.
+	 */
+	public SeriesAggregator maxRows(long value) {
+		maxRows = value;
 		return this;
 	}
 
@@ -365,7 +381,12 @@ public final class SeriesAggregator {
 		var cells = new TreeMap<List<Object>,double[][]>(SeriesAggregator::compareKeys);
 		var truncated = false;
 		var it = rows.iterator();
+		long scanned = 0;
 		while (it.hasNext()) {
+			if (maxRows > 0 && scanned++ >= maxRows) {
+				truncated = true;
+				break;
+			}
 			var r = it.next();
 			var t = Values.toInstant(r.get(timeField));
 			if (t == null || t.isBefore(req.start) || ! t.isBefore(req.end))

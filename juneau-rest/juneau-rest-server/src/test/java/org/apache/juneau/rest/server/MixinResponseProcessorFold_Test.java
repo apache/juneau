@@ -35,8 +35,6 @@ import org.junit.jupiter.api.*;
  * This is the mixin-side, response-processor-scoped counterpart to
  * {@code MixinInheritance_ResponseProcessors_Test} (a02/a04) in {@code juneau-integration-tests}, exercised here at the
  * {@link RestContext} level without a mock client so it runs inside {@code juneau-rest-server}'s own test suite.
- *
- * @since 10.0.0
  */
 class MixinResponseProcessorFold_Test extends org.apache.juneau.TestBase {
 

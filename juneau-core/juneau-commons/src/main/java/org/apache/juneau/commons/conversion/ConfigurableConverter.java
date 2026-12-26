@@ -50,11 +50,14 @@ public class ConfigurableConverter extends BasicConverter {
 	/**
 	 * Constructor.
 	 *
+	 * <p>
+	 * Class names are vetted with {@link BasicConverter#isDefaultClassNameAllowed(String)}, as with {@link BasicConverter#INSTANCE}.
+	 *
 	 * @param finders Optional {@link ConversionFinder} instances consulted in order before registered
 	 *   type-pair conversions and the built-in {@link BasicConverter} reflection logic.
 	 */
 	public ConfigurableConverter(ConversionFinder... finders) {
-		this(null, finders);
+		this(BasicConverter::isDefaultClassNameAllowed, finders);
 	}
 
 	/**

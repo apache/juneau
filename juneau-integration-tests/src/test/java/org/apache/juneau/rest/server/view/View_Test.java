@@ -39,8 +39,6 @@ import org.junit.jupiter.api.*;
  * 	<li>The default {@code getResponseHeaders()} return value is immutable, matching the
  * 		{@link Map#of() Map.of()} contract.
  * </ul>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S5778"  // assertThrows lambdas with chained calls; intermediate invocations do not throw in practice

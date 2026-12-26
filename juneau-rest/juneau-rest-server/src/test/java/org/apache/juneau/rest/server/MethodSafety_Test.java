@@ -34,8 +34,6 @@ import org.junit.jupiter.api.*;
  * The group-c tests construct real {@link RestContext} instances, because the claim being made is that the
  * application does not start &mdash; not that a static method throws when called directly.  They use
  * {@code eagerInit} so the failure lands in the constructor, which is what "fail at boot" means.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"unused" // Fixture methods and classes are reached only reflectively or through annotations, so they appear unused

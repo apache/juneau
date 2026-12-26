@@ -31,8 +31,6 @@ import org.junit.jupiter.api.*;
 /**
  * Guards for the shipped {@code juneau-theme-dark.css} neutral layer: its shape, that it declares only known
  * colour custom properties with grammar-valid values, and that no colour token is left light by accident.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S8786" // test-only regex over a short CSS fixture

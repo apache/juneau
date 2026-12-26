@@ -24,8 +24,6 @@ import org.junit.jupiter.api.*;
  * Tests that the {@link RestDebugFormatter} interface default methods are additive-safe — a bare implementation
  * supplying only {@link RestDebugFormatter#formatBasic(org.apache.juneau.rest.server.RestRequest, org.apache.juneau.rest.server.RestResponse) formatBasic}
  * inherits empty defaults for the additive tiers.
- *
- * @since 10.0.0
  */
 class RestDebugFormatter_Test {
 

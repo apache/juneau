@@ -33,8 +33,6 @@ import org.apache.juneau.rest.server.filter.*;
  * 	<li class='jc'>{@link SelectionDef}
  * 	<li class='jc'>{@link BulkMutateDef}
  * </ul>
- *
- * @since 10.0.0
  */
 public class ViewTable {
 

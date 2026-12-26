@@ -32,6 +32,8 @@ import org.apache.juneau.marshall.hjson.*;
 import org.apache.juneau.marshall.hocon.*;
 import org.apache.juneau.marshall.html.*;
 import org.apache.juneau.marshall.ini.*;
+import org.apache.juneau.marshall.ion.*;
+import org.apache.juneau.marshall.javaprops.*;
 import org.apache.juneau.marshall.jcs.*;
 import org.apache.juneau.marshall.json.*;
 import org.apache.juneau.marshall.json5.*;
@@ -40,6 +42,8 @@ import org.apache.juneau.marshall.markdown.*;
 import org.apache.juneau.marshall.msgpack.*;
 import org.apache.juneau.marshall.parquet.*;
 import org.apache.juneau.marshall.prototext.*;
+import org.apache.juneau.marshall.avro.*;
+import org.apache.juneau.marshall.smile.*;
 import org.apache.juneau.marshall.toml.*;
 import org.apache.juneau.marshall.uon.*;
 import org.apache.juneau.marshall.urlencoding.*;
@@ -221,6 +225,26 @@ class CalendarFormat_RoundTrip_Test extends TestBase {
 			.serializer(ParquetSerializer.create().addBeanTypes().calendarFormat(fmt))
 			.parser(ParquetParser.create().calendarFormat(fmt))
 			.returnOriginalObject()
+			.build(),
+		fmt -> RoundTrip_Tester.create(43, "JavaProps - default | " + fmt)
+			.serializer(JavaPropsSerializer.create().keepNullProperties().addBeanTypes().addRootType().calendarFormat(fmt))
+			.parser(JavaPropsParser.create().calendarFormat(fmt))
+			.build(),
+		fmt -> RoundTrip_Tester.create(44, "Smile - default | " + fmt)
+			.serializer(SmileSerializer.create().keepNullProperties().addBeanTypes().addRootType().calendarFormat(fmt))
+			.parser(SmileParser.create().calendarFormat(fmt))
+			.build(),
+		fmt -> RoundTrip_Tester.create(45, "Ion - default | " + fmt)
+			.serializer(IonSerializer.create().keepNullProperties().addBeanTypes().addRootType().calendarFormat(fmt))
+			.parser(IonParser.create().calendarFormat(fmt))
+			.build(),
+		fmt -> RoundTrip_Tester.create(46, "IonBinary - default | " + fmt)
+			.serializer(IonBinarySerializer.create().keepNullProperties().addBeanTypes().addRootType().calendarFormat(fmt))
+			.parser(IonBinaryParser.create().calendarFormat(fmt))
+			.build(),
+		fmt -> RoundTrip_Tester.create(47, "Avro - default | " + fmt)
+			.serializer(AvroSerializer.create().keepNullProperties().addBeanTypes().addRootType().calendarFormat(fmt))
+			.parser(AvroParser.create().calendarFormat(fmt))
 			.build()
 	);
 

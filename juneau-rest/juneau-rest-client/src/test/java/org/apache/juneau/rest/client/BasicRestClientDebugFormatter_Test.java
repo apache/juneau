@@ -39,8 +39,6 @@ import org.junit.jupiter.api.*;
  * Exercised end-to-end through a real {@link RestClient} with a stub {@link HttpTransport} (rather than
  * mocking {@link RestRequest}/{@link RestResponse} directly — both are {@code final}, and the module has no
  * Mockito dependency), mirroring {@code RestClient_DebugLogging_Test}'s existing pattern.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // Clients/responses in tests are closed with try-with-resources.

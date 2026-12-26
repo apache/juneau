@@ -32,10 +32,15 @@ import org.apache.juneau.commons.collections.*;
  * <p>
  * This class provides MIME type detection using multiple strategies:
  * <ol>
- *   <li>Java NIO's {@link Files#probeContentType(Path)} for content-based detection
  *   <li>Extension-based mapping for common file types
  *   <li>Configurable MIME type mappings
+ *   <li>Java NIO's {@link Files#probeContentType(Path)} for content-based detection, <b>off by default</b>
  * </ol>
+ *
+ * <p>
+ * Detection is by name only unless {@link Builder#addNioContentBasedDetection()} is called.  NIO probing reads the
+ * named path from the local file system, so it is opt-in: enable it only when every name passed to
+ * {@link #getContentType(String)} is trusted and resolved against a directory you control.
  *
  * <p>
  * This class is thread-safe and can be used as a drop-in replacement for
@@ -73,7 +78,7 @@ public class MimeTypeDetector {
 
 		private final Map<String,String> extMap = new ConcurrentHashMap<>();
 		private final Map<String,String> fileMap = new ConcurrentHashMap<>();
-		private boolean nioContentBasedDetection = true;
+		private boolean nioContentBasedDetection;
 		private int cacheSize = 1000;
 		private CacheMode cacheMode = FULL;
 		private boolean cacheLogOnExit = false;
@@ -127,7 +132,7 @@ public class MimeTypeDetector {
 		}
 
 		/**
-		 * Enables NIO content-based detection.
+		 * Enables NIO content-based detection (off by default).
 		 *
 		 * <p>
 		 * Zero-arg form of {@link #addNioContentBasedDetection(boolean)}, consistent with the other
@@ -141,6 +146,9 @@ public class MimeTypeDetector {
 
 		/**
 		 * Enables or disables NIO content-based detection.
+		 *
+		 * <p>
+		 * The default is <jk>false</jk> (name-only detection).  When enabled, the name is probed against the local file system.
 		 *
 		 * @param value Whether to enable NIO content-based detection.
 		 * @return This builder.

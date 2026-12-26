@@ -65,8 +65,6 @@ import org.apache.juneau.commons.beanquery.*;
  * 		.extension(SearchSqlRenderer.<jk>class</jk>, <jv>renderer</jv>)
  * 		.build();
  * </p>
- *
- * @since 10.0.0
  */
 @FunctionalInterface
 public interface SearchSqlRenderer {

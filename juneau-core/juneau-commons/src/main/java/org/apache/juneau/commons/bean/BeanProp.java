@@ -77,7 +77,6 @@ public @interface BeanProp {
 	 * for the canonical definition; this field is the bean-property-level counterpart.
 	 *
 	 * @return The annotation value.
-	 * @since 10.0.0
 	 */
 	String summary() default "";
 

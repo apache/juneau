@@ -439,7 +439,7 @@ async function section(name, fn) {
 		const i = inst(r, 'big');
 		const seen = [];
 		r.bus.subscribe('legend:big', v => seen.push(structuredClone(v)), { retained: false });
-		const all = (n, off) => { const m = {}; for (let k = 0; k < n; k++) { m['series-name-' + k] = off.indexOf(k) < 0; } return m; };
+		const all = (n, off) => { const m = {}; for (let k = 0; k < n; k++) { m['series-name-' + k] = !off.includes(k); } return m; };
 		i.fire('legendselectchanged', { selected: { A: false, B: true } });
 		i.fire('legendselectchanged', { selected: all(400, [3, 7]) });
 		i.fire('legendselectchanged', { selected: all(400, Array.from({ length: 400 }, (_, k) => k)) });
@@ -449,7 +449,7 @@ async function section(name, fn) {
 	// a15d. A restored legend map over the 4 KiB state cap is folded and re-published as the compact deselected-only map; one too big even
 	// compact is neither folded nor re-published.
 	await section('legendRestoreOverCap', async () => {
-		const mk = (n, off) => { const m = {}; for (let k = 0; k < n; k++) { m['series-name-' + k] = off.indexOf(k) < 0; } return m; };
+		const mk = (n, off) => { const m = {}; for (let k = 0; k < n; k++) { m['series-name-' + k] = !off.includes(k); } return m; };
 		const run = async (sel) => {
 			const r = await page({ cards: [card({ id: 'rs', publishes: [{ topic: 'legend:rs', retain: true }], option: { legend: {} } })] }, {
 				before: w => { w.JuneauViews = w.JuneauViews || {}; w.JuneauViews.dashboard = { initial: () => ({ selected: sel }) }; }
@@ -467,7 +467,7 @@ async function section(name, fn) {
 		const i = inst(r, 'ev');
 		const seen = [];
 		r.bus.subscribe('app.legend', v => seen.push(structuredClone(v).selected), { retained: false });
-		const mk = (n, off) => { const m = {}; for (let k = 0; k < n; k++) { m['series-name-' + k] = off.indexOf(k) < 0; } return m; };
+		const mk = (n, off) => { const m = {}; for (let k = 0; k < n; k++) { m['series-name-' + k] = !off.includes(k); } return m; };
 		i.fire('legendselectchanged', { selected: { A: false, B: true } });
 		i.fire('legendselectchanged', { selected: mk(400, [3, 7]) });
 		i.fire('legendselectchanged', { selected: mk(400, Array.from({ length: 400 }, (_, k) => k)) });
@@ -852,10 +852,10 @@ async function section(name, fn) {
 	// a25. Every URL the lifecycle fetches or links must be a same-origin path: a card src, a map url, a decorator
 	// src and an exported data URL that is not an image.
 	await section('sameOrigin', async () => {
-		const bad = ['https://evil.example/x', '//evil.example/x', 'javascript:alert(1)', '/a/../b', String.raw`/a\b`];
+		const bad = ['https://other.example/x', '//other.example/x', 'javascript:alert(1)', '/a/../b', String.raw`/a\b`];
 		const cards = bad.map((u, i) => card({ id: 'u' + i, data: undefined, src: u }));
-		cards.push(card({ id: 'um', maps: { m: 'https://evil.example/m.json' } }),
-			card({ id: 'ud', decorators: [{ use: 'markers', src: '//evil.example/m', at: 'day', label: 'label' }] }), card({ id: 'ux', renderer: 'svg' }));
+		cards.push(card({ id: 'um', maps: { m: 'https://other.example/m.json' } }),
+			card({ id: 'ud', decorators: [{ use: 'markers', src: '//other.example/m', at: 'day', label: 'label' }] }), card({ id: 'ux', renderer: 'svg' }));
 		const r = await page({ cards }, { fetch: () => ok(ROWS), afterLoad: w => { const init = w.echarts.init; w.echarts.init = (...a) => { const i = init(...a); i.getDataURL = () => 'javascript:alert(1)'; return i; }; } });
 		r.bus.publish('cmd:ux', { schemaVersion: 1, op: 'export', options: { type: 'svg' } });
 		await flush();

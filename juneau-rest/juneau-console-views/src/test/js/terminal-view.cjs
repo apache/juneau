@@ -444,7 +444,7 @@ test('core04_destroyIsIdempotent', function (t) {
 
 // @cases:sum
 
-function stepOk(id, extra) { return { ev: 'step', id: id, title: id.toUpperCase(), ...extra || {} }; }
+function stepOk(id, extra) { return { ev: 'step', id: id, title: id.toUpperCase(), ...extra }; }
 
 test('sum01_headlineAndStatus', function (t) {
 	const c = mkRun(t);
@@ -489,7 +489,7 @@ test('sum03_failuresListCaps', function (t) {
 	const k = mkRun(t, { compact: true });
 	k.send(evs);
 	expect(k.all('.juneau-rv-failure').length === 3, 'compact shows 3');
-	expect(k.root().className.indexOf('juneau-rv-compact') >= 0, 'compact class');
+	expect(k.root().className.includes('juneau-rv-compact'), 'compact class');
 });
 
 test('sum04_busEmitsOnStatusChangeOnly', function (t) {
@@ -580,7 +580,7 @@ test('step05_notes', function (t) {
 		{ ev: 'note', level: 'info', text: 'run level' }]);
 	const ns = c.step('a').querySelectorAll('.juneau-rv-note');
 	expect(ns.length === 3, 'three step notes');
-	expect(ns[0].className.indexOf('juneau-rv-note-warn') >= 0 && ns[0].querySelector('.juneau-rv-note-glyph').textContent === '⚠', 'warn glyph');
+	expect(ns[0].className.includes('juneau-rv-note-warn') && ns[0].querySelector('.juneau-rv-note-glyph').textContent === '⚠', 'warn glyph');
 	expect(ns[0].querySelector('.juneau-co-sr').textContent === 'warning: ', 'sr level');
 	const a1 = ns[1].querySelector('a'), a2 = ns[2].querySelector('a');
 	expect(a1.getAttribute('target') === '_blank' && a1.getAttribute('rel') === 'noopener noreferrer', 'external link opens safely');
@@ -588,11 +588,11 @@ test('step05_notes', function (t) {
 	const rn = c.q('.juneau-rv-run-notes');
 	expect(rn.hidden !== true && rn.querySelectorAll('.juneau-rv-note').length === 1, 'run note shown');
 	c.send({ ev: 'note', step: 'a', level: 'info', text: 'bad', href: 'javascript:alert(1)' });
-	expect(c.all('a').every(function (a) { return a.getAttribute('href').indexOf('javascript') < 0; }), 'unsafe href never rendered');
+	expect(c.all('a').every(function (a) { return !a.getAttribute('href').includes('javascript'); }), 'unsafe href never rendered');
 	expect(t.rec.warnsMatching('E-RV-7').length === 1, 'E-RV-7 warned');
 });
 
-test('esc01_hostileTextIsInert', function (t) {
+test('esc01_specialTextIsInert', function (t) {
 	const h = '<img src=x onerror=alert(1)>';
 	const c = mkRun(t, { title: h, rawHref: '/raw/{offset}' });
 	c.send([{ ev: 'step', id: 'a', title: h, rawOffset: 1 }, { ev: 'suite', step: 'a', fw: 'jest', suite: h, counts: { pass: 0, fail: 1, skip: 0 } },
@@ -626,7 +626,7 @@ test('api01_resetStateStats', function (t) {
 
 function testEvs(step, fw, suite, specs) {
 	return specs.map(function (sp) {
-		return { ev: 'test', step: step, fw: fw, suite: suite, name: sp[0], status: sp[1], ...sp[2] || {} };
+		return { ev: 'test', step: step, fw: fw, suite: suite, name: sp[0], status: sp[1], ...sp[2] };
 	});
 }
 function suiteRows(c) { return c.all('.juneau-rv-suite'); }
@@ -681,8 +681,8 @@ test('blk01_blockClassesAndAttributes', function (t) {
 		['good', 'pass', { ms: 1500 }], ['bad', 'fail', { msg: 'first\nsecond', ms: 20 }], ['err', 'error', { msg: 'first\nsecond' }], ['skp', 'skip']])));
 	const b = c.all('.juneau-co-block');
 	expect(b.length === 4, 'four blocks');
-	expect(b[0].className.indexOf('juneau-co-fill-success') >= 0 && b[1].className.indexOf('juneau-co-fill-error') >= 0
-		&& b[3].className.indexOf('juneau-co-block-empty') >= 0, 'fill classes');
+	expect(b[0].className.includes('juneau-co-fill-success') && b[1].className.includes('juneau-co-fill-error')
+		&& b[3].className.includes('juneau-co-block-empty'), 'fill classes');
 	expect(b[0].dataset.juneauCoTip === 'good\npass · 1.5 s', 'tip: ' + JSON.stringify(b[0].dataset.juneauCoTip));
 	expect(b[1].dataset.juneauCoTip === 'bad\nfail · 20 ms\nfirst', 'tip with msg: ' + JSON.stringify(b[1].dataset.juneauCoTip));
 	expect(b[3].dataset.juneauCoTip === 'skp\nskip', 'empty lines omitted');
@@ -711,11 +711,11 @@ test('blk02_anchorOnlyWithRawOffsetAndTemplate', function (t) {
 
 test('blk03_eventCannotSupplyHref', function (t) {
 	const c = mkRun(t, { rawHref: '/raw#{offset}' });
-	c.send([stepOk('a')].concat(testEvs('a', 'jest', 's', [['x', 'pass', { rawOffset: 4, href: 'https://evil.example/', rawHref: 'https://evil.example/{offset}' }]])));
+	c.send([stepOk('a')].concat(testEvs('a', 'jest', 's', [['x', 'pass', { rawOffset: 4, href: 'https://other.example/', rawHref: 'https://other.example/{offset}' }]])));
 	click(c, toggleOf(c, 's'));
 	const b = c.all('.juneau-co-block')[0];
 	expect(b.getAttribute('href') === '/raw#4', 'href comes from the instance template: ' + b.getAttribute('href'));
-	expect(c.all('a').every(function (a) { return String(a.getAttribute('href')).indexOf('evil') < 0; }), 'nothing from the event');
+	expect(c.all('a').every(function (a) { return !String(a.getAttribute('href')).includes('other'); }), 'nothing from the event');
 });
 
 test('blk03b_blocksCarryStepId', function (t) {
@@ -892,7 +892,7 @@ test('cap01_domBounds', function (t) {
 	c.send([stepOk('a')].concat(testEvs('a', 'jest', 's', specs)));
 	const names = c.all('.juneau-co-block').map(function (b) { return b.__rv.test.name; });
 	expect(names.length === 300, 'capped at 300: ' + names.length);
-	expect(names.indexOf('p100') >= 0 && names.indexOf('p399') >= 0, 'failures always shown');
+	expect(names.includes('p100') && names.includes('p399'), 'failures always shown');
 	const idx = names.map(function (n) { return Number(n.slice(1)); });
 	expect(idx.every(function (v, i) { return i === 0 || idx[i - 1] < v; }), 'arrival order kept');
 	expect(c.all('.juneau-rv-more').some(function (m) { return m.textContent === '+100 more'; }), '+N more');
@@ -916,7 +916,7 @@ test('cap02_collapsedBuildsNoBlocks', function (t) {
 	const dropped = c.api.stats().droppedTests;
 	expect(dropped > 0, 'records beyond the pool are counted: ' + dropped);
 	click(c, toggleOf(c, 's11'));
-	expect(c.all('.juneau-rv-more').some(function (m) { return m.textContent.indexOf('more tests not shown') >= 0; }), 'dropped note when expanded');
+	expect(c.all('.juneau-rv-more').some(function (m) { return m.textContent.includes('more tests not shown'); }), 'dropped note when expanded');
 });
 
 // @cases:incremental

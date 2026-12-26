@@ -31,8 +31,6 @@ import com.sun.net.httpserver.*;
 /**
  * Live-stub tests for {@link OidcDiscoveryClient}: exercises the full {@code discover()} path via an
  * in-JVM {@code com.sun.net.httpserver.HttpServer} serving a minimal OIDC discovery document.
- *
- * @since 10.0.0
  */
 class OidcDiscoveryClient_Live_Test extends TestBase {
 

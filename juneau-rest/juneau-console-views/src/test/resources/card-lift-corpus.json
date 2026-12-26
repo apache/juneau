@@ -224,6 +224,27 @@
       "name": "shape-error-neither-dataUrl-nor-rows",
       "catalog": {"columns": [{"key": "a"}]},
       "expectedError": "exactly one of 'dataUrl' or 'rows'"
+    },
+    {
+      "name": "footer-and-group-ride-along",
+      "catalog": {
+        "dataUrl": "/rest/releases/data",
+        "columns": [{"key": "version", "label": "Version"}],
+        "footer": {"label": "Sum", "scope": "both"},
+        "group": {"by": ["version"], "collapsed": true}
+      },
+      "expected": {
+        "contractVersion": "1",
+        "layout": "wide",
+        "view": {
+          "contractVersion": "5",
+          "id": "footer-and-group-ride-along",
+          "dataUrl": "/rest/releases/data",
+          "columns": [{"data": "version", "title": "Version"}],
+          "footer": {"label": "Sum", "scope": "both"},
+          "group": {"by": ["version"], "collapsed": true}
+        }
+      }
     }
   ]
 }

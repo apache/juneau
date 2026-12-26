@@ -34,8 +34,6 @@ import org.apache.juneau.console.widgets.*;
  * 		QuickStat.<jsm>meter</jsm>(<js>"inventory"</js>, <js>"Inventory"</js>, 12, 40).text(<js>"12 of 40"</js>).statusTone(StatusTone.<jsf>SUCCESS</jsf>),
  * 		QuickStat.<jsm>segmented</jsm>(<js>"orders"</js>, <js>"Orders"</js>).segment(<js>"Placed"</js>, 3).segment(<js>"Delivered"</js>, 9, StatusTone.<jsf>SUCCESS</jsf>));
  * </p>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192" // Repeated literals are contract wire keys; named constants would obscure the contract shape.

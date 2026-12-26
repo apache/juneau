@@ -19,6 +19,8 @@ package org.apache.juneau.commons.svl;
 import static org.apache.juneau.commons.utils.Shorts.*;
 import static org.apache.juneau.commons.utils.StringUtils.*;
 
+import java.util.*;
+
 /**
  * Interface for the resolution of vars that consist of a colon-delimited list.
  *
@@ -42,12 +44,23 @@ public abstract class MultipartVar extends SimpleVar {
 		super(name);
 	}
 
+	// False if a subclass replaces the argument handling, in which case the literal-aware split is not used.
+	private final boolean literalAware = isDeclaredBy(getClass(), MultipartVar.class, "resolve") && isDeclaredBy(getClass(), Var.class, "doResolve");
+
 	@Override /* Overridden from Var */
 	public String resolve(VarResolverSession session, String s) {
 		String[] s2 = s.indexOf(',') == -1 ? a(s.trim()) : splita(s);
 		for (var k = 0; k < s2.length; k++)
 			s2[k] = VarSplit.restoreCommas(s2[k]);
 		return resolve(session, s2);
+	}
+
+	@Override /* Overridden from Var */
+	String doResolve(VarResolverSession session, String s, BitSet literal) throws Exception {
+		if (! literalAware)
+			return doResolve(session, s);
+		var s2 = VarSplit.splitArgs(s, literal);
+		return resolve(session, s2 == null ? a(VarSplit.restoreCommas(s, literal, 0, s.length()).trim()) : s2);
 	}
 
 	/**

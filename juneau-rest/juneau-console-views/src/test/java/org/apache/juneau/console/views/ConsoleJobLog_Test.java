@@ -112,7 +112,7 @@ class ConsoleJobLog_Test extends TestBase {
 		assertEquals("/jobs/rebuild", f.get("url"));
 		assertEquals("POST", f.get("method"));
 		assertEquals("application/json", f.get("contentType"));
-		assertEquals(true, f.get("csrf"));
+		assertEquals(true, f.get("requestToken"));
 		var body = (Map<?,?>)f.get("body");
 		assertEquals(Set.of("reason", "shards", "notes", "idempotencyKey"), body.keySet());
 		assertEquals("nightly", body.get("reason"));
@@ -193,9 +193,9 @@ class ConsoleJobLog_Test extends TestBase {
 		assertEquals("Cancelling\u2026", c.get("submitText"));
 		assertEquals(true, c.get("submitDisabled"));
 		assertEquals(List.of(
-			Map.of("url", "/jobs/rebuild", "method", "POST", "csrf", true, "contentType", "application/json"),
+			Map.of("url", "/jobs/rebuild", "method", "POST", "requestToken", true, "contentType", "application/json"),
 			// A JSON content type and an empty object, so a boundary that requires JSON on every write lets it through.
-			Map.of("url", "/jobs/j1/cancel", "method", "POST", "csrf", true, "contentType", "application/json", "body", Map.of())), r.get("fetches"));
+			Map.of("url", "/jobs/j1/cancel", "method", "POST", "requestToken", true, "contentType", "application/json", "body", Map.of())), r.get("fetches"));
 		var s = (Map<?,?>)r.get("state");
 		assertEquals("Cancelled.", s.get("banner"));
 		assertEquals("done", s.get("phase"));
@@ -396,8 +396,8 @@ class ConsoleJobLog_Test extends TestBase {
 		var a = (Map<?,?>)r.get("absolute");
 		assertEquals(List.of("http://juneau.test/jobs/j1/stream?lastEventId=0"), a.get("streams"));
 		assertEquals(List.of(
-			Map.of("url", "/jobs/rebuild", "csrf", true),
-			Map.of("url", "http://juneau.test/jobs/j1/cancel", "csrf", true)), a.get("fetches"));
+			Map.of("url", "/jobs/rebuild", "requestToken", true),
+			Map.of("url", "http://juneau.test/jobs/j1/cancel", "requestToken", true)), a.get("fetches"));
 		assertEquals("done", a.get("phase"));
 	}
 
@@ -412,8 +412,8 @@ class ConsoleJobLog_Test extends TestBase {
 
 	@Test void a23_crossOriginEndpoint_isRefusedBeforeTheFetch() {
 		var r = part("crossEndpoint");
-		for (var e : Map.of("backslash", "\\evil.test/x", "protocolRelative", "//evil.test", "leadingSpace", " //evil.test",
-				"absolute", "https://evil.test/jobs/rebuild").entrySet()) {
+		for (var e : Map.of("backslash", "\\other.test/x", "protocolRelative", "//other.test", "leadingSpace", " //other.test",
+				"absolute", "https://other.test/jobs/rebuild").entrySet()) {
 			var k = e.getKey();
 			var c = (Map<?,?>)r.get(k);
 			var s = (Map<?,?>)c.get("state");

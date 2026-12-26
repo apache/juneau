@@ -114,7 +114,7 @@ class ViewsJs_ConfigApplication_Test extends TestBase {
 
 	@Test void a03_validateView_constrainsFormatsToDeclaredList() throws Exception {
 		var fn = functionBody(configJs(), "function resolveFormats(");
-		assertTrue(fn.contains("allowed.indexOf(fmt)"), fn);
+		assertTrue(fn.contains("allowed.includes(fmt)"), fn);
 	}
 
 	@Test void a04_computeEffectiveColumns_preservesRenderMetaAndHref_blankLabelReverts() throws Exception {

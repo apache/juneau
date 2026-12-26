@@ -33,8 +33,6 @@ import org.junit.jupiter.api.*;
 
 /**
  * Tests for the {@code <@topic>} directive: lowering to the contract and the E-45/E-46/E-50 rejections.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // MockRestClient/RestResponse are closed in try-with-resources; fluent assertStatus returns this.

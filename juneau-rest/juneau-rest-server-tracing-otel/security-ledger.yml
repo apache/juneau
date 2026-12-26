@@ -23,13 +23,13 @@ files:
     blob: 97e006420fec5e7934007e0d71801eac395b0abe
     tier: 1
     tier-source: rules
-    status: needs-review
+    status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: ""
+    note: Trace hook with fixed span names and attribute keys
     depends-on:
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
   src/main/java/org/apache/juneau/rest/server/tracing/otel/RestRequestTextMapGetter.java:
@@ -39,10 +39,10 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: "RestRequestTextMapGetter: plain library class with accessors and helpers in module juneau-rest-server-tracing-otel"
+    note: Header getter adapter for trace propagation
     depends-on:
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
   src/main/java/org/apache/juneau/rest/server/tracing/otel/TraceContextCarrierTextMapGetter.java:

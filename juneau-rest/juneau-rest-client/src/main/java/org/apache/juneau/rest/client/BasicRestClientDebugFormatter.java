@@ -33,8 +33,6 @@ import org.apache.juneau.http.*;
  * {@code org.apache.juneau.rest.server.logging.BasicRestDebugFormatter}'s server-side contract. See
  * {@link #bodyScrubber(RestDebugBodyScrubber)} and {@link RestClientDebugFormatter#isBodyRenderable(String)} for the
  * rest of the pipeline.
- *
- * @since 10.0.0
  */
 public class BasicRestClientDebugFormatter implements RestClientDebugFormatter {
 

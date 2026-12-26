@@ -57,8 +57,6 @@ import jakarta.servlet.http.*;
  * 	<li class='jc'>{@link AuthenticatedRequestWrapper}
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/AuthFilterFramework">AuthN Filter Framework — Servlet-Layer Authentication</a>
  * </ul>
- *
- * @since 10.0.0
  */
 public abstract class AuthFilter implements Filter, Authenticator {
 

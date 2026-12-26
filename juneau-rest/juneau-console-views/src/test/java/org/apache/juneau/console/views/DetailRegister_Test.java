@@ -57,14 +57,14 @@ class DetailRegister_Test {
 		assertEquals("Renderer 'nope' is not registered", report().get("unregistered"));
 	}
 
-	@Test void a06_fetch_sameOrigin_substitutes_csrf_accept() {
+	@Test void a06_fetch_sameOrigin_substitutes_requestToken_accept() {
 		var r = report();
 		assertEquals("/api/pet/s-7/labels", r.get("fetch_url"));
 		assertEquals("application/json", r.get("fetch_accept"));
-		assertEquals(true, r.get("fetch_csrf"));
+		assertEquals(true, r.get("fetch_requestToken"));
 		assertEquals(true, r.get("fetch_cross"));
 		assertEquals(true, r.get("fetch_proto"));
-		assertEquals(true, r.get("fetch_noEvilRequest"));
+		assertEquals(true, r.get("fetch_noOtherRequest"));
 		assertEquals("ok:{\"contractVersion\":\"1\",\"labels\":[\"a\"]}", r.get("fetch_good"));
 	}
 

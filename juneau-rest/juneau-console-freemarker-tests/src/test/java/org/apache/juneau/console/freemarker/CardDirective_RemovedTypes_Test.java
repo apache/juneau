@@ -24,8 +24,6 @@ import org.junit.jupiter.params.provider.*;
 
 /**
  * Card grammar errors (E-4, E-8, E-9, E-10), each asserted verbatim.
- *
- * @since 10.0.0
  */
 class CardDirective_RemovedTypes_Test extends TestBase {
 

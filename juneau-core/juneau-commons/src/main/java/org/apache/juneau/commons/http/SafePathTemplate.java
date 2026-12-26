@@ -38,8 +38,6 @@ import org.apache.juneau.commons.utils.*;
  * legitimately needs {@code {year}}/{@code {month}}) layers {@link #isSafeTemplate(String, String...)} on top of
  * {@link #isSameOriginPath(String)} rather than duplicating the same-origin core.  Document links (an event
  * {@code href}) use {@link #isSafeDocumentUrl(String)}, which is the same-origin core plus query/fragment.
- *
- * @since 10.0.0
  */
 public final class SafePathTemplate {
 

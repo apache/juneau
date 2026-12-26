@@ -128,7 +128,7 @@ const out = {};
 	r.JC.registerCard('kpi', ctxCard(r.JC, { render(card, el, ctx) { ctxRef = ctx; } }));
 	r.JC.mount(C({ cards: [{ id: 'k1', type: 'kpi' }] }), { root: r.doc.body, document: r.doc });
 	// Sequential: a second concurrent call would supersede (abort) the first.
-	out.csrf = ctxRef.fetchJson('/get')
+	out.requestToken = ctxRef.fetchJson('/get')
 		.then(() => ctxRef.fetchJson('/post', { method: 'POST', body: '{}' }))
 		.then(() => ({ calls }));
 }
@@ -340,9 +340,9 @@ const out = {};
 	out.onDestroy = { ran };
 }
 
-Promise.all([out.supersede, out.csrf, out.errorPrecedence, out.bodyFailures]).then(([supersede, csrf, errorPrecedence, bodyFailures]) => {
+Promise.all([out.supersede, out.requestToken, out.errorPrecedence, out.bodyFailures]).then(([supersede, requestToken, errorPrecedence, bodyFailures]) => {
 	out.supersede = supersede;
-	out.csrf = csrf;
+	out.requestToken = requestToken;
 	out.errorPrecedence = errorPrecedence;
 	out.bodyFailures = bodyFailures;
 	process.stdout.write(JSON.stringify(out));

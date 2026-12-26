@@ -45,7 +45,7 @@ const bus = loadScripts([busJsPath, chartsJsPath], env).NS.bus;
 const validate = bus.wiring?.validate;
 
 // The card-type table the shell builds (cardTypeTable()), with the stock types stubbed as the shell defines them:
-// html accepts no roles beyond the shell's; datatables accepts 'filter' and handles the seven table ops.
+// html accepts no roles beyond the shell's; datatables accepts 'filter' and 'rows' and handles the seven table ops.
 // datatablesImplicit is NS.tableBus.implicitTopics and DatatablesCardType.implicitTopics:
 // the view is card.table when it is an object, else the card; no dataUrl means src-only, so all five topics.
 // chart is juneau-charts.js's own handler, in the shape cardTypeTable() gives it.
@@ -79,7 +79,7 @@ function datatablesImplicit(card) {
 }
 const types = {
 	html: { roles: [], ops: [], implicit: function () { return []; } },
-	datatables: { roles: ['filter'], ops: TABLE_OPS, implicit: datatablesImplicit },
+	datatables: { roles: ['filter', 'rows'], ops: TABLE_OPS, implicit: datatablesImplicit },
 	chart: { roles: Object.keys(chartHandler.roles), ops: Object.keys(chartHandler.ops), implicit: chartHandler.implicitTopics }
 };
 Object.keys(corpus.cardTypes).forEach(function (name) {

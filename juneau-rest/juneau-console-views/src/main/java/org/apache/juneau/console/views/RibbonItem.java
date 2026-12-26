@@ -19,6 +19,7 @@ package org.apache.juneau.console.views;
 import static org.apache.juneau.commons.utils.Shorts.*;
 
 import java.util.*;
+import java.util.regex.*;
 
 import org.apache.juneau.console.*;
 import org.apache.juneau.marshall.collections.*;
@@ -41,7 +42,8 @@ import org.apache.juneau.marshall.collections.*;
  * <p class='bjava'>
  * 	<jv>table</jv>.ribbon(
  * 		RibbonItem.<jsm>collapseAll</jsm>(),
- * 		RibbonItem.<jsm>export</jsm>(<js>"copy"</js>, <js>"csv"</js>).optional(<js>"excel"</js>, <js>"pdf"</js>),
+ * 		RibbonItem.<jsm>export</jsm>(<js>"csv"</js>, <js>"json"</js>),
+ * 		RibbonItem.<jsm>exportButtons</jsm>(<js>"export-copy"</js>, <js>"csv"</js>).optional(<js>"excel"</js>, <js>"pdf"</js>),
  * 		RibbonItem.<jsm>option</jsm>(<js>"dropped-only"</js>).title(<js>"Dropped only"</js>).column(<js>"status"</js>).value(<js>"$eq(DROPPED)"</js>).persist(<jk>true</jk>),
  * 		RibbonItem.<jsm>optionGroup</jsm>(<js>"phase"</js>,
  * 			RibbonItem.<jsm>option</jsm>(<js>"pending"</js>).column(<js>"phase"</js>).value(<js>"$in(Waiting)"</js>),
@@ -55,8 +57,6 @@ import org.apache.juneau.marshall.collections.*;
  * 	RibbonItem.<jsm>refresh</jsm>().title(<js>"Refresh tasks"</js>).target(<js>"tasks"</js>);
  * 	RibbonItem.<jsm>publish</jsm>(<js>"Focus east"</js>, <js>"app.region-picked"</js>, Map.<jsm>of</jsm>(<js>"region"</js>, <js>"east"</js>));
  * </p>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192", // Repeated literals are contract wire keys; named constants would obscure the contract shape.
@@ -64,8 +64,11 @@ import org.apache.juneau.marshall.collections.*;
 })
 public final class RibbonItem implements Handled<RibbonItem> {
 
-	private static final List<String> EXPORT_BUTTONS = List.of("copy", "csv", "print", "excel", "pdf");
+	private static final List<String> EXPORT_BUTTONS = List.of("export-copy", "csv", "print", "excel", "pdf");
 	private static final List<String> EXPORT_OPTIONAL = List.of("excel", "pdf");
+	private static final List<String> EXPORT_FORMATS = List.of("csv", "ndjson", "json");
+	private static final List<String> EXPORT_MODES = List.of("server", "buttons", "copy");
+	private static final List<String> COPY_FORMATS = List.of("tsv", "markdown", "csv");
 	private static final List<String> APPEARANCES = List.of("icon");
 
 	// The keys juneau-ribbon.js reads for each item type (everything else is ignored there, so toMap() rejects it).
@@ -79,14 +82,14 @@ public final class RibbonItem implements Handled<RibbonItem> {
 		Map.entry("linkButton", COMMON),
 		Map.entry("columnSettings", COMMON),
 		Map.entry("dialog", union(COMMON, "form", "endpoint", "method", "onSuccess")),
-		Map.entry("export", Set.of("type", "id", "group", "appearance", "buttons", "optional", "visibleWhen", "model")),
+		Map.entry("export", Set.of("type", "id", "group", "appearance", "mode", "formats", "buttons", "optional", "visibleWhen", "model")),
 		Map.entry("option", union(COMMON, "column", "param", "value", "persist", "default", "target")),
 		Map.entry("optionGroup", Set.of("type", "id", "title", "group", "appearance", "persist", "default", "deselectable", "options", "target", "visibleWhen", "model")),
 		Map.entry("publish", union(COMMON, "topic", "payload")),
 		Map.entry("action", Set.of("type", "id", "icon", "label", "title", "appearance", "optional", "visibleWhen", "model")),
 		Map.entry("divider", Set.of("type", "visibleWhen", "model"))
 	);
-	private static final java.util.regex.Pattern CARD_ID = java.util.regex.Pattern.compile("^[A-Za-z][A-Za-z0-9_-]{0,63}$");
+	private static final Pattern CARD_ID = Pattern.compile("^[A-Za-z][A-Za-z0-9_-]{0,63}$");
 	private static final Set<String> MEMBER_ALLOWED = Set.of("id", "title", "symbol", "column", "param", "value");
 
 	private final String type;
@@ -105,6 +108,9 @@ public final class RibbonItem implements Handled<RibbonItem> {
 	private String onSuccess;
 	private List<String> buttons;
 	private List<String> optional;
+	private List<String> formats;
+	private boolean serverExport;
+	private boolean copyExport;
 	private String column;
 	private String param;
 	private String value;
@@ -123,8 +129,8 @@ public final class RibbonItem implements Handled<RibbonItem> {
 	}
 
 	/** The stock item types whose id defaults to the type name; the same map the client applies. */
-	static java.util.Map<String,String> defaultIds() {
-		var m = new java.util.LinkedHashMap<String,String>();
+	static Map<String,String> defaultIds() {
+		var m = new LinkedHashMap<String,String>();
 		for (var t : new String[]{"refresh", "collapseAll", "pausePolling", "resetDefaults", "export"})
 			m.put(t, t);
 		m.put("search", "search");
@@ -292,7 +298,39 @@ public final class RibbonItem implements Handled<RibbonItem> {
 	}
 
 	/**
-	 * The ribbon's export menu, offering the named buttons.
+	 * The ribbon's server export: one button per format, each sending the table's current request (filters, search and
+	 * sort) to the table's {@link TableSpec#exportUrl(String) exportUrl}.
+	 *
+	 * <p>
+	 * Needs a {@code dataMode} of {@code server}, an {@code exportUrl} and a row-id field on the table, which
+	 * {@link TableSpec#validate()} checks.  For the browser-side DataTables Buttons export, see
+	 * {@link #exportButtons(String...)}.
+	 *
+	 * @param formats Any of {@code csv}, {@code ndjson} or {@code json}.  No arguments means all three, in that order.
+	 * @return A new {@link RibbonItem}.
+	 * @throws IllegalArgumentException If a format is unknown or repeated.
+	 */
+	public static RibbonItem export(String...formats) {
+		var ids = formats.length == 0 ? EXPORT_FORMATS : List.of(formats);
+		var seen = new LinkedHashSet<String>();
+		for (var f : ids) {
+			checkOneOf(f, EXPORT_FORMATS, "export format");
+			if (! seen.add(f))
+				throw iaex("RibbonItem export format '%s' is listed twice.", f);
+		}
+		var r = stock("export");
+		r.serverExport = true;
+		r.formats = List.copyOf(ids);
+		return r;
+	}
+
+	/**
+	 * The ribbon's browser-side export menu (DataTables Buttons), offering the named buttons.
+	 *
+	 * <p>
+	 * This is an explicit opt-in; it exports the rows the browser holds.  Its id is {@code export-buttons}, so it can sit
+	 * beside a server {@link #export(String...) export} item.  The page must list the {@code datatables-buttons}
+	 * toolkit pack.
 	 *
 	 * <p>
 	 * A button here is required: if its library is missing at runtime (JSZip for {@code excel}, pdfMake for
@@ -300,18 +338,55 @@ public final class RibbonItem implements Handled<RibbonItem> {
 	 * simply be omitted when their library is absent.  The menu may consist of optional buttons alone, but
 	 * {@link #toMap()} rejects one with no buttons at all.
 	 *
-	 * @param buttons The required buttons, each one of {@code copy}, {@code csv}, {@code print}, {@code excel} or
+	 * @param buttons The required buttons, each one of {@code export-copy}, {@code csv}, {@code print}, {@code excel} or
 	 * 	{@code pdf}.
 	 * @return A new {@link RibbonItem}.
 	 * @throws IllegalArgumentException If {@code buttons} names a button not in that set.
 	 */
-	public static RibbonItem export(String...buttons) {
+	public static RibbonItem exportButtons(String...buttons) {
 		for (var b : buttons)
 			checkOneOf(b, EXPORT_BUTTONS, "export button");
-		var r = stock("export");
+		var r = stockAs("export", "export-buttons");
 		r.buttons = buttons.length == 0 ? null : List.of(buttons);
 		return r;
 	}
+
+	/**
+	 * The ribbon's copy item: copy the table's rows as TSV or Markdown, or download them as a CSV file, all in the browser.
+	 *
+	 * <p>
+	 * The rows copied are the selected rows when any are selected, otherwise the rows the table currently shows
+	 * (the filtered rows of a client table, the current page of a server table).  Needs no export URL.  Its id is
+	 * {@code copy}, so it can sit beside a server {@link #export(String...) export} item.
+	 *
+	 * @param formats Any of {@code tsv}, {@code markdown} or {@code csv}.  No arguments means all three, in that order.
+	 * @return A new {@link RibbonItem}.
+	 * @throws IllegalArgumentException If a format is unknown or repeated.
+	 */
+	public static RibbonItem copy(String...formats) {
+		var ids = formats.length == 0 ? COPY_FORMATS : List.of(formats);
+		var seen = new LinkedHashSet<String>();
+		for (var f : ids) {
+			checkOneOf(f, COPY_FORMATS, "copy format");
+			if (! seen.add(f))
+				throw iaex("RibbonItem copy format '%s' is listed twice.", f);
+		}
+		var r = stockAs("export", "copy");
+		r.copyExport = true;
+		r.formats = List.copyOf(ids);
+		return r;
+	}
+
+	boolean isServerExport() { return serverExport; }
+
+	/** The file formats of a server export item, as wire ids; empty for any other item. */
+	private String exportMode() {
+		if (serverExport)
+			return "server";
+		return copyExport ? "copy" : "buttons";
+	}
+
+	List<String> formats() { return formats == null ? List.of() : List.copyOf(formats); }
 
 	/**
 	 * A ribbon button that opens a modal dialog.
@@ -560,9 +635,12 @@ public final class RibbonItem implements Handled<RibbonItem> {
 	 *
 	 * @param names The buttons, each {@code excel} or {@code pdf}.
 	 * @return This object.
-	 * @throws IllegalArgumentException If a name is not one of those, or is already a required button.
+	 * @throws IllegalArgumentException If a name is not one of those, is already a required button, or this is a
+	 * 	server {@link #export(String...) export} item.
 	 */
 	public RibbonItem optional(String...names) {
+		if (serverExport || copyExport)
+			throw iaex("RibbonItem export '%s' is a %s export; optional(...) applies to exportButtons(...) only.", id, copyExport ? "copy" : "server");
 		for (var n : names) {
 			checkOneOf(n, EXPORT_OPTIONAL, "optional export button");
 			if (buttons != null && buttons.contains(n))
@@ -658,7 +736,7 @@ public final class RibbonItem implements Handled<RibbonItem> {
 	 * @return The entry, {@code type} first, then only the keys that were set.
 	 * @throws IllegalArgumentException If the item sets a key the runtime ignores for its type, a top-level
 	 * 	{@code option} sets neither or both of {@code column} and {@code param} or no {@code value}, an
-	 * 	{@code export} has no buttons, or a {@code default} does not suit the item (an {@code option} takes
+	 * 	{@code export} has no buttons (or, in server mode, no formats), or a {@code default} does not suit the item (an {@code option} takes
 	 * 	{@link #defaultOn()}; an {@code optionGroup} takes {@link #defaultOption(String)} naming a member), or a
 	 * 	{@code target} is set on a type the runtime does not route.
 	 */
@@ -700,6 +778,10 @@ public final class RibbonItem implements Handled<RibbonItem> {
 			m.put("method", method);
 		if (onSuccess != null)
 			m.put("onSuccess", onSuccess);
+		if (eq("export", type))
+			m.put("mode", exportMode());
+		if (formats != null)
+			m.put("formats", formats);
 		if (buttons != null)
 			m.put("buttons", buttons);
 		if (optional != null)
@@ -756,12 +838,8 @@ public final class RibbonItem implements Handled<RibbonItem> {
 		}
 		var id = m.get("id");
 		if (! isMember) {
-			if ("export".equals(type)) {
-				if (m.get("buttons") == null && m.get("optional") == null)
-					throw iaex("RibbonItem export requires at least one button.");
-				checkAll(m.get("buttons"), EXPORT_BUTTONS, "export button");
-				checkAll(m.get("optional"), EXPORT_OPTIONAL, "optional export button");
-			}
+			if (eq("export", type))
+				checkExport(m);
 			if (m.get("appearance") != null)
 				checkOneOf(String.valueOf(m.get("appearance")), APPEARANCES, "appearance");
 			if (m.get("target") != null && ! (m.get("target") instanceof String ts && CARD_ID.matcher(ts).matches()))
@@ -789,6 +867,37 @@ public final class RibbonItem implements Handled<RibbonItem> {
 					throw iaex("RibbonItem optionGroup '%s' member '%s' does not accept '%s'.", parentId, id, k);
 				throw iaex("RibbonItem %s%s does not accept '%s'.", type, id == null ? "" : " '" + id + "'", k);
 			}
+	}
+
+	// A missing mode reads as 'buttons', so older authored items keep working.
+	private static void checkExport(Map<?,?> m) {
+		var mode = m.get("mode");
+		if (mode != null && ! EXPORT_MODES.contains(String.valueOf(mode)))
+			throw iaex("RibbonItem export mode '%s' is not one of '%s'.", mode, String.join(", ", EXPORT_MODES));
+		if (eq("server", mode)) {
+			if (m.get("buttons") != null || m.get("optional") != null)
+				throw iaex("RibbonItem export mode 'server' takes formats, not buttons or optional.");
+			if (! (m.get("formats") instanceof List<?> l) || l.isEmpty())
+				throw iaex("RibbonItem export mode 'server' requires at least one format.");
+			checkAll(m.get("formats"), EXPORT_FORMATS, "export format");
+			if (new HashSet<>((List<?>)m.get("formats")).size() != ((List<?>)m.get("formats")).size())
+				throw iaex("RibbonItem export formats must not repeat.");
+		} else if (eq("copy", mode)) {
+			if (m.get("buttons") != null || m.get("optional") != null)
+				throw iaex("RibbonItem export mode 'copy' takes formats, not buttons or optional.");
+			if (! (m.get("formats") instanceof List<?> l) || l.isEmpty())
+				throw iaex("RibbonItem export mode 'copy' requires at least one format.");
+			checkAll(m.get("formats"), COPY_FORMATS, "copy format");
+			if (new HashSet<>(l).size() != l.size())
+				throw iaex("RibbonItem copy formats must not repeat.");
+		} else {
+			if (m.get("formats") != null)
+				throw iaex("RibbonItem export mode 'buttons' takes buttons, not formats.");
+			if (m.get("buttons") == null && m.get("optional") == null)
+				throw iaex("RibbonItem export requires at least one button.");
+			checkAll(m.get("buttons"), EXPORT_BUTTONS, "export button");
+			checkAll(m.get("optional"), EXPORT_OPTIONAL, "optional export button");
+		}
 	}
 
 	private static void checkVisibleWhen(Object v, String type, Object id) {

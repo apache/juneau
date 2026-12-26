@@ -280,6 +280,17 @@ class MimeTypeDetector_Test {
 	}
 
 	@Test
+	void a17b_nioDetectionIsOffByDefault() throws IOException {
+		// A file whose extension is not mapped: only NIO probing could name its type, and the default does not probe.
+		Path testFile = tempDir.resolve("data.html");
+		Files.write(testFile, "<html></html>".getBytes());
+
+		var detector = MimeTypeDetector.builder().setDefaultType("application/x-fallback").build();
+
+		assertEquals("application/x-fallback", detector.getContentType(testFile.toString()));
+	}
+
+	@Test
 	void a18_getContentTypeWithNioDetectionDisabled() throws IOException {
 		// Create a temporary file
 		Path testFile = tempDir.resolve("test.txt");

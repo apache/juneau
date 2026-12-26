@@ -40,8 +40,6 @@ import static org.apache.juneau.commons.utils.Shorts.*;
  * 		wired automatically by {@link McpClientRegistrations#configure}) so the receiver listens on exactly the port the
  * 		authorization server was told.
  * </ul>
- *
- * @since 10.0.0
  */
 public final class LoopbackRedirectUris {
 

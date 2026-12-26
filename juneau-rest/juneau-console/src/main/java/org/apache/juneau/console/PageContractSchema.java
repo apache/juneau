@@ -37,8 +37,6 @@ import org.apache.juneau.marshall.collections.*;
  * 	<jc>// With the &lt;template&gt; ids found in the rendered page, R-4 is checked too:</jc>
  * 	<jv>errors</jv> = PageContractSchema.<jsm>get</jsm>().validate(<jv>contractJson</jv>, Set.<jsm>of</jsm>(<js>"jc-seg-1"</js>, <js>"header.banner"</js>));
  * </p>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"unchecked" // validate() casts the parsed JSON contract (nav, cards, activeNav) to List/Map, after the schema validator has checked those shapes

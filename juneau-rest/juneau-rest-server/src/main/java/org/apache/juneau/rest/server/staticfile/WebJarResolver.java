@@ -42,8 +42,6 @@ import org.apache.juneau.rest.server.*;
  * 	String <jv>asset</jv> = WebJarResolver.<jsm>asset</jsm>(<js>"org.webjars"</js>, <js>"jquery"</js>, <js>"jquery/{version}/jquery.min.js"</js>);
  * 	String <jv>url</jv> = WebJarResolver.<jsm>resolve</jsm>(<jv>req</jv>, <jv>asset</jv>);  <jc>// .../webjars/jquery/3.7.1/jquery.min.js?v=3.7.1</jc>
  * </p>
- *
- * @since 10.0.0
  */
 public final class WebJarResolver {
 

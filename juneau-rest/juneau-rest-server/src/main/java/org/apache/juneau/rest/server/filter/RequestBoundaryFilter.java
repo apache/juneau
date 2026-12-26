@@ -133,8 +133,6 @@ import jakarta.servlet.http.*;
  * 	<li class='jic'>{@link RequestBoundary}
  * 	<li class='jc'>{@link LoopbackBoundaryFilter}
  * </ul>
- *
- * @since 10.0.0
  */
 public class RequestBoundaryFilter implements Filter {
 

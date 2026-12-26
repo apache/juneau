@@ -37,8 +37,6 @@ import org.eclipse.jetty.server.*;
  * a user-supplied {@code @Bean Server} (if any) still wins (the bean store returns the first registered match).
  * Tests supply their {@code @Bean Servlet} definitions, which {@code JettyServerComponent} auto-mounts at the
  * resource's {@code @Rest(path=...)}.
- *
- * @since 10.0.0
  */
 @Configuration
 public class EphemeralJettyServerConfig {

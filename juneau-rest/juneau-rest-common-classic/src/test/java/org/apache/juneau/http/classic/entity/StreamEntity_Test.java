@@ -20,6 +20,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import java.io.*;
 import java.nio.charset.*;
+import java.util.*;
 
 import org.apache.juneau.*;
 import org.apache.juneau.http.classic.header.*;
@@ -168,8 +169,8 @@ class StreamEntity_Test extends TestBase {
 	@Test void a22_setMaxLength() throws Exception {
 		var x = new StreamEntity().setContent(stream()).setMaxLength(5);
 		assertEquals(5, x.getMaxLength());
-		// maxLength is a buffer size hint, content is still fully readable
-		assertArrayEquals(CONTENT, x.asBytes());
+		// maxLength caps how many bytes are read
+		assertArrayEquals(Arrays.copyOf(CONTENT, 5), x.asBytes());
 	}
 
 	@Test void a23_setContentEncoding_string() {

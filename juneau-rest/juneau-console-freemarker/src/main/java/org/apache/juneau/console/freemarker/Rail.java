@@ -32,8 +32,6 @@ import java.util.*;
  * <p class='bjava'>
  * 	Rail.<jsm>left</jsm>().width(280).sections(SearchSection.<jsm>create</jsm>().publishes(Topics.<jsm>filter</jsm>(<js>"search"</js>)));
  * </p>
- *
- * @since 10.0.0
  */
 public final class Rail {
 

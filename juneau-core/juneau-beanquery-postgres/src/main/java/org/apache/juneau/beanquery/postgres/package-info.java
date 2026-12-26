@@ -31,7 +31,5 @@
  * 		.connectionSupplier(<jv>supplier</jv>)
  * 		.build();
  * </p>
- *
- * @since 10.0.0
  */
 package org.apache.juneau.beanquery.postgres;

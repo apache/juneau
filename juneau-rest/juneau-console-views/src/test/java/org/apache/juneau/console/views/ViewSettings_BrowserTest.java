@@ -32,7 +32,7 @@ import org.junit.jupiter.api.condition.*;
 
 /**
  * The View Settings dialog in a real browser, with the stylesheets in production order (chrome, theme, views,
- * config): folder tabs View/Search/Sort/Options, the saved-views bar between the header and the tabs, the footer
+ * config): folder tabs View/Search/Sort/Options, the saved-filters bar between the header and the tabs, the footer
  * order Reset/Cancel/Apply, the View tab's two panes and six-column grid, the stacked three-column layout at 400px,
  * drag reorder, Find, select-versus-add on the Available list, a restricted-tab dialog, and Rename's restore when
  * deleting the old name fails.  Each palette and scheme is also opened once, and the dialog captured on every tab
@@ -158,7 +158,7 @@ class ViewSettings_BrowserTest extends TestBase {
 	@Test void c06_saveFlowIsOneInlineRow() {
 		var f = obj(report, "saveFlow");
 		assertBean(f, "saveDisabledOnDefault,rowSameLine,fieldVisible,selectHiddenWhileNaming,prefill,placeholder,hasLabel,escCancelled,dialogSurvivesEsc,enterSaved,saveEnabledOnNamed,copyPrefill",
-			"true,true,true,true,Default copy,View name,true,true,true,true,true,Bar copy");
+			"false,true,true,true,,Filter name,true,true,true,true,true,Bar copy");
 		assertEquals(List.of(), f.get("errors"));
 	}
 
@@ -179,12 +179,13 @@ class ViewSettings_BrowserTest extends TestBase {
 
 	@Test void a03_savedViewsBarSitsBetweenHeaderAndTabs() {
 		var l = wideLayout();
-		assertEquals(List.of("juneau-config-saved-bar", "juneau-config-tabs", "juneau-config-bodies", "juneau-config-status"), l.get("hostChildren"));
+		assertEquals(List.of("juneau-config-filters-bar", "juneau-config-tabs", "juneau-config-bodies", "juneau-config-status"), l.get("hostChildren"));
 		assertEquals(true, l.get("headerBeforeBar"));
-		assertEquals(List.of("Save", "Save as…", "Rename", "Delete"), l.get("rowButtons"));
+		assertEquals(List.of("Save", "Save as…", "Rename", "Delete", "Reset to preset"), l.get("rowButtons"));
 		assertEquals(true, l.get("noMenu"));
 		assertEquals(true, l.get("actionsVisible"));
-		assertEquals(true, l.get("saveDisabled"));
+		// Save on Default opens the name field, so it stays enabled.
+		assertEquals(false, l.get("saveDisabled"));
 		assertEquals(true, l.get("deleteDanger"));
 		// The Default view is active: it can be neither renamed nor deleted.
 		assertEquals(true, l.get("renameDisabled"));
@@ -231,7 +232,7 @@ class ViewSettings_BrowserTest extends TestBase {
 		assertEquals(f.get("controlBg"), f.get("cancelBg"), f::toString);
 	}
 
-	@Test void a05_viewTabPanesAndSixColumnGrid() {
+	@Test void a05_viewTabPanesAndEightColumnGrid() {
 		var l = wideLayout();
 		assertEquals("row", l.get("panesDirection"));
 		var avail = obj(l, "availPane");
@@ -240,11 +241,13 @@ class ViewSettings_BrowserTest extends TestBase {
 		var ratio = num(avail, "width") / num(sel, "width");
 		assertEquals(0.7 / 1.6, ratio, 0.7 / 1.6 * 0.1, () -> "pane ratio " + ratio);
 		var cols = String.valueOf(l.get("rowColumns")).split(" ");
-		assertEquals(6, cols.length, () -> "row grid " + l.get("rowColumns"));
+		assertEquals(8, cols.length, () -> "row grid " + l.get("rowColumns"));
 		assertEquals("20px", cols[0]);
 		assertEquals("130px", cols[1]);
 		assertEquals("112px", cols[3]);
-		assertEquals("24px", cols[5]);
+		assertEquals("64px", cols[4]); // Width input
+		assertEquals("56px", cols[5]); // Freeze toggle
+		assertEquals("24px", cols[7]);
 		assertEquals(l.get("rowColumns"), l.get("headColumns"));
 		assertEquals("uppercase", l.get("headTransform"));
 	}
@@ -308,7 +311,7 @@ class ViewSettings_BrowserTest extends TestBase {
 
 	@Test void a12_renameGoesThroughWhenDeleteWorks() {
 		var r = obj(wide(), "rename");
-		assertEquals("Renamed.", r.get("okStatus"));
+		assertEquals("Renamed Mine to Theirs", r.get("okStatus"));
 		var s = obj(r, "afterRename");
 		assertEquals(List.of("Theirs"), s.get("views"));
 		assertEquals("Theirs", s.get("active"));
@@ -318,6 +321,6 @@ class ViewSettings_BrowserTest extends TestBase {
 	@Test void a13_restrictedTabsKeepTheFixedOrderAndTheSavedBar() {
 		var r = obj(report, "restricted");
 		assertEquals(List.of("Search", "Sort"), r.get("tabs"));
-		assertEquals("juneau-config-saved-bar", ((List<?>)r.get("hostChildren")).get(0));
+		assertEquals("juneau-config-filters-bar", ((List<?>)r.get("hostChildren")).get(0));
 	}
 }

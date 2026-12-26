@@ -40,8 +40,6 @@ import org.apache.juneau.commons.settings.*;
  * bridge necessarily converts the retrieved {@code char[]} into a {@link String} that cannot be explicitly zeroed and
  * may linger in the string pool.  That reintroduced exposure is precisely why bridging is opt-in and marked
  * sensitive rather than being the default way to reach a secret.
- *
- * @since 10.0.0
  */
 public class SecretStorePropertySource implements SensitivePropertySource {
 

@@ -87,7 +87,7 @@ public class VarResolver {
 		private boolean strict;
 		private int maxCollectionSize = DEFAULT_MAX_COLLECTION_SIZE;
 		private int maxExprDepth = DEFAULT_MAX_EXPR_DEPTH;
-		private List<String> allowedFunctions;   // null = allow all
+		private List<String> allowedFunctions = tl(DEFAULT_ALLOWED_FUNCTIONS);
 		private Function<Object,String> valueFormatter;   // null = default JsonValueFormatter
 
 		/**
@@ -110,7 +110,7 @@ public class VarResolver {
 			vars = VarList.of(copyFrom.vars);
 			userBeans = new LinkedHashMap<>();
 			functions = list(copyFrom.allFunctions);
-			allowedFunctions = copyFrom.allowedFunctions == null ? null : new ArrayList<>(copyFrom.allowedFunctions);
+			allowedFunctions = tl(copyFrom.allowedFunctions);
 			maxRecursionDepth = copyFrom.maxRecursionDepth;
 			strict = copyFrom.strict;
 			maxCollectionSize = copyFrom.maxCollectionSize;
@@ -299,18 +299,24 @@ public class VarResolver {
 		}
 
 		/**
-		 * Restricts which functions (including the reserved <c>$op.*</c> operator functions) the resolver exposes.
+		 * Adds function-name patterns to the function allowlist.
+		 *
+		 * <p>
+		 * The allowlist controls which functions (including the reserved <c>$op.*</c> operator functions) the
+		 * resolver exposes.  It starts as {@link VarResolver#DEFAULT_ALLOWED_FUNCTIONS}, so a function outside that
+		 * list (another built-in, or one registered with {@link #functions(VarFunction...)} or
+		 * {@link #loadServices()}) is denied until it is added here.
 		 *
 		 * <p>
 		 * Each pattern is a glob over function names: <c>*</c> matches any run of characters, anything else matches
-		 * exactly.  A function is permitted if its name matches at least one pattern.  Operators dispatch to
-		 * <c>$op.*</c> functions (<c>$op.add</c>, <c>$op.ternary</c>, <c>$op.select</c>, ...), so they are denied by
-		 * the allowlist too; use <c>allowFunctions("$op.*", ...)</c> to keep them.
+		 * exactly.  A function is permitted if its name matches at least one pattern, so <c>allowFunctions("*")</c>
+		 * permits every registered function.  Operators dispatch to <c>$op.*</c> functions (<c>$op.add</c>,
+		 * <c>$op.ternary</c>, <c>$op.select</c>, ...), so they are subject to the allowlist too.
 		 *
 		 * <p>
-		 * If this method is never called, every function is permitted.  Calling it with no patterns denies everything,
-		 * operators included.  Repeated calls are additive, including after {@link VarResolver#copy()}: a copy can widen the allowlist but cannot narrow it.  The filter is applied to the final function set at
-		 * {@link #build()} time, and is preserved by {@link VarResolver#copy()}.
+		 * Repeated calls are additive.  Use {@link #allowOnlyFunctions(String...)} to replace the list instead.  The
+		 * filter is applied to the final function set at {@link #build()} time, and is preserved by
+		 * {@link VarResolver#copy()}.
 		 *
 		 * <p>
 		 * A denied function or operator is treated like an unknown one (strict mode: {@link ExprException} saying it
@@ -320,13 +326,33 @@ public class VarResolver {
 		 * @return This builder.
 		 */
 		public Builder allowFunctions(String...patterns) {
+			Collections.addAll(allowedFunctions, checkPatterns(patterns));
+			return this;
+		}
+
+		/**
+		 * Replaces the function allowlist with exactly these patterns.
+		 *
+		 * <p>
+		 * Same as {@link #allowFunctions(String...)}, except that the current list (initially
+		 * {@link VarResolver#DEFAULT_ALLOWED_FUNCTIONS}) is cleared first.  Include <c>$op.*</c> to keep the operators.
+		 * Calling it with no patterns denies every function and operator.
+		 *
+		 * @param patterns The glob patterns.  Must not be <jk>null</jk> or contain <jk>null</jk>.
+		 * @return This builder.
+		 */
+		public Builder allowOnlyFunctions(String...patterns) {
+			checkPatterns(patterns);
+			allowedFunctions.clear();
+			Collections.addAll(allowedFunctions, patterns);
+			return this;
+		}
+
+		private static String[] checkPatterns(String[] patterns) {
 			Objects.requireNonNull(patterns, "patterns must not be null");
 			for (var p : patterns)
 				Objects.requireNonNull(p, "allowFunctions pattern must not be null");
-			if (allowedFunctions == null)
-				allowedFunctions = new ArrayList<>();
-			Collections.addAll(allowedFunctions, patterns);
-			return this;
+			return patterns;
 		}
 
 		/**
@@ -337,6 +363,9 @@ public class VarResolver {
 		 * catalog entries with the same {@link VarFunction#name() name} (later-wins-on-collision).
 		 * Discovery channels merge these registrations with the auto-discovered set at
 		 * {@link #build()} time.
+		 *
+		 * <p>
+		 * A registered function is permitted only if it matches the allowlist; see {@link #allowFunctions(String...)}.
 		 *
 		 * @param values The functions to register.
 		 * @return This builder.
@@ -370,6 +399,10 @@ public class VarResolver {
 		 * by this method; call {@link #loadServices()} to opt in.
 		 * Explicit {@link #functions(VarFunction...)} / {@link #functions(Class...)} calls made after this one
 		 * override built-ins on name collision.
+		 *
+		 * <p>
+		 * Registration does not permit a function: only those in {@link VarResolver#DEFAULT_ALLOWED_FUNCTIONS} are
+		 * permitted unless more are added with {@link #allowFunctions(String...)}.
 		 *
 		 * @return This builder.
 		 */
@@ -410,6 +443,31 @@ public class VarResolver {
 			return new VarResolver(this);
 		}
 	}
+
+	/**
+	 * The function allowlist a {@link Builder} starts with.
+	 *
+	 * <p>
+	 * Pure, bounded string, number, boolean, collection and structure helpers, plus the operators (<c>$op.*</c>).
+	 * Not included, and so denied unless added with {@link Builder#allowFunctions(String...)}:
+	 * <ul>
+	 * 	<li>Functions that read data (<c>jsonPath</c>, <c>get</c>, <c>keys</c>, <c>values</c>).
+	 * 	<li>Regex functions (<c>match</c>, <c>extract</c>, <c>replaceRegex</c>), whose cost depends on the pattern.
+	 * 	<li>Non-deterministic functions (<c>rand*</c>, <c>uuid</c>, <c>now</c>) and the date functions.
+	 * 	<li><c>repeat</c>, <c>format</c>, <c>switch</c> and the encoding functions (<c>htmlEscape</c>, <c>urlEncode</c>, ...).
+	 * 	<li>Every function outside the built-in catalog.
+	 * </ul>
+	 */
+	public static final List<String> DEFAULT_ALLOWED_FUNCTIONS = List.of(
+		"upper", "lower", "trim", "len", "size", "substring", "split", "join", "concat", "replace", "reverse",
+		"startsWith", "endsWith", "contains", "stripLeading", "stripTrailing", "stripSlashes", "pathToken",
+		"if", "coalesce", "notEmpty",
+		"toBool", "toInt", "toLong", "toDouble",
+		"abs", "add", "subtract", "multiply", "divide", "modulo", "min", "max",
+		"and", "or", "not", "xor", "eq", "neq", "gt", "gte", "lt", "lte",
+		"ul", "ol", "block", "table", "list", "take",
+		"$op.*"
+	);
 
 	/**
 	 * Built-in {@link VarFunction} classes registered by {@link Builder#defaultFunctions()}.
@@ -467,6 +525,8 @@ public class VarResolver {
 	 * boolean, conditional, regex, encoding, date/time, random/UUID, and JSON-navigation.
 	 * Functions are invoked via the {@code #{name(args...)}} syntax. See
 	 * {@link Builder#defaultFunctions()} for the registration mechanism.
+	 * Only the functions in {@link #DEFAULT_ALLOWED_FUNCTIONS} are permitted; use
+	 * <c>DEFAULT.copy().allowFunctions(...).build()</c> to permit others.
 	 *
 	 * <p>
 	 * The 11 transformation/conditional {@code Var}s previously bundled here
@@ -514,7 +574,7 @@ public class VarResolver {
 
 	final VarFunction[] functions;         // after allowlist filtering
 	final VarFunction[] allFunctions;      // before allowlist filtering (used by copy())
-	final List<String> allowedFunctions;   // null = allow all
+	final List<String> allowedFunctions;
 	private final Map<String,VarFunction> functionMap;
 	private final Set<String> deniedNames;
 
@@ -543,7 +603,7 @@ public class VarResolver {
 
 		this.varMap = u(m);
 		this.allFunctions = builder.functions.toArray(new VarFunction[0]);
-		this.allowedFunctions = builder.allowedFunctions == null ? null : u(new ArrayList<>(builder.allowedFunctions));
+		this.allowedFunctions = u(tl(builder.allowedFunctions));
 
 		var fm = new ConcurrentSkipListMap<String,VarFunction>();
 		var denied = new TreeSet<String>();
@@ -746,7 +806,7 @@ public class VarResolver {
 	boolean isDenied(String name) { return deniedNames.contains(name); }
 
 	/**
-	 * Returns <jk>true</jk> if the allowlist (if any) permits the given function name.
+	 * Returns <jk>true</jk> if the allowlist permits the given function name.
 	 *
 	 * <p>
 	 * Also applies to names with no registered function, so an operator can be reported as denied even when its
@@ -756,8 +816,6 @@ public class VarResolver {
 	 * @return <jk>true</jk> if permitted.
 	 */
 	boolean isAllowed(String name) {
-		if (allowedFunctions == null)
-			return true;
 		for (var pat : allowedFunctions)
 			if (globMatches(pat, name))
 				return true;

@@ -38,8 +38,6 @@ import jakarta.servlet.http.*;
 /**
  * End-to-end tests for {@link OidcRelyingParty} driving login &rarr; callback &rarr; authorized-request
  * &rarr; logout against an in-JVM {@link StubIdp}, plus refresh-token rotation and back-channel logout.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1130", // Several test methods declare throws Exception for checked exceptions that MockServletResponse may propagate in other implementations; the declarations are intentionally broad.

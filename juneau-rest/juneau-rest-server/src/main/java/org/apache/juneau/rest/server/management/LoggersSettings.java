@@ -41,8 +41,6 @@ package org.apache.juneau.rest.server.management;
  * 	<li class='jc'>{@link LogBackend}
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/ManagementSurface">Management Surface (Actuator-style endpoints)</a>
  * </ul>
- *
- * @since 10.0.0
  */
 public class LoggersSettings {
 

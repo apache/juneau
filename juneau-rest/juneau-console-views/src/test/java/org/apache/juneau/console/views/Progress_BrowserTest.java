@@ -102,10 +102,10 @@ class Progress_BrowserTest extends TestBase {
 		assertEquals(List.of(), report.get("jsFailures"), () -> "the runtime logged errors: " + report.get("jsFailures"));
 	}
 
-	@Test void a02_hostileCell_doesNotExecute() {
-		assertEquals(Boolean.FALSE, report.get("xssFired"), () -> report.toString());
+	@Test void a02_specialCell_doesNotExecute() {
+		assertEquals(Boolean.FALSE, report.get("scriptFired"), () -> report.toString());
 		assertEquals(0, ((Number) report.get("imgCount")).intValue(), () -> report.toString());
-		assertEquals(Boolean.TRUE, report.get("hostileEmpty"), () -> report.toString());
+		assertEquals(Boolean.TRUE, report.get("specialEmpty"), () -> report.toString());
 	}
 
 	@Test void a03_stateClasses_andOverMaxClamp() {

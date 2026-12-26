@@ -24,8 +24,6 @@ import java.security.*;
 import java.util.*;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
-import java.util.concurrent.atomic.*;
-
 import jakarta.servlet.http.HttpServletRequest;
 
 import java.util.concurrent.atomic.AtomicReference;
@@ -45,6 +43,7 @@ import org.junit.jupiter.api.*;
  * refusals, the SSE stream's resync and live frames, the 404 cases, and the boundary checks.
  */
 @SuppressWarnings({
+	"java:S1192", // Origin and host literals repeat across the boundary checks; constants would obscure each case.
 	"resource" // The shared MockRestClient lives for the whole class; each test's bus is closed in @AfterEach.
 })
 class BusEventsMixin_Session_Test extends TestBase {
@@ -85,7 +84,7 @@ class BusEventsMixin_Session_Test extends TestBase {
 
 	private static JsonMap post(Principal p, String json, int status) throws Exception {
 		var text = C.post(BusEventsMixin.SESSION_PATH).userPrincipal(p).contentString(json).contentType("application/json")
-			.header("Accept", "application/json").run().assertStatus(status).getContent().asString();
+			.header("Accept", "application/json").header("Host", "app.example").header("Origin", "http://app.example").run().assertStatus(status).getContent().asString();
 		return JsonMap.ofString(text, JsonParser.DEFAULT);
 	}
 
@@ -128,7 +127,7 @@ class BusEventsMixin_Session_Test extends TestBase {
 		R.bus.get().enableWebSocket("/juneau-bus/ws");
 		var c = MockRestClient.create(R.class).contextPath("/ctx").ignoreErrors().noTrace().build();
 		var text = c.post(BusEventsMixin.SESSION_PATH).userPrincipal(JB).contentString(body("websocket", "ops.jobs"))
-			.contentType("application/json").header("Accept", "application/json").run().assertStatus(200).getContent().asString();
+			.contentType("application/json").header("Accept", "application/json").header("Host", "app.example").header("Origin", "http://app.example").run().assertStatus(200).getContent().asString();
 		var g = JsonMap.ofString(text, JsonParser.DEFAULT);
 		var id = g.getString("sessionId");
 		assertEquals("/ctx/juneau-bus/ws/" + id, g.getMap("paths").getString("websocket"));
@@ -152,7 +151,7 @@ class BusEventsMixin_Session_Test extends TestBase {
 		use(policy().maxSessions(1).build());
 		post(JB, body("sse", "ops.jobs"), 200);
 		var r = C.post(BusEventsMixin.SESSION_PATH).userPrincipal(JB).contentString(body("sse", "ops.jobs"))
-			.contentType("application/json").header("Accept", "application/json").run().assertStatus(429);
+			.contentType("application/json").header("Accept", "application/json").header("Host", "app.example").header("Origin", "http://app.example").run().assertStatus(429);
 		r.assertHeader("Retry-After").is("5");
 		assertTrue(r.getContent().asString().contains("bus:too-many-sessions"));
 	}
@@ -400,12 +399,14 @@ class BusEventsMixin_Session_Test extends TestBase {
 			.header("Origin", "http://other.example").run().assertStatus(403);
 	}
 
-	@Test void d02_noBoundaryAllowsMatchingOrAbsentOrigin() throws Exception {
+	@Test void d02_noBoundaryAllowsMatchingOriginAndAbsentOriginOnlyOnStream() throws Exception {
 		openWith("app.example", "http://app.example", 200);
-		openWith("app.example", null, 200);
+		openWith("app.example", null, 403);
 		var stream = BusEventsMixin.STREAM_PATH.replace("{sessionId}", "0".repeat(64));
 		C.get(stream).userPrincipal(JB).header("Accept", "text/event-stream").header("Host", "app.example")
 			.header("Origin", "http://app.example").run().assertStatus(404);
+		// A safe GET with no Origin is still allowed; the unknown session id is what ends it.
+		C.get(stream).userPrincipal(JB).header("Accept", "text/event-stream").header("Host", "app.example").run().assertStatus(404);
 	}
 
 	@Test void d02b_noBoundaryRefusesAForeignSchemeOrFetchSite() throws Exception {

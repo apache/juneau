@@ -80,7 +80,7 @@ const POST = { id: 'ack', label: 'Acknowledge', endpoint: '/x/{id}/ack', method:
 const ROW = { id: 'INC-7', region: 'east' };
 
 function dialogPayload(extra) {
-	return { contractVersion: '3', title: 'Step', form: { contractVersion: '3', fields: [{ name: 'note', type: 'text', label: 'Note' }] }, ...extra || {} };
+	return { contractVersion: '3', title: 'Step', form: { contractVersion: '3', fields: [{ name: 'note', type: 'text', label: 'Note' }] }, ...extra };
 }
 const confirmBtn = (s) => q(s, '[data-testid="dialog-confirm"]') || q(s, '.juneau-view-dialog-confirm');
 
@@ -93,7 +93,7 @@ const confirmBtn = (s) => q(s, '[data-testid="dialog-confirm"]') || q(s, '.junea
 		out.a01_calls = writes(s).length;
 		out.a01_url = writes(s)[0]?.url;
 		out.a01_method = writes(s)[0]?.method;
-		out.a01_csrf = JSON.stringify(writes(s)[0]?.headers).indexOf('tok-1') >= 0;
+		out.a01_requestToken = JSON.stringify(writes(s)[0]?.headers).includes('tok-1');
 		out.a01_outcome = r.outcome;
 		out.a01_message = r.message;
 	}
@@ -103,7 +103,7 @@ const confirmBtn = (s) => q(s, '[data-testid="dialog-confirm"]') || q(s, '.junea
 		const s = setup({ csrf: false });
 		s.env.body.dataset.juneauCsrf = 'body-tok';
 		await s.NS.actions.run(POST, { host: s.host, row: ROW });
-		out.a02_bodyFallbackSent = writes(s).length === 1 && JSON.stringify(writes(s)[0].headers).indexOf('body-tok') >= 0;
+		out.a02_bodyFallbackSent = writes(s).length === 1 && JSON.stringify(writes(s)[0].headers).includes('body-tok');
 		const t = setup({ csrf: false });
 		const r = await t.NS.actions.run(POST, { host: t.host, row: ROW });
 		out.a02_missingSent = writes(t).length;
@@ -316,8 +316,8 @@ const confirmBtn = (s) => q(s, '[data-testid="dialog-confirm"]') || q(s, '.junea
 		await s.NS.actions.run(POST, { host: s.host, row: ROW });
 		first = false;
 		await s.NS.actions.run(POST, { host: s.host, row: ROW });
-		out.f01_noStaleText = (bannerText(s) || '').indexOf('first-fail') < 0;
-		out.f01_hasNew = (bannerText(s) || '').indexOf('second-ok') >= 0;
+		out.f01_noStaleText = !(bannerText(s) || '').includes('first-fail');
+		out.f01_hasNew = (bannerText(s) || '').includes('second-ok');
 	}
 
 	// --- g: confirm-only prompt, terminal outcomes, catalog use, once-only warnings, release isolation -----------
@@ -389,7 +389,7 @@ const confirmBtn = (s) => q(s, '[data-testid="dialog-confirm"]') || q(s, '.junea
 			const cat = [{ id: 'dup', label: 'First', endpoint: '/x/a', method: 'POST' }, { id: 'dup', label: 'Second', endpoint: '/x/b', method: 'POST' }];
 			await s.NS.actions.run(POST, { host: s.host, row: ROW, catalog: cat });
 			await s.NS.actions.run(POST, { host: s.host, row: ROW, catalog: cat });
-			out.g05_warnCount = warns.filter((w) => w.indexOf('more than once') >= 0).length;
+			out.g05_warnCount = warns.filter((w) => w.includes('more than once')).length;
 		} finally { console.warn = orig; }
 	}
 	{
@@ -465,7 +465,7 @@ const confirmBtn = (s) => q(s, '[data-testid="dialog-confirm"]') || q(s, '.junea
 			await flush();
 			out.h02_redraws = redraws;
 			out.h02_leaked = leaked(s);
-			out.h02_text = s.env.body.textContent.indexOf('late') >= 0;
+			out.h02_text = s.env.body.textContent.includes('late');
 		}
 		// h03: a form GET that lands after release opens no dialog
 		{
@@ -485,7 +485,7 @@ const confirmBtn = (s) => q(s, '[data-testid="dialog-confirm"]') || q(s, '.junea
 	// --- i: a resultForm URL from the response body is trusted like the job URLs ------------------------------------
 	{
 		const DLG = { id: 'edit', label: 'Edit', endpoint: '/x/edit', method: 'POST', present: 'dialog', form: FORM_URL };
-		const shapes = { evil: 'https://evil.example/r', backslash: String.raw`/\evil`, lead: ' /x/receipt', trail: '/x/receipt ', proto: '//evil.example/r' };
+		const shapes = { other: 'https://other.example/r', backslash: String.raw`/\other`, lead: ' /x/receipt', trail: '/x/receipt ', proto: '//other.example/r' };
 		for (const k of Object.keys(shapes)) {
 			const s = setup({ respond: (url, method) => {
 				if (method === 'GET' && url === FORM_URL) return Promise.resolve(jsonResponse(dialogPayload({ keepOpenOnSubmit: true })));
@@ -498,7 +498,7 @@ const confirmBtn = (s) => q(s, '[data-testid="dialog-confirm"]') || q(s, '.junea
 			if (b) b.dispatch('click');
 			await flush();
 			out['i_' + k + '_gets'] = s.calls.filter((c) => c.method === 'GET' && c.url !== FORM_URL).length;
-			out['i_' + k + '_notice'] = s.env.body.textContent.indexOf('its result could not be loaded') >= 0;
+			out['i_' + k + '_notice'] = s.env.body.textContent.includes('its result could not be loaded');
 		}
 		// control: a trusted resultForm is fetched, and the run settles success only when the receipt is closed
 		const s = setup({ respond: (url, method) => {
@@ -547,7 +547,7 @@ const confirmBtn = (s) => q(s, '[data-testid="dialog-confirm"]') || q(s, '.junea
 			dotdot: [{ id: 'x', label: 'X', endpoint: '/x/{id}', method: 'POST' }, { id: '..' }],
 			slash: [{ id: 'x', label: 'X', endpoint: '/x/{id}', method: 'POST' }, { id: 'a/b' }],
 			residual: [{ id: 'x', label: 'X', endpoint: '/x/{missing}', method: 'POST' }, ROW],
-			scheme: [{ id: 'x', label: 'X', endpoint: 'https://evil.example/x', method: 'POST' }, ROW]
+			scheme: [{ id: 'x', label: 'X', endpoint: 'https://other.example/x', method: 'POST' }, ROW]
 		};
 		for (const k of Object.keys(cases)) {
 			const s = setup();
@@ -765,10 +765,10 @@ const confirmBtn = (s) => q(s, '[data-testid="dialog-confirm"]') || q(s, '.junea
 			const ctxA = { _dialogStack: [aBackdrop] };
 			s.I.renderHeldResultNotice(ctxA, 'held-A');
 			s.I.renderDialogDraftRefusal('x', ctxA);
-			out.m10_heldInA = aBackdrop.textContent.indexOf('held-A') >= 0;
-			out.m10_heldInB = bBackdrop.textContent.indexOf('held-A') >= 0;
-			out.m10_draftInA = aBackdrop.textContent.indexOf("'x'") >= 0;
-			out.m10_draftInB = bBackdrop.textContent.indexOf("'x'") >= 0;
+			out.m10_heldInA = aBackdrop.textContent.includes('held-A');
+			out.m10_heldInB = bBackdrop.textContent.includes('held-A');
+			out.m10_draftInA = aBackdrop.textContent.includes("'x'");
+			out.m10_draftInB = bBackdrop.textContent.includes("'x'");
 		}
 	}
 

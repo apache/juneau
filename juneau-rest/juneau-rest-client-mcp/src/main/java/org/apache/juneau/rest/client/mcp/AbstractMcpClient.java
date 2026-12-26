@@ -49,8 +49,6 @@ import org.apache.juneau.rest.client.*;
  * Instances are thread-safe for concurrent reuse: {@link RestClient} and endpoint are final, and each
  * {@link #send(JsonRpcRequest)} creates a fresh request/response scope. Builders are single-use value assemblers:
  * calling {@code build()} twice creates two clients and both use the same explicitly configured transport instance.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // The RestClient is built once and held in a field that close() closes.
@@ -335,7 +333,6 @@ public abstract class AbstractMcpClient implements Closeable {
 	 *
 	 * @param <SELF> The concrete builder type (CRTP self-type), allowing dated adapters to add their own builder
 	 * 	methods while preserving fluent chaining.
-	 * @since 10.0.0
 	 */
 	@SuppressWarnings({
 		"java:S119" // 'SELF' (CRTP self-type) is intentional and clearer than a single-letter name.

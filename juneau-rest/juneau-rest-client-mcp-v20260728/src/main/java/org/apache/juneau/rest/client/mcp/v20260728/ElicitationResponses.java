@@ -34,8 +34,6 @@ import static org.apache.juneau.commons.utils.Shorts.*;
  * {@link McpClient#callRaw} result &mdash; the same {@code ElicitationRequests}/{@code ElicitationResponses}
  * split the server side already uses (server {@code ElicitationRequests} builds the pause signal; server
  * {@code ElicitationResponses} reads the resumed answers).
- *
- * @since 10.0.0
  */
 public final class ElicitationResponses {
 

@@ -31,8 +31,6 @@ import com.nimbusds.jose.jwk.*;
 
 /**
  * Tests for {@link IdTokenValidatorAdapter} &mdash; OIDC ID-token signature + claim validation via Nimbus.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S5778"  // assertThrows lambdas with chained calls; intermediate invocations do not throw in practice
@@ -67,6 +65,14 @@ class IdTokenValidatorAdapter_Test extends TestBase {
 	@Test void b01_wrongNonce_rejected() throws Exception {
 		var jwt = signIdToken(key, ISS, CID, "alice", null, "nonce-1", now, Duration.ofMinutes(5), null);
 		assertThrows(AuthenticationException.class, () -> validator().validate(jwt, "different-nonce"));
+	}
+
+	@Test void b01b_wrongNonce_messageIsFixed() throws Exception {
+		var jwt = signIdToken(key, ISS, CID, "alice", null, "nonce-1", now, Duration.ofMinutes(5), null);
+		var v = validator();
+		var e = assertThrows(AuthenticationException.class, () -> v.validate(jwt, "different-nonce"));
+		assertEquals("ID token validation failed", e.getMessage());
+		assertNotNull(e.getCause(), "the validator detail stays on the cause");
 	}
 
 	@Test void b02_wrongIssuer_rejected() throws Exception {

@@ -37,8 +37,6 @@ import com.nimbusds.jose.proc.*;
 /**
  * Cache + graceful-degradation behavior for {@link JwksCache}, exercised end-to-end via
  * {@link JwtTokenValidator}.
- *
- * @since 10.0.0
  */
 class JwksCache_Test extends TestBase {
 

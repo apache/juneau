@@ -59,16 +59,12 @@ import static org.apache.juneau.commons.utils.Shorts.*;
  * <h2 class='section'>See Also:</h2><ul>
  * 	<li class='jc'>{@link InMemoryReplayCache}
  * </ul>
- *
- * @since 10.0.0
  */
 public interface ReplayCache {
 
 	/**
 	 * The policy applied by {@link ReplayCache#checkAndRecord(String, long, FailMode, Consumer)} when
 	 * {@link ReplayCache#checkAndRecord(String, long)} throws (the backing store could not answer).
-	 *
-	 * @since 10.0.0
 	 */
 	enum FailMode {
 

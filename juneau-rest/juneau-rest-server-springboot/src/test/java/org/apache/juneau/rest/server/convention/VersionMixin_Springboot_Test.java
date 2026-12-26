@@ -55,8 +55,6 @@ import org.springframework.test.annotation.*;
  * 	<li>End-to-end format-pinned JSON ({@link org.apache.juneau.rest.server.server.RestResponse#getDirectWriter
  * 		getDirectWriter("application/json")}) under embedded Tomcat.
  * </ul>
- *
- * @since 10.0.0
  */
 @org.apache.juneau.testing.SpringbootTest
 @SpringBootTest(classes = VersionMixin_Springboot_Test.TestApp.class,
@@ -89,7 +87,7 @@ class VersionMixin_Springboot_Test {
 		}
 	}
 
-	@Rest(mixins = VersionMixin.class)
+	@Rest(management="DELEGATE", mixins = VersionMixin.class)
 	public static class Host extends BasicSpringRestServlet {
 		private static final long serialVersionUID = 1L;
 	}

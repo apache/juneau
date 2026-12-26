@@ -465,7 +465,7 @@ out.errors = {};
 (function hrefSafetyNav() {
 	const rejectHrefs = [
 		'jav\tascript:alert(1)', 'java\nscript:alert(1)', '\u0001javascript:alert(1)', 'JaVaScRiPt:alert(1)',
-		'data:text/html,<script>alert(1)</script>', 'vbscript:msgbox(1)', '//evil.example/x', String.raw`/\evil.example/x`
+		'data:text/html,<script>alert(1)</script>', 'vbscript:msgbox(1)', '//other.example/x', String.raw`/\other.example/x`
 	];
 	const acceptHrefs = ['foo/bar', '/path/to/thing', '#frag', 'https://example.com/ok', 'mailto:a@example.com'];
 	const cases = rejectHrefs.map((h, i) => ({ id: 'rej' + i, href: h, expect: 'reject' }))
@@ -489,7 +489,7 @@ out.errors = {};
 // unsafe `src` must surface as a card-level E-JS-8 ("... is not same-origin"), never fetch().
 //----------------------------------------------------------------------------------------------------------------
 (function hrefSafetyHtmlCardSrc() {
-	const srcCases = ['javascript:alert(1)', '//evil.example/x'];
+	const srcCases = ['javascript:alert(1)', '//other.example/x'];
 	const results = {};
 	srcCases.forEach((src, i) => {
 		const r = run(C({ cards: [{ id: 'hs' + i, type: 'html', src: src }] }), []);

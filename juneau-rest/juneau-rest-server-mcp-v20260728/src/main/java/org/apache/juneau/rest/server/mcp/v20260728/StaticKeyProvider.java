@@ -45,8 +45,6 @@ import static org.apache.juneau.commons.utils.Shorts.*;
  * 	<jc>// Or, for the common single-shared-key case:</jc>
  * 	KeyProvider <jv>kp2</jv> = StaticKeyProvider.<jsm>of</jsm>(<js>"2026-08-a"</js>, <jv>k1</jv>);
  * </p>
- *
- * @since 10.0.0
  */
 public final class StaticKeyProvider implements KeyProvider {
 

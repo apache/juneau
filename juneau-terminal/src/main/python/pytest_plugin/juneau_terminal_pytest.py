@@ -32,7 +32,7 @@ def _worker(config):
     return bool(os.environ.get("PYTEST_XDIST_WORKER")) or hasattr(config, "workerinput")
 
 
-def _emit(config, obj):
+def _emit(config, obj):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
     global _dead
     if _dead:
         return
@@ -145,7 +145,7 @@ _durations = {}
 _current_file = [None]
 
 
-def pytest_runtest_logstart(nodeid, location):
+def pytest_runtest_logstart(nodeid):
     config = _CONFIG[0]
     if config is None or _worker(config):
         return

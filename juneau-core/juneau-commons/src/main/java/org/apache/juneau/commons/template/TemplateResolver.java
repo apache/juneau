@@ -212,7 +212,7 @@ public final class TemplateResolver {
 			b.functions(functions.toArray(new VarFunction[0]));
 			var patterns = new ArrayList<>(replaced ? only : SafeFunctions.patterns());
 			patterns.addAll(extra);
-			b.allowFunctions(patterns.toArray(new String[0]));
+			b.allowOnlyFunctions(patterns.toArray(new String[0]));
 			var r = renderer;
 			if (r == null && destination != null)
 				r = destination.renderer();

@@ -52,6 +52,8 @@ final class RleBitPackingDecoder {
 	}
 
 	int readInt() throws IOException {
+		if (bitWidth < 1 || bitWidth > 32)
+			throw new IOException("Invalid bit width: " + bitWidth);
 		if (rleCount > 0) {
 			rleCount--;
 			return rleValue;
@@ -86,7 +88,8 @@ final class RleBitPackingDecoder {
 			if (x >= 0)
 				rleValue |= (x & 0xFF) << (i * 8);
 		}
-		rleValue &= (1 << bitWidth) - 1;
+		if (bitWidth < 32)
+			rleValue &= (1 << bitWidth) - 1;
 		rleCount = count - 1;
 		return rleValue;
 	}
@@ -94,7 +97,7 @@ final class RleBitPackingDecoder {
 	private void readBitPackedGroup() throws IOException {
 		var totalBits = bitWidth * 8;
 		var totalBytes = (totalBits + 7) / 8;
-		var mask = (1 << bitWidth) - 1;
+		var mask = bitWidth >= 32 ? -1 : (1 << bitWidth) - 1;
 		for (int i = 0; i < 8; i++)
 			bitPackedBuffer[i] = 0;
 		for (int byteIdx = 0; byteIdx < totalBytes; byteIdx++) {

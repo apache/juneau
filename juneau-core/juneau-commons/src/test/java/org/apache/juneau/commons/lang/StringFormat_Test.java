@@ -332,4 +332,15 @@ class StringFormat_Test extends TestBase {
 		var fmt3 = StringFormat.ofPrintf("First: %1$s, Second: %2$s");
 		assertThrows(MissingFormatArgumentException.class, () -> fmt3.format((Object[])null));
 	}
+
+	//====================================================================================================
+	// Grouping flag (',') is recognized as part of a printf specifier
+	//====================================================================================================
+	@Test void a16_groupingFlag() {
+		// A fixed locale keeps the group separator deterministic.
+		assertEquals("1,234,567", StringFormat.formatPrintf("%,d", Locale.US, 1234567));
+		assertEquals("1,234 / 5,678,901", StringFormat.formatPrintf("%,d / %,d", Locale.US, 1234, 5678901));
+		assertEquals("12,345.68", StringFormat.formatPrintf("%,.2f", Locale.US, 12345.678));
+		assertEquals("999", StringFormat.formatPrintf("%,d", Locale.US, 999));
+	}
 }

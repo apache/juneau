@@ -28,8 +28,6 @@ import org.junit.jupiter.api.*;
  * only the mandatory methods (so {@link SessionStore#supportsServerSideRevocation()},
  * {@link SessionStore#invalidateBySubject(String)}, and {@link SessionStore#invalidateBySessionId(String)}
  * run their default implementations).
- *
- * @since 10.0.0
  */
 class SessionStore_Test extends TestBase {
 

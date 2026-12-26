@@ -389,10 +389,25 @@ public class MarkdownSerializerSession extends WriterSerializerSession implement
 				case '\n' -> sb.append("\\n");
 				case '\r' -> sb.append("\\r");
 				case '\t' -> sb.append("\\t");
+				// Backtick and pipe end an inline code span and a table cell.  The JSON5 parser reads these escapes back.
+				case '`' -> sb.append("\\u0060");
+				case '|' -> sb.append("\\u007C");
 				default -> sb.append(c);
 			}
 		}
 		return sb.toString();
+	}
+
+	/**
+	 * Escapes backtick and pipe characters in serialized JSON5 text so it can be wrapped in an inline code span
+	 * inside a table cell.
+	 *
+	 * <p>
+	 * Both characters can only appear inside quoted strings of the serialized text, where a Unicode escape is read back
+	 * as the original character.
+	 */
+	private static String protectCodeSpan(String json5) {
+		return json5.replace("`", "\\u0060").replace("|", "\\u007C");
 	}
 
 	/**
@@ -471,7 +486,7 @@ public class MarkdownSerializerSession extends WriterSerializerSession implement
 		// Complex value: serialize as JSON5 in backticks — use context-aware serializer for swaps
 		try {
 			var json5 = getJson5Serializer().write(o);
-			return "`" + json5 + "`";
+			return "`" + protectCodeSpan(json5) + "`";
 		} catch (@SuppressWarnings("unused") SerializeException e) {
 			return MarkdownWriter.escapeCell(o.toString());
 		}

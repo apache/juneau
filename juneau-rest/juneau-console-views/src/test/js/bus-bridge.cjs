@@ -66,12 +66,12 @@ function manual(id, extra) {
 			src.connects++;
 			src.ctx = ctx;
 			return { close: function () { src.closes++; }, send: function (f) { src.sent.push(f); } };
-		}, ...extra || {} };
+		}, ...extra };
 	return src;
 }
 
 function open(src) { src.ctx.resyncBegin(); src.ctx.resyncEnd(); }
-function drop(src, info) { src.ctx.state('closed', { retryable: true, ...info || {} }); }
+function drop(src, info) { src.ctx.state('closed', { retryable: true, ...info }); }
 function codes(errors) { return errors.map(function (e) { return e.code; }); }
 function last(seen) { return seen.at(-1); }
 
@@ -398,6 +398,59 @@ const out = {};
 	out.replaceFailed = { failedState: failedState, state: bus.get('bridge:rf').state, connects: good.connects, closes: good.closes,
 		codes: codes(errors) };
 	link.detach();
+})();
+
+// --- retryBridge ---
+(function () {
+	const r = {};
+	const { bus, clock } = fresh();
+	r.unknown = bus.retryBridge('nope');
+	const o = manual('ro');
+	bus.attachSource(o);
+	r.connecting = bus.retryBridge('ro');
+	open(o);
+	r.open = bus.retryBridge('ro');
+	drop(o, { retryAfterMs: 10000 });
+	const rec = { state: bus.get('bridge:ro').state, attempt: bus.get('bridge:ro').attempt };
+	r.reconnectingBefore = rec;
+	r.reconnecting = bus.retryBridge('ro');
+	const after = bus.get('bridge:ro');
+	r.afterRetry = { state: after.state, attempt: after.attempt, error: after.error == null, connects: o.connects };
+	// rate limit: the same fake instant
+	drop(o, { retryAfterMs: 10000 });
+	r.rateLimited = bus.retryBridge('ro');
+	clock.advance(2000);
+	r.afterTwoSeconds = bus.retryBridge('ro');
+	// failed bridge (refusal limit) retries to connecting
+	const f = manual('rf2', { maxAttempts: 1 });
+	bus.attachSource(f);
+	drop(f);
+	clock.advance(5000);
+	drop(f);
+	const fl = bus.get('bridge:rf2');
+	r.failedState = fl.state;
+	r.failed = bus.retryBridge('rf2');
+	r.failedAfter = bus.get('bridge:rf2').state;
+	// detach
+	const dd = manual('rd2');
+	const link = bus.attachSource(dd);
+	open(dd);
+	link.detach();
+	r.detached = bus.retryBridge('rd2');
+	// bad source
+	bus.onError(function () {});
+	bus.attachSource({ id: 'bad' });
+	r.badSource = bus.retryBridge('bad');
+	// the timer is gone after a manual retry
+	const t = manual('rt');
+	bus.attachSource(t);
+	open(t);
+	drop(t, { retryAfterMs: 10000 });
+	bus.retryBridge('rt');
+	const connectsAfterRetry = t.connects;
+	clock.advance(60000);
+	r.noDoubleConnect = t.connects === connectsAfterRetry;
+	out.retryBridge = r;
 })();
 
 process.stdout.write(JSON.stringify(out));

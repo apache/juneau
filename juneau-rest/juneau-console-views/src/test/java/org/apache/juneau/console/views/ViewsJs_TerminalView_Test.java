@@ -49,7 +49,7 @@ class ViewsJs_TerminalView_Test extends TestBase {
 		"sum01_headlineAndStatus", "sum02_countsUseBuiltInLabels", "sum03_failuresListCaps",
 		"sum04_busEmitsOnStatusChangeOnly", "step01_createdOnceUpdatedInPlace", "step02_rawLinkNeedsOffsetAndTemplate",
 		"step03_exitCodeTooltip", "step04_doneClosesOpenSteps", "step05_notes",
-		"esc01_hostileTextIsInert", "api01_resetStateStats", "suite01_cleanCollapsedFailingExpanded",
+		"esc01_specialTextIsInert", "api01_resetStateStats", "suite01_cleanCollapsedFailingExpanded",
 		"suite02_toggleAndPersistence", "suite03_placeholderShowsCounts", "blk01_blockClassesAndAttributes",
 		"blk02_anchorOnlyWithRawOffsetAndTemplate", "blk03_eventCannotSupplyHref", "blk04_traceDisclosure",
 		"blk05_traceReachableFromFailuresList", "blk03b_blocksCarryStepId",
@@ -116,7 +116,7 @@ class ViewsJs_TerminalView_Test extends TestBase {
 	@Test void e03_exitCodeTooltip() { assertAllTrue(r(), "step03_exitCodeTooltip"); }
 	@Test void e04_doneClosesOpenSteps() { assertAllTrue(r(), "step04_doneClosesOpenSteps"); }
 	@Test void e05_notes() { assertAllTrue(r(), "step05_notes"); }
-	@Test void f01_hostileTextIsInert() { assertAllTrue(r(), "esc01_hostileTextIsInert"); }
+	@Test void f01_specialTextIsInert() { assertAllTrue(r(), "esc01_specialTextIsInert"); }
 	@Test void g01_resetStateStats() { assertAllTrue(r(), "api01_resetStateStats"); }
 	@Test void h01_cleanCollapsedFailingExpanded() { assertAllTrue(r(), "suite01_cleanCollapsedFailingExpanded"); }
 	@Test void h02_toggleAndPersistence() { assertAllTrue(r(), "suite02_toggleAndPersistence"); }

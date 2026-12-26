@@ -46,7 +46,7 @@
       { id: 'mammals', title: 'Mammals', symbol: 'paw_print', column: 'species', value: '$in(DOG,CAT,MOUSE,RABBIT)' },
       { id: 'others', title: 'Others', symbol: 'shapes', column: 'species', value: '$in(BIRD,FISH,SNAKE)' }
     ] },
-    { type: 'export', id: 'export', group: 'export', buttons: [ 'copy', 'csv' ], optional: [ 'excel', 'pdf' ] },
+    { type: 'export', id: 'export-buttons', group: 'export', mode: 'buttons', buttons: [ 'export-copy', 'csv' ], optional: [ 'excel', 'pdf' ] },
     { type: 'linkButton', id: 'link', group: 'export' },
     { type: 'collapseAll', id: 'collapse', group: 'viewing' },
     { type: 'columnSettings', id: 'columns', group: 'viewing' },

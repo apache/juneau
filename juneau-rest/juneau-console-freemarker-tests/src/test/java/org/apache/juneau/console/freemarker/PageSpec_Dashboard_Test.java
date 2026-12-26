@@ -58,6 +58,15 @@ class PageSpec_Dashboard_Test extends TestBase {
 		assertEquals(List.of("dashboard"), again.toolkits);
 	}
 
+	@Test void a02b_layoutPack_onlyForEditableDashboards_afterDashboard() {
+		var plain = PageSpec.create().toolkit("views", "charts").html("notes", "<p>n</p>").dashboard(dash());
+		assertFalse(plain.toolkits.contains(ToolkitPackRegistry.PACK_DASHBOARD_LAYOUT));
+		var editable = PageSpec.create().toolkit("views", "charts").html("notes", "<p>n</p>").dashboard(dash().editableLayout());
+		assertEquals(List.of("views", "dashboard", "dashboard-layout", "charts"), editable.toolkits);
+		var listed = PageSpec.create().toolkit("dashboard").html("notes", "<p>n</p>").dashboard(dash().editableLayout());
+		assertEquals(List.of("dashboard", "dashboard-layout"), listed.toolkits);
+	}
+
 	@Test void a03_secondDashboard_isE77() {
 		var spec = PageSpec.create().html("notes", "<p>n</p>").dashboard(dash());
 		var arg = DashboardSpec.create("other");

@@ -348,7 +348,7 @@
 			window.console.error("JuneauViews.regions.register: a populator name must not be blank.");
 			return null;
 		}
-		if (RESERVED_POPULATOR_NAMES.indexOf(name) >= 0) {
+		if (RESERVED_POPULATOR_NAMES.includes(name)) {
 			window.console.error("JuneauViews.regions.register: '" + name
 				+ "' is a reserved populator name and cannot be overridden.");
 			return null;
@@ -775,7 +775,9 @@
 	 */
 	function registerRuntime(token) {
 		if (blank(token)) return;
-		if (barrier.runtimes.indexOf(token) < 0) barrier.runtimes.push(token);
+		if (!barrier.runtimes.includes(token)) {
+			barrier.runtimes.push(token);
+		}
 	}
 
 	/**
@@ -785,7 +787,9 @@
 	 */
 	function ready(token) {
 		if (blank(token)) return;
-		if (barrier.ready.indexOf(token) < 0) barrier.ready.push(token);
+		if (!barrier.ready.includes(token)) {
+			barrier.ready.push(token);
+		}
 		maybeLift();
 	}
 
@@ -816,7 +820,7 @@
 
 	function backstopCheck() {
 		if (barrier.state !== "buffering") return;
-		const missing = barrier.runtimes.filter(function (t) { return barrier.ready.indexOf(t) < 0; });
+		const missing = barrier.runtimes.filter(function (t) { return !barrier.ready.includes(t); });
 		if (missing.length === 0) return;
 		window.console.error("JuneauViews.regions: lifting the initial-broadcast barrier without an enrolment report"
 			+ " from: " + missing.join(", ") + ".  A runtime that enrols regions must call"
@@ -843,7 +847,9 @@
 	function maybeLift() {
 		if (barrier.state !== "buffering") return;
 		if (barrier.outstanding.length) return;
-		if (barrier.runtimes.some(function (t) { return barrier.ready.indexOf(t) < 0; })) return;
+		if (barrier.runtimes.some(function (t) { return !barrier.ready.includes(t); })) {
+			return;
+		}
 		lift();
 	}
 
@@ -886,7 +892,11 @@
 				+ released.map(function (r) { return r.key; }).join(", ")
 				+ ".  Their populates are still running and may still paint.");
 		}
-		for (const t of barrier.runtimes) if (barrier.ready.indexOf(t) < 0) barrier.ready.push(t);
+		for (const t of barrier.runtimes) {
+			if (!barrier.ready.includes(t)) {
+				barrier.ready.push(t);
+			}
+		}
 		lift();
 	}
 
@@ -1358,7 +1368,7 @@
 		const id = el.getAttribute(REGION_ATTR) || "";
 		const declaredType = el.getAttribute(REGION_TYPE_ATTR);
 		const host = el.getAttribute(REGION_HOST_ATTR) || "";
-		const type = REGION_TYPES.indexOf(declaredType) >= 0 ? declaredType : "card-body";
+		const type = REGION_TYPES.includes(declaredType) ? declaredType : "card-body";
 		const descriptor = readDeclaredDescriptor(el, id, type);
 		return {
 			el: el,

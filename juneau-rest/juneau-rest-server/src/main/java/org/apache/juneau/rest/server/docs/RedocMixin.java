@@ -23,6 +23,7 @@ import org.apache.juneau.marshall.*;
 import org.apache.juneau.marshall.html.*;
 import org.apache.juneau.marshall.jsonschema.*;
 import org.apache.juneau.rest.server.*;
+import org.apache.juneau.rest.server.guard.*;
 
 /**
  * Mixin that publishes the Redoc HTML view at {@code /redoc} for the OpenAPI 3.1 spec.
@@ -77,14 +78,19 @@ import org.apache.juneau.rest.server.*;
  * (e.g. {@code Accept: application/json}) are honored normally.
  * </p>
  *
+ * <h2 class='section'>Default-deny security posture:</h2>
+ *
+ * <p>
+ * This class implements {@link ManagementEndpoint} so the UI page follows the same {@link Rest#management() @Rest(management)}
+ * level as the API document it loads: every request is refused with {@code 403 Forbidden} until the host enables
+ * management endpoints.
+ *
  * <h2 class='section'>See Also:</h2><ul>
  * 	<li class='jc'>{@link SwaggerMixin}
  * 	<li class='jc'>{@link SwaggerUiMixin}
  * 	<li class='jc'>{@link OpenApiMixin}
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerComposition">REST Server — Mixins and Multi-Mount Paths</a>
  * </ul>
- *
- * @since 10.0.0
  */
 // @formatter:off
 @Rest(
@@ -97,7 +103,7 @@ import org.apache.juneau.rest.server.*;
 	ignoreTypes="OpenApi,org.apache.juneau.bean.html5.*",
 	useBeanDefs="true"
 )
-public class RedocMixin {
+public class RedocMixin implements ManagementEndpoint {
 
 	/**
 	 * [GET /redoc] &mdash; render the Redoc HTML view (or the spec, depending on {@code Accept}).

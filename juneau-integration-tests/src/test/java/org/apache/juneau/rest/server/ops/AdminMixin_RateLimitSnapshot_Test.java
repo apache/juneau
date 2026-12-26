@@ -40,8 +40,6 @@ import org.junit.jupiter.api.*;
  * Builds on {@code AdminMixin_AsMixin_Test}'s {@code c01_rateLimitListsRegisteredGuard}
  * pattern; the snapshot coverage is the v1 follow-up that closes the {@code "buckets": []}
  * placeholder.
- *
- * @since 10.0.0
  */
 class AdminMixin_RateLimitSnapshot_Test extends TestBase {
 
@@ -61,7 +59,7 @@ class AdminMixin_RateLimitSnapshot_Test extends TestBase {
 		.exemptPaths("/admin/ratelimit", "/admin/threads", "/admin/heap", "/admin/cache/flush")
 		.build();
 
-	@Rest(mixins=AdminMixin.class)
+	@Rest(mixins=AdminMixin.class, management="DELEGATE")
 	public static class A extends RestServlet {
 		private static final long serialVersionUID = 1L;
 
@@ -128,7 +126,7 @@ class AdminMixin_RateLimitSnapshot_Test extends TestBase {
 		.exemptPaths("/admin/ratelimit", "/admin/threads", "/admin/heap", "/admin/cache/flush")
 		.build();
 
-	@Rest(mixins=AdminMixin.class)
+	@Rest(mixins=AdminMixin.class, management="DELEGATE")
 	public static class B extends RestServlet {
 		private static final long serialVersionUID = 1L;
 
@@ -169,7 +167,7 @@ class AdminMixin_RateLimitSnapshot_Test extends TestBase {
 		.exemptPaths("/admin/ratelimit", "/admin/threads", "/admin/heap", "/admin/cache/flush")
 		.build();
 
-	@Rest(mixins=AdminMixin.class)
+	@Rest(mixins=AdminMixin.class, management="DELEGATE")
 	public static class C extends RestServlet {
 		private static final long serialVersionUID = 1L;
 
@@ -234,7 +232,7 @@ class AdminMixin_RateLimitSnapshot_Test extends TestBase {
 		.storage(new E01_NoSnapshotStorage())
 		.build();
 
-	@Rest(mixins=AdminMixin.class)
+	@Rest(mixins=AdminMixin.class, management="DELEGATE")
 	public static class E extends RestServlet {
 		private static final long serialVersionUID = 1L;
 

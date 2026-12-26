@@ -191,4 +191,60 @@ class DashboardSpec_Test extends TestBase {
 		assertEquals("E-77: dashboard 'd': status lists topic 'data:orders' twice",
 			e77(() -> DashboardSpec.create("d").status(Topics.data("orders"), Topics.data("orders")).toJson()));
 	}
+
+	//-----------------------------------------------------------------------------------------------------------------
+	// editable layout
+	//-----------------------------------------------------------------------------------------------------------------
+
+	@Test void e01_notEditableByDefault() {
+		var json = full().toJson(page("notes"));
+		assertFalse(json.containsKey("editable"));
+		assertFalse(json.containsKey("layoutVersion"));
+		for (var p : (List<?>)json.get("panels"))
+			assertFalse(((Map<?,?>)p).containsKey("required"));
+	}
+
+	@Test void e02_editableEmitsFlagAndDefaultVersion() {
+		var json = full().editableLayout().toJson(page("notes"));
+		assertEquals(Boolean.TRUE, json.get("editable"));
+		assertEquals(1, json.get("layoutVersion"));
+	}
+
+	@Test void e03_editableVersionIsEmitted() {
+		assertEquals(4, full().editableLayout(4).toJson(page("notes")).get("layoutVersion"));
+	}
+
+	@Test void e04_requiredPanelIsEmitted() {
+		var json = DashboardSpec.create("d").editableLayout().panel(byReason(), 1, true).panel(daily()).toJson();
+		var panels = (List<?>)json.get("panels");
+		assertEquals(Boolean.TRUE, ((Map<?,?>)panels.get(0)).get("required"));
+		assertFalse(((Map<?,?>)panels.get(1)).containsKey("required"));
+	}
+
+	@Test void e05_requiredByIdAndByChart() {
+		var json = DashboardSpec.create("d").editableLayout()
+			.panel("notes", 1, true)
+			.panel(ChartDef.bar("x").title("X").data(ROWS).x("d").series("v", "V"), 1, true)
+			.toJson(page("notes"));
+		var panels = (List<?>)json.get("panels");
+		assertEquals(Boolean.TRUE, ((Map<?,?>)panels.get(0)).get("required"));
+		assertEquals(Boolean.TRUE, ((Map<?,?>)panels.get(1)).get("required"));
+	}
+
+	@Test void e06_requiredWithoutEditableIsE77() {
+		assertEquals("E-77: dashboard 'd': panel 'by-reason' is required but the dashboard has no editableLayout()",
+			e77(() -> DashboardSpec.create("d").panel(byReason(), 1, true).toJson()));
+	}
+
+	@Test void e07_layoutVersionBelowOneIsE77() {
+		assertEquals("E-77: dashboard 'd': layout version 0 must be at least 1",
+			e77(() -> DashboardSpec.create("d").editableLayout(0).toJson()));
+	}
+
+	@Test void e08_duplicateSectionIdsStillRejected() {
+		// The "two sections share a stable id" rule is already covered by the section id checks.
+		assertEquals("E-77: dashboard 'd': section id 'r' is used twice",
+			e77(() -> DashboardSpec.create("d").editableLayout().rail(Rail.left().sections(
+				SearchSection.create().publishes(Topics.filter("r")), SearchSection.create().publishes(Topics.filter("r")))).toJson()));
+	}
 }

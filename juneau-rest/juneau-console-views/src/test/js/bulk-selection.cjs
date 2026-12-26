@@ -411,7 +411,7 @@ t('runBulkAction_perRow_offScreenRowUsesSnapshotForEndpointTokens', async () => 
 	assert.deepEqual(urls.sort(), ['/api/changes/a/abort', '/api/changes/zz/abort']); // NOSONAR javascript:S4043 -- the CI Node lacks Array.prototype.toSorted; urls is a local array, so sorting it in place is safe
 });
 
-t('runBulkAction_perRow_missingCsrfToken_failsClosedWithoutFetch', async () => {
+t('runBulkAction_perRow_missingRequestToken_failsClosedWithoutFetch', async () => {
 	const f = bulkFixture(['a']);
 	delete f.table.dataset.juneauCsrf;
 	let called = 0;

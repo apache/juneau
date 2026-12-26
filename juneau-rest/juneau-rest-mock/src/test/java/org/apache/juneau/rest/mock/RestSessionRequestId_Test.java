@@ -30,8 +30,6 @@ import jakarta.servlet.http.*;
  * Proves the resolver is primary and filter-independent: a resource with <b>no</b> {@code RequestIdFilter} still mints,
  * honors, sanitizes, caches, and echoes a correlation id, reachable through the {@code RestSession.fromRequest(req)}
  * session-handle seam.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // MockRestClient instances are short-lived test fixtures.

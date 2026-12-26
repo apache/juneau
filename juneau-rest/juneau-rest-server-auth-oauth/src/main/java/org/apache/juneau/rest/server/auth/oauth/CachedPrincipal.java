@@ -25,6 +25,5 @@ import java.time.*;
  *
  * @param principal The cached principal.  Never {@code null}.
  * @param expiresAt The instant at which the entry expires.
- * @since 10.0.0
  */
 record CachedPrincipal(Principal principal, Instant expiresAt) {}

@@ -42,8 +42,6 @@ import jakarta.servlet.*;
  * a request whose {@code startAsync()} hands back a recording {@link AsyncContext}, and a response that can be made
  * to fail on flush, write or {@code sendError}. Every publisher signals inline on the calling thread, so no test
  * waits on another thread.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // Test doubles; nothing here holds an OS resource.

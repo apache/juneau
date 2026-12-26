@@ -36,19 +36,19 @@ import org.apache.juneau.console.*;
  * 			RangeSection.<jsm>quick</jsm>(<js>"7d"</js>, <js>"30d"</js>).publishes(Topics.<jsm>filter</jsm>(<js>"range"</js>))))
  * 		.grid(2)
  * 		.panel(<jv>daily</jv>).panel(<jv>byReason</jv>).panel(<js>"notes"</js>, 2)
+ * 		.editableLayout()
  * 		.status(Topics.<jsm>data</jsm>(<js>"orders"</js>))
  * 		.persist(PersistSpec.<jsm>page</jsm>(<js>"app.orders"</js>).topics(Topics.<jsm>filter</jsm>(<js>"range"</js>)).shareLink()));
  * </p>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
+	"java:S1192", // Panel error-message prefixes repeat across the validation checks; constants would obscure each message.
 	"java:S3776" // Validation and rendering chains many independent guards; splitting them adds no clarity.
 })
 public final class DashboardSpec {
 
 	/** A panel: a card this dashboard adds, or the id of a card already on the page. */
-	private record Panel(CardSpec card, String cardId, int span) {
+	private record Panel(CardSpec card, String cardId, int span, boolean required) {
 		String id() {
 			return card != null ? card.id() : cardId;
 		}
@@ -61,6 +61,8 @@ public final class DashboardSpec {
 	private final List<Panel> panels = new ArrayList<>();
 	private final List<String> status = new ArrayList<>();
 	private PersistSpec persist;
+	private boolean editable;
+	private int layoutVersion = 1;
 
 	private DashboardSpec(String id) {
 		this.id = id;
@@ -136,7 +138,7 @@ public final class DashboardSpec {
 	 * @return This object.
 	 */
 	public DashboardSpec panel(ChartDef chart, int span) {
-		panels.add(new Panel(Objects.requireNonNull(chart, "chart must not be null").toCardSpec(), null, span));
+		panels.add(new Panel(Objects.requireNonNull(chart, "chart must not be null").toCardSpec(), null, span, false));
 		return this;
 	}
 
@@ -158,7 +160,7 @@ public final class DashboardSpec {
 	 * @return This object.
 	 */
 	public DashboardSpec panel(CardSpec card, int span) {
-		panels.add(new Panel(card, null, span));
+		panels.add(new Panel(card, null, span, false));
 		return this;
 	}
 
@@ -181,7 +183,46 @@ public final class DashboardSpec {
 	 * @return This object.
 	 */
 	public DashboardSpec panel(String cardId, int span) {
-		panels.add(new Panel(null, cardId, span));
+		panels.add(new Panel(null, cardId, span, false));
+		return this;
+	}
+
+	/**
+	 * Appends a chart panel that viewers cannot hide when the layout is editable.
+	 *
+	 * @param chart The chart.
+	 * @param span The columns it spans, 1 to {@link #grid(int)}.
+	 * @param required <jk>true</jk> if the viewer may not hide this panel.
+	 * @return This object.
+	 */
+	public DashboardSpec panel(ChartDef chart, int span, boolean required) {
+		panels.add(new Panel(Objects.requireNonNull(chart, "chart must not be null").toCardSpec(), null, span, required));
+		return this;
+	}
+
+	/**
+	 * Appends a card panel that viewers cannot hide when the layout is editable.
+	 *
+	 * @param card The card.
+	 * @param span The columns it spans, 1 to {@link #grid(int)}.
+	 * @param required <jk>true</jk> if the viewer may not hide this panel.
+	 * @return This object.
+	 */
+	public DashboardSpec panel(CardSpec card, int span, boolean required) {
+		panels.add(new Panel(card, null, span, required));
+		return this;
+	}
+
+	/**
+	 * Appends a panel for a card already added to the page that viewers cannot hide when the layout is editable.
+	 *
+	 * @param cardId The card id.
+	 * @param span The columns it spans, 1 to {@link #grid(int)}.
+	 * @param required <jk>true</jk> if the viewer may not hide this panel.
+	 * @return This object.
+	 */
+	public DashboardSpec panel(String cardId, int span, boolean required) {
+		panels.add(new Panel(null, cardId, span, required));
 		return this;
 	}
 
@@ -204,6 +245,31 @@ public final class DashboardSpec {
 	 */
 	public DashboardSpec persist(PersistSpec value) {
 		persist = value;
+		return this;
+	}
+
+	/**
+	 * Lets each viewer reorder, resize and hide panels and reorder rail sections, saving the choice in the browser.
+	 *
+	 * <p>
+	 * The layout version is 1; see {@link #editableLayout(int)} to discard saved layouts after a redesign.
+	 * </p>
+	 *
+	 * @return This object.
+	 */
+	public DashboardSpec editableLayout() {
+		return editableLayout(1);
+	}
+
+	/**
+	 * Lets each viewer reorder, resize and hide panels and reorder rail sections, saving the choice in the browser.
+	 *
+	 * @param version The layout version, at least 1.  Bump it when the authored panels change shape so saved layouts are discarded.
+	 * @return This object.
+	 */
+	public DashboardSpec editableLayout(int version) {
+		editable = true;
+		layoutVersion = version;
 		return this;
 	}
 
@@ -244,6 +310,8 @@ public final class DashboardSpec {
 			throw Section.e77(id, "dashboard id '" + id + "' is not a valid id");
 		if (grid < 1 || grid > 4)
 			throw Section.e77(id, "grid " + grid + " is outside 1-4");
+		if (editable && layoutVersion < 1)
+			throw Section.e77(id, "layout version " + layoutVersion + " must be at least 1");
 
 		var members = new LinkedHashMap<String,CardSpec>();
 		var panelList = new ArrayList<Map<String,Object>>();
@@ -260,11 +328,15 @@ public final class DashboardSpec {
 			}
 			if (p.span() < 1 || p.span() > grid)
 				throw Section.e77(id, "panel '" + p.id() + "' span " + p.span() + " is outside 1-" + grid);
+			if (p.required() && ! editable)
+				throw Section.e77(id, "panel '" + p.id() + "' is required but the dashboard has no editableLayout()");
 			if (members.put(card.id(), card) != null)
 				throw Section.e77(id, "card '" + card.id() + "' is in the dashboard twice");
 			var m = new LinkedHashMap<String,Object>();
 			m.put("card", card.id());
 			m.put("span", p.span());
+			if (p.required())
+				m.put("required", true);
 			panelList.add(m);
 		}
 
@@ -316,6 +388,10 @@ public final class DashboardSpec {
 			m.put("status", List.copyOf(status));
 		if (persist != null)
 			m.put("persist", persist.toMap());
+		if (editable) {
+			m.put("editable", true);
+			m.put("layoutVersion", layoutVersion);
+		}
 		return m;
 	}
 

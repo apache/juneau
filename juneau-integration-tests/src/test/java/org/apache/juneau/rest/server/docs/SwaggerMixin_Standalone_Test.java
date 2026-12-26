@@ -36,7 +36,7 @@ import org.junit.jupiter.api.*;
  */
 class SwaggerMixin_Standalone_Test extends TestBase {
 
-	@Rest(mixins=SwaggerMixin.class)
+	@Rest(mixins=SwaggerMixin.class, management="DELEGATE")
 	public static class A extends RestResource implements BasicUniversalConfig {}
 
 	private static final MockRestClient c = MockRestClient.buildLax(A.class);

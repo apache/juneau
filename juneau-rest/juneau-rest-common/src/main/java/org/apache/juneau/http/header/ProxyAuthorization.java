@@ -153,8 +153,6 @@ public class ProxyAuthorization extends HttpStringHeader {
 	 * 	<li class='jc'>{@link ProxyAuthorization}
 	 * 	<li class='extlink'><a class='doclink' href='https://www.rfc-editor.org/rfc/rfc7235'>RFC 7235 - HTTP/1.1 Authentication</a>
 	 * </ul>
-	 *
-	 * @since 10.0.0
 	 */
 	public static class Builder {
 

@@ -60,8 +60,6 @@ import freemarker.template.utility.*;
  * 	  &lt;/@card&gt;
  * 	&lt;/@page&gt;
  * </p>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192", // Duplicated literals read more clearly inline than as constants

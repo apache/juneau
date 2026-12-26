@@ -21,6 +21,7 @@ import java.util.*;
 import org.apache.juneau.*;
 import org.apache.juneau.marshall.json.*;
 import org.apache.juneau.rest.mock.classic.*;
+import org.apache.juneau.rest.server.*;
 import org.junit.jupiter.api.*;
 
 /**
@@ -36,12 +37,29 @@ import org.junit.jupiter.api.*;
  * 	<li>The default payload carries the JVM {@code javaVersion} at minimum.
  * 	<li>A builder-configured delegate's programmatic entries surface through the servlet.
  * </ul>
- *
- * @since 10.0.0
  */
 class VersionServlet_Test extends TestBase {
 
-	private static final MockRestClient c = MockRestClient.buildLax(VersionServlet.class);
+	/** The servlet is read-only and open by default; an explicit level is applied as given. */
+	@Rest(management="DELEGATE")
+	public static class Open extends VersionServlet {
+		private static final long serialVersionUID = 1L;
+	}
+
+	private static final MockRestClient c = MockRestClient.buildLax(Open.class);
+
+	@Test void a00_reachableByDefault() throws Exception {
+		MockRestClient.buildLax(VersionServlet.class).get("/version").run().assertStatus(200);
+	}
+
+	@Rest(management="DENY")
+	public static class ExplicitDeny extends VersionServlet {
+		private static final long serialVersionUID = 1L;
+	}
+
+	@Test void a00b_explicitDenyCloses() throws Exception {
+		MockRestClient.buildLax(ExplicitDeny.class).get("/version").run().assertStatus(403);
+	}
 
 	@Test void a01_versionServed() throws Exception {
 		c.get("/version")
@@ -57,6 +75,7 @@ class VersionServlet_Test extends TestBase {
 	}
 
 	/** Servlet subclass supplying a builder-configured worker (constructor-injected). */
+	@Rest(management="DELEGATE")
 	public static class B extends VersionServlet {
 		private static final long serialVersionUID = 1L;
 		public B() {

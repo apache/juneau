@@ -30,8 +30,6 @@ package org.apache.juneau.rest.server.tracing;
  * {@code io.opentelemetry.api.trace.Span} plus its {@code io.opentelemetry.context.Scope}: setters
  * translate to span attribute / status writes; {@code close()} ends the span and closes the OTel
  * scope.
- *
- * @since 10.0.0
  */
 public interface Scope extends AutoCloseable {
 

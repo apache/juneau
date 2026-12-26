@@ -63,7 +63,7 @@ function wsFactory() {
 function sessionBody(over) {
 	return { v: 1, sessionId: SID, heartbeatMs: 15000,
 		downstream: [{ topic: 'app.a', retain: true }], upstream: ['app.up'],
-		paths: { sse: '/rest/ops/juneau-bus/stream/' + SID, websocket: '/rest/ops/juneau-bus/ws/' + SID }, ...over || {} };
+		paths: { sse: '/rest/ops/juneau-bus/stream/' + SID, websocket: '/rest/ops/juneau-bus/ws/' + SID }, ...over };
 }
 
 function fresh(opts) {
@@ -86,7 +86,7 @@ function fresh(opts) {
 	const sourceOptions = { fetch: fetch, location: opts.location || HTTPS, document: document,
 		WebSocket: opts.noWebSocket ? null : ws.WebSocket };
 	function attach(over) {
-		return bus.attachSource(bus.sources.websocket({ id: 'w', session: '/rest/ops/juneau-bus/session', downstream: ['app.a'], upstream: ['app.up'], ...sourceOptions, ...over || {} }));
+		return bus.attachSource(bus.sources.websocket({ id: 'w', session: '/rest/ops/juneau-bus/session', downstream: ['app.a'], upstream: ['app.up'], ...sourceOptions, ...over }));
 	}
 	return { env: env, NS: NS, bus: bus, clock: clock, errors: errors, posts: posts, ws: ws, attach: attach, sourceOptions: sourceOptions };
 }
@@ -230,7 +230,7 @@ async function main() {
 		const h2 = fresh({ post: function () { return jsonResponse({ code: 'bus:transport-disabled' }, { status: 501 }); } });
 		h2.attach();
 		await settle();
-		const h3 = fresh({ session: { paths: { websocket: '//evil.example.test/ws' } } });
+		const h3 = fresh({ session: { paths: { websocket: '//other.example.test/ws' } } });
 		h3.attach();
 		await settle();
 		out.unavailable = {

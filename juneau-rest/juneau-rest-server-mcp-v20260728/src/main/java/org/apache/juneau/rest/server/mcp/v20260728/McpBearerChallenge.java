@@ -39,8 +39,6 @@ import static org.apache.juneau.commons.utils.Shorts.*;
  * {@link #resourceMetadata(URI) resource_metadata}.  The generic {@link #param(String, String)} seam lets a
  * later layer (SEP-2350 scoped step-up) add further auth-params without touching this class &mdash; this class
  * deliberately does not implement scope-accumulation/step-up.
- *
- * @since 10.0.0
  */
 public final class McpBearerChallenge {
 

@@ -22,13 +22,12 @@ import static org.mockito.Mockito.*;
 import java.util.*;
 
 import org.apache.juneau.*;
+import org.apache.juneau.http.response.*;
 import org.apache.juneau.rest.server.*;
 import org.junit.jupiter.api.*;
 
 /**
  * Unit tests for {@link ThymeleafViewRenderer}.
- *
- * @since 10.0.0
  */
 class ThymeleafViewRenderer_Test extends TestBase {
 
@@ -74,6 +73,21 @@ class ThymeleafViewRenderer_Test extends TestBase {
 		assertEquals("Bob", ctx.getVariable("name"));
 		assertEquals(42, ctx.getVariable("age"));
 		assertEquals(Boolean.TRUE, ctx.getVariable("active"));
+	}
+
+	@Test void b01b_allowedExtensionCheck() {
+		ThymeleafViewRenderer.requireAllowedExtension("hello");
+		ThymeleafViewRenderer.requireAllowedExtension("hello.html");
+		ThymeleafViewRenderer.requireAllowedExtension("admin/dashboard.HTML");
+		ThymeleafViewRenderer.requireAllowedExtension("v1.2/hello");
+		assertThrows(InternalServerError.class, () -> ThymeleafViewRenderer.requireAllowedExtension("app.properties"));
+		assertThrows(InternalServerError.class, () -> ThymeleafViewRenderer.requireAllowedExtension("conf/app.yml"));
+	}
+
+	@Test void b01c_stripHtmlSuffix() {
+		assertEquals("hello", ThymeleafViewRenderer.stripHtmlSuffix("hello.html"));
+		assertEquals("admin/dashboard", ThymeleafViewRenderer.stripHtmlSuffix("admin/dashboard.HTML"));
+		assertEquals("hello", ThymeleafViewRenderer.stripHtmlSuffix("hello"));
 	}
 
 	@Test void b02_newContextUsesRequestLocale() {

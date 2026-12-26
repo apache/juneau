@@ -26,10 +26,10 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: "Link bean; template arguments serialized as path parts before formatting"
+    note: "LinkString: reviewed against rubric v3, bounded and no supplied-value handling of concern in module juneau-bean-common"
     depends-on:
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlDocSerializerSession.java: df3382ca8bb8ae2980790c11504d61383686a01b
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/html/HtmlParserSession.java: 8d570291a033f79b96298fd2ddb9b583a4e8330f

@@ -1838,7 +1838,7 @@ class Swagger_Test extends TestBase {
 	// Example bean with getter-only property.
 	//------------------------------------------------------------------------------------------------------------------
 
-	@Rest
+	@Rest(management="DELEGATE")
 	public static class T1 extends BasicRestServlet {
 		private static final long serialVersionUID = 1L;
 

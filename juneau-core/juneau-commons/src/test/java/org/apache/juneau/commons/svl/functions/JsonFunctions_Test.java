@@ -25,7 +25,7 @@ import org.junit.jupiter.api.*;
 /** Tests for {@link JsonFunctions}. */
 class JsonFunctions_Test extends TestBase {
 
-	private final VarResolver vr = VarResolver.create().functions(JsonFunctions.ALL).build();
+	private final VarResolver vr = VarResolver.create().allowFunctions("*").functions(JsonFunctions.ALL).build();
 
 	// JSON document with double-quotes used internally; the helper wraps it as a SpEL single-quoted string
 	// literal (a single quote inside is doubled), so the expression parser sees it as one argument.

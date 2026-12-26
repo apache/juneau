@@ -33,8 +33,6 @@ import org.openjdk.jmh.annotations.*;
  * <pre class='bconsole'>
  * 	$ python3 scripts/microbench.py runtime --include 'VarResolverBenchmark.*'
  * </pre>
- *
- * @since 10.0.0
  */
 @State(Scope.Benchmark)
 @BenchmarkMode(Mode.Throughput)
@@ -75,7 +73,7 @@ public class VarResolverBenchmark {
 	/** Builds the resolver and compiles the templates. */
 	@Setup
 	public void setup() {
-		resolver = VarResolver.create().defaultFunctions().vars(CountVar.class).functions(Rows.class).build();
+		resolver = VarResolver.create().defaultFunctions().vars(CountVar.class).functions(Rows.class).allowFunctions("rows").build();
 		plain = resolver.compile("Hello world, no markers here");
 		varRef = resolver.compile("Value: ${C:abc}");
 		mixed = resolver.compile("a ${C:x} b ${C:y} c");

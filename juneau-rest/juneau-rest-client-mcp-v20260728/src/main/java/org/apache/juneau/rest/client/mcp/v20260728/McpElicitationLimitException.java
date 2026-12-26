@@ -28,8 +28,6 @@ package org.apache.juneau.rest.client.mcp.v20260728;
  * unchecked exception so it does not widen the {@code throws} clause of the helper methods beyond
  * {@link java.io.IOException}; reaching it almost always indicates a server or handler that never converges rather
  * than a condition ordinary caller code can recover from.
- *
- * @since 10.0.0
  */
 public class McpElicitationLimitException extends RuntimeException {
 

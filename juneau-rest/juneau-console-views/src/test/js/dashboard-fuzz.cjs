@@ -142,7 +142,7 @@ const out = {};
 		const clean = (v, depth) => {
 			if (v === null || typeof v !== 'object') return true;
 			if (!Array.isArray(v) && Object.getPrototypeOf(v) !== null) return false;
-			for (const k of Object.keys(v)) if (BANNED.indexOf(k) >= 0 || !clean(v[k], depth + 1)) return false;
+			for (const k of Object.keys(v)) { if (BANNED.includes(k) || !clean(v[k], depth + 1)) { return false; } }
 			return true;
 		};
 
@@ -171,7 +171,7 @@ const out = {};
 				if (warns.some(w => w.indexOf('E-JS-104: ') !== 0)) fail('a warning without E-JS-104: ' + warns);
 				if (warns.filter(w => w.indexOf(': the link ') > 0).length > 1) fail('more than one link warning: ' + warns);
 				for (const name of names)
-					if (warns.filter(w => w.indexOf("decoder '" + name + "'") >= 0).length > 1) fail('more than one warning for ' + name);
+					if (warns.filter(w => w.includes("decoder '" + name + "'")).length > 1) { fail('more than one warning for ' + name); }
 				if (warns.length > 1 + names.filter(x => WARNS.has(x)).length) fail('too many warnings: ' + warns);
 
 				const src = res.source;
@@ -179,7 +179,7 @@ const out = {};
 				if (src === null) sourceKey = 'null';
 				else if (src.startsWith('decoder:')) sourceKey = 'decoder';
 				sources[sourceKey] = true;
-				if (!(src === null || src === 'link' || src === 'saved' || (typeof src === 'string' && names.indexOf(src.slice(8)) >= 0 && src.startsWith('decoder:'))))
+				if (!(src === null || src === 'link' || src === 'saved' || (typeof src === 'string' && names.includes(src.slice(8)) && src.startsWith('decoder:'))))
 					fail('source ' + src);
 				if (bad && src === 'link') fail('a bad link won');
 				const decoderWon = typeof src === 'string' && src.startsWith('decoder:');
@@ -190,7 +190,7 @@ const out = {};
 				}
 				const topics = res.topics || {};
 				for (const t of Object.keys(topics)) {
-					if (P.topics.indexOf(t) < 0) fail('unlisted topic ' + t);
+					if (!P.topics.includes(t)) { fail('unlisted topic ' + t); }
 					if (I.checkPayload(t, topics[t]) === null) fail('restored ' + t + ' fails checkPayload');
 					if (!clean(topics[t], 0)) fail('restored ' + t + ' has a prototype or a banned key');
 				}
@@ -213,8 +213,8 @@ const out = {};
 		const good = { schemaVersion: 1, viewId: 'd', search: 'x' };
 		const resolve = (extra, decoders) => {
 			const warns = [];
-			const persist = { ...P, ...extra.persist || {} };
-			const res = I.resolveInitial({ persist, hash: '', saved: null, decoders: decoders || new Map(), location: {}, warn: m => warns.push(m), ...extra.env || {} });
+			const persist = { ...P, ...extra.persist };
+			const res = I.resolveInitial({ persist, hash: '', saved: null, decoders: decoders || new Map(), location: {}, warn: m => warns.push(m), ...extra.env });
 			return { res, warns };
 		};
 		const e = out.edges = {};

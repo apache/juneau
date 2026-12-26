@@ -25,8 +25,6 @@ import java.util.regex.*;
  * <p>
  * Builders that implement {@link Handled} own one of these.  Every mutator validates at once and throws
  * {@link IllegalArgumentException} naming the element.  These checks duplicate the client rules, which are the authority.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192" // Contract event and kind names repeat as inline literals by design.

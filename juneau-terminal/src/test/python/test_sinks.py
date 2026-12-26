@@ -71,7 +71,7 @@ class SinksTest(unittest.TestCase):
         mine = str(self.tmp / "mine.board.log")
         sinks = jr.Sinks(console="board", board_log=mine)
         self.assertEqual(sinks.board_path, Path(mine))
-        self.assertEqual(os.environ.get("JUNEAU_TERMINAL_BOARD_LOG"), None)
+        self.assertIsNone(os.environ.get("JUNEAU_TERMINAL_BOARD_LOG"))
 
     def test_prune_counts_full_and_board_logs_separately(self):
         os.environ["JUNEAU_TERMINAL_LOG_DIR"] = str(self.tmp)

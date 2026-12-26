@@ -54,7 +54,7 @@ def sound(ok, *, silence_env=()):
         pass
 
 
-def _play(ok):
+def _play(ok):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
     quiet = {"stdout": subprocess.DEVNULL, "stderr": subprocess.DEVNULL, "check": False}
     system = platform.system()
     if system == "Darwin":

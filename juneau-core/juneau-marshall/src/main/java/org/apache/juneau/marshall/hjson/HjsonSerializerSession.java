@@ -230,7 +230,6 @@ public class HjsonSerializerSession extends WriterSerializerSession implements R
 			eType = object();
 
 		var aType = push2(attrName, o, eType);
-		var isRecursion = aType == null;
 
 		if (aType == null) {
 			o = null;
@@ -293,8 +292,7 @@ public class HjsonSerializerSession extends WriterSerializerSession implements R
 			writeString(out, toString(o));
 		}
 
-		if (!isRecursion)
-			pop();
+		pop();   // A push is always paired with a pop, even when it returns null.
 		return out;
 	}
 

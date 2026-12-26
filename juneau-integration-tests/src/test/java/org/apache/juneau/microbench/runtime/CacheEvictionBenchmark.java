@@ -37,8 +37,6 @@ import org.openjdk.jmh.annotations.*;
  * 	$ mvn -pl juneau-integration-tests -Pmicrobench-runtime process-test-classes \
  * 		-Dmicrobench.args="CacheEvictionBenchmark.* -t 4 -prof gc"
  * </pre>
- *
- * @since 10.0.1
  */
 @State(Scope.Benchmark)
 @BenchmarkMode(Mode.Throughput)

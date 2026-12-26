@@ -36,8 +36,6 @@ import org.junit.jupiter.api.*;
  * {@link MockServletResponse} now defaults to the same spec-correct {@code 200}, so the mis-mapping is reproducible
  * in-process.  The fix keys off an explicit {@code statusExplicitlySet} flag instead, so a genuine
  * 404 stays a 404 regardless of the container's numeric default.
- *
- * @since 10.0.0
  */
 class RestSession_NotFoundStatusSentinel_Test {
 

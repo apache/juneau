@@ -31,8 +31,6 @@ import org.junit.jupiter.api.*;
 /**
  * A pre-built SLOT_META body fails at render time with E-28; the static {@code view-contract-version} validator rule
  * still flags a stale pinned version.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // Closeable resources in tests are intentionally unassigned; closing is handled by test infrastructure.

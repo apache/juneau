@@ -46,7 +46,5 @@
  *
  * <p>
  * Third-party renderers gain the same ordering guarantee by implementing {@link org.apache.juneau.rest.server.view.ViewRenderer ViewRenderer}.
- *
- * @since 10.0.0
  */
 package org.apache.juneau.rest.server.view;

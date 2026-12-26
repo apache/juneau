@@ -111,8 +111,6 @@ public class Warning extends HttpStringHeader {
 	 * 	<li class='jc'>{@link Warning}
 	 * 	<li class='extlink'><a class='doclink' href='https://www.rfc-editor.org/rfc/rfc7234'>RFC 7234 - HTTP/1.1 Caching</a>
 	 * </ul>
-	 *
-	 * @since 10.0.0
 	 */
 	public static class Builder {
 

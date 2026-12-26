@@ -57,8 +57,6 @@ import org.springframework.test.annotation.*;
  * 	<li>Explicit {@code @Bean EchoMixin.create().enabled()} enablement driving reachability for the mixin-served
  * 		echo op under a real Spring container, independent of the {@link Host} servlet's JUL logger level.
  * </ul>
- *
- * @since 10.0.0
  */
 @org.apache.juneau.testing.SpringbootTest
 @SpringBootTest(classes = EchoMixin_Springboot_Test.TestApp.class,

@@ -47,8 +47,6 @@ import ch.qos.logback.classic.*;
  * {@code "ERROR"}, {@code "OFF"}). Reads report each logger's <b>configured</b> level (the level set on the logger
  * itself, or the empty string when it inherits from an ancestor). Sets are process-lifetime-only
  * ({@code Logger.setLevel(...)}); the root logger is addressed as {@code "ROOT"}.
- *
- * @since 10.0.0
  */
 public class LogbackLogBackend implements LogBackend {
 
@@ -112,7 +110,7 @@ public class LogbackLogBackend implements LogBackend {
 		// match the JUL backend's IllegalArgumentException contract.
 		var l = Level.toLevel(level, null);
 		if (l == null)
-			throw iaex("Not a valid Logback level: '%s'.", level);
+			throw iaex("Not a valid Logback level.");
 		return l;
 	}
 

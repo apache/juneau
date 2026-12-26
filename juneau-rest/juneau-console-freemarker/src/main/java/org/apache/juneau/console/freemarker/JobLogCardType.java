@@ -55,8 +55,6 @@ import org.apache.juneau.console.views.*;
  * 	<jv>page</jv>.card(CardSpec.<jsm>of</jsm>(<js>"job-log"</js>, <js>"rebuild"</js>).title(<js>"Rebuild index"</js>)
  * 		.body(<js>"submit"</js>, Map.<jsm>of</jsm>(<js>"endpoint"</js>, <js>"/ops/jobs/rebuild"</js>)).body(<js>"urlParam"</js>, <js>"job"</js>));
  * </p>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192" // Repeated literals are contract wire keys; named constants would obscure the contract shape.

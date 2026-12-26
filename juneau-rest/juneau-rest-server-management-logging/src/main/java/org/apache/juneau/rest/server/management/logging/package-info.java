@@ -25,7 +25,5 @@
  * ({@link org.apache.juneau.rest.server.management.logging.Log4j2LogBackend Log4j2LogBackend}) adapters, with the backends
  * declared {@code provided} so they never leak transitively. A consumer drives one by declaring it explicitly via
  * {@code LoggersSettings.create().backend(new LogbackLogBackend())} &mdash; the endpoint never auto-detects.
- *
- * @since 10.0.0
  */
 package org.apache.juneau.rest.server.management.logging;

@@ -38,8 +38,6 @@ import org.apache.juneau.commons.inject.*;
  * 	<li>{@code ReactiveResponse.maxBufferedElements} &mdash; the maximum number of elements collected for a
  * 		buffered (non-streaming) response. Default {@code 10000}. A value less than {@code 1} selects the default.
  * </ul>
- *
- * @since 10.0.0
  */
 @ConfigProperties(prefix = "ReactiveResponse")
 @SuppressWarnings({

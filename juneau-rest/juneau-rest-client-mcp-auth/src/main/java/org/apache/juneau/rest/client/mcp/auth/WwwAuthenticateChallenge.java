@@ -35,8 +35,6 @@ import java.util.stream.*;
  * <p>
  * {@link Serializable} (it is just a scheme string plus an immutable string map) so it can ride along a serialized
  * {@link McpInsufficientScopeException} without being dropped.
- *
- * @since 10.0.0
  */
 public class WwwAuthenticateChallenge implements Serializable {
 

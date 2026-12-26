@@ -392,7 +392,7 @@ const PROBE = async function () {
 				requestBody_ids: calls[0]?.body?.ids,
 				requestBody_idempotencyKey: calls[0]?.body?.idempotencyKey ?? null,
 				requestBodyKeys: calls[0] ? Object.keys(calls[0].body).sort((a, b) => a.localeCompare(b)) : null,
-				requestHadCsrfHeader: Object.values(calls[0]?.headers || {}).includes('tok-xyz'),
+				requestHadRequestTokenHeader: Object.values(calls[0]?.headers || {}).includes('tok-xyz'),
 				resultSucceeded: ['1', '2'], resultNotFound: ['9'], resultFailedIds: ['3'],
 				toastText: toastOf()?.querySelector('span')?.textContent ?? null,
 				announceText: announcerText(),

@@ -39,8 +39,6 @@ import org.junit.jupiter.api.*;
  * browsable page with the route {@linkplain org.apache.juneau.rest.server.server.beans.RouteDescription#getPath() path} rendered as
  * a clickable link, while {@code application/json} / {@code text/xml} clients receive the same entries in their
  * requested format.
- *
- * @since 10.0.0
  */
 class RouteIndexMixin_ContentNegotiation_Test extends TestBase {
 

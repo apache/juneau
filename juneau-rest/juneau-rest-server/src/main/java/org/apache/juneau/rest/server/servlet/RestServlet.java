@@ -108,7 +108,6 @@ public abstract class RestServlet extends HttpServlet {
 	 * Returns the programmatic configuration builder stashed on this resource, or <jk>null</jk> if none.
 	 *
 	 * @return The stashed builder, or <jk>null</jk> if none was injected.
-	 * @since 10.0.0
 	 */
 	@SuppressWarnings({
 		"java:S1452" // RestBuilder<?> wildcard return intentional; concrete builder type varies by REST resource class
@@ -126,7 +125,6 @@ public abstract class RestServlet extends HttpServlet {
 	 * @param <R> The resource type.
 	 * @param type The resource type to build.  Must not be <jk>null</jk>.
 	 * @return A new builder.
-	 * @since 10.0.0
 	 */
 	public static <R extends RestServlet> DefaultBuilder<R> builder(Class<R> type) {
 		return new DefaultBuilder<>(type);
@@ -142,7 +140,6 @@ public abstract class RestServlet extends HttpServlet {
 	 *
 	 * @param beanStore The bean store for dependency resolution.
 	 * @return The authenticator, or <jk>null</jk> (the default).
-	 * @since 10.0.0
 	 */
 	public RestAuthenticator createAuthenticator(BeanStore beanStore) {
 		return null;
@@ -247,7 +244,6 @@ public abstract class RestServlet extends HttpServlet {
 	 *
 	 * @return The runtime-overridden mount paths in any accepted shape, or {@code null} to inherit the
 	 * 	annotation default.
-	 * @since 10.0.0
 	 */
 	public Object getPaths() { return null; }
 
@@ -333,8 +329,21 @@ public abstract class RestServlet extends HttpServlet {
 			getContext().execute(this, r1, r2);
 
 		} catch (Exception e) {
-			r2.sendError(SC_INTERNAL_SERVER_ERROR, localizedMessage(e));
+			doLog(SEVERE, e, () -> "Unhandled error in service().");
+			r2.sendError(SC_INTERNAL_SERVER_ERROR, errorMessage(e));
 		}
+	}
+
+	/**
+	 * Resolves the message sent to the caller when {@link #service(HttpServletRequest, HttpServletResponse)} fails.
+	 *
+	 * <p>
+	 * The detail is logged.  The caller gets a fixed message, unless response stack-trace rendering is on for this
+	 * servlet, in which case the localized exception message is included.
+	 */
+	private String errorMessage(Exception e) {
+		var c = context.get();
+		return nn(c) && c.isRenderResponseStackTraces() ? localizedMessage(e) : "Internal Server Error";
 	}
 
 	/**
@@ -385,7 +394,6 @@ public abstract class RestServlet extends HttpServlet {
 	 *
 	 * @param <R> The resource type produced by {@link #build()}.
 	 * @param <SELF> The concrete builder type (self type).
-	 * @since 10.0.0
 	 */
 	@SuppressWarnings({
 		"java:S119" // 'SELF' (CRTP self-type) is intentional and clearer than a single-letter name.
@@ -414,7 +422,6 @@ public abstract class RestServlet extends HttpServlet {
 	 * case, so callers are not forced to spell the {@code SELF} type parameter.
 	 *
 	 * @param <R> The resource type produced by {@link #build()}.
-	 * @since 10.0.0
 	 */
 	public static final class DefaultBuilder<R extends RestServlet> extends Builder<R,DefaultBuilder<R>> {
 		DefaultBuilder(Class<R> type) {

@@ -32,19 +32,19 @@ const path = require('node:path');
 const { chromium } = require('playwright');
 
 const PROBE = async function () {
-	const XSS = '<img src=x onerror="window.__juneauProgressXss=1">';
+	const SCRIPT = '<img src=x onerror="window.__juneauProgressScript=1">';
 	const NS = window.JuneauViews;
 	const r = typeof NS?.resolveRenderer === 'function' ? NS.resolveRenderer('progress') : null;
 	const out = { hasInit: !!(r && typeof r.display === 'function') };
 	if (!out.hasInit) return out;
 
-	window.__juneauProgressXss = 0;
+	window.__juneauProgressScript = 0;
 	const host = document.createElement('div');
 	document.body.appendChild(host);
-	host.innerHTML = r.display(XSS, {}, { max: '100' });
-	out.xssFired = window.__juneauProgressXss === 1;
+	host.innerHTML = r.display(SCRIPT, {}, { max: '100' });
+	out.scriptFired = window.__juneauProgressScript === 1;
 	out.imgCount = host.querySelectorAll('img').length;
-	out.hostileEmpty = !host.querySelector('.jc-progress-bar');
+	out.specialEmpty = !host.querySelector('.jc-progress-bar');
 
 	host.innerHTML = r.display(50, {}, { max: '100' });
 	out.ok = !!host.querySelector('.is-success');
@@ -54,7 +54,7 @@ const PROBE = async function () {
 	out.exceeds = !!host.querySelector('.is-error');
 	const bar = host.querySelector('.jc-progress-bar');
 	out.overWidth = bar ? bar.getAttribute('style') : '';
-	out.overLabel = host.textContent.indexOf('130%') >= 0;
+	out.overLabel = host.textContent.includes('130%');
 	return out;
 };
 

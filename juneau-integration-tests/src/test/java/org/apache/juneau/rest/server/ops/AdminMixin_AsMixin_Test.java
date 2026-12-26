@@ -47,8 +47,6 @@ import org.junit.jupiter.api.*;
  * 		registered, and a populated map when one is.
  * 	<li>Builder-time validation rejects null/blank cache-flush names and null hooks.
  * </ul>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S5778"  // assertThrows lambdas with chained calls; intermediate invocations do not throw in practice
@@ -92,14 +90,10 @@ class AdminMixin_AsMixin_Test extends TestBase {
 	// -----------------------------------------------------------------------------------------
 
 	/** Allow-all guard chain — replaces the mixin's annotation-derived deny-all. */
-	@Rest(mixins=AdminMixin.class)
+	@Rest(management="DELEGATE", mixins=AdminMixin.class)
 	public static class B extends RestServlet {
 		private static final long serialVersionUID = 1L;
 		@RestGet(path="/items") public String items() { return "items"; }
-
-		@Bean public RestGuardList guards(BeanStore bs) {
-			return RestGuardList.create(bs).build();
-		}
 
 		@Bean public AdminMixin admin() {
 			return AdminMixin.create()
@@ -192,13 +186,9 @@ class AdminMixin_AsMixin_Test extends TestBase {
 	// Allow-all guard list + a registered RateLimitGuard bean.
 	// -----------------------------------------------------------------------------------------
 
-	@Rest(mixins=AdminMixin.class)
+	@Rest(management="DELEGATE", mixins=AdminMixin.class)
 	public static class C extends RestServlet {
 		private static final long serialVersionUID = 1L;
-
-		@Bean public RestGuardList guards(BeanStore bs) {
-			return RestGuardList.create(bs).build();
-		}
 
 		@Bean public RateLimitGuard rateLimit() {
 			return RateLimitGuard.create().build();
@@ -291,11 +281,9 @@ class AdminMixin_AsMixin_Test extends TestBase {
 	// isExcludedThread when the configured filter list catches a real thread).
 	// -----------------------------------------------------------------------------------------
 
-	@Rest(mixins=AdminMixin.class)
+	@Rest(management="DELEGATE", mixins=AdminMixin.class)
 	public static class F extends RestServlet {
 		private static final long serialVersionUID = 1L;
-
-		@Bean public RestGuardList guards(BeanStore bs) { return RestGuardList.create(bs).build(); }
 
 		// Prefix that will match the JUnit launcher / test thread on every supported JVM.
 		@Bean public AdminMixin admin() {

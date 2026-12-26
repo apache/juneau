@@ -52,8 +52,6 @@ import com.sun.net.httpserver.*;
  * <p>
  * Disabled unless the {@value #GATE} system property is set, which only the module's opt-in {@code js-tests} Maven
  * profile does: {@code mvn -Pjs-tests -f juneau-rest/juneau-console-views/pom.xml test}.
- *
- * @since 10.0.0
  */
 @EnabledIfSystemProperty(named=TerminalView_BrowserTest.GATE, matches="true",
 	disabledReason="JS-execution harness is opt-in; run with `mvn -Pjs-tests -f juneau-rest/juneau-console-views/pom.xml test`")

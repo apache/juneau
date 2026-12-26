@@ -17,6 +17,7 @@
 package org.apache.juneau.commons.svl;
 
 import java.io.*;
+import java.util.*;
 import java.util.function.*;
 
 /**
@@ -38,7 +39,8 @@ import java.util.function.*;
  * 	<li>Dispatch to {@link Var#doResolve(VarResolverSession, String)} (or, for streamed
  * 		{@link Var}s, {@link Var#resolveTo(VarResolverSession, Writer, String)}).
  * 	<li>If the resolver allows recursion ({@link Var#allowRecurse()}) and the result contains
- * 		further variable markers, post-resolve via {@link VarResolverSession#resolve(String)}.
+ * 		further variable markers, post-resolve via {@link VarResolverSession#resolve(String)}, unless the body
+ * 		contained literal text with a {@code '$'} (see {@link TrackedText}).
  * </ol>
  *
  * <p>
@@ -104,7 +106,22 @@ final class VarRefSegment extends TemplateSegment {
 			return;
 		}
 		try {
-			out.append(resolveReplacement(session, v));
+			out.append(resolveReplacement(session, v).text());
+		} catch (Exception e) {
+			throw wrapDispatchFailure(e, prefix, sourceFragment());
+		}
+	}
+
+	@Override
+	void resolveTracked(VarResolverSession session, TrackedText out) {
+		var v = effectiveVar(session);
+		if (v == null || session.isScriptStyleRefused(prefix)) {
+			out.append(fallthrough, false);
+			return;
+		}
+		try {
+			var r = resolveReplacement(session, v);
+			out.append(r.text(), r.literal());
 		} catch (Exception e) {
 			throw wrapDispatchFailure(e, prefix, sourceFragment());
 		}
@@ -118,13 +135,16 @@ final class VarRefSegment extends TemplateSegment {
 			return;
 		}
 		try {
-			out.append(encoder.apply(resolveReplacement(session, v)));
+			out.append(encoder.apply(resolveReplacement(session, v).text()));
 		} catch (Exception e) {
 			throw wrapDispatchFailure(e, prefix, sourceFragment());
 		}
 	}
 
 	@Override
+	@SuppressWarnings({
+		"resource" // The counting wrapper only counts; the caller owns and closes the underlying writer.
+	})
 	void resolveTo(VarResolverSession session, Writer w) throws IOException {
 		var v = effectiveVar(session);
 		if (v == null || session.isScriptStyleRefused(prefix)) {
@@ -139,7 +159,7 @@ final class VarRefSegment extends TemplateSegment {
 				session.charge(cw.count);
 				return;
 			}
-			w.write(resolveReplacement(session, v));
+			w.write(resolveReplacement(session, v).text());
 		} catch (IOException e) {
 			throw e;
 		} catch (Exception e) {
@@ -148,25 +168,52 @@ final class VarRefSegment extends TemplateSegment {
 	}
 
 	/**
+	 * A resolved replacement.
+	 *
+	 * @param text The replacement text.
+	 * @param literal Whether the text is literal text (see {@link TrackedText}).
+	 */
+	private record Replacement(String text, boolean literal) {}
+
+	/**
 	 * Resolves this var's replacement text, then XML-escapes it when HTML-doc chrome encoding is on
 	 * and the var is not an HTML-passthrough ({@code $W}, {@code $C}, {@code $RS}).
+	 *
+	 * <p>
+	 * The replacement is literal text if the var does not allow recursion or its argument contained literal text.
+	 * It is not re-resolved when the argument contained literal text with a {@code '$'}.
 	 */
-	private String resolveReplacement(VarResolverSession session, Var v) throws Exception {
-		var varVal = (hasInternalVar && v.allowNested()) ? body.resolve(session) : body.getSource();
+	private Replacement resolveReplacement(VarResolverSession session, Var v) throws Exception {
+		String varVal;
+		BitSet literal = null;
+		var literalDollar = false;
+		if (hasInternalVar && v.allowNested()) {
+			var t = new TrackedText();
+			body.resolveTracked(session, t);
+			varVal = t.toString();
+			literal = t.literal();
+			literalDollar = t.hasLiteralDollar();
+		} else {
+			varVal = body.getSource();
+		}
+		var isLiteral = ! v.allowRecurse() || literal != null;
 		String replacement;
 		if (v.streamed) {
 			var sw = new StringWriter();
 			v.resolveTo(session, sw, varVal);
 			replacement = sw.toString();
 		} else {
-			replacement = v.doResolve(session, varVal);
+			replacement = literal == null ? v.doResolve(session, varVal) : v.doResolve(session, varVal, literal);
 			if (replacement == null)
 				replacement = "";
-			if (replacement.indexOf('$') != -1 && v.allowRecurse())
-				replacement = session.resolveRecursive(replacement);
+			if (replacement.indexOf('$') != -1 && v.allowRecurse() && ! literalDollar) {
+				var t = session.resolveRecursive(replacement);
+				replacement = t.toString();
+				isLiteral |= t.hasLiteral();
+			}
 		}
 		session.charge(replacement.length());
-		return session.applyHtmlDocChromeEncoding(prefix, replacement);
+		return new Replacement(session.applyHtmlDocChromeEncoding(prefix, replacement), isLiteral);
 	}
 
 	/**
@@ -192,6 +239,9 @@ final class VarRefSegment extends TemplateSegment {
 
 	/** Counts the characters written through it so streamed output is charged against the work budget. */
 	private static final class CountingWriter extends Writer {
+		@SuppressWarnings({
+			"resource" // The underlying writer is owned and closed by the caller.
+		})
 		private final Writer w;
 		int count;
 

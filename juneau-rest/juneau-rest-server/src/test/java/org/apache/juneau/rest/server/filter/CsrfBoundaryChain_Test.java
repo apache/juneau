@@ -43,8 +43,6 @@ import jakarta.servlet.http.*;
  * <p>
  * Requests are built with {@link CsrfBoundary_Test}'s fixture, which stubs {@code getHeaders(name)} alongside
  * {@code getHeader(name)}; without that every request would look like it had no {@code Host} at all.
- *
- * @since 10.0.0
  */
 class CsrfBoundaryChain_Test extends TestBase {
 

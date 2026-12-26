@@ -51,7 +51,6 @@ import org.apache.juneau.rest.server.swagger.*;
  *
  * @param <R> The resource type produced by {@link #build()}.
  * @param <SELF> The concrete builder type (self type).
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S119", // 'SELF' (CRTP self-type) is intentional and clearer than a single-letter name.
@@ -233,6 +232,15 @@ public abstract class AbstractRestBuilder<R,SELF extends AbstractRestBuilder<R,S
 
 	@Override /* Overridden from RestBuilder */
 	public SELF allowedOrigins(String value) { anno.allowedOrigins(value); return self(); }
+
+	@Override /* Overridden from RestBuilder */
+	public SELF trustForwardedHeaders(String value) { anno.trustForwardedHeaders(value); return self(); }
+
+	@Override /* Overridden from RestBuilder */
+	public SELF management(String value) { anno.management(value); return self(); }
+
+	@Override /* Overridden from RestBuilder */
+	public SELF managementRoles(String... value) { anno.managementRoles(value); return self(); }
 
 	@Override /* RestBuilder<?> */
 	public SELF allowedMethodParams(String value) { anno.allowedMethodParams(value); return self(); }

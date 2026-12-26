@@ -49,8 +49,6 @@ import com.nimbusds.oauth2.sdk.http.*;
  * 		.build()
  * 		.acquire();
  * </p>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192" // Repeated "value" is the argument-name literal passed to null checks; constants would obscure each call site.

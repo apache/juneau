@@ -23,7 +23,7 @@ import java.util.*;
 import org.apache.juneau.commons.*;
 import org.junit.jupiter.api.*;
 
-/** Tests for {@link VarResolver.Builder#allowFunctions(String...)}. */
+/** Tests for {@link VarResolver.Builder#allowFunctions(String...)} and {@link VarResolver.Builder#allowOnlyFunctions(String...)}. */
 class VarResolver_AllowFunctions_Test extends TestBase {
 
 	/** Returns a list so select/project have something to iterate. */
@@ -45,38 +45,38 @@ class VarResolver_AllowFunctions_Test extends TestBase {
 		return assertThrows(ExprException.class, () -> vr.resolve(t)).getMessage();
 	}
 
-	@Test void a01_unspecifiedAllowsAll() {
+	@Test void a01_unspecifiedUsesDefaultList() {
 		var vr = base(true).build();
 		assertEquals("3", r(vr, "#{1+2}"));
 		assertEquals("A", r(vr, "#{upper('a')}"));
 	}
 
 	@Test void a02_onlyUpper() {
-		var vr = base(true).allowFunctions("upper").build();
+		var vr = base(true).allowOnlyFunctions("upper").build();
 		assertEquals("A", r(vr, "#{upper('a')}"));
 		assertTrue(msg(vr, "#{1+2}").contains("operator '$op.add' is not permitted"));
 	}
 
 	@Test void a03_upperAndOps() {
-		var vr = base(true).allowFunctions("$op.*", "upper").build();
+		var vr = base(true).allowOnlyFunctions("$op.*", "upper").build();
 		assertEquals("4", r(vr, "#{1+3}"));
 		assertEquals("A", r(vr, "#{upper('a')}"));
 		assertTrue(msg(vr, "#{lower('A')}").contains("function 'lower' is not permitted"));
 	}
 
 	@Test void a04_emptyDeniesAll() {
-		var vr = base(true).allowFunctions().build();
+		var vr = base(true).allowOnlyFunctions().build();
 		assertTrue(msg(vr, "#{upper('a')}").contains("not permitted"));
 		assertTrue(msg(vr, "#{1+2}").contains("not permitted"));
 		assertTrue(msg(vr, "#{true ? 1 : 2}").contains("not permitted"));
 	}
 
 	@Test void b01_selectAndProject() {
-		var ok = base(true).allowFunctions("$op.*", "nums").build();
+		var ok = base(true).allowOnlyFunctions("$op.*", "nums").build();
 		assertEquals("[2,3]", r(ok, "#{nums().?[this > 1]}"));
-		var noSel = base(true).allowFunctions("nums", "$op.gt", "$op.project").build();
+		var noSel = base(true).allowOnlyFunctions("nums", "$op.gt", "$op.project").build();
 		assertTrue(msg(noSel, "#{nums().?[this > 1]}").contains("operator '$op.select' is not permitted"));
-		var noProj = base(true).allowFunctions("nums", "$op.gt", "$op.add", "$op.select").build();
+		var noProj = base(true).allowOnlyFunctions("nums", "$op.gt", "$op.add", "$op.select").build();
 		assertTrue(msg(noProj, "#{nums().![this + 1]}").contains("operator '$op.project' is not permitted"));
 	}
 
@@ -87,15 +87,15 @@ class VarResolver_AllowFunctions_Test extends TestBase {
 			"and", "#{true and false}",
 			"or", "#{true or false}",
 			"not", "#{not true}").entrySet()) {
-			var ok = base(true).allowFunctions("$op.*").build();
+			var ok = base(true).allowOnlyFunctions("$op.*").build();
 			assertDoesNotThrow(() -> r(ok, e.getValue()), e.getKey());
-			var vr = base(true).allowFunctions("upper", "$op.add", "$op.neg", "$op.gt", "$op.eq").build();
+			var vr = base(true).allowOnlyFunctions("upper", "$op.add", "$op.neg", "$op.gt", "$op.eq").build();
 			assertTrue(msg(vr, e.getValue()).contains("operator '$op." + e.getKey() + "' is not permitted"), e.getKey());
 		}
 	}
 
 	@Test void d01_copyPreserves() {
-		var vr = base(true).allowFunctions("upper").build();
+		var vr = base(true).allowOnlyFunctions("upper").build();
 		var c = vr.copy().build();
 		assertEquals("A", r(c, "#{upper('a')}"));
 		assertTrue(msg(c, "#{1+2}").contains("not permitted"));
@@ -103,7 +103,7 @@ class VarResolver_AllowFunctions_Test extends TestBase {
 	}
 
 	@Test void e01_deniedDistinctFromUnknown() {
-		var vr = base(true).allowFunctions("upper").build();
+		var vr = base(true).allowOnlyFunctions("upper").build();
 		assertTrue(msg(vr, "#{lower('A')}").contains("function 'lower' is not permitted"));
 		var unk = msg(vr, "#{nosuch('A')}");
 		assertTrue(unk.contains("unknown function 'nosuch'"), unk);
@@ -114,7 +114,7 @@ class VarResolver_AllowFunctions_Test extends TestBase {
 	}
 
 	@Test void f01_lenientLiteral() {
-		var vr = base(false).allowFunctions("upper").build();
+		var vr = base(false).allowOnlyFunctions("upper").build();
 		assertEquals("#{1+2}", r(vr, "#{1+2}"));
 		assertEquals("#{lower('A')}", r(vr, "#{lower('A')}"));
 		assertEquals("A", r(vr, "#{upper('a')}"));
@@ -122,14 +122,14 @@ class VarResolver_AllowFunctions_Test extends TestBase {
 	}
 
 	@Test void g01_globPatterns() {
-		var vr = base(true).allowFunctions("up*", "*wer", "u*r").build();
+		var vr = base(true).allowOnlyFunctions("up*", "*wer", "u*r").build();
 		assertEquals("A", r(vr, "#{upper('a')}"));
 		assertEquals("a", r(vr, "#{lower('A')}"));
 		assertTrue(msg(vr, "#{trim(' a ')}").contains("not permitted"));
 	}
 
 	@Test void g02_exactNotPrefix() {
-		var vr = base(true).allowFunctions("uppe").build();
+		var vr = base(true).allowOnlyFunctions("uppe").build();
 		assertTrue(msg(vr, "#{upper('a')}").contains("not permitted"));
 	}
 
@@ -139,14 +139,14 @@ class VarResolver_AllowFunctions_Test extends TestBase {
 	@Test void h01_eachBinaryOperatorDenied() {
 		for (var b : BINARY) {
 			var src = "#{4 " + b[0] + " 2}";
-			var all = base(true).allowFunctions("$op.*").build();
+			var all = base(true).allowOnlyFunctions("$op.*").build();
 			assertDoesNotThrow(() -> r(all, b[0].equals("matches") ? "#{'a' matches 'a'}" : src), b[0]);
-			var vr = base(true).allowFunctions("$op.*").build().copy().build();
+			var vr = base(true).allowOnlyFunctions("$op.*").build().copy().build();
 			assertNotNull(vr);
 			// allow every operator except this one
 			var pats = new ArrayList<String>();
 			for (var o : BINARY) if (! o[1].equals(b[1])) pats.add("$op." + o[1]);
-			var d = base(true).allowFunctions(pats.toArray(new String[0])).build();
+			var d = base(true).allowOnlyFunctions(pats.toArray(new String[0])).build();
 			var m = msg(d, b[0].equals("matches") ? "#{'a' matches 'a'}" : src);
 			assertTrue(m.contains("operator '$op." + b[1] + "' is not permitted"), b[0] + ": " + m);
 		}
@@ -156,22 +156,22 @@ class VarResolver_AllowFunctions_Test extends TestBase {
 		for (var u : new String[][]{{"-","neg","#{-4}"},{"+","pos","#{+4}"},{"!","not","#{!true}"}}) {
 			var pats = new ArrayList<>(List.of("$op.neg", "$op.pos", "$op.not"));
 			pats.remove("$op." + u[1]);
-			var d = base(true).allowFunctions(pats.toArray(new String[0])).build();
+			var d = base(true).allowOnlyFunctions(pats.toArray(new String[0])).build();
 			var m = msg(d, u[2]);
 			assertTrue(m.contains("operator '$op." + u[1] + "' is not permitted"), u[0] + ": " + m);
-			assertDoesNotThrow(() -> r(base(true).allowFunctions("$op.*").build(), u[2]));
+			assertDoesNotThrow(() -> r(base(true).allowOnlyFunctions("$op.*").build(), u[2]));
 		}
 	}
 
 	@Test void i01_compileTimeUntakenBranches() {
-		var vr = base(true).allowFunctions("$op.*").build();
+		var vr = base(true).allowOnlyFunctions("$op.*").build();
 		assertTrue(msg(vr, "#{true ? 1 : lower('A')}").contains("function 'lower' is not permitted"));
 		assertTrue(msg(vr, "#{false and lower('A')}").contains("function 'lower' is not permitted"));
 		assertTrue(msg(vr, "#{true or lower('A')}").contains("function 'lower' is not permitted"));
 	}
 
 	@Test void i02_deniedInsidePredicateArgAndVarBody() {
-		var vr = base(true).allowFunctions("$op.*", "nums", "upper").build();
+		var vr = base(true).allowOnlyFunctions("$op.*", "nums", "upper").build();
 		assertTrue(msg(vr, "#{nums().?[lower('A') == 'a']}").contains("function 'lower' is not permitted"));
 		assertTrue(msg(vr, "#{nums().![lower('A')]}").contains("function 'lower' is not permitted"));
 		assertTrue(msg(vr, "#{upper(lower('A'))}").contains("function 'lower' is not permitted"));
@@ -198,7 +198,7 @@ class VarResolver_AllowFunctions_Test extends TestBase {
 	@Test void i03_deniedInNestedVarBodyNeverRuns() {
 		System.setProperty("j0439.allow.hit", "LEAK");
 		for (var strict : new boolean[]{true, false}) {
-			var vr = VarResolver.create().defaultFunctions().vars(org.apache.juneau.commons.svl.vars.SystemPropertiesVar.class).functions(new Spy()).strict(strict).allowFunctions("$op.*", "upper").build();
+			var vr = VarResolver.create().defaultFunctions().vars(org.apache.juneau.commons.svl.vars.SystemPropertiesVar.class).functions(new Spy()).strict(strict).allowOnlyFunctions("$op.*", "upper").build();
 			Spy.N.set(0);
 			assertEquals("", r(vr, "#{${S:#{spy()}}}"), "strict=" + strict);
 			assertEquals("", r(vr, "#{upper(${S:#{spy('x')}})}"), "strict=" + strict);
@@ -218,17 +218,17 @@ class VarResolver_AllowFunctions_Test extends TestBase {
 	@Test void i04_varValueContainingExpressionIsNotReEvaluated() {
 		System.setProperty("j0439.allow.k", "#{lower('A')}");
 		for (var strict : new boolean[]{true, false}) {
-			var vr = VarResolver.create().defaultFunctions().vars(org.apache.juneau.commons.svl.vars.SystemPropertiesVar.class).strict(strict).allowFunctions("$op.*", "upper").build();
+			var vr = VarResolver.create().defaultFunctions().vars(org.apache.juneau.commons.svl.vars.SystemPropertiesVar.class).strict(strict).allowOnlyFunctions("$op.*", "upper").build();
 			assertEquals("#{lower('A')}", r(vr, "#{${S:j0439.allow.k}}"), "strict=" + strict);
 			assertEquals("#{LOWER('A')}", r(vr, "#{upper(${S:j0439.allow.k})}"), "strict=" + strict);
 		}
 	}
 
 	@Test void j01_globMetacharactersLiteral() {
-		var vr = base(true).allowFunctions("up.er", "$op.a+d").build();
+		var vr = base(true).allowOnlyFunctions("up.er", "$op.a+d").build();
 		assertTrue(msg(vr, "#{upper('a')}").contains("not permitted"));
 		assertTrue(msg(vr, "#{1+2}").contains("not permitted"));
-		var exact = base(true).allowFunctions("up.er").functions(new VarFunction() {
+		var exact = base(true).allowOnlyFunctions("up.er").functions(new VarFunction() {
 			@Override public String name() { return "up.er"; }
 			@Override public int minArity() { return 0; }
 			@Override public int maxArity() { return 0; }
@@ -240,16 +240,16 @@ class VarResolver_AllowFunctions_Test extends TestBase {
 	}
 
 	@Test void k01_loneStarEmptyAndAdditive() {
-		var all = base(true).allowFunctions("*").build();
+		var all = base(true).allowOnlyFunctions("*").build();
 		assertEquals("3", r(all, "#{1+2}"));
 		assertEquals("A", r(all, "#{upper('a')}"));
-		var none = base(true).allowFunctions("").build();
+		var none = base(true).allowOnlyFunctions("").build();
 		assertTrue(msg(none, "#{upper('a')}").contains("not permitted"));
 		assertTrue(msg(none, "#{1+2}").contains("not permitted"));
-		var add = base(true).allowFunctions("upper").allowFunctions("$op.*").build();
+		var add = base(true).allowOnlyFunctions("upper").allowFunctions("$op.*").build();
 		assertEquals("4", r(add, "#{1+3}"));
 		assertEquals("A", r(add, "#{upper('a')}"));
-		var widened = base(true).allowFunctions("upper").build().copy().allowFunctions("$op.*").build();
+		var widened = base(true).allowOnlyFunctions("upper").build().copy().allowFunctions("$op.*").build();
 		assertEquals("4", r(widened, "#{1+3}"));
 	}
 
@@ -260,7 +260,7 @@ class VarResolver_AllowFunctions_Test extends TestBase {
 	}
 
 	@Test void l01_lenientStructuralOperators() {
-		var vr = base(false).allowFunctions("upper").build();
+		var vr = base(false).allowOnlyFunctions("upper").build();
 		for (var src : new String[]{"#{true ? 1 : 2}", "#{null ?: 2}", "#{true and false}", "#{true or false}", "#{not true}"})
 			assertEquals(src, r(vr, src));
 	}

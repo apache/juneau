@@ -71,8 +71,6 @@ import org.apache.juneau.rest.server.guard.*;
  * 	<li class='jc'>{@link Auth}
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerAuthGuards">AuthN Guards — Bearer / API-Key / JWT</a>
  * </ul>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192" // Duplicate string literals are HTTP header names and API key parameter names; intentional

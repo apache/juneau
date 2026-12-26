@@ -36,8 +36,6 @@ import org.junit.jupiter.api.*;
  * 		the {@code HttpResource} to the response.
  * 	<li>The {@code MockRest} client receives the header verbatim.
  * </ol>
- *
- * @since 10.0.0
  */
 class StaticFilesMixin_CacheControl_Test extends TestBase {
 

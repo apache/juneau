@@ -94,7 +94,10 @@ class PrototextEdgeCases_Test {
 		var a = new JsonMap();
 		a.put("name", "self");
 		a.put("ref", a);
-		assertThrows(Exception.class, () -> toPrototext(a));
+		var s = PrototextSerializer.create().detectRecursions().build();
+		assertThrows(Exception.class, () -> s.toString(a));
+		// Without recursion detection the depth limit truncates the output instead of overflowing the stack.
+		assertDoesNotThrow(() -> toPrototext(a));
 	}
 
 	@Test

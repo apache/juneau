@@ -26,6 +26,5 @@ import org.apache.juneau.marshall.sse.SseEvent;
  * {@code subscriptions/listen} method).
  *
  * @param stream The event-stream publisher. Never <jk>null</jk>.
- * @since 10.0.0
  */
 public record McpStreamResult(Flow.Publisher<SseEvent> stream) implements McpDispatchResult {}

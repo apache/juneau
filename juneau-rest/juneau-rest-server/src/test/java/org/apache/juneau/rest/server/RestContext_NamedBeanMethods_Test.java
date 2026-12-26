@@ -31,8 +31,6 @@ import org.junit.jupiter.api.*;
  * Tests that several {@link Bean @Bean} methods of the same return type and different names on one {@link Rest @Rest}
  * class each register their own result, that overrides run once, that non-public methods are honored, and that
  * named framework-typed methods alias the framework's single per-context instance.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1144", // Unused private methods are the fixtures: they are invoked reflectively via @Bean.

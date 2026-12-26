@@ -37,13 +37,11 @@ import org.junit.jupiter.api.parallel.*;
  * <p>
  * Uses a fresh inner-class resource because {@link MockRestClient} caches {@link RestContext} per
  * resource class &mdash; SVL substitution is captured at context-construction time.
- *
- * @since 10.0.0
  */
 @ResourceLock(Resources.SYSTEM_PROPERTIES)
 class OpenApiMixin_SvlPathOverride_Test extends TestBase {
 
-	@Rest(mixins=OpenApiMixin.class)
+	@Rest(management="DELEGATE", mixins=OpenApiMixin.class)
 	public static class A01_OverridePath extends BasicRestServlet {
 		private static final long serialVersionUID = 1L;
 	}
@@ -79,7 +77,7 @@ class OpenApiMixin_SvlPathOverride_Test extends TestBase {
 		}
 	}
 
-	@Rest(mixins=OpenApiMixin.class)
+	@Rest(management="DELEGATE", mixins=OpenApiMixin.class)
 	public static class A02_BareToken extends BasicRestServlet {
 		private static final long serialVersionUID = 1L;
 	}
@@ -97,7 +95,7 @@ class OpenApiMixin_SvlPathOverride_Test extends TestBase {
 		}
 	}
 
-	@Rest(mixins=OpenApiMixin.class)
+	@Rest(management="DELEGATE", mixins=OpenApiMixin.class)
 	public static class A03_LeadingSlash extends BasicRestServlet {
 		private static final long serialVersionUID = 1L;
 	}
@@ -115,7 +113,7 @@ class OpenApiMixin_SvlPathOverride_Test extends TestBase {
 		}
 	}
 
-	@Rest(mixins=OpenApiMixin.class)
+	@Rest(management="DELEGATE", mixins=OpenApiMixin.class)
 	public static class A04_TrailingSlash extends BasicRestServlet {
 		private static final long serialVersionUID = 1L;
 	}
@@ -133,7 +131,7 @@ class OpenApiMixin_SvlPathOverride_Test extends TestBase {
 		}
 	}
 
-	@Rest(mixins=OpenApiMixin.class)
+	@Rest(management="DELEGATE", mixins=OpenApiMixin.class)
 	public static class A05_BothSlashes extends BasicRestServlet {
 		private static final long serialVersionUID = 1L;
 	}
@@ -151,7 +149,7 @@ class OpenApiMixin_SvlPathOverride_Test extends TestBase {
 		}
 	}
 
-	@Rest(mixins=OpenApiMixin.class)
+	@Rest(management="DELEGATE", mixins=OpenApiMixin.class)
 	public static class A06_WildcardSuffix extends BasicRestServlet {
 		private static final long serialVersionUID = 1L;
 	}
@@ -169,7 +167,7 @@ class OpenApiMixin_SvlPathOverride_Test extends TestBase {
 		}
 	}
 
-	@Rest(mixins=OpenApiMixin.class)
+	@Rest(management="DELEGATE", mixins=OpenApiMixin.class)
 	public static class A07_MultiSegment extends BasicRestServlet {
 		private static final long serialVersionUID = 1L;
 	}

@@ -52,7 +52,7 @@ class ConsoleBusBridge_BrowserTest extends TestBase {
 		var p = map(r.get("sessionPost"));
 		assertEquals("/rest/ops/jobs/juneau-bus/session", p.get("path"));
 		assertEquals("POST", p.get("method"));
-		assertEquals(CSRF_TOKEN, p.get("csrf"));
+		assertEquals(CSRF_TOKEN, p.get("requestToken"));
 		var b = map(p.get("body"));
 		assertEquals("ops", b.get("bridge"));
 		assertEquals("sse", b.get("transport"));

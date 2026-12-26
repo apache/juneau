@@ -25,8 +25,6 @@ import org.junit.jupiter.api.*;
  * Unit tests for {@link ThymeleafServlet} and {@link ThymeleafResource}: pins that both flavors' no-arg
  * constructors build a default {@link ThymeleafDispatcher} worker and that {@code dispatcher()} exposes it
  * (both are {@code protected}, accessible here via same-package test access).
- *
- * @since 10.0.0
  */
 class ThymeleafServlet_Test extends TestBase {
 

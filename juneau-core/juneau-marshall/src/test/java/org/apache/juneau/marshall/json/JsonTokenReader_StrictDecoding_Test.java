@@ -54,25 +54,25 @@ class JsonTokenReader_StrictDecoding_Test {
 	private static final byte[] GOOD = "{\"a\":\"xy\"}\n".getBytes(UTF_8);
 
 	@Test void a01_json_malformedBytes_rejected() {
-		assertThrows(Exception.class, () -> drainAll(in -> JsonParser.DEFAULT.readTokens(in), BAD));
+		assertThrows(Exception.class, () -> drainAll(JsonParser.DEFAULT::readTokens, BAD));
 	}
 
 	@Test void a02_json5_malformedBytes_rejected() {
-		assertThrows(Exception.class, () -> drainAll(in -> Json5Parser.DEFAULT.readTokens(in), BAD));
+		assertThrows(Exception.class, () -> drainAll(Json5Parser.DEFAULT::readTokens, BAD));
 	}
 
 	@Test void a03_json5l_malformedBytes_rejected() {
-		assertThrows(Exception.class, () -> drainAll(in -> Json5lParser.DEFAULT.readTokens(in), BAD));
+		assertThrows(Exception.class, () -> drainAll(Json5lParser.DEFAULT::readTokens, BAD));
 	}
 
 	@Test void a04_jsonl_malformedBytes_rejected() {
-		assertThrows(Exception.class, () -> drainAll(in -> JsonlParser.DEFAULT.readTokens(in), BAD));
+		assertThrows(Exception.class, () -> drainAll(JsonlParser.DEFAULT::readTokens, BAD));
 	}
 
 	@Test void b01_validBytes_stillRead() {
-		assertDoesNotThrow(() -> drainAll(in -> JsonParser.DEFAULT.readTokens(in), GOOD));
-		assertDoesNotThrow(() -> drainAll(in -> Json5Parser.DEFAULT.readTokens(in), GOOD));
-		assertDoesNotThrow(() -> drainAll(in -> Json5lParser.DEFAULT.readTokens(in), GOOD));
-		assertDoesNotThrow(() -> drainAll(in -> JsonlParser.DEFAULT.readTokens(in), GOOD));
+		assertDoesNotThrow(() -> drainAll(JsonParser.DEFAULT::readTokens, GOOD));
+		assertDoesNotThrow(() -> drainAll(Json5Parser.DEFAULT::readTokens, GOOD));
+		assertDoesNotThrow(() -> drainAll(Json5lParser.DEFAULT::readTokens, GOOD));
+		assertDoesNotThrow(() -> drainAll(JsonlParser.DEFAULT::readTokens, GOOD));
 	}
 }

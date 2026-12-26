@@ -130,8 +130,6 @@ import java.lang.annotation.*;
  * 	<li class='jc'>{@link org.apache.juneau.rest.server.filter.LoopbackBoundary}
  * 	<li class='jm'>{@link MethodSafety#check(java.util.List)}
  * </ul>
- *
- * @since 10.0.0
  */
 @Target(METHOD)
 @Retention(RUNTIME)

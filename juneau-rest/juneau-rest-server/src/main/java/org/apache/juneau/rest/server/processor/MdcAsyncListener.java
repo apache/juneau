@@ -70,7 +70,6 @@ import java.util.logging.*;
  *
  * @see AsyncResponseProcessor
  * @see org.apache.juneau.rest.server.RestContext#isMdcAsyncPropagation()
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1168" // snapshot() returns null when SLF4J is absent or the MDC is empty; wrap() relies on null to skip MDC work on the completion thread

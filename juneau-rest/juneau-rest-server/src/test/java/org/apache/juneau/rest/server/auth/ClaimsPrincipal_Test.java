@@ -26,8 +26,6 @@ import org.junit.jupiter.api.*;
 /**
  * Validates {@link ClaimsPrincipal} &mdash; defensive-copy immutability, typed claim coercion,
  * and the {@link ClaimsPrincipal#getName()} / {@link ClaimsPrincipal#hasClaim(String)} contracts.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S5778"  // assertThrows lambdas with chained calls; intermediate invocations do not throw in practice

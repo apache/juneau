@@ -30,8 +30,6 @@ import org.junit.jupiter.api.*;
  * &mdash; the same resolution chokepoint used by the newer configurable-mount
  * {@link org.apache.juneau.rest.server.staticfile.StaticFilesMixin}. Also pins {@code HtdocMixin}'s
  * externally-observable contract: fixed mount, {@code GET}-only (no {@code HEAD}).
- *
- * @since 10.0.0
  */
 class HtdocMixin_Test extends TestBase {
 

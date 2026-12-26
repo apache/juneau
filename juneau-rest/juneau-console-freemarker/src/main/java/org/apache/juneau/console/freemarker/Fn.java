@@ -30,8 +30,6 @@ import org.apache.juneau.console.*;
  * 	ChartDef.<jsm>line</jsm>(<js>"t"</js>).src(<js>"/s"</js>).x(<js>"d"</js>).series(<js>"v"</js>, <js>"V"</js>)
  * 		.patch(JsonMap.<jsm>of</jsm>(<js>"tooltip"</js>, JsonMap.<jsm>of</jsm>(<js>"valueFormatter"</js>, Fn.<jsm>ref</jsm>(<js>"compact"</js>))));
  * </p>
- *
- * @since 10.0.0
  */
 public final class Fn {
 

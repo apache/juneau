@@ -48,8 +48,6 @@ import org.springframework.context.*;
  * 		accepted under the permissive {@code Object}-typed contract and flows through the same
  * 		SVL + comma-split pipeline as any other leaf.
  * </ul>
- * 
- * @since 10.0.0
  */
 @org.apache.juneau.testing.SpringbootTest
 @SuppressWarnings({

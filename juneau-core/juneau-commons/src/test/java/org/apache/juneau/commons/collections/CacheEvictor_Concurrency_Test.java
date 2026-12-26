@@ -123,7 +123,7 @@ class CacheEvictor_Concurrency_Test {
 		try {
 			assertTimeoutPreemptively(Duration.ofSeconds(5), () -> assertEquals(1, e.get("a")));
 			t.start();
-			Thread.sleep(300);
+			t.join(300);
 			assertFalse(done.get(), "insert must wait for the lock");
 		} finally {
 			lock.unlock();
@@ -175,9 +175,10 @@ class CacheEvictor_Concurrency_Test {
 		var running = new AtomicBoolean(true);
 		var pool = Executors.newFixedThreadPool(8);
 		try {
-			var futures = new ArrayList<Future<?>>();
+			var rewriters = new ArrayList<Future<?>>();
+			var evictors = new ArrayList<Future<?>>();
 			for (var t = 0; t < 4; t++) {
-				futures.add(pool.submit(() -> {
+				rewriters.add(pool.submit(() -> {
 					var i = 0;
 					while (running.get())
 						e.put("p" + (i++ & 7), i);     // rewrite existing keys
@@ -185,15 +186,17 @@ class CacheEvictor_Concurrency_Test {
 			}
 			for (var t = 0; t < 4; t++) {
 				var base = t * 1_000_000;
-				futures.add(pool.submit(() -> {
+				evictors.add(pool.submit(() -> {
 					for (var i = 0; i < 50_000; i++)
 						e.putIfAbsent("n" + (base + i), i);   // force evictions
 					return null;
 				}));
 			}
-			Thread.sleep(2000);
+			// The rewriters run for as long as the evicting inserts do, so the two overlap for the whole race.
+			for (var f : evictors)
+				f.get();
 			running.set(false);
-			for (var f : futures)
+			for (var f : rewriters)
 				f.get();
 		} finally {
 			running.set(false);

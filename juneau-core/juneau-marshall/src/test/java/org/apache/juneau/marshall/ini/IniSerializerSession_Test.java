@@ -289,6 +289,13 @@ class IniSerializerSession_Test extends TestBase {
 		assertTrue(ini.contains("'" + value + "'"), ini);
 	}
 
+	@Test void i01b_embeddedNewlineEscapedInDoubleQuotes() {
+		var m = new LinkedHashMap<String,Object>();
+		m.put("k", "line1\nline2");
+		var ini = IniSerializer.DEFAULT.write(m);
+		assertTrue(ini.contains("\"line1\\nline2\""), ini);
+	}
+
 	static Stream<Arguments> i01_needsQuotingProvider() {
 		return Stream.of(
 			Arguments.of("  padded  "),    // i01: leading/trailing whitespace
@@ -299,7 +306,6 @@ class IniSerializerSession_Test extends TestBase {
 			Arguments.of("a]b"),
 			Arguments.of("a#b"),           // i04: hash character
 			Arguments.of(""),              // i05: empty string
-			Arguments.of("line1\nline2"),  // i07: embedded newline
 			Arguments.of("12345")          // l11: purely numeric (hits the matchNumberPrefix branch directly)
 		);
 	}

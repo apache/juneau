@@ -19,6 +19,7 @@ package org.apache.juneau.console.views;
 import static org.apache.juneau.commons.utils.Shorts.*;
 
 import java.io.*;
+import java.security.Principal;
 import java.time.*;
 
 import org.apache.juneau.http.*;
@@ -39,6 +40,8 @@ import org.apache.juneau.rest.server.*;
  * 		{@code lastEventId} query parameter resumes from a position (see {@link #streamJob(String, RestRequest, RestResponse)}).
  * 	<li><b>{@code POST /juneau-jobs/{jobId}/cancel}</b> &mdash; cancels the job and returns its terminal
  * 		{@link ActionResult} (a {@code cancelled} / {@code cancelled-after-effect} outcome).
+ * 	<li><b>{@code GET /juneau-jobs/{jobId}/download}</b> &mdash; the file a finished export job wrote to the
+ * 		{@link #exportArtifactStore() artifact store}; see {@link #downloadJob(String, RestRequest, RestResponse)}.
  * </ul>
  *
  * <h2 class='section'>Authorization: the stream URL is the capability</h2>
@@ -74,8 +77,6 @@ import org.apache.juneau.rest.server.*;
  * 	<li class='jc'>{@link AsyncJob}
  * 	<li class='jc'>{@link AsyncJobRef}
  * </ul>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // asyncJobRegistry() returns an AutoCloseable registry owned and closed by the implementing resource, not by these endpoints
@@ -91,6 +92,9 @@ public interface AsyncJobsMixin {
 	/** The URL path template of the cancel endpoint. */
 	String CANCEL_PATH = JOBS_PREFIX + "/{jobId}/cancel";
 
+	/** The URL path template of the export download endpoint. */
+	String DOWNLOAD_PATH = JOBS_PREFIX + "/{jobId}/download";
+
 	/** How long the stream loop blocks per poll while a job is still running (a liveness tick, not a timeout). */
 	Duration STREAM_POLL_INTERVAL = Duration.ofMillis(250);
 
@@ -100,6 +104,62 @@ public interface AsyncJobsMixin {
 	 * @return The registry.  Never <jk>null</jk>.
 	 */
 	AsyncJobRegistry asyncJobRegistry();
+
+	/**
+	 * Returns the store the download endpoint reads finished export files from.
+	 *
+	 * <p>
+	 * Override to share one store with the {@link TableExport} that writes the files.  The default is one lazily created
+	 * {@link TempFileExportArtifactStore} per process.
+	 *
+	 * @return The store.  Never <jk>null</jk>.
+	 */
+	default ExportArtifactStore exportArtifactStore() {
+		return TableExport.DefaultStore.INSTANCE;
+	}
+
+	/**
+	 * [GET /juneau-jobs/{jobId}/download] &mdash; download the file a finished export job wrote.
+	 *
+	 * <p>
+	 * Unlike the stream, the file is bound to the principal that started the export: the artifact store opens a file
+	 * only for the owner recorded when it was created (a file written for no principal opens only for a request with no
+	 * principal).  An unknown, foreign or expired id all answer {@code 404}, so the id space cannot be probed.  The
+	 * response is sent with {@code Cache-Control: private, no-store} and {@code X-Content-Type-Options: nosniff}, and
+	 * the filename in {@code Content-Disposition} is used only when it is made of letters, digits, dot, underscore and
+	 * hyphen.
+	 *
+	 * @param jobId The job's id.
+	 * @param req The REST request (for the principal).
+	 * @param res The REST response.
+	 * @throws IOException If the file could not be written to the response.
+	 */
+	@RestGet(path=DOWNLOAD_PATH, summary="Download a finished export", swagger=@OpSwagger(ignore=true))
+	default void downloadJob(@Path("jobId") String jobId, RestRequest req, RestResponse res) throws IOException {
+		var principal = nm(req.getUserPrincipal(), Principal::getName);
+		var artifact = exportArtifactStore().open(jobId, principal).orElse(null);
+		if (artifact == null) {
+			res.setStatus(404);
+			return;
+		}
+		InputStream in;
+		try {
+			// Open the file before any header is set: it can vanish (expiry, eviction) between open(jobId) and here.
+			in = artifact.open();
+		} catch (IOException e) {
+			res.setStatus(404);
+			return;
+		}
+		var contentType = TableExport.safeContentType(artifact.contentType());
+		res.setContentType(contentType);
+		res.setHeader("Content-Disposition", TableExport.contentDisposition(artifact.filename(), "export." + TableExport.extensionOf(contentType)));
+		res.setHeader("Cache-Control", "private, no-store");
+		res.setHeader("X-Content-Type-Options", "nosniff");
+		res.setHeader("Content-Length", Long.toString(artifact.bytes()));
+		try (in; var out = res.getOutputStream()) {
+			in.transferTo(out);
+		}
+	}
 
 	/**
 	 * [GET /juneau-jobs/{jobId}/stream] &mdash; stream a job's progress as Server-Sent Events.
@@ -236,5 +296,15 @@ public interface AsyncJobsMixin {
 	 */
 	static String cancelPath(String jobId) {
 		return JOBS_PREFIX + "/" + jobId + "/cancel";
+	}
+
+	/**
+	 * Builds the servlet-relative download path for a job id.
+	 *
+	 * @param jobId The job's capability id.
+	 * @return The download path, e.g. {@code /juneau-jobs/<id>/download}.
+	 */
+	static String downloadPath(String jobId) {
+		return JOBS_PREFIX + "/" + jobId + "/download";
 	}
 }

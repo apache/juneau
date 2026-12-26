@@ -124,6 +124,11 @@ public record ConfigMapEntry(String rawLine, String key, String value, String co
 	 */
 	public String getValue() { return value; }
 
+	// Line breaks in a key, comment or pre-line would start a new config line when written, so they become spaces.
+	private static String oneLine(String s) {
+		return s == null ? null : s.replace('\r', ' ').replace('\n', ' ');
+	}
+
 	@SuppressWarnings({
 		"java:S3776" // Cognitive complexity acceptable for config entry writer
 	})
@@ -131,7 +136,7 @@ public record ConfigMapEntry(String rawLine, String key, String value, String co
 		if (value == null)
 			return w;
 		for (var pl : preLines)
-			w.append(pl).append('\n');
+			w.append(oneLine(pl)).append('\n');
 		if (nn(rawLine)) {
 			for (var i = 0; i < rawLine.length(); i++) {
 				var c = rawLine.charAt(i);
@@ -142,7 +147,7 @@ public record ConfigMapEntry(String rawLine, String key, String value, String co
 			}
 			w.append('\n');
 		} else {
-			w.append(key);
+			w.append(oneLine(key));
 			w.append(" = ");
 
 			var val = value;
@@ -160,7 +165,7 @@ public record ConfigMapEntry(String rawLine, String key, String value, String co
 			}
 
 			if (ine(comment))
-				w.append(" # ").append(comment);
+				w.append(" # ").append(oneLine(comment));
 
 			w.append('\n');
 		}

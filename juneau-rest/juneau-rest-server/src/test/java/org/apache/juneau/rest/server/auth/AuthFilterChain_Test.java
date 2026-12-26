@@ -38,8 +38,6 @@ import jakarta.servlet.http.*;
 /**
  * Tests for {@link AuthFilterChain} — pattern matching, first-success principal, role aggregation,
  * all-failure aggregation, pass-through on no match, and pass-through when no filters apply.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // Mock HttpServletResponse stubs return 'new PrintWriter(sw)' directly; these are in-memory test doubles never actually flushed/closed by production code.

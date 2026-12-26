@@ -150,7 +150,7 @@ function statusText(pane) { return pane.querySelectorAll('[role="status"]').map(
 	out.reg_refresh = seen?.refresh;
 	out.reg_paneSignal = seen?.hasPane && seen.hasSignal;
 	out.reg_helpers = seen && seen.helperKeys + ':' + seen.helpersFrozen + ':' + seen.fieldGrid + ':' + seen.status + ':' + seen.helpersStill;
-	out.reg_painted = a.panel.querySelectorAll('[role="tabpanel"]').map(function (p) { return p.textContent; }).join('|').indexOf('rendered') >= 0;
+	out.reg_painted = a.panel.querySelectorAll('[role="tabpanel"]').map(function (p) { return p.textContent; }).join('|').includes('rendered');
 
 	// --- blank name / non-function refused; last write wins
 	const b = await scenario(CLIENT(), { setup: function (NS, calls, env) {
@@ -161,7 +161,8 @@ function statusText(pane) { return pane.querySelectorAll('[role="status"]').map(
 		NS.detail.register('pet-labels', function (t, d) { write(env, d.pane, 'second'); });
 	}});
 	out.refuse_errors = b.rec.errors.length;
-	out.lastWins = b.panel.querySelectorAll('[role="tabpanel"]').map(function (p) { return p.textContent; }).join('|').indexOf('second') >= 0;
+	const bText = b.panel.querySelectorAll('[role="tabpanel"]').map(function (p) { return p.textContent; }).join('|');
+	out.lastWins = bText.includes('second') && !bText.includes('first');
 
 	// --- unregistered
 	const u = await scenario(CLIENT({ renderer: 'nope' }), {});
@@ -175,8 +176,8 @@ function statusText(pane) { return pane.querySelectorAll('[role="status"]').map(
 				const run = function (k, url) { return data.fetch(url).then(function (v) { fetchResults[k] = 'ok:' + JSON.stringify(v); }, function (e) { fetchResults[k] = 'err:' + e.message; }); };
 				return Promise.all([
 					run('good', '/api/pet/{id}/labels'),
-					run('cross', 'http://evil.example/x'),
-					run('proto', '//evil.example/x'),
+					run('cross', 'http://other.example/x'),
+					run('proto', '//other.example/x'),
 					run('bad', '/api/bad'),
 					run('contract', '/api/contract')
 				]);
@@ -197,8 +198,8 @@ function statusText(pane) { return pane.querySelectorAll('[role="status"]').map(
 	const good = f.recFetch.find(function (r) { return r.url.indexOf('/api/pet/') === 0; });
 	out.fetch_url = good?.url;
 	out.fetch_accept = good?.init?.headers?.Accept;
-	out.fetch_csrf = !!(good?.init && Object.values(good.init.headers || {}).indexOf('tok-1') >= 0);
-	out.fetch_noEvilRequest = f.recFetch.every(function (r) { return r.url.indexOf('evil') < 0; });
+	out.fetch_requestToken = !!(good?.init && Object.values(good.init.headers || {}).includes('tok-1'));
+	out.fetch_noOtherRequest = f.recFetch.every(function (r) { return !r.url.includes('other'); });
 
 	// --- throw -> error with Retry; Retry re-runs
 	let runs = 0;
@@ -210,7 +211,7 @@ function statusText(pane) { return pane.querySelectorAll('[role="status"]').map(
 	out.throw_hasRetry = !!retry;
 	if (retry) retry.dispatch('click', { preventDefault: function () {}, stopPropagation: function () {} });
 	await flush(12);
-	out.retry_reran = runs === 2 && t.panel.querySelectorAll('[role="tabpanel"]').map(function (p) { return p.textContent; }).join('|').indexOf('recovered') >= 0;
+	out.retry_reran = runs === 2 && t.panel.querySelectorAll('[role="tabpanel"]').map(function (p) { return p.textContent; }).join('|').includes('recovered');
 
 	// --- data.fail(err)
 	const fl = await scenario(CLIENT(), { setup: function (NS, calls, env) {

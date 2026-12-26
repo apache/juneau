@@ -51,7 +51,5 @@
  * 	<li class='jp'>{@link org.apache.juneau.rest.server.tracing.TracerHook}
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerObservability">Observability — Micrometer + OpenTelemetry</a>
  * </ul>
- *
- * @since 10.0.0
  */
 package org.apache.juneau.rest.server.metrics;

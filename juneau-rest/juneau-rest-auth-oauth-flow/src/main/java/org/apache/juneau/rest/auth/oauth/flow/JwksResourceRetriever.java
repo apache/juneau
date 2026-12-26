@@ -34,8 +34,6 @@ import com.nimbusds.jose.util.*;
  * 	<li>The URL must use <js>"https"</js> or target a loopback host.
  * 	<li>The response body is capped at {@link #MAX_BYTES} bytes.
  * </ul>
- *
- * @since 10.0.0
  */
 public class JwksResourceRetriever implements ResourceRetriever {
 

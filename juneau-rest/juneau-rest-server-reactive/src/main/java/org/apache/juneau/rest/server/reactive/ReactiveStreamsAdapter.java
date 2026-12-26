@@ -48,7 +48,6 @@ import java.util.concurrent.*;
  *
  * @see ReactiveResponseProcessor
  * @see Adaptation
- * @since 10.0.0
  */
 public interface ReactiveStreamsAdapter {
 

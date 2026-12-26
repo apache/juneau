@@ -34,7 +34,5 @@
  * 	<li>{@link org.apache.juneau.commons.secret.SecretStores SecretStores} &mdash; {@code BeanStore} resolution (default {@code InMemorySecretStore}).
  * 	<li>{@link org.apache.juneau.commons.secret.SecretStorePropertySource SecretStorePropertySource} &mdash; an opt-in bridge exposing a store as a redacting {@code PropertySource}.
  * </ul>
- *
- * @since 10.0.0
  */
 package org.apache.juneau.commons.secret;

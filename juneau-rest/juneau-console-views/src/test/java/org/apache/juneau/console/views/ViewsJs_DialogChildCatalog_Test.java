@@ -425,12 +425,12 @@ class ViewsJs_DialogChildCatalog_Test extends TestBase {
 			"pending_ribbon_settled_focusOnCancel",
 			"transport_ribbon_settled_notBusy", "transport_ribbon_settled_confirmEnabled",
 			"transport_ribbon_settled_childActionEnabled", "transport_ribbon_settled_focusOnConfirm",
-			"noCsrf_ribbon_settled_notBusy", "noCsrf_ribbon_settled_confirmEnabled",
-			"noCsrf_ribbon_settled_childActionEnabled", "noCsrf_ribbon_settled_focusOnConfirm");
+			"noRequestToken_ribbon_settled_notBusy", "noRequestToken_ribbon_settled_confirmEnabled",
+			"noRequestToken_ribbon_settled_childActionEnabled", "noRequestToken_ribbon_settled_focusOnConfirm");
 		assertEquals("Refused (out-of-stock): Out of stock.", r.get("pending_ribbon_parentNotice"), r::toString);
 		assertTrue(String.valueOf(r.get("transport_ribbon_parentNotice")).startsWith("Request refused"), r::toString);
-		assertTrue(String.valueOf(r.get("noCsrf_ribbon_parentNotice")).contains("no CSRF token"), r::toString);
-		for (var k : List.of("pending_ribbon_", "transport_ribbon_", "noCsrf_ribbon_")) {
+		assertTrue(String.valueOf(r.get("noRequestToken_ribbon_parentNotice")).contains("no CSRF token"), r::toString);
+		for (var k : List.of("pending_ribbon_", "transport_ribbon_", "noRequestToken_ribbon_")) {
 			assertNull(r.get(k + "outcomeState"), r::toString);
 			assertEquals(1, r.get(k + "layers"), r::toString);
 			assertEquals(false, r.get(k + "settled_closeOnly"), r::toString);

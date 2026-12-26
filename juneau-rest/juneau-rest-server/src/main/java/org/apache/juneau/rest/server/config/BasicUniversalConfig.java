@@ -18,6 +18,7 @@ package org.apache.juneau.rest.server.config;
 
 import org.apache.juneau.commons.bean.*;
 import org.apache.juneau.marshall.*;
+import org.apache.juneau.marshall.avro.*;
 import org.apache.juneau.marshall.bson.*;
 import org.apache.juneau.marshall.cbor.*;
 import org.apache.juneau.marshall.csv.*;
@@ -25,6 +26,8 @@ import org.apache.juneau.marshall.hjson.*;
 import org.apache.juneau.marshall.hocon.*;
 import org.apache.juneau.marshall.html.*;
 import org.apache.juneau.marshall.ini.*;
+import org.apache.juneau.marshall.ion.*;
+import org.apache.juneau.marshall.javaprops.*;
 import org.apache.juneau.marshall.jcs.*;
 import org.apache.juneau.marshall.json.*;
 import org.apache.juneau.marshall.json5.*;
@@ -37,6 +40,7 @@ import org.apache.juneau.marshall.parquet.*;
 import org.apache.juneau.marshall.plaintext.*;
 import org.apache.juneau.marshall.prototext.*;
 import org.apache.juneau.marshall.serializer.*;
+import org.apache.juneau.marshall.smile.*;
 import org.apache.juneau.marshall.soap.*;
 import org.apache.juneau.marshall.toml.*;
 import org.apache.juneau.marshall.uon.*;
@@ -166,6 +170,9 @@ import org.apache.juneau.rest.server.servlet.*;
 		OpenApiSerializer.class,
 		BsonSerializer.class,
 		CborSerializer.class,
+		SmileSerializer.class,
+		IonSerializer.class,
+		IonBinarySerializer.class,
 		MsgPackSerializer.class,
 		SoapXmlSerializer.class,
 		PlainTextSerializer.class,
@@ -173,7 +180,9 @@ import org.apache.juneau.rest.server.servlet.*;
 		YamlSerializer.class,
 		TomlSerializer.class,
 		IniSerializer.class,
+		JavaPropsSerializer.class,
 		ParquetSerializer.class,
+		AvroSerializer.class,
 		PrototextSerializer.class,
 		MarkdownSerializer.class
 	},
@@ -193,13 +202,18 @@ import org.apache.juneau.rest.server.servlet.*;
 		OpenApiParser.class,
 		BsonParser.class,
 		CborParser.class,
+		SmileParser.class,
+		IonParser.class,
+		IonBinaryParser.class,
 		MsgPackParser.class,
 		PlainTextParser.class,
 		CsvParser.class,
 		YamlParser.class,
 		TomlParser.class,
 		IniParser.class,
+		JavaPropsParser.class,
 		ParquetParser.class,
+		AvroParser.class,
 		PrototextParser.class,
 		MarkdownParser.class
 	},

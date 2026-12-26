@@ -38,8 +38,6 @@ import org.junit.jupiter.api.*;
  * plus a cluster of {@code @Bean}-factory-method override branches (on {@link MethodList}, {@link NamedAttributeMap},
  * and {@link HttpHeaderList} memoizers) that are otherwise only reachable when a resource class declares a matching
  * {@code @Bean} method.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // ctx.getBeanStore() returns ctx's own (already-owned) BeanStore; the test doesn't own it and shouldn't close it.

@@ -435,6 +435,24 @@ class ConsoleDashboard_Test extends TestBase {
 		assertEquals(Map.of("count", 1, "first", true, "active", true, "buttons", List.of("Show fewer")), r);
 	}
 
+	@Test void a27_layoutHook() {
+		var h = part("layoutHook");
+		assertEquals(false, h.get("notEditable"));
+		assertEquals(0, ((Number)h.get("notEditableWarnings")).intValue());
+		assertEquals(false, h.get("missingAsset"));
+		assertEquals(1, ((Number)h.get("missingAssetWarnings")).intValue());
+		assertEquals("[juneau-dashboard] E-JS-129: dashboard 'd' is editable but the layout script did not load; the layout stays as authored", h.get("missingAssetText"));
+		assertEquals(false, h.get("noLayoutObject"));
+		assertEquals(true, h.get("attached"));
+		assertEquals("dash,doc,parts,sanitize,store", h.get("ctxKeys"));
+		assertEquals(1, ((Number)h.get("ctxDocPassed")).intValue());
+		assertNull(h.get("sanitizeRejects"));
+		assertNull(h.get("sanitizeBanned"));
+		assertEquals("{\"a\":[1,{\"b\":2}]}", h.get("sanitizeOk"));
+		assertEquals(false, h.get("throwing"));
+		assertEquals("[juneau-dashboard] layout editing failed to attach: boom", h.get("throwingError"));
+	}
+
 	private static Map<String,Object> rowOnly(Map<?,?> m) {
 		return row((String)m.get("value"), null, (Boolean)m.get("checked"), (Boolean)m.get("missing"));
 	}

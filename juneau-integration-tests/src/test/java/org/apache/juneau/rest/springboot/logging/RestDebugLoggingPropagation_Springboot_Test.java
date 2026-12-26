@@ -38,8 +38,6 @@ import org.springframework.context.annotation.*;
 
 /**
  * Spring Boot end-to-end tests proving that logging-level properties drive JUL debug detail.
- *
- * @since 10.0.0
  */
 @org.apache.juneau.testing.SpringbootTest
 class RestDebugLoggingPropagation_Springboot_Test extends TestBase {

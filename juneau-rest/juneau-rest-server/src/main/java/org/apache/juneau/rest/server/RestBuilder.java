@@ -59,7 +59,6 @@ import org.apache.juneau.rest.server.swagger.*;
  * </ul>
  *
  * @param <SELF> The concrete builder type (self type).
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S119", // 'SELF' (CRTP self-type) is intentional and clearer than a single-letter name.
@@ -270,6 +269,30 @@ public interface RestBuilder<SELF extends RestBuilder<SELF>> {
 	 * @return This object.
 	 */
 	SELF allowedOrigins(String value);
+
+	/**
+	 * Specifies the {@link Rest#trustForwardedHeaders() trustForwardedHeaders} flag for this resource.
+	 *
+	 * @param value The new value for this property.
+	 * @return This object.
+	 */
+	SELF trustForwardedHeaders(String value);
+
+	/**
+	 * Specifies the {@link Rest#management() management} level for this resource.
+	 *
+	 * @param value The new value for this property.
+	 * @return This object.
+	 */
+	SELF management(String value);
+
+	/**
+	 * Specifies the {@link Rest#managementRoles() managementRoles} for this resource.
+	 *
+	 * @param value The new value for this property.
+	 * @return This object.
+	 */
+	SELF managementRoles(String... value);
 
 	/**
 	 * Specifies the {@link Rest#allowedMethodParams() allowedMethodParams} for this resource.

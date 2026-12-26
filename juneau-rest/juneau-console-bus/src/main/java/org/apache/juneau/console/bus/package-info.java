@@ -36,7 +36,5 @@
  *   <jc>// Anywhere in the application:</jc>
  *   JobsRest.<jsf>BUS</jsf>.publish(<js>"ops.jobs"</js>, JsonMap.<jsm>of</jsm>(<js>"schemaVersion"</js>, 1, <js>"running"</js>, <jv>running</jv>));
  * </p>
- *
- * @since 10.0.0
  */
 package org.apache.juneau.console.bus;

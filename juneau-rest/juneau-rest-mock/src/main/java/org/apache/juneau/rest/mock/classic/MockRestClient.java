@@ -398,8 +398,6 @@ public class MockRestClient extends RestClient implements HttpClientConnection {
 		 *
 		 * @param value The override layer. Can be <jk>null</jk> to clear a previously-set value.
 		 * @return This object.
-		 *
-		 * @since 10.0.0
 		 */
 		@Override
 		public Builder overridingBeanStore(BeanStore value) {

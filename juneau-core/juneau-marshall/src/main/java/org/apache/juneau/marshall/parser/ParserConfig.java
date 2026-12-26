@@ -243,7 +243,6 @@ public @interface ParserConfig {
 	 * </ul>
 	 *
 	 * @return The annotation value.
-	 * @since 10.0.0
 	 */
 	String nulls() default "";
 

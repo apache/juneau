@@ -31,7 +31,7 @@ from juneau_terminal_scripts import git, testing
 from juneau_terminal_scripts.git import GitError
 
 
-class GitCase(unittest.TestCase):
+class GitCase:
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
@@ -52,7 +52,7 @@ class GitCase(unittest.TestCase):
         return path
 
 
-class ReadersTest(GitCase):
+class ReadersTest(GitCase, unittest.TestCase):
     def test_clean_repo(self):
         self.assertEqual(git.staged_paths(self.work), [])
         self.assertEqual(git.unstaged_paths(self.work), [])
@@ -104,7 +104,7 @@ class ReadersTest(GitCase):
         self.assertEqual(git.changed_under(self.work, "docs", base="HEAD~1", untracked=False), ["docs/a.md"])
 
 
-class UpstreamTest(GitCase):
+class UpstreamTest(GitCase, unittest.TestCase):
     def test_has_upstream_and_counts(self):
         self.assertTrue(git.has_upstream(self.work))
         self.assertEqual(git.ahead_behind(self.work, fetch=False), (0, 0, None))
@@ -158,7 +158,7 @@ class UpstreamTest(GitCase):
                          [["git", "rebase", "@{upstream}"], ["git", "rebase", "--autostash", "@{upstream}"]])
 
 
-class FailClosedTest(GitCase):
+class FailClosedTest(GitCase, unittest.TestCase):
     def test_not_a_repository_raises_from_every_reader(self):
         plain = self.tmp / "plain"
         plain.mkdir()
@@ -190,7 +190,7 @@ class FailClosedTest(GitCase):
         self.assertIsInstance(caught.exception, RuntimeError)
 
 
-class WritersTest(GitCase):
+class WritersTest(GitCase, unittest.TestCase):
     def test_empty_index_fails_with_gits_message(self):
         r = git.commit_index("msg", self.work, capture=True)
         self.assertFalse(r.ok)
@@ -261,7 +261,7 @@ class WritersTest(GitCase):
         self.assertEqual((r.out, r.err), ("", ""))
 
 
-class ConsoleRelayTest(GitCase):
+class ConsoleRelayTest(GitCase, unittest.TestCase):
     class FakeJr:
         def __init__(self):
             self.said = []
@@ -290,7 +290,7 @@ class ConsoleRelayTest(GitCase):
         self.assertIn("nothing to commit", r.out + r.err)
 
 
-class ConsoleNoneTest(GitCase):
+class ConsoleNoneTest(GitCase, unittest.TestCase):
     """Under JUNEAU_TERMINAL_CONSOLE=none with juneau_terminal loaded, a write's output goes to the full log, not the terminal."""
 
     def setUp(self):
@@ -337,7 +337,7 @@ class ConsoleNoneTest(GitCase):
         self.assertIn(b"stash could not be dropped", self.log.read_bytes())
 
 
-class NeverAddOrForceTest(GitCase):
+class NeverAddOrForceTest(GitCase, unittest.TestCase):
     def test_no_helper_runs_add_force_no_verify_or_a_config_write(self):
         log = self.tmp / "git-argv.jsonl"
         real = shutil.which("git")
@@ -441,7 +441,7 @@ class UpstreamCase(GitCase):
                               capture_output=True).stdout
 
 
-class StagedPathsBytesTest(GitCase):
+class StagedPathsBytesTest(GitCase, unittest.TestCase):
     def test_rename_lists_both_sides(self):
         self.g("mv", "README.md", "READ.md")
         self.assertEqual(git.staged_paths(self.work), ["READ.md", "README.md"])
@@ -452,7 +452,7 @@ class StagedPathsBytesTest(GitCase):
         self.assertEqual(git.staged_paths(self.work), ["a\rb.txt"])
 
 
-class UnreviewedTest(GitCase):
+class UnreviewedTest(GitCase, unittest.TestCase):
     def test_sorted_union_minus_exempt(self):
         self.write("README.md", "edited\n")
         self.write("z.txt")
@@ -483,7 +483,7 @@ class UnreviewedTest(GitCase):
         self.assertEqual(git.unreviewed_refusal(["x"], outcome="")[0], "1 path is not staged")
 
 
-class UpstreamVerdictTest(UpstreamCase):
+class UpstreamVerdictTest(UpstreamCase, unittest.TestCase):
     def test_level_and_ahead_are_ok(self):
         self.assertEqual(git.upstream_verdict(self.work).status, "ok")
         self.commit({"a.txt": "a\n"})
@@ -526,7 +526,7 @@ class UpstreamVerdictTest(UpstreamCase):
         self.assertNotIn("--autostash", " ".join(verdict.hint))
 
 
-class RebaseKeepingIndexTest(UpstreamCase):
+class RebaseKeepingIndexTest(UpstreamCase, unittest.TestCase):
     def keep(self, **kw):
         return git.rebase_keeping_index(self.work, **kw)
 
@@ -738,7 +738,7 @@ class RebaseKeepingIndexTest(UpstreamCase):
         self.assertEqual(git.ahead_behind(self.work, fetch=False)[1], 1)
 
 
-class PushCommandTest(UpstreamCase):
+class PushCommandTest(UpstreamCase, unittest.TestCase):
     def test_tracked_branch_pushes_head_to_its_merge_ref(self):
         self.assertEqual(git.push_command(self.work), ["git", "push", "origin", "HEAD:refs/heads/main"])
 
@@ -776,7 +776,7 @@ class PushCommandTest(UpstreamCase):
         self.assertIn("not a branch", str(caught.exception))
 
 
-class PolledTest(GitCase):
+class PolledTest(GitCase, unittest.TestCase):
     class TickingJr:
         def __init__(self):
             self.ticks = 0
@@ -802,14 +802,14 @@ class PolledTest(GitCase):
         fake = self.TickingJr()
         with mock.patch.dict(sys.modules, {"juneau_terminal": fake}):
             r = git._run([sys.executable, "-c", "import sys; sys.stdout.buffer.write(sys.stdin.buffer.read())"],
-                         input=b"a\rb\0", binary=True)
+                         data=b"a\rb\0", binary=True)
         self.assertEqual(r.out, b"a\rb\0")
 
     def test_input_survives_a_poll_timeout(self):
         fake = self.TickingJr()
         child = "import sys, time; time.sleep(0.4); sys.stdout.write(sys.stdin.read())"
         with mock.patch.dict(sys.modules, {"juneau_terminal": fake}), mock.patch.object(git, "POLL_SECONDS", 0.05):
-            r = git._run([sys.executable, "-c", child], input="payload\n")
+            r = git._run([sys.executable, "-c", child], data="payload\n")
         self.assertTrue(r.ok, r.err)
         self.assertEqual(r.out, "payload\n")
         self.assertGreaterEqual(fake.ticks, 2)

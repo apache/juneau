@@ -38,10 +38,10 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: Static factory methods creating HTTP entities from developer supplied content.
+    note: Entity factory methods
     depends-on:
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/BaseHttpPartParserSession.java: e40791903665c8ebb1b1da5ced343d55582fbef4
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/HttpPartParserSession.java: 989221346154250acd5ffa05b8e121f847777dfc
@@ -53,10 +53,10 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: "Static factory facade over header classes; no parsing or output logic of its own"
+    note: Header factory methods
     depends-on:
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/BaseHttpPartParserSession.java: e40791903665c8ebb1b1da5ced343d55582fbef4
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/HttpPartParserSession.java: 989221346154250acd5ffa05b8e121f847777dfc
@@ -69,13 +69,13 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: Factory helpers and annotation-derived name lookups cached per class metadata
+    note: Part factory methods
     depends-on:
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: 3af33e664f2573d145205bb838fae406eb5d7f5d
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: d5ca36b2be13a24392d5c5c97470ac5a1c53eb24
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: a09db8dcc5f9f33886b16625698ed8f74545ff9d
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 52a07e273d4ada3e0d4a3a7f616867b06c079027
   src/main/java/org/apache/juneau/http/classic/HttpResources.java:
     blob: b5ea49a6c6bed5406e18773e8cb936083e235b54
     tier: 0
@@ -155,10 +155,10 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: "SerializedEntity: plain library class with accessors and helpers in module juneau-rest-common-classic"
+    note: Entity serializing configured content
     depends-on:
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/BaseHttpPartParserSession.java: e40791903665c8ebb1b1da5ced343d55582fbef4
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/HttpPartParserSession.java: 989221346154250acd5ffa05b8e121f847777dfc
@@ -351,14 +351,14 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: "Header name and value holder; no output written here; name must be non-empty."
+    note: Header value holder
     depends-on:
       juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: 3af33e664f2573d145205bb838fae406eb5d7f5d
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: d5ca36b2be13a24392d5c5c97470ac5a1c53eb24
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: a09db8dcc5f9f33886b16625698ed8f74545ff9d
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 52a07e273d4ada3e0d4a3a7f616867b06c079027
   src/main/java/org/apache/juneau/http/classic/header/BasicHeaderIterator.java:
     blob: d935f5682bc5c678b08a9ac1e4a9db15af13885f
     tier: 1
@@ -415,10 +415,10 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: "Header holding a parsed media type; parsing delegated to the media type class"
+    note: Media type header holder
     depends-on:
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json/JsonParserSession.java: d2480368982a4e275fe58d656b222644ee2b4006
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json5/Json5ParserSession.java: d7e7423d5f4319d5d64277285b3fd9b0ba303de9
@@ -669,10 +669,10 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: Per-class constructor metadata cached by type
+    note: Header bean metadata cached by developer class
     depends-on:
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/BaseHttpPartParserSession.java: e40791903665c8ebb1b1da5ced343d55582fbef4
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/HttpPartParserSession.java: 989221346154250acd5ffa05b8e121f847777dfc
@@ -916,10 +916,10 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: "SerializedHeader: plain library class with accessors and helpers in module juneau-rest-common-classic"
+    note: Serialized header holder
     depends-on:
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/BaseHttpPartParserSession.java: e40791903665c8ebb1b1da5ced343d55582fbef4
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/HttpPartParserSession.java: 989221346154250acd5ffa05b8e121f847777dfc
@@ -1125,13 +1125,13 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: Name and value pair holder that unwraps supplier values on read.
+    note: Part value holder
     depends-on:
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: 3af33e664f2573d145205bb838fae406eb5d7f5d
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: d5ca36b2be13a24392d5c5c97470ac5a1c53eb24
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: a09db8dcc5f9f33886b16625698ed8f74545ff9d
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 52a07e273d4ada3e0d4a3a7f616867b06c079027
   src/main/java/org/apache/juneau/http/classic/part/BasicPartIterator.java:
     blob: 25e2211bb3fc6f96c5d37c05fb51138af07f0c09
     tier: 1
@@ -1188,10 +1188,10 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: Per-class constructor metadata cached by type
+    note: Part bean metadata cached by developer class
     depends-on:
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/BaseHttpPartParserSession.java: e40791903665c8ebb1b1da5ced343d55582fbef4
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/HttpPartParserSession.java: 989221346154250acd5ffa05b8e121f847777dfc
@@ -1231,10 +1231,10 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: "SerializedPart: plain library class with accessors and helpers in module juneau-rest-common-classic"
+    note: Serialized part holder
     depends-on:
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/BaseHttpPartParserSession.java: e40791903665c8ebb1b1da5ced343d55582fbef4
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/httppart/HttpPartParserSession.java: 989221346154250acd5ffa05b8e121f847777dfc
@@ -1393,13 +1393,13 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: "HTTP status exception with headers and message; the escaping of angle brackets and ampersand in the full stack message is selected by a caller parameter and no main code calls it."
+    note: Exception type with scrubbing helper
     depends-on:
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: 3af33e664f2573d145205bb838fae406eb5d7f5d
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: d5ca36b2be13a24392d5c5c97470ac5a1c53eb24
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: a09db8dcc5f9f33886b16625698ed8f74545ff9d
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 52a07e273d4ada3e0d4a3a7f616867b06c079027
   src/main/java/org/apache/juneau/http/classic/response/BasicHttpResponse.java:
     blob: 8b43295a011c87e9545abb9d01918c65a37dc32b
     tier: 1
@@ -1407,13 +1407,13 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: "Response holder with status line, headers and entity; default body is the reason phrase; freeze support for unmodifiable copies"
+    note: Response bean base class
     depends-on:
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: 3af33e664f2573d145205bb838fae406eb5d7f5d
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: d5ca36b2be13a24392d5c5c97470ac5a1c53eb24
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: a09db8dcc5f9f33886b16625698ed8f74545ff9d
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 52a07e273d4ada3e0d4a3a7f616867b06c079027
   src/main/java/org/apache/juneau/http/classic/response/Conflict.java:
     blob: 2c269cb7c19c5c784be809fe6ae32d16db4ac1db
     tier: 1

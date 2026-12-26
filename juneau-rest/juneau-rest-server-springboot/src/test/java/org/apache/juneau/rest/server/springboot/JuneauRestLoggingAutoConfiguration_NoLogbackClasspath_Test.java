@@ -27,8 +27,6 @@ import org.springframework.boot.builder.*;
 
 /**
  * Verifies startup remains healthy when Logback is excluded from the runtime classpath.
- *
- * @since 10.0.0
  */
 @org.apache.juneau.testing.SpringbootTest
 @EnabledIfSystemProperty(named="logback.excluded", matches="true")

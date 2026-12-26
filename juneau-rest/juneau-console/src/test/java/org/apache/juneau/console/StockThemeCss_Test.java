@@ -31,8 +31,6 @@ import org.junit.jupiter.api.*;
  * same order, same values) to its {@link Theme} constant, and the {@code @media not print} dark block that follows it must be
  * identical to {@link Theme#getDarkTokens()}, so a change to a {@link Theme} that is not mirrored
  * into its stylesheet (or vice-versa) fails the build rather than silently serving a stale palette.
- *
- * @since 10.0.0
  */
 class StockThemeCss_Test extends TestBase {
 

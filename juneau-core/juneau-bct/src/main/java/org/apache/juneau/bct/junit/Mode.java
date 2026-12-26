@@ -27,8 +27,6 @@ package org.apache.juneau.bct.junit;
  * 	<li class='ja'>{@link TestBean} - The annotation that carries this mode selector.
  * 	<li class='jc'>{@link JuneauBeanStoreExtension} - The JUnit 5 extension that honors this mode.
  * </ul>
- *
- * @since 10.0.0
  */
 public enum Mode {
 

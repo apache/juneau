@@ -25,8 +25,6 @@ import org.junit.jupiter.api.*;
 
 /**
  * Tests {@link Adaptation} — both factory methods and {@code isStream()} branches.
- *
- * @since 10.0.0
  */
 class Adaptation_Test extends TestBase {
 

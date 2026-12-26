@@ -33,8 +33,6 @@ import com.sun.net.httpserver.*;
 /**
  * Tests for {@link McpProtectedResourceMetadataClient}: PRM parse/fetch and authorization-server discovery + issuer
  * validation, exercised against an in-JVM stub.
- *
- * @since 10.0.0
  */
 class McpProtectedResourceMetadataClient_Test extends TestBase {
 

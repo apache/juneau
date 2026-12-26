@@ -37,12 +37,35 @@ import org.junit.jupiter.api.*;
  * 		{@code javaVersion} present.
  * 	<li>The host's own endpoints are unaffected by the mounted child.
  * </ul>
- *
- * @since 10.0.0
  */
 class VersionResource_Test extends TestBase {
 
+	/** The resource is read-only and open by default; an explicit level is applied as given. */
+	@Rest(management="DELEGATE")
+	public static class Open extends VersionResource {}
+
 	@Rest(children={VersionResource.class})
+	public static class Unset extends RestServlet {
+		private static final long serialVersionUID = 1L;
+	}
+
+	@Test void a00_reachableByDefault() throws Exception {
+		MockRestClient.buildLax(Unset.class).get("/version").run().assertStatus(200);
+	}
+
+	@Rest(management="DENY")
+	public static class ExplicitDenyChild extends VersionResource {}
+
+	@Rest(children={ExplicitDenyChild.class})
+	public static class Denied extends RestServlet {
+		private static final long serialVersionUID = 1L;
+	}
+
+	@Test void a00b_explicitDenyCloses() throws Exception {
+		MockRestClient.buildLax(Denied.class).get("/version").run().assertStatus(403);
+	}
+
+	@Rest(children={Open.class})
 	public static class A extends RestServlet {
 		private static final long serialVersionUID = 1L;
 		@RestGet(path="/items") public String items() { return "items"; }

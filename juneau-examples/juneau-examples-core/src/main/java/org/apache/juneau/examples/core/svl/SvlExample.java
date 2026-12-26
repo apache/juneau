@@ -35,7 +35,8 @@ public class SvlExample {
 	})
 	public static void main(String[] args) {
 
-		var vr = VarResolver.DEFAULT;
+		// switch, replaceRegex and extract are outside VarResolver.DEFAULT_ALLOWED_FUNCTIONS, so allow them explicitly.
+		var vr = VarResolver.DEFAULT.copy().allowFunctions("switch", "replaceRegex", "extract").build();
 
 		// ${E:key[:default]} for getting environment variables
 		System.out.println(vr.resolve("JAVA_HOME=${E:JAVA_HOME: not defined}"));

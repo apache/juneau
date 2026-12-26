@@ -34,8 +34,6 @@ import org.apache.juneau.rest.server.processor.*;
  * 	<li class='ja'>{@link Mixin}
  * 	<li class='ja'>{@link Rest#mixinDefs()}
  * </ul>
- *
- * @since 10.0.0
  */
 public class MixinAnnotation {
 

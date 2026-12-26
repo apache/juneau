@@ -27,7 +27,5 @@
  * <p>
  * The {@code /loggers}, {@code /metrics}, and dump endpoints live in the {@code juneau-rest-server} module's
  * {@code org.apache.juneau.rest.server.management} package, where only the REST server machinery is needed.
- *
- * @since 10.0.0
  */
 package org.apache.juneau.microservice.management;

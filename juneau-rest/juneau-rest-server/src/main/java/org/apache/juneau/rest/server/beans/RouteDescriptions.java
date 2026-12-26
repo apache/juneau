@@ -33,7 +33,6 @@ import java.util.*;
  * </ul>
  *
  * @serial exclude
- * @since 10.0.0
  */
 public class RouteDescriptions extends ArrayList<RouteDescription> {
 	private static final long serialVersionUID = 1L;

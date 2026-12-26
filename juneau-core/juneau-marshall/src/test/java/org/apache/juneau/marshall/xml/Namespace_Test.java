@@ -126,4 +126,19 @@ class Namespace_Test extends TestBase {
 		var ns2 = Namespace.of("foo", "http://foo");
 		assertSame(ns1, ns2);
 	}
+
+	@Test void c06_of_cacheIsBounded() {
+		try {
+			for (var i = 0; i < Namespace.MAX_CACHE_SIZE + 50; i++)
+				Namespace.of("bound" + i, "http://bound/" + i);
+			var late = Namespace.of("bound-late", "http://bound/late");
+			var late2 = Namespace.of("bound-late", "http://bound/late");
+			assertNotSame(late, late2);
+			assertEquals(late, late2);
+			assertEquals(late.hashCode(), late2.hashCode());
+			assertEquals("http://bound/late", late2.getUri());
+		} finally {
+			Namespace.clearCache();
+		}
+	}
 }

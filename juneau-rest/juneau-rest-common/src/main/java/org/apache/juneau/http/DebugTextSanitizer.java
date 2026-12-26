@@ -52,8 +52,6 @@ import static org.apache.juneau.commons.utils.Shorts.*;
  * <h2 class='section'>See Also:</h2><ul>
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerLoggingAndDebugging">Logging / Debugging</a>
  * </ul>
- *
- * @since 10.0.0
  */
 public final class DebugTextSanitizer {
 

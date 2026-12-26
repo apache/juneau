@@ -66,7 +66,7 @@ function load(chartsPath, opts) {
 	opts = opts || {};
 	const errors = [], warnings = [];
 	const fake = fakeEcharts();
-	const window = { echarts: fake.echarts, JuneauViews: {}, ...opts.window || {} };
+	const window = { echarts: fake.echarts, JuneauViews: {}, ...opts.window };
 	const sandbox = {
 		window, console: { error: m => errors.push(String(m)), warn: m => warnings.push(String(m)), log: () => {} },
 		setTimeout, clearTimeout, AbortController,

@@ -39,7 +39,7 @@ def status_word(raw):
     if "cancelled" in raw:
         return "cancelled"
     if "exit " in raw:
-        digits = re.match(r"[0-9]*", raw.rsplit("exit ", 1)[1]).group()
+        digits = re.match(r"\d*", raw.rsplit("exit ", 1)[1]).group()
         return "ok" if digits == "0" else "failed (exit %s)" % digits
     return raw
 
@@ -117,7 +117,8 @@ def parse_snapshot(text, run, self_pane):
     leader = next((r[2] for r in rows if r[0] == run), "")
     log = next((r for r in rows if r[1] == run and r[2] == "follower" and r[0] != self_pane), None)
     mine = next((r for r in rows if r[0] == self_pane), None)
-    hidden = 1 if log and log[3] and log[3] != (mine[3] if mine else "") else 0
+    mine_window = mine[3] if mine else ""
+    hidden = 1 if log and log[3] and log[3] != mine_window else 0
     return Snapshot(leader, log[0] if log else "", hidden, mine[4] if mine else "")
 
 
@@ -127,7 +128,7 @@ class KeyParser:
     def __init__(self):
         self.seq = None
 
-    def feed(self, data):
+    def feed(self, data):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
         actions = []
         for ch in data:
             if self.seq is not None:
@@ -227,7 +228,7 @@ class Toolbar:
         sys.stdout.write("\r\033[2K" + render_line(s.leader, str(s.hidden), self.title, self.msg, cols, True))
         sys.stdout.flush()
 
-    def loop(self):
+    def loop(self):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
         def die(signum, frame):
             raise SystemExit(130)
         for s in (signal.SIGHUP, signal.SIGINT, signal.SIGTERM):

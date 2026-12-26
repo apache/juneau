@@ -39,7 +39,5 @@ import org.apache.juneau.rest.server.view.*;
  * 	<li class='jc'>{@link ResponseProcessorList}
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/ResponseProcessors">Response Processors</a>
  * </ul>
- *
- * @since 10.0.0
  */
 public interface CatchAllResponseProcessor extends ResponseProcessor {}

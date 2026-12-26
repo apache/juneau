@@ -39,8 +39,6 @@ import org.opensaml.security.credential.*;
  * pinned to a short replay-cache fallback that later expires and re-opens replay.  When a bounding
  * {@code NotOnOrAfter} <i>is</i> present, the replay-cache record must be retained until that resolved instant
  * (plus clock skew), not a fixed default.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"unchecked" // OpenSAML builder-factory getBuilder() returns a raw XMLObjectBuilder that is cast to SAMLObjectBuilder<SubjectConfirmation>

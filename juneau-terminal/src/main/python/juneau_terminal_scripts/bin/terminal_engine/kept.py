@@ -57,7 +57,7 @@ def readonly_message(rc, cancelled):
 def button_box(report, prefix):
     """(row, c1, c2) of the button from a cursor-position report `ESC [ row ; col` (with or without its closing R) read on
     the line below the button, or None."""
-    m = re.search(rb"\[([0-9]+);([0-9]+)R?\Z", report)
+    m = re.search(rb"\[(\d+);(\d+)R?\Z", report)
     if not m:
         return None
     c1 = len(prefix) + 1
@@ -139,7 +139,7 @@ def _rows(fd):
         return 24
 
 
-def kept_wait(prefix, minutes=None, fd=0):
+def kept_wait(prefix, minutes=None, fd=0):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
     """Print PREFIX and the close button, then wait for a click on the button, Enter, or the timeout (minutes).  The button's
     row comes from a cursor-position report taken on the line below it; when that fails, or the line would wrap, any left click closes."""
     def die(signum, frame):

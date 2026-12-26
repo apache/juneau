@@ -370,6 +370,11 @@ public class IniParserSession extends ReaderParserSession implements RecordReada
 			var inner = trimmed.substring(1, trimmed.length() - 1).replace("''", "'");
 			return convertToMemberType(null, inner, targetType);
 		}
+		if (trimmed.length() >= 2 && trimmed.startsWith("\"") && trimmed.endsWith("\"")) {
+			// Double-quoted values carry escapes (used for text containing line breaks).
+			var text = getJson5Parser().read(trimmed, String.class);
+			return convertToMemberType(null, text, targetType);
+		}
 		if (trimmed.startsWith("[") || trimmed.startsWith("{"))
 			return getJson5Parser().read(trimmed, targetType);
 		if (targetType.isNumber()) {
@@ -427,6 +432,18 @@ public class IniParserSession extends ReaderParserSession implements RecordReada
 	private static String stripInlineComment(String value) {
 		if (value == null || !value.contains("#"))
 			return value;
+		if (value.startsWith("\"")) {
+			// Double-quoted value: the closing quote ends it; a backslash escapes the next character.
+			var i = 1;
+			while (i < value.length()) {
+				var c = value.charAt(i);
+				if (c == '"')
+					return value.substring(0, i + 1);
+				// A backslash escapes the next character, so skip it.
+				i += (c == '\\' ? 2 : 1);
+			}
+			return value;
+		}
 		var inQuote = false;
 		for (var i = 0; i < value.length(); i++) {
 			var c = value.charAt(i);

@@ -50,7 +50,8 @@
 	// Directive registry: tab/filter/sort are built in; a page may add more (the built-ins `window`, `ids` and `day` below).
 	// -------------------------------------------------------------------------------------------------------------
 
-	const RESERVED_DIRECTIVES = { tab: true, filter: true, sort: true };
+	const RESERVED_DIRECTIVES = { tab: true, filter: true, search: true, sort: true };
+	const MAX_SORT_KEYS = 8;
 	const DIRECTIVE_NAME_RE = /^[a-z][a-zA-Z0-9]{0,31}$/;
 	const registry = Object.create(null);
 	const directiveOrder = []; // registration order, so encodeState appends ext directives deterministically
@@ -179,6 +180,32 @@
 		};
 	}
 
+	/** Built-in `group` directive: body `region,status:desc`; at most two columns, each with an optional `:desc`. */
+	function groupDirectiveCodec() {
+		return {
+			parse: function (body) {
+				const by = [];
+				const dirs = [];
+				for (const part of String(body || '').split(',')) {
+					const bits = part.split(':');
+					const name = decodeArg(bits[0]).trim();
+					if (name === '' || by.includes(name) || by.length >= 2) {
+						continue;
+					}
+					by.push(name);
+					dirs.push(bits[1] === 'desc' ? 'desc' : 'asc');
+				}
+				return { by: by, dirs: dirs };
+			},
+			serialize: function (v) {
+				return (v?.by || []).map(function (name, i) {
+					return encodeArg(name).replaceAll(':', '%3A') + (v.dirs?.[i] === 'desc' ? ':desc' : '');
+				}).join(',');
+			},
+			isEmpty: function (v) { return ! v?.by || v.by.length === 0; }
+		};
+	}
+
 	function realDay(text) {
 		const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text);
 		if (! m) return null;
@@ -219,8 +246,38 @@
 	}
 
 	// -------------------------------------------------------------------------------------------------------------
-	// Codec: {tab, filters:[{column,expr}], sort:{column,dir}} <-> "tab(x);filter(col=expr);sort(col=dir)"
+	// Codec: {tab, filters:[{column,expr}], search, sort:[{column,dir}]} <-> "tab(x);filter(col=expr);search(text);sort(col=dir,col2=dir)"
 	// -------------------------------------------------------------------------------------------------------------
+
+	/** Normalizes a sort value (array of `{column,dir}`, one such object, or null) to the usable keys, in order. */
+	function sortList(sort) {
+		let list = [];
+		if (Array.isArray(sort)) {
+			list = sort;
+		} else if (sort) {
+			list = [sort];
+		}
+		return list.filter(function (k) { return k && ! isBlank(k.column) && ! isBlank(k.dir); });
+	}
+
+	/**
+	 * Encodes global search text for a `search(...)` body.  The grammar's own separators are {@link encodeArg}-escaped
+	 * (with `%` doubled, as for registered directives, because {@link decodeState} percent-decodes the whole string once);
+	 * the characters a query string would corrupt (`&`, `#`, `+`, space) are then percent-escaped singly so they decode
+	 * back to themselves.
+	 */
+	function encodeSearchBody(text) {
+		return queryEscape(encodeArg(text));
+	}
+
+	/**
+	 * Makes text safe to sit inside the `state` query value: `%` is doubled (because {@link decodeState} percent-decodes
+	 * the whole string once) and `&`, `#`, `+` and space are percent-escaped singly, so they decode back to themselves.
+	 */
+	function queryEscape(text) {
+		return String(text).replaceAll('%', '%25')
+			.replaceAll(/[&#+ ]/g, function (c) { return '%' + c.codePointAt(0).toString(16).toUpperCase().padStart(2, '0'); });
+	}
 
 	/**
 	 * Encodes a live-state object into the `state` value.  Empty/blank facets are omitted; an empty state -> "".
@@ -235,15 +292,20 @@
 		if (!state) return '';
 		const parts = [];
 		if (! isBlank(state.tab))
-			parts.push('tab(' + state.tab + ')');
+			parts.push('tab(' + encodeSearchBody(state.tab) + ')');
 		const filters = state.filters || [];
 		for (const f of filters) {
 			if (f && ! isBlank(f.column) && ! isBlank(f.expr))
-				parts.push('filter(' + clauseEscape(String(f.column)) + '=' + f.expr + ')');
+				parts.push('filter(' + queryEscape(clauseEscape(String(f.column)) + '=' + f.expr) + ')');
 		}
-		const sort = state.sort;
-		if (sort && ! isBlank(sort.column) && ! isBlank(sort.dir))
-			parts.push('sort(' + clauseEscape(String(sort.column)) + '=' + sort.dir + ')');
+		if (typeof state.search === 'string' && state.search !== '') {
+			parts.push('search(' + encodeSearchBody(state.search) + ')');
+		}
+		const sortClauses = sortList(state.sort).slice(0, MAX_SORT_KEYS)
+			.map(function (k) { return clauseEscape(String(k.column)) + '=' + k.dir; });
+		if (sortClauses.length > 0) {
+			parts.push('sort(' + sortClauses.join(',') + ')');
+		}
 		const ext = state.ext || {};
 		for (const extName of directiveOrder) {
 			if (! (extName in ext)) continue;
@@ -383,10 +445,10 @@
 	 * S4: Discarding until the next top-level `;` after a malformed directive.
 	 */
 	function decodeState(str) { // NOSONAR javascript:S3776 -- URL state parsing; complexity is inherent
-		const state = { tab: null, filters: [], sort: null, ext: {} };
+		const state = { tab: null, filters: [], search: '', sort: [], ext: {} };
 		if (str == null) return state;
 		let raw = String(str);
-		if (raw.indexOf('%') >= 0) {
+		if (raw.includes('%')) {
 			try { raw = decodeURIComponent(raw); } catch (e) { /* keep raw on a malformed %-sequence */ } // NOSONAR javascript:S2486 -- a malformed %-sequence keeps the raw text
 		}
 
@@ -398,7 +460,7 @@
 			n = n.trim();
 			if (n === '') return;
 			if (n === 'tab') {
-				state.tab = b;
+				state.tab = decodeArg(b);
 			} else if (n === 'filter') {
 				// Filter body: ClauseParser clauses; keep only non-empty column+expr pairs (URL-state contract).
 				const clauses = parseClauses(b);
@@ -407,12 +469,16 @@
 					const expr = clause.value;
 					if (column !== '' && expr !== '') state.filters.push({ column: column, expr: expr });
 				}
+			} else if (n === 'search') {
+				state.search = decodeArg(b);
 			} else if (n === 'sort') {
-				// Require an unescaped '=' (prior indexOfUnescapedEquals > 0); bare `col` is not a sort directive.
+				// Require an unescaped '=' (a bare `col` is not a sort directive); every clause is one key, in order.
 				if (! hasUnescapedEquals(b)) return;
-				const sortClauses = parseClauses(b);
-				if (sortClauses.length > 0 && sortClauses[0].key !== '')
-					state.sort = { column: sortClauses[0].key, dir: sortClauses[0].value };
+				for (const clause of parseClauses(b)) {
+					if (clause.key !== '' && clause.value !== '' && state.sort.length < MAX_SORT_KEYS) {
+						state.sort.push({ column: clause.key, dir: clause.value });
+					}
+				}
 			} else if (registry[n]) {
 				try {
 					state.ext[n] = registry[n].codec.parse(b);
@@ -500,7 +566,10 @@
 	/** Whether a decoded state carries no tab, no filters, and no sort (i.e. nothing to restore); registered directives count too. */
 	function isEmptyState(state) {
 		if (! state) return true;
-		if (! isBlank(state.tab) || (state.filters && state.filters.length > 0) || state.sort) return false;
+		if (! isBlank(state.tab) || (state.filters?.length > 0)
+			|| (typeof state.search === 'string' && state.search !== '') || sortList(state.sort).length > 0) {
+			return false;
+		}
 		const ext = state.ext || {};
 		for (const name of Object.keys(ext)) {
 			const codec = registry[name]?.codec;
@@ -563,11 +632,14 @@
 
 	/**
 	 * Writes every page source's current value into the address bar, keeping the rest of the live state (tab, filters,
-	 * sort, other directives, other query params).  A null or empty value drops that directive.  Always the normal
-	 * (non-clean) form.
+	 * sort, other directives, other query params).  A null or empty value drops that directive.  Under the clean-address
+	 * option ({@code opts.clean}) the address bar is left alone, as for {@link writeToAddressBar}.
 	 */
-	function syncPage() {
+	function syncPage(opts) {
 		if (! Object.keys(pageSources).length) return false;
+		if (opts?.clean) {
+			return false;
+		}
 		const state = readFromSearch(window.location?.search) || decodeState('');
 		state.ext = state.ext || {};
 		for (const name of Object.keys(pageSources)) {
@@ -594,6 +666,21 @@
 		if (! location) return '';
 		const newSearch = buildSearch(location.search, encodeState(state));
 		return (location.origin || '') + (location.pathname || '') + newSearch + (location.hash || '');
+	}
+
+	/** The longest Copy-link URL, in characters of the final URL.  It bounds the link only, never saving or the address bar. */
+	const MAX_SHARE_URL_LENGTH = 4096;
+
+	/**
+	 * Like {@link buildShareUrl}, but refuses a final URL longer than {@link MAX_SHARE_URL_LENGTH}:
+	 * {@code {ok, url, reason}}, where {@code reason} is {@code 'too-long'} when it was refused.
+	 */
+	function buildShareUrlChecked(location, state) {
+		const url = buildShareUrl(location, state);
+		if (url.length > MAX_SHARE_URL_LENGTH) {
+			return { ok: false, url: url, reason: 'too-long' };
+		}
+		return { ok: true, url: url, reason: null };
 	}
 
 	/** Writes `text` to the clipboard via the async Clipboard API; resolves false (never throws) where it is absent/denied. */
@@ -633,6 +720,9 @@
 		buildSearch: buildSearch,
 		writeToAddressBar: writeToAddressBar,
 		buildShareUrl: buildShareUrl,
+		buildShareUrlChecked: buildShareUrlChecked,
+		MAX_SHARE_URL_LENGTH: MAX_SHARE_URL_LENGTH,
+		MAX_SORT_KEYS: MAX_SORT_KEYS,
 		copy: copy,
 		cleanAddressEnabled: cleanAddressEnabled,
 		resolveOpenState: resolveOpenState,
@@ -645,7 +735,7 @@
 		directiveNames: directiveNames,
 		encodeArg: encodeArg,
 		decodeArg: decodeArg,
-		builtins: { window: windowDirectiveCodec, ids: idsDirectiveCodec, day: dayDirectiveCodec },
+		builtins: { window: windowDirectiveCodec, ids: idsDirectiveCodec, day: dayDirectiveCodec, group: groupDirectiveCodec },
 		// Needs a live table, which this DOM-free module never has: delegates to juneau-views.js at call time, so
 		// either script load order works.
 		setDirective: function (tableEl, name, value) {

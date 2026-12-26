@@ -59,7 +59,6 @@ import org.apache.juneau.rest.server.servlet.*;
  * </ul>
  *
  * @serial exclude
- * @since 10.0.0
  */
 @Rest
 public abstract class ViewServlet extends RestServlet {

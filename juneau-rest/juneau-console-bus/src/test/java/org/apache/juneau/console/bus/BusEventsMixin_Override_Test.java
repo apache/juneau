@@ -123,7 +123,7 @@ class BusEventsMixin_Override_Test extends TestBase {
 		assertEquals(1, CALLS.get());
 
 		var text = GUARDED.post(BusEventsMixin.SESSION_PATH).contentString(BODY).contentType("application/json")
-			.header("Accept", "application/json").header("X-App-Guard", "yes").run().assertStatus(200).getContent().asString();
+			.header("Accept", "application/json").header("Host", "app.example").header("Origin", "http://app.example").header("X-App-Guard", "yes").run().assertStatus(200).getContent().asString();
 		assertEquals(2, CALLS.get());
 		assertTrue(text.contains("sessionId"), text);
 	}
@@ -131,7 +131,7 @@ class BusEventsMixin_Override_Test extends TestBase {
 	@Test void b01_anUnannotatedOverrideInheritsTheRoute() throws Exception {
 		assertEquals(List.of("Plain.openBusSession"), sessionOps(PLAIN));
 		PLAIN.post(BusEventsMixin.SESSION_PATH).contentString(BODY).contentType("application/json")
-			.header("Accept", "application/json").run().assertStatus(200);
+			.header("Accept", "application/json").header("Host", "app.example").header("Origin", "http://app.example").run().assertStatus(200);
 		assertEquals(1, CALLS.get());
 	}
 }

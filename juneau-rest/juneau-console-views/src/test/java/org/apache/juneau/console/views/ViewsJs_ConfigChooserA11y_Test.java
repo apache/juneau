@@ -193,7 +193,7 @@ class ViewsJs_ConfigChooserA11y_Test extends TestBase {
 
 	@Test void e12_detailStripDefaultsAndUpdatesFromBothPanes() {
 		var r = report();
-		assertBean(r, "detailRole,detailLive,detailDefault,detailAvailKey,detailHostileIsText,detailKeyCleared,detailTextHelperNoCol",
+		assertBean(r, "detailRole,detailLive,detailDefault,detailAvailKey,detailSpecialIsText,detailKeyCleared,detailTextHelperNoCol",
 			"status,polite,Click a column to see details.,danger,true,true,Click a column to see details.");
 		assertEquals("Name \u00b7 name \u00b7 sortable \u00b7 searchable \u00b7 shown by default \u2014 The display name.", r.get("detailSelected"));
 		assertEquals("<img src=x onerror=alert(1)> \u00b7 danger \u00b7 not sortable · searchable \u00b7 formats: date/ts-zulu \u00b7 hidden by default \u2014 <b>x</b>", r.get("detailAvail"));

@@ -31,8 +31,6 @@ import org.junit.jupiter.api.*;
 /**
  * Tests for {@link BoundedLruTokenCache} &mdash; size cap, TTL eviction, mixed entry types, and basic
  * threading.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S2925", // Thread.sleep required to test TTL expiry; BoundedLruTokenCache has no clock injection point

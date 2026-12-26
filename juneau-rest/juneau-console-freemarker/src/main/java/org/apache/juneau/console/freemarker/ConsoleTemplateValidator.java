@@ -56,8 +56,6 @@ import freemarker.template.*;
  * 		<jsm>assertTrue</jsm>(<jv>f</jv>.isEmpty(), <jv>f</jv>::toString);
  * 	}
  * </p>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1075", // "/" is the template-name separator, not a file-system path.

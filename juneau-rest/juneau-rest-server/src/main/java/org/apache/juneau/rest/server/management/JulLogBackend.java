@@ -30,8 +30,6 @@ import java.util.logging.*;
  * one, and it carries the original v1 {@code /loggers} behavior so the JUL path is unchanged: reads report each
  * logger's own ({@link Logger#getLevel() configured}) level (empty string when inherited), the root logger is
  * keyed {@code "ROOT"}, and sets are process-lifetime-only via {@link Logger#setLevel(Level)}.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S6548" // Singleton is appropriate for a JUL logging backend — single shared instance per JVM.

@@ -31,8 +31,6 @@ import java.util.regex.*;
  *   HandlerRef <jv>a</jv> = HandlerRef.<jsm>named</jsm>(<js>"orders.refresh"</js>);
  *   HandlerRef <jv>b</jv> = HandlerRef.<jsm>builtin</jsm>(<js>"refresh"</js>);   <jc>// juneau.refresh</jc>
  * </p>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1845", // Instance field name and the NAME pattern constant are distinct, conventionally named members.

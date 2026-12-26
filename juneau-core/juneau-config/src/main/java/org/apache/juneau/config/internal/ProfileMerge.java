@@ -42,8 +42,6 @@ import org.apache.juneau.config.store.*;
  * single internal-INI string via {@link ConfigMap#asIniString()}.  Feeding that merged string back through the normal
  * {@link ConfigMap} parse keeps format handling, variable resolution, and change-listener wiring identical to a
  * single-file config &mdash; profiles are transparent to everything downstream of the store.
- *
- * @since 10.0.0
  */
 public final class ProfileMerge {
 

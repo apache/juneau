@@ -36,21 +36,10 @@ import org.apache.juneau.rest.server.guard.RateLimitGuard.*;
  * <h2 class='section'>Default-deny security posture:</h2>
  *
  * <p>
- * The mixin is annotated with {@link Rest#guards() @Rest(guards=DenyAllGuard.class)}, so every
- * admin path returns {@code 403 Forbidden} until the importer registers a
- * {@link org.apache.juneau.commons.inject.Bean @Bean} {@link RestGuardList} factory on the host.
- * The framework's bean-store override seam <b>replaces</b> the entire annotation-derived guard
- * list (including this deny-all) with the user-supplied chain &mdash; pair the mixin with whatever
- * authentication / authorization story your service uses (bearer-token guard, API-key guard,
- * Spring Security adapter, etc.).
- *
- * <p>
- * <b>Why deny-all rather than a non-existent role-name placeholder?</b> The role-guard approach
- * (declaring a role that no real principal has) has clean semantics but harder ergonomics: the
- * importer overrides by setting the principal's roles to include the placeholder, which couples
- * the host's auth strategy to a framework-internal role name. Replacing a {@link RestGuardList}
- * via {@code @Bean} keeps the override surface narrow &mdash; one factory method on the host
- * &mdash; and matches the way every other Juneau op-context bean is wired.
+ * This class implements {@link ManagementEndpoint}, so every request is refused with {@code 403 Forbidden} until the
+ * host enables management endpoints with {@link Rest#management() @Rest(management)} (<js>"AUTHENTICATED"</js>,
+ * <js>"ROLES"</js> or <js>"DELEGATE"</js>).  The check runs in front of any {@link RestGuardList} the application
+ * registers, and both must pass.
  *
  * <h2 class='section'>Configurable mount prefix:</h2>
  *
@@ -79,16 +68,9 @@ import org.apache.juneau.rest.server.guard.RateLimitGuard.*;
  * <h2 class='figure'>Composition example:</h2>
  *
  * <p class='bjava'>
- * 	<ja>@Rest</ja>(path=<js>"/api"</js>, mixins=AdminMixin.<jk>class</jk>)
+ * 	<jc>// Required: set a management level to unlock the admin paths.</jc>
+ * 	<ja>@Rest</ja>(path=<js>"/api"</js>, mixins=AdminMixin.<jk>class</jk>, management=<js>"ROLES"</js>, managementRoles={<js>"admin"</js>})
  * 	<jk>public class</jk> ApiResource <jk>extends</jk> RestServlet {
- *
- * 		<jc>// Required: register an auth guard chain to unlock the admin paths.</jc>
- * 		<ja>@Bean</ja>(name=<js>"guards"</js>)
- * 		<jk>public</jk> RestGuardList guards(BeanStore <jv>bs</jv>) {
- * 			<jk>return</jk> RestGuardList.<jsm>create</jsm>(<jv>bs</jv>)
- * 				.append(<jk>new</jk> MyBearerTokenGuard())
- * 				.build();
- * 		}
  *
  * 		<ja>@Bean</ja> AdminMixin admin() {
  * 			<jk>return</jk> AdminMixin.<jsm>create</jsm>()
@@ -131,18 +113,14 @@ import org.apache.juneau.rest.server.guard.RateLimitGuard.*;
  * <h2 class='section'>See Also:</h2><ul>
  * 	<li class='jc'>{@link EchoMixin}
  * 	<li class='jc'>{@link RouteIndexMixin}
- * 	<li class='jc'>{@link DenyAllGuard}
+ * 	<li class='jc'>{@link ManagementLevel}
  * 	<li class='jc'>{@link RestGuardList}
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerComposition">REST Server — Mixins and Multi-Mount Paths</a>
  * </ul>
- *
- * @since 10.0.0
  */
 // @formatter:off
-@Rest(
-	guards=DenyAllGuard.class
-)
-public class AdminMixin {
+@Rest
+public class AdminMixin implements ManagementEndpoint {
 
 	/**
 	 * Default thread-name-prefix exclude list: filter out JVM internals, servlet container, and

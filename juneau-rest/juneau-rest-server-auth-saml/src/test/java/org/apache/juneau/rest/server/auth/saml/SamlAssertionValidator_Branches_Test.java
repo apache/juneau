@@ -37,8 +37,6 @@ import net.shibboleth.shared.resolver.*;
 /**
  * Branch-coverage tests for {@link SamlAssertionValidator} — exercises paths that the happy-path
  * and encrypted-assertion tests do not reach.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S5778"  // assertThrows lambdas with chained calls; intermediate invocations do not throw in practice

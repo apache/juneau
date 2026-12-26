@@ -18,6 +18,7 @@ package org.apache.juneau.rest.server.ops;
 
 import org.apache.juneau.marshall.html.*;
 import org.apache.juneau.rest.server.*;
+import org.apache.juneau.rest.server.guard.*;
 import org.apache.juneau.rest.server.servlet.*;
 import org.apache.juneau.rest.server.stats.*;
 
@@ -30,10 +31,17 @@ import org.apache.juneau.rest.server.stats.*;
  * The per-method config travels with the op, while the host-wide navlinks/JSON-schema config
  * lives at the class level on {@link BasicRestServlet}.
  *
- * @since 10.0.0
+ * <h2 class='section'>Default-deny security posture:</h2>
+ *
+ * <p>
+ * This class implements {@link ReadOnlyManagementEndpoint}, so it is reachable by default (the management level is
+ * {@code DELEGATE}) and the application's own guards decide.  Set {@link Rest#management() @Rest(management)} to
+ * <js>"DENY"</js>, <js>"AUTHENTICATED"</js> or <js>"ROLES"</js> to restrict it.  The management check runs in front of any
+ * {@link RestGuardList} the application registers, and both must pass.  A refused request receives a bare
+ * {@code 403 Forbidden}.
  */
 @Rest
-public class StatsMixin extends RestMixin {
+public class StatsMixin extends RestMixin implements ReadOnlyManagementEndpoint {
 
 	/**
 	 * [GET /stats] - Timing statistics.

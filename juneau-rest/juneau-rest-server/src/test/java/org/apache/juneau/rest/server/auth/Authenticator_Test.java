@@ -29,8 +29,6 @@ import jakarta.servlet.http.*;
 
 /**
  * Tests proving {@link AuthFilter} is an {@link Authenticator} and that the functional-interface contract holds.
- *
- * @since 10.0.0
  */
 class Authenticator_Test extends TestBase {
 

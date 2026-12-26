@@ -180,7 +180,7 @@ class ViewsJs_TableBus_Test extends TestBase {
 		assertEquals(1, report.get("registrations"));
 		var h = map(report.get("handler"));
 		assertEquals("[\"reload\",\"clear-selection\",\"select\",\"set-filter\",\"pause-polling\",\"resume-polling\",\"collapse-all\"]", h.get("ops"));
-		assertEquals("[\"filter\"]", h.get("roles"));
+		assertEquals("[\"filter\",\"rows\"]", h.get("roles"));
 		assertEquals(true, h.get("implicitIsTableBus"));
 		assertEquals(true, h.get("filterRoleIsTableBus"));
 		var r = map(report.get("render"));

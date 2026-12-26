@@ -16,3 +16,7 @@
 # target/trace-guard.txt lists each header exactly as it is matched, so write the regex against that text.
 # A JavaScript trace joined from two errors in one console block lists the second as `joined:`; every header of a
 # trace must match some entry for it to be allowed.
+^jakarta\.servlet\.ServletException: java\.lang\.RuntimeException: intentional-postinit-failure$  # JwtTokenValidator_Security_Test deliberately fails servlet init to check the error response
+^jakarta\.servlet\.ServletException: HTTP/1\.1 500 Internal Server Error$  # JwtTokenValidator_Security_Test checks the 500 response for a failing request; the container logs the trace
+^HTTP/1\.1 500 Internal Server Error$  # JwtTokenValidator_Security_Test checks the 500 response for a failing request; the container logs the trace
+^HTTP/1\.1 404 Not Found$  # mcp v20260728 Characterization_Test requests a missing resource on purpose and checks the 404

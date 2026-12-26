@@ -418,6 +418,34 @@ class MavenParserTest(unittest.TestCase):
         events = self._unittest(parser, "Ran 5 tests in 0.1s", "", "OK")
         self.assertEqual([e for e in events if e[0] == "tested"], [("tested", "mvn/mod-a")])
 
+    def test_another_modules_plugin_header_between_the_ran_line_and_its_result_keeps_the_pair(self):
+        parser = self._exec_module()
+        parser.on_line("Ran 6 tests in 0.2s")
+        parser.on_line("[INFO] --- jar:3.3.0:jar (default-jar) @ mod-b ---")
+        events = parser.on_line("OK")
+        self.assertEqual(kinds(events, "tests")[-1], ("tests", "mvn", 6, 0, 0, 0))
+        self.assertEqual(parser.mod["mvn/mod-a"], [6, 0, 0, 0])
+
+    def test_the_owning_modules_own_next_header_voids_its_pending_ran_line(self):
+        parser = self._exec_module()
+        parser.on_line("Ran 6 tests in 0.2s")
+        parser.on_line("[INFO] --- jar:3.3.0:jar (default-jar) @ mod-a ---")
+        self.assertEqual(parser.on_line("OK"), [])
+        self.assertEqual(parser.total, 0)
+
+    def test_a_summary_failure_overrides_a_module_closed_ok_at_the_next_building_line(self):
+        parser = jr.MavenParser()
+        parser.step_id = "mvn"
+        parser.prepare(["mvn", "test"], None, "/nonexistent")
+        sub = parser._sub("mod-a")
+        parser.titles[sub] = "mod-a"
+        parser.open[sub] = ("mod-a", 0.0)
+        parser._end_module(sub, "ok", 1.0)
+        parser.in_summary = True
+        events = parser.on_line("[INFO] mod-a ........................................ FAILURE [  1.0 s]")
+        self.assertIn(("sub_end", sub, "fail", 1000), events)
+        self.assertEqual(parser.failed_modules, ["mod-a"])
+
     def test_a_ran_line_without_a_unittest_result_line_does_not_count(self):
         parser = self._exec_module()
         self.assertEqual(self._unittest(parser, "Ran 5 tests in 0.1s", "something else", "OK"), [])
@@ -436,7 +464,7 @@ class MavenParserTest(unittest.TestCase):
     def test_plugin_lines_and_building_lines_share_one_id_scheme(self):
         parser, events = maven("maven-serial-success.log", cwd="/nonexistent")
         opened = {e[1] for e in kinds(events, "sub_start")}
-        self.assertTrue({e[1] for e in kinds(events, "tests") if e[1] != "mvn"} <= opened)
+        self.assertLessEqual({e[1] for e in kinds(events, "tests") if e[1] != "mvn"}, opened)
 
     def test_a_header_artifact_already_used_by_another_module_is_never_reused(self):
         parser = jr.MavenParser()
@@ -884,6 +912,13 @@ class PytestParserTest(unittest.TestCase):
         p = jr.PytestParser()
         p.step_id = "py"
         return p
+
+    def test_item_pattern_counts_and_stays_fast_on_long_digit_runs(self):
+        self.assertEqual(jr.PytestParser.ITEM.findall("3 passed, 12 failed, 1 warning"),
+                         [("3", "passed"), ("12", "failed"), ("1", "warning")])
+        self.assertEqual(jr.PytestParser.ITEM.findall("x123 passed"), [("123", "passed")])    # the whole digit run, not a suffix of it
+        self.assertEqual(jr.PytestParser.ITEM.findall("9" * 50000 + "!"), [])
+        self.assertEqual(jr.PytestParser.ITEM.findall("9" * 50000 + " passed"), [("9" * 50000, "passed")])
 
     def test_counts_board_lines_and_report(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -1671,7 +1706,7 @@ class ReactorBarParserTest(unittest.TestCase):
             parser.prepare(["mvn", "verify"], None, str(root))
             first = parser._reactor(parser._first_size())
             self.assertEqual(first[1], 1)                 # the jar only, not the pom
-            self.assertEqual(first[-1], True)             # keep
+            self.assertIs(first[-1], True)             # keep
             plain = jr.MavenParser()
             plain.prepare(["mvn", "verify"], None, str(root))
             self.assertEqual(len(plain._reactor(plain._first_size())), 4)     # no keep field

@@ -76,8 +76,6 @@ import org.apache.juneau.rest.server.view.*;
  * 	<li class='jc'>{@link MustacheViewRenderer}
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/MustacheViewSupport">Mustache View Support</a>
  * </ul>
- *
- * @since 10.0.0
  */
 public final class MustacheView implements View {
 

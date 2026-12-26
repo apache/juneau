@@ -28,21 +28,31 @@ class Rest_CrossSite_Test extends TestBase {
 
 	@Rest
 	public static class A extends BasicRestServlet {
+		private static final long serialVersionUID = 1L;
 		@RestPost(path="/x") public String post() { return "ok"; }
 		@RestGet(path="/x") public String get() { return "ok"; }
 	}
 
 	@Rest(allowCrossSite="true")
 	public static class B extends BasicRestServlet {
+		private static final long serialVersionUID = 1L;
 		@RestPost(path="/x") public String post() { return "ok"; }
 	}
 
 	@Rest(allowedOrigins="https://app.example,http://pub.example")
 	public static class C extends BasicRestServlet {
+		private static final long serialVersionUID = 1L;
+		@RestPost(path="/x") public String post() { return "ok"; }
+	}
+
+	@Rest(allowedOrigins="https://app.example,http://pub.example", trustForwardedHeaders="true")
+	public static class D extends BasicRestServlet {
+		private static final long serialVersionUID = 1L;
 		@RestPost(path="/x") public String post() { return "ok"; }
 	}
 
 	private static final MockRestClient c = MockRestClient.buildLax(C.class);
+	private static final MockRestClient d = MockRestClient.buildLax(D.class);
 	private static final MockRestClient a = MockRestClient.buildLax(A.class);
 	private static final MockRestClient b = MockRestClient.buildLax(B.class);
 
@@ -89,7 +99,11 @@ class Rest_CrossSite_Test extends TestBase {
 	}
 
 	@Test void a11_listedForwardedHost_passes() throws Exception {
-		c.post("/x", "").header("Host", "internal").header("X-Forwarded-Host", "pub.example").header("Origin", "https://pub.example").run().assertStatus(200);
+		d.post("/x", "").header("Host", "internal").header("X-Forwarded-Host", "pub.example").header("Origin", "https://pub.example").run().assertStatus(200);
+	}
+
+	@Test void a11b_forwardedHostIgnoredWithoutOptIn() throws Exception {
+		c.post("/x", "").header("Host", "internal").header("X-Forwarded-Host", "pub.example").header("Origin", "https://pub.example").run().assertStatus(403);
 	}
 
 	@Test void a12_sameSiteWithoutOrigin_refused() throws Exception {

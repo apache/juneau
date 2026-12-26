@@ -110,7 +110,10 @@ public class RequestContent {
 		"java:S1450" // Field backs the public fluent parsers(ParserSet) setter; the value is set externally and consumed later in getParserMatch(), so it cannot be a local variable.
 	})
 	private ParserSet parsers;
-	private long maxInput;
+	/** The default cap, in bytes, on the request content when no explicit limit has been set. */
+	static final long DEFAULT_MAX_INPUT = 256L * 1024 * 1024;
+
+	private long maxInput = DEFAULT_MAX_INPUT;
 	private int contentLength;
 	private MediaType mediaType;
 	private Parser parser;
@@ -422,10 +425,12 @@ public class RequestContent {
 
 		var is = req.getHttpServletRequest().getInputStream();
 
-		if (enc == null)
-			return new BoundedServletInputStream(is, maxInput);
+		var limit = effectiveLimit(maxInput);
 
-		return new BoundedServletInputStream(enc.getInputStream(is), maxInput);
+		if (enc == null)
+			return new BoundedServletInputStream(is, limit);
+
+		return new BoundedServletInputStream(enc.getInputStream(is), limit);
 	}
 
 	/**
@@ -489,9 +494,19 @@ public class RequestContent {
 	}
 
 	/**
+	 * Resolves the byte limit applied to the content stream.
+	 *
+	 * @param maxInput The configured max input.  A value of <c>0</c> or less means unlimited.
+	 * @return The limit to enforce.
+	 */
+	static long effectiveLimit(long maxInput) {
+		return maxInput > 0 ? maxInput : Long.MAX_VALUE;
+	}
+
+	/**
 	 * Sets the max input value for this content.
 	 *
-	 * @param value The new value for this setting.
+	 * @param value The new value for this setting.  A value of <c>0</c> or less means unlimited.  The default is 256 MiB.
 	 * @return This object.
 	 */
 	public RequestContent maxInput(long value) {

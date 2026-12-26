@@ -32,8 +32,6 @@ import freemarker.template.*;
  * {@code <@main/>} is a position marker. Markup authored between {@code <@console>} and {@code <@main/>} becomes the
  * {@code header.slots.banner} template, and the page's cards render into {@code <main>} in the shell. It is
  * self-closing &mdash; it takes no body of its own, and it has no attributes.
- *
- * @since 10.0.0
  */
 public final class MainDirectiveModel implements TemplateDirectiveModel {
 

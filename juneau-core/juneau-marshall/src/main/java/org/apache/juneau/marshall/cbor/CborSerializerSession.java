@@ -182,8 +182,10 @@ public class CborSerializerSession extends OutputStreamSerializerSession impleme
 
 		aType = push2(attrName, o, eType);
 
-		if (aType == null)
+		if (aType == null) {
+			pop();   // A push is always paired with a pop, even when it returns null.
 			return out.appendNull();
+		}
 
 		if (isOptional(aType)) {
 			o = getOptionalValue(o);
@@ -321,8 +323,7 @@ public class CborSerializerSession extends OutputStreamSerializerSession impleme
 
 	private boolean willRecurse(BeanPropertyValue v) throws SerializeException {
 		var aType = push2(v.getName(), v.getValue(), (ClassMeta<?>) v.getBeanInfo());
-		if (nn(aType))
-			pop();
+		pop();   // A push is always paired with a pop, even when it returns null.
 		return aType == null;
 	}
 

@@ -16,6 +16,8 @@
  */
 package org.apache.juneau.console.datatables;
 
+import static org.apache.juneau.commons.utils.Shorts.*;
+
 import java.util.*;
 
 /**
@@ -54,8 +56,6 @@ import java.util.*;
  * </p>
  *
  * @param <T> The row type.
- *
- * @since 10.0.0
  */
 public class DataTablesResults<T> {
 
@@ -64,6 +64,10 @@ public class DataTablesResults<T> {
 	private long recordsFiltered;
 	private List<T> data;
 	private String error;
+	private Map<String,Object> aggregates;
+	private Map<String,Object> aggregatesMeta;
+	private List<Map<String,Object>> groups;
+	private Map<String,Object> groupsMeta;
 
 	/**
 	 * Constructor.
@@ -200,6 +204,98 @@ public class DataTablesResults<T> {
 	 */
 	public DataTablesResults<T> setError(String value) {
 		this.error = value;
+		return this;
+	}
+
+	/**
+	 * Returns the footer totals, keyed by column name.
+	 *
+	 * <p>
+	 * Present only when the request asked for them (see {@code DataTablesAggregates}); a column with no countable
+	 * values maps to <jk>null</jk>.
+	 *
+	 * @return The totals, or <jk>null</jk> when the request asked for none.
+	 */
+	public Map<String,Object> getAggregates() {
+		return aggregates;
+	}
+
+	/**
+	 * Sets the footer totals.
+	 *
+	 * @param value The totals, keyed by column name.  Can be <jk>null</jk> to omit the field.
+	 * @return This object.
+	 */
+	public DataTablesResults<T> setAggregates(Map<String,Object> value) {
+		this.aggregates = u(cp(value));
+		return this;
+	}
+
+	/**
+	 * Returns the facts about how the totals were computed: {@code rows} read, {@code truncated} when the scan hit its
+	 * cap, and {@code skipped} per-column counts of values that could not be read as numbers.
+	 *
+	 * @return The totals metadata, or <jk>null</jk> when the request asked for none.
+	 */
+	public Map<String,Object> getAggregatesMeta() {
+		return aggregatesMeta;
+	}
+
+	/**
+	 * Sets the totals metadata.
+	 *
+	 * @param value The metadata.  Can be <jk>null</jk> to omit the field.
+	 * @return This object.
+	 */
+	public DataTablesResults<T> setAggregatesMeta(Map<String,Object> value) {
+		this.aggregatesMeta = value;
+		return this;
+	}
+
+	/**
+	 * Returns the per-group counts and totals of a grouped table.
+	 *
+	 * <p>
+	 * Present only when the request asked for them (see {@code DataTablesAggregates#attachGroups}).  Each entry is
+	 * {@code {key:[...], count:n, aggregates:{column:total}}}, where {@code key} lists the group value of each group column
+	 * (<jk>null</jk> for an empty value) and {@code count} is the number of rows in the group.
+	 *
+	 * @return The groups, or <jk>null</jk> when the request asked for none.
+	 */
+	public List<Map<String,Object>> getGroups() {
+		return groups;
+	}
+
+	/**
+	 * Sets the groups.
+	 *
+	 * @param value The groups.  Can be <jk>null</jk> to omit the field.
+	 * @return This object.
+	 */
+	public DataTablesResults<T> setGroups(List<Map<String,Object>> value) {
+		this.groups = u(cp(value));
+		return this;
+	}
+
+	/**
+	 * Returns the facts about how the groups were computed: {@code rows} read, {@code truncated} when the scan hit its
+	 * cap, and {@code overflow} when the filtered set holds more distinct groups than the limit (no groups are then
+	 * returned).
+	 *
+	 * @return The groups metadata, or <jk>null</jk> when the request asked for none.
+	 */
+	public Map<String,Object> getGroupsMeta() {
+		return groupsMeta;
+	}
+
+	/**
+	 * Sets the groups metadata.
+	 *
+	 * @param value The metadata.  Can be <jk>null</jk> to omit the field.
+	 * @return This object.
+	 */
+	public DataTablesResults<T> setGroupsMeta(Map<String,Object> value) {
+		this.groupsMeta = value;
 		return this;
 	}
 }

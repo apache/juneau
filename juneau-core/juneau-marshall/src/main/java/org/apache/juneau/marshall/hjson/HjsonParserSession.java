@@ -113,15 +113,19 @@ public class HjsonParserSession extends ReaderParserSession implements RecordRea
 			var nextType = tokenizer.peek().type();
 			// Target is String/number/boolean/etc - always lone value (not key:value map)
 			if (!type.isMap() && !type.isBean())
-				return (T) coerceMemberValue(firstVal, type);
+				return (T) coerceMemberValue(trimIfConfigured(firstVal), type);
 			// Target is Map/Bean: COLON means key:value (braceless root)
 			if (nextType == HjsonTokenizer.TokenType.COLON)
 				return (T) readRootBraceless(tokenizer, type, firstVal);
 			// No COLON - lone value (e.g. "1.0" or "true" tokenized as QUOTELESS)
-			return (T) coerceMemberValue(firstVal, type);
+			return (T) coerceMemberValue(trimIfConfigured(firstVal), type);
 		}
 		// NUMBER, TRUE, FALSE, NULL, etc - lone value; use (T) not type.cast (cast fails for boxed->primitive)
 		return (T) coerceMemberValue(readValue(tokenizer, type), type);
+	}
+
+	private String trimIfConfigured(String s) {
+		return s != null && isTrimStrings() ? s.trim() : s;
 	}
 
 	private Object readRootBraceless(HjsonTokenizer t, ClassMeta<?> type, String firstKey) throws IOException, ParseException, ExecutableException {

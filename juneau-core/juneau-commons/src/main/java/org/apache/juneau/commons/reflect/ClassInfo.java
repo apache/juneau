@@ -3129,7 +3129,6 @@ public non-sealed class ClassInfo extends ElementInfo implements Annotatable, Ty
 	 * @param afterFieldInjection A hook run after field/method injection and before {@code @PostConstruct} dispatch.  Can be <jk>null</jk> (no hook).
 	 * @return The same bean instance (for method chaining).
 	 * @throws ExecutableException If any field or method cannot be injected (e.g., required bean not found in the bean store).
-	 * @since 10.0.0
 	 */
 	public <T> T inject(T bean, BeanStore beanStore, Runnable afterFieldInjection) {
 		// Inject into fields.

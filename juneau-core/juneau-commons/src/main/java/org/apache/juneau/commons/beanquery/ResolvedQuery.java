@@ -37,8 +37,6 @@ import java.util.*;
  *
  * <p>
  * The nested {@link SortKey} type is covered by this example.
- *
- * @since 10.0.0
  */
 public final class ResolvedQuery {
 
@@ -124,6 +122,21 @@ public final class ResolvedQuery {
 	/** @return The effective count policy: {@link CountPolicy#NONE}, {@link CountPolicy#MATCHED} or {@link CountPolicy#BOTH}. */
 	public CountPolicy counts() {
 		return counts;
+	}
+
+	/**
+	 * Returns a copy of this query that reads one page: same filter, sort and view, no counts.
+	 *
+	 * <p>
+	 * Not public: {@link BeanQuerySession} uses it to page one already-resolved query, so every page shares the instant
+	 * the query's relative time literals were resolved against.
+	 *
+	 * @param newPosition The first row of the page.
+	 * @param newLimit The page size.
+	 * @return The page query.
+	 */
+	ResolvedQuery pageAt(int newPosition, int newLimit) {
+		return new ResolvedQuery(filter, sort, view, newPosition, newLimit, CountPolicy.NONE, origin);
 	}
 
 	@Override /* Object */

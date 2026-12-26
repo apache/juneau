@@ -37,8 +37,6 @@ import org.junit.jupiter.api.*;
  * 	<li>Custom {@code robotsTxt(...)} body overrides any builder rules.
  * 	<li>Content-Type pinning works for both endpoints.
  * </ul>
- *
- * @since 10.0.0
  */
 class SeoMixin_AsMixin_Test extends TestBase {
 

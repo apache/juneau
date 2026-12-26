@@ -43,8 +43,6 @@ import java.util.stream.*;
  * <p>
  * Both engines (next-generation {@code RestClient.remote(...)} and classic {@code RestClient.getRemote(...)}) call
  * into this single shared class so the deny-list and pin-selection logic are defined exactly once.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S125", // Comments document URI-template blanking; they are not commented-out code.
@@ -351,8 +349,6 @@ public final class RemoteUrlPolicy {
 	 * {@link IllegalArgumentException}), entries are parsed as literals without any DNS lookup, and the ranges never
 	 * re-permit loopback, link-local/metadata, private, CGNAT or any other denied address.  Instances are immutable;
 	 * two instances holding the same set of ranges are equal.
-	 *
-	 * @since 10.0.0
 	 */
 	public static final class AllowedRanges {
 

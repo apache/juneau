@@ -60,8 +60,6 @@ import com.nimbusds.oauth2.sdk.pkce.*;
  * <p>
  * The optional {@link Builder#offlineAccess(boolean)} adds the {@code offline_access} scope so the IdP issues a refresh
  * token that can subsequently drive an {@link McpTokenProvider} refresh-token provider (SEP-2207).
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192" // Duplicated literals (argument/property names) read more clearly inline than as constants
@@ -443,6 +441,9 @@ public class McpAuthorizationCodeAcquirer {
 	 * @throws McpAuthException If the listener cannot start, the wait times out, or the callback fails validation.
 	 * @throws OAuthFlowException If the token-exchange HTTP round-trip fails or the IdP returns an error.
 	 */
+	@SuppressWarnings({
+		"resource" // expectState(...) returns the receiver itself for chaining; the receiver is closed by the try-with-resources below.
+	})
 	public OAuthToken acquire(Duration timeout) {
 		reqnn("timeout", timeout);
 		LoopbackRedirectReceiver receiver;

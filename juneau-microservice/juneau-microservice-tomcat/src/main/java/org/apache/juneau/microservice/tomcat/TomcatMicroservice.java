@@ -52,8 +52,6 @@ import jakarta.servlet.*;
  * at the path declared by its {@link org.apache.juneau.rest.server.Rest @Rest} annotation.  Consumers
  * who want full control over the bean store / configuration classes / listener wiring should call
  * {@link Microservice#create()} directly &mdash; this facade is a thin convenience over that builder.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S112", // throws Exception intentional - mirrors Microservice.start() lifecycle contract.

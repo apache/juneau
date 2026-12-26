@@ -35,7 +35,5 @@
  * 	<li class='jc'>{@link org.apache.juneau.console.widgets.CalendarDef CalendarDef}
  * 	<li class='jc'>{@link org.apache.juneau.console.widgets.ServerValues ServerValues}
  * </ul>
- *
- * @since 10.0.0
  */
 package org.apache.juneau.console.widgets;

@@ -33,8 +33,6 @@ import freemarker.template.*;
  * 	<jv>home</jv>.add(<js>"about"</js>, <js>"About"</js>, <js>"/home/about"</js>);
  * 	<jv>root</jv>.find(List.<jsm>of</jsm>(<js>"home"</js>, <js>"about"</js>)).map(NavNode::label);  <jc>// Optional[About]</jc>
  * </p>
- *
- * @since 10.0.0
  */
 public final class NavNode {
 

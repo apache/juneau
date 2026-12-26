@@ -23,8 +23,6 @@ import org.apache.juneau.rest.server.springboot.*;
 
 /**
  * Top-level Spring Boot host resource used by logging propagation integration tests.
- *
- * @since 10.0.0
  */
 @Rest
 public class RestDebugLoggingPropagation_HostResource extends BasicSpringRestServlet {

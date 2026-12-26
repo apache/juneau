@@ -103,7 +103,7 @@ class Metrics_Test extends TestBase {
 	// B. Mixin flavor — scrape present
 	// =================================================================================
 
-	@Rest(mixins={MetricsMixin.class})
+	@Rest(management="DELEGATE", mixins={MetricsMixin.class})
 	public static class A extends BasicRestServlet {
 		private static final long serialVersionUID = 1L;
 		@Bean public MeterRegistry registry() { return new ScrapeableRegistry(); }
@@ -114,11 +114,32 @@ class Metrics_Test extends TestBase {
 		c.get("/metrics").run().assertStatus(200).assertContent().asString().isContains("demo_total");
 	}
 
+	// Read-only management endpoint: reachable with no @Rest(management) set.
+	@Rest(mixins={MetricsMixin.class})
+	public static class AUnset extends BasicRestServlet {
+		private static final long serialVersionUID = 1L;
+		@Bean public MeterRegistry registry() { return new ScrapeableRegistry(); }
+	}
+
+	@Test void b02_reachableByDefault() throws Exception {
+		MockRestClient.buildLax(AUnset.class).get("/metrics").run().assertStatus(200).assertContent().asString().isContains("demo_total");
+	}
+
+	@Rest(management="DENY", mixins={MetricsMixin.class})
+	public static class ADeny extends BasicRestServlet {
+		private static final long serialVersionUID = 1L;
+		@Bean public MeterRegistry registry() { return new ScrapeableRegistry(); }
+	}
+
+	@Test void b03_explicitDenyCloses() throws Exception {
+		MockRestClient.buildLax(ADeny.class).get("/metrics").run().assertStatus(403);
+	}
+
 	// =================================================================================
 	// C. Degrade cleanly — non-scrapeable registry and no registry both yield 501
 	// =================================================================================
 
-	@Rest(mixins={MetricsMixin.class})
+	@Rest(management="DELEGATE", mixins={MetricsMixin.class})
 	public static class B extends BasicRestServlet {
 		private static final long serialVersionUID = 1L;
 		@Bean public MeterRegistry registry() { return new SimpleMeterRegistry(); }
@@ -129,7 +150,7 @@ class Metrics_Test extends TestBase {
 		c.get("/metrics").run().assertStatus(501);
 	}
 
-	@Rest(mixins={MetricsMixin.class})
+	@Rest(management="DELEGATE", mixins={MetricsMixin.class})
 	public static class C extends BasicRestServlet {
 		private static final long serialVersionUID = 1L;
 	}
@@ -145,7 +166,7 @@ class Metrics_Test extends TestBase {
 
 	// A routed child resolves beans from its own bean store (not the parent host's), so the registry bean
 	// is declared on the child subclass — mirroring the HealthResource child-flavor test precedent.
-	@Rest(path="/metrics")
+	@Rest(management="DELEGATE", path="/metrics")
 	public static class MetricsChild extends MetricsResource {
 		@Bean public MeterRegistry registry() { return new ScrapeableRegistry(); }
 	}
@@ -158,5 +179,47 @@ class Metrics_Test extends TestBase {
 	@Test void d01_resourceRendersScrape() throws Exception {
 		var c = MockRestClient.buildLax(D.class);
 		c.get("/metrics").run().assertStatus(200).assertContent().asString().isContains("demo_total");
+	}
+
+	// =================================================================================
+	// E. Open by default (read-only endpoint)
+	// =================================================================================
+
+	@Rest(mixins={MetricsMixin.class})
+	public static class E extends BasicRestServlet {
+		private static final long serialVersionUID = 1L;
+		@Bean public MeterRegistry registry() { return new ScrapeableRegistry(); }
+	}
+
+	@Test void e01_mixinReachableByDefault() throws Exception {
+		MockRestClient.buildLax(E.class).get("/metrics").run().assertStatus(200);
+	}
+
+	@Rest(path="/metrics")
+	public static class DeniedChild extends MetricsResource {
+		@Bean public MeterRegistry registry() { return new ScrapeableRegistry(); }
+	}
+
+	@Rest(children={DeniedChild.class})
+	public static class F extends BasicRestServlet {
+		private static final long serialVersionUID = 1L;
+	}
+
+	@Test void e02_resourceReachableByDefault() throws Exception {
+		MockRestClient.buildLax(F.class).get("/metrics").run().assertStatus(200);
+	}
+
+	@Rest(management="DENY", path="/metrics")
+	public static class ExplicitDenyChild extends MetricsResource {
+		@Bean public MeterRegistry registry() { return new ScrapeableRegistry(); }
+	}
+
+	@Rest(children={ExplicitDenyChild.class})
+	public static class G extends BasicRestServlet {
+		private static final long serialVersionUID = 1L;
+	}
+
+	@Test void e03_resourceExplicitDenyCloses() throws Exception {
+		MockRestClient.buildLax(G.class).get("/metrics").run().assertStatus(403);
 	}
 }

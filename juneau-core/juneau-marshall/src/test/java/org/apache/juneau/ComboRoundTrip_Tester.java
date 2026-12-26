@@ -30,6 +30,8 @@ import org.apache.juneau.marshall.*;
 import org.apache.juneau.marshall.csv.*;
 import org.apache.juneau.marshall.html.*;
 import org.apache.juneau.marshall.ini.*;
+import org.apache.juneau.marshall.ion.*;
+import org.apache.juneau.marshall.javaprops.*;
 import org.apache.juneau.marshall.json.*;
 import org.apache.juneau.marshall.json5.*;
 import org.apache.juneau.marshall.json5l.*;
@@ -38,6 +40,8 @@ import org.apache.juneau.marshall.markdown.*;
 import org.apache.juneau.marshall.msgpack.*;
 import org.apache.juneau.marshall.parser.*;
 import org.apache.juneau.marshall.serializer.*;
+import org.apache.juneau.marshall.avro.*;
+import org.apache.juneau.marshall.smile.*;
 import org.apache.juneau.marshall.toml.*;
 import org.apache.juneau.marshall.uon.*;
 import org.apache.juneau.marshall.urlencoding.*;
@@ -136,6 +140,11 @@ public class ComboRoundTrip_Tester<T> {
 		public Builder<T> csv(String value) { expected.put("csv", value); return this; }
 		public Builder<T> toml(String value) { expected.put("toml", value); return this; }
 		public Builder<T> ini(String value) { expected.put("ini", value); return this; }
+		public Builder<T> javaprops(String value) { expected.put("javaprops", value); return this; }
+		public Builder<T> smile(String value) { expected.put("smile", value); return this; }
+		public Builder<T> avro(String value) { expected.put("avro", value); return this; }
+		public Builder<T> ion(String value) { expected.put("ion", value); return this; }
+		public Builder<T> ionBinary(String value) { expected.put("ionBinary", value); return this; }
 		public Builder<T> markdown(String value) { expected.put("markdown", value); return this; }
 
 		public ComboRoundTrip_Tester<T> build() {
@@ -195,6 +204,11 @@ public class ComboRoundTrip_Tester<T> {
 		serializers.put("csv", create(b, CsvSerializer.create()));
 		serializers.put("toml", create(b, TomlSerializer.DEFAULT.copy().addBeanTypes().addRootType()));
 		serializers.put("ini", create(b, IniSerializer.DEFAULT.copy().addBeanTypes().addRootType()));
+		serializers.put("javaprops", create(b, JavaPropsSerializer.DEFAULT.copy().addBeanTypes().addRootType()));
+		serializers.put("smile", create(b, SmileSerializer.create().addBeanTypes().addRootType()));
+		serializers.put("avro", create(b, AvroSerializer.create().addBeanTypes().addRootType()));
+		serializers.put("ion", create(b, IonSerializer.create().addBeanTypes().addRootType()));
+		serializers.put("ionBinary", create(b, IonBinarySerializer.create().addBeanTypes().addRootType()));
 		serializers.put("markdown", create(b, MarkdownSerializer.create().keepNullProperties().addBeanTypes().addRootType()));
 
 		parsers.put("json", create(b, JsonParser.DEFAULT.copy()));
@@ -226,6 +240,11 @@ public class ComboRoundTrip_Tester<T> {
 		parsers.put("csv", create(b, CsvParser.create()));
 		parsers.put("toml", create(b, TomlParser.DEFAULT.copy()));
 		parsers.put("ini", create(b, IniParser.DEFAULT.copy()));
+		parsers.put("javaprops", create(b, JavaPropsParser.DEFAULT.copy()));
+		parsers.put("smile", create(b, SmileParser.DEFAULT.copy()));
+		parsers.put("avro", create(b, AvroParser.DEFAULT.copy()));
+		parsers.put("ion", create(b, IonParser.DEFAULT.copy()));
+		parsers.put("ionBinary", create(b, IonBinaryParser.DEFAULT.copy()));
 		parsers.put("markdown", create(b, MarkdownParser.create()));
 
 		jsonForEquivalency = (JsonSerializer) serializers.get("json");

@@ -1,0 +1,200 @@
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package org.apache.juneau.marshall.marshaller;
+
+import org.apache.juneau.marshall.ion.*;
+import java.io.*;
+import java.lang.reflect.*;
+import org.apache.juneau.marshall.parser.*;
+import org.apache.juneau.marshall.serializer.*;
+
+/**
+ * A pairing of an {@link IonSerializer} and {@link IonParser} into a single class with convenience to/of methods.
+ *
+ * <p>
+ * The general idea is to combine a single serializer and parser inside a simplified API for serializing and parsing POJOs.
+ *
+ * <h2 class='figure'>Examples:</h2>
+ * <p class='bjava'>
+ * 	<jc>// Using instance.</jc>
+ * 	Ion <jv>ion</jv> = <jk>new</jk> Ion();
+ * 	MyPojo <jv>myPojo</jv> = <jv>ion</jv>.read(<jv>string</jv>, MyPojo.<jk>class</jk>);
+ * 	String <jv>string</jv> = <jv>ion</jv>.write(<jv>myPojo</jv>);
+ * </p>
+ * <p class='bjava'>
+ * 	<jc>// Using DEFAULT instance.</jc>
+ * 	MyPojo <jv>myPojo</jv> = Ion.<jsf>DEFAULT</jsf>.read(<jv>string</jv>, MyPojo.<jk>class</jk>);
+ * 	String <jv>string</jv> = Ion.<jsf>DEFAULT</jsf>.write(<jv>myPojo</jv>);
+ * </p>
+ *
+ * <h2 class='figure'>Example output:</h2>
+ * <p class='bcode'>
+ * 	{name:"Alice",age:30,tags:["a","b"]}
+ * </p>
+ *
+ * <h2 class='section'>Notes:</h2><ul>
+ * 	<li class='note'>Output is Ion 1.0 text (<c>text/ion</c>).
+ * 	<li class='note'>Binary values are written as Ion blobs (<c>{{ base64 }}</c>).
+ * </ul>
+ *
+ * <p class='bjava'>
+ *	<jc>// Using static shortcuts.</jc>
+ * 	MyPojo <jv>myPojo</jv> = Ion.<jsm>to</jsm>(<jv>string</jv>, MyPojo.<jk>class</jk>);
+ * 	String <jv>string</jv> = Ion.<jsm>of</jsm>(<jv>myPojo</jv>);
+ * </p>
+ *
+ * <h2 class='section'>See Also:</h2><ul>
+ * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/Marshallers">Marshallers</a>
+ * </ul>
+ */
+public class Ion extends CharMarshaller {
+
+	/** Default reusable instance. */
+	public static final Ion DEFAULT = new Ion();
+
+	/**
+	 * Serializes a POJO to a <c>String</c> using the {@link #DEFAULT} marshaller.
+	 *
+	 * <p>
+	 * A shortcut for calling <c><jsf>DEFAULT</jsf>.write(<jv>object</jv>)</c>.
+	 *
+	 * @param object The object to serialize.
+	 * @return The serialized object.
+	 * @throws SerializeException If a problem occurred trying to convert the output.
+	 */
+	public static String of(Object object) throws SerializeException {
+		return DEFAULT.write(object);
+	}
+
+	/**
+	 * Parses an input into the specified object type using the {@link #DEFAULT} marshaller.
+	 *
+	 * <p>
+	 * A shortcut for calling <c><jsf>DEFAULT</jsf>.read(<jv>input</jv>, <jv>type</jv>)</c>.
+	 *
+	 * @param <T> The class type of the object being created.
+	 * @param input The input.
+	 * @param type The object type to create.
+	 * @return The parsed object.
+	 * @throws ParseException Malformed input encountered.
+	 */
+	public static <T> T to(String input, Class<T> type) throws ParseException {
+		return DEFAULT.read(input, type);
+	}
+
+	/**
+	 * Parses an input into the specified parameterized object type using the {@link #DEFAULT} marshaller.
+	 *
+	 * <p>
+	 * A shortcut for calling <c><jsf>DEFAULT</jsf>.read(<jv>input</jv>, <jv>type</jv>, <jv>args</jv>)</c>.
+	 *
+	 * @param <T> The class type of the object to create.
+	 * @param input The input.
+	 * @param type The object type to create.
+	 * @param args The type arguments of the class if it's a collection or map.
+	 * @return The parsed object.
+	 * @throws ParseException Malformed input encountered.
+	 */
+	public static <T> T to(String input, Type type, Type... args) throws ParseException {
+		return DEFAULT.read(input, type, args);
+	}
+
+	/**
+	 * Parses the contents of a {@link Reader} into the specified object type using the {@link #DEFAULT} marshaller.
+	 *
+	 * <p>
+	 * A shortcut for calling <c><jsf>DEFAULT</jsf>.read(<jv>input</jv>, <jv>type</jv>)</c> that catches any
+	 * {@link IOException} from the underlying stream and rethrows it as an unchecked {@link ParseException}, so the
+	 * caller is not burdened with a checked exception.
+	 *
+	 * @param <T> The class type of the object being created.
+	 * @param input The input reader.
+	 * @param type The object type to create.
+	 * @return The parsed object.
+	 * @throws ParseException Malformed input encountered or an I/O error occurred on the underlying stream.
+	 */
+	public static <T> T to(Reader input, Class<T> type) throws ParseException {
+		try {
+			return DEFAULT.read(input, type);
+		} catch (IOException e) {
+			throw new ParseException(e);
+		}
+	}
+
+	/**
+	 * Parses the contents of a {@link Reader} into the specified parameterized object type using the {@link #DEFAULT} marshaller.
+	 *
+	 * <p>
+	 * A shortcut for calling <c><jsf>DEFAULT</jsf>.read(<jv>input</jv>, <jv>type</jv>, <jv>args</jv>)</c> that catches any
+	 * {@link IOException} from the underlying stream and rethrows it as an unchecked {@link ParseException}, so the
+	 * caller is not burdened with a checked exception.
+	 *
+	 * @param <T> The class type of the object to create.
+	 * @param input The input reader.
+	 * @param type The object type to create.
+	 * @param args The type arguments of the class if it's a collection or map.
+	 * @return The parsed object.
+	 * @throws ParseException Malformed input encountered or an I/O error occurred on the underlying stream.
+	 */
+	public static <T> T to(Reader input, Type type, Type... args) throws ParseException {
+		try {
+			return DEFAULT.read(input, type, args);
+		} catch (IOException e) {
+			throw new ParseException(e);
+		}
+	}
+
+	/**
+	 * Serializes a POJO to the specified {@link Writer} using the {@link #DEFAULT} marshaller.
+	 *
+	 * <p>
+	 * A shortcut for calling <c><jsf>DEFAULT</jsf>.write(<jv>object</jv>, <jv>output</jv>)</c> that catches any
+	 * {@link IOException} from the underlying stream and rethrows it as an unchecked {@link SerializeException}, so the
+	 * caller is not burdened with a checked exception.
+	 *
+	 * @param object The object to serialize.
+	 * @param output The writer to serialize to.
+	 * @throws SerializeException If a problem occurred trying to convert the output or an I/O error occurred on the underlying stream.
+	 */
+	public static void of(Object object, Writer output) throws SerializeException {
+		try {
+			DEFAULT.write(object, output);
+		} catch (IOException e) {
+			throw new SerializeException(e);
+		}
+	}
+
+	/**
+	 * Constructor.
+	 *
+	 * <p>
+	 * Uses {@link IonSerializer#DEFAULT} and {@link IonParser#DEFAULT}.
+	 */
+	public Ion() {
+		this(IonSerializer.DEFAULT, IonParser.DEFAULT);
+	}
+
+	/**
+	 * Constructor.
+	 *
+	 * @param s The serializer to use.
+	 * @param p The parser to use.
+	 */
+	public Ion(IonSerializer s, IonParser p) {
+		super(s, p);
+	}
+}

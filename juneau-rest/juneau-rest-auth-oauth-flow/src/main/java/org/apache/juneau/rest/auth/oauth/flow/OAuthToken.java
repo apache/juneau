@@ -36,7 +36,6 @@ import java.util.*;
  * @param scope The granted scopes, if the IdP returned a {@code scope} field.
  * @param idToken The OIDC ID token (a JWT), if the flow scope included {@code openid}.  <b>Not validated</b>
  * 	&mdash; see {@link #idToken()}.
- * @since 10.0.0
  */
 public record OAuthToken(
 		String accessToken,

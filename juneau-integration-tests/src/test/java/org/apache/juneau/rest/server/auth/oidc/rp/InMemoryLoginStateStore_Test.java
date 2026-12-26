@@ -29,8 +29,6 @@ import org.junit.jupiter.api.*;
 /**
  * Tests for {@link InMemoryLoginStateStore} &mdash; the shipped single-node, single-use, TTL-bounded,
  * size-bounded default {@link LoginStateStore}.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S5778"  // assertThrows lambdas with chained calls; intermediate invocations do not throw in practice

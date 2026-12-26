@@ -31,8 +31,6 @@ import org.junit.jupiter.api.io.*;
 /**
  * Verifies a hostile {@code Accept-Language} header (e.g. <c>..-..</c>) cannot read files outside the static root
  * nor turn into a server error: the request must produce a clean {@code 404}.
- *
- * @since 10.0.0
  */
 class StaticFiles_HostileLocale_Test extends TestBase {
 

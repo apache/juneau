@@ -48,8 +48,6 @@ import java.util.*;
  *
  * <p>
  * Thread-safe.
- *
- * @since 10.0.0
  */
 public class InMemoryLoginStateStore implements LoginStateStore {
 

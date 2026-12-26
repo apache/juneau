@@ -41,8 +41,6 @@ import org.apache.juneau.console.*;
  * 			.map(<js>"start"</js>, <js>"start"</js>).map(<js>"end"</js>, <js>"end"</js>))
  * 		.chunk(Chunking.<jsm>byDay</jsm>(<js>"start"</js>, <js>"end"</js>)).cache(Cache.<jsm>indexedDb</jsm>()));
  * </p>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S3776" // Validation and rendering chains many independent guards; splitting them adds no clarity.

@@ -38,8 +38,6 @@ import freemarker.template.*;
  * 	  &lt;@card type="html" id="region" subscribes="app.region-picked"&gt;...&lt;/@card&gt;
  * 	&lt;/@page&gt;
  * </p>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192" // Repeated literals are contract wire keys; named constants would obscure the contract shape.

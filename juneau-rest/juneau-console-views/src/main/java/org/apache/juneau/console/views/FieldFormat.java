@@ -20,8 +20,6 @@ package org.apache.juneau.console.views;
  * <p>
  * Each constant carries the lowercase token emitted on {@code format} / {@code data-juneau-field-format}.
  * {@link #TEXT} is omitted from the wire (the default).
- *
- * @since 10.0.0
  */
 public enum FieldFormat {
 

@@ -23,25 +23,25 @@ files:
     blob: c55c78315a69acde25fb868c30a0598a570aabb5
     tier: 1
     tier-source: rules
-    status: reviewed-safe
+    status: needs-review
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: "Log level backend; exposure controlled by the registering mixin"
+    note: ""
     depends-on:
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/management/DumpsManager.java: 99792e6b14cbd7e8f93b704784be47470377eb62
   src/main/java/org/apache/juneau/rest/server/management/logging/LogbackLogBackend.java:
     blob: ad79909a3b58fdbed9a4780035826bf4916013ae
     tier: 1
     tier-source: rules
-    status: reviewed-safe
+    status: needs-review
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: "LogbackLogBackend: plain library class with accessors and helpers in module juneau-rest-server-management-logging"
+    note: ""
     depends-on:
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/management/DumpsManager.java: 99792e6b14cbd7e8f93b704784be47470377eb62

@@ -32,7 +32,7 @@
   ribbon: [
     { type: 'search', id: 'search', group: 'search' },
     { type: 'option', id: 'pending-only', title: 'Pending only', symbol: 'hourglass', column: 'state', value: '$eq(PENDING)', default: true, group: 'filter' },
-    { type: 'export', id: 'export', group: 'export', buttons: [ 'copy', 'csv' ] },
+    { type: 'export', id: 'export-buttons', group: 'export', mode: 'buttons', buttons: [ 'export-copy', 'csv' ] },
     { type: 'linkButton', id: 'link', group: 'export' },
     { type: 'collapseAll', id: 'collapse', group: 'viewing' },
     { type: 'columnSettings', id: 'columns', group: 'viewing' },

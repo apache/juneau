@@ -51,7 +51,7 @@ TITLE = "Juneau symbols"
 SYMBOL_OPEN_RE = re.compile(r"<symbol\s")
 SYMBOL_CLOSE = "</symbol>"
 SYMBOL_ID_RE = re.compile(r'<symbol\s+id="([^"]+)"')
-SYMBOL_VIEWBOX_RE = re.compile(r'<symbol\s+[^>]*viewBox="([^"]+)"')
+SYMBOL_VIEWBOX_RE = re.compile(r'<symbol\s[^>]*viewBox="([^"]+)"')
 
 
 def repo_root(start):

@@ -529,7 +529,6 @@ public final class RestClient implements Closeable {
 		 *
 		 * @param value {@code false} to disable the auto-send interceptor. Default {@code true}.
 		 * @return This object.
-		 * @since 10.0.0
 		 */
 		public Builder sendRequestId(boolean value) {
 			sendRequestId = value;

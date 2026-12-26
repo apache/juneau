@@ -24,8 +24,6 @@ import org.junit.jupiter.api.*;
 
 /**
  * Tests that the console template loader only resolves names inside the console template package.
- *
- * @since 10.0.0
  */
 class ConsoleTemplateLoader_Test extends TestBase {
 

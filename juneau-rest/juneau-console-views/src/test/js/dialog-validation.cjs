@@ -74,7 +74,7 @@ out.confirm_roleAlert = reqErr.getAttribute('role') === 'alert';
 out.confirm_errorTextSet = reqErr.textContent?.length > 0;
 out.describedby_concatHelpAndError = (function () {
 	const d = req.getAttribute('aria-describedby') || '';
-	return d.indexOf('-help') >= 0 && d.indexOf('-error') >= 0;
+	return d.includes('-help') && d.includes('-error');
 })();
 out.focus_firstInvalid = env.getActive() === req;
 

@@ -31,6 +31,7 @@ import org.apache.jena.riot.*;
 import org.apache.juneau.commons.bean.*;
 import org.apache.juneau.commons.utils.*;
 import org.apache.juneau.marshall.*;
+import org.apache.juneau.marshall.html.*;
 import org.apache.juneau.marshall.serializer.*;
 import org.apache.juneau.marshall.xml.*;
 
@@ -183,6 +184,12 @@ public class RdfSerializerSession extends WriterSerializerSession {
 		return XmlUtils.escapeText(s);
 	}
 
+	// Only URIs whose scheme is on the same allow-list used by the HTML serializer are written as resources; others are written as plain text.
+	static boolean isAllowedUriScheme(String uri) {
+		var i = uri.indexOf(':');
+		return i > 0 && HtmlSerializer.Builder.DEFAULT_URI_SCHEMES.contains(uri.substring(0, i).toLowerCase(Locale.ROOT));
+	}
+
 	private String getUri(Object uri) {
 		if (! nn(uri))
 			return null;
@@ -255,7 +262,7 @@ public class RdfSerializerSession extends WriterSerializerSession {
 		} else if (sType.isUri() || isURI) {
 			// RDF URI gate must come before isBean/isMap/isCharSequence: values annotated with Uri (where sType could be String or a bean) need to route through the Resource emission path.  RDF URIs must be absolute to be valid.
 			var uri = getUri(o);
-			if (isAbsoluteUri(uri))
+			if (isAbsoluteUri(uri) && isAllowedUriScheme(uri))
 				n = m.createResource(uri);
 			else
 				n = m.createLiteral(encodeTextInvalidChars(uri));
@@ -441,16 +448,19 @@ public class RdfSerializerSession extends WriterSerializerSession {
 			forEachEntry(c, x -> writeAnything(x, false, object(), "root", null, null));
 		} else {
 			RDFNode n = writeAnything(o, false, getExpectedRootType(o), "root", null, null);
-			Resource r;
-			if (n.isLiteral()) {
-				r = model.createResource();
-				r.addProperty(pValue, n);
-			} else {
-				r = n.asResource();
-			}
+			// A null node means nothing was produced for the root value; the (empty) model is written as-is.
+			if (nn(n)) {
+				Resource r;
+				if (n.isLiteral()) {
+					r = model.createResource();
+					r.addProperty(pValue, n);
+				} else {
+					r = n.asResource();
+				}
 
-			if (isAddRootProp())
-				r.addProperty(pRoot, "true");
+				if (isAddRootProp())
+					r.addProperty(pRoot, "true");
+			}
 		}
 
 		// Use RDFWriter - build() returns RDFWriter which has output(Writer)

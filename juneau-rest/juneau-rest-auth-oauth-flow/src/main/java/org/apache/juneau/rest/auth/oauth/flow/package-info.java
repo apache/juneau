@@ -29,7 +29,5 @@
  * 	<li class='jc'>{@link org.apache.juneau.rest.auth.oauth.flow.OAuthAuthorizationCodeFlow OAuthAuthorizationCodeFlow} (with PKCE)
  * 	<li class='jc'>{@link org.apache.juneau.rest.auth.oauth.flow.OAuthRefreshTokenFlow OAuthRefreshTokenFlow}
  * </ul>
- *
- * @since 10.0.0
  */
 package org.apache.juneau.rest.auth.oauth.flow;

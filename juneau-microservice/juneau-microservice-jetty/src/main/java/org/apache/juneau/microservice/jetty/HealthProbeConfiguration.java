@@ -23,8 +23,6 @@ import jakarta.servlet.*;
 
 /**
  * Opt-in probe configuration that auto-mounts {@link HealthServlet}.
- *
- * @since 10.0.0
  */
 @Configuration
 public class HealthProbeConfiguration {

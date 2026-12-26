@@ -46,7 +46,6 @@ import org.apache.juneau.marshall.html.*;
  * </ul>
  *
  * @serial exclude
- * @since 10.0.0
  */
 @BeanType(properties = "path,methods,summary,description,deprecated", findFluentSetters = true)
 @Response(schema = @Schema(ignore = true))

@@ -59,7 +59,7 @@ public final class PetstoreSqlSchema {
 	public static PetstoreSqlSchema load(String url, PetStore store) throws SQLException {
 		try (var c = DriverManager.getConnection(url); var s = c.createStatement()) {
 			s.execute("CREATE TABLE \"pet\" (\"id\" BIGINT PRIMARY KEY, \"name\" VARCHAR(200), \"species\" VARCHAR(20), \"price\" REAL, \"status\" VARCHAR(20))");
-			s.execute("CREATE TABLE \"order\" (\"id\" BIGINT PRIMARY KEY, \"petId\" BIGINT, \"shipDate\" VARCHAR(30), \"status\" VARCHAR(20))");
+			s.execute("CREATE TABLE \"order\" (\"id\" BIGINT PRIMARY KEY, \"petId\" BIGINT, \"shipDate\" VARCHAR(30), \"status\" VARCHAR(20), \"total\" DOUBLE PRECISION, \"expedited\" BOOLEAN)");
 			// USER is reserved in H2 and Postgres.
 			s.execute("CREATE TABLE \"app_user\" (\"username\" VARCHAR(200) PRIMARY KEY, \"firstName\" VARCHAR(200), \"lastName\" VARCHAR(200), \"email\" VARCHAR(200), \"phone\" VARCHAR(50), \"userStatus\" VARCHAR(20))");
 			s.execute("CREATE TABLE \"audit\" (\"id\" BIGINT PRIMARY KEY, \"at\" TIMESTAMP WITH TIME ZONE, \"actor\" VARCHAR(200), \"action\" VARCHAR(50), \"entity\" VARCHAR(50), \"entityId\" VARCHAR(50), \"detail\" VARCHAR(2000))");
@@ -74,12 +74,14 @@ public final class PetstoreSqlSchema {
 				}
 				p.executeBatch();
 			}
-			try (var p = c.prepareStatement("INSERT INTO \"order\" VALUES (?, ?, ?, ?)")) {
+			try (var p = c.prepareStatement("INSERT INTO \"order\" VALUES (?, ?, ?, ?, ?, ?)")) {
 				for (var x : store.getOrders()) {
 					p.setLong(1, x.getId());
 					p.setLong(2, x.getPetId());
 					p.setString(3, x.getShipDate());
 					p.setString(4, x.getStatus() == null ? null : x.getStatus().name());
+					p.setDouble(5, x.getTotal());
+					p.setBoolean(6, x.isExpedited());
 					p.addBatch();
 				}
 				p.executeBatch();
@@ -150,11 +152,15 @@ public final class PetstoreSqlSchema {
 			.column("petId", NUMERIC)
 			.column("shipDate", TEXT)
 			.column("status", ENUM)
+			.column("total", NUMERIC)
+			.column("expedited", BOOLEAN)
 			.rowMapper((rs, cols) -> new Order()
 				.setId(rs.getLong("id"))
 				.setPetId(rs.getLong("petId"))
 				.setShipDate(rs.getString("shipDate"))
-				.setStatus(rs.getString("status") == null ? null : OrderStatus.valueOf(rs.getString("status"))))
+				.setStatus(rs.getString("status") == null ? null : OrderStatus.valueOf(rs.getString("status")))
+				.setTotal(rs.getDouble("total"))
+				.setExpedited(rs.getBoolean("expedited")))
 			.connectionSupplier(this::connect)
 			.build();
 	}

@@ -44,7 +44,7 @@ from pathlib import Path
 DIST = Path(__file__).resolve().parent
 MODULE = DIST.parent.parent
 PY = MODULE / "src" / "main" / "python"
-REPORTER = MODULE / "src" / "main" / "js" / "playwright_reporter" / "juneau_terminal_playwright.cjs"
+REPORTER = MODULE / "src" / "main" / "js" / "playwright_reporter" / "juneau_terminal_playwright.cjs"  # NOSONAR python:S1192 - a file name repeated across separate build steps; a shared constant adds nothing
 REPO = MODULE.parent
 KINDS = ("wheel", "sdist", "pyz", "tgz")
 NPM_NAME = "@apache/juneau-terminal-playwright"
@@ -127,7 +127,7 @@ def stage(dest, version, pin):
               "juneau_terminal_pytest.py": plugin,                                  # the pytest11 entry point's module
               "juneau_terminal_pytest_plugin/juneau_terminal_pytest.py": plugin,    # the runner's PYTHONPATH copy
               "juneau_terminal_playwright_reporter/juneau_terminal_playwright.cjs": REPORTER,
-              "README.md": MODULE / "README.md", "LICENSE": REPO / "LICENSE", "NOTICE": REPO / "NOTICE"}
+              "README.md": MODULE / "README.md", "LICENSE": REPO / "LICENSE", "NOTICE": REPO / "NOTICE"}  # NOSONAR python:S1192 - a file name repeated across separate build steps; a shared constant adds nothing
     scripts = PY / "juneau_terminal_scripts"
     for f in sorted(scripts.rglob("*")):
         rel = f.relative_to(PY).as_posix()
@@ -137,7 +137,7 @@ def stage(dest, version, pin):
         _write(dest / rel, src.read_bytes(), 0o755 if rel.endswith(".sh") else 0o644)
     pv = python_version(version)
     _write(dest / "juneau_terminal_scripts" / "_build_version.py", (HEADER + VERSION_FILE.format(version=pv)).encode(), 0o644)
-    text = (DIST / "pyproject.toml").read_text().replace("@VERSION@", pv).replace("@HATCHLING@", pin)
+    text = (DIST / "pyproject.toml").read_text().replace("@VERSION@", pv).replace("@HATCHLING@", pin)  # NOSONAR python:S1192 - a file name repeated across separate build steps; a shared constant adds nothing
     _write(dest / "pyproject.toml", text.encode(), 0o644)
     return dest
 

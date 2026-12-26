@@ -53,8 +53,6 @@ import org.apache.juneau.terminal.report.TerminalViewChecks;
  * 		.lazy(<jk>true</jk>)
  * 		.refreshMs(30_000L);
  * </p>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192", // The "chart" literal at the toContractMap call is a map key, not the region type.
@@ -680,8 +678,6 @@ public class RegionDef {
 	 *
 	 * <p>
 	 * Card and tab regions only &mdash; see {@link RegionDef#fields}.
-	 *
-	 * @since 10.0.0
 	 */
 	public static class Field {
 

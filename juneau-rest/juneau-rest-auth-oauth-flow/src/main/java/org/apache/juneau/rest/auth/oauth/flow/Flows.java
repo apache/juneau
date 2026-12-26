@@ -31,8 +31,6 @@ import com.nimbusds.oauth2.sdk.http.*;
  *
  * <p>
  * Centralizes the Nimbus {@code TokenRequest}-to-{@code OAuthToken} round-trip plus the standard error mapping.
- *
- * @since 10.0.0
  */
 public final class Flows {
 

@@ -43,8 +43,6 @@ import org.junit.jupiter.api.*;
  * Each variable class exposes a {@code canResolve(VarResolverSession)} method whose two branches
  * (bean present / bean absent) can be exercised without a live HTTP request by supplying or
  * withholding the required bean(s) in a {@link BasicBeanStore}-backed {@link VarResolverSession}.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // 'store' (BasicBeanStore/WritableBeanStore) instances are short-lived in-memory test fixtures backed by a Map; nothing external to leak.

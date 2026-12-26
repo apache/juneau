@@ -36,8 +36,6 @@ import org.apache.juneau.rest.client.classic.remote.*;
  * <p>
  * It fails closed: a request created by a guarded {@link RestRequest} whose context lacks the marker (one a custom
  * call handler sent with a different context) is refused, not sent unguarded.
- *
- * @since 10.0.0
  */
 final class SsrfGuardMarker {
 

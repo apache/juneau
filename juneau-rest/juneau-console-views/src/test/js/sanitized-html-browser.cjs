@@ -16,7 +16,7 @@
  */
 
 /*
- * sanitized-html-browser.cjs - opt-in Chromium XSS canary for the SANITIZED_HTML detail-field format
+ * sanitized-html-browser.cjs - opt-in Chromium script canary for the SANITIZED_HTML detail-field format
  * (FieldFormat.SANITIZED_HTML), driven by SanitizedHtml_BrowserTest under `mvn -Pjs-tests`.
  *
  * Never runs in a default build.  ViewsJs_RowDetail_Test's b17* battery already proves the copier's
@@ -27,11 +27,11 @@
  *
  *   Usage:  node sanitized-html-browser.cjs <page.html>
  *
- * Loads the REAL served juneau-views.js in headless Chromium and asserts that a hostile expand-JSON
+ * Loads the REAL served juneau-views.js in headless Chromium and asserts that a markup-bearing expand-JSON
  * SANITIZED_HTML value is copied through the allowlist (no script/handler executes), while benign markup
  * (a <b> and a <table>) survives as real elements.
  *
- * This file extends the XSS/benign smoke pair above with four more
+ * This file extends the script/benign smoke pair above with four more
  * real-browser-parser behaviors a regex shim cannot prove:
  *   - HTML entity decoding (decoded text must stay text, never re-parsed into an element).
  *   - <table> foster-parenting (misplaced non-table-structure content is relocated by the HTML5 tree
@@ -58,31 +58,31 @@ const PROBE = async function () {
 	const out = { hasFillSanitizedHtmlSlot: typeof I?.fillSanitizedHtmlSlot === 'function' };
 	if (!out.hasFillSanitizedHtmlSlot) return out;
 
-	window.__juneauSanitizedHtmlXss = 0;
+	window.__juneauSanitizedHtmlScript = 0;
 
 	const slot = document.createElement('div');
 	slot.dataset.juneauField = 'body';
 	slot.dataset.juneauFieldFormat = 'sanitizedHtml';
 	document.body.appendChild(slot);
 
-	// Hostile half: a real <script> plus an <img onerror> - neither may produce an executable node, and a
+	// Special half: a real <script> plus an <img onerror> - neither may produce an executable node, and a
 	// benign <b> alongside them must still survive (proves the copier, not just an empty result).
-	const XSS = '<script>window.__juneauSanitizedHtmlXss=1</script>'
-		+ '<img src=x onerror="window.__juneauSanitizedHtmlXss=1">'
+	const SCRIPT = '<script>window.__juneauSanitizedHtmlScript=1</script>'
+		+ '<img src=x onerror="window.__juneauSanitizedHtmlScript=1">'
 		+ '<b>survivor</b>';
-	I.fillSanitizedHtmlSlot(slot, XSS);
-	out.xssFired = window.__juneauSanitizedHtmlXss === 1;
+	I.fillSanitizedHtmlSlot(slot, SCRIPT);
+	out.scriptFired = window.__juneauSanitizedHtmlScript === 1;
 	out.hasScript = slot.querySelectorAll('script').length > 0;
 	out.hasImg = slot.querySelectorAll('img').length > 0;
-	out.survivorBold = slot.querySelectorAll('b').length === 1 && slot.textContent.indexOf('survivor') >= 0;
+	out.survivorBold = slot.querySelectorAll('b').length === 1 && slot.textContent.includes('survivor');
 
 	// Benign half: a <b>/<table> must render as real elements, not escaped text.
 	const OK = '<p>Hello <b>world</b></p><table><tr><td>1</td><td>2</td></tr></table>';
 	I.fillSanitizedHtmlSlot(slot, OK);
 	out.okHasTable = slot.querySelectorAll('table').length === 1;
 	out.okHasBold = slot.querySelectorAll('b').length === 1;
-	out.okTextHasWorld = slot.textContent.indexOf('world') >= 0;
-	out.okTextHasMarkup = slot.textContent.indexOf('<b>') >= 0;
+	out.okTextHasWorld = slot.textContent.includes('world');
+	out.okTextHasMarkup = slot.textContent.includes('<b>');
 
 	// -------------------------------------------------------------------------------------------------
 	// entity decoding - "&lt;script&gt;" in text content must decode to LITERAL text
@@ -95,7 +95,7 @@ const PROBE = async function () {
 	I.fillSanitizedHtmlSlot(slot, ENTITY);
 	out.entityNoScriptElement = slot.querySelectorAll('script').length === 0;
 	out.entityPSurvived = slot.querySelectorAll('p').length === 1;
-	out.entityTextIsLiteral = slot.textContent.indexOf('<script>alert(1)</script>') >= 0;
+	out.entityTextIsLiteral = slot.textContent.includes('<script>alert(1)</script>');
 
 	// -------------------------------------------------------------------------------------------------
 	// <table> foster-parenting.  A non-table-structure element opened directly inside <table>
@@ -110,18 +110,18 @@ const PROBE = async function () {
 	const fosterSrcWrap = new DOMParser().parseFromString('<body>' + FOSTER, 'text/html').body;
 	const fosterSrcTags = Array.from(fosterSrcWrap.children).map(e => e.tagName);
 	out.fosterSrcOrder = fosterSrcTags;
-	out.fosterSrcBBeforeTable = fosterSrcTags.indexOf('B') >= 0 && fosterSrcTags.indexOf('B') < fosterSrcTags.indexOf('TABLE');
+	out.fosterSrcBBeforeTable = fosterSrcTags.includes('B') && fosterSrcTags.indexOf('B') < fosterSrcTags.indexOf('TABLE');
 
 	I.fillSanitizedHtmlSlot(slot, FOSTER);
 	out.fosterCopyOrder = Array.from(slot.children).map(e => e.tagName);
-	out.fosterCopyBBeforeTable = out.fosterCopyOrder.indexOf('B') >= 0
+	out.fosterCopyBBeforeTable = out.fosterCopyOrder.includes('B')
 		&& out.fosterCopyOrder.indexOf('B') < out.fosterCopyOrder.indexOf('TABLE');
 	out.fosterCopyBNotNestedInTable = slot.querySelector('table b') === null;
 	out.fosterCopyCellSurvived = (() => {
 		const td = slot.querySelector('table td');
 		return td?.textContent === 'cell';
 	})();
-	out.fosterCopySpanSurvived = slot.textContent.indexOf('after') >= 0;
+	out.fosterCopySpanSurvived = slot.textContent.includes('after');
 
 	// -------------------------------------------------------------------------------------------------
 	// <template> - its content lives in an INERT DocumentFragment (`.content`), never in the
@@ -140,8 +140,8 @@ const PROBE = async function () {
 	out.templateNotExecuted = window.__juneauSanitizedHtmlTplExec === 0;
 	out.templateNoTemplateTag = slot.querySelectorAll('template').length === 0;
 	out.templateNoScriptTag = slot.querySelectorAll('script').length === 0;
-	out.templateHiddenTextNotLeaked = slot.textContent.indexOf('hiddentplchild') < 0;
-	out.templateSiblingSurvived = slot.textContent.indexOf('aftertpl') >= 0;
+	out.templateHiddenTextNotLeaked = !slot.textContent.includes('hiddentplchild');
+	out.templateSiblingSurvived = slot.textContent.includes('aftertpl');
 
 	// -------------------------------------------------------------------------------------------------
 	// <noscript> - a DOMParser-created document has no browsing context, so scripting is
@@ -159,8 +159,8 @@ const PROBE = async function () {
 	I.fillSanitizedHtmlSlot(slot, NOS);
 	out.noscriptNotExecuted = window.__juneauSanitizedHtmlNsExec === 0;
 	out.noscriptNoScriptTag = slot.querySelectorAll('script').length === 0;
-	out.noscriptHiddenTextNotLeaked = slot.textContent.indexOf('hiddensnschild') < 0;
-	out.noscriptSiblingSurvived = slot.textContent.indexOf('afterns') >= 0;
+	out.noscriptHiddenTextNotLeaked = !slot.textContent.includes('hiddensnschild');
+	out.noscriptSiblingSurvived = slot.textContent.includes('afterns');
 
 	// -------------------------------------------------------------------------------------------------
 	// namespace / foreign content.  <svg> switches the HTML5 tree builder into the
@@ -182,8 +182,8 @@ const PROBE = async function () {
 	out.svgNotExecuted = window.__juneauSanitizedHtmlSvgExec === 0;
 	out.svgNoScriptTag = slot.querySelectorAll('script').length === 0;
 	out.svgNoAnchorSmuggled = slot.querySelectorAll('a').length === 0;
-	out.svgClickTextNotLeaked = slot.textContent.indexOf('clickme') < 0;
-	out.svgSiblingSurvived = slot.textContent.indexOf('aftersvg') >= 0;
+	out.svgClickTextNotLeaked = !slot.textContent.includes('clickme');
+	out.svgSiblingSurvived = slot.textContent.includes('aftersvg');
 
 	return out;
 };

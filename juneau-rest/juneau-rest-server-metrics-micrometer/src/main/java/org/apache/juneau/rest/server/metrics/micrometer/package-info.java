@@ -48,7 +48,5 @@
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerObservability">Observability — Micrometer + OpenTelemetry</a>
  * 	<li class='link'><a class="doclink" href="https://micrometer.io/">Micrometer</a>
  * </ul>
- *
- * @since 10.0.0
  */
 package org.apache.juneau.rest.server.metrics.micrometer;

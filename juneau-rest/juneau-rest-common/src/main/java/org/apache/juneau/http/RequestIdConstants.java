@@ -28,8 +28,6 @@ package org.apache.juneau.http;
  * <h2 class='section'>See Also:</h2><ul>
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerLoggingAndDebugging">Logging / Debugging</a>
  * </ul>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S115" // Constant mirrors an external protocol literal (the X-Request-Id HTTP header name).

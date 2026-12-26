@@ -35,8 +35,6 @@ import jakarta.servlet.http.*;
 /**
  * End-to-end tests for {@link OidcRelyingParty} driving login &rarr; callback &rarr; authorized-request
  * &rarr; logout against an in-JVM {@link StubIdp}, plus refresh-token rotation and back-channel logout.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S8692" // Nimbus oauth2-oidc-sdk 11.37.2 exposes no clock hook on the ID-token path (IDTokenClaimsVerifier reads new Date() internally), so injecting a clock there would require cloning Nimbus internals; the logout-token path IS clock-injectable and is tested deterministically.

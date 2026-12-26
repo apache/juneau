@@ -277,8 +277,35 @@ public class IniSerializerSession extends WriterSerializerSession implements Rec
 	}
 
 	private String formatSimpleValue(Object value, ClassMeta<?> aType) throws SerializeException {
+		var r = formatSimpleValue0(value, aType);
+		// A value is one line, so text with line breaks is written as an escaped double-quoted string.
+		return hasLineBreak(r) ? doubleQuote(r) : r;
+	}
+
+	private static boolean hasLineBreak(String s) {
+		return s.indexOf('\n') >= 0 || s.indexOf('\r') >= 0;
+	}
+
+	private static String doubleQuote(String s) {
+		var sb = new StringBuilder("\"");
+		for (var i = 0; i < s.length(); i++) {
+			var c = s.charAt(i);
+			switch (c) {
+				case '\\' -> sb.append("\\\\");
+				case '"' -> sb.append("\\\"");
+				case '\n' -> sb.append("\\n");
+				case '\r' -> sb.append("\\r");
+				default -> sb.append(c);
+			}
+		}
+		return sb.append('"').toString();
+	}
+
+	private String formatSimpleValue0(Object value, ClassMeta<?> aType) throws SerializeException {
 		if (aType.isCharSequence() || aType.isUri()) {
 			var s = toString(value);
+			if (hasLineBreak(s))
+				return s;
 			return needsQuoting(s) ? "'" + s.replace("'", "''") + "'" : s;
 		}
 		if (aType.isNumber())
@@ -308,7 +335,7 @@ public class IniSerializerSession extends WriterSerializerSession implements Rec
 		// Whole-string numeric check; mirrors -?\d+(\.\d+)?([eE][+-]?\d+)? (integer part allows leading zeros).
 		if (StringUtils.matchNumberPrefix(s, true) == s.length())
 			return true;
-		if (s.contains("=") || s.contains("[") || s.contains("]") || s.contains("#") || s.contains("\n"))
+		if (s.contains("=") || s.contains("[") || s.contains("]") || s.contains("#") || s.startsWith("\""))
 			return true;
 		var trimmed = s.trim();
 		return !trimmed.equals(s);

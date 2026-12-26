@@ -33,8 +33,6 @@ import org.junit.jupiter.api.*;
  * (registered bean / {@code @Rest(authenticator=)} annotation / {@code @Bean} factory method /
  * {@link RestServlet#createAuthenticator(BeanStore)}), and the per-request fold driving {@code roleGuard} and
  * {@code @Auth}.
- *
- * @since 10.0.0
  */
 class RestContextAuthenticator_Test extends TestBase {
 

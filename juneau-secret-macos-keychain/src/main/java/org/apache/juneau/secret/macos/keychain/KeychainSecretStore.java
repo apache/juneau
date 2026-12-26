@@ -74,8 +74,6 @@ import org.apache.juneau.commons.secret.*;
  * "<i>escaped</i>"</c> for anything else (including a secret containing <c>"</c> or <c>\</c>), or a bare
  * <c>password: </c> for an empty secret.  The hex form is decoded to bytes and then as UTF-8.  The stdout of
  * <c>-g</c> holds only the non-secret item attributes and is ignored.
- *
- * @since 10.0.0
  */
 public class KeychainSecretStore implements SecretStore {
 

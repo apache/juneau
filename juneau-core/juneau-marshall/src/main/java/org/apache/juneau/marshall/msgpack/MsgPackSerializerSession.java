@@ -239,8 +239,10 @@ public class MsgPackSerializerSession extends OutputStreamSerializerSession impl
 		aType = push2(attrName, o, eType);
 
 		// Handle recursion
-		if (aType == null)
+		if (aType == null) {
+			pop();   // A push is always paired with a pop, even when it returns null.
 			return out.appendNull();
+		}
 
 		// Handle Optional<X>
 		if (isOptional(aType)) {
@@ -386,8 +388,7 @@ public class MsgPackSerializerSession extends OutputStreamSerializerSession impl
 
 	private boolean willRecurse(BeanPropertyValue v) throws SerializeException {
 		var aType = push2(v.getName(), v.getValue(), (ClassMeta<?>) v.getBeanInfo());
-		if (nn(aType))
-			pop();
+		pop();   // A push is always paired with a pop, even when it returns null.
 		return aType == null;
 	}
 

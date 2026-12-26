@@ -93,9 +93,9 @@ function ribbonFixture(env) {
 
 function reasonOf(text) {
 	if (!text) return null;
-	if (text.indexOf('could not be completed from this row') >= 0) return 'empty-substitution';
-	if (text.indexOf('could not be resolved') >= 0) return 'unresolved-endpoint';
-	if (text.indexOf('unsafe path') >= 0) return 'unsafe-endpoint';
+	if (text.includes('could not be completed from this row')) { return 'empty-substitution'; }
+	if (text.includes('could not be resolved')) { return 'unresolved-endpoint'; }
+	if (text.includes('unsafe path')) { return 'unsafe-endpoint'; }
 	return 'other';
 }
 

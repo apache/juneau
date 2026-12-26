@@ -77,8 +77,6 @@ import freemarker.template.*;
  * {@link ConsoleChromeMixin#themeAssetUrl(org.apache.juneau.rest.server.RestRequest, String)}) and the optional
  * override block on the {@link PageCapture}, and {@code <@console>} emits both in its head cascade. A {@code <@theme>}
  * authored outside {@code <@console>} is rejected fail-closed (E-18).
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S3776" // Validation and rendering chains many independent guards; splitting them adds no clarity.

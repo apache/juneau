@@ -32,7 +32,8 @@ import org.apache.juneau.commons.inject.*;
  *
  * <p>
  * The first message and stack trace are available to Java callers but are not part of the serialized bean, so
- * statistics output carries only the class name, counts and timestamps.
+ * statistics output carries only the class name, counts and timestamps.  {@link #toString()} does include them, so
+ * keep this object out of client-facing text.
  *
  * <h2 class='section'>See Also:</h2><ul>
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/ExecutionStatistics">REST method execution statistics</a>

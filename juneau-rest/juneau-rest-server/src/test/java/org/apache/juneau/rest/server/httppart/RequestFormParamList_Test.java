@@ -29,8 +29,6 @@ import jakarta.servlet.http.Part;
 /**
  * Tests for the multipart-body size enforcement in {@link RequestFormParamList}, exercised via the
  * package-private {@code checkMultipartLength} overloads.
- *
- * @since 10.0.0
  */
 class RequestFormParamList_Test {
 

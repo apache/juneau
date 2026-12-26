@@ -48,8 +48,6 @@ import java.time.*;
  * 	<jc>// Type a literal the same way for every engine, so a bad value is BAD_VALUE (400) everywhere.</jc>
  * 	Object <jv>v</jv> = SearchType.<jsf>NUMERIC</jsf>.<jsm>parse</jsm>(<js>"42"</js>);  <jc>// BigDecimal("42")</jc>
  * </p>
- *
- * @since 10.0.0
  */
 public enum SearchType {
 
@@ -148,7 +146,6 @@ public enum SearchType {
 	 * @return The parsed value.
 	 * @throws BeanQuerySyntaxException (code {@link BeanQuerySyntaxException.Code#BAD_VALUE BAD_VALUE}) If
 	 * 	{@code value} does not parse for this type ({@link #NUMERIC}, {@link #BOOLEAN} or {@link #TIMESTAMP} only).
-	 * @since 10.0.0
 	 */
 	public Object parse(String value) {
 		return ValueParse.parse(this, value);
@@ -183,7 +180,6 @@ public enum SearchType {
 	 * @return The parsed value.
 	 * @throws BeanQuerySyntaxException (code {@link BeanQuerySyntaxException.Code#BAD_VALUE BAD_VALUE}) If
 	 * 	{@code value} does not parse for this type ({@link #NUMERIC}, {@link #BOOLEAN} or {@link #TIMESTAMP} only).
-	 * @since 10.0.0
 	 */
 	public Object parse(String value, Instant requestTime) {
 		return ValueParse.parse(this, value, reqnn("requestTime", requestTime));

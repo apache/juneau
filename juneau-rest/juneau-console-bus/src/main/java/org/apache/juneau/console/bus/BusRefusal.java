@@ -35,8 +35,6 @@ import org.apache.juneau.marshall.collections.*;
  *     <jk>return</jk> <jv>e</jv>.toJson();   <jc>// {"code":"bus:topic-denied","message":"...","denied":["ops.secret"]}</jc>
  *   }
  * </p>
- *
- * @since 10.0.0
  */
 public final class BusRefusal extends Exception {
 

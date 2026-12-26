@@ -22,7 +22,7 @@ import java.io.*;
 import java.lang.management.*;
 import java.nio.file.*;
 
-import org.apache.juneau.rest.server.*;
+import org.apache.juneau.rest.server.guard.*;
 
 /**
  * Shared worker for the diagnostic dump endpoints ({@code /threaddump}, {@code /heapdump}).
@@ -39,32 +39,16 @@ import org.apache.juneau.rest.server.*;
  * surface that as HTTP 501).
  *
  * <p>
- * Exposure is governed by {@link DumpsSettings} resolved from the bean store; both dumps are
- * <b>deny-by-default</b> &mdash; see {@link DumpsSettings}.
+ * Exposure is governed by the host's management level (the {@code *Mixin} and {@code *Resource} flavors implement
+ * {@link ManagementEndpoint}); both dumps are
+ * <b>deny-by-default</b>.
  *
  * <h2 class='section'>See Also:</h2><ul>
- * 	<li class='jc'>{@link DumpsSettings}
+ * 	<li class='jc'>{@link ManagementEndpoint}
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/ManagementSurface">Management Surface (Actuator-style endpoints)</a>
  * </ul>
- *
- * @since 10.0.0
  */
 public class DumpsManager {
-
-	/**
-	 * Resolves the {@link DumpsSettings} from the host context's bean store, falling back to the deny-all default.
-	 *
-	 * @param context The REST context whose bean store is searched.  May be <jk>null</jk>.
-	 * @return The registered settings, or {@link DumpsSettings#DEFAULT} when none is registered.
-	 */
-	@SuppressWarnings({
-		"resource" // The bean store is owned by the RestContext; this adapter only borrows beans and must not close it.
-	})
-	public DumpsSettings resolveSettings(RestContext context) {
-		if (context == null)
-			return DumpsSettings.DEFAULT;
-		return context.getBeanStore().getBean(DumpsSettings.class).orElse(DumpsSettings.DEFAULT);
-	}
 
 	/**
 	 * Renders a full thread dump from the {@link ThreadMXBean}.

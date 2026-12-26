@@ -466,7 +466,7 @@ def unsubscribe(fn):
 def publish(kind, /, **fields):
     """Call every subscriber with (kind, fields).  Subscribers must not raise; an exception propagates to the
     publisher."""
-    for fn in list(_subscribers):
+    for fn in list(_subscribers):  # NOSONAR python:S7504 - a subscriber may unsubscribe while being called
         fn(kind, fields)
 
 
@@ -656,7 +656,7 @@ def _median(xs):
     return xs[mid] if len(xs) % 2 else (xs[mid - 1] + xs[mid]) / 2
 
 
-def estimate_from(records, sig):
+def estimate_from(records, sig):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
     """Estimate from `records` (oldest first, already filtered to one (step, tool) key): the newest 10 with ok and
     complete, preferring like-for-like `sig` when 3 or more match (spec 5.1)."""
     good = [r for r in records if r.get("ok") and r.get("complete") and r.get("wall_s") is not None][-10:]
@@ -700,7 +700,7 @@ WEIGHT_MIN_SHARE = 0.10     # finished subs must cover this share of history's t
 WEIGHT_RATIO_BOUNDS = (0.25, 4.0)
 
 
-def _weighted_figures(e, done_subs, est):
+def _weighted_figures(done_subs, est):
     """(percent, total) from history's per-sub seconds: progress is the share of history's time the finished subs
     account for, and the total is history's wall time scaled by how the finished subs ran against their history.
     None when the subs cannot say (no history for them, or none of the finished ones is in it)."""
@@ -732,13 +732,13 @@ def _tests_figures(e, tests_done, est):
     return min(99, int(100 * frac)), total
 
 
-def eta_figures(e, k, n, est, done_subs=None, tests_done=None):
+def eta_figures(e, k, n, est, done_subs=None, tests_done=None):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
     """(percent, estimated total seconds, approx) for a running row (spec 5.2); None where nothing can be said.
     The total is None once the row has overrun it, so only elapsed shows.
     `done_subs` ({name: seconds}, the finished subs of a row whose units have uneven costs) weights the figures by
     history's per-sub seconds; failing that, `tests_done` against history's test count does; failing that, every unit
     is taken to cost the same."""
-    weighted = _weighted_figures(e, done_subs, est) or _tests_figures(e, tests_done, est)
+    weighted = _weighted_figures(done_subs, est) or _tests_figures(e, tests_done, est)
     if weighted:
         pct, total = weighted
         return pct, (total if total is not None and total > e else None), True
@@ -767,9 +767,27 @@ def eta_figures(e, k, n, est, done_subs=None, tests_done=None):
     return None, None, False
 
 
+def _pick(*choices, default):
+    """The value of the first (condition, value) pair whose condition holds, else default: a flat stand-in for a
+    chained conditional expression.  Every pair is evaluated up front, so pass only cheap, side-effect-free values."""
+    for condition, value in choices:
+        if condition:
+            return value
+    return default
+
+
 def _step_for(seconds):
     """The coarseness the displayed estimates round to: 5s under a minute, 15s under ten, 30s above."""
-    return 5 if seconds < 60 else 15 if seconds < 600 else 30
+    return _pick((seconds < 60, 5), (seconds < 600, 15), default=30)
+
+
+def _handback_state(r):
+    """The state a row reports in the handback file: fail while running, warn for an ok row that warned."""
+    if r.running:
+        return "fail"
+    if r.status == "ok" and r.warned:
+        return "warn"
+    return r.status
 
 
 def round_estimate(seconds, floor=0):
@@ -798,7 +816,7 @@ def timer_text(e, total):
 Overall = collections.namedtuple("Overall", "percent remaining lower_bound done total")
 
 
-def overall_figures(elapsed, steps):
+def overall_figures(elapsed, steps):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
     """The whole-run figure (spec 6.2).  `elapsed` is the seconds since the session started; `steps` is a list of
     `(id, state, hist_wall_s, running)`, state one of done / running / pending (anything else is ignored) and `running`
     the `(T, e)` of 5.2 for a running step or None.  None when no step still to run has a known figure."""
@@ -836,7 +854,8 @@ def overall_percent(o):
 def overall_text(o):
     """The live region's last line: `Overall  42%  ~2:10 left  · 3 of 7 steps` (`~42%  ~2:10+ left` under a lower
     bound)."""
-    left = f"  ~{fmt_elapsed(o.remaining * 1000)}{'+' if o.lower_bound else ''} left" if o.remaining > 0 or o.lower_bound else ""
+    plus = "+" if o.lower_bound else ""
+    left = f"  ~{fmt_elapsed(o.remaining * 1000)}{plus} left" if o.remaining > 0 or o.lower_bound else ""
     return f"Overall  {overall_percent(o)}{left}  · {o.done} of {o.total} steps"
 
 
@@ -851,11 +870,10 @@ def unit_bar(cells, total, glyphs):
     Computed on demand from `cells` (a bytearray, 0 unfinished / 1 pass / 2 fail / 3 skip / 4 in-flight), never
     stored."""
     out = []
+    names = {UNIT_FAIL: "fail", UNIT_RUN: "run", UNIT_WARN: "warn", UNIT_PASS: "pass", UNIT_SKIP: "skip"}
     for i in range(max(0, total)):
         v = cells[i] if i < len(cells) else 0
-        out.append(glyphs["fail"] if v == UNIT_FAIL else glyphs["run"] if v == UNIT_RUN
-                   else glyphs["warn"] if v == UNIT_WARN
-                   else glyphs["pass"] if v == UNIT_PASS else glyphs["skip"] if v == UNIT_SKIP else glyphs["pending"])
+        out.append(glyphs[names.get(v, "pending")])
     return out
 
 
@@ -931,7 +949,7 @@ class _Setup:
     def __init__(self, row, ids, t0):
         self.row = row              # id of the step row that owns it
         self.ids = list(dict.fromkeys(ids))     # pom module ids, in reactor order, once each
-        self.boxes = {i: None for i in self.ids}    # None while pending, else pass or fail
+        self.boxes = dict.fromkeys(self.ids)    # None while pending, else pass or fail
         self.t0 = t0
         self.ended = False          # every box set, or its owner row ended: the row is permanent (spec 5.4)
         self.held = False           # nested under its owner step: settled, but printed (and drawn live) only until that row ends
@@ -1048,7 +1066,7 @@ class _Row:
                 if m.src == "sub" and m.status not in (None, "skip") and m.ms is not None}
         return {"done_subs": done, "tests_done": self.totals[0] if self.totals else None}
 
-    def unit_view(self):
+    def unit_view(self):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
         """unit_cells for drawing: the units that have started but not ended fill the cells right after the finished
         ones as UNIT_RUN, Maven modules on a module bar and test files on a file bar.  Both bars fill in finish order,
         so an in-flight unit has no cell of its own yet; this shows how many are running, not which.  Only those two
@@ -1165,9 +1183,11 @@ class Board:
 
     def setup_failed(self):
         """The titles of the Setup row's failed pom modules, in reactor order."""
-        owner = self.rows.get(self.setup.row) if self.setup is not None else None
+        if self.setup is None:
+            return []
+        owner = self.rows.get(self.setup.row)
         return [owner.units[i].title if owner is not None and i in owner.units else i
-                for i in self.setup.ids if self.setup.boxes[i] == "fail"] if self.setup is not None else []
+                for i in self.setup.ids if self.setup.boxes[i] == "fail"]
 
     def _end_setup(self):
         """The Setup row goes permanent, once: when every pom box is set or its owner row ends."""
@@ -1332,7 +1352,7 @@ class Board:
             self.plan_estimates[step_id] = est.wall_s if est else None
         return self.plan_estimates[step_id]
 
-    def _overall_steps(self, now):
+    def _overall_steps(self, now):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
         """The plan's steps as overall_figures() takes them, after a parent session's (OVERALL_ENV): its done steps,
         and its pending ones that this plan and these rows do not already cover."""
         started = set(self.rows) | set(self.handed_back)
@@ -1451,7 +1471,7 @@ class Board:
             k = _Row(sid, 1, title, title, self.clock())
             k.parent, k.index, k.pending = r.id, i, state == "pending"
             if not k.pending:
-                k.status, k.ms, k.summary = "fail" if state == "fail" else "skip" if state == "skip" else "ok", 0, summary
+                k.status, k.ms, k.summary = _pick((state == "fail", "fail"), (state == "skip", "skip"), default="ok"), 0, summary
                 k.warned = state == "warn"
             cells.append({"pass": UNIT_PASS, "warn": UNIT_WARN, "fail": UNIT_FAIL, "skip": UNIT_SKIP}.get(state, 0))
             r.kids[sid] = k
@@ -1488,11 +1508,11 @@ class Board:
                 parent.failed_units.append(k.title)
         return []
 
-    def _close_units(self, r):
+    def _close_units(self, r):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
         """A row ended: its modules that never ended are boxed, and any unit still open is closed, so no line outlives it."""
         for m in r.units.values():   # never ended: it ran nothing we saw (close_children ends the open ones)
             if m.src in BAR_SRCS and m.box is None and m.id not in r.unbarred:
-                self._grant(r, m, "fail" if "fail" in m.outcomes else "pass" if m.outcomes else "skip")
+                self._grant(r, m, _pick(("fail" in m.outcomes, "fail"), (m.outcomes, "pass"), default="skip"))
                 if m.box == "fail" and m.title not in r.failed_units:
                     r.failed_units.append(m.title)
         for m in r.units.values():     # still open: closed here, so no line outlives its row (no finished line)
@@ -1502,7 +1522,7 @@ class Board:
                 if m.src == "file" and "fail" in m.outcomes:
                     self._fail_file(r, m)   # only a file with a failed test: an interrupted run doesn't name them all
 
-    def _on_unit_start(self, f):
+    def _on_unit_start(self, f):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
         src = f.get("src", "sub")
         r = self._adopt(f["step"]) if src in BAR_SRCS else self._target(f["step"])
         if r is not None:
@@ -1527,7 +1547,7 @@ class Board:
                     # under -T its end only comes with the summary: only the newest one stays drawn past its box.
                     r.lingering = m
             if f["id"] in r.poms:     # a pom has no work to wait for; under -T its end only comes with the summary
-                self._setup_box(r, m, "pass")
+                self._setup_box(m, "pass")
                 return self._setup_settled()
         return []
 
@@ -1568,7 +1588,7 @@ class Board:
                 self.setup.add(f["poms"])
         return []
 
-    def _setup_box(self, r, m, box):
+    def _setup_box(self, m, box):
         """A pom module finished: its Setup box turns green (or red)."""
         if self.setup is not None and m.id in self.setup.boxes and self.setup.boxes[m.id] != "fail":
             self.setup.boxes[m.id] = box
@@ -1725,7 +1745,7 @@ class Board:
             self.unit_rows[f["step"]].units[f["step"]].totals = totals
         return []
 
-    def _on_unit_end(self, f):
+    def _on_unit_end(self, f):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
         r, m = self._unit(f, create=True, src=f.get("src", "script"))   # an orphan with no src gets no bar, as a dot's
         if m is None:
             return []
@@ -1745,7 +1765,7 @@ class Board:
         if m.id in r.poms:      # a pom lives on the Setup row only, never in a bar's order
             m.box = "fail" if failed else "pass"
             was_failed = self.setup is not None and self.setup.failed
-            self._setup_box(r, m, m.box)
+            self._setup_box(m, m.box)
             if self.setup is not None and self.setup.ended and not self.setup.held and self.setup.failed and not was_failed:
                 blocks = [("setup",)]     # it went permanent green at the pom's start: print it again, red
             else:
@@ -1780,8 +1800,15 @@ class Board:
                 self._drop_unit(r, m)       # ended without ever running a test (no module_tested, or a skipped module)
             else:
                 tested = r.tests_mode and (m.outcomes or (m.totals and m.totals[0]))
-                self._count_unit(r, m, "fail" if failed else "skip" if m.status == "skip" else
-                                 self._tests_outcome(m) if tested else "pass")
+                if failed:
+                    outcome = "fail"
+                elif m.status == "skip":
+                    outcome = "skip"
+                elif tested:
+                    outcome = self._tests_outcome(m)
+                else:
+                    outcome = "pass"
+                self._count_unit(r, m, outcome)
         has_tests = bool(m.totals and m.totals[0])
         # finished-module lines only at modules and all: below that a failed module is in its row's text (spec 5.1)
         if self.detail in ("modules", "all") and shows_module(self.detail, failed, has_tests):
@@ -1813,7 +1840,7 @@ class Board:
         open_ = [x for x in self.dividers if x.state != "passed"]
         return self.run_n + open_.index(d) if d in open_ else self.run_n
 
-    def _end_row(self, f):
+    def _end_row(self, f):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
         if f["id"] in self.kid_rows and f["id"] not in self.rows:
             return self._end_kid(self.kid_rows[f["id"]], f)
         if f["id"] not in self.rows and f["id"] in self.unit_rows:
@@ -1843,7 +1870,7 @@ class Board:
         self._close_units(r)
         for k in r.kids.values():       # a sub-row that never started was skipped; one still open ends with its step
             if k.pending or k.status is None:
-                k.status = "skip" if k.pending else "fail" if r.status == "fail" else "ok"
+                k.status = _pick((k.pending, "skip"), (r.status == "fail", "fail"), default="ok")
                 k.ms = 0 if k.pending else int((self.clock() - k.t0) * 1000)
                 k.pending = False
                 self._close_units(k)
@@ -1856,9 +1883,7 @@ class Board:
                 blocks = [("row", r)] + ([("setup",)] if held else self._end_setup())
             else:
                 blocks = self._end_setup()
-        if not blocks:
-            blocks.append(("row", r))
-        elif blocks[0] != ("row", r):
+        if not blocks or blocks[0] != ("row", r):
             blocks.append(("row", r))
         if r.kids:
             blocks.append(("kids", r))
@@ -1952,7 +1977,7 @@ class Board:
     def _on_prompt_echo(self, f):
         return [("raw", f["text"], "echo")]
 
-    def _on_prompt_end(self, f):
+    def _on_prompt_end(self, f):  # NOSONAR python:S1172 - handler signature shared by every _on_ kind
         return [("raw", "\n", "end")]
 
     def _on_quiet(self, f):
@@ -1979,7 +2004,7 @@ def row_state(row):
     if row.status == "skip":
         return "skip"
     if row.status == "ok":
-        return "paused" if row.paused else "warn" if row.warned else "ok"
+        return _pick((row.paused, "paused"), (row.warned, "warn"), default="ok")
     return "fail"
 
 
@@ -2030,7 +2055,7 @@ def finished_time_bar(row, glyphs):
     return [glyphs["time_ok"][0]] * TIME_BAR_CELLS
 
 
-def row_text(row, glyphs, now, pending=False):
+def row_text(row, glyphs, now, pending=False):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
     """A step row as (cells, count, text, elapsed, cut): its bar's cells (None when it has no bar), the count and
     percent after the bar, one text (the failed modules, else the reason, else the summary or totals), the elapsed
     time, and whether text may be cut to fit (a reason or failed-module text).  Elapsed is empty under a second, so
@@ -2082,8 +2107,12 @@ def row_text(row, glyphs, now, pending=False):
         if single:
             total, approx = (row.estimate.wall_s if row.estimate.wall_s and row.estimate.wall_s > ms / 1000
                              else None), True
-            pct = (min(99, int(100 * row.totals[0] / row.estimate.tests)) if row.totals and row.estimate.tests
-                   else min(99, int(100 * ms / 1000 / row.estimate.wall_s)) if row.estimate.wall_s else None)
+            if row.totals and row.estimate.tests:
+                pct = min(99, int(100 * row.totals[0] / row.estimate.tests))
+            elif row.estimate.wall_s:
+                pct = min(99, int(100 * ms / 1000 / row.estimate.wall_s))
+            else:
+                pct = None
         total = row.shown_total = damp_total(row.shown_total, total, ms / 1000)
         if pct is not None and ms >= 1000:
             parts.append(("~" if approx else "") + f"{pct}%")
@@ -2099,9 +2128,12 @@ def row_text(row, glyphs, now, pending=False):
         cut = False
         totals = fmt_totals(row.totals, row.tests_mode and not row.running, expected)
         # a step's own summary ("staged in repo") goes after the totals its command row reported, not in place of them
-        text = (f"{totals} · {row.summary}" if row.totals and row.totals[0] and row.summary and row.summary != totals
-                else row.summary) \
-            if row.summary is not None else totals
+        if row.summary is None:
+            text = totals
+        elif row.totals and row.totals[0] and row.summary and row.summary != totals:
+            text = f"{totals} · {row.summary}"
+        else:
+            text = row.summary
         if row.status == "skip" and text and text.startswith("(") and text.endswith(")"):
             text = text[1:-1]       # "⊘ Install    done by Tests"
         if row.detail:
@@ -2109,7 +2141,7 @@ def row_text(row, glyphs, now, pending=False):
     return cells, "  ".join(parts), text or "", elapsed, cut
 
 
-def kid_lines(row, glyphs, now, cols, color=False, running_only=False):
+def kid_lines(row, glyphs, now, cols, color=False):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
     """A step's declared sub-rows (Board._on_subrows) as lines under its row, in declaration order: a dim ○ and the title
     while pending, else the icon, the title, the sub-row's own bar and count, its result and its elapsed time.  Each is
     laid out like a step row, indented four columns.  cols None is the plain form: the parts joined by two spaces, no
@@ -2244,11 +2276,14 @@ def setup_line(board, glyphs, cols=None, now=0.0, color=False):
 def setup_parts(board, glyphs, now=0.0, color=False):
     """The Setup row's label column, boxes and text, as setup_line lays them out."""
     setup = board.setup
-    state = "running" if not setup.ended else "fail" if setup.failed else "ok"
+    state = _pick((not setup.ended, "running"), (setup.failed, "fail"), default="ok")
     label = ("    " if board.setup_nested() else "") + f"{icon(state, now, color)} {'Setup'.ljust(board.width())}"
     failed = board.setup_failed()
-    text = (f"{len(failed)} failed: {failed[0]}" + (f" +{len(failed) - 1}" if len(failed) > 1 else "")
-            if failed else setup_text(setup))
+    if failed:
+        more = f" +{len(failed) - 1}" if len(failed) > 1 else ""
+        text = f"{len(failed)} failed: {failed[0]}{more}"
+    else:
+        text = setup_text(setup)
     return label, setup_cells(setup, glyphs), text
 
 
@@ -2319,8 +2354,9 @@ class PlainRenderer:
         k = sum(1 for r in running for m in r.units.values()
                 if m.src in BAR_SRCS and m.in_progress and m.id not in r.unbarred)
         overall = board.overall()
+        plus = "+" if overall and overall.lower_bound else ""
         figure = (f" · {overall_percent(overall)} · ~{fmt_elapsed(overall.remaining * 1000)}"
-                  f"{'+' if overall.lower_bound else ''} left") if overall else ""
+                  f"{plus} left") if overall else ""
         self._write(f"… {total:,} tests, {failed} failed · {k} module{'' if k == 1 else 's'} running  "
                     f"{fmt_elapsed((now - board.t0) * 1000)}{figure}\n")
 
@@ -2400,7 +2436,7 @@ def _fit(left, right, cols):
     return left + " " * max(2, cols - _vlen(left) - len(right)) + right if right else left
 
 
-def _fit_row(label, cells, rest, elapsed, cols, wrap=False):
+def _fit_row(label, cells, rest, elapsed, cols, wrap=False):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
     """A step row fitted to cols.  When it is too wide the bar gives way first, keeping its newest cells behind an
     ellipsis, so the label, count, totals and elapsed survive; only a row too wide even then is cut from the right.
     With wrap (a unit bar, one cell per unit) the bar never gives way: the cells fill rows of cols minus the bar's
@@ -2414,7 +2450,13 @@ def _fit_row(label, cells, rest, elapsed, cols, wrap=False):
         bare = _vlen(label + ("  " + rest if rest else "")) + len(elapsed) + 2
         if bare > cols:
             elapsed = elapsed.split(" / ~")[0]
-    line = label + ("  " + "".join(cells) + "  " + rest if cells is not None else "  " + rest if rest else "")
+    if cells is not None:
+        tail = "  " + "".join(cells) + "  " + rest
+    elif rest:
+        tail = "  " + rest
+    else:
+        tail = ""
+    line = label + tail
     if cells is None or _vlen(line) <= cols - (len(elapsed) + 2 if elapsed else 0):
         return _fit(line, elapsed, cols)
     if wrap and cols - (_vlen(label) + 2) >= 1:
@@ -2675,7 +2717,7 @@ class LiveRenderer:
         self.board = board
         self._draw()
 
-    def region(self, board, cols, max_lines=None):
+    def region(self, board, cols, max_lines=None):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
         """The running rows in start order (each with its Setup row when it owns the running Setup, its current-file
         line and a line per running unit), the pending rows in plan order and the Overall line; with max_lines, only
         the last max_lines of them, as fit_view keeps them."""
@@ -2710,18 +2752,22 @@ class LiveRenderer:
             else:
                 pend += [(_vcut(ln, cols), False) for ln in divider_lines(item[1], board.divider_run(item[1]), self.color, cols)]
         overall = board.overall()
-        room = None if max_lines is None else max(0, max_lines - len(out) - (1 if overall else 0))
+        overall_rows = 1 if overall else 0
+        room = None if max_lines is None else max(0, max_lines - len(out) - overall_rows)
         out += [ln for ln, _ in pend] if room is None else elide_pending(pend, room, self.color)
         if overall:
             out.append(_vcut(f"{head_mark(HEAD_MARK, self.color)} {overall_text(overall)}", cols))
         return out if max_lines is None else fit_view([(line, False) for line in out], max_lines, cols + 1)
 
-    def _sub_lines(self, m, cols, width=None, now=None):
+    def _sub_lines(self, m, cols, width=None, now=None):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
         """A unit's line: its title padded to width (its row's longest shown title, at most half the line and room for
         a dot), the newest dots that fit, then its elapsed time ending at column cols.  When the dots do not all fit,
         the last cells hold "+N", N being the older results dropped (red if any of them failed, else green), so the
         strip keeps its full width and elapsed never moves.  The line is never wider than cols."""
-        elapsed = fmt_elapsed(((m.t_end if m.t_end is not None else self.clock() if now is None else now) - m.t0) * 1000)
+        t_end = m.t_end
+        if t_end is None:
+            t_end = self.clock() if now is None else now
+        elapsed = fmt_elapsed((t_end - m.t0) * 1000)
         # 9: the indent, the gap after the title, one dot and the gap before elapsed
         width = max(1, min(cols // 2, cols - 9 - len(elapsed), _vlen(m.title) if width is None else width))
         title = _vcut(m.title, width)
@@ -2736,7 +2782,8 @@ class LiveRenderer:
             else:
                 hidden = len(cells)                 # no room for the digits: the count is cut to the strip
             text = _vcut(f"+{hidden}", per)
-            count = f"\x1b[{31 if 'fail' in m.outcomes[:hidden] else 32}m{text}\x1b[0m" if self.color else text
+            shade = 31 if 'fail' in m.outcomes[:hidden] else 32
+            count = f"\x1b[{shade}m{text}\x1b[0m" if self.color else text
             cells = cells[hidden:] + [count] if per > len(text) else [count]
         strip = "".join(cells)
         if m.goal:      # tests are over: what Maven does with the module now, in place of dots that no longer change
@@ -2805,7 +2852,10 @@ class LiveRenderer:
         first line is erased on its own and the rest from the line under it."""
         if self.widths or self.partial:
             up = 0 if self.homed else self._up(self.size())
-            move = "\x1b[H" if self.homed else "\r" + (f"\x1b[{up}A" if up else "")
+            if self.homed:
+                move = "\x1b[H"
+            else:
+                move = "\r" + (f"\x1b[{up}A" if up else "")
             self.write(move + ("\x1b[K\x1b[B\x1b[J\x1b[A" if self.homed or up else "\x1b[K"))
         self.widths, self.partial, self.height, self.last_frame, self.homed = [], 0, 0, None, False
 
@@ -3038,7 +3088,7 @@ class Console:
         try:
             if self.handback:
                 # a sub-row is a unit on its parent's row, never a row, so every row here is top-level
-                rows = [[r.id, "fail" if r.running else "warn" if r.status == "ok" and r.warned else r.status, r.label]
+                rows = [[r.id, _handback_state(r), r.label]
                         for r in self.board.rows.values()]
                 _write_atomic(Path(self.handback), json.dumps(rows))
             if self.board.parent_overall is not None and not self.board.plan:
@@ -3768,7 +3818,7 @@ class HistoryStore:
             return f.read(1) == b"\n"
 
     @staticmethod
-    def _valid(r):
+    def _valid(r):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
         """A well-typed v1 record: every field the estimate or compaction reads has the type they expect."""
         def num(x):
             return isinstance(x, (int, float)) and not isinstance(x, bool)
@@ -3996,7 +4046,7 @@ def history_series(name, values):
         pass
 
 
-def make_estimator(repo, script, store=None, history_key=None, alias=None):
+def make_estimator(repo, script, store=None, history_key=None, alias=None):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
     """The Board's estimator: fn(step, tool, sig) -> Estimate or None, from this script's history in `repo` (spec 5.3).
     The store is read afresh for each lookup.  A `tool` of None takes the tool of the newest record for the step that
     matches `sig` (else the newest record's).  Like-for-like records are those with the same `sig` (spec 5.1).  When
@@ -4192,7 +4242,7 @@ def strip_ansi(text):
     return ANSI_RE.sub("", text)
 
 
-def _program_index(cmd):
+def _program_index(cmd):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
     """Index of the real program in cmd, past the launchers in front of it (env with its options and NAME=value pairs,
     npx/bunx, pnpm/yarn, npm exec); len(cmd) if nothing follows them.  A parser that edits argv inserts its options
     after this program, not after cmd[0].  Kept here because juneau_terminal must run without juneau_terminal_scripts;
@@ -4204,11 +4254,9 @@ def _program_index(cmd):
             i += 1
             while i < len(cmd):
                 a = cmd[i]
-                if a in ("-i", "--ignore-environment", "-"):
-                    i += 1
-                elif a in ("-u", "--unset"):
+                if a in ("-u", "--unset"):
                     i += 2
-                elif a.startswith("--unset=") or ("=" in a and not a.startswith("-")):
+                elif a in ("-i", "--ignore-environment", "-") or a.startswith("--unset=") or ("=" in a and not a.startswith("-")):
                     i += 1
                 else:
                     break
@@ -4250,14 +4298,14 @@ class Parser:
     def __init__(self):
         self.step_id = None
 
-    def prepare(self, cmd, env, cwd):
+    def prepare(self, cmd, env, cwd):  # NOSONAR python:S1172 - base hook; subclasses use cwd
         """May adjust the command or environment; called once before the tool starts, in piped, tty and PTY mode."""
         return cmd, env
 
     def on_line(self, line):
         return self.handle(strip_ansi(line))
 
-    def handle(self, line):
+    def handle(self, line):  # NOSONAR python:S1172 - base hook; subclasses use line
         return []
 
     def poll(self):
@@ -4265,7 +4313,7 @@ class Parser:
         file the tool writes."""
         return []
 
-    def finish(self, exit_code):
+    def finish(self, exit_code):  # NOSONAR python:S1172 - base hook; subclasses use exit_code
         return []
 
     def close(self):
@@ -4286,16 +4334,16 @@ class GenericParser(Parser):
 
     def __init__(self):
         super().__init__()
-        self.tail = collections.deque(maxlen=self.TAIL)
+        self.recent = collections.deque(maxlen=self.TAIL)
 
     def handle(self, line):
-        self.tail.append(line)
+        self.recent.append(line)
         return []
 
     def finish(self, exit_code):
-        if exit_code == 0 or not self.tail:
+        if exit_code == 0 or not self.recent:
             return []
-        return [("cond", line) for line in self.tail] + [("failure", "\n".join(self.tail), self.step_id)]
+        return [("cond", line) for line in self.recent] + [("failure", "\n".join(self.recent), self.step_id)]
 
 
 def _seconds(text):
@@ -4317,7 +4365,7 @@ def _slug(text):
     return re.sub(r"[^A-Za-z0-9._-]+", "-", text).strip("-").lower() or "module"
 
 
-def read_pom_tree(root, packaging=None):
+def read_pom_tree(root, packaging=None):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
     """Walk pom.xml and its <modules> recursively.  Returns ({artifactId: dir}, {name: artifactId}).  When packaging
     is a dict, it is filled with {artifactId: packaging} (jar when the pom doesn't say)."""
     dirs, names = {}, {}
@@ -4326,7 +4374,7 @@ def read_pom_tree(root, packaging=None):
     def local(tag):
         return tag.rsplit("}", 1)[-1]
 
-    def walk(d):
+    def walk(d):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
         d = Path(d)
         pom = d / "pom.xml"
         if pom in seen or not pom.is_file():
@@ -4367,16 +4415,16 @@ class MavenParser(Parser):
 
     name = "maven"
     BARS = ("modules", "reactor")
-    BUILDING = re.compile(r"^\[INFO\] Building (.+?) (\S+)\s+\[(\d+)/(\d+)\]\s*$")
+    BUILDING = re.compile(r"^\[INFO\] Building (.+?) (\S+)\s+\[(\d+)/(\d+)\]\s*$")   # NOSONAR python:S8786 - one bounded Maven log line; the lazy name group needs the overlap to split name from version
     LONE_BUILDING = re.compile(r"^\[INFO\] Building \S")     # only right under a header: the jar plugin has its own
     SUMMARY_HEAD = re.compile(r"^\[INFO\] Reactor Summary")
     # Maven drops the dot leader when the name fills the column, so the dots are optional.
-    SUMMARY_ROW = re.compile(r"^\[INFO\] (.+?)(?: \.+)? (SUCCESS|FAILURE|SKIPPED)(?: \[\s*([^\]]+?)\s*\])?\s*$")
-    HEADER = re.compile(r"^\[INFO\] -+< (\S+):(\S+) >-+\s*$")
+    SUMMARY_ROW = re.compile(r"^\[INFO\] (.+?)(?: \.+)? (SUCCESS|FAILURE|SKIPPED)(?: \[\s*([^\]]+?)\s*\])?\s*$")  # NOSONAR python:S8786 - one bounded Maven log line; the lazy name group needs the overlap to find the status
+    HEADER = re.compile(r"^\[INFO\] -+< (\S+):(\S+) >-+\s*$")  # NOSONAR python:S8786 - one bounded Maven log line; the greedy group must split at the last colon
     ORDER_HEAD = re.compile(r"^\[INFO\] Reactor Build Order:\s*$")
-    ORDER_ROW = re.compile(r"^\[INFO\] (.+?)\s+\[(\w[\w-]*)\]\s*$")
+    ORDER_ROW = re.compile(r"^\[INFO\] (.+?)\s+\[(\w[\w-]*)\]\s*$")  # NOSONAR python:S8786 - one bounded Maven log line; the lazy name group needs the overlap before the bracketed id
     UPLOADING = re.compile(r"^\[INFO\] Uploading to \S+: (\S+)")
-    ANY_PLUGIN = re.compile(r"^\[INFO\] --- (\S+?):(\S+):(\S+) \(.*\) @ (\S+) ---")
+    ANY_PLUGIN = re.compile(r"^\[INFO\] --- (\S+?):(\S+):(\S+) \(.*\) @ (\S+) ---")  # NOSONAR python:S8786 - one bounded Maven log line; the colon-separated coordinates overlap by design
     COMPILE_PATH = re.compile(r"^\[ERROR\] (\S+\.java):\[")
     SKIP_TESTS = re.compile(r"(?:^|\s)-D(?:skipTests|maven\.test\.skip)(?:=true)?(?=\s|$)")
     FILE_OPTION = re.compile(r"(?:^|\s)(?:-f|--file)(?:=|\s+)(\S+)")
@@ -4395,11 +4443,11 @@ class MavenParser(Parser):
     MAVEN_PROGRAMS = ("mvn", "mvnw", "mvn.cmd", "mvnw.cmd")
     CLASS_LINE = re.compile(      # searched, not anchored: a verbose test run elsewhere can leave a line open for this one to land on
         r"(?:\[(?:INFO|WARNING|ERROR)\] )?Tests run: (\d+), Failures: (\d+), Errors: (\d+), Skipped: (\d+), "
-        r"Time elapsed: [\d.,]+ s(?: <<< (?:FAILURE|ERROR)!)? -- in (.+?)\s*$")    # a @DisplayName can hold spaces
+        r"Time elapsed: [\d.,]+ s(?: <<< (?:FAILURE|ERROR)!)? -- in (.+)$")    # a @DisplayName can hold spaces
     CLASS_TIME = re.compile(r"Time elapsed: ([\d.,]+) s")      # kept apart from CLASS_LINE so its group numbers stay put
-    FAILED_TEST = re.compile(r"^(?:\[(?:ERROR|WARNING)\] )?\S.+ <<< (?:FAILURE|ERROR)!\s*$")
+    FAILED_TEST = re.compile(r"^(?:\[(?:ERROR|WARNING)\] )?\S.+ <<< (?:FAILURE|ERROR)!\s*$")  # NOSONAR python:S8786 - one bounded surefire line; the marker must be the last one on the line
     COMPILE_ERROR = re.compile(r"^\[ERROR\] \S+\.java:\[\d+,\d+\] .+")
-    COMPILE_GOAL_FAILED = re.compile(r"^\[ERROR\] Failed to execute goal \S+:maven-compiler-plugin:\S+ \(.*\) on project ([^\s:]+)")
+    COMPILE_GOAL_FAILED = re.compile(r"^\[ERROR\] Failed to execute goal \S+:maven-compiler-plugin:\S+ \(.*\) on project ([^\s:]+)")  # NOSONAR python:S8786 - one bounded Maven log line; the execution id in parentheses is free text
     # A module can run a non-Surefire suite under the exec plugin (juneau-terminal's Python unittest).  Its summary counts
     # only between that plugin's header and the next one, and only in unittest's own two-line shape.
     EXEC_GOALS = ("exec", "exec-maven-plugin")
@@ -4421,12 +4469,13 @@ class MavenParser(Parser):
         self.mod = {}                    # sub id -> [total, fail, err, skip]
         self.open = {}                   # sub id -> (name, start time)
         self.ended = set()
+        self.ended_ok = set()            # sub ids closed as "ok" before the Reactor Summary; a summary FAILURE overrides that
         self.titles = {}                 # sub id -> name
         self.sub_of = {}                 # display name -> sub id, so the Reactor Summary finds what Building opened
         self.header_artifact = None      # artifactId of the nearest preceding `< g:a >` header
         self.surefire_sub = None
         self.exec_pending = []           # sub ids of exec unittest modules still owed their `Ran N tests` summary, oldest first
-        self.unittest_ran = None         # (tests, seconds) from a `Ran N tests` line still waiting for its result line
+        self.ran_line = None         # (owning sub id, tests, seconds) from a `Ran N tests` line still waiting for its result line
         self.surefire_s = {}             # sub id -> summed class seconds, for the history `series` entry
         self.class_cache = {}            # test class FQN -> artifactIds of the modules containing it
         self.packaging = {}              # artifactId -> packaging
@@ -4471,7 +4520,7 @@ class MavenParser(Parser):
         self.packaging = {}
         self.dirs, self.names = read_pom_tree(root, self.packaging)
         self.parallel = any(re.search(r"(?:^|\s)(?:-T|--threads)", a) for a in cmd[at:])
-        files = list(dict.fromkeys(re.findall(r"(?:^|\s)-f\s+(\S+?)/pom\.xml", args)))
+        files = list(dict.fromkeys(re.findall(r"(?:^|\s)-f\s+(\S+)/pom\.xml", args)))
         self.concurrent = files if len(files) > 1 else []
         self.tests_mode = not self.SKIP_TESTS.search(args) and not self._pre_test_goals(args)
         return cmd, env
@@ -4505,7 +4554,7 @@ class MavenParser(Parser):
             return sum(1 for a in self.dirs if self.packaging.get(a) != "pom")
         return len(self.dirs)
 
-    def _reactor(self, size):
+    def _reactor(self, size):  # NOSONAR python:S8495 - the event grows optional trailing fields; consumers check its length
         if self.bar == "reactor":    # the sixth field: absent from every event but a reactor-mode one
             return ("reactor", size, list(self.order_poms), self.tests_mode, list(self.order_tail or ()), True)
         if self.order_tail:     # the optional fifth field: absent when there is no trailing pom
@@ -4516,7 +4565,7 @@ class MavenParser(Parser):
         d = self.dirs.get(artifact)
         return d is None or any((d / "src" / "test" / lang).is_dir() for lang in ("java", "python"))
 
-    def _plugin_header(self, plugin, goal, artifact, unittest=False):
+    def _plugin_header(self, plugin, goal, artifact, unittest=False):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
         """Advance one artifact's compile/test phase at a plugin header; returns compiled/tested events.  unittest marks
         the header of the module's Python suite: the module's tests have not ended yet, so Surefire's phase is held open."""
         if self.packaging.get(artifact) == "pom":
@@ -4634,7 +4683,7 @@ class MavenParser(Parser):
             skip += int(root.get("skipped", 0))
         return [total, fail, err, skip] if found else None
 
-    def _end_module(self, sub, status, seconds):
+    def _end_module(self, sub, status, seconds):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
         """Close a module: exact per-module counts and reports from its report directories, then the sub_end."""
         events = []
         if sub in self.exec_pending:
@@ -4645,11 +4694,9 @@ class MavenParser(Parser):
             events.append(("tested", sub))
         name = self.titles.get(sub, self._artifact_of(sub))
         module_dir = self.dirs.get(self._artifact_of(sub))
-        if status == "skip":
-            pass
-        elif module_dir is None:
+        if status != "skip" and module_dir is None:
             events.append(("note", "info", f"Test reports for module {name} were not located", sub))
-        else:
+        elif status != "skip":
             exact = None
             for dirname in ("surefire-reports", "failsafe-reports"):
                 reports = module_dir / "target" / dirname
@@ -4672,6 +4719,10 @@ class MavenParser(Parser):
                 line += f", {counts[1] + counts[2]} failed"
         events.append(("cond", line))
         self.ended.add(sub)
+        if status == "ok":
+            self.ended_ok.add(sub)
+        else:
+            self.ended_ok.discard(sub)
         self.open.pop(sub, None)
         return events
 
@@ -4699,7 +4750,7 @@ class MavenParser(Parser):
             events.append(("unit", self.step_id, len(self.concurrent_done), "pass" if m.group(2) == "SUCCESS" else "fail"))
         return events
 
-    def _handle(self, line):
+    def _handle(self, line):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
         self.generic.handle(line)
         # release:perform runs a nested Maven whose lines the outer build logs again behind a second level tag
         # ("[INFO] [INFO] Building ..."): read them as the plain lines they carry.
@@ -4751,7 +4802,7 @@ class MavenParser(Parser):
             name, n = m.group(1), int(m.group(3))
             sub = self._sub(name)
             if not self.parallel:
-                for prev in list(self.open):
+                for prev in list(self.open):  # NOSONAR python:S7504 - _end_module() pops from self.open
                     events += self._end_module(prev, "ok", time.monotonic() - self.open[prev][1])
             self.titles[sub] = name
             self.open[sub] = (name, time.monotonic())
@@ -4776,6 +4827,10 @@ class MavenParser(Parser):
                 sub = self._sub(name)
                 self.summary_index += 1
                 if sub in self.ended:
+                    if status == "fail" and sub in self.ended_ok:
+                        # closed "ok" at the next Building line (-fae / -fn keep building after a failure): the summary wins
+                        self.failed_modules.append(name)
+                        events += self._end_module(sub, "fail", _seconds(took) if took else 0.0)
                     return events
                 if sub not in self.open:
                     self.titles[sub] = name
@@ -4808,7 +4863,8 @@ class MavenParser(Parser):
                 sub = f"{self.step_id}/{m.group(4)}"
                 if sub not in self.exec_pending:
                     self.exec_pending.append(sub)   # kept across other modules' headers: -T interleaves them before the summary
-            self.unittest_ran = None
+            if self.ran_line is not None and self.ran_line[0] == f"{self.step_id}/{m.group(4)}":
+                self.ran_line = None    # only the owning module's own next header voids its pending pair; -T interleaves others
             return events
         if self.exec_pending:
             events += self._unittest_line(line)
@@ -4826,7 +4882,7 @@ class MavenParser(Parser):
             self.err += e
             self.skip += s
             events.append(("tests", self.step_id, self.total, self.fail, self.err, self.skip))
-            sub = self._attribute(m.group(5))
+            sub = self._attribute(m.group(5).rstrip())
             if sub is not None:
                 secs = float(self.CLASS_TIME.search(line).group(1).replace(",", ""))
                 self.surefire_s[sub] = self.surefire_s.get(sub, 0.0) + secs
@@ -4838,7 +4894,7 @@ class MavenParser(Parser):
                 c[3] += s
                 if sub in self.open:
                     events.append(("tests", sub, *c))
-                events.append(("class_done", sub, "fail" if f + e else "skip" if t and s == t else "pass"))
+                events.append(("class_done", sub, _pick((f + e, "fail"), (t and s == t, "skip"), default="pass")))
             return events
         if self.FAILED_TEST.match(line):
             if not self.failure_trace:
@@ -4870,12 +4926,12 @@ class MavenParser(Parser):
         """Credits a unittest summary (`Ran N tests in Xs`, then `OK` or `FAILED (...)`) to the exec module."""
         m = self.UNITTEST_RAN.search(line)
         if m:
-            self.unittest_ran = (int(m.group(1)), float(m.group(2)))
+            self.ran_line = (self.exec_pending[0], int(m.group(1)), float(m.group(2)))
             return []
-        if self.unittest_ran is None or not line.strip():
+        if self.ran_line is None or not line.strip():
             return []
-        tests, secs = self.unittest_ran
-        self.unittest_ran = None
+        owner, tests, secs = self.ran_line
+        self.ran_line = None
         m = self.UNITTEST_RESULT.search(line)
         if not m:
             return []
@@ -4885,7 +4941,10 @@ class MavenParser(Parser):
         self.fail += f
         self.err += e
         self.skip += s
-        sub = self.exec_pending.pop(0)
+        if owner not in self.exec_pending:
+            return []
+        self.exec_pending.remove(owner)
+        sub = owner
         self.surefire_s[sub] = self.surefire_s.get(sub, 0.0) + secs
         c = self._counts(sub)
         c[0] += tests
@@ -4896,7 +4955,7 @@ class MavenParser(Parser):
                   ("series", self.step_id, "surefire_s", sub, round(self.surefire_s[sub], 3))]
         if sub in self.open:
             events.append(("tests", sub, *c))
-        events.append(("class_done", sub, "fail" if f + e else "skip" if tests and s == tests else "pass"))
+        events.append(("class_done", sub, _pick((f + e, "fail"), (tests and s == tests, "skip"), default="pass")))
         artifact = self._artifact_of(sub)
         if self.phase.get(artifact) == "surefire":      # held open at the suite's header
             self.phase[artifact] = "tested"
@@ -4919,7 +4978,7 @@ class MavenParser(Parser):
 
     def finish(self, exit_code):
         events = []
-        for sub in list(self.open):   # a module whose Reactor Summary row never arrived still gets its end
+        for sub in list(self.open):   # NOSONAR python:S7504 - _end_module() pops from self.open; a module whose Reactor Summary row never arrived still gets its end
             events += self._end_module(sub, "skip", time.monotonic() - self.open[sub][1])
         if self.total:
             events.append(("tests", self.step_id, self.total, self.fail, self.err, self.skip))
@@ -5024,7 +5083,7 @@ def _keep_reporter(directory, data):
         fd, tmp = tempfile.mkstemp(dir=str(directory), prefix="." + _PLAYWRIGHT_REPORTER + ".")
         with os.fdopen(fd, "wb") as f:
             f.write(data)
-        os.chmod(tmp, 0o644)
+        os.chmod(tmp, 0o644)  # NOSONAR python:S2612 - the reporter is public, non-secret code; mkstemp's 0600 would hide it from other readers of the cache
         os.replace(tmp, target)
     return str(target)
 
@@ -5039,7 +5098,7 @@ def _is_pytest_name(arg):
     return os.path.basename(arg) in ("pytest", "py.test")
 
 
-def _pytest_index(cmd):
+def _pytest_index(cmd):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
     """Index of the token that launches pytest (pytest, py.test, or the `pytest` after `-m`), or -1.  Only the program
     position counts: cmd[0], the program after a launcher's `run` (past its flags and their values, or after `--`), or
     the module after `-m` -- so `tox -e pytest`, `make pytest` and `uv run --with pytest python -m foo` do not match.
@@ -5080,11 +5139,11 @@ class PytestParser(Parser):
 
     name = "pytest"
     BARS = ("files", "tests")
-    SUMMARY = re.compile(r"^(?:=+ )?((?:\d+ [a-z]+(?:, )?)+) in [\d.]+s(?: \(\d+:\d+:\d+\))?(?: =+)?\s*$")
-    ITEM = re.compile(r"(\d+) (passed|failed|skipped|errors?|xfailed|xpassed|deselected|warnings?)")
+    SUMMARY = re.compile(r"^(?:=+ )?(\d+ [a-z]+(?:, \d+ [a-z]+)*) in [\d.]+s(?: \(\d+:\d+:\d+\))?(?: =+)?\s*$")  # NOSONAR python:S5843 - one pytest summary line; splitting the pattern would hide its shape
+    ITEM = re.compile(r"(?<!\d)(\d+) (passed|failed|skipped|errors?|xfailed|xpassed|deselected|warnings?)")
     SHORT = re.compile(r"^=+ short test summary info =+\s*$")
     # "test_f.py ..F.s  [ 43%]" or "[60/70]"; a wrapped line has no file name, and xdist never has one.
-    PROGRESS = re.compile(r"^(?:((?![.FEsxX]+ )\S+) +)?([.FEsxX]+) +\[ *(?:(\d+%)|(\d+/\d+))\] *$")
+    PROGRESS = re.compile(r"^(?:((?![.FEsxX]+ )\S+) +)?([.FEsxX]+) +\[ *(?:(\d+%)|(\d+/\d+))\] *$")  # NOSONAR python:S5843 python:S8786 - one pytest progress line; splitting the pattern would hide its shape
     # Fallback (plugin never said hello): collected count, xdist worker line, verbose result lines, [k/N] counts.
     COLLECTED = re.compile(r"^collected (\d+) items?")
     WORKERS = re.compile(r"workers \[(\d+) items?\]")
@@ -5118,7 +5177,7 @@ class PytestParser(Parser):
         self.unit_open = {}          # open file -> whether any of its tests failed so far
         self.unit_closed = set()
 
-    def prepare(self, cmd, env, cwd):
+    def prepare(self, cmd, env, cwd):  # NOSONAR python:S3776 python:S1172 - orchestration flow kept in one function, and cwd is part of the shared hook signature
         existing = None
         for i, a in enumerate(cmd):
             for flag in ("--junitxml", "--junit-xml"):
@@ -5151,7 +5210,7 @@ class PytestParser(Parser):
     def _tests_event(self):
         return ("tests", self.step_id, self.done, self.failed, self.errors, self.skipped)
 
-    def _plugin_event(self, line):
+    def _plugin_event(self, line):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
         try:
             m = json.loads(line[len("##pytest "):])
         except ValueError:
@@ -5229,7 +5288,7 @@ class PytestParser(Parser):
                 self.file_cell[fname] = self.files_done
                 self.files_done += 1
                 events.insert(0, ("unit", self.step_id, self.files_done,
-                                  "fail" if state[0] else "skip" if state[1] else "pass"))
+                                  _pick((state[0], "fail"), (state[1], "skip"), default="pass")))
         return events + self._unit_dot(fname, unit)
 
     def _by_file(self):
@@ -5282,7 +5341,7 @@ class PytestParser(Parser):
         self.done = done
         return [("unit", self.step_id, done, outcome)]
 
-    def handle(self, line):
+    def handle(self, line):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
         if line.startswith("##pytest "):
             return self._plugin_event(line)
         events = []
@@ -5343,7 +5402,7 @@ class PytestParser(Parser):
         return events
 
     def finish(self, exit_code):
-        events = [self._close_unit(f) for f in list(self.unit_open)]   # no per-file counts, or the run stopped short
+        events = [self._close_unit(f) for f in list(self.unit_open)]   # NOSONAR python:S7504 - _close_unit() pops unit_open; no per-file counts, or the run stopped short
         if self.report_path and os.path.exists(self.report_path):
             events.append(("report", self.step_id, "junitxml", self.report_path))
         return events
@@ -5383,7 +5442,7 @@ class PlaywrightParser(Parser):
         self.done = 0                # tests finished, from the reporter
         self.failed = self.skipped = 0
 
-    def prepare(self, cmd, env, cwd):
+    def prepare(self, cmd, env, cwd):  # NOSONAR python:S3776 python:S1172 - orchestration flow kept in one function, and cwd is part of the shared hook signature
         """Adds the juneau_terminal_playwright reporter through PW_TEST_REPORTER, which Playwright appends to the reporters
         of the playwright.config (or to its default reporter), so they still run and print as in a plain run.  The
         variable is undocumented: a Playwright that ignores it runs as plain, and finish() notes the missing reporter.
@@ -5456,7 +5515,7 @@ class PlaywrightParser(Parser):
             events.append(("cond", line))
         return events
 
-    def _reporter_event(self, text):
+    def _reporter_event(self, text):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
         try:
             m = json.loads(text)
         except ValueError:
@@ -5507,7 +5566,7 @@ class PlaywrightParser(Parser):
         if seen < self.files[name]:
             return []
         self.file_cell.add(name)
-        return [("unit", self.step_id, len(self.file_cell), "fail" if failed else "skip" if skipped else "pass")]
+        return [("unit", self.step_id, len(self.file_cell), _pick((failed, "fail"), (skipped, "skip"), default="pass"))]
 
     def _bar_files(self):
         """The files begin listed with tests in them: one bar cell each."""
@@ -5543,7 +5602,7 @@ class PlaywrightParser(Parser):
     def finish(self, exit_code):
         # a file still open (interrupted, --max-failures, a crashed worker) fails only with a fail dot, as pytest's: the
         # row fails from the exit code, and names only the files that failed
-        events = [self._close_unit(f) for f in list(self.unit_open)]
+        events = [self._close_unit(f) for f in list(self.unit_open)]  # NOSONAR python:S7504 - _close_unit() pops unit_open
         if exit_code == 0 and self.hello and self._by_file():
             # a clean run with files whose tests never reported (filtered out, never reached): their cells are skips,
             # so the bar ends full.  A failed run leaves them pending.
@@ -5576,7 +5635,7 @@ class GradleParser(Parser):
         self.open = None        # (sub id, monotonic start) of the running task
         self.block = None       # lines of the "What went wrong" block while it's being read
         self.blocks = []
-        self.tail = collections.deque(maxlen=self.TAIL)
+        self.recent = collections.deque(maxlen=self.TAIL)
 
     def prepare(self, cmd, env, cwd):
         at = _program_index(cmd) + 1
@@ -5589,10 +5648,10 @@ class GradleParser(Parser):
         self.open = None
         return [("sub_end", sub, status, int((time.monotonic() - t0) * 1000))]
 
-    def handle(self, line):
-        self.tail.append(line)
+    def handle(self, line):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
+        self.recent.append(line)
         if self.block is not None:
-            if line.startswith("* ") or line.startswith("BUILD "):
+            if line.startswith(("* ", "BUILD ")):
                 self.blocks.append("\n".join(self.block).rstrip())
                 self.block = None
             else:
@@ -5625,15 +5684,18 @@ class GradleParser(Parser):
         return []
 
     def finish(self, exit_code):
-        events = self._close("ok" if exit_code == 0 else "fail") if self.open is not None else []
+        if self.open is not None:
+            events = self._close("ok" if exit_code == 0 else "fail")
+        else:
+            events = []
         if self.block is not None:
             self.blocks.append("\n".join(self.block).rstrip())
         if exit_code == 0:
             return events
         if self.blocks:
             return events + [("failure", "\n\n".join(self.blocks), self.step_id)]
-        if self.tail:
-            return events + [("failure", "\n".join(self.tail), self.step_id)]
+        if self.recent:
+            return events + [("failure", "\n".join(self.recent), self.step_id)]
         return events
 
 
@@ -5797,7 +5859,7 @@ class _Dispatcher:
         self.summary = {}
         self.latest = {}   # tests target -> its latest totals, for unit_end
 
-    def apply(self, events):
+    def apply(self, events):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
         for ev in events:
             kind = ev[0]
             if kind == "sub_start":
@@ -5868,7 +5930,7 @@ class _Dispatcher:
     def close_children(self, status):
         """Producer rule: every open child gets its `end`, children first, before the parent's.  The bus gets the
         matching unit_end."""
-        for sub in reversed(list(self.open)):
+        for sub in reversed(self.open):
             started = self.open[sub]
             self.flush_tests(sub)
             ms = int((time.monotonic() - started) * 1000)
@@ -5876,7 +5938,7 @@ class _Dispatcher:
             publish("unit_end", step=self.step_id, id=sub, status=status, ms=ms, totals=self.latest.get(sub),
                     src="sub")
         self.open.clear()
-        for target in list(self.pending):
+        for target in list(self.pending):  # NOSONAR python:S7504 - flush_tests() pops from self.pending
             self.flush_tests(target)
 
 
@@ -6013,7 +6075,12 @@ def _check_bar(parser, bar):
     class or the instance's class otherwise, so it never imports a toolkit parser (whose name allows no bar)."""
     if bar is None:
         return
-    cls = PARSERS.get(parser) if isinstance(parser, str) else parser if isinstance(parser, type) else type(parser)
+    if isinstance(parser, str):
+        cls = PARSERS.get(parser)
+    elif isinstance(parser, type):
+        cls = parser
+    else:
+        cls = type(parser)
     bars = tuple(getattr(cls, "BARS", ()) or ())
     if bar not in bars:
         raise ValueError(f"bar={bar!r} is not supported by the {_parser_name(parser) or '?'} parser "
@@ -6157,7 +6224,7 @@ def _wait_in_foreground(proc, fd):
         os.killpg(proc.pid, signal.SIGCONT)
 
 
-def _run_in_foreground(cmd, cwd, env, input, grace=None):
+def _run_in_foreground(cmd, cwd, env, input, grace=None):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
     """Pass-through run_tool's child (see run_tool) and its exit code.  SIGINT and SIGTERM unwind as a
     KeyboardInterrupt once the child's group is taken down."""
     fd = _foreground_tty()
@@ -6199,7 +6266,7 @@ def _run_in_foreground(cmd, cwd, env, input, grace=None):
     return rc
 
 
-def run_tool(cmd, parser, step_id, title, *, n=None, parent=None, cwd=None, env=None, sinks=None, capture=False,
+def run_tool(cmd, parser, step_id, title, *, n=None, parent=None, cwd=None, env=None, sinks=None, capture=False,  # NOSONAR python:S3776 python:S107 - orchestration flow kept in one function, and every parameter is an independent keyword option; splitting would only scatter them
              tty=False, watchdog=None, summarize=None, label=None, statuses=None, input=None, reports=True, bar=None,
              grace=None):
     """Run one tool as one step and return Result(exit, ms, summary).
@@ -6557,7 +6624,7 @@ class _EventsFile:
         self._f.write(line + "\n")
         self._f.flush()
 
-    def _translate(self, ev, f):
+    def _translate(self, ev, f):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
         if ev == "step":
             out = {"ev": "step", "id": _event_id(f["id"]), "title": _clip(f.get("title") or f["id"], MAX_TITLE) or "-"}
             n = f.get("n")
@@ -6729,7 +6796,7 @@ class _PromptRelay:
                 os.close(fd)
 
 
-def run_pty(cmd, parser, step_id, title, *, cols, rows, sinks, cwd=None, env=None, stdin_fd=None, prompts=None):
+def run_pty(cmd, parser, step_id, title, *, cols, rows, sinks, cwd=None, env=None, stdin_fd=None, prompts=None):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
     """Run one tool under a cols x rows PTY as one step and return Result(exit, ms, summary).
 
     The tool's bytes go to the full log exactly as written (the PTY turns \\n into \\r\\n).  Each line is cleaned with
@@ -6837,7 +6904,7 @@ def run_pty(cmd, parser, step_id, title, *, cols, rows, sinks, cwd=None, env=Non
             line_start += len(line)
             line.clear()
 
-    def pump(rlist, wlist):
+    def pump(rlist, wlist):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
         """One select() turn with input on: copies stdin to the master; returns True if the master is readable."""
         nonlocal in_fd
         r, w, _ = select.select(rlist, wlist, [], 0.1)
@@ -6978,7 +7045,7 @@ def run_pty(cmd, parser, step_id, title, *, cols, rows, sinks, cwd=None, env=Non
     return Result(rc, ms, dispatch.summary)
 
 
-def _main_pty(ap, ns, cmd):
+def _main_pty(ap, ns, cmd):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
     """The --pty CLI: check the options, write the .size sidecar, run the tool and always end with a done event."""
     global _events
     if ns.input and not ns.pty:
@@ -7054,7 +7121,7 @@ def _cli_view(sinks):
             and os.environ.get(LIVE_ENV) != "0")
 
 
-def main(argv=None):
+def main(argv=None):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
     ap = argparse.ArgumentParser(prog="juneau_terminal.py", description="Run one tool as one terminal-protocol step.")
     ap.add_argument("--console", choices=CONSOLE_MODES)
     ap.add_argument("--full-log")

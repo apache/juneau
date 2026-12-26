@@ -41,8 +41,6 @@ import org.apache.juneau.commons.bean.PropertyNamerULC;
  * {@code org.apache.juneau.rest.client.mcp.auth.McpProtectedResourceMetadata} record; the
  * two live in different modules with different dependency footprints (the client parses via Nimbus; the server emits via
  * Juneau marshalling).  A shared, dependency-neutral bean may replace both later.
- *
- * @since 10.0.0
  */
 @BeanType(propertyNamer = PropertyNamerULC.class)
 public class McpProtectedResourceMetadata {

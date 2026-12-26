@@ -26,8 +26,6 @@ import java.util.*;
  * <p>
  * Built-in mappings: {@code datatables} &rarr; {@code "datatables-glue"}, {@code terminal} &rarr; {@code "terminal"}, {@code chart} &rarr; {@code "charts"}, {@code job-log} &rarr; {@code "joblog"}, {@code switcher} &rarr; {@code "switcher"}.  Apps append more through
  * {@code ConsoleFreemarkerMixin.Builder.cardRequires(...)}.
- *
- * @since 10.0.0
  */
 final class CardRequirements {
 

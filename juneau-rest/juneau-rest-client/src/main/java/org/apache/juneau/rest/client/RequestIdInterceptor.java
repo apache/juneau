@@ -34,8 +34,6 @@ import org.apache.juneau.http.*;
  * 		({@link RestResponse#getRequestId()}) as the effective id for this exchange (it may differ from the sent id
  * 		if the server sanitized it).
  * </ul>
- *
- * @since 10.0.0
  */
 class RequestIdInterceptor implements RestCallInterceptor {
 

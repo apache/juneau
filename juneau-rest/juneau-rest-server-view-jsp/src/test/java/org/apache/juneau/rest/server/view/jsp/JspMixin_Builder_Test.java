@@ -29,8 +29,6 @@ import org.junit.jupiter.api.*;
  * The Jetty- / Spring-Boot-flavored integration tests in this package exercise the mixin's
  * routing + JSP-engine integration end-to-end; these tests pin the builder API surface so
  * sibling view modules can mirror it.
- *
- * @since 10.0.0
  */
 class JspMixin_Builder_Test extends TestBase {
 

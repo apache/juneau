@@ -34,7 +34,6 @@ import static org.apache.juneau.commons.utils.Shorts.*;
  *
  * @see ReactiveStreamsAdapter
  * @see ReactiveResponseProcessor
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1452" // single() and stream() return CompletionStage<?>/Flow.Publisher<?> because the element type is erased at adaptation time.

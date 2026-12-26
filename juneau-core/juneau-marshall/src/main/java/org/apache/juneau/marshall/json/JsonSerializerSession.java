@@ -126,6 +126,22 @@ public class JsonSerializerSession extends WriterSerializerSession implements To
 		return new DefaultBuilder(reqnn("ctx", ctx));
 	}
 
+	/**
+	 * Returns <jk>true</jk> if non-finite floating-point numbers are written as <c>null</c>.
+	 *
+	 * <p>
+	 * Strict JSON has no representation for them.  Subclasses with their own number handling can override.
+	 *
+	 * @return <jk>true</jk> if non-finite values are written as <c>null</c>.
+	 */
+	protected boolean isNonFiniteWrittenAsNull() {
+		return ! isSimpleAttrs();
+	}
+
+	private static boolean isNonFinite(Object o) {
+		return (o instanceof Double d && (d.isNaN() || d.isInfinite())) || (o instanceof Float f && (f.isNaN() || f.isInfinite()));
+	}
+
 	private final JsonSerializer ctx;
 	private final boolean escapeSolidus;
 
@@ -361,8 +377,6 @@ public class JsonSerializerSession extends WriterSerializerSession implements To
 		ClassMeta<?> sType = null;			// The serialized type
 
 		aType = push2(attrName, o, eType);
-		boolean isRecursion = aType == null;
-
 		// Handle recursion
 		if (aType == null) {
 			o = null;
@@ -412,7 +426,12 @@ public class JsonSerializerSession extends WriterSerializerSession implements To
 		} else if (sType.isArray()) {
 			writeCollection(out, toList(sType.inner(), o), eType);
 		} else if (sType.isNumber() || sType.isBoolean()) {
-			out.append(o);
+			// Non-finite floating-point values have no strict JSON representation; they are written as null
+			// (the JSON.stringify convention).  JSON5 output keeps the NaN/Infinity literals.
+			if (isNonFinite(o) && isNonFiniteWrittenAsNull())
+				out.append("null");
+			else
+				out.append(o);
 		} else if (sType.isUri() || (nn(pMeta) && pMeta.isUri())) {
 			out.uriValue(o);
 		} else if (sType.isDate()) {
@@ -444,8 +463,7 @@ public class JsonSerializerSession extends WriterSerializerSession implements To
 			out.cre(indent - 1).w('}');
 		}
 
-		if (! isRecursion)
-			pop();
+		pop();   // A push is always paired with a pop, even when it returns null.
 		return out;
 	}
 

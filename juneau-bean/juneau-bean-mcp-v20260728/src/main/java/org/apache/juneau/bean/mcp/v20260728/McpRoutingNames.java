@@ -20,8 +20,6 @@ import java.util.*;
 
 /**
  * Shared SEP-2243 routing-name helper used by both the {@code 2026-07-28} server adapter and client adapter.
- *
- * @since 10.0.0
  */
 public final class McpRoutingNames {
 

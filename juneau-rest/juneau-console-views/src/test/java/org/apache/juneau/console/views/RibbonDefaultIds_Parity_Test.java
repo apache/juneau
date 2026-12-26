@@ -37,6 +37,7 @@ class RibbonDefaultIds_Parity_Test extends TestBase {
 		assertEquals("pausePolling", RibbonItem.pausePolling().toMap().get("id"));
 		assertEquals("resetDefaults", RibbonItem.resetDefaults().toMap().get("id"));
 		assertEquals("export", RibbonItem.export("csv").toMap().get("id"));
+		assertEquals("export-buttons", RibbonItem.exportButtons("csv").toMap().get("id"));
 		assertEquals("search", RibbonItem.search().toMap().get("id"));
 		assertEquals("link", RibbonItem.linkButton().toMap().get("id"));
 		assertEquals("columns", RibbonItem.columnSettings().toMap().get("id"));

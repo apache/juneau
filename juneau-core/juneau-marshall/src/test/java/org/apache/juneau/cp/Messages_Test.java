@@ -187,4 +187,14 @@ class Messages_Test extends TestBase {
 		// Flattening is not nested — the private parent2 back-reference is never exposed as a bean value.
 		assertFalse(s.contains("parent2"), "toString() must not expose the parent2 back-reference");
 	}
+
+	@Test void a99_localeCacheIsBounded() throws Exception {
+		var x1 = Messages.of(MessageBundleTest1.class);
+		for (var i = 0; i < 1000; i++)
+			x1.forLocale(Locale.forLanguageTag("x-l" + i));
+		var f = Messages.class.getDeclaredField("localizedMessages");
+		f.setAccessible(true);
+		assertTrue(((Map<?,?>)f.get(x1)).size() <= 64);
+		assertEquals("MessageBundleTest1_ja.properties", x1.forLocale(JAPANESE).getString("file"));
+	}
 }

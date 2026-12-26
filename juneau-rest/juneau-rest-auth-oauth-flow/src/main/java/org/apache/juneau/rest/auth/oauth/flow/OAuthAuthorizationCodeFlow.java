@@ -63,8 +63,6 @@ import com.nimbusds.openid.connect.sdk.*;
  *
  * <p>
  * The flow does NOT manage state / PKCE-verifier storage; that's the caller's responsibility.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"deprecation", // Nimbus CodeChallenge overload is deprecated; no simpler alternative yet.

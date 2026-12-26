@@ -56,8 +56,8 @@ class ViewsJs_ExportDetect_Test extends TestBase {
 	@Test void b01_okAndMissingAreSplitByDependency() {
 		var r = report();
 		assertEquals(Map.of("ok", List.of(), "missing", List.of()), r.get("noButtonsExtension"));
-		assertEquals(Map.of("ok", List.of("copy", "csv"), "missing", List.of()), r.get("plainButtons"));
-		assertEquals(Map.of("ok", List.of("copy"), "missing", List.of(Map.of("id", "excel", "needs", "jszip"))), r.get("hardExcelNoJszip"));
+		assertEquals(Map.of("ok", List.of("export-copy", "csv"), "missing", List.of()), r.get("plainButtons"));
+		assertEquals(Map.of("ok", List.of("export-copy"), "missing", List.of(Map.of("id", "excel", "needs", "jszip"))), r.get("hardExcelNoJszip"));
 		assertEquals(Map.of("ok", List.of("pdf"), "missing", List.of()), r.get("hardPdfWithPdfmake"));
 	}
 

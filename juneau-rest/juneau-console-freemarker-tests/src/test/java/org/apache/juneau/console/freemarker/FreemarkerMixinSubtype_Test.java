@@ -30,8 +30,6 @@ import org.junit.jupiter.api.*;
 /**
  * {@code FreemarkerViewRenderer} finds a mixin bean declared as any registered subtype, and fails loud on two
  * different mixin beans.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // FreemarkerMixin/ConsoleFreemarkerMixin instances built in the @Bean fixtures and a01 are owned by the test host or discarded; nothing to close

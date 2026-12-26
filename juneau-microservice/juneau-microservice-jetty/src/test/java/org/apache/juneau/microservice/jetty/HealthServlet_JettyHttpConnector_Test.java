@@ -45,8 +45,6 @@ import org.junit.jupiter.api.*;
  * unmodified tree is therefore {@code 500} for all three probes.  After both fixes, {@code HealthServlet} matches
  * every probe via a single {@code @RestGet(path="/*")} operation and dispatches on the last path segment, so a
  * freshly-started (ready) service returns {@code 200}.
- *
- * @since 10.0.0
  */
 @org.apache.juneau.testing.JettyMicroserviceTest
 @SuppressWarnings({

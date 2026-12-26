@@ -23,8 +23,6 @@ package org.apache.juneau.rest.client.mcp.auth;
  * <p>
  * Unchecked so it can propagate cleanly out of a {@link java.util.function.Supplier#get()} token-supplier call fed to
  * {@code McpAuthInterceptor} (which aborts the request when the supplier throws).
- *
- * @since 10.0.0
  */
 public class McpAuthException extends RuntimeException {
 

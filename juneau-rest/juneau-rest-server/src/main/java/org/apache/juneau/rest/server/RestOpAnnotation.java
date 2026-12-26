@@ -462,7 +462,6 @@ public class RestOpAnnotation {
 		 *
 		 * @param value The new value for this property.
 		 * @return This object.
-		 * @since 10.0.0
 		 */
 		public Builder read(boolean value) {
 			read = value;

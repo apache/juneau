@@ -45,8 +45,6 @@ import java.time.*;
  * <h2 class='section'>See Also:</h2><ul>
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/JuneauMicroserviceTomcat">juneau-microservice-tomcat</a>
  * </ul>
- *
- * @since 10.0.0
  */
 public class TomcatSettings {
 

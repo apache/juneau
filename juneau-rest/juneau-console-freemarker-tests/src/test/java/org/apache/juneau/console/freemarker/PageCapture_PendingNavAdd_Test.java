@@ -28,8 +28,6 @@ import freemarker.template.*;
 
 /**
  * {@link PageCapture}'s pending nav additions: resolution happens later, at {@code </@console>}.
- *
- * @since 10.0.0
  */
 class PageCapture_PendingNavAdd_Test extends TestBase {
 

@@ -186,6 +186,32 @@ class OrdersRest_Test extends TestBase {
 			assertBean(row, "status", "PLACED");
 	}
 
+	@Test void a01c_theTotalFooterIsAskedForAndAnswered() throws Exception {
+		var body = "{\"draw\":1,\"length\":5,\"columns\":[{\"data\":\"id\"},{\"data\":\"total\"}],\"juneau\":{\"aggregates\":[{\"column\":\"total\",\"fn\":\"sum\"}]}}";
+		var r = new JsonMap(client().post("/console/orders/query", body).contentType("application/json").run().assertStatus(200).getContent().asString());
+		assertNotEmpty(r.getList("aggregates"));
+		var plain = new JsonMap(client().post("/console/orders/query", ALL).contentType("application/json").run().assertStatus(200).getContent().asString());
+		Assertions.assertFalse(plain.containsKey("aggregates"), "no aggregates unless asked for");
+	}
+
+	@Test void a01d_theStatusGroupsAreAskedForAndAnswered() throws Exception {
+		var body = "{\"draw\":1,\"length\":5,\"columns\":[{\"data\":\"id\"},{\"data\":\"status\"}],\"juneau\":{\"groups\":{\"by\":[\"status\"],\"aggregates\":[{\"column\":\"total\",\"fn\":\"sum\"}]}}}";
+		var r = new JsonMap(client().post("/console/orders/query", body).contentType("application/json").run().assertStatus(200).getContent().asString());
+		assertNotEmpty(r.getList("groups"));
+		var plain = new JsonMap(client().post("/console/orders/query", ALL).contentType("application/json").run().assertStatus(200).getContent().asString());
+		Assertions.assertFalse(plain.containsKey("groups"), "no groups unless asked for");
+	}
+
+	@Test void a01b_rowsCarryTheMoneyAndBooleanFields() throws Exception {
+		var body = "{\"draw\":1,\"length\":5,\"columns\":[{\"data\":\"id\"},{\"data\":\"total\"},{\"data\":\"expedited\"}]}";
+		var r = new JsonMap(client().post("/console/orders/query", body).contentType("application/json").run().assertStatus(200).getContent().asString());
+		assertNotEmpty(r.getList("data"));
+		for (var row : r.getList("data").elements(JsonMap.class)) {
+			Assertions.assertTrue(row.containsKey("total"), row.toString());
+			Assertions.assertTrue(row.containsKey("expedited"), row.toString());
+		}
+	}
+
 	@Test void a02_badExpressionIsAnErrorEnvelope() throws Exception {
 		var body = "{\"draw\":1,\"length\":5,\"columns\":[{\"data\":\"status\",\"search\":{\"value\":\"$nope(\"}}]}";
 		client().post("/console/orders/query", body).contentType("application/json").run().assertStatus(200).assertContent().isContains("error");
@@ -210,6 +236,17 @@ class OrdersRest_Test extends TestBase {
 		client().post("/console/orders/99999/approve", "").run().assertStatus(404).assertContent().isContains("Unknown order '99999'");
 	}
 
+	@Test void b03a_petRowsNamesTheMissingThing() throws Exception {
+		var c = client();
+		c.get("/console/orders/pet/rows").run().assertStatus(404).assertContent().isContains("Missing order id");
+		c.get("/console/orders/pet/rows?orderId=99999").run().assertStatus(404).assertContent().isContains("Unknown order '99999'");
+		var pet = newPet(c, false);
+		var order = new JsonMap(c.post("/petstore/orders", "{\"petId\":" + pet + ",\"status\":\"PLACED\"}").contentType("application/json").run().assertStatus(200).getContent().asString()).getLong("id");
+		dropPet(c, pet);
+		c.get("/console/orders/pet/rows?orderId=" + order).run().assertStatus(404)
+			.assertContent().isContains("Unknown pet '" + pet + "' for order '" + order + "'");
+	}
+
 	@Test void b04_deleteIsShared() throws Exception {
 		var c = client();
 		var id = newOrder(c, "PLACED");
@@ -220,7 +257,7 @@ class OrdersRest_Test extends TestBase {
 	@Test void b05_cancelRecordsTheReason() throws Exception {
 		var c = client();
 		var id = newOrder(c, "PLACED");
-		c.request("DELETE", "/console/orders/" + id, true).contentType("application/json").content("{\"fields\":{\"reason\":\"Out of stock\",\"notify\":true}}").run().assertStatus(200);
+		c.request("DELETE", "/console/orders/" + id, true).contentType("application/json").content("{\"fields\":{\"reason\":\"Out of stock\"}}").run().assertStatus(200);
 		var q = "{\"draw\":1,\"length\":50,\"columns\":[{\"data\":\"detail\",\"search\":{\"value\":\"$contains(Out of stock)\"}}]}";
 		client().post("/console/ops/audit/query", q).contentType("application/json").run().assertStatus(200).assertContent().isContains("Out of stock");
 	}
@@ -243,7 +280,8 @@ class OrdersRest_Test extends TestBase {
 	@Test void b06_cancelForm() throws Exception {
 		var c = client();
 		var id = newOrder(c, "PLACED");
-		c.get("/console/orders/" + id + "/cancel-form").run().assertStatus(200).assertContent().isContains("Cancel order '" + id + "'", "reason", "notify");
+		c.get("/console/orders/" + id + "/cancel-form").run().assertStatus(200).assertContent().isContains("Cancel order '" + id + "'", "reason");
+		c.get("/console/orders/" + id + "/cancel-form").run().assertContent().isNotContains("notify");
 		c.get("/console/orders/99999/cancel-form").run().assertStatus(404).assertContent().isContains("Unknown order '99999'");
 	}
 

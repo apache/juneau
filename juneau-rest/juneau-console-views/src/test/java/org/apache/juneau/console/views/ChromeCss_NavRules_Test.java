@@ -31,8 +31,6 @@ import org.junit.jupiter.api.*;
  * {@code chrome.css} carries the {@code .juneau-page-nav*} selectors, so pages that load
  * only the console chrome get the nav. The views copy was removed in the gated cleanup.
  * {@code ConsoleVisual_BrowserTest} proves the computed styles did not change.
- *
- * @since 10.0.0
  */
 class ChromeCss_NavRules_Test extends TestBase {
 

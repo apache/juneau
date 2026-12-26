@@ -45,7 +45,6 @@ import static org.apache.juneau.commons.utils.Shorts.*;
  *
  * @param amount The signed magnitude; negative is in the past, positive is in the future, relative to request time.
  * @param unit The time unit. Must not be <jk>null</jk>.
- * @since 10.0.0
  */
 public record RelativeDuration(long amount, Unit unit) {
 

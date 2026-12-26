@@ -49,8 +49,6 @@ import org.thymeleaf.templateresolver.*;
  * 	<li class='jc'>{@link ThymeleafResource}
  * 	<li class='jic'>{@link RawTemplateDispatcher}
  * </ul>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192", // Duplicate string literals are Thymeleaf template attribute keys; intentional

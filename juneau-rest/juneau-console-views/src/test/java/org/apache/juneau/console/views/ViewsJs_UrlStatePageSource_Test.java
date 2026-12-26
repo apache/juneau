@@ -64,4 +64,15 @@ class ViewsJs_UrlStatePageSource_Test extends TestBase {
 		assertEquals(true, r.get("currentAbsent"));
 		assertEquals(true, r.get("currentUnregistered"));
 	}
+
+	@Test void p07_syncPageHonoursTheCleanAddressOption() {
+		var r = report();
+		assertEquals(false, r.get("cleanSyncReturned"));
+		assertEquals(true, r.get("cleanWroteNothing"));
+		assertEquals(true, r.get("normalSyncStillWrites"));
+	}
+
+	@Test void p08_tabValuesWithGrammarAndQueryCharactersRoundTrip() {
+		assertEquals(true, report().get("tabRoundTrips"));
+	}
 }

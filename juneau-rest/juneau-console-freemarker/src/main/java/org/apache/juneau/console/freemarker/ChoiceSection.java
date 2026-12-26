@@ -41,8 +41,6 @@ import org.apache.juneau.console.*;
  * 	ChoiceSection.<jsm>fromDim</jsm>(<js>"orders"</js>, <js>"reason"</js>).label(<js>"Reason"</js>).max(50)
  * 		.publishes(Topics.<jsm>filter</jsm>(<js>"reasons"</js>));
  * </p>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192" // Repeated literals are contract wire keys; named constants would obscure the contract shape.

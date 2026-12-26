@@ -26,10 +26,10 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: "MCP client requiring an http or https endpoint, https unless loopback or explicit opt-in, and refusing any redirect response."
+    note: "Client base; endpoint validated, redirects refused"
     depends-on:
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json/JsonParserSession.java: d2480368982a4e275fe58d656b222644ee2b4006
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/sse/SseParserSession.java: f5001aa93c759b49a2e3ee0e57eb926e53f1f138
@@ -91,9 +91,9 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-20"
     reviewed-tier: 0
     reviewer: haiku
-    note: "Handler interface for server-initiated requests; dispatcher wraps non-McpException as internal error; params left as wire representation per dispatcher design."
+    note: SPI interface declaration only
     depends-on:
-      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      juneau-core/juneau-commons:src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: d8039fb6f12cdeb62bdbe84f8158b5c9e2afbb19

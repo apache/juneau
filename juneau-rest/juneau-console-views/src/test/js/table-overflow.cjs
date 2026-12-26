@@ -192,13 +192,13 @@ function dt1Fixture() {
 		if (extra) for (const k in extra) col[k] = extra[k];
 		return String(NS.init.buildColumnDef(col, deps).className || '');
 	};
-	report.wrap_pill = classOf('pill').indexOf('juneau-cell-wrap') >= 0;
-	report.wrap_progress = classOf('progress').indexOf('juneau-cell-wrap') >= 0;
-	report.wrap_tag = classOf('tag').indexOf('juneau-cell-wrap') >= 0;
-	report.wrap_linked = classOf('linked').indexOf('juneau-cell-wrap') >= 0;
+	report.wrap_pill = classOf('pill').includes('juneau-cell-wrap');
+	report.wrap_progress = classOf('progress').includes('juneau-cell-wrap');
+	report.wrap_tag = classOf('tag').includes('juneau-cell-wrap');
+	report.wrap_linked = classOf('linked').includes('juneau-cell-wrap');
 	// A plain prose column stays on the clip default - it must NOT opt out.
-	report.wrap_truncateStaysClipped = classOf('truncate').indexOf('juneau-cell-wrap') < 0;
-	report.wrap_dateStaysClipped = classOf('date').indexOf('juneau-cell-wrap') < 0;
+	report.wrap_truncateStaysClipped = !classOf('truncate').includes('juneau-cell-wrap');
+	report.wrap_dateStaysClipped = !classOf('date').includes('juneau-cell-wrap');
 	// An author className is preserved, not replaced, when the renderer contributes one.
 	report.wrap_authorClassPreserved = classOf('pill', { className: 'author-col' }) === 'author-col pill-cell juneau-cell-wrap';
 })();

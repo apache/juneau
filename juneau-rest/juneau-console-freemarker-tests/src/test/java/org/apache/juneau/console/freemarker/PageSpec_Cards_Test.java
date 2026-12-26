@@ -32,8 +32,6 @@ import org.junit.jupiter.api.*;
 /**
  * {@link PageSpec} cards: {@code table}, {@code html}, {@code card}, {@code csrf}, {@code bodyAttr}, and seeding the
  * built-card pool.
- *
- * @since 10.0.0
  */
 class PageSpec_Cards_Test extends TestBase {
 

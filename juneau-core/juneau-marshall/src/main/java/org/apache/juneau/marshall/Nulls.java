@@ -40,8 +40,6 @@ import java.util.*;
  * For an {@link Optional}-typed property, {@link #EMPTY} and {@link #DEFAULT} both resolve to
  * {@link Optional#empty()} — never a bare {@code null} inside the {@link Optional}.  The same rule
  * applies to {@link OptionalInt}, {@link OptionalLong}, and {@link OptionalDouble}.
- *
- * @since 10.0.0
  */
 public enum Nulls {
 

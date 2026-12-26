@@ -47,6 +47,14 @@ class RestConverter_Test extends TestBase {
 		}
 	}
 
+	@Rest(converters=Traversable.class)
+	public static class A3 implements BasicUniversalConfig {
+		@RestOp(path="/*")
+		public List<String> a() {
+			return List.of("x", "y");
+		}
+	}
+
 	@Test void a01_traversableFullObject() throws Exception {
 		var c = MockRestClient.buildJson(A.class);
 		c.get("/").run().assertContent("{\"a\":\"1\",\"b\":{\"c\":\"2\"}}");
@@ -60,6 +68,13 @@ class RestConverter_Test extends TestBase {
 	@Test void a03_traversableLeafValue() throws Exception {
 		var c = MockRestClient.buildJson(A.class);
 		c.get("/b/c").run().assertContent("\"2\"");
+	}
+
+	@Test void a03b_traversableUnresolvedPath_fixedMessage() throws Exception {
+		var c = MockRestClient.create(A3.class).json().ignoreErrors().build();
+		var r = c.get("/uniqueSegment").run().cacheContent();
+		assertEquals(400, r.getStatusCode());
+		r.assertContent().isNotContains("uniqueSegment");
 	}
 
 	@Test void a04_traversableNullResponse() throws Exception {

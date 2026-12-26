@@ -31,8 +31,6 @@ import org.apache.juneau.console.*;
  * {@link Theme.Builder#alias(String, String)} (a derived reference). After the body pass, {@code <@theme>} builds
  * the theme and renders its override block. A {@code <@token scheme="dark">} folds into the separate dark maps
  * instead, which {@code <@theme>} renders as the dark-scheme rule after the light block.
- *
- * @since 10.0.0
  */
 final class ThemeBuildContext {
 

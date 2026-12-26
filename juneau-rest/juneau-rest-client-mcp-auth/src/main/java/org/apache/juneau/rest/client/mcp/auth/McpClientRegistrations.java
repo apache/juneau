@@ -31,8 +31,6 @@ import static org.apache.juneau.commons.utils.Shorts.*;
  * transplant the DCR-issued credential material (and, for the acquirer, keep the loopback redirect <em>path and port</em>
  * consistent with what was registered, so a bind-first {@link LoopbackRedirectUris#forPort forPort} registration matches
  * at a strict exact-match authorization server).
- *
- * @since 10.0.0
  */
 public final class McpClientRegistrations {
 

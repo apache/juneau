@@ -45,8 +45,6 @@ import org.junit.jupiter.api.*;
  * is what the handler-layer boundary check is designed to catch. (Real-container coverage is
  * deferred to the same integration matrix that lights up Jetty/Spring Boot end-to-end
  * for the rest of the JSP module.)
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // Closeable test fixtures held in static fields; lifecycle managed by the test/framework, not a real leak.

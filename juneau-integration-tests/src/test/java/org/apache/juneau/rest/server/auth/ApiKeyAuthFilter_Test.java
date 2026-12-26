@@ -31,8 +31,6 @@ import jakarta.servlet.http.*;
 /**
  * Tests for {@link ApiKeyAuthFilter} — header, query, cookie sources; unknown key; and
  * {@link ClaimsPrincipal} role extraction.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S5778"  // assertThrows lambdas with chained calls; intermediate invocations do not throw in practice

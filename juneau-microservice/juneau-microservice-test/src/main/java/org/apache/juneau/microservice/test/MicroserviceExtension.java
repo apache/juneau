@@ -55,8 +55,6 @@ import org.junit.jupiter.api.extension.*;
  * <p>
  * Resolves {@link RestClient} (bound to the booted root URL), {@link Microservice}, {@link WritableBeanStore},
  * and the bound port ({@code int} / {@code Integer}) on test + lifecycle method parameters.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S3011", // setAccessible(true) is needed to call the test class's (possibly private) builder method and no-arg constructor.

@@ -30,8 +30,6 @@ import org.junit.jupiter.api.*;
 
 /**
  * Dev mode (E-14): {@code <@console>} validates its contract before writing it.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // Closeable resources in tests are intentionally unassigned; closing is handled by test infrastructure.

@@ -36,12 +36,13 @@ import org.apache.juneau.marshall.serializer.*;
  * </ul>
  */
 @SuppressWarnings({
+	"java:S1192", // The triple-quote literal reads more clearly inline than as a constant
 	"java:S135", // Multiple break/continue necessary for isNumber char validation loop
 	"resource" // Writer resource managed by calling code
 })
 public class HoconWriter extends SerializerWriter<HoconWriter> {
 
-	private static final AsciiSet QUOTE_KEY_CHARS = AsciiSet.of(" \t\n\r{},:[]=\"'#/");
+	private static final AsciiSet QUOTE_KEY_CHARS = AsciiSet.of(" \t\n\r{},:[]=\"'#/.");
 	// HOCON parser-meaningful chars that must be quoted in a value to avoid mis-tokenization:
 	//   `=` — alternate key-value assignment operator (also BASE64 padding).
 	//   `+` — first half of PLUS_EQUALS, and forbidden in unquoted strings (also Calendar
@@ -179,16 +180,16 @@ public class HoconWriter extends SerializerWriter<HoconWriter> {
 	}
 
 	/**
-	 * Writes member separator (newline or comma).
+	 * Writes member separator (newline, or comma when newlines are not used or whitespace is off).
 	 *
 	 * @param depth The current indentation depth.
 	 * @return This object.
 	 */
 	public HoconWriter separator(int depth) {
-		if (useNewlineSeparators)
+		if (useNewlineSeparators && useWhitespace)
 			nl(depth);
 		else
-			w(',');
+			w(',');  // Compact output has no newlines, so a comma keeps the members apart.
 		return this;
 	}
 
@@ -226,6 +227,8 @@ public class HoconWriter extends SerializerWriter<HoconWriter> {
 		if (value.startsWith("{") || value.startsWith("[") || value.startsWith("\"") || value.startsWith("'"))
 			return false;
 		if (value.startsWith("#") || value.startsWith("//") || value.startsWith("$"))
+			return false;
+		if (value.contains("//"))
 			return false;
 		if (value.contains("\n") || value.contains("\r"))
 			return false;
@@ -322,8 +325,12 @@ public class HoconWriter extends SerializerWriter<HoconWriter> {
 			w("null");
 			return this;
 		}
+		// Triple-quoted text has no escapes, so a closing delimiter, a trailing quote or a carriage return
+		// cannot be represented; use the escaped form for those.
+		if (value.contains("\"\"\"") || value.endsWith("\"") || value.indexOf('\r') >= 0)
+			return quotedString(value);
 		w("\"\"\"");
-		w(value.replace("\r\n", "\n").replace("\r", "\n"));
+		w(value);
 		w("\"\"\"");
 		return this;
 	}

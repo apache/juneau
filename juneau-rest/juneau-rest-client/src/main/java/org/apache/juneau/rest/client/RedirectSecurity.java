@@ -56,8 +56,6 @@ import org.apache.juneau.http.*;
  * 		<jc>// remove Authorization / Cookie / etc. before replaying the request</jc>
  * 	}
  * </p>
- *
- * @since 10.0.0
  */
 public final class RedirectSecurity {
 

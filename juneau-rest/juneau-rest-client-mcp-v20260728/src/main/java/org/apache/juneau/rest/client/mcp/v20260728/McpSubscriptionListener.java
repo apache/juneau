@@ -23,8 +23,6 @@ import org.apache.juneau.bean.mcp.v20260728.*;
  *
  * <p>
  * Every method is a no-op {@code default} so a caller only overrides the callbacks it cares about.
- *
- * @since 10.0.0
  */
 public interface McpSubscriptionListener {
 

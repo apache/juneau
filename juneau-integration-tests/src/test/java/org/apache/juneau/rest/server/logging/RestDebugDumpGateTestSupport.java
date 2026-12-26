@@ -29,8 +29,6 @@ package org.apache.juneau.rest.server.logging;
  * Duplicated (rather than reused) from the equivalent {@code juneau-rest-mock} test helper because
  * {@code juneau-integration-tests} depends on {@code juneau-rest-mock}'s main artifact only, not its test-jar, so
  * that module's test sources are not on this module's test classpath.
- *
- * @since 10.0.0
  */
 public final class RestDebugDumpGateTestSupport {
 

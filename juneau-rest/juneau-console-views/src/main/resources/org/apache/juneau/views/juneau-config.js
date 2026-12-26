@@ -26,7 +26,7 @@
  *   - async persistence SPI, strict localStorage key codec (enc/dec), localStorage provider.
  *   - pure DOM-free config-application layer - computeEffectiveColumns / validateView / saved-view
  *     (de)serialization / dtIndex (the INDEX MODEL only).
- *   - resolveActiveView (awaited before first draw) + applyView (programmatic reinit entry point).
+ *   - resolveOpenEntryAsync (awaited, bounded, before first draw) + applyView (programmatic reinit entry point).
  *   - View-tab chooser UI, XSS textContent painting, mountChooser seam.
  *   - ribbon toggle persistence routes through this file's synchronous getItem/setItem
  *     (same exact keys as juneau-ribbon.js; never a Promise).
@@ -50,6 +50,20 @@
 	 * deterministically rather than guess at it.
 	 */
 	const CURRENT_SCHEMA_VERSION = 2;
+
+	/**
+	 * Schema version of a saved-filter entry blob.  Distinct from {@link #CURRENT_SCHEMA_VERSION}, which stays the
+	 * version of the View Settings page-state blob.
+	 */
+	const FILTER_SCHEMA_VERSION = 3;
+
+	/** Key fragments of the retired saved-view storage, removed by the one-time sweep. */
+	const OLD_VIEWS_INFIX = ".columns.views.";
+	const OLD_ACTIVE_SUFFIX = ".columns.active";
+
+	/** Pointer / name prefixes of the two built-in entries: the reset entry and a preset (or its override). */
+	const DEFAULT_ENTRY = "Default";
+	const PRESET_PREFIX = "@preset/";
 
 	/** Decoded-name cap - named so JS and the Java mixin reject at the exact same boundary. */
 	const MAX_NAME_LEN = 128;
@@ -219,9 +233,9 @@
 		return isBlank(pageId) ? encSegment(viewId) : (encSegment(pageId) + "~" + encSegment(viewId));
 	}
 
-	function viewsPrefixKey(scope) { return KEY_ROOT + scope + ".columns.views."; }
+	function viewsPrefixKey(scope) { return KEY_ROOT + scope + ".filters.items."; }
 	function viewKeyFor(scope, encodedName) { return viewsPrefixKey(scope) + encodedName; }
-	function activeKeyFor(scope) { return KEY_ROOT + scope + ".columns.active"; }
+	function activeKeyFor(scope) { return KEY_ROOT + scope + ".filters.active"; }
 
 	/** "Default" (case-insensitive) is reserved - it IS the catalog defaults and can never be a saved-view name. */
 	function isReservedName(name) {
@@ -241,6 +255,25 @@
 			return { ok: false, code: "malformed", message: "saved-view name exceeds MAX_NAME_LEN (" + MAX_NAME_LEN + ")" };
 		if (isReservedName(s))
 			return { ok: false, code: "malformed", message: "'Default' is reserved and cannot be used as a saved-view name" };
+		if (s.startsWith(PRESET_PREFIX)) {
+			return { ok: false, code: "malformed", message: "names starting with '" + PRESET_PREFIX + "' are reserved" };
+		}
+		return { ok: true };
+	}
+
+	/**
+	 * The name check for an entry about to be stored: a user name passes {@link #validateNameBasic}; a
+	 * {@code @preset/<id>} override name passes only when the entry's {@code preset.id} matches that id.
+	 */
+	function validateEntryName(name, entry) {
+		const s = name == null ? "" : String(name);
+		if (!s.startsWith(PRESET_PREFIX)) {
+			return validateNameBasic(name);
+		}
+		const id = s.slice(PRESET_PREFIX.length);
+		if (id === "" || s.length > MAX_NAME_LEN || entry?.preset?.id !== id) {
+			return { ok: false, code: "malformed", message: "a preset override must carry the matching preset id" };
+		}
 		return { ok: true };
 	}
 
@@ -249,8 +282,8 @@
 	 * the localStorage provider is the one place a name is actually enc()'d into a storage key, so it is the one
 	 * place MAX_ENCODED_SEGMENT_LEN can be exceeded independently of MAX_NAME_LEN.
 	 */
-	function validateNameForLocalStorage(name) {
-		const basic = validateNameBasic(name);
+	function validateNameForLocalStorage(name, entry) {
+		const basic = validateEntryName(name, entry);
 		if (!basic.ok) return basic;
 		const encoded = encSegment(name);
 		if (encoded.length > MAX_ENCODED_SEGMENT_LEN)
@@ -267,16 +300,74 @@
 	 * writes blob X, tab B deletes X, tab A flips active to X": the flip is honored, but this resolution turns
 	 * the now-missing X back into Default rather than an empty/broken table.
 	 */
-	function resolveActiveAgainstViews(active, views) {
+	function resolveActiveAgainstViews(active, views, knownPresets) {
 		if (active == null) return { name: null, dangling: false };
+		if (active === DEFAULT_ENTRY) {
+			return { name: active, dangling: false };
+		}
 		const found = (views || []).some(function (v) { return v?.name === active; });
-		return found ? { name: active, dangling: false } : { name: null, dangling: true };
+		if (found) {
+			return { name: active, dangling: false };
+		}
+		if (active.startsWith(PRESET_PREFIX) && (knownPresets || []).includes(active.slice(PRESET_PREFIX.length))) {
+			return { name: active, dangling: false };
+		}
+		return { name: null, dangling: true };
 	}
 
 	/** Rejects an unknown/newer blob schemaVersion as 'malformed' - never crashes. */
 	function assertSupportedSchema(blob) {
 		if (blob?.schemaVersion !== CURRENT_SCHEMA_VERSION)
 			throw malformedError("saved-view blob has an unsupported schemaVersion (expected " + CURRENT_SCHEMA_VERSION + ")");
+		return blob;
+	}
+
+	/**
+	 * Parses a saved-filter entry (object or JSON string).  Returns {@code null} for anything that is not a current
+	 * schema-3 entry, so a stale or hand-edited blob resolves like a missing one.
+	 */
+	function deserializeFilterEntry(raw) {
+		let blob = raw;
+		if (typeof raw === "string") {
+			try { blob = JSON.parse(raw); }
+			catch (e) { return null; } // NOSONAR javascript:S2486 -- an unparsable entry resolves as missing
+		}
+		if (blob == null || typeof blob !== "object" || blob.schemaVersion !== FILTER_SCHEMA_VERSION) {
+			return null;
+		}
+		return blob;
+	}
+
+	/**
+	 * Builds the persisted entry blob: {@code {schemaVersion, name, filter:{search,columns}, sort:[{column,dir}],
+	 * view, preset, updatedAt}}.  {@code view} is a full View Settings blob; {@code preset} is null or {@code {id}}.
+	 */
+	function serializeFilterEntry(entry) {
+		const out = {
+			schemaVersion: FILTER_SCHEMA_VERSION,
+			name: entry?.name == null ? null : String(entry.name),
+			filter: {
+				search: entry?.filter?.search == null ? "" : String(entry.filter.search),
+				columns: { ...entry?.filter?.columns },
+				options: { ...entry?.filter?.options }
+			},
+			sort: Array.isArray(entry?.sort) ? entry.sort.map(function (k) { return { column: String(k.column), dir: String(k.dir) }; }) : [],
+			view: entry?.view == null ? null : entry.view,
+			preset: entry?.preset?.id == null ? null : { id: String(entry.preset.id) },
+			updatedAt: entry?.updatedAt == null ? Date.now() : entry.updatedAt
+		};
+		const group = compactGroup(entry?.group);
+		if (group) {
+			out.group = group;
+		}
+		return out;
+	}
+
+	/** Rejects anything that is not a current saved-filter entry as 'malformed'. */
+	function assertSupportedEntry(blob) {
+		if (blob?.schemaVersion !== FILTER_SCHEMA_VERSION) {
+			throw malformedError("saved-filter entry has an unsupported schemaVersion (expected " + FILTER_SCHEMA_VERSION + ")");
+		}
 		return blob;
 	}
 
@@ -359,7 +450,7 @@
 	 * Shallow-copies a catalog column into an effective-column model.  Nested `render` / `formats` are copied so a
 	 * later format swap cannot mutate the live catalog object the VIEW_META sidecar handed us.
 	 */
-	function copyCatalogColumn(col) {
+	function copyCatalogColumn(col) { // NOSONAR javascript:S3776 - one copy over every column facet
 		const out = {
 			data: col.data,
 			orderable: col.orderable,
@@ -371,6 +462,10 @@
 		if (col.title != null) out.title = col.title;
 		if (col.href != null) out.href = col.href;
 		if (col.className != null) out.className = col.className;
+		["width", "minWidth", "maxWidth", "priority"].forEach(function (k) { if (col[k] != null) out[k] = col[k]; });
+		if (col.resizable === false) {
+			out.resizable = false;
+		}
 		if (col.formats) out.formats = col.formats.slice();
 		if (col.render != null) {
 			if (typeof col.render === "string") {
@@ -427,7 +522,9 @@
 			if (byData[id] != null) order.push(id);
 		});
 		catalogOrder.forEach(function (id) {
-			if (order.indexOf(id) < 0) order.push(id);
+			if (!order.includes(id)) {
+				order.push(id);
+			}
 		});
 		return { ok: true, order: order };
 	}
@@ -470,10 +567,42 @@
 				const fmt = view.formats[k];
 				const allowed = byData[k].formats;
 				// Constrain to the column's declared formats list — drop (never apply) an undeclared override.
-				if (Array.isArray(allowed) && allowed.indexOf(fmt) >= 0) formats[k] = fmt;
+				if (Array.isArray(allowed) && allowed.includes(fmt)) {
+					formats[k] = fmt;
+				}
 			}
 		}
 		return formats;
+	}
+
+	/**
+	 * Normalizes the optional {@code widths} facet: a map of column key to pixel width.  Entries whose value is not a
+	 * finite positive number are dropped.  Keys for unknown or hidden columns are kept (they are ignored when the layout
+	 * is applied), so a width survives a column being hidden and shown again.  Widths are clamped at apply time.
+	 */
+	function normalizeWidths(raw) {
+		const out = {};
+		if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+			return out;
+		}
+		for (const k in raw) {
+			if (!Object.hasOwn(raw, k)) {
+				continue;
+			}
+			const v = raw[k];
+			if (typeof v === "number" && Number.isFinite(v) && v > 0) {
+				out[k] = Math.round(v);
+			}
+		}
+		return out;
+	}
+
+	/**
+	 * Normalizes the optional {@code frozen} facet: a non-negative integer count of frozen data columns, or
+	 * {@code null} when absent or invalid (the table then keeps its authored default).
+	 */
+	function normalizeFrozen(raw) {
+		return (typeof raw === "number" && Number.isInteger(raw) && raw >= 0) ? raw : null;
 	}
 
 	/**
@@ -508,7 +637,9 @@
 
 		// Pinned columns are always visible (un-hideable but reorderable).
 		cols.forEach(function (c) {
-			if (c?.pinned && c.data != null && visible.indexOf(c.data) < 0) visible.push(c.data);
+			if (c?.pinned && c.data != null && !visible.includes(c.data)) {
+				visible.push(c.data);
+			}
 		});
 
 		// ≥1 visible — repair an all-hidden blob rather than crash the table.
@@ -522,7 +653,9 @@
 				visible: visible,
 				order: order,
 				labels: resolveLabels(view, byData),
-				formats: resolveFormats(view, byData)
+				formats: resolveFormats(view, byData),
+				widths: normalizeWidths(view.widths),
+				frozen: normalizeFrozen(view.frozen)
 			}
 		};
 	}
@@ -596,7 +729,9 @@
 			visible: blob.visible == null ? null : Array.prototype.slice.call(blob.visible),
 			order: blob.order == null ? null : Array.prototype.slice.call(blob.order),
 			labels: (blob.labels && typeof blob.labels === "object") ? { ...blob.labels } : {},
-			formats: (blob.formats && typeof blob.formats === "object") ? { ...blob.formats } : {}
+			formats: (blob.formats && typeof blob.formats === "object") ? { ...blob.formats } : {},
+			widths: normalizeWidths(blob.widths),
+			frozen: normalizeFrozen(blob.frozen)
 		};
 	}
 
@@ -736,7 +871,9 @@
 		let count = 0;
 		for (let i = 0; i < window.localStorage.length; i++) {
 			const k = window.localStorage.key(i);
-			if (k?.startsWith(KEY_ROOT) && k.indexOf(".columns.views.") > 0) count++;
+			if (k?.startsWith(KEY_ROOT) && k.indexOf(".filters.items.") > 0) {
+				count++;
+			}
 		}
 		return count;
 	}
@@ -773,9 +910,9 @@
 	}
 
 	function persistBlob(scope, name, blob) {
-		const v = validateNameForLocalStorage(name);
+		const v = validateNameForLocalStorage(name, blob);
 		if (!v.ok) throw malformedError(v.message);
-		assertSupportedSchema(blob);
+		assertSupportedEntry(blob);
 		enforceBounds(scope, name, blob);
 		window.localStorage.setItem(viewKeyFor(scope, v.encoded), JSON.stringify(blob));
 	}
@@ -794,13 +931,11 @@
 			load: function (table, name) {
 				return localStorageAsAsync(function () {
 					const ctx = requireScope(table);
-					const v = validateNameForLocalStorage(name);
+					const v = validateNameForLocalStorage(name, { preset: { id: presetIdOf(name) } });
 					if (!v.ok) throw malformedError(v.message);
 					const raw = window.localStorage.getItem(viewKeyFor(ctx.scope, v.encoded));
 					if (raw == null) return null;
-					let blob;
-					try { blob = JSON.parse(raw); } catch (e) { throw malformedError("stored saved-view blob is not valid JSON"); } // NOSONAR javascript:S2486 -- the parse failure is rethrown as a typed malformed error
-					return assertSupportedSchema(blob);
+					return deserializeFilterEntry(raw);
 				});
 			},
 
@@ -829,8 +964,12 @@
 				return localStorageAsAsync(function () {
 					const ctx = requireScope(table);
 					if (name == null) { writeActiveRaw(ctx.scope, null); return; }
-					const v = validateNameForLocalStorage(name);
-					if (!v.ok) throw malformedError(v.message);
+					if (name !== DEFAULT_ENTRY) {
+						const v = validateNameForLocalStorage(name, { preset: { id: presetIdOf(name) } });
+						if (!v.ok) {
+							throw malformedError(v.message);
+						}
+					}
 					writeActiveRaw(ctx.scope, name);
 				});
 			},
@@ -838,10 +977,33 @@
 			"delete": function (table, name) {
 				return localStorageAsAsync(function () {
 					const ctx = requireScope(table);
-					const v = validateNameForLocalStorage(name);
+					const v = validateNameForLocalStorage(name, { preset: { id: presetIdOf(name) } });
 					if (!v.ok) throw malformedError(v.message);
 					window.localStorage.removeItem(viewKeyFor(ctx.scope, v.encoded));
 				});
+			},
+
+			/**
+			 * One-time clean-up of the retired saved-view storage: removes every old-infix key, the old active
+			 * pointer, and any entry that is not a current schema-3 blob.  Returns {@code {removed: n}}.
+			 */
+			sweep: function () {
+				let removed = 0;
+				try {
+					const doomed = [];
+					for (let i = 0; i < window.localStorage.length; i++) {
+						const k = window.localStorage.key(i);
+						if (!k?.startsWith(KEY_ROOT)) {
+							continue;
+						}
+						if (k.indexOf(OLD_VIEWS_INFIX) > 0 || k.endsWith(OLD_ACTIVE_SUFFIX)) { doomed.push(k); continue; }
+						if (k.indexOf(".filters.items.") > 0 && deserializeFilterEntry(window.localStorage.getItem(k)) == null) {
+							doomed.push(k);
+						}
+					}
+					doomed.forEach(function (k) { window.localStorage.removeItem(k); removed++; });
+				} catch (e) { /* storage unavailable: a failed sweep must not block the page */ } // NOSONAR javascript:S2486 -- localStorage can throw in private mode; a failed sweep must not block the page
+				return { removed: removed };
 			},
 
 			/**
@@ -869,6 +1031,30 @@
 	let currentProvider = null;
 	let lazyDefaultProvider = null;
 
+	/** The preset id a {@code @preset/<id>} name carries, else null - lets name checks pass override names through. */
+	function presetIdOf(name) {
+		const s = name == null ? "" : String(name);
+		return s.startsWith(PRESET_PREFIX) ? s.slice(PRESET_PREFIX.length) : null;
+	}
+
+	/** Preset ids the table declares, per scope; lets a {@code @preset/<id>} pointer resolve without an override. */
+	const knownPresetsByScope = Object.create(null);
+
+	/** Removed-entry count from the once-per-page sweep, kept until the UI reports it. */
+	let pendingSweepNotice = 0;
+	let sweepDone = false;
+
+	function runSweepOnce() {
+		if (sweepDone) {
+			return;
+		}
+		sweepDone = true;
+		const p = activeProvider();
+		if (typeof p.sweep === "function") {
+			pendingSweepNotice += p.sweep().removed;
+		}
+	}
+
 	function activeProvider() {
 		if (currentProvider) return currentProvider;
 		if (!lazyDefaultProvider) lazyDefaultProvider = createLocalStorageProvider();
@@ -894,8 +1080,10 @@
 	NS.persistence = {
 
 		list: function (table) {
+			runSweepOnce();
 			return activeProvider().list(table).then(function (r) {
-				const resolved = resolveActiveAgainstViews(r.active, r.views);
+				const known = knownPresetsByScope[requireScope(table).scope];
+				const resolved = resolveActiveAgainstViews(r.active, r.views, known);
 				return { active: resolved.name, views: r.views, dangling: resolved.dangling };
 			});
 		},
@@ -909,6 +1097,18 @@
 		setActive: function (table, name) { return activeProvider().setActive(table, name); },
 
 		"delete": function (table, name) { return activeProvider()["delete"](table, name); },
+
+		/** Declares the preset ids this table authors, so a {@code @preset/<id>} pointer resolves with no override. */
+		setKnownPresets: function (table, ids) {
+			knownPresetsByScope[requireScope(table).scope] = Array.isArray(ids) ? ids.slice() : [];
+		},
+
+		/** The number of old-version entries the sweep removed, returned once and then reset to zero. */
+		takeSweepNotice: function () {
+			const n = pendingSweepNotice;
+			pendingSweepNotice = 0;
+			return n;
+		},
 
 		/** Convenience: the resolved active-view NAME (or null for Default), derived uniformly from list(). */
 		getActive: function (table) {
@@ -936,6 +1136,12 @@
 	// Exposed for the pure-logic/source-shape tests and for later slices (chooser UI, config-application layer).
 	NS.config = NS.config || {};
 	NS.config.CURRENT_SCHEMA_VERSION = CURRENT_SCHEMA_VERSION;
+	NS.config.FILTER_SCHEMA_VERSION = FILTER_SCHEMA_VERSION;
+	NS.config.serializeFilterEntry = serializeFilterEntry;
+	NS.config.deserializeFilterEntry = deserializeFilterEntry;
+	NS.config.validateEntryName = validateEntryName;
+	NS.config.DEFAULT_ENTRY = DEFAULT_ENTRY;
+	NS.config.PRESET_PREFIX = PRESET_PREFIX;
 	NS.config.MAX_NAME_LEN = MAX_NAME_LEN;
 	NS.config.MAX_ENCODED_SEGMENT_LEN = MAX_ENCODED_SEGMENT_LEN;
 	NS.config.LOCALSTORAGE_MAX_VIEWS_PER_SCOPE = LOCALSTORAGE_MAX_VIEWS_PER_SCOPE;
@@ -968,23 +1174,6 @@
 	NS.config.copyCatalogColumn = copyCatalogColumn;
 
 	/**
-	 * Loads the active saved-view blob for a configurable table (or {@code null} for Default).  Stale / unknown-
-	 * schema blobs resolve as Default rather than rejecting.  Persistence failures reject so {@code initTable}
-	 * can refuse the first draw (isDataTable stays false).
-	 */
-	function resolveActiveView(table, viewDef) {
-		if (!NS.persistence) return Promise.resolve(null);
-		return NS.persistence.getActive(table).then(function (r) {
-			if (r?.name == null) return null;
-			return NS.persistence.load(table, r.name).then(function (blob) {
-				if (blob == null) return null;
-				try { return deserializeSavedView(blob); }
-				catch (e) { return null; /* stale/unknown-schema blob resolves as Default, per the doc above */ } // NOSONAR javascript:S2486 -- a stale or unknown-schema blob resolves as Default
-			});
-		});
-	}
-
-	/**
 	 * Programmatic Apply entry point (no chooser UI).  Computes effective columns from {@code savedView} and
 	 * runs the destroy/reinit transaction via {@code NS.init.buildTable}.  {@code overrides.defaultOrder}, when
 	 * present, replaces {@code viewDef.defaultOrder} for this one rebuild (Sort restore - a default ORDER,
@@ -1010,8 +1199,188 @@
 		return NS.init.buildTable(table, viewDef, effective, ctx);
 	}
 
-	NS.config.resolveActiveView = resolveActiveView;
 	NS.config.applyView = applyView;
+
+	// ==================================================================================================================
+	// SAVED FILTERS  (pure model: no DOM, no storage - live state in, entry / list / plan out)
+	// ==================================================================================================================
+
+	/** Drops empty column expressions so an entry stores only filters that are actually set. */
+	function compactColumns(columns) {
+		const out = {};
+		if (columns && typeof columns === "object") {
+			for (const k of Object.keys(columns)) {
+				const v = columns[k];
+				if (v != null && String(v) !== "") {
+					out[k] = String(v);
+				}
+			}
+		}
+		return out;
+	}
+
+	/** Copies a sort list to the stored {@code [{column, dir}]} shape. */
+	function compactSort(sort) {
+		return (Array.isArray(sort) ? sort : []).filter(function (k) { return k?.column != null; })
+			.map(function (k) { return { column: String(k.column), dir: k.dir === "desc" ? "desc" : "asc" }; });
+	}
+
+	/** Copies a grouping facet to the stored {@code {by, dirs}} shape, or null when it names no column. */
+	function compactGroup(group) {
+		const by = Array.isArray(group?.by) ? group.by.filter(function (c) { return c != null && String(c) !== ""; }).map(String) : [];
+		if (!by.length) {
+			return null;
+		}
+		const dirs = by.map(function (c, i) { return group.dirs?.[i] === "desc" ? "desc" : "asc"; });
+		return { by: by, dirs: dirs };
+	}
+
+	/**
+	 * Builds a saved-filter entry from the live state: {@code live = {search, columns, sort, view, options}}.
+	 * {@code presetId} marks an override of an authored preset, or is {@code null} for a user entry.
+	 */
+	function captureFilterEntry(name, live, presetId) {
+		const out = {
+			name: name,
+			filter: {
+				search: live?.search == null ? "" : String(live.search),
+				columns: compactColumns(live?.columns),
+				options: { ...live?.options }
+			},
+			sort: compactSort(live?.sort),
+			view: live?.view == null ? null : live.view,
+			preset: presetId ? { id: String(presetId) } : null,
+			updatedAt: Date.now()
+		};
+		const group = compactGroup(live?.group);
+		if (group) {
+			out.group = group;
+		}
+		return out;
+	}
+
+	/**
+	 * The entries the ribbon select lists, in order: Default, each authored preset, then user entries sorted by name.
+	 * A preset's name is {@code @preset/<id>} whether or not the user overrode it; {@code overridden} says if they did.
+	 */
+	function effectiveFilterList(presets, storedNames) {
+		const names = storedNames || [];
+		const out = [{ name: DEFAULT_ENTRY, label: DEFAULT_ENTRY, kind: "default", overridden: false }];
+		(presets || []).forEach(function (p) {
+			const name = PRESET_PREFIX + p.id;
+			out.push({ name: name, label: p.label == null ? p.id : String(p.label), kind: "preset", overridden: names.includes(name) });
+		});
+		names.filter(function (n) { return !String(n).startsWith(PRESET_PREFIX); })
+			.sort(function (a, b) { return String(a).localeCompare(String(b)); }) // NOSONAR javascript:S4043 -- sorts a fresh filtered copy, not shared state
+			.forEach(function (n) { out.push({ name: n, label: n, kind: "user", overridden: false }); });
+		return out;
+	}
+
+	/** The apply-plan for a stored entry. */
+	function entryToFilterState(entry) {
+		return {
+			search: entry?.filter?.search == null ? "" : String(entry.filter.search),
+			columns: { ...entry?.filter?.columns },
+			// An entry saved while the grid sat on its authored order stores no sort; it opens on that order again.
+			order: Array.isArray(entry?.sort) && entry.sort.length ? compactSort(entry.sort) : null,
+			options: { ...entry?.filter?.options },
+			view: entry?.view == null ? null : entry.view,
+			group: compactGroup(entry?.group),
+			resetView: false
+		};
+	}
+
+	/** The apply-plan for an authored preset (the nested contract shape). */
+	function presetToFilterState(preset) {
+		const view = preset?.view;
+		return {
+			search: preset?.filter?.search == null ? "" : String(preset.filter.search),
+			columns: { ...preset?.filter?.columns },
+			order: Array.isArray(preset?.sort) && preset.sort.length ? compactSort(preset.sort) : null,
+			options: { ...preset?.filter?.options },
+			view: view && (Array.isArray(view.visible) || Array.isArray(view.order)) ? { visible: view.visible, order: view.order } : null,
+			group: compactGroup(preset?.group),
+			resetView: false
+		};
+	}
+
+	/** The apply-plan of the Default entry: no search, no column filters, the authored order and options, the authored view. */
+	function defaultFilterState() {
+		return { search: "", columns: {}, order: null, options: {}, view: null, group: null, resetView: true };
+	}
+
+	/**
+	 * Which entry to open with: the last-chosen pointer when it still resolves, else the authored
+	 * {@code defaultFilter}, else Default.  Returns the pointer name ({@code Default}, a user name or
+	 * {@code @preset/<id>}).
+	 */
+	function resolveOpenEntry(input) {
+		const names = input?.names || [];
+		const presetIds = new Set((input?.presets || []).map(function (p) { return p.id; }));
+		const active = input?.active;
+		if (active != null) {
+			if (active === DEFAULT_ENTRY || names.includes(active)) {
+				return active;
+			}
+			if (String(active).startsWith(PRESET_PREFIX) && presetIds.has(String(active).slice(PRESET_PREFIX.length))) {
+				return active;
+			}
+		}
+		const def = input?.defaultFilter;
+		if (def != null && presetIds.has(def)) {
+			return PRESET_PREFIX + def;
+		}
+		return DEFAULT_ENTRY;
+	}
+
+	NS.config.captureFilterEntry = captureFilterEntry;
+	NS.config.effectiveFilterList = effectiveFilterList;
+	NS.config.entryToFilterState = entryToFilterState;
+	NS.config.presetToFilterState = presetToFilterState;
+	NS.config.defaultFilterState = defaultFilterState;
+	NS.config.resolveOpenEntry = resolveOpenEntry;
+
+	/** How long the table waits for the open lookup before it builds without it, in milliseconds. */
+	NS.config.OPEN_TIMEOUT = 1000;
+
+	/**
+	 * Looks up the entry a table opens with, without touching the DOM: the last-chosen pointer when it still resolves,
+	 * else the authored {@code defaultFilter}.  Resolves to {@code {name, label, state}} (the apply-plan) or {@code null}
+	 * for Default.  Never rejects: a storage failure, a missing or unreadable entry opens as Default.  A table that
+	 * authors neither a column chooser nor filter presets has nothing to look up.
+	 */
+	function resolveOpenEntryAsync(table, viewDef) {
+		const presets = Array.isArray(viewDef?.filterPresets) ? viewDef.filterPresets : [];
+		if (!NS.persistence || !(viewDef?.columnConfig || presets.length)) {
+			return Promise.resolve(null);
+		}
+		const presetById = function (id) { return presets.find(function (p) { return p.id === id; }); };
+		return Promise.resolve().then(function () {
+			NS.persistence.setKnownPresets(table, presets.map(function (p) { return p.id; }));
+			return NS.persistence.list(table);
+		}).then(function (listing) {
+			const names = (listing?.views || []).map(function (v) { return v?.name != null ? String(v.name) : String(v); });
+			const pick = resolveOpenEntry({ names: names, presets: presets, active: listing?.active, defaultFilter: viewDef.defaultFilter });
+			if (pick === DEFAULT_ENTRY) {
+				return null;
+			}
+			const preset = String(pick).startsWith(PRESET_PREFIX) ? presetById(String(pick).slice(PRESET_PREFIX.length)) : null;
+			if (preset && !names.includes(pick)) {
+				return { name: pick, label: preset.label == null ? preset.id : String(preset.label), state: presetToFilterState(preset) };
+			}
+			return NS.persistence.load(table, pick).then(function (entry) {
+				if (entry == null) {
+					return null;
+				}
+				let label = pick;
+				if (preset) {
+					label = preset.label == null ? preset.id : String(preset.label);
+				}
+				return { name: pick, label: label, state: entryToFilterState(entry) };
+			});
+		}).catch(function () { return null; /* a storage failure opens as Default, silently */ }); // NOSONAR javascript:S2486 -- an unreadable store opens as Default by design
+	}
+	NS.config.resolveOpenEntryAsync = resolveOpenEntryAsync;
 
 	// ==================================================================================================================
 	// VIEW SETTINGS DIALOG  (four tabs — View / Search / Sort / Options)
@@ -1026,7 +1395,8 @@
 	// action-dialog sweep away from it); the marker class lets a host or a test find this dialog's backdrop.
 	const CHOOSER_BACKDROP_CLASS = "juneau-view-dialog-backdrop";
 	const CHOOSER_BACKDROP_CLASS_MARKER = "juneau-config-dialog-backdrop";
-	const DEFAULT_VIEW_LABEL = "Default";
+	/** Appended to the active entry's label while the live table differs from it. */
+	const EDITED_MARK = " (edited)";
 
 	/** Sets el.textContent; the ONLY sanctioned paint path for user-controlled strings. */
 	function paintUserText(el, value) {
@@ -1043,12 +1413,21 @@
 	/**
 	 * DataTables treats {@code columns.title} as HTML.  Blank every data-column title so a user label
 	 * override is never parsed as markup; {@link #paintHeaderTitles} then writes the real label with
-	 * {@code textContent}.
+	 * {@code textContent}.  The label is kept as the column's {@code ariaTitle} (DataTables writes it into the header's
+	 * accessible name, a plain attribute value, never markup) so a sorted header is not left with an empty name.
 	 */
 	function sanitizeColumnTitlesForDataTables(cols) {
 		(cols || []).forEach(function (c) {
-			if (c && !c._juneau)
-				c.title = "";
+			if (!c || c._juneau) {
+				return;
+			}
+			if (c.ariaTitle == null || c.ariaTitle === "") {
+				const label = c.title != null && String(c.title).trim() !== "" ? String(c.title) : c.data;
+				if (typeof label === "string" && label !== "") {
+					c.ariaTitle = label;
+				}
+			}
+			c.title = "";
 		});
 	}
 
@@ -1197,10 +1576,16 @@
 	function normalizeOptions(raw) {
 		const out = defaultOptions();
 		if (raw && typeof raw === "object") {
-			if (ALLOWED_PAGE_SIZES.indexOf(raw.pageSize) >= 0) out.pageSize = raw.pageSize;
+			if (ALLOWED_PAGE_SIZES.includes(raw.pageSize)) {
+				out.pageSize = raw.pageSize;
+			}
 			if (typeof raw.wrap === "boolean") out.wrap = raw.wrap;
-			if (ALLOWED_DENSITIES.indexOf(raw.density) >= 0) out.density = raw.density;
-			if (ALLOWED_AUTO_REFRESH_MS.indexOf(raw.autoRefreshMs) >= 0) out.autoRefreshMs = raw.autoRefreshMs;
+			if (ALLOWED_DENSITIES.includes(raw.density)) {
+				out.density = raw.density;
+			}
+			if (ALLOWED_AUTO_REFRESH_MS.includes(raw.autoRefreshMs)) {
+				out.autoRefreshMs = raw.autoRefreshMs;
+			}
 		}
 		return out;
 	}
@@ -1211,7 +1596,7 @@
 		const allowed = Object.create(null);
 		capableKeys.forEach(function (k) { allowed[k] = true; });
 		const out = [];
-		membership.forEach(function (k) { if (allowed[k] && out.indexOf(k) < 0) out.push(k); });
+		membership.forEach(function (k) { if (allowed[k] && !out.includes(k)) out.push(k); });
 		return out;
 	}
 
@@ -1230,25 +1615,10 @@
 			order: order,
 			labels: {},
 			formats: {},
+			widths: {},
+			frozen: null,
 			search: defaultSearchMembership(cols),
 			sort: defaultSortOrder(cols, defaultOrder),
-			options: defaultOptions()
-		};
-	}
-
-	function draftFromSavedView(catalog, savedView, defaultOrder) {
-		if (savedView == null) return defaultDraftFromCatalog(catalog, defaultOrder);
-		const validated = validateView(savedView, catalog);
-		if (!validated.ok || !validated.view) return defaultDraftFromCatalog(catalog, defaultOrder);
-		// Saved-view blobs carry only the View facet; search/sort/options come from the page-state store, so a
-		// draft built from a saved view starts those three at their catalog defaults.
-		return {
-			visible: validated.view.visible.slice(),
-			order: validated.view.order.slice(),
-			labels: { ...(validated.view.labels || {}) },
-			formats: { ...(validated.view.formats || {}) },
-			search: defaultSearchMembership(catalog),
-			sort: defaultSortOrder(catalog, defaultOrder),
 			options: defaultOptions()
 		};
 	}
@@ -1265,8 +1635,10 @@
 		if (validated.ok && validated.view) {
 			base.visible = validated.view.visible.slice();
 			base.order = validated.view.order.slice();
-			base.labels = { ...(validated.view.labels || {}) };
-			base.formats = { ...(validated.view.formats || {}) };
+			base.labels = { ...validated.view.labels };
+			base.formats = { ...validated.view.formats };
+			base.widths = { ...validated.view.widths };
+			base.frozen = validated.view.frozen;
 		}
 		base.search = intersectMembership(settings.search, defaultSearchMembership(catalog));
 		base.sort = Array.isArray(settings.sort)
@@ -1302,6 +1674,8 @@
 			order: draft.order,
 			labels: draft.labels,
 			formats: draft.formats,
+			widths: draft.widths || {},
+			frozen: draft.frozen == null ? null : draft.frozen,
 			search: draft.search,
 			sort: draft.sort,
 			options: draft.options
@@ -1310,16 +1684,26 @@
 
 	/** The View Settings blob persisted on Apply — all seven page-state facets, none of the URL facets. */
 	function viewSettingsFromDraft(draft) {
-		return {
+		const out = {
 			schemaVersion: CURRENT_SCHEMA_VERSION,
 			visible: Array.isArray(draft?.visible) ? draft.visible.slice() : [],
 			order: Array.isArray(draft?.order) ? draft.order.slice() : [],
-			labels: { ...(draft?.labels || {}) },
-			formats: { ...(draft?.formats || {}) },
+			labels: { ...draft?.labels },
+			formats: { ...draft?.formats },
 			search: Array.isArray(draft?.search) ? draft.search.slice() : [],
 			sort: Array.isArray(draft?.sort) ? draft.sort.map(function (e) { return { column: e.column, dir: e.dir === "desc" ? "desc" : "asc" }; }) : [],
 			options: normalizeOptions(draft?.options)
 		};
+		// The layout facets are optional: a blob only carries them once a width or a freeze count has been chosen.
+		const widths = normalizeWidths(draft?.widths);
+		if (Object.keys(widths).length) {
+			out.widths = widths;
+		}
+		const frozen = normalizeFrozen(draft?.frozen);
+		if (frozen != null) {
+			out.frozen = frozen;
+		}
+		return out;
 	}
 
 	// ==================================================================================================================
@@ -1390,7 +1774,7 @@
 			return NS.init.copyShareableUrl(table, table?.__juneauCtx);
 		if (!NS.urlState || typeof NS.urlState.buildShareUrl !== "function")
 			return Promise.resolve({ ok: false, url: "" });
-		const url = NS.urlState.buildShareUrl(window.location, { tab: null, filters: [], sort: null });
+		const url = NS.urlState.buildShareUrl(window.location, { tab: null, filters: [], search: "", sort: [] });
 		return NS.urlState.copy(window.navigator, url).then(function (ok) { return { ok: !!ok, url: url }; });
 	}
 
@@ -1406,7 +1790,9 @@
 		const col = byData[dataKey];
 		if (col?.pinned) return false;
 		if (!draft?.visible) return false;
-		if (draft.visible.indexOf(dataKey) < 0) return true;
+		if (!draft.visible.includes(dataKey)) {
+			return true;
+		}
 		return visibleCount(draft) > 1;
 	}
 
@@ -1464,7 +1850,10 @@
 		ctx._configFindEl = null;
 		ctx._configAvailSelected = null;
 		ctx._configSelectEl = null;
-		ctx._configViewNames = null;
+		ctx._configResetPresetBtn = null;
+		ctx._configErrorEl = null;
+		ctx._configNoticeEl = null;
+		ctx._configNoticeText = null;
 		ctx._configSaveBtn = null;
 		ctx._configSaveAsBtn = null;
 		ctx._configRenameBtn = null;
@@ -1492,16 +1881,16 @@
 	}
 
 	/**
-	 * What the ribbon's saved-views drop-down shows: hidden unless there is at least one saved view (Default plus one
-	 * is two views), one item per view, the current one marked "(modified)" when the table differs from it.
+	 * What the saved-filters selects show: one item per entry (Default, authored presets, user entries), the current one
+	 * marked "(edited)" when the live state differs from it.  The ribbon hides its select when only Default exists.
 	 */
-	function ribbonViewsModel(listing, activeName, modified) {
-		const names = (listing?.views || []).map(function (v) { return v?.name != null ? String(v.name) : String(v); });
-		const selected = activeName != null && names.indexOf(activeName) >= 0 ? activeName : null;
-		const items = [{ value: "", label: DEFAULT_VIEW_LABEL }].concat(names.map(function (n) { return { value: n, label: n }; }));
-		const current = items.find(function (i) { return i.value === (selected == null ? "" : selected); });
-		if (modified && current) current.label += " (modified)";
-		return { visible: names.length > 0, items: items, selected: selected == null ? "" : selected };
+	function ribbonFiltersModel(presets, storedNames, activeName, edited) {
+		const list = effectiveFilterList(presets, storedNames);
+		const selected = list.some(function (e) { return e.name === activeName; }) ? activeName : DEFAULT_ENTRY;
+		const items = list.map(function (e) {
+			return { value: e.name, label: e.label + (edited && e.name === selected ? EDITED_MARK : ""), overridden: e.overridden, kind: e.kind };
+		});
+		return { visible: list.length > 1, items: items, selected: selected };
 	}
 
 	/**
@@ -1550,7 +1939,7 @@
 	/** The draft's shown columns, in display order. */
 	function selectedColumnKeys(draft) {
 		const visible = draft?.visible || [];
-		return (draft?.order || []).filter(function (k) { return visible.indexOf(k) >= 0; });
+		return (draft?.order || []).filter(function (k) { return visible.includes(k); });
 	}
 
 	/**
@@ -1562,10 +1951,12 @@
 	function reorderSelectedColumn(draft, fromKey, toKey, after) {
 		const seq = selectedColumnKeys(draft);
 		const from = seq.indexOf(fromKey);
-		if (from < 0 || fromKey === toKey || seq.indexOf(toKey) < 0) return false;
+		if (from < 0 || fromKey === toKey || !seq.includes(toKey)) {
+			return false;
+		}
 		seq.splice(from, 1);
 		seq.splice(seq.indexOf(toKey) + (after ? 1 : 0), 0, fromKey);
-		const hidden = draft.order.filter(function (k) { return seq.indexOf(k) < 0; });
+		const hidden = draft.order.filter(function (k) { return !seq.includes(k); });
 		draft.order = seq.concat(hidden);
 		return true;
 	}
@@ -1573,9 +1964,11 @@
 	/** Shows {@code dataKey} as the last selected column.  @return false when it is already shown or unknown. */
 	function addColumnToView(draft, dataKey) {
 		if (!draft || !Array.isArray(draft.order) || !Array.isArray(draft.visible)) return false;
-		if (draft.visible.indexOf(dataKey) >= 0 || draft.order.indexOf(dataKey) < 0) return false;
+		if (draft.visible.includes(dataKey) || !draft.order.includes(dataKey)) {
+			return false;
+		}
 		const seq = selectedColumnKeys(draft);
-		const rest = draft.order.filter(function (k) { return k !== dataKey && seq.indexOf(k) < 0; });
+		const rest = draft.order.filter(function (k) { return k !== dataKey && !seq.includes(k); });
 		draft.order = seq.concat([dataKey], rest);
 		draft.visible.push(dataKey);
 		return true;
@@ -1710,6 +2103,79 @@
 		return g;
 	}
 
+	/** True unless the table turned column resizing off, which also takes the width controls out of the dialog. */
+	function columnResizeOn(ctx) {
+		return ctx?.viewDef?.columnResize !== false;
+	}
+
+	/** The per-column width box (px).  Blank means automatic; a value that is not a positive whole number clears it. */
+	function buildWidthControl(ctx, col, draft) {
+		if (!columnResizeOn(ctx)) {
+			const none = document.createElement("span");
+			none.className = "juneau-config-col-width-none";
+			return none;
+		}
+		const input = document.createElement("input");
+		input.type = "number";
+		input.min = "1";
+		input.step = "1";
+		input.className = "juneau-config-col-width";
+		input.setAttribute("aria-label", "Column width in pixels for " + columnName(col));
+		input.placeholder = "auto";
+		if (!draft.widths) {
+			draft.widths = {};
+		}
+		if (draft.widths[col.data] != null) {
+			input.value = String(draft.widths[col.data]);
+		}
+		input.addEventListener("input", function () {
+			const v = Number.parseInt(input.value, 10);
+			if (Number.isFinite(v) && v > 0) {
+				draft.widths[col.data] = v;
+			} else {
+				delete draft.widths[col.data];
+			}
+			markDirty(ctx);
+		});
+		return input;
+	}
+
+	/** The visible data columns of the draft, in display order. */
+	function draftVisibleOrder(draft) {
+		return (draft.order || []).filter(function (k) { return draft.visible.includes(k); });
+	}
+
+	/** The frozen count the dialog shows: the draft's own choice, else the table's authored default. */
+	function effectiveDraftFrozen(ctx, draft) {
+		if (draft.frozen != null) {
+			return draft.frozen;
+		}
+		const n = ctx?.viewDef?.freezeColumns;
+		return typeof n === "number" && n > 0 ? Math.floor(n) : 0;
+	}
+
+	/** The "Freeze up to here" toggle: freezes this column and every visible column before it; pressing it again unfreezes. */
+	function buildFreezeControl(ctx, col, draft) {
+		const btn = document.createElement("button");
+		btn.type = "button";
+		btn.className = "juneau-config-col-freeze";
+		const pos = draftVisibleOrder(draft).indexOf(col.data) + 1;
+		const frozen = effectiveDraftFrozen(ctx, draft);
+		btn.setAttribute("aria-pressed", pos > 0 && pos === frozen ? "true" : "false");
+		if (pos > 0 && pos <= frozen) {
+			btn.classList.add("juneau-config-col-frozen");
+		}
+		btn.setAttribute("aria-label", "Freeze columns up to " + columnName(col));
+		btn.disabled = pos === 0;
+		paintUserText(btn, "Freeze");
+		btn.addEventListener("click", function () {
+			draft.frozen = pos === effectiveDraftFrozen(ctx, draft) ? 0 : pos;
+			markDirty(ctx);
+			renderChooserColumnList(ctx);
+		});
+		return btn;
+	}
+
 	function buildChooserRow(ctx, col, draft) {
 		const row = document.createElement("div");
 		row.className = "juneau-config-col-row";
@@ -1783,6 +2249,9 @@
 			row.appendChild(none);
 		}
 
+		row.appendChild(buildWidthControl(ctx, col, draft));
+		row.appendChild(buildFreezeControl(ctx, col, draft));
+
 		const spacer = document.createElement("span");
 		spacer.className = "juneau-config-col-spacer";
 		row.appendChild(spacer);
@@ -1811,8 +2280,8 @@
 		while (list.firstChild) list.firstChild.remove();
 		const draft = ctx._configDraft;
 		const q = String(ctx._configFindEl?.value || "").trim().toLowerCase();
-		const avail = currentCatalog(ctx).filter(function (c) { return c?.data != null && draft.visible.indexOf(c.data) < 0; });
-		const shown = avail.filter(function (c) { return !q || String(columnName(c)).toLowerCase().indexOf(q) >= 0; });
+		const avail = currentCatalog(ctx).filter(function (c) { return c?.data != null && !draft.visible.includes(c.data); });
+		const shown = avail.filter(function (c) { return !q || String(columnName(c)).toLowerCase().includes(q); });
 		if (!shown.length) {
 			const note = document.createElement("div");
 			note.className = "juneau-config-empty-note";
@@ -1921,7 +2390,7 @@
 		const head = document.createElement("div");
 		head.className = "juneau-config-col-head";
 		head.setAttribute("aria-hidden", "true");
-		[["handle", ""], ["name", "Name"], ["label", "Label"], ["format", "Format"], ["spacer", ""], ["remove", ""]].forEach(function (h) {
+		[["handle", ""], ["name", "Name"], ["label", "Label"], ["format", "Format"], ["width", "Width"], ["freeze", "Freeze"], ["spacer", ""], ["remove", ""]].forEach(function (h) {
 			const cell = document.createElement("span");
 			cell.className = "juneau-config-col-head-" + h[0];
 			paintUserText(cell, h[1]);
@@ -1937,6 +2406,18 @@
 		const wrap = document.createElement("div");
 		wrap.className = "juneau-config-view-tab";
 		wrap.appendChild(panes);
+		if (columnResizeOn(ctx)) {
+			const resetWidths = document.createElement("button");
+			resetWidths.type = "button";
+			resetWidths.className = "juneau-config-reset-widths";
+			paintUserText(resetWidths, "Reset column widths");
+			resetWidths.addEventListener("click", function () {
+				ctx._configDraft.widths = {};
+				markDirty(ctx);
+				renderChooserColumnList(ctx);
+			});
+			wrap.appendChild(resetWidths);
+		}
 		const detail = document.createElement("div");
 		detail.className = "juneau-config-detail";
 		detail.setAttribute("role", "status");
@@ -1947,119 +2428,317 @@
 		return wrap;
 	}
 
-	/** Whether the live table differs from the saved view {@code activeName} (checked on the columns facets only). */
-	function tableDiffersFromView(table, ctx, activeName) {
-		const applied = ctx._configAppliedKey != null ? ctx._configAppliedKey
-			: viewFacetKey(resolveLastAppliedViewSettings(table, ctx).draft || defaultDraftForCtx(ctx));
-		if (activeName == null) return applied !== viewFacetKey(defaultDraftForCtx(ctx));
-		const saved = ctx._configRibbonSavedKeys?.[activeName];
-		return saved != null && saved !== applied;
+	/** The pointer of the active entry; {@code Default} until one is chosen. */
+	function activePointer(ctx) {
+		return ctx._configActiveName == null ? DEFAULT_ENTRY : String(ctx._configActiveName);
 	}
 
-	/** Repaints the ribbon's saved-views drop-down from {@code listing}; a no-op when the table has none. */
-	function refreshRibbonViews(ctx, listing) {
-		const sel = ctx?._configRibbonViewsEl;
-		const table = ctx?._configRibbonTable;
-		if (!sel || !table) return;
-		const active = ctx._configActiveName === undefined ? listing?.active : ctx._configActiveName;
-		const names = (listing?.views || []).map(function (v) { return v?.name != null ? String(v.name) : String(v); });
-		const loads = names.map(function (n) {
-			return NS.persistence.load(table, n).then(function (blob) {
-				ctx._configRibbonSavedKeys = ctx._configRibbonSavedKeys || {};
-				ctx._configRibbonSavedKeys[n] = viewFacetKey(draftFromSavedView(currentCatalog(ctx), blob, ctxDefaultOrder(ctx)));
-			}, function () { /* an unreadable view just never reads as modified */ });
-		});
-		Promise.all(loads).then(function () {
-			const model = ribbonViewsModel(listing, active, tableDiffersFromView(table, ctx, active));
-			while (sel.firstChild) sel.firstChild.remove();
-			model.items.forEach(function (i) {
-				const opt = document.createElement("option");
-				opt.value = i.value;
-				paintUserText(opt, i.label);
-				sel.appendChild(opt);
-			});
-			sel.value = model.selected;
-			sel.hidden = !model.visible;
-		});
+	function filterPresetsOf(ctx) {
+		return Array.isArray(ctx?.viewDef?.filterPresets) ? ctx.viewDef.filterPresets : [];
 	}
 
-	function reloadRibbonViews(ctx) {
-		const table = ctx?._configRibbonTable;
-		if (!table || !ctx._configRibbonViewsEl) return;
-		NS.persistence.list(table).then(function (listing) { refreshRibbonViews(ctx, listing); }, function () { /* keeps its last state */ });
+	function presetOfPointer(ctx, pointer) {
+		const p = String(pointer);
+		if (!p.startsWith(PRESET_PREFIX)) {
+			return null;
+		}
+		const id = p.slice(PRESET_PREFIX.length);
+		return filterPresetsOf(ctx).find(function (x) { return x.id === id; }) || null;
+	}
+
+	function pointerLabel(ctx, pointer) {
+		const preset = presetOfPointer(ctx, pointer);
+		if (!preset) {
+			return String(pointer);
+		}
+		return preset.label == null ? preset.id : String(preset.label);
+	}
+
+	function listingNames(listing) {
+		return (listing?.views || []).map(function (v) { return v?.name != null ? String(v.name) : String(v); });
+	}
+
+	function filterMessage(key, a, b) {
+		const m = NS.init?.announceMessages?.[key];
+		if (typeof m === "function") {
+			return m(a, b);
+		}
+		return m == null ? "" : String(m);
+	}
+
+	/** Announces through the table's live region: one announcement per action. */
+	function announceFilter(table, message) {
+		if (message && typeof NS.init?.announce === "function") {
+			NS.init.announce(table, message);
+		}
+	}
+
+	function sortKey(list) {
+		return JSON.stringify((list || []).map(function (e) { return [String(e.column), e.dir === "desc" ? "desc" : "asc"]; }));
+	}
+
+	function optionText(v) {
+		return v == null ? "" : String(v);
 	}
 
 	/**
-	 * Builds the saved-views drop-down the ribbon shows right before the gear: choosing a view applies it the same way
-	 * the dialog's select plus Apply does.  Returns {@code null} when the table turned the control off.
+	 * Whether the live table differs from the active entry: the search text, the column filters, the sort, and the
+	 * ribbon options the entry names (Default names every option, at its authored value).  A synchronous compare.
 	 */
-	function buildSavedViewsDropdown(table, ctx) {
-		if (ctx?.viewDef?.savedViewsInRibbon === false || !NS.persistence) return null;
-		const sel = document.createElement("select");
-		sel.className = "juneau-config-ribbon-views";
-		sel.setAttribute("aria-label", "Saved views");
-		sel.hidden = true;
-		ctx._configRibbonViewsEl = sel;
-		ctx._configRibbonTable = table;
-		sel.addEventListener("change", function () {
-			const name = sel.value === "" ? null : sel.value;
-			if (!confirmDiscard(ctx)) { reloadRibbonViews(ctx); return; }
-			NS.config.seedChooserDraft(table, ctx);
-			loadNamedView(table, ctx, name).then(function () {
-				const result = applyDraft(table, ctx);
-				if (result?.ok) {
-					NS.persistence.setActive(table, name).catch(function () { /* the view itself already applied; remembering it is best-effort */ });
-				}
-				reloadRibbonViews(ctx);
-			});
+	function filterEdited(ctx) {
+		if (!ctx?.dataTable || typeof NS.init?.readFilterState !== "function") {
+			return false;
+		}
+		const pointer = activePointer(ctx);
+		const plan = ctx._configActiveState || (pointer === DEFAULT_ENTRY ? defaultFilterState() : null);
+		if (!plan) {
+			return false;
+		}
+		let live;
+		try {
+			live = NS.init.readFilterState(ctx);
+		} catch (e) { // NOSONAR javascript:S2486 -- a table that cannot report its state yet (mid-rebuild) reads as unedited
+			return false;
+		}
+		if (optionText(live.search) !== optionText(plan.search)) {
+			return true;
+		}
+		if (JSON.stringify(compactColumns(live.columns)) !== JSON.stringify(compactColumns(plan.columns))) {
+			return true;
+		}
+		// A plan with no sort means the authored default order, resolved the way the grid resolves it (a view that declares
+		// none sorts by its first orderable column).
+		const wanted = plan.order || authoredSort(ctx);
+		if (sortKey(live.sort) !== sortKey(wanted)) {
+			return true;
+		}
+		if (JSON.stringify(compactGroup(live.group)) !== JSON.stringify(compactGroup(plan.group))) {
+			return true;
+		}
+		const named = { ...plan.options };
+		if (pointer === DEFAULT_ENTRY && typeof NS.init?.ribbonAuthoredDefaults === "function") {
+			Object.assign(named, NS.init.ribbonAuthoredDefaults(ctx.viewDef));
+		}
+		return Object.keys(named).some(function (k) {
+			return optionText(ctx.activeState?.[k]) !== optionText(named[k]);
 		});
-		reloadRibbonViews(ctx);
-		return sel;
 	}
 
-	function fillViewSelect(ctx, listing) {
-		refreshRibbonViews(ctx, listing);
-		const sel = ctx._configSelectEl;
+	/** The view's authored default sort in capture shape, resolved by the grid's own rule. */
+	function authoredSort(ctx) {
+		if (typeof NS.init?.resolveOrder !== "function") {
+			return ctxDefaultOrder(ctx).map(function (e) { return { column: e.data, dir: e.dir }; });
+		}
+		return NS.init.resolveOrder(ctx.viewDef, ctx.optsColumns).map(function (pair) {
+			const def = (ctx.optsColumns || [])[pair[0]];
+			return { column: String(def?.data), dir: pair[1] === "desc" ? "desc" : "asc" };
+		});
+	}
+
+	function paintFilterSelect(sel, model) {
 		if (!sel) return;
 		while (sel.firstChild) sel.firstChild.remove();
-		const defOpt = document.createElement("option");
-		defOpt.value = "";
-		paintUserText(defOpt, DEFAULT_VIEW_LABEL);
-		sel.appendChild(defOpt);
-		const views = listing?.views ? listing.views : [];
-		ctx._configViewNames = [];
-		views.forEach(function (v) {
-			const n = (v?.name != null) ? String(v.name) : String(v);
-			ctx._configViewNames.push(n);
+		model.items.forEach(function (i) {
 			const opt = document.createElement("option");
-			opt.value = n;
-			paintUserText(opt, n);
+			opt.value = i.value;
+			opt.setAttribute("data-name", i.value); // NOSONAR javascript:S7761 - attribute API kept: null-vs-undefined and kebab-case names are part of the contract
+			opt.setAttribute("data-overridden", i.overridden ? "true" : "false"); // NOSONAR javascript:S7761 - attribute API kept: null-vs-undefined and kebab-case names are part of the contract
+			paintUserText(opt, i.label);
 			sel.appendChild(opt);
 		});
-		const active = ctx._configActiveName;
-		sel.value = active == null ? "" : active;
+		sel.value = model.selected;
+	}
+
+	/** Repaints both saved-filter selects (ribbon and dialog) from the cached listing, without a storage read. */
+	function repaintSavedFilters(ctx) {
+		const names = listingNames(ctx._configListing);
+		const model = ribbonFiltersModel(filterPresetsOf(ctx), names, activePointer(ctx), filterEdited(ctx));
+		if (ctx._configRibbonFiltersEl) {
+			paintFilterSelect(ctx._configRibbonFiltersEl, model);
+			ctx._configRibbonFiltersEl.hidden = !model.visible;
+		}
+		paintFilterSelect(ctx._configSelectEl, model);
 		refreshSavedBarState(ctx);
 	}
 
-	/** Save, Rename and Delete act on a saved view; the reserved Default view has none of them. */
-	function refreshSavedBarState(ctx) {
-		const isDefault = ctx._configActiveName == null;
-		if (ctx._configSaveBtn) ctx._configSaveBtn.disabled = isDefault;
-		if (ctx._configRenameBtn) ctx._configRenameBtn.disabled = isDefault;
-		if (ctx._configDeleteBtn) ctx._configDeleteBtn.disabled = isDefault;
+	/** Reads the entry list and repaints both selects.  Safe when neither select exists (a no-op). */
+	function refreshSavedFilters(ctx, listing) {
+		const table = ctx?._configRibbonTable || ctx?.table;
+		if (!table || !NS.persistence || !(ctx._configRibbonFiltersEl || ctx._configSelectEl)) {
+			return Promise.resolve();
+		}
+		const read = listing ? Promise.resolve(listing) : NS.persistence.list(table);
+		return read.then(function (l) {
+			if (ctx._configActiveName === undefined) {
+				ctx._configActiveName = l?.active == null ? DEFAULT_ENTRY : l.active;
+			}
+			ctx._configListing = l;
+			repaintSavedFilters(ctx);
+		}, function () { /* keeps its last state */ });
 	}
 
-	/** Opens the saved-views bar's inline name field for "saveas" or "rename". */
-	function openNameField(ctx, mode) {
+	/** Resolves the apply-plan of {@code pointer}: Default, an authored preset (or its override) or a user entry. */
+	function planForPointer(table, ctx, pointer) {
+		if (pointer === DEFAULT_ENTRY) {
+			return Promise.resolve({ state: defaultFilterState(), label: DEFAULT_ENTRY });
+		}
+		const preset = presetOfPointer(ctx, pointer);
+		return NS.persistence.load(table, pointer).then(function (entry) {
+			if (entry != null) {
+				return { state: entryToFilterState(entry), label: pointerLabel(ctx, pointer) };
+			}
+			if (preset) {
+				return { state: presetToFilterState(preset), label: pointerLabel(ctx, pointer) };
+			}
+			return null;
+		});
+	}
+
+	/** Puts the dialog's draft (and the committed View Settings) on the plan's view, so the dialog agrees with the table. */
+	function reseedDraftFromPlan(table, ctx, state) {
+		let draft = null;
+		if (state.view) {
+			draft = draftFromViewSettings(currentCatalog(ctx), { schemaVersion: CURRENT_SCHEMA_VERSION, labels: {}, formats: {}, ...state.view }, ctxDefaultOrder(ctx));
+		} else if (state.resetView) {
+			draft = defaultDraftForCtx(ctx);
+		}
+		if (!draft) {
+			return;
+		}
+		ctx._configDraft = draft;
+		ctx._configCleanSnapshot = snapshotDraft(draft);
+		ctx._configAppliedKey = viewFacetKey(draft);
+		ctx._configDirty = false;
+		writeViewSettings(table, viewSettingsFromDraft(draft));
+		if (ctx._configBackdrop) {
+			renderConfigTabBodies(ctx);
+		}
+		refreshChooserDirty(ctx);
+	}
+
+	/** Applies the entry {@code pointer} to the table and remembers it as the active one. */
+	function chooseFilter(table, ctx, pointer) {
+		const generation = (ctx._configChooseGen || 0) + 1;
+		ctx._configChooseGen = generation;
+		return planForPointer(table, ctx, pointer).then(function (plan) {
+			if (ctx._configChooseGen !== generation) {
+				return false; // a later pick superseded this one while its entry was loading
+			}
+			if (!plan) {
+				showFilterError(ctx, "That saved filter is no longer available.");
+				return refreshSavedFilters(ctx).then(function () { return false; }); // NOSONAR javascript:S9381 - nested on purpose: the continuation must run after the outer step settles, so flattening would reorder the refresh and persistence calls
+			}
+			// The rebuild reads its column layout from here, not from the previous page-state blob.
+			if (plan.state.view) {
+				const v = draftFromViewSettings(currentCatalog(ctx), { schemaVersion: CURRENT_SCHEMA_VERSION, labels: {}, formats: {}, ...plan.state.view }, ctxDefaultOrder(ctx));
+				ctx._layoutDraft = { widths: normalizeWidths(v.widths), frozen: normalizeFrozen(v.frozen) };
+			} else if (plan.state.resetView && ctx._configAppliedKey != null) {
+				ctx._layoutDraft = { widths: {}, frozen: null };
+			}
+			if (typeof NS.init?.applyFilterState === "function") {
+				NS.init.applyFilterState(ctx, plan.state);
+			}
+			reseedDraftFromPlan(table, ctx, plan.state);
+			ctx._configActiveName = pointer;
+			ctx._configActiveState = plan.state;
+			showFilterError(ctx, "");
+			announceFilter(table, filterMessage("filterApplied", plan.label));
+			return Promise.resolve(NS.persistence.setActive(table, pointer))
+				.catch(function () { /* the filter itself already applied; remembering it is best-effort */ }) // NOSONAR javascript:S9381 - nested on purpose: the continuation must run after the outer step settles, so flattening would reorder the refresh and persistence calls
+				.then(function () { return refreshSavedFilters(ctx); }) // NOSONAR javascript:S9381 - nested on purpose: the continuation must run after the outer step settles, so flattening would reorder the refresh and persistence calls
+				.then(function () { return true; }); // NOSONAR javascript:S9381 - nested on purpose: the continuation must run after the outer step settles, so flattening would reorder the refresh and persistence calls
+		}, function () {
+			if (ctx._configChooseGen !== generation) {
+				return false;
+			}
+			showFilterError(ctx, "That saved filter could not be read.");
+			return refreshSavedFilters(ctx).then(function () { return false; }); // NOSONAR javascript:S9381 - nested on purpose: the continuation must run after the outer step settles, so flattening would reorder the refresh and persistence calls
+		});
+	}
+
+	/**
+	 * Builds the saved-filters drop-down the ribbon shows right before the gear.  Choosing an entry applies it.
+	 * Returns {@code null} when the table turned the control off.
+	 */
+	function buildSavedFiltersDropdown(table, ctx) {
+		if (ctx?.viewDef?.savedFiltersInRibbon === false || !NS.persistence) {
+			return null;
+		}
+		const sel = document.createElement("select");
+		sel.className = "juneau-config-ribbon-filters";
+		sel.setAttribute("aria-label", "Saved filters");
+		sel.hidden = true;
+		ctx._configRibbonFiltersEl = sel;
+		ctx._configRibbonTable = table;
+		sel.addEventListener("change", function () {
+			const pointer = sel.value;
+			if (!confirmDiscard(ctx)) { repaintSavedFilters(ctx); return; }
+			chooseFilter(table, ctx, pointer);
+		});
+		if (!ctx._configFilterWatch && typeof NS.tableBus?.onFilter === "function") {
+			ctx._configFilterWatch = true;
+			NS.tableBus.onFilter(ctx, function () { repaintSavedFilters(ctx); });
+		}
+		const dt = ctx.dataTable;
+		if (dt && typeof dt.on === "function" && ctx._configWatchedDt !== dt) {
+			ctx._configWatchedDt = dt;
+			dt.on("order.dt", function () { repaintSavedFilters(ctx); });
+		}
+		refreshSavedFilters(ctx);
+		return sel;
+	}
+
+	/** Save acts on a user entry or an authored preset; Rename and Delete only on a user entry; Reset only on an overridden preset. */
+	function refreshSavedBarState(ctx) {
+		const pointer = activePointer(ctx);
+		const isDefault = pointer === DEFAULT_ENTRY;
+		const isPreset = pointer.startsWith(PRESET_PREFIX);
+		if (ctx._configRenameBtn) {
+			ctx._configRenameBtn.disabled = isDefault || isPreset;
+		}
+		if (ctx._configDeleteBtn) {
+			ctx._configDeleteBtn.disabled = isDefault || isPreset;
+		}
+		if (ctx._configResetPresetBtn) {
+			ctx._configResetPresetBtn.hidden = !(isPreset && listingNames(ctx._configListing).includes(pointer));
+		}
+	}
+
+	/** Shows {@code message} in the bar's alert line (empty clears it) and flags the name field. */
+	function showFilterError(ctx, message) {
+		const el = ctx._configErrorEl;
+		if (el) {
+			paintUserText(el, message == null ? "" : message);
+			el.hidden = !message;
+		}
+		if (ctx._configNameInput) {
+			if (message) {
+				ctx._configNameInput.setAttribute("aria-invalid", "true");
+			} else {
+				ctx._configNameInput.removeAttribute("aria-invalid");
+			}
+		}
+	}
+
+	/** Opens the bar's inline name field for "saveas" or "rename". */
+	function openNameField(ctx, mode, hint) {
 		const field = ctx._configNameField;
 		const input = ctx._configNameInput;
 		if (!field || !input) return;
 		ctx._configNameMode = mode;
-		const current = ctx._configActiveName == null ? DEFAULT_VIEW_LABEL : ctx._configActiveName;
-		paintUserInput(input, mode === "rename" ? current : current + " copy");
+		const pointer = activePointer(ctx);
+		const current = pointerLabel(ctx, pointer);
+		let seed = "";
+		if (mode === "rename") {
+			seed = current;
+		} else if (pointer !== DEFAULT_ENTRY) {
+			seed = current + " copy";
+		}
+		paintUserInput(input, seed);
 		paintUserText(ctx._configNameOk, mode === "rename" ? "Rename" : "Save");
 		if (ctx._configSavedBar) ctx._configSavedBar.dataset.naming = "true";
 		field.hidden = false;
+		showFilterError(ctx, hint || "");
 		input.focus?.();
 		input.select?.();
 	}
@@ -2069,41 +2748,145 @@
 		if (ctx._configNameField) ctx._configNameField.hidden = true;
 		if (ctx._configSavedBar) ctx._configSavedBar.dataset.naming = "false";
 		ctx._configNameMode = null;
+		showFilterError(ctx, "");
 		if (wasOpen) (ctx._configSaveAsBtn || ctx._configSelectEl)?.focus?.();
 	}
 
+	/** The entry the live table and the dialog's View Settings draft make, saved under {@code name}. */
+	function captureLiveEntry(table, ctx, name, presetId) {
+		NS.config.seedChooserDraft(table, ctx);
+		const live = typeof NS.init?.readFilterState === "function" ? NS.init.readFilterState(ctx) : {};
+		live.view = viewSettingsFromDraft(ctx._configDraft);
+		return captureFilterEntry(name, live, presetId);
+	}
+
 	/**
-	 * Renames the saved view {@code oldName} to {@code newName} through the existing persistence calls: save a copy under
-	 * the new name, then delete the old one.  When the delete fails the copy is removed again and the old view stays the
+	 * Saves the live state under {@code name} (a user name, or {@code @preset/<id>} for a preset override) and makes it
+	 * the active entry.  Rejects with the storage error after showing it.
+	 */
+	function saveFilter(table, ctx, name, presetId) {
+		const entry = captureLiveEntry(table, ctx, name, presetId);
+		const check = validateEntryName(name, entry);
+		if (!check.ok) {
+			showFilterError(ctx, check.message);
+			return Promise.reject(new Error(check.message));
+		}
+		return NS.persistence.saveAndActivate(table, name, serializeFilterEntry(entry)).then(function () {
+			ctx._configActiveName = name;
+			ctx._configActiveState = entryToFilterState(entry);
+			ctx._configCleanSnapshot = snapshotDraft(ctx._configDraft);
+			ctx._configDirty = false;
+			refreshChooserDirty(ctx);
+			showFilterError(ctx, "");
+			announceFilter(table, filterMessage("filterSaved", pointerLabel(ctx, name)));
+			return refreshSavedFilters(ctx);
+		}, function (e) {
+			const typed = toTypedError(e);
+			showFilterError(ctx, typed.code === "quota" ? "Storage quota exceeded." : (typed.message || "Save failed."));
+			throw e;
+		});
+	}
+
+	/** The Save button: overwrites a user entry, writes an override for a preset, and asks for a name on Default. */
+	function saveActiveFilter(table, ctx) {
+		const pointer = activePointer(ctx);
+		if (pointer === DEFAULT_ENTRY) {
+			openNameField(ctx, "saveas", "Name the filter to save it.");
+			return Promise.resolve(false);
+		}
+		const presetId = pointer.startsWith(PRESET_PREFIX) ? pointer.slice(PRESET_PREFIX.length) : null;
+		return saveFilter(table, ctx, pointer, presetId).then(function () { return true; }, function () { return false; });
+	}
+
+	/** Deletes the active user entry; the active entry becomes Default and the table keeps its state. */
+	function deleteActiveFilter(table, ctx) {
+		const name = activePointer(ctx);
+		if (name === DEFAULT_ENTRY || name.startsWith(PRESET_PREFIX)) {
+			showFilterError(ctx, name === DEFAULT_ENTRY ? "The Default entry cannot be deleted." : "An authored filter cannot be deleted; reset it instead.");
+			return Promise.resolve(false);
+		}
+		closeNameField(ctx);
+		return NS.persistence["delete"](table, name).then(function () {
+			return NS.persistence.setActive(table, DEFAULT_ENTRY);
+		}).then(function () {
+			ctx._configActiveName = DEFAULT_ENTRY;
+			ctx._configActiveState = undefined;
+			announceFilter(table, filterMessage("filterDeleted", name));
+			return refreshSavedFilters(ctx);
+		}).then(function () {
+			ctx._configSelectEl?.focus?.();
+			return true;
+		}, function (e) {
+			showFilterError(ctx, toTypedError(e).message || "Delete failed.");
+			return false;
+		});
+	}
+
+	/** Drops the override of the active preset and applies the authored preset again. */
+	function resetActivePreset(table, ctx) {
+		const pointer = activePointer(ctx);
+		const preset = presetOfPointer(ctx, pointer);
+		if (!preset) {
+			return Promise.resolve(false);
+		}
+		return NS.persistence["delete"](table, pointer).then(function () {
+			const state = presetToFilterState(preset);
+			if (typeof NS.init?.applyFilterState === "function") {
+				NS.init.applyFilterState(ctx, state);
+			}
+			reseedDraftFromPlan(table, ctx, state);
+			ctx._configActiveName = pointer;
+			ctx._configActiveState = state;
+			return Promise.resolve(NS.persistence.setActive(table, pointer)).catch(function () { /* best-effort */ }); // NOSONAR javascript:S9381 - nested on purpose: the continuation must run after the outer step settles, so flattening would reorder the refresh and persistence calls
+		}).then(function () {
+			announceFilter(table, filterMessage("filterReset", pointerLabel(ctx, pointer)));
+			return refreshSavedFilters(ctx);
+		}).then(function () { return true; }, function (e) {
+			showFilterError(ctx, toTypedError(e).message || "Reset failed.");
+			return false;
+		});
+	}
+
+	/**
+	 * Renames the user entry {@code oldName} to {@code newName} through the existing persistence calls: save a copy under
+	 * the new name, then delete the old one.  When the delete fails the copy is removed again and the old entry stays the
 	 * active one, so a failed rename leaves storage as it was.
 	 *
 	 * @return A promise of true when the rename went through.
 	 */
 	function renameSavedView(table, ctx, oldName, newName) {
 		let ok = false;
-		return NS.persistence.load(table, oldName).then(function (blob) {
-			return NS.persistence.saveAndActivate(table, newName, blob);
+		if (String(oldName).startsWith(PRESET_PREFIX)) {
+			showFilterError(ctx, "An authored filter cannot be renamed.");
+			return Promise.resolve(false);
+		}
+		return NS.persistence.load(table, oldName).then(function (entry) {
+			const copy = { ...entry, name: newName, updatedAt: Date.now() };
+			const check = validateEntryName(newName, copy);
+			if (!check.ok) {
+				throw Object.assign(new Error(check.message), { code: "malformed" });
+			}
+			return NS.persistence.saveAndActivate(table, newName, serializeFilterEntry(copy));
 		}).then(function () {
-			return NS.persistence["delete"](table, oldName).then(function () {
+			return NS.persistence["delete"](table, oldName).then(function () { // NOSONAR javascript:S9381 - nested on purpose: the continuation must run after the outer step settles, so flattening would reorder the refresh and persistence calls
 				ok = true;
 				ctx._configActiveName = newName;
-				showChooserStatus(ctx, "Renamed.", false);
+				announceFilter(table, filterMessage("filterRenamed", oldName, newName));
 			}, function (e) {
-				const why = toTypedError(e).message || "the old view could not be deleted";
+				const why = toTypedError(e).message || "the old entry could not be deleted";
 				return Promise.resolve()
-					.then(function () { return NS.persistence["delete"](table, newName); })
-					.then(function () { return NS.persistence.setActive(table, oldName); })
-					.catch(function () { /* the error below already reports the failed rename */ })
+					.then(function () { return NS.persistence["delete"](table, newName); }) // NOSONAR javascript:S9381 - nested on purpose: the continuation must run after the outer step settles, so flattening would reorder the refresh and persistence calls
+					.then(function () { return NS.persistence.setActive(table, oldName); }) // NOSONAR javascript:S9381 - nested on purpose: the continuation must run after the outer step settles, so flattening would reorder the refresh and persistence calls
+					.catch(function () { /* the error below already reports the failed rename */ }) // NOSONAR javascript:S9381 - nested on purpose: the continuation must run after the outer step settles, so flattening would reorder the refresh and persistence calls
 					.then(function () {
 						ctx._configActiveName = oldName;
-						showChooserStatus(ctx, "Rename failed: " + why, true);
+						showFilterError(ctx, "Rename failed: " + why);
 					});
 			});
 		}, function (e) {
-			showChooserStatus(ctx, toTypedError(e).message || "Rename failed.", true);
+			showFilterError(ctx, toTypedError(e).message || "Rename failed.");
 		}).then(function () {
-			return NS.persistence.list(table).then(function (listing) { fillViewSelect(ctx, listing); },
-				function () { refreshSavedBarState(ctx); });
+			return refreshSavedFilters(ctx);
 		}).then(function () { return ok; });
 	}
 
@@ -2126,7 +2909,9 @@
 		};
 		const draft = ctx._configDraft;
 		const visible = visibleConfigTabs(ctx.viewDef);
-		const tabOn = function (tab) { return visible.indexOf(tab) >= 0; };
+		const tabOn = function (tab) { return visible.includes(tab); };
+		// The rebuild reads its column layout from here, because the blob is only written once the apply succeeds.
+		ctx._layoutDraft = { widths: normalizeWidths(draft.widths), frozen: normalizeFrozen(draft.frozen) };
 		const result = applyView(table, saved, {
 			defaultOrder: (tabOn("sort") && draft.sort?.length)
 				? draft.sort.map(function (e) { return { data: e.column, dir: e.dir }; })
@@ -2145,55 +2930,13 @@
 			ctx._configDirty = false;
 			refreshChooserDirty(ctx);
 			showChooserStatus(ctx, "", false);
-			reloadRibbonViews(ctx);
+			refreshSavedFilters(ctx);
 		} else if (result?.reason === "in-flight") {
 			showChooserStatus(ctx, "Finish the in-progress action first.", true);
 		} else if (result && !result.ok) {
 			showChooserStatus(ctx, result.message || "Could not apply view.", true);
 		}
 		return result;
-	}
-
-	function persistDraft(table, ctx, name, activate) {
-		const blob = serializeSavedView(ctx._configDraft);
-		const op = activate ? NS.persistence.saveAndActivate : NS.persistence.save;
-		return op(table, name, blob).then(function () {
-			ctx._configActiveName = name;
-			ctx._configCleanSnapshot = snapshotDraft(ctx._configDraft);
-			ctx._configDirty = false;
-			refreshChooserDirty(ctx);
-			showChooserStatus(ctx, activate ? "Saved and applied." : "Saved.", false);
-			return NS.persistence.list(table).then(function (listing) {
-				fillViewSelect(ctx, listing);
-			});
-		}, function (e) {
-			const typed = toTypedError(e);
-			const msg = typed.code === "quota" ? "Storage quota exceeded." : (typed.message || "Save failed.");
-			showChooserStatus(ctx, msg, true);
-			throw e;
-		});
-	}
-
-	function loadNamedView(table, ctx, name) {
-		if (name == null || name === "") {
-			ctx._configDraft = defaultDraftForCtx(ctx);
-			ctx._configActiveName = null;
-			ctx._configCleanSnapshot = snapshotDraft(ctx._configDraft);
-			ctx._configDirty = false;
-			renderChooserColumnList(ctx);
-			refreshChooserDirty(ctx);
-			return Promise.resolve();
-		}
-		return NS.persistence.load(table, name).then(function (blob) {
-			ctx._configDraft = draftFromSavedView(currentCatalog(ctx), blob, ctxDefaultOrder(ctx));
-			ctx._configActiveName = name;
-			ctx._configCleanSnapshot = snapshotDraft(ctx._configDraft);
-			ctx._configDirty = false;
-			renderChooserColumnList(ctx);
-			refreshChooserDirty(ctx);
-		}, function (e) {
-			showChooserStatus(ctx, (toTypedError(e).message) || "Load failed.", true);
-		});
 	}
 
 	/** The four View Settings tabs, in header order. */
@@ -2257,12 +3000,14 @@
 		cb.type = "checkbox";
 		cb.className = "juneau-config-member-toggle";
 		const draftList = ctx._configDraft[facetKey] || (ctx._configDraft[facetKey] = []);
-		cb.checked = draftList.indexOf(col.data) >= 0;
+		cb.checked = draftList.includes(col.data);
 		cb.setAttribute("aria-label", (facetKey === "search" ? "Searchable " : "Sortable ") + (col.title || col.data));
 		cb.addEventListener("change", function () {
 			const list = ctx._configDraft[facetKey] || (ctx._configDraft[facetKey] = []);
 			if (cb.checked) {
-				if (list.indexOf(col.data) < 0) list.push(col.data);
+				if (!list.includes(col.data)) {
+					list.push(col.data);
+				}
 			} else {
 				ctx._configDraft[facetKey] = list.filter(function (id) { return id !== col.data; });
 			}
@@ -2373,6 +3118,12 @@
 		cb.className = "juneau-config-sort-toggle";
 		cb.checked = false;
 		cb.setAttribute("aria-label", "Sortable " + (col.title || col.data));
+		// The table allows only so many stacked sort keys; once the draft holds that many, further columns stay off.
+		const limit = typeof NS.init?.sortKeyLimit === "function" ? NS.init.sortKeyLimit(ctx) : 0;
+		if (limit > 0 && draft.sort.length >= limit) {
+			cb.disabled = true;
+			cb.setAttribute("title", "At most " + limit + " sort columns");
+		}
 		cb.addEventListener("change", function () {
 			if (cb.checked) draft.sort.push({ column: col.data, dir: "asc" });
 			markDirty(ctx);
@@ -2442,7 +3193,7 @@
 		pageSel.value = String(opts.pageSize);
 		pageSel.addEventListener("change", function () {
 			const n = Number.parseInt(pageSel.value, 10);
-			if (ALLOWED_PAGE_SIZES.indexOf(n) >= 0) { ctx._configDraft.options.pageSize = n; markDirty(ctx); }
+			if (ALLOWED_PAGE_SIZES.includes(n)) { ctx._configDraft.options.pageSize = n; markDirty(ctx); }
 		});
 		pageRow.appendChild(pageSel);
 		body.appendChild(pageRow);
@@ -2475,7 +3226,7 @@
 		});
 		densSel.value = opts.density;
 		densSel.addEventListener("change", function () {
-			if (ALLOWED_DENSITIES.indexOf(densSel.value) >= 0) { ctx._configDraft.options.density = densSel.value; markDirty(ctx); }
+			if (ALLOWED_DENSITIES.includes(densSel.value)) { ctx._configDraft.options.density = densSel.value; markDirty(ctx); }
 		});
 		densRow.appendChild(densSel);
 		body.appendChild(densRow);
@@ -2496,7 +3247,7 @@
 		refreshSel.value = String(opts.autoRefreshMs);
 		refreshSel.addEventListener("change", function () {
 			const ms = Number.parseInt(refreshSel.value, 10);
-			if (ALLOWED_AUTO_REFRESH_MS.indexOf(ms) >= 0) { ctx._configDraft.options.autoRefreshMs = ms; markDirty(ctx); }
+			if (ALLOWED_AUTO_REFRESH_MS.includes(ms)) { ctx._configDraft.options.autoRefreshMs = ms; markDirty(ctx); }
 		});
 		refreshRow.appendChild(refreshSel);
 		body.appendChild(refreshRow);
@@ -2543,20 +3294,26 @@
 	}
 
 	/**
-	 * The toolbar's Reset: puts {@code table} back on its built-in Default view (columns, sort, search and options)
-	 * and applies it at once, with no dialog.  Clears the active saved-view name (best-effort, like the chooser's
+	 * The toolbar's Reset: puts {@code table} back on the Default entry (columns, sort, search, column filters and ribbon
+	 * options) and applies it at once, with no dialog.  Makes Default the active entry (best-effort, like the chooser's
 	 * own select) and never touches chooser DOM, so it works whether or not the View Settings dialog was ever opened.
 	 *
 	 * @return The {@link #applyDraft} result.
 	 */
 	function resetToDefaultsAndApply(table, ctx) {
 		ctx._configDraft = defaultDraftForCtx(ctx);
-		ctx._configActiveName = null;
+		ctx._configActiveName = DEFAULT_ENTRY;
+		ctx._configActiveState = undefined;
 		if (typeof NS.persistence?.setActive === "function") {
-			Promise.resolve(NS.persistence.setActive(table, null)).catch(function () { /* quota / private mode -
+			Promise.resolve(NS.persistence.setActive(table, DEFAULT_ENTRY)).catch(function () { /* quota / private mode -
 				the reset itself already applied; remembering it across reloads is best-effort */ });
 		}
-		return applyDraft(table, ctx);
+		const result = applyDraft(table, ctx);
+		if (result?.ok && typeof NS.init?.applyFilterState === "function") {
+			const options = typeof NS.init.ribbonAuthoredDefaults === "function" ? NS.init.ribbonAuthoredDefaults(ctx.viewDef) : {};
+			NS.init.applyFilterState(ctx, { ...defaultFilterState(), options: options, resetView: false });
+		}
+		return result;
 	}
 
 	function openChooser(table, ctx) {
@@ -2603,7 +3360,7 @@
 		ui.cancelBtn.classList.add("juneau-config-cancel");
 		ctx._configResetBtn = resetBtn;
 
-		body.appendChild(buildSavedViewsBar(table, ctx, dialogIdPrefix));
+		body.appendChild(buildSavedFiltersBar(table, ctx, dialogIdPrefix));
 
 		const tabs = document.createElement("div");
 		tabs.className = "juneau-view-ribbon-group juneau-view-dialog-sections juneau-config-tabs";
@@ -2659,24 +3416,26 @@
 			return el;
 		};
 		const visibleTabs = ctx._configVisibleTabs;
-		if (visibleTabs.indexOf("view") >= 0)
+		if (visibleTabs.includes("view")) {
 			panel("view").appendChild(buildViewTabPanes(ctx, seq));
-		if (visibleTabs.indexOf("search") >= 0) {
+		}
+		if (visibleTabs.includes("search")) {
 			// Search tab — membership only; operator editing lives in the header popup.
 			const searchList = document.createElement("div");
 			searchList.className = "juneau-config-member-list juneau-config-search-list";
 			ctx._configSearchListEl = searchList;
 			panel("search").appendChild(searchList);
 		}
-		if (visibleTabs.indexOf("sort") >= 0) {
+		if (visibleTabs.includes("sort")) {
 			// Sort tab — an ordered, directional priority list.
 			const sortList = document.createElement("div");
 			sortList.className = "juneau-config-member-list juneau-config-sort-list";
 			ctx._configSortListEl = sortList;
 			panel("sort").appendChild(sortList);
 		}
-		if (visibleTabs.indexOf("options") >= 0)
+		if (visibleTabs.includes("options")) {
 			panel("options");
+		}
 
 		const status = document.createElement("div");
 		status.className = "juneau-config-status";
@@ -2723,12 +3482,16 @@
 		});
 		ctx._configTabButtons[ctx._configActiveTab]?.focus?.();
 		NS.persistence.list(table).then(function (listing) {
-			if (ctx._configActiveName === undefined)
-				ctx._configActiveName = listing.active;
-			fillViewSelect(ctx, listing);
+			const removed = typeof NS.persistence.takeSweepNotice === "function" ? NS.persistence.takeSweepNotice(table) : 0;
+			if (removed && ctx._configNoticeEl && ctx._configNoticeText) {
+				paintUserText(ctx._configNoticeText, filterMessage("filtersRemoved", removed));
+				ctx._configNoticeEl.hidden = false;
+			}
+			return refreshSavedFilters(ctx, listing);
 		}, function () {
-			fillViewSelect(ctx, { views: [] });
+			return refreshSavedFilters(ctx, { views: [] });
 		});
+
 	}
 
 	/** Polling holds while the dialog is open; tell the status control it may resume. */
@@ -2737,94 +3500,47 @@
 	}
 
 	/**
-	 * The saved-views bar under the header, one row: picker, Save, Save as..., Rename, Delete,
-	 * and the "Unsaved changes" note.  Save as and Rename swap the row for one labelled name field (in the bar, never
-	 * a second dialog layer).
+	 * The saved-filters bar under the header, one row: picker, Save, Save as..., Rename, Delete, Reset to preset (only
+	 * for an overridden preset) and the "Unsaved changes" note.  Save as and Rename swap the row for one labelled name
+	 * field (in the bar, never a second dialog layer).  Errors show in one alert line the name field points at.
 	 */
-	function buildSavedViewsBar(table, ctx, idPrefix) {
+	function buildSavedFiltersBar(table, ctx, idPrefix) {
 		const bar = document.createElement("div");
-		bar.className = "juneau-config-saved-bar";
+		bar.className = "juneau-config-filters-bar";
 		bar.dataset.naming = "false";
 		ctx._configSavedBar = bar;
 
 		const sel = document.createElement("select");
-		sel.className = "juneau-config-view-select";
-		sel.setAttribute("aria-label", "Saved view");
+		sel.className = "juneau-config-filter-select";
+		sel.setAttribute("aria-label", "Saved filter");
 		ctx._configSelectEl = sel;
 		sel.addEventListener("change", function () {
-			if (!confirmDiscard(ctx)) {
-				sel.value = ctx._configActiveName == null ? "" : ctx._configActiveName;
-				return;
-			}
-			const name = sel.value === "" ? null : sel.value;
+			if (!confirmDiscard(ctx)) { repaintSavedFilters(ctx); return; }
 			closeNameField(ctx);
-			loadNamedView(table, ctx, name).then(function () {
-				refreshSavedBarState(ctx);
-				NS.persistence.setActive(table, name).catch(function () { /* quota / private mode — the
-					chooser selection itself already applied; persisting it across reloads is best-effort */ });
-			});
+			chooseFilter(table, ctx, sel.value);
 		});
 		bar.appendChild(sel);
 
-		const saveBtn = document.createElement("button");
-		saveBtn.type = "button";
-		saveBtn.className = "jc-btn juneau-config-save";
-		paintUserText(saveBtn, "Save");
-		saveBtn.addEventListener("click", function () {
-			if (ctx._configActiveName == null) return;
-			persistDraft(table, ctx, ctx._configActiveName, false).catch(function () { /* persistDraft already showed the error */ });
-		});
-		ctx._configSaveBtn = saveBtn;
-		bar.appendChild(saveBtn);
-
-		const saveAsBtn = document.createElement("button");
-		saveAsBtn.type = "button";
-		saveAsBtn.className = "jc-btn juneau-config-saveas";
-		paintUserText(saveAsBtn, "Save as\u2026");
-		saveAsBtn.addEventListener("click", function () { openNameField(ctx, "saveas"); });
-		ctx._configSaveAsBtn = saveAsBtn;
-		bar.appendChild(saveAsBtn);
-
-		const renameBtn = document.createElement("button");
-		renameBtn.type = "button";
-		renameBtn.className = "jc-btn juneau-config-rename";
-		paintUserText(renameBtn, "Rename");
-		renameBtn.addEventListener("click", function () {
-			if (ctx._configActiveName != null) openNameField(ctx, "rename");
-		});
-		ctx._configRenameBtn = renameBtn;
-		bar.appendChild(renameBtn);
-
-		const delBtn = document.createElement("button");
-		delBtn.type = "button";
-		delBtn.className = "jc-btn jc-btn-danger juneau-config-delete";
-		paintUserText(delBtn, "Delete");
-		delBtn.addEventListener("click", function () {
-			if (ctx._configActiveName == null) {
-				showChooserStatus(ctx, "The Default view cannot be deleted.", true);
-				return;
+		const mkBtn = function (cls, label, onClick) {
+			const b = document.createElement("button");
+			b.type = "button";
+			b.className = cls;
+			paintUserText(b, label);
+			b.addEventListener("click", onClick);
+			bar.appendChild(b);
+			return b;
+		};
+		ctx._configSaveBtn = mkBtn("jc-btn juneau-config-save", "Save", function () { saveActiveFilter(table, ctx); });
+		ctx._configSaveAsBtn = mkBtn("jc-btn juneau-config-saveas", "Save as…", function () { openNameField(ctx, "saveas"); });
+		ctx._configRenameBtn = mkBtn("jc-btn juneau-config-rename", "Rename", function () {
+			const p = activePointer(ctx);
+			if (p !== DEFAULT_ENTRY && !p.startsWith(PRESET_PREFIX)) {
+				openNameField(ctx, "rename");
 			}
-			closeNameField(ctx);
-			const name = ctx._configActiveName;
-			NS.persistence["delete"](table, name).then(function () {
-				return NS.persistence.setActive(table, null);
-			}).then(function () {
-				ctx._configActiveName = null;
-				ctx._configDraft = defaultDraftForCtx(ctx);
-				ctx._configCleanSnapshot = snapshotDraft(ctx._configDraft);
-				ctx._configDirty = false;
-				renderChooserColumnList(ctx);
-				refreshChooserDirty(ctx);
-				return NS.persistence.list(table);
-			}).then(function (listing) {
-				fillViewSelect(ctx, listing);
-				showChooserStatus(ctx, "Deleted.", false);
-			}, function (e) {
-				showChooserStatus(ctx, (toTypedError(e).message) || "Delete failed.", true);
-			});
 		});
-		ctx._configDeleteBtn = delBtn;
-		bar.appendChild(delBtn);
+		ctx._configDeleteBtn = mkBtn("jc-btn jc-btn-danger juneau-config-delete", "Delete", function () { deleteActiveFilter(table, ctx); });
+		ctx._configResetPresetBtn = mkBtn("jc-btn juneau-config-reset-preset", "Reset to preset", function () { resetActivePreset(table, ctx); });
+		ctx._configResetPresetBtn.hidden = true;
 
 		const dirty = document.createElement("span");
 		dirty.className = "juneau-config-dirty";
@@ -2838,13 +3554,14 @@
 		const nameLabel = document.createElement("label");
 		nameLabel.className = "juneau-config-name-label";
 		nameLabel.htmlFor = idPrefix + "name";
-		paintUserText(nameLabel, "View name");
+		paintUserText(nameLabel, "Filter name");
 		const input = document.createElement("input");
 		input.type = "text";
 		input.className = "juneau-config-name-input";
 		input.id = idPrefix + "name";
 		input.maxLength = MAX_NAME_LEN;
-		input.placeholder = "View name";
+		input.placeholder = "Filter name";
+		input.setAttribute("aria-describedby", idPrefix + "filters-error");
 		const ok = document.createElement("button");
 		ok.type = "button";
 		ok.className = "jc-btn jc-btn-primary juneau-config-name-ok";
@@ -2853,23 +3570,29 @@
 		cancel.type = "button";
 		cancel.className = "jc-btn juneau-config-name-cancel";
 		paintUserText(cancel, "Cancel");
+		const refuse = function (message) {
+			showFilterError(ctx, message);
+			input.focus?.();
+		};
 		const submit = function () {
 			const name = String(input.value || "").trim();
 			const basic = validateNameBasic(name);
-			if (!basic.ok) {
-				showChooserStatus(ctx, basic.message, true);
+			if (!basic.ok) { refuse(basic.message); return; }
+			if (ctx._configNameMode === "rename") {
+				const oldName = activePointer(ctx);
+				if (name === oldName) { closeNameField(ctx); return; }
+				if (listingNames(ctx._configListing).includes(name)) { refuse("A filter with that name exists; choose another name."); return; }
+				renameSavedView(table, ctx, oldName, name).then(function (renamed) {
+					if (renamed) {
+						closeNameField(ctx);
+					} else {
+						input.focus?.();
+					}
+				});
 				return;
 			}
-			const mode = ctx._configNameMode;
-			if (mode === "rename") {
-				const oldName = ctx._configActiveName;
-				if (oldName == null || name === oldName) { closeNameField(ctx); return; }
-				renameSavedView(table, ctx, oldName, name).then(function (renamed) { if (renamed) closeNameField(ctx); });
-				return;
-			}
-			// "Save as" names a new view from the draft and makes it the active one.
-			persistDraft(table, ctx, name, true).then(function () { closeNameField(ctx); }, function () {
-				/* persistDraft already showed the error; the field stays open so the name can be fixed */
+			saveFilter(table, ctx, name, null).then(function () { closeNameField(ctx); }, function () {
+				input.focus?.(); /* saveFilter already showed the error; the field stays open so the name can be fixed */
 			});
 		};
 		ok.addEventListener("click", submit);
@@ -2886,6 +3609,31 @@
 		ctx._configNameInput = input;
 		ctx._configNameOk = ok;
 		bar.appendChild(field);
+
+		const err = document.createElement("div");
+		err.className = "juneau-config-filters-error";
+		err.id = idPrefix + "filters-error";
+		err.setAttribute("role", "alert");
+		err.hidden = true;
+		ctx._configErrorEl = err;
+		bar.appendChild(err);
+
+		const notice = document.createElement("div");
+		notice.className = "juneau-config-filters-notice";
+		notice.setAttribute("role", "status");
+		notice.hidden = true;
+		const noticeText = document.createElement("span");
+		const dismiss = document.createElement("button");
+		dismiss.type = "button";
+		dismiss.className = "jc-btn juneau-config-filters-notice-dismiss";
+		dismiss.setAttribute("aria-label", "Dismiss notice");
+		paintUserText(dismiss, "Dismiss");
+		dismiss.addEventListener("click", function () { notice.hidden = true; ctx._configSelectEl?.focus?.(); });
+		notice.appendChild(noticeText);
+		notice.appendChild(dismiss);
+		ctx._configNoticeEl = notice;
+		ctx._configNoticeText = noticeText;
+		bar.appendChild(notice);
 		return bar;
 	}
 
@@ -2952,7 +3700,7 @@
 		if (!host) return;
 		if (host.querySelector?.(".juneau-config-chooser-btn")) return;
 
-		const views = buildSavedViewsDropdown(table, ctx);
+		const views = buildSavedFiltersDropdown(table, ctx);
 		if (views) host.appendChild(views);
 		host.appendChild(buildChooserButton(table, ctx));
 
@@ -2971,12 +3719,18 @@
 	NS.config.addColumnToView = addColumnToView;
 	NS.config.renameSavedView = renameSavedView;
 	NS.config.defaultDraftFromCatalog = defaultDraftFromCatalog;
-	NS.config.draftFromSavedView = draftFromSavedView;
 	NS.config.seedChooserDraft = seedChooserDraft;
 	NS.config.mountChooser = mountChooser;
 	NS.config.buildChooserButton = buildChooserButton;
-	NS.config.buildSavedViewsDropdown = buildSavedViewsDropdown;
-	NS.config.ribbonViewsModel = ribbonViewsModel;
+	NS.config.buildSavedFiltersDropdown = buildSavedFiltersDropdown;
+	NS.config.ribbonFiltersModel = ribbonFiltersModel;
+	NS.config.refreshSavedFilters = refreshSavedFilters;
+	NS.config.chooseFilter = chooseFilter;
+	NS.config.saveFilter = saveFilter;
+	NS.config.saveActiveFilter = saveActiveFilter;
+	NS.config.deleteActiveFilter = deleteActiveFilter;
+	NS.config.resetActivePreset = resetActivePreset;
+	NS.config.filterEdited = filterEdited;
 	NS.config.openChooser = openChooser;
 	NS.config.closeChooserDialog = closeChooserDialog;
 	NS.config.applyDraft = applyDraft;
@@ -2995,6 +3749,9 @@
 	NS.config.CONFIG_TAB_PUBLIC_KEYS = CONFIG_TAB_PUBLIC_KEYS;
 	NS.config.defaultOptions = defaultOptions;
 	NS.config.normalizeOptions = normalizeOptions;
+	NS.config.snapshotDraft = snapshotDraft;
+	NS.config.normalizeWidths = normalizeWidths;
+	NS.config.normalizeFrozen = normalizeFrozen;
 	NS.config.intersectMembership = intersectMembership;
 	NS.config.draftFromViewSettings = draftFromViewSettings;
 	NS.config.viewSettingsFromDraft = viewSettingsFromDraft;

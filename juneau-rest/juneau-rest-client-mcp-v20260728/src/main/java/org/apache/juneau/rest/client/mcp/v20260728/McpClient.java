@@ -52,8 +52,6 @@ import static org.apache.juneau.commons.utils.Shorts.*;
  * <p>
  * A server-initiated request delivered over the duplex event-stream channel is routed through the
  * {@link McpDuplexDispatcher} registered via {@link #setServerRequestHandler(McpServerRequestHandler)}.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S115", // WRAP_KEY_value mirrors the JsonMap key literal it wraps; a conventional UPPER_SNAKE_CASE name would obscure that.
@@ -970,8 +968,6 @@ public final class McpClient extends AbstractMcpClient {
 
 	/**
 	 * Fluent builder for {@link McpClient}.
-	 *
-	 * @since 10.0.0
 	 */
 	public static final class Builder extends AbstractMcpClient.Builder<Builder> {
 		private ClientCapabilities clientCapabilities = new ClientCapabilities();

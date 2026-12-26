@@ -33,8 +33,6 @@ import org.apache.juneau.commons.beanquery.*;
  * Package-private on purpose: everything public is a static factory on {@link SqlRowMapper}.  Also hosts the
  * non-throwing {@link #tryBean(Class)} that {@link SqlBeanQueryContext} uses to pick a default row mapper.  Bean
  * properties come from {@link QueryModel}, so the mapper follows Juneau's bean rules.
- *
- * @since 10.0.0
  */
 final class SqlRowMappers {
 

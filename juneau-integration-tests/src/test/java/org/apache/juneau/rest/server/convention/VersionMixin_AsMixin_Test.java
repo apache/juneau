@@ -46,18 +46,34 @@ import org.junit.jupiter.api.*;
  * mount aliases (formerly a triple default on a single op) are now reached via
  * {@code -Djuneau.version.path=info} (or {@code about}); that behavior is covered by
  * {@code VersionMixin_SvlPathOverride_Test}.
- *
- * @since 10.0.0
  */
 class VersionMixin_AsMixin_Test extends TestBase {
 
-	@Rest(mixins=VersionMixin.class)
+	@Rest(management="DELEGATE", mixins=VersionMixin.class)
 	public static class A extends RestServlet {
 		private static final long serialVersionUID = 1L;
 		@RestGet(path="/items") public String items() { return "items"; }
 	}
 
 	private static final MockRestClient ca = MockRestClient.buildLax(A.class);
+
+	@Rest(mixins=VersionMixin.class)
+	public static class UnsetHost extends RestServlet {
+		private static final long serialVersionUID = 1L;
+	}
+
+	@Rest(mixins=VersionMixin.class, management="DENY")
+	public static class DeniedHost extends RestServlet {
+		private static final long serialVersionUID = 1L;
+	}
+
+	@Test void d01_versionReachableByDefault() throws Exception {
+		MockRestClient.buildLax(UnsetHost.class).get("/version").run().assertStatus(200);
+	}
+
+	@Test void d02_versionExplicitDenyCloses() throws Exception {
+		MockRestClient.buildLax(DeniedHost.class).get("/version").run().assertStatus(403);
+	}
 
 	@Test void a01_versionEndpointServed() throws Exception {
 		ca.get("/version")
@@ -84,7 +100,7 @@ class VersionMixin_AsMixin_Test extends TestBase {
 	}
 
 	/** Host providing a programmatic version map via @Bean factory. */
-	@Rest(mixins=VersionMixin.class)
+	@Rest(management="DELEGATE", mixins=VersionMixin.class)
 	public static class B extends RestServlet {
 		private static final long serialVersionUID = 1L;
 		@Bean public VersionMixin version() {
@@ -113,7 +129,7 @@ class VersionMixin_AsMixin_Test extends TestBase {
 	}
 
 	/** Host providing a synthetic Manifest via fromManifest(Manifest). */
-	@Rest(mixins=VersionMixin.class)
+	@Rest(management="DELEGATE", mixins=VersionMixin.class)
 	public static class C extends RestServlet {
 		private static final long serialVersionUID = 1L;
 		@Bean public VersionMixin version() {

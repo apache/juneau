@@ -29,8 +29,6 @@ import org.junit.jupiter.api.*;
  * {@code McpResourceServerSupport.stepUpChallenge} / the {@code d01_stepUp_insufficientOperationScope_403} HTTP
  * round-trip in {@code McpResourceServerBinding_Test}) is parsed by this client's {@link WwwAuthenticateChallenge} and
  * flows correctly into {@link McpScopeAccumulator}, so both roles agree on the wire without a cross-module test harness.
- *
- * @since 10.0.0
  */
 class McpStepUpWireAgreement_Test extends TestBase {
 

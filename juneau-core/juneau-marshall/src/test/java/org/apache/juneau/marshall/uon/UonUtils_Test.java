@@ -21,6 +21,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import org.apache.juneau.*;
 import org.apache.juneau.marshall.collections.*;
+import org.apache.juneau.marshall.parser.*;
 import org.junit.jupiter.api.*;
 
 class UonUtils_Test extends TestBase {
@@ -85,5 +86,15 @@ class UonUtils_Test extends TestBase {
 		var a = UonUtils.mergePairs("(a=(x=1,y=2),b=3)");
 		assertBean(a.getMap("a"), "x,y", "1,2");
 		assertBean(a, "b", "3");
+	}
+
+	@Test void a12_mergePair_deepNestingFailsCleanly() {
+		var token = "(".repeat(50_000) + "a=1" + ")".repeat(50_000);
+		assertThrows(ParseException.class, () -> UonUtils.mergePairs(token));
+	}
+
+	@Test void a13_mergePair_moderateNestingStillWorks() throws Exception {
+		var token = "(".repeat(20) + "a=1" + ")".repeat(20);
+		assertBean(UonUtils.mergePairs(token), "a", "1");
 	}
 }

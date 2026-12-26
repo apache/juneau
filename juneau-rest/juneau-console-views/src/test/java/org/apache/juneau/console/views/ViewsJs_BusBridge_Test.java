@@ -251,4 +251,22 @@ class ViewsJs_BusBridge_Test extends TestBase {
 		assertJson("0", r.get("closes"));
 		assertJson("[\"E-JS-52\"]", r.get("codes"));
 	}
+
+	@Test void b08_retryBridgeRetriesOnlyUsableBridgesAndIsRateLimited() {
+		var r = section("retryBridge");
+		assertEquals(false, r.get("unknown"));
+		assertEquals(false, r.get("connecting"));
+		assertEquals(false, r.get("open"));
+		assertJson("{\"state\":\"reconnecting\",\"attempt\":1}", r.get("reconnectingBefore"));
+		assertEquals(true, r.get("reconnecting"));
+		assertJson("{\"state\":\"connecting\",\"attempt\":0,\"error\":true,\"connects\":2}", r.get("afterRetry"));
+		assertEquals(false, r.get("rateLimited"));
+		assertEquals(true, r.get("afterTwoSeconds"));
+		assertEquals("failed", r.get("failedState"));
+		assertEquals(true, r.get("failed"));
+		assertEquals("connecting", r.get("failedAfter"));
+		assertEquals(false, r.get("detached"));
+		assertEquals(false, r.get("badSource"));
+		assertEquals(true, r.get("noDoubleConnect"));
+	}
 }

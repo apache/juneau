@@ -41,7 +41,6 @@ import org.apache.juneau.commons.*;
  * </p>
  *
  * @serial exclude
- * @since 10.0.0
  */
 public class BeanQuerySyntaxException extends BasicRuntimeException {
 
@@ -52,8 +51,6 @@ public class BeanQuerySyntaxException extends BasicRuntimeException {
 	 *
 	 * <p>
 	 * Codes are part of the public API: renaming one is a breaking change. New codes may be added.
-	 *
-	 * @since 10.0.0
 	 */
 	public enum Code {
 

@@ -50,20 +50,16 @@ import org.junit.jupiter.api.*;
  * 	<li>{@code /options} lists {@code /items} but excludes the ops-pack endpoints (all carry
  * 		{@code @OpSwagger(ignore=true)}) and itself.
  * </ul>
- *
- * @since 10.0.0
  */
 class BasicOps_ParentChain_Test extends TestBase {
 
-	@Rest(
+	@Rest(management="DELEGATE", 
 		mixins={EchoMixin.class, AdminMixin.class, RouteIndexMixin.class})
 	public static class A extends RestServlet implements BasicUniversalConfig {
 		private static final long serialVersionUID = 1L;
 		@RestGet(path="/items", summary="List items") public String items() { return "items"; }
 
 		// Allow-all guard chain — replaces the AdminMixin deny-all default.
-		@Bean public RestGuardList guards(BeanStore bs) { return RestGuardList.create(bs).build(); }
-
 		// Echo is default-OFF and decoupled from the JUL level; enable it explicitly so a02 can exercise it.
 		@Bean public EchoMixin echo() { return EchoMixin.create().enabled().build(); }
 	}

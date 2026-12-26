@@ -33,8 +33,6 @@ import jakarta.servlet.http.*;
  * Proves the filter no longer owns the lifecycle: its {@code apply()} re-echoes the id already resolved at session
  * build (idempotent), its builder still rejects null/blank arguments (retained contracts), and its per-instance tuning
  * knobs are documented no-ops (the real knobs live on {@link RequestIdSettings}).
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S5778"  // assertThrows lambdas with chained calls; intermediate invocations do not throw in practice

@@ -134,7 +134,6 @@ public @interface Content {
 	 * for the canonical definition.
 	 *
 	 * @return The annotation value.
-	 * @since 10.0.0
 	 */
 	String summary() default "";
 

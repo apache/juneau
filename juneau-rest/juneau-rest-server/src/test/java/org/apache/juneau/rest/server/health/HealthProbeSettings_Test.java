@@ -25,8 +25,6 @@ import org.junit.jupiter.api.*;
 
 /**
  * Branch-coverage tests for {@link HealthProbeSettings} — factory, builder, defaults, and explicit values.
- *
- * @since 10.0.0
  */
 class HealthProbeSettings_Test extends TestBase {
 

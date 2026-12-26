@@ -28,8 +28,6 @@ import java.util.regex.*;
  * <p>
  * Every check throws an {@link IllegalArgumentException} whose message names the offending key relative to the
  * job-log body (for example {@code "submit.fields[0] type must be ..."}); each caller prefixes its own context.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192", // Duplicated key names are wire keys of the job-log body; constants would obscure the schema.

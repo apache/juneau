@@ -135,6 +135,11 @@ def dependency_classpath(root: Path, refresh: bool = False) -> str:
             raise RuntimeError("could not build the dependency classpath with mvn:\n" + proc.stdout[-2000:])
         for m in modules:
             (m / building).replace(m / CLASSPATH_FILE)
+    return merge_classpaths(modules)
+
+
+def merge_classpaths(modules: list[Path]) -> str:
+    """The de-duplicated union of the cached classpath files, minus Juneau's own artifacts."""
     entries, seen = [], set()
     for m in modules:
         for e in (m / CLASSPATH_FILE).read_text(encoding="utf-8").strip().split(os.pathsep):

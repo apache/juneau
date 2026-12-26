@@ -53,8 +53,6 @@ import freemarker.template.utility.*;
  * 	<jc>// In a test, after rendering:</jc>
  * 	String <jv>json</jv> = PageCapture.<jsm>get</jsm>(<jv>env</jv>).toContractJson();
  * </p>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192", // Duplicated literals read more clearly inline than as constants
@@ -159,6 +157,8 @@ public final class PageCapture {
 	private final Map<String,Map<String,Object>> bridges = new LinkedHashMap<>();
 	/** The {@code dashboard} contract object ({@code PageSpec.dashboard}), or <jk>null</jk>. */
 	private Map<String,Object> dashboard;
+	/** Whether the connection-status chip is on; emitted into the contract only when <jk>false</jk>. */
+	private boolean connectionStatus = true;
 	private final Map<String,Map<String,Object>> dataSources = new LinkedHashMap<>();
 	private final Map<String,BadgeDef> badges = new LinkedHashMap<>();
 	private Map<String,Object> javaFacts = Map.of();
@@ -557,6 +557,15 @@ public final class PageCapture {
 		dashboard = v;
 	}
 
+	/**
+	 * Turns the connection-status chip and stale markers on or off.
+	 *
+	 * @param v The flag; the contract carries {@code connectionStatus} only when <jk>false</jk>.
+	 */
+	void connectionStatus(boolean v) {
+		connectionStatus = v;
+	}
+
 	/** @param v Facts seeded from a {@code PageSpec}; merged last-wins with earlier seeds. */
 	void seedJavaFacts(Map<String,Object> v) {
 		javaFacts = mergeFactsLastWins(javaFacts, v);
@@ -935,7 +944,13 @@ public final class PageCapture {
 	}
 
 	/** @return The recorded pack names, in first-seen order. */
-	public Set<String> requiredPacks() { return u(requiredPacks); }
+	public Set<String> requiredPacks() {
+		if (bridges.isEmpty() || ! connectionStatus)
+			return u(requiredPacks);
+		var all = new LinkedHashSet<>(requiredPacks);
+		all.add(ToolkitPackRegistry.PACK_CONNECTION);
+		return u(all);
+	}
 
 	/** @return <jk>true</jk> while a {@code <@page>} body is rendering. */
 	public boolean inPage() { return pageOpen; }
@@ -1069,6 +1084,8 @@ public final class PageCapture {
 			m.put("facts", facts);
 		if (dashboard != null)
 			m.put("dashboard", dashboard);
+		if (! connectionStatus)
+			m.put("connectionStatus", false);
 		return scriptSafeJson(Json.DEFAULT.write(m));
 	}
 

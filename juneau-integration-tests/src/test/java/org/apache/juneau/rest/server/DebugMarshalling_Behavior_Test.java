@@ -52,8 +52,6 @@ import org.junit.jupiter.api.*;
  * The op logger for a plain op is {@code <resourceClass>.<method>}; raising {@code Logger.getLogger(<resourceClass>)}
  * controls {@code isDebug()} for its ops.  {@code renderResponseStackTraces} is enabled so the failure messages
  * (and thus the observables above) surface in the response body.
- *
- * @since 10.0.0
  */
 class DebugMarshalling_Behavior_Test extends TestBase {
 

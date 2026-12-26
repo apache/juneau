@@ -30,8 +30,8 @@ import org.junit.jupiter.api.*;
 
 /**
  * Tests for the diagnostic dump endpoints ({@code /threaddump}, {@code /heapdump}) across the mixin and
- * resource flavors plus the shared {@link DumpsManager} worker, covering the deny-by-default gating, the
- * enabled happy paths, and the {@link DumpsSettings} resolution.
+ * resource flavors plus the shared {@link DumpsManager} worker, covering the deny-by-default management
+ * gating, the enabled happy paths, and the authenticated/roles levels.
  */
 @SuppressWarnings({
 	"resource" // Closeable MockRestClient fixtures; lifecycle managed by the test/framework, not a real leak.
@@ -48,14 +48,7 @@ class Dumps_Test extends TestBase {
 		assertFalse(dump.isEmpty());
 	}
 
-	@Test void a02_resolveNullContextDefault() {
-		var s = new DumpsManager().resolveSettings(null);
-		assertSame(DumpsSettings.DEFAULT, s);
-		assertFalse(s.isThreadDumpEnabled());
-		assertFalse(s.isHeapDumpEnabled());
-	}
-
-	@Test void a03_heapDumpStreamRunsOnHotSpot() throws Exception {
+	@Test void a02_heapDumpStreamRunsOnHotSpot() throws Exception {
 		// The CI/dev JVM is HotSpot, so this exercises the real dumpHeap path and the self-deleting stream.
 		try (var in = new DumpsManager().heapDumpStream(true)) {
 			assertNotNull(in, "Expected a heap dump on a HotSpot JVM");
@@ -63,7 +56,7 @@ class Dumps_Test extends TestBase {
 		}
 	}
 
-	@Test void a04_heapDumpReflectiveFailureWrapped() throws Exception {
+	@Test void a03_heapDumpReflectiveFailureWrapped() throws Exception {
 		// dumpHeap rejects a pre-existing target file, surfacing an InvocationTargetException that the worker
 		// rethrows wrapped rather than swallowing.
 		var existing = File.createTempFile("juneau-heapdump-existing-", ".hprof");
@@ -77,7 +70,7 @@ class Dumps_Test extends TestBase {
 	}
 
 	// =================================================================================
-	// B. Deny-by-default — no DumpsSettings bean -> 403 on both
+	// B. Deny-by-default — no management level set -> 403 on both
 	// =================================================================================
 
 	@Rest(mixins={DumpsMixin.class})
@@ -96,15 +89,12 @@ class Dumps_Test extends TestBase {
 	}
 
 	// =================================================================================
-	// C. Enabled — DumpsSettings opting both in -> 200
+	// C. Enabled — host management level set -> 200
 	// =================================================================================
 
-	@Rest(mixins={DumpsMixin.class})
+	@Rest(mixins={DumpsMixin.class}, management="DELEGATE")
 	public static class B extends BasicRestServlet {
 		private static final long serialVersionUID = 1L;
-		@Bean public DumpsSettings dumpsSettings() {
-			return DumpsSettings.create().enableThreadDump().enableHeapDump().build();
-		}
 	}
 
 	@Test void c01_threadDumpEnabled() throws Exception {
@@ -117,17 +107,14 @@ class Dumps_Test extends TestBase {
 	// REAL enabled /heapdump through MockRestClient: MockServletResponse buffers the whole response in memory, so a
 	// full JVM heap dump would OOM the constrained CI fork.  (Real dumpHeap content is covered by worker test a03.)
 
-	/** A DumpsManager that enables heap dumps and returns a tiny fixed stream — no real (huge) JVM dump. */
+	/** A DumpsManager that returns a tiny fixed stream — no real (huge) JVM dump. */
 	public static class FakeHeapDumpManager extends DumpsManager {
-		@Override public DumpsSettings resolveSettings(RestContext context) {
-			return DumpsSettings.create().enableHeapDump().build();
-		}
 		@Override public InputStream heapDumpStream(boolean live) {
 			return new ByteArrayInputStream("JAVA PROFILE 1.0.2\0".getBytes());
 		}
 	}
 
-	@Rest(mixins={DumpsMixin.class})
+	@Rest(mixins={DumpsMixin.class}, management="DELEGATE")
 	public static class HF extends BasicRestServlet {
 		private static final long serialVersionUID = 1L;
 		@Bean public DumpsManager dumpsManager() { return new FakeHeapDumpManager(); }
@@ -145,14 +132,10 @@ class Dumps_Test extends TestBase {
 	// D. Resource flavor — gating honored (denied), enabling works (both dumps)
 	// =================================================================================
 
-	// A routed child resolves beans from its own bean store, so DumpsSettings is declared on the child
-	// subclass — mirroring the HealthResource child-flavor test precedent.
-	@Rest(path="/dumps")
-	public static class EnabledChild extends DumpsResource {
-		@Bean public DumpsSettings dumpsSettings() {
-			return DumpsSettings.create().enableThreadDump().enableHeapDump().build();
-		}
-	}
+	// A routed child does not inherit the host's management level, so the level is declared on the child
+	// subclass itself.
+	@Rest(path="/dumps", management="DELEGATE")
+	public static class EnabledChild extends DumpsResource {}
 
 	@Rest(children={EnabledChild.class})
 	public static class D extends BasicRestServlet {
@@ -165,7 +148,7 @@ class Dumps_Test extends TestBase {
 	}
 
 	// Resource-flavor enabled heap-dump handler body via the fake manager (no real JVM dump — see the mixin note).
-	@Rest(path="/dumps")
+	@Rest(path="/dumps", management="DELEGATE")
 	public static class FakeHeapChild extends DumpsResource {
 		@Bean public DumpsManager dumpsManager() { return new FakeHeapDumpManager(); }
 	}
@@ -183,7 +166,7 @@ class Dumps_Test extends TestBase {
 		assertTrue(body.startsWith("JAVA PROFILE"), "Fake heap-dump stream should be returned verbatim");
 	}
 
-	// A child with no DumpsSettings bean -> deny-by-default on both ops.
+	// A child with no management level -> deny-by-default on both ops.
 	@Rest(path="/dumps")
 	public static class DeniedChild extends DumpsResource {}
 
@@ -200,5 +183,22 @@ class Dumps_Test extends TestBase {
 	@Test void e02_resourceHeapDumpDeniedByDefault() throws Exception {
 		var c = MockRestClient.buildLax(E.class);
 		c.get("/dumps/heapdump").run().assertStatus(403);
+	}
+
+	// =================================================================================
+	// F. Authenticated level — anonymous denied, authenticated principal allowed
+	// =================================================================================
+
+	@Rest(mixins={DumpsMixin.class}, management="AUTHENTICATED")
+	public static class F extends BasicRestServlet {
+		private static final long serialVersionUID = 1L;
+	}
+
+	@Test void f01_authenticatedLevel_anonymousDenied() throws Exception {
+		MockRestClient.buildLax(F.class).get("/threaddump").run().assertStatus(403);
+	}
+
+	@Test void f02_authenticatedLevel_principalAllowed() throws Exception {
+		MockRestClient.buildLax(F.class).get("/threaddump").userPrincipal((java.security.Principal)() -> "ops").run().assertStatus(200);
 	}
 }

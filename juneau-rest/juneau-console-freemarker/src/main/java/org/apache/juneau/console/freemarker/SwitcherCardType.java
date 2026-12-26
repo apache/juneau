@@ -35,8 +35,6 @@ import org.apache.juneau.marshall.collections.*;
  * 	{ views: [ { id: 'chart', label: 'Chart', card: { id: 'rev', type: 'chart', src: '/s', kind: 'line', x: { field: 'd' }, series: [ 'n' ] } } ] }
  * 	&lt;/@card&gt;
  * </p>
- *
- * @since 10.0.0
  */
 public final class SwitcherCardType implements CardTypeHandler {
 

@@ -46,6 +46,8 @@ public class ContentType extends HttpMediaTypeHeader {
 	public static final ContentType APPLICATION_HJSON = new ContentType("application/hjson");
 	/** Content-Type for {@code application/hocon} (Juneau {@code HoconSerializer}/{@code HoconParser}). */
 	public static final ContentType APPLICATION_HOCON = new ContentType("application/hocon");
+	/** Content-Type for {@code application/ion} (Juneau {@code IonBinarySerializer}/{@code IonBinaryParser}). */
+	public static final ContentType APPLICATION_ION = new ContentType("application/ion");
 	/** Content-Type for {@code application/javascript}. */
 	public static final ContentType APPLICATION_JAVASCRIPT = new ContentType("application/javascript");
 	/** Content-Type for {@code application/jcs+json} (Juneau {@code JcsSerializer}). */
@@ -78,6 +80,8 @@ public class ContentType extends HttpMediaTypeHeader {
 	public static final ContentType APPLICATION_NDJSON = new ContentType("application/x-ndjson");
 	/** Content-Type for {@code application/octet-stream}. */
 	public static final ContentType APPLICATION_OCTET_STREAM = new ContentType("application/octet-stream");
+	/** Content-Type for {@code application/avro} (Juneau {@code AvroSerializer}/{@code AvroParser}). */
+	public static final ContentType APPLICATION_AVRO = new ContentType("application/avro");
 	/** Content-Type for {@code application/vnd.apache.parquet} (Juneau {@code ParquetSerializer}/{@code ParquetParser}). */
 	public static final ContentType APPLICATION_PARQUET = new ContentType("application/vnd.apache.parquet");
 	/** Content-Type for {@code application/pdf}. */
@@ -90,6 +94,8 @@ public class ContentType extends HttpMediaTypeHeader {
 	public static final ContentType APPLICATION_PROTOBUF_BINARY = new ContentType("application/vnd.apache.protobuf");
 	/** Content-Type for {@code application/rdf+json}. */
 	public static final ContentType APPLICATION_RDF_JSON = new ContentType("application/rdf+json");
+	/** Content-Type for {@code application/x-jackson-smile} (Juneau {@code SmileSerializer}/{@code SmileParser}). */
+	public static final ContentType APPLICATION_SMILE = new ContentType("application/x-jackson-smile");
 	/** Content-Type for {@code application/soap+xml}. */
 	public static final ContentType APPLICATION_SOAP_XML = new ContentType("application/soap+xml");
 	/** Content-Type for {@code application/svg+xml}. */
@@ -166,6 +172,16 @@ public class ContentType extends HttpMediaTypeHeader {
 	public static final ContentType TEXT_HTML_STRIPPED = new ContentType("text/html+stripped");
 	/** Content-Type for {@code text/ini} (Juneau {@code IniSerializer}/{@code IniParser}). */
 	public static final ContentType TEXT_INI = new ContentType("text/ini");
+	/** Content-Type for {@code text/ion} (Juneau {@code IonSerializer}/{@code IonParser}). */
+	public static final ContentType TEXT_ION = new ContentType("text/ion");
+	/**
+	 * Content-Type for {@code text/properties} (Juneau {@code JavaPropsParser} alias).
+	 */
+	public static final ContentType TEXT_PROPERTIES = new ContentType("text/properties");
+	/**
+	 * Content-Type for {@code text/x-java-properties} (Juneau {@code JavaPropsSerializer}/{@code JavaPropsParser}).
+	 */
+	public static final ContentType TEXT_X_JAVA_PROPERTIES = new ContentType("text/x-java-properties");
 	/** Content-Type for {@code text/javascript} (preferred per RFC 9239). */
 	public static final ContentType TEXT_JAVASCRIPT = new ContentType("text/javascript");
 	/** Content-Type for {@code text/json} (Juneau {@code JsonParser} alias). */

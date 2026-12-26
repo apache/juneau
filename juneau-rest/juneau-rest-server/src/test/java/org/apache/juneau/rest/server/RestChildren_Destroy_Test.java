@@ -26,12 +26,7 @@ import org.junit.jupiter.api.*;
 
 /**
  * Tests {@link RestChildren#destroy()} when a child's resource is no longer available from its supplier.
- *
- * @since 10.0.0
  */
-@SuppressWarnings({
-	"resource" // RestContext instances are owned and destroyed by the test via RestChildren.destroy().
-})
 class RestChildren_Destroy_Test extends org.apache.juneau.TestBase {
 
 	static final AtomicInteger DESTROYED = new AtomicInteger();

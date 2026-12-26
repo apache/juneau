@@ -34,8 +34,6 @@ package org.apache.juneau.rest.server.filter;
  * 	<li class='jc'>{@link BoundaryResult}
  * 	<li class='jc'>{@link RequestBoundary}
  * </ul>
- *
- * @since 10.0.0
  */
 public enum BoundaryReason {
 

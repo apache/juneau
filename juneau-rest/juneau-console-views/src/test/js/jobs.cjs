@@ -61,7 +61,7 @@ function setup(o) {
 	const table = env.el('table');
 	table.dataset.juneauView = 'species';
 	table.setAttribute('id', 'species-t');
-	if (!opts.noCsrf) table.dataset.juneauCsrf = 'tok-1';
+	if (!opts.noRequestToken) table.dataset.juneauCsrf = 'tok-1';
 	const tbody = env.el('tbody');
 	table.appendChild(tbody);
 	env.body.appendChild(table);
@@ -129,7 +129,7 @@ function setup(o) {
 	const calls = [];
 	const routes = { '/species/r1/key': function () { return Promise.resolve(jsonResponse({ contractVersion: '1', action: 'restock-species', targetId: 'r1', idempotencyKey: 'k-' + (++keyCount) })); },
 		'/species/r1/restock': function () { return Promise.resolve(jsonResponse(STARTED, { status: 202 })); },
-		'/c/j-1': function () { return Promise.resolve(jsonResponse({})); }, ...opts.routes || {} };
+		'/c/j-1': function () { return Promise.resolve(jsonResponse({})); }, ...opts.routes };
 	let keyCount = 0;
 	env.setFetch(function (url, init) {
 		const i = init || {};
@@ -169,7 +169,7 @@ function recorder() {
 		out.j01_pendingHoldsPoll = s.I.hasOpenRunningJobPanel(s.table) === true;
 		await flush();
 		out.j01_keyCall = s.calls[0]?.url === '/species/r1/key' && s.calls[0].method === 'POST';
-		out.j01_keyCsrf = s.calls[0]?.headers['X-Csrf-Token'] === 'tok-1';
+		out.j01_keyRequestToken = s.calls[0]?.headers['X-Csrf-Token'] === 'tok-1';
 		out.j01_keyBody = s.calls[0]?.body;
 		out.j01_submitUrl = s.calls[1]?.url;
 		out.j01_submitBody = s.calls[1] && bodyOf(s.calls[1]);
@@ -248,7 +248,7 @@ function recorder() {
 
 	// --- j06: no CSRF token refuses before any request ------------------------------------------------------------------
 	{
-		const s = setup({ noCsrf: true });
+		const s = setup({ noRequestToken: true });
 		const end = await s.NS.jobs.run({ el: s.r1._btn, endpoint: RESTOCK, keyUrl: KEY_URL, action: 'restock-species', envelope: 'action' }).done;
 		out.j06_reason = end.error?.reason;
 		out.j06_calls = s.calls.length;
@@ -274,7 +274,7 @@ function recorder() {
 		out.j07_blankKey = await rej({ el: s.r1._btn, keyUrl: '/blank/{id}', action: 'restock-species' });
 		out.j07_http = await rej({ el: s.r1._btn, keyUrl: '/500/{id}', action: 'restock-species' });
 		out.j07_outsideRow = await rej({ el: s.env.body, keyUrl: KEY_URL, action: 'restock-species' });
-		out.j07_logged = errors.filter(function (e) { return e.indexOf('E-JS-109') >= 0; }).length;
+		out.j07_logged = errors.filter(function (e) { return e.includes('E-JS-109'); }).length;
 		// A run whose key is refused never submits.
 		const end = await s.NS.jobs.run({ el: s.r1._btn, endpoint: RESTOCK, keyUrl: '/wrong/{id}', action: 'restock-species', envelope: 'action' }).done;
 		out.j07_runReason = end.error?.reason;
@@ -329,7 +329,7 @@ function recorder() {
 		const end = await h.done;
 		out.j10_state = end.state;
 		out.j10_noOutcome = s.table.querySelector('.juneau-view-action-outcome') === null
-			&& (s.r1.textContent || '').indexOf('quiet') < 0;
+			&& !(s.r1.textContent || '').includes('quiet');
 	}
 
 	// --- j11: a throwing hook is logged (E-JS-113) and never interrupts the job ----------------------------------------
@@ -340,7 +340,7 @@ function recorder() {
 		const h = s.NS.jobs.run({ el: s.r1._btn, endpoint: RESTOCK, idempotencyKey: 'k',
 			hooks: { onStart: function () { throw new Error('bad hook'); }, onEnd: function (x) { ended = x.state; } } });
 		await flush();
-		out.j11_logged = errors.some(function (e) { return e.indexOf('E-JS-113') >= 0 && e.indexOf('onStart') >= 0 && e.indexOf('bad hook') >= 0; });
+		out.j11_logged = errors.some(function (e) { return e.includes('E-JS-113') && e.includes('onStart') && e.includes('bad hook'); });
 		s.sources[0].fire('result', JSON.stringify({ outcome: 'success' }));
 		const end = await h.done;
 		out.j11_state = end.state;
@@ -414,7 +414,7 @@ function recorder() {
 		const panel = s.expand(s.r1);
 		const btn = s.H.jobButton({ label: 'Restock', endpoint: '/species/{id}/sync', idempotencyKey: 'k' });
 		panel.appendChild(btn);
-		out.j16_class = (btn.className || '').indexOf('juneau-view-helper-job-btn') >= 0;
+		out.j16_class = (btn.className || '').includes('juneau-view-helper-job-btn');
 		btn.dispatch('click');
 		await flush();
 		out.j16_posted = s.calls.length === 1 && s.calls[0].url === '/species/r1/sync';
@@ -423,7 +423,7 @@ function recorder() {
 		delete s.env.window.JuneauViews.jobs;
 		errors.length = 0;
 		btn.dispatch('click');
-		out.j16_missingLogged = errors.some(function (e) { return e.indexOf('E-JS-111') >= 0; });
+		out.j16_missingLogged = errors.some(function (e) { return e.includes('E-JS-111'); });
 		out.j16_missingSentNothing = s.calls.length === 1;
 		s.env.window.JuneauViews.jobs = jobs;
 	}
@@ -491,7 +491,7 @@ function recorder() {
 		/** Lands a timer (or user) reload: preDraw.dt first; a false from any handler cancels the draw. */
 		function land(timer) {
 			ctx._pollDrawPending = timer;
-			const cancelled = (handlers['preDraw.dt'] || []).map(function (fn) { return fn({ target: s.table }); }).some(function (r) { return r === false; });
+			const cancelled = (handlers['preDraw.dt'] || []).map(function (fn) { return fn({ target: s.table }); }).includes(false);
 			if (!cancelled) (handlers['draw.dt'] || []).forEach(function (fn) { fn({ target: s.table }); });
 			return !cancelled;
 		}
@@ -691,7 +691,7 @@ function recorder() {
 		b.table.dataset.juneauCsrf = 'tok-1';
 		b.sources[0].fire('result', JSON.stringify({ outcome: 'cancelled' }));
 		await hb.done;
-		const u = setup({ routes: { '/species/r1/restock': function () { return Promise.resolve(jsonResponse({ jobId: 'j-9', streamUrl: '/s/j-9', cancelUrl: 'https://evil.test/c' }, { status: 202 })); } } });
+		const u = setup({ routes: { '/species/r1/restock': function () { return Promise.resolve(jsonResponse({ jobId: 'j-9', streamUrl: '/s/j-9', cancelUrl: 'https://other.test/c' }, { status: 202 })); } } });
 		const hu = u.NS.jobs.run({ el: u.r1._btn, endpoint: RESTOCK, idempotencyKey: 'k', action: 'restock-species', envelope: 'action' });
 		await flush();
 		const un = u.calls.length;
@@ -815,10 +815,10 @@ function recorder() {
 		await d.I.cancelJob({ cancelUrl: '/c/j-3' }, d.table, d.r1, { id: 'regroom' });
 		out.k07_fourArgPaints = refusal(d);
 		const e = setup();
-		await e.I.cancelJob({ cancelUrl: 'https://evil.test/c' }, e.table, e.r1, { id: 'regroom' });
+		await e.I.cancelJob({ cancelUrl: 'https://other.test/c' }, e.table, e.r1, { id: 'regroom' });
 		out.k07_fourArgRefusalPaints = refusal(e);
 		const f = setup();
-		await f.I.cancelJob({ cancelUrl: 'https://evil.test/c' }, f.table, f.r1, { id: 'regroom' }, true);
+		await f.I.cancelJob({ cancelUrl: 'https://other.test/c' }, f.table, f.r1, { id: 'regroom' }, true);
 		out.k07_quietSkips = !refusal(f);
 	}
 

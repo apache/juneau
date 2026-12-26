@@ -31,8 +31,6 @@ import org.apache.juneau.http.remote.*;
  * It is installed only on the connection manager of {@link ApacheHc5Transport}'s dedicated client for guarded
  * requests, so every connection in that pool is opened through the pin.  Ordinary (non-{@code @Remote}) requests use
  * the transport's other client, with its own pool and the system resolver, and are completely unaffected.
- *
- * @since 10.0.0
  */
 final class PolicyPinningDnsResolver implements DnsResolver {
 

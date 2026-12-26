@@ -48,8 +48,6 @@ import org.junit.jupiter.api.*;
  * 		.facts(Map.<jsm>of</jsm>(<js>"build"</js>, <js>"1.0"</js>))
  * 		.view(<jv>req</jv>);
  * </p>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // MockRestClient/RestResponse are closed in try-with-resources; fluent assertStatus returns this.

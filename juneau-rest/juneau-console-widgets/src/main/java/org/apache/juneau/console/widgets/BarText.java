@@ -20,8 +20,6 @@ import org.apache.juneau.commons.bean.*;
 
 /**
  * A static contextual label widget in a {@link BarSlot}.
- *
- * @since 10.0.0
  */
 @BeanType(properties="id,text")
 public final class BarText implements BarWidget {

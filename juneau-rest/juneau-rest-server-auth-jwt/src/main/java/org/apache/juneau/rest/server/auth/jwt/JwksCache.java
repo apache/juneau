@@ -68,8 +68,6 @@ import com.nimbusds.jose.proc.*;
  * 	<li class='jc'>{@link JwtTokenValidator}
  * 	<li class='link'><a class="doclink" href="https://datatracker.ietf.org/doc/html/rfc7517">RFC 7517 — JSON Web Key</a>
  * </ul>
- *
- * @since 10.0.0
  */
 final class JwksCache implements JWKSource<SecurityContext> {
 

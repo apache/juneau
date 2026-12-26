@@ -42,8 +42,6 @@ import static org.apache.juneau.commons.utils.Shorts.*;
  * logger (see {@link org.apache.juneau.rest.client.RestClient.Builder#debugLoggerName(String) RestClient.Builder#debugLoggerName(String)}) logs the full
  * outgoing request including all headers, so enabling debug logging on a client using this interceptor will log
  * the {@code Authorization} header (and therefore the bearer token) in plain text.
- *
- * @since 10.0.0
  */
 public class McpAuthInterceptor implements RestCallInterceptor {
 

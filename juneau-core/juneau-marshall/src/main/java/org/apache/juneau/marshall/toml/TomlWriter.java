@@ -86,6 +86,16 @@ public class TomlWriter extends SerializerWriter<TomlWriter> {
 		return this;
 	}
 
+	/**
+	 * Returns a key segment in the form it takes inside a dotted table path: bare when it only has bare-key
+	 * characters, otherwise quoted and escaped.
+	 */
+	String pathSegment(String key) {
+		if (isBareKey(key))
+			return key;
+		return "\"" + escapeBasicString(key == null ? "" : key) + "\"";
+	}
+
 	private void writeKey(String key) {
 		if (isBareKey(key))
 			bareKey(key);
@@ -110,7 +120,10 @@ public class TomlWriter extends SerializerWriter<TomlWriter> {
 	TomlWriter multiLineString(String value) {
 		if (trimStrings)
 			value = trim(value);
-		w("\"\"\"").w('\n').w(value == null ? "" : value).w("\"\"\"");
+		// Escape the content so a backslash, a quote run or a control character cannot change the structure;
+		// line feeds stay literal.
+		var escaped = escapeBasicString(value == null ? "" : value).replace("\\n", "\n");
+		w("\"\"\"").w('\n').w(escaped).w("\"\"\"");
 		return this;
 	}
 
@@ -207,7 +220,7 @@ public class TomlWriter extends SerializerWriter<TomlWriter> {
 	}
 
 	TomlWriter comment(String text) {
-		w("# ").w(text).w('\n');
+		w("# ").w(text == null ? "" : text.replace("\r\n", " ").replace('\n', ' ').replace('\r', ' ')).w('\n');
 		return this;
 	}
 

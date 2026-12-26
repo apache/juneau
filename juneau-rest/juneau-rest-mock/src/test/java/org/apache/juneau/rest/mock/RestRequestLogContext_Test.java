@@ -29,8 +29,6 @@ import org.junit.jupiter.api.*;
  * {@code RestRequest} convenience logging methods ride the resolved per-operation
  * {@link RichLogger} and therefore auto-carry the active {@link LogContext} onto their emitted records, observable at
  * an <b>ancestor</b> (resource-class-level) capture via the parent-chain propagation.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // MockRestClient instances are short-lived test fixtures.

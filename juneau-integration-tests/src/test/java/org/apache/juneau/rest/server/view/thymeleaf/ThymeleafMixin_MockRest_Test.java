@@ -43,8 +43,6 @@ import org.junit.jupiter.api.*;
  *   /templates/about.html       ← static "About Juneau"
  *   /templates/nested/inner.html ← validates multi-segment paths
  * </pre>
- *
- * @since 10.0.0
  */
 class ThymeleafMixin_MockRest_Test extends TestBase {
 

@@ -680,9 +680,8 @@ class IoUtils_Test extends TestBase {
 	void a030_read_InputStream_int() throws IOException {
 		var data = "Hello World";
 		var is = new ByteArrayInputStream(data.getBytes());
-		// Note: maxBytes is used for buffer sizing, not limiting the read
 		var result = read(is, 5);
-		assertEquals(data, result); // Reads all bytes
+		assertEquals("Hello", result); // Reads at most maxBytes bytes
 
 		// Test with -1 (read all)
 		is = new ByteArrayInputStream(data.getBytes());
@@ -700,9 +699,8 @@ class IoUtils_Test extends TestBase {
 	void a031_read_InputStream_int_Charset() throws IOException {
 		var data = "Hello World";
 		var is = new ByteArrayInputStream(data.getBytes(StandardCharsets.UTF_8));
-		// Note: maxBytes is used for buffer sizing, not limiting the read
 		var result = read(is, 5, StandardCharsets.UTF_8);
-		assertEquals(data, result); // Reads all bytes
+		assertEquals("Hello", result); // Reads at most maxBytes bytes
 
 		// Test with null
 		assertNull(read((InputStream)null, 10, StandardCharsets.UTF_8));
@@ -715,9 +713,8 @@ class IoUtils_Test extends TestBase {
 	void a032_read_InputStream_long() throws IOException {
 		var data = "Hello World";
 		var is = new ByteArrayInputStream(data.getBytes());
-		// Note: maxBytes is used for buffer sizing, not limiting the read
 		var result = read(is, 5L);
-		assertEquals(data, result); // Reads all bytes
+		assertEquals("Hello", result); // Reads at most maxBytes bytes
 
 		// Test with null
 		assertNull(read((InputStream)null, 10L));
@@ -881,9 +878,8 @@ class IoUtils_Test extends TestBase {
 			try (var w = new FileWriter(file)) {
 				w.write(data);
 			}
-			// Note: maxBytes is used for buffer sizing, not limiting the read
 			var bytes = readBytes(file, 5);
-			assertArrayEquals(data.getBytes(), bytes); // Reads all bytes
+			assertArrayEquals("Hello".getBytes(), bytes); // Reads at most maxBytes bytes
 		} finally {
 			file.delete();
 		}
@@ -912,12 +908,22 @@ class IoUtils_Test extends TestBase {
 	// readBytes(InputStream, int)
 	//====================================================================================================
 	@Test
+	void a041b_readBytes_InputStream_int_stopsAtCap() throws IOException {
+		var calls = new int[1];
+		var in = new InputStream() {
+			@Override public int read() { calls[0]++; return 'x'; }
+			@Override public int read(byte[] b, int off, int len) { calls[0] += len; java.util.Arrays.fill(b, off, off + len, (byte)'x'); return len; }
+		};
+		assertEquals(1000, readBytes(in, 1000).length);
+		assertTrue(calls[0] <= 1000);
+	}
+
+	@Test
 	void a041_readBytes_InputStream_int() throws IOException {
 		var data = "Hello World";
 		var is = new ByteArrayInputStream(data.getBytes());
-		// Note: maxBytes is used for buffer sizing, not limiting the read
 		var bytes = readBytes(is, 5);
-		assertArrayEquals(data.getBytes(), bytes); // Reads all bytes
+		assertArrayEquals("Hello".getBytes(), bytes); // Reads at most maxBytes bytes
 
 		// Test with -1 (read all)
 		is = new ByteArrayInputStream(data.getBytes());

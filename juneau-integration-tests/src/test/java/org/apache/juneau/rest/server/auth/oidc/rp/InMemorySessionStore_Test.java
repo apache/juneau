@@ -29,8 +29,6 @@ import org.junit.jupiter.api.*;
 
 /**
  * Tests for {@link InMemorySessionStore} &mdash; server-side indexing + back-channel revocation.
- *
- * @since 10.0.0
  */
 class InMemorySessionStore_Test extends TestBase {
 

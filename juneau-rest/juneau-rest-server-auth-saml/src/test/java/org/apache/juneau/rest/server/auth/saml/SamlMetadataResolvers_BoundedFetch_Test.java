@@ -36,8 +36,6 @@ import com.sun.net.httpserver.*;
  * when the server declares an over-cap {@code Content-Length} up front and when it streams past the cap with
  * no declared length at all.  Section D drives the body subscriber directly with scripted subscriptions to pin
  * the signal orderings a live server cannot produce deterministically.
- *
- * @since 10.0.0
  */
 class SamlMetadataResolvers_BoundedFetch_Test extends TestBase {
 

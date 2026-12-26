@@ -52,7 +52,11 @@ class Field:
 
     def kind(self):
         """The field's kind on the wire."""
-        return "secret" if self.secret else "multiline" if self.multiline else self.type
+        if self.secret:
+            return "secret"
+        if self.multiline:
+            return "multiline"
+        return self.type
 
 
 def _warn(text):
@@ -92,7 +96,7 @@ class _Channel:
         except (OSError, ValueError):
             self.dead = True
 
-    def recv(self):
+    def recv(self):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
         """The next JSON object from the host, or None at EOF / protocol error (the channel is then dead)."""
         while not self.dead:
             try:
@@ -263,7 +267,7 @@ def yes_no_hint(default):
     return "(Y/n)" if default else "(y/N)"
 
 
-def confirm(msg, *, default=False, key=None, title=None, expect=None, danger=False):
+def confirm(msg, *, default=False, key=None, title=None, expect=None, danger=False):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
     """True for y or yes (any case); an empty answer or EOF gives default; anything else is False.  With expect,
     True only when the typed text equals expect (EOF or cancel then gives None).  The yes/no hint, (y/N) or (Y/n),
     follows msg on the terminal and rides in the channel's prompt body as hint; with expect there is none."""
@@ -309,7 +313,7 @@ def _options(options):
             for o in options]
 
 
-def choice(msg, options, *, default=None, key=None, title=None):
+def choice(msg, options, *, default=None, key=None, title=None):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
     """One of the option values.  options: [(value, label), ...] or [value, ...].  Inline, the answer is a value or
     its 1-based number."""
     opts = _options(options)
@@ -355,7 +359,9 @@ def _clean_field(f, raw):
     if not raw and f.default is not None:
         raw = str(f.default)
     if not raw:
-        return (None, f"{f.label} is required") if f.required else ("" if f.type != "int" else None, None)
+        if f.required:
+            return (None, f"{f.label} is required")
+        return ("" if f.type != "int" else None, None)
     if f.type == "int":
         try:
             return int(raw), None
@@ -364,7 +370,7 @@ def _clean_field(f, raw):
     return raw, None
 
 
-def _inline_field(f):
+def _inline_field(f):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
     """One form field read from the terminal: (value, cancelled).  Re-asks until it is valid."""
     suffix = f" [{f.default}]" if f.default is not None and not f.secret else ""
     while True:
@@ -391,7 +397,7 @@ def _inline_field(f):
         _show(problem)
 
 
-def form(msg, fields, *, key=None, title=None):
+def form(msg, fields, *, key=None, title=None):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
     """A dict of field name to answer (an int for an int field, a str otherwise); None when cancelled."""
     fields = list(fields)
     chan = channel()

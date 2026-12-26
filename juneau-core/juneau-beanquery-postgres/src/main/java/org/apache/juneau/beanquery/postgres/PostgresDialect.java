@@ -72,8 +72,6 @@ import org.apache.juneau.beanquery.sql.*;
  * 	SqlFragment <jv>frag</jv> = PostgresDialect.<jsf>INSTANCE</jsf>.renderBare(<js>"\"age\""</js>, SearchType.<jsf>NUMERIC</jsf>, <jk>new</jk> BigDecimal(<js>"30"</js>), <jk>false</jk>);
  * 	<jc>// frag.sql() == "\"age\" = ?", frag.binds() == [30]</jc>
  * </p>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192" // Duplicated SQL fragments read more clearly inline than as constants.

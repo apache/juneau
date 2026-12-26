@@ -476,13 +476,13 @@ const report = {};
 		return s.scripts().map(x => x.getAttribute('src'));
 	})();
 	report.scripts_crossOrigin_E124 = await (async () => {
-		const s = scriptPage({ scripts: ['http://evil.test/x.js'] });
+		const s = scriptPage({ scripts: ['http://other.test/x.js'] });
 		s.ready();
 		await tickN(3);
 		return { codes: s.bannerCodes(), appended: s.scripts().length };
 	})();
 	report.scripts_backslash_E124 = await (async () => {
-		const s = scriptPage({ scripts: [String.raw`/\evil.test/x.js`] });
+		const s = scriptPage({ scripts: [String.raw`/\other.test/x.js`] });
 		s.ready();
 		await tickN(3);
 		return { codes: s.bannerCodes(), appended: s.scripts().length };

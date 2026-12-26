@@ -26,8 +26,6 @@ import org.junit.jupiter.api.*;
  * Validates {@link AuthenticationException} &mdash; status code 401, fluent
  * {@link AuthenticationException#wwwAuthenticate(String)} setter, and inheritance from
  * {@link org.apache.juneau.http.response.Unauthorized}.
- *
- * @since 10.0.0
  */
 class AuthenticationException_Test extends TestBase {
 

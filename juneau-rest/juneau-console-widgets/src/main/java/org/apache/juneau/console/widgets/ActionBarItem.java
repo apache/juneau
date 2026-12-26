@@ -19,8 +19,6 @@ package org.apache.juneau.console.widgets;
 /**
  * One item in an action bar: either an {@link ActionRef} (opaque id naming a write action on the
  * enclosing view) or a {@link SafeAction} (client-only, no endpoint).
- *
- * @since 10.0.0
  */
 public interface ActionBarItem {
 }

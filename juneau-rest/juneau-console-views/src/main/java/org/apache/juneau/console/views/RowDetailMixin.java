@@ -40,8 +40,6 @@ import org.apache.juneau.rest.server.*;
  * served.  Every failure &mdash; an unknown key, tab or row, a null lookup result or a malformed id &mdash; answers
  * the same empty {@code 404} with {@code Cache-Control: no-store}, so nothing about what exists can be learned
  * from the response.
- *
- * @since 10.0.0
  */
 public interface RowDetailMixin {
 

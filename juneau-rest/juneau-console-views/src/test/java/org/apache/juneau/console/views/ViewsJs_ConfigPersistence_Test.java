@@ -157,8 +157,9 @@ class ViewsJs_ConfigPersistence_Test extends TestBase {
 	@Test void b05_keyRootAndViewsActiveKeyShape() throws Exception {
 		var body = configJs();
 		assertTrue(body.contains("const KEY_ROOT = \"juneau.view.\";"), body);
-		assertTrue(body.contains(".columns.views."), body);
-		assertTrue(body.contains(".columns.active"), body);
+		assertTrue(functionBody(body, "function viewsPrefixKey(").contains(".filters.items."), body);
+		assertTrue(functionBody(body, "function activeKeyFor(").contains(".filters.active"), body);
+		assertTrue(body.contains("const FILTER_SCHEMA_VERSION = 3;"), body);
 	}
 
 	//------------------------------------------------------------------------------------------------------------------

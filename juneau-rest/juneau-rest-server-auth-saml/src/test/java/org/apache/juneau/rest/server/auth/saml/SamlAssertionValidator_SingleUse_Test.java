@@ -31,8 +31,6 @@ import org.junit.jupiter.api.*;
 /**
  * Tests for the one-time-use (replay) enforcement in {@link SamlAssertionValidator} &mdash; a validly-signed
  * assertion succeeds once and is rejected on any subsequent presentation, and the check is fail-closed.
- *
- * @since 10.0.0
  */
 class SamlAssertionValidator_SingleUse_Test extends TestBase {
 

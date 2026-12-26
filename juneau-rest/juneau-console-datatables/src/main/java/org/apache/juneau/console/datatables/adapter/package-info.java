@@ -24,7 +24,5 @@
  * {@link org.apache.juneau.console.datatables.DataTablesRequest} onto a {@code BeanQuery}, runs it against a
  * {@link org.apache.juneau.commons.beanquery.BeanQuerySession}, and populates a
  * {@link org.apache.juneau.console.datatables.DataTablesResults} envelope.
- *
- * @since 10.0.0
  */
 package org.apache.juneau.console.datatables.adapter;

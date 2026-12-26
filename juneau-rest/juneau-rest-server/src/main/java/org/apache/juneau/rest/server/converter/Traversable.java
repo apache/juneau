@@ -63,9 +63,10 @@ public class Traversable implements RestConverter {
 				var or = PathTraversal.create(o, rp);
 				o = or.get(pathRemainder);
 			} catch (PathTraversalException e) {
-				throw new BasicHttpException(e.getStatus(), null, e);
+				// Fixed text; the traversal detail stays on the cause for logging and is not echoed to the caller.
+				throw new BasicHttpException(e.getStatus(), null, e, "The requested path could not be resolved.");
 			} catch (Exception t) {
-				throw new InternalServerError(t);
+				throw new InternalServerError(t, "Error occurred trying to traverse the object.");
 			}
 		}
 

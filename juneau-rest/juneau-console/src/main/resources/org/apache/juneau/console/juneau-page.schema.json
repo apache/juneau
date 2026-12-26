@@ -17,6 +17,7 @@
     "cards":     { "type": "array", "items": { "$ref": "#/$defs/card" } },
     "topics":    { "type": "array", "items": { "$ref": "#/$defs/topicDecl" } },
     "bridges":   { "type": "array", "items": { "$ref": "#/$defs/bridgeDecl" } },
+    "connectionStatus": { "type": "boolean", "default": true, "description": "Set to false to hide the header connection-status chip and the per-card stale markers." },
     "dataSources": { "type": "array", "items": { "$ref": "#/$defs/dataSource" } },
     "facts":     { "type": "object", "description": "Page-level facts (for example the viewer's roles) that visibleWhen rules test; presentation only, never an authorization gate." },
     "dashboard": { "$ref": "#/$defs/dashboard" },
@@ -44,7 +45,9 @@
         "panels":  { "type": "array", "items": { "$ref": "#/$defs/dashboardPanel" } },
         "rail":    { "$ref": "#/$defs/dashboardRail" },
         "status":  { "type": "array", "items": { "type": "string", "pattern": "^data:[A-Za-z0-9_.-]{1,128}$" } },
-        "persist": { "$ref": "#/$defs/dashboardPersist" }
+        "persist": { "$ref": "#/$defs/dashboardPersist" },
+        "editable": { "type": "boolean" },
+        "layoutVersion": { "type": "integer", "minimum": 1 }
       }
     },
     "dashboardPanel": {
@@ -53,7 +56,8 @@
       "required": ["card", "span"],
       "properties": {
         "card": { "$ref": "#/$defs/id" },
-        "span": { "enum": [1, 2, 3, 4] }
+        "span": { "enum": [1, 2, 3, 4] },
+        "required": { "type": "boolean" }
       }
     },
     "dashboardRail": {
@@ -353,11 +357,43 @@
         "cleanAddress":  { "type": "boolean" },
         "primary":       { "type": "boolean" },
         "copyLink":      { "type": "boolean" },
-        "savedViewsInRibbon": { "type": "boolean" },
+        "stickyHeader":  { "anyOf": [ { "type": "boolean" }, { "type": "string", "pattern": "^[0-9]+(\\.[0-9]+)?(px|em|rem|vh|dvh|svh|lvh|%)$" } ] },
+        "maxSortKeys":   { "type": "integer", "minimum": 1, "maximum": 8 },
+        "keyboardGrid":  { "type": "boolean" },
+        "freezeColumns": { "type": "integer", "minimum": 0 },
+        "columnResize":  { "type": "boolean" },
+        "responsive":    { "type": "boolean" },
+        "copyMaxRows":   { "type": "integer", "minimum": 1, "maximum": 100000 },
+        "footer": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "label":   { "type": "string", "minLength": 1 },
+            "scope":   { "enum": ["filtered", "page", "both"] },
+            "maxRows": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "group": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "by":        { "type": "array", "items": { "type": "string", "minLength": 1 } },
+            "collapsed": { "type": "boolean" },
+            "count":     { "type": "boolean" },
+            "maxGroups": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "savedFiltersInRibbon": { "type": "boolean" },
+        "filterPresets": { "type": "array", "items": { "$ref": "#/$defs/filterPreset" } },
+        "defaultFilter": { "type": "string", "pattern": "^[a-z0-9-]{1,64}$" },
         "rowClassRules": { "type": "array", "items": { "type": "object" } },
         "rowActions":    { "type": "array", "items": { "$ref": "#/$defs/rowAction" } },
         "rows":          { "type": "array" },
         "rowIdField":    { "type": "string", "minLength": 1 },
+        "exportUrl":     { "$ref": "#/$defs/url" },
+        "exportAsyncAbove": { "type": "integer", "minimum": 1 },
+        "exportMaxRows": { "type": "integer", "minimum": 1 },
+        "exportFilename": { "type": "string", "pattern": "^[A-Za-z0-9._-]{1,64}$" },
         "selection":     { "$ref": "#/$defs/selection" },
         "bulk":          { "$ref": "#/$defs/bulk" },
         "detail":        { "$ref": "#/$defs/rowDetail" },
@@ -415,6 +451,12 @@
         "href": { "type": "string" }, "className": { "type": "string" },
         "orderable": { "type": "boolean" }, "searchable": { "type": "boolean" },
         "defaultVisible": { "type": "boolean" }, "pinned": { "type": "boolean" },
+        "width": { "type": "integer", "minimum": 1 }, "minWidth": { "type": "integer", "minimum": 1 }, "maxWidth": { "type": "integer", "minimum": 1 },
+        "resizable": { "type": "boolean" }, "priority": { "type": "integer", "minimum": 1 },
+        "exportFormat": { "enum": ["raw", "iso", "number", "bool", "unsafe-raw", "custom"] },
+        "aggregate": { "enum": ["sum", "avg", "min", "max", "count"] },
+        "aggregateFormat": { "type": "string" },
+        "groupable": { "type": "boolean" },
         "formats": { "type": "array", "items": { "type": "string" } }
       },
       "anyOf": [ { "required": ["key"] }, { "required": ["data"] } ]
@@ -444,6 +486,33 @@
         "confirmTitle":    { "type": "string" },
         "confirmRenderer": { "type": "string", "description": "Confirm renderer name; forwarded to dialogs.confirm. The built-in fallback modal ignores it." },
         "confirm":         { "oneOf": [ { "type": "string" }, { "const": false } ] }
+      }
+    },
+    "filterPreset": {
+      "type": "object",
+      "required": ["id", "label"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]{1,64}$" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "revision": { "type": "integer", "minimum": 1 },
+        "filter": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "search": { "type": "string" },
+            "columns": { "type": "object", "additionalProperties": { "type": "string" } },
+            "options": { "type": "object" }
+          }
+        },
+        "sort": {
+          "type": "array",
+          "items": {
+            "type": "object", "required": ["column", "dir"], "additionalProperties": false,
+            "properties": { "column": { "type": "string", "minLength": 1 }, "dir": { "enum": ["asc", "desc"] } }
+          }
+        },
+        "view": { "type": "object" }
       }
     },
     "rowAction":   { "type": "object", "required": ["id", "endpoint"], "description": "RowAction wire shape (id, endpoint, method, present, and the other optional RowAction fields).",

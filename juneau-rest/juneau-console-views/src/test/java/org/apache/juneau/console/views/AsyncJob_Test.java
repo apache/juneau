@@ -307,4 +307,34 @@ class AsyncJob_Test extends TestBase {
 		assertTrue(past.getMessage().contains("4"), past.getMessage());
 		assertTrue(past.getMessage().contains("3"), past.getMessage());
 	}
+
+	//------------------------------------------------------------------------------------------------------------------
+	// onSettled hooks
+	//------------------------------------------------------------------------------------------------------------------
+
+	@Test void m01_onSettledRunsOnceWhenTheJobSettlesAndImmediatelyWhenAlreadyTerminal() {
+		var j = job();
+		var ran = new java.util.concurrent.atomic.AtomicInteger();
+		j.onSettled(ran::incrementAndGet);
+		assertEquals(0, ran.get());
+		j.complete(ActionResult.success(null));
+		j.cancel();
+		assertEquals(1, ran.get());
+		j.onSettled(ran::incrementAndGet);
+		assertEquals(2, ran.get(), "a hook added to a terminal job runs at once");
+	}
+
+	@Test void m02_onSettledRunsOnCancelAndOnTimeoutAndSurvivesAThrowingHook() {
+		var c = job();
+		var ran = new java.util.concurrent.atomic.AtomicInteger();
+		c.onSettled(() -> { throw new IllegalStateException("hook failed"); });
+		c.onSettled(ran::incrementAndGet);
+		c.cancel();
+		assertEquals(1, ran.get(), "a failing hook does not stop the next one");
+		assertTrue(c.isTerminal());
+		var t = job(AsyncJobRegistry.MAX_OUTPUT_BYTES, 2, Duration.ofSeconds(1));
+		t.onSettled(ran::incrementAndGet);
+		t.enforceTimeout(Instant.parse("2026-08-19T00:00:05Z"));
+		assertEquals(2, ran.get());
+	}
 }

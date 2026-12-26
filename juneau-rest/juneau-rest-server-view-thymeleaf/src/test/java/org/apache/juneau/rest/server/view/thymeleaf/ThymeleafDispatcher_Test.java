@@ -38,8 +38,6 @@ import org.thymeleaf.templateresolver.*;
  * path is already exercised end-to-end via {@code MockRest} in {@code ThymeleafMixin_MockRest_Test}; this
  * class fills in the branches that path doesn't reach (registered engine bean, engine failure, an
  * already-set Content-Type, a {@code null} path segment, and a writer-level {@code IOException}).
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // BasicBeanStore instances are short-lived in-memory test fixtures backed by a Map, consumed synchronously by the mocked request; nothing external to leak.

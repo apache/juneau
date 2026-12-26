@@ -65,8 +65,6 @@ import jakarta.validation.*;
  * 	<li class='jc'>{@link ValidationViolation}
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerValidation">Jakarta Bean Validation</a>
  * </ul>
- *
- * @since 10.0.0
  */
 public final class BeanValidator {
 

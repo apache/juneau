@@ -80,9 +80,12 @@ class RibbonItem_Parity_Test extends TestBase {
 		BUILDERS.put("jrm-dropped-only", () -> List.of(
 			dropped().title("Dropped only").group("filter").persist(true).symbol("filter_alt"),
 			RibbonItem.collapseAll().group("viewing"),
-			RibbonItem.export("copy", "csv").optional("excel", "pdf").group("viewing"),
+			RibbonItem.exportButtons("export-copy", "csv").optional("excel", "pdf").group("viewing"),
 			RibbonItem.resetDefaults().group("page"),
 			RibbonItem.refresh()));
+		BUILDERS.put("server-export", () -> List.of(
+			RibbonItem.export("csv", "ndjson").group("export"),
+			RibbonItem.exportButtons("export-copy", "csv").group("export")));
 		BUILDERS.put("foundry-daemon-stream", () -> List.of(RibbonItem.optionGroup("stream",
 			all(),
 			RibbonItem.option("out").title("stdout").column("stream").value("$eq(out)"),

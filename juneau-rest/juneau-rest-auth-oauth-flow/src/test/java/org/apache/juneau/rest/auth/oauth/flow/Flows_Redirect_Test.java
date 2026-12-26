@@ -30,8 +30,6 @@ import com.sun.net.httpserver.*;
 
 /**
  * Tests that token and discovery requests do not follow HTTP redirects.
- *
- * @since 10.0.0
  */
 class Flows_Redirect_Test extends TestBase {
 

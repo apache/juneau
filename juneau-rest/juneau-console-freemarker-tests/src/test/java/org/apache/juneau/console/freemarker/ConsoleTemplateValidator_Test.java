@@ -28,8 +28,6 @@ import org.junit.jupiter.api.io.*;
 
 /**
  * {@link ConsoleTemplateValidator}: one negative and at least one positive case per rule, plus line/column.
- *
- * @since 10.0.0
  */
 class ConsoleTemplateValidator_Test extends TestBase {
 

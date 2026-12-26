@@ -50,7 +50,8 @@ class PetstoreNav_BrowserTest extends TestBase {
 			Map.of("name", "click-dev", "waitUntil", "networkidle", "path", "/console/store",
 				"actions", List.of(
 					Map.of("click", "[data-juneau-nav-id=\"dev\"]"),
-					Map.of("waitFor", "location.pathname.startsWith('/console/dev/')")),
+					Map.of("waitFor", "location.pathname.startsWith('/console/dev/')"),
+					Map.of("waitFor", "document.querySelectorAll('[data-juneau-nav-id][aria-current=\"page\"]').length >= 2")),
 				"queries", Map.of("current", CURRENT, "path", "location.pathname"))));
 	}
 

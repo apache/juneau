@@ -30,8 +30,6 @@ import org.reactivestreams.*;
  * {@link org.reactivestreams.FlowAdapters#toFlowPublisher(Publisher)} and renders it as a stream.
  * Registered <em>last</em> so library-specific single-value types (Reactor {@code Mono}, which also
  * implements {@code Publisher}) are matched by their own adapter first.
- *
- * @since 10.0.0
  */
 public class ReactiveStreamsPublisherAdapter implements ReactiveStreamsAdapter {
 

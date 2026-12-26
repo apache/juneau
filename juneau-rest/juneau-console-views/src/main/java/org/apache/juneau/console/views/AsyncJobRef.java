@@ -46,8 +46,6 @@ import static org.apache.juneau.commons.utils.Shorts.*;
  * 	<li class='jc'>{@link AsyncJob}
  * 	<li class='jc'>{@link ActionResult}
  * </ul>
- *
- * @since 10.0.0
  */
 @BeanType(properties="jobId,streamUrl,cancelUrl")
 @SuppressWarnings({

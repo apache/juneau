@@ -157,6 +157,7 @@ public class Parser extends MarshallingContextable {
 		private boolean trimStrings;
 		private boolean includeInputInErrors;
 		private boolean unbuffered;
+		private long maxInput;
 		private Class<? extends ParserListener> listener;
 		private int debugOutputLines;
 		private String consumes;
@@ -170,6 +171,7 @@ public class Parser extends MarshallingContextable {
 			trimStrings = env("Parser.trimStrings", false);
 			includeInputInErrors = env("Parser.includeInputInErrors", false);
 			unbuffered = env("Parser.unbuffered", false);
+			maxInput = env("Parser.maxInput", DEFAULT_MAX_INPUT);
 			debugOutputLines = env("Parser.debugOutputLines", 5);
 			listener = null;
 			consumes = null;
@@ -188,6 +190,7 @@ public class Parser extends MarshallingContextable {
 			trimStrings = copyFrom.trimStrings;
 			includeInputInErrors = copyFrom.includeInputInErrors;
 			unbuffered = copyFrom.unbuffered;
+			maxInput = copyFrom.maxInput;
 			debugOutputLines = copyFrom.debugOutputLines;
 			listener = copyFrom.listener;
 			consumes = copyFrom.consumes;
@@ -206,6 +209,7 @@ public class Parser extends MarshallingContextable {
 			trimStrings = copyFrom.trimStrings;
 			includeInputInErrors = copyFrom.includeInputInErrors;
 			unbuffered = copyFrom.unbuffered;
+			maxInput = copyFrom.maxInput;
 			debugOutputLines = copyFrom.debugOutputLines;
 			listener = copyFrom.listener;
 			consumes = copyFrom.consumes;
@@ -330,6 +334,7 @@ public class Parser extends MarshallingContextable {
 				trimStrings,
 				includeInputInErrors,
 				unbuffered,
+				maxInput,
 				debugOutputLines,
 				listener,
 				consumes,
@@ -416,7 +421,6 @@ public class Parser extends MarshallingContextable {
 		 * 	<br>{@code null} or {@link Nulls#NOT_SET} disables the default (each property falls back to
 		 * 	{@link Nulls#LEAVE}).
 		 * @return This object.
-		 * @since 10.0.0
 		 */
 		public SELF nulls(Nulls value) {
 			nulls = value == null ? Nulls.NOT_SET : value;
@@ -427,7 +431,6 @@ public class Parser extends MarshallingContextable {
 		 * Returns the current context-level {@link Nulls} default configured on this builder.
 		 *
 		 * @return The current value (never <jk>null</jk>; {@link Nulls#NOT_SET} when unconfigured).
-		 * @since 10.0.0
 		 */
 		public Nulls getNulls() { return nulls == null ? Nulls.NOT_SET : nulls; }
 
@@ -561,6 +564,31 @@ public class Parser extends MarshallingContextable {
 			return self();
 		}
 
+		/**
+		 * Maximum input size.
+		 *
+		 * <p>
+		 * The maximum number of bytes (for {@link InputStream} and <code><jk>byte</jk>[]</code> input) or characters
+		 * (for {@link Reader} input) a parser will read from a single input before failing with an {@link IOException}.
+		 * Input supplied as a {@link CharSequence} is already in memory and is not limited.
+		 *
+		 * <p>
+		 * The default is 256 MiB.  Specify a value of <c>0</c> or less for no limit.
+		 *
+		 * <h4 class='section'>Notes:</h4><ul>
+		 * 	<li class='note'>
+		 * 		When parsing REST request content, the REST layer applies its own <c>maxInput</c> setting first
+		 * 		(1 MB by default), so this setting only matters when that limit is raised or removed.
+		 * </ul>
+		 *
+		 * @param value The maximum input size, or a value &lt;= <c>0</c> for no limit.
+		 * @return This object.
+		 */
+		public SELF maxInput(long value) {
+			maxInput = value;
+			return self();
+		}
+
 
 	}
 
@@ -624,10 +652,13 @@ public class Parser extends MarshallingContextable {
 		return (Builder)Context.createBuilder(c);
 	}
 
+	private static final long DEFAULT_MAX_INPUT = 256L * 1024 * 1024;
+
 	protected final boolean autoCloseStreams;
 	protected final boolean trimStrings;
 	protected final boolean includeInputInErrors;
 	protected final boolean unbuffered;
+	protected final long maxInput;
 	protected final int debugOutputLines;
 	protected final Class<? extends ParserListener> listener;
 	protected final String consumes;
@@ -650,6 +681,7 @@ public class Parser extends MarshallingContextable {
 		trimStrings = builder.trimStrings;
 		includeInputInErrors = builder.includeInputInErrors;
 		unbuffered = builder.unbuffered;
+		maxInput = builder.maxInput;
 		nulls = builder.nulls == null ? Nulls.NOT_SET : builder.nulls;
 
 	String[] consumesParts = splita(nn(consumes) ? consumes : "");
@@ -1072,7 +1104,6 @@ public class Parser extends MarshallingContextable {
 	 *
 	 * @return The current value (never <jk>null</jk>; {@link Nulls#NOT_SET} when unconfigured).
 	 * @see Parser.Builder#nulls(Nulls)
-	 * @since 10.0.0
 	 */
 	public final Nulls getNulls() { return nulls; }
 
@@ -1085,6 +1116,14 @@ public class Parser extends MarshallingContextable {
 	 */
 	protected final boolean isUnbuffered() { return unbuffered; }
 
+	/**
+	 * Maximum input size.
+	 *
+	 * @see Parser.Builder#maxInput(long)
+	 * @return The maximum number of bytes/characters read from a single input, or a value &lt;= <c>0</c> for no limit.
+	 */
+	protected final long getMaxInput() { return maxInput; }
+
 	@Override /* Overridden from MarshallingContextable */
 	protected FluentMap<String,Object> properties() {
 		return super.properties()
@@ -1094,6 +1133,7 @@ public class Parser extends MarshallingContextable {
 			.a("nulls", nulls)
 			.a("trimStrings", trimStrings)
 			.a("includeInputInErrors", includeInputInErrors)
+			.a("maxInput", maxInput)
 			.a("unbuffered", unbuffered);
 	}
 }

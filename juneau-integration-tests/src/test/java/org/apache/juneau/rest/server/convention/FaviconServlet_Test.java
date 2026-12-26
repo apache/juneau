@@ -34,8 +34,6 @@ import org.junit.jupiter.api.*;
  * 	<li>The served body is a non-empty ICO payload.
  * 	<li>A builder-configured delegate (custom bytes + cache-control) flows through the servlet.
  * </ul>
- *
- * @since 10.0.0
  */
 class FaviconServlet_Test extends TestBase {
 

@@ -1,0 +1,4 @@
+{"contractVersion":"1","title":"T","nav":[],"activeNav":[],"cards":[
+  {"id":"orders","type":"datatables","table":{"dataUrl":"/rest/orders/data","columns":[{"key":"id","label":"Id"}],
+    "columnConfig":true,"filterPresets":[{"id":"has space","label":"Open"}]}}
+]}

@@ -62,14 +62,14 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 3
     reviewer: opus
     note: "Bearer filter delegates to configured validator; null principal refused; fixed error text; realm builder-set"
     depends-on:
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/auth/ApiKeyAuthFilter.java: 49b01d15c2fd1ce8404a20de58c267ee9f256acb
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/auth/AuthFilter.java: bf47096861844b43d0c60124025cbe944479370f
-      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/auth/AuthFilterChain.java: 13e4719100853705b17d3d1544f9f6f3be5137c5
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/auth/AuthFilterChain.java: 8199a6cdac0a3b803259f3605525158faf35a2a1
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/auth/BearerTokenAuthFilter.java: 110ded1766ad83cd58580bf3e7a3a6ed9833c06f
   src/main/java/org/apache/juneau/rest/server/auth/oauth/OAuthIntrospectionValidator.java:
     blob: bb10c514f9c8ce25aa4533c0d94da71095f1fa7d
@@ -78,10 +78,10 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: "Introspection validator with secure-endpoint check, no redirects, timeouts, bounded positive and negative caches, audience required by default"
+    note: "Bounded caches keyed by token hash; endpoint and timeouts validated"
     depends-on:
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/auth/ApiKeyAuthFilter.java: 49b01d15c2fd1ce8404a20de58c267ee9f256acb
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/auth/AuthFilter.java: bf47096861844b43d0c60124025cbe944479370f

@@ -152,7 +152,7 @@
 			"expect": [
 				{"code":"E-44","message":"card 'k' (type 'gauge') has no role 'sparkle'; accepted: highlight, params, refresh"},
 				{"code":"E-44","message":"card 'h' (type 'html') has no role 'filter'; accepted: params, refresh"},
-				{"code":"E-44","message":"card 'u' (type 'datatables') has no role 'highlight'; accepted: filter, params, refresh"}
+				{"code":"E-44","message":"card 'u' (type 'datatables') has no role 'highlight'; accepted: filter, params, refresh, rows"}
 			],
 			"expectJs": [
 				{"code":"E-JS-47","message":"card 'k' (type 'gauge') does not accept role 'sparkle'"},
@@ -398,6 +398,24 @@
 			"name": "c43-cmd-group-declared",
 			"contract": {"contractVersion":"1","title":"T","nav":[],"activeNav":[],"cards":[{"id":"h","type":"html","template":"h","ribbon":[{"type":"publish","id":"pub1", "title":"Z","topic":"cmd:t","payload":{"schemaVersion":1,"op":"zoomTo","target":"group"}}]},{"id":"t","type":"chart","kind":"line","data":[],"x":{"field":"d"},"series":["v"],"group":"g"}]},
 			"expect": [],
+			"expectJs": []
+		},
+		{
+			"name": "c40-rows-ok",
+			"contract": {"contractVersion":"1","title":"T","nav":[],"activeNav":[],"topics":[{"topic":"app.orders","retain":false,"publisher":"server"}],"bridges":[{"id":"live","transport":"sse","session":"/bus/session","downstream":["app.orders"]}],"cards":[{"id":"u","type":"datatables","table":{"dataUrl":"/x","rowIdField":"id","columns":[{"key":"id"}]},"subscribes":[{"topic":"app.orders","as":"rows"}]}]},
+			"expect": [],
+			"expectJs": []
+		},
+		{
+			"name": "c41-rows-no-rowid",
+			"contract": {"contractVersion":"1","title":"T","nav":[],"activeNav":[],"topics":[{"topic":"app.orders","retain":false,"publisher":"server"}],"bridges":[{"id":"live","transport":"sse","session":"/bus/session","downstream":["app.orders"]}],"cards":[{"id":"u","type":"datatables","table":{"dataUrl":"/x","columns":[{"key":"id"}]},"subscribes":[{"topic":"app.orders","as":"rows"}]}]},
+			"expect": [{"code":"E-78","message":"card 'u' subscribes with role 'rows' but its table does not declare rowIdField"}],
+			"expectJs": []
+		},
+		{
+			"name": "c42-rows-selection-only",
+			"contract": {"contractVersion":"1","title":"T","nav":[],"activeNav":[],"topics":[{"topic":"app.orders","retain":false,"publisher":"server"}],"bridges":[{"id":"live","transport":"sse","session":"/bus/session","downstream":["app.orders"]}],"cards":[{"id":"u","type":"datatables","table":{"dataUrl":"/x","columns":[{"key":"id"}],"selection":{"rowIdField":"id"}},"subscribes":[{"topic":"app.orders","as":"rows"}]}]},
+			"expect": [{"code":"E-78","message":"card 'u' subscribes with role 'rows' but its table does not declare rowIdField"}],
 			"expectJs": []
 		},
 		{

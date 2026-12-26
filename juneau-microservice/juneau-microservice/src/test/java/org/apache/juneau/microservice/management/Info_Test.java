@@ -74,7 +74,7 @@ class Info_Test extends TestBase {
 	// B. Mixin flavor — manifest present
 	// =================================================================================
 
-	@Rest(mixins={InfoMixin.class})
+	@Rest(management="DELEGATE", mixins={InfoMixin.class})
 	public static class A extends BasicRestServlet {
 		private static final long serialVersionUID = 1L;
 		@Bean public ManifestFile manifest() throws IOException { return stampedManifest(); }
@@ -86,11 +86,33 @@ class Info_Test extends TestBase {
 			.assertContent().asString().isContains("Git-Commit-Id", "abc1234", "Implementation-Version", "10.0.0");
 	}
 
+	// Read-only management endpoint: reachable with no @Rest(management) set.
+	@Rest(mixins={InfoMixin.class})
+	public static class AUnset extends BasicRestServlet {
+		private static final long serialVersionUID = 1L;
+		@Bean public ManifestFile manifest() throws IOException { return stampedManifest(); }
+	}
+
+	@Test void b02_reachableByDefault() throws Exception {
+		MockRestClient.buildLax(AUnset.class).get("/info").accept("application/json").run().assertStatus(200)
+			.assertContent().asString().isContains("Implementation-Version");
+	}
+
+	@Rest(management="DENY", mixins={InfoMixin.class})
+	public static class ADeny extends BasicRestServlet {
+		private static final long serialVersionUID = 1L;
+		@Bean public ManifestFile manifest() throws IOException { return stampedManifest(); }
+	}
+
+	@Test void b03_explicitDenyCloses() throws Exception {
+		MockRestClient.buildLax(ADeny.class).get("/info").accept("application/json").run().assertStatus(403);
+	}
+
 	// =================================================================================
 	// C. Degrade cleanly — no manifest bean yields an empty (but 200) payload
 	// =================================================================================
 
-	@Rest(mixins={InfoMixin.class})
+	@Rest(management="DELEGATE", mixins={InfoMixin.class})
 	public static class B extends BasicRestServlet {
 		private static final long serialVersionUID = 1L;
 	}
@@ -106,7 +128,7 @@ class Info_Test extends TestBase {
 
 	// A routed child resolves beans from its own bean store, so the manifest bean is declared on the child
 	// subclass — mirroring the HealthResource child-flavor test precedent.
-	@Rest(path="/info")
+	@Rest(management="DELEGATE", path="/info")
 	public static class InfoChild extends InfoResource {
 		@Bean public ManifestFile manifest() throws IOException { return stampedManifest(); }
 	}
@@ -120,5 +142,47 @@ class Info_Test extends TestBase {
 		var c = MockRestClient.buildLax(D.class);
 		c.get("/info").accept("application/json").run().assertStatus(200)
 			.assertContent().asString().isContains("Git-Commit-Id", "abc1234");
+	}
+
+	// =================================================================================
+	// E. Default-deny: without a guard bean the endpoint refuses every caller
+	// =================================================================================
+
+	@Rest(mixins={InfoMixin.class})
+	public static class E extends BasicRestServlet {
+		private static final long serialVersionUID = 1L;
+		@Bean public ManifestFile manifest() throws IOException { return stampedManifest(); }
+	}
+
+	@Rest(path="/info")
+	public static class InfoChildDenied extends InfoResource {
+		@Bean public ManifestFile manifest() throws IOException { return stampedManifest(); }
+	}
+
+	@Rest(children={InfoChildDenied.class})
+	public static class F extends BasicRestServlet {
+		private static final long serialVersionUID = 1L;
+	}
+
+	@Test void e01_mixinReachableByDefault() throws Exception {
+		MockRestClient.buildLax(E.class).get("/info").accept("application/json").run().assertStatus(200);
+	}
+
+	@Test void e02_resourceReachableByDefault() throws Exception {
+		MockRestClient.buildLax(F.class).get("/info").accept("application/json").run().assertStatus(200);
+	}
+
+	@Rest(management="DENY", path="/info")
+	public static class InfoChildExplicitDeny extends InfoResource {
+		@Bean public ManifestFile manifest() throws IOException { return stampedManifest(); }
+	}
+
+	@Rest(children={InfoChildExplicitDeny.class})
+	public static class G extends BasicRestServlet {
+		private static final long serialVersionUID = 1L;
+	}
+
+	@Test void e03_resourceExplicitDenyCloses() throws Exception {
+		MockRestClient.buildLax(G.class).get("/info").accept("application/json").run().assertStatus(403);
 	}
 }

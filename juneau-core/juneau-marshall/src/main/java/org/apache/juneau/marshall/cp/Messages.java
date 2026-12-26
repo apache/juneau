@@ -26,8 +26,6 @@ import static org.apache.juneau.commons.utils.ThrowableUtils.*;
 
 import java.text.*;
 import java.util.*;
-import java.util.concurrent.*;
-
 import org.apache.juneau.commons.collections.*;
 import org.apache.juneau.commons.function.*;
 import org.apache.juneau.commons.utils.*;
@@ -373,8 +371,16 @@ public class Messages extends ResourceBundle {
 	private final Messages parent2;
 	private final Locale locale;
 
-	// Cache of message bundles per locale.
-	private final ConcurrentHashMap<Locale,Messages> localizedMessages = new ConcurrentHashMap<>();
+	// Bounded (least-recently-used) cache of message bundles per locale.
+	private static final int MAX_CACHED_LOCALES = 64;
+	private final Map<Locale,Messages> localizedMessages = Collections.synchronizedMap(new LinkedHashMap<Locale,Messages>(16, 0.75f, true) {
+		private static final long serialVersionUID = 1L;
+
+		@Override /* Overridden from LinkedHashMap */
+		protected boolean removeEldestEntry(Map.Entry<Locale,Messages> eldest) {
+			return size() > MAX_CACHED_LOCALES;
+		}
+	});
 
 	// Cache of virtual keys to actual keys.
 	private final Map<String,String> keyMap;

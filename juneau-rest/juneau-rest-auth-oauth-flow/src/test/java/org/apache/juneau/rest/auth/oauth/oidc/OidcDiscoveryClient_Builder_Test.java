@@ -26,8 +26,6 @@ import org.junit.jupiter.api.*;
 
 /**
  * Builder tests for {@link OidcDiscoveryClient}, focused on the issuer's HTTPS-or-loopback requirement.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S5778" // assertThrows lambda may invoke helpers that also throw; splitting would obscure the LNN case.

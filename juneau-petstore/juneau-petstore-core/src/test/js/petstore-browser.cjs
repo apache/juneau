@@ -24,6 +24,7 @@
  *
  * Each action is one of:
  *   {click: selector} {fill: [selector, text]} {press: [selector, key]}
+ *   {shiftClick: selector} {selectLabel: [selector, optionLabel]} {emulateMedia: {media?, colorScheme?, forcedColors?}}
  *   {waitFor: jsExpression, timeoutMs?}  (records the expression in timeouts if it never becomes truthy)
  *   {waitForCaptured: n, timeoutMs?}  (waits until n requests matching the case's capture were recorded)
  *   {evaluate: jsExpression}  {screenshot: fileName, selector?}  (the whole page, or only the first element matching
@@ -119,6 +120,9 @@ async function act(page, input, c, a, r) { // NOSONAR javascript:S3776 - one fla
 	if (a.click) return page.click(a.click);
 	if (a.fill) return page.fill(a.fill[0], a.fill[1]);
 	if (a.press) return page.press(a.press[0], a.press[1]);
+	if (a.shiftClick) return page.click(a.shiftClick, { modifiers: ['Shift'] });
+	if (a.selectLabel) return page.selectOption(a.selectLabel[0], { label: a.selectLabel[1] });
+	if (a.emulateMedia) return page.emulateMedia(a.emulateMedia);
 	const until = { waitUntil: c.waitUntil || DEFAULT_WAIT_UNTIL };
 	if (a.reload) return page.reload(until);
 	if (a.goto) return page.goto(input.baseUrl + a.goto, until);

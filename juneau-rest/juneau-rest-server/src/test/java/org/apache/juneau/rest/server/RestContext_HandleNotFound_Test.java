@@ -39,8 +39,6 @@ import jakarta.servlet.*;
  * These tests stub the session status directly so both the container-default {@code 200} and an unset {@code 0}
  * are exercised, without depending on {@code juneau-rest-mock} (which is intentionally absent from this
  * module's test scope to avoid a Maven reactor cycle).
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S5778" // assertThrows lambda may invoke helpers that also throw; splitting would obscure the LNN case.

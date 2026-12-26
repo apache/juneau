@@ -18,6 +18,7 @@ package org.apache.juneau.console;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.math.*;
 import java.util.*;
 
 import org.apache.juneau.*;
@@ -29,6 +30,9 @@ import org.junit.jupiter.api.*;
  * {@code string} and {@code boolean}, so those two branches are otherwise never reached by
  * {@link PageContractSchema_Test}.
  */
+@SuppressWarnings({
+	"java:S1192" // Schema keywords and expected messages repeat across tests and read more clearly inline than as constants.
+})
 class SchemaSubsetValidator_Test extends TestBase {
 
 	private static SchemaSubsetValidator validator(String type) {
@@ -42,6 +46,13 @@ class SchemaSubsetValidator_Test extends TestBase {
 
 	@Test void a02_integer_rejectsNonIntegral() {
 		assertEquals(List.of("$: expected integer"), validator("integer").validate("x"));
+	}
+
+	@Test void a02a_integer_acceptsNumbersWithNoFractionalPart() {
+		for (var ok : new Object[]{1.0, 0.0, -3.0, 1e3f, new BigDecimal("2.00"), BigInteger.TEN, (short)2})
+			assertEquals(List.of(), validator("integer").validate(ok), String.valueOf(ok));
+		for (var bad : new Object[]{1.5, 0.1f, new BigDecimal("2.01"), Double.NaN, Double.POSITIVE_INFINITY})
+			assertEquals(List.of("$: expected integer"), validator("integer").validate(bad), String.valueOf(bad));
 	}
 
 	@Test void a02b_minimum_rejectsSmallerNumbers_andIgnoresNonNumbers() {
@@ -71,6 +82,27 @@ class SchemaSubsetValidator_Test extends TestBase {
 		var v = new SchemaSubsetValidator(Map.of("minimum", "1"));
 		var e = assertThrows(IllegalStateException.class, () -> v.validate(5));
 		assertTrue(e.getMessage().contains("'minimum' must be a number"), e.getMessage());
+	}
+
+	@Test void a02f_maximum_rejectsLargerNumbers_andIgnoresNonNumbers() {
+		var v = new SchemaSubsetValidator(Map.of("type", "integer", "maximum", 8));
+		assertEquals(List.of(), v.validate(8));
+		assertEquals(List.of(), v.validate(1L));
+		assertEquals(List.of("$: greater than 8"), v.validate(9));
+		assertEquals(List.of("$: greater than 8"), v.validate(100000L));
+	}
+
+	@Test void a02g_maximum_withoutType_ignoresNonNumbers() {
+		var v = new SchemaSubsetValidator(Map.of("maximum", 8));
+		assertEquals(List.of(), v.validate("x"));
+		assertEquals(List.of(), v.validate((Object)null));
+		assertEquals(List.of("$: greater than 8"), v.validate(9));
+	}
+
+	@Test void a02h_maximum_nonNumberInSchema_failsClearly() {
+		var v = new SchemaSubsetValidator(Map.of("maximum", "8"));
+		var e = assertThrows(IllegalStateException.class, () -> v.validate(5));
+		assertTrue(e.getMessage().contains("'maximum' must be a number"), e.getMessage());
 	}
 
 	@Test void a03_null_matchesNull() {

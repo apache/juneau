@@ -49,8 +49,6 @@ import jakarta.servlet.http.*;
  * Requests are built with {@link CsrfBoundary_Test}'s fixture, which stubs {@code getHeaders(name)} alongside
  * {@code getHeader(name)}.  A request built with {@link R#noSession()} answers {@code getSession(true)} with a new
  * session, so a test can observe whether one was created.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S5976" // Each minting rule is its own named test so a failure names the rule it broke.

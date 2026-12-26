@@ -32,7 +32,8 @@ import org.apache.juneau.rest.server.*;
  * Rows are written in order and flushed every {@value #FLUSH_ROWS} rows or {@value #FLUSH_CHARS} characters, so the
  * browser can parse while the response is still arriving.  With {@link #cap(long)} the stream stops after that many
  * rows and, when more rows exist, writes the truncation sentinel the browser reports as E-JS-102.  Times are written
- * as ISO-8601 UTC; a {@code LocalDate} is the start of that day in UTC, and a {@code LocalDateTime} is read as UTC.
+ * as ISO-8601 UTC; a text value starting with {@code =}, {@code +}, {@code -} or {@code @} is written with a leading
+ * apostrophe in CSV so spreadsheet programs do not read it as a formula; a {@code LocalDate} is the start of that day in UTC, and a {@code LocalDateTime} is read as UTC.
  *
  * <h2 class='section'>Example:</h2>
  * <p class='bjava'>
@@ -44,8 +45,6 @@ import org.apache.juneau.rest.server.*;
  * 		}
  * 	}
  * </p>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // The output stream belongs to the response and is closed by the container, not by this streamer.
@@ -207,9 +206,18 @@ public final class SeriesSource {
 		for (var i = 0; i < columns.size(); i++) {
 			if (i > 0) sb.append(',');
 			var v = r.get(columns.get(i));
-			if (v != null) sb.append(csvField(text(v)));
+			if (v != null) sb.append(csvField(guardFormula(v, text(v))));
 		}
 		return sb.toString();
+	}
+
+	// A text value that starts with = + - @ (or a tab or CR) is read as a formula by spreadsheet programs, so it is
+	// written with a leading apostrophe.  Numbers, booleans and times keep their natural form.
+	private static String guardFormula(Object v, String s) {
+		if (v instanceof Number || v instanceof Boolean || Values.isTime(v) || s.isEmpty())
+			return s;
+		var c = s.charAt(0);
+		return (c == '=' || c == '+' || c == '-' || c == '@' || c == '\t' || c == '\r') ? "'" + s : s;
 	}
 
 	private static String text(Object v) {

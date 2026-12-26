@@ -60,8 +60,6 @@ import com.sun.net.httpserver.*;
  * <ul>
  * 	<li class='jc'>{@link DataTablesAjax_BrowserTest} &mdash; the sibling real-server canary for the bare wire contract.
  * </ul>
- *
- * @since 10.0.0
  */
 @EnabledIfSystemProperty(named=ViewsServerNested_BrowserTest.GATE, matches="true",
 	disabledReason="JS-execution harness is opt-in; run with `mvn -Pjs-tests -f juneau-rest/juneau-console-views/pom.xml test`")

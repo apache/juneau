@@ -318,7 +318,7 @@ async function runChecks(env) { // NOSONAR javascript:S3776 - branching mirrors 
 	// Every URL a decorator can fetch goes through the same-origin rule: nothing else reaches fetch().
 	fetched.length = 0;
 	let unsafeOk = true;
-	for (const bad of ['//evil.example/x', 'https://evil.example/x', 'http:/x', '/a/../b', String.raw`/x\y`, ' /x', '/x ', '/x\ny', '/x\ty', 'javascript:alert(1)', 'x:y', '..', '', String.raw`\\evil.example`, '/x\u007f']) {
+	for (const bad of ['//other.example/x', 'https://other.example/x', 'http:/x', '/a/../b', String.raw`/x\y`, ' /x', '/x ', '/x\ny', '/x\ty', 'javascript:alert(1)', 'x:y', '..', '', String.raw`\\other.example`, '/x\u007f']) {
 		for (const via of ['spec', 'ctx']) {
 			rawResult = null;
 			let msg = null;

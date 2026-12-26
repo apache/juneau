@@ -19,6 +19,7 @@ package org.apache.juneau.rest.server.convention;
 import java.io.*;
 
 import org.apache.juneau.rest.server.*;
+import org.apache.juneau.rest.server.guard.*;
 import org.apache.juneau.rest.server.servlet.*;
 
 /**
@@ -35,18 +36,25 @@ import org.apache.juneau.rest.server.servlet.*;
  * {@code /}, this child declares the subtree at the class level
  * ({@link Rest#path() @Rest(path="/version")}) and pins the op at {@code /*}.
  *
+ * <h2 class='section'>Default-deny security posture:</h2>
+ *
+ * <p>
+ * This class implements {@link ReadOnlyManagementEndpoint}, so it is reachable by default (the management level is
+ * {@code DELEGATE}) and the application's own guards decide.  Set {@link Rest#management() @Rest(management)} to
+ * <js>"DENY"</js>, <js>"AUTHENTICATED"</js> or <js>"ROLES"</js> to restrict it.  The management check runs in front of any
+ * {@link RestGuardList} the application registers, and both must pass.  A refused request receives a bare
+ * {@code 403 Forbidden}.
+ *
  * <h2 class='section'>See Also:</h2><ul>
  * 	<li class='jc'>{@link VersionMixin}
  * 	<li class='jc'>{@link VersionServlet}
  * 	<li class='jc'>{@link VersionProvider}
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerComposition">REST Server — Mixins and Multi-Mount Paths</a>
  * </ul>
- *
- * @since 10.0.0
  */
 // @formatter:off
 @Rest(path="/version")
-public class VersionResource extends RestResource {
+public class VersionResource extends RestResource implements ReadOnlyManagementEndpoint {
 
 	private final VersionProvider worker;
 

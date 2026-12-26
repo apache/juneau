@@ -38,8 +38,6 @@ import org.apache.juneau.marshall.parser.*;
  *     .build();
  *   JsonMap <jv>frag</jv> = CardTypeRegistry.<jsm>standard</jsm>().handler(<js>"datatables"</js>).toFragment(<jv>s</jv>);
  * </p>
- *
- * @since 10.0.0
  */
 public final class CardSource {
 

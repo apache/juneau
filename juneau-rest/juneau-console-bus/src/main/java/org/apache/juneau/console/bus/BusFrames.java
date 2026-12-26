@@ -40,8 +40,6 @@ import org.apache.juneau.marshall.marshaller.*;
  *
  *   JsonMap <jv>up</jv> = BusFrames.<jsm>decode</jsm>(<jv>text</jv>);   <jc>// BusRefusal bus:bad-frame when malformed</jc>
  * </p>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S127", // utf8Length() and quote() skip the low surrogate of a pair inside the loop body.

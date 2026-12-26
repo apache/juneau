@@ -32,8 +32,6 @@ import org.junit.jupiter.api.*;
  * The navigation op lives on the mixin's (empty) sub-context but must enumerate the HOST's child resources
  * via {@link RestMixin#getHostContext()}. These tests confirm the {@code GET /} navigation page lists the
  * host's children rather than the mixin's own (empty) children.
- *
- * @since 10.0.0
  */
 class NavigationMixin_AsMixin_Test extends TestBase {
 

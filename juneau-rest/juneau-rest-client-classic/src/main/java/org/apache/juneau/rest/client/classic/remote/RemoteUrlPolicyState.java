@@ -37,8 +37,6 @@ package org.apache.juneau.rest.client.classic.remote;
  * The guard of the {@code @Remote} request itself also travels on the request's {@code HttpContext}, so it holds even
  * when the request is executed on another thread; this flag additionally guards any other request made on the calling
  * thread while the call runs.
- *
- * @since 10.0.0
  */
 public final class RemoteUrlPolicyState {
 

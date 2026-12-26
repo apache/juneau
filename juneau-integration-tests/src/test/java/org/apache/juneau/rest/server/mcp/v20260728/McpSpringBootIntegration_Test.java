@@ -72,8 +72,6 @@ import org.springframework.test.annotation.*;
  * 		back empty, documenting the recipe's known boundary: subclassing {@link McpRestServlet} does not
  * 		carry Spring DI, even when deployed inside the same Spring Boot app as a servlet that does.
  * </ul>
- *
- * @since 10.0.0
  */
 @org.apache.juneau.testing.SpringbootTest
 @SpringBootTest(

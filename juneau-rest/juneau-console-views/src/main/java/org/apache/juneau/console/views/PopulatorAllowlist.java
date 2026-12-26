@@ -32,8 +32,6 @@ import java.util.*;
  * container completely. This class therefore controls only <i>which name is resolved</i>; it says nothing whatever
  * about what the resolved populator then does with the container it is handed. A reader who treats this allowlist
  * as a security boundary equivalent to {@link SinkRenderAllowlist} will over-trust it.
- *
- * @since 10.0.0
  */
 public final class PopulatorAllowlist {
 

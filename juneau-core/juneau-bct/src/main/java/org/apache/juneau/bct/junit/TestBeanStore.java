@@ -58,8 +58,6 @@ import static org.apache.juneau.commons.utils.Shorts.*;
  * 	<li class='jc'>{@link StackOverlay} - The stack-aware composition primitive used for class-scope and Mode OVERLAY layering.
  * 	<li class='jc'>{@link JuneauBeanStoreExtension} - Mode INJECT vs Mode OVERLAY contracts and the JUnit 5 lifecycle owner.
  * </ul>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // Fluent override(...) methods return this (a Closeable BeanStore) owned by the caller/SUT; Eclipse JDT @Owning warning is by design.
@@ -82,7 +80,6 @@ public class TestBeanStore extends BasicBeanStore {
 	 * overrides shadow class-scope overrides of the same {@code (type, name)} pair.
 	 *
 	 * @param parent The parent bean store.  Can be <jk>null</jk> for a standalone overlay.
-	 * @since 10.0.0
 	 */
 	public TestBeanStore(BeanStore parent) {
 		super(parent);

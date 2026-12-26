@@ -31,8 +31,6 @@ import org.apache.juneau.commons.http.*;
  * {@code .juneau-view-toolbar-*} DataTables control row) and, only when the slot is non-empty, a tiny JSON sidecar
  * for any dynamic counts.  The remaining Java-only accessor is {@code RowDetailDef.barSlot(...)} in the views
  * module &mdash; omitted from the wire, and it does not bump any {@code CONTRACT_VERSION}.
- *
- * @since 10.0.0
  */
 @BeanType(properties="contractVersion,id,widgets")
 @SuppressWarnings({

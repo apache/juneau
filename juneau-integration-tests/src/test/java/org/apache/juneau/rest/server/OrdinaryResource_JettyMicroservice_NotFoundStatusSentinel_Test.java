@@ -55,8 +55,6 @@ import jakarta.servlet.*;
  * sentinel in {@code RestSession.run()}'s {@code NotFound} catch was skipped and the miss was mis-mapped to a
  * {@code 500} by {@code RestContext.handleError}. This test pins the fixed behavior &mdash; a genuine 404,
  * rendered by Juneau's own error writer rather than a bare container 404 page &mdash; against future regression.
- *
- * @since 10.0.0
  */
 @org.apache.juneau.testing.JettyMicroserviceTest
 class OrdinaryResource_JettyMicroservice_NotFoundStatusSentinel_Test extends TestBase {

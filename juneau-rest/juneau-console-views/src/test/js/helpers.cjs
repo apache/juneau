@@ -99,7 +99,7 @@ function throws(fn) { try { fn(); return null; } catch (error) { return error.me
 
 	const spanGrid = H.fieldGrid([{ data: 's', label: 'S', span: 'full' }], { values: { s: '1' } });
 	out.fieldGrid_spanFullClass = (spanGrid.querySelector('.juneau-view-detail-field').className || '')
-		.indexOf('juneau-view-detail-field-span-full') >= 0;
+		.includes('juneau-view-detail-field-span-full');
 
 	// actions: no onAction -> rendered disabled, never live-and-inert
 	// NOTE: this shim's querySelector only understands ONE simple selector token (tag/class/attr) - no
@@ -439,7 +439,7 @@ await (async function tabStripTests() {
 		const btns = w.querySelectorAll('[role="tab"]');
 		out.tabStrip_controls = btns.length === 2 && btns[0].getAttribute('aria-controls') === 'disp' && btns[1].getAttribute('aria-controls') === 'disp';
 		out.tabStrip_ariaLabel = w.querySelector('[role="tablist"]').getAttribute('aria-label') === 'Revenue views';
-		out.tabStrip_btnClass = btns.every(function (b) { return b.className.indexOf('juneau-view-ribbon-btn') >= 0; });
+		out.tabStrip_btnClass = btns.every(function (b) { return b.className.includes('juneau-view-ribbon-btn'); });
 		w.juneauTabs.activate('b');
 		out.tabStrip_activateReason = calls.length === 2 && calls[1][0] === 'b' && calls[1][2] === 'activate';
 		out.tabStrip_activeId = w.juneauTabs.activeId() === 'b';
@@ -514,14 +514,14 @@ await (async function tabStripTests() {
 // editableField / toast / fieldGrid editable wiring / kvTable stays read-only
 // ================================================================================================
 function cls(el, name) {
-	return !!el && (' ' + (el.className || '') + ' ').indexOf(' ' + name + ' ') >= 0;
+	return !!el && (' ' + (el.className || '') + ' ').includes(' ' + name + ' ');
 }
 async function captureToasts(fn) {
 	const seen = [];
 	const body = env.document.body;
 	const orig = body.appendChild;
 	body.appendChild = function (node) {
-		if (node && (' ' + (node.className || '') + ' ').indexOf(' jc-toast ') >= 0)
+		if (node && (' ' + (node.className || '') + ' ').includes(' jc-toast '))
 			seen.push({ text: node.textContent, role: node.getAttribute('role'), className: node.className });
 		return orig.call(body, node);
 	};
@@ -559,7 +559,7 @@ await (async function editableFieldTests() { // NOSONAR javascript:S3776 -- line
 		{ values: {}, onFieldSave: function () { return Promise.resolve(); } }
 	);
 	out.editableField_missingValuesKeyPaintsEmpty =
-		textOf(gridMissing.querySelector('.jc-editable-field-view')).indexOf('Edit Title') === -1
+		!textOf(gridMissing.querySelector('.jc-editable-field-view')).includes('Edit Title')
 		&& textOf(gridMissing.querySelector('.jc-editable-field-view')).replaceAll(/\s+/g, '') === '';
 
 	const cb = H.editableField({ label: 'On', type: 'checkbox', value: false, onSave: function () { return Promise.resolve(); } });
@@ -606,7 +606,7 @@ await (async function editableFieldTests() { // NOSONAR javascript:S3776 -- line
 	escLeaf.querySelector('input').value = 'gone';
 	escLeaf.querySelector('input').dispatch('keydown', { key: 'Escape', preventDefault: function () { /* no-op */ } });
 	out.editableField_escDiscards = escSaves === 0 && !cls(escLeaf, 'is-editing')
-		&& textOf(escLeaf.querySelector('.jc-editable-field-view')).indexOf('keep') >= 0;
+		&& textOf(escLeaf.querySelector('.jc-editable-field-view')).includes('keep');
 
 	let enterSaves = [];
 	const enterLeaf = H.editableField({
@@ -642,7 +642,7 @@ await (async function editableFieldTests() { // NOSONAR javascript:S3776 -- line
 	await flush();
 	out.editableField_explicitBlurDoesNotSave = explicitSaves.length === 0 && cls(explicitLeaf, 'is-editing');
 	const explicitBtns = explicitLeaf.querySelectorAll('button');
-	const saveBtn = explicitBtns.find(b => textOf(b).indexOf('Save') >= 0);
+	const saveBtn = explicitBtns.find(b => textOf(b).includes('Save'));
 	saveBtn.dispatch('click', {});
 	await flush();
 	out.editableField_explicitSaveButtonSaves = explicitSaves.length === 1 && explicitSaves[0] === 'typed';
@@ -654,7 +654,7 @@ await (async function editableFieldTests() { // NOSONAR javascript:S3776 -- line
 	});
 	clickPencil(cancelLeaf);
 	cancelLeaf.querySelector('input').value = 'nope';
-	cancelLeaf.querySelectorAll('button').find(b => textOf(b).indexOf('Cancel') >= 0).dispatch('click', {});
+	cancelLeaf.querySelectorAll('button').find(b => textOf(b).includes('Cancel')).dispatch('click', {});
 	out.editableField_explicitCancelDiscards = cancelSaves === 0 && !cls(cancelLeaf, 'is-editing');
 
 	let selectSaved = [];
@@ -790,7 +790,7 @@ await (async function editableFieldTests() { // NOSONAR javascript:S3776 -- line
 	});
 	await flush();
 	out.editableField_fulfillUndefinedKeepsSubmitted =
-		textOf(okLeaf.querySelector('.jc-editable-field-view')).indexOf('kept') >= 0;
+		textOf(okLeaf.querySelector('.jc-editable-field-view')).includes('kept');
 	out.editableField_successIsQuiet = successToasts.length === 0;
 
 	const coerceLeaf = H.editableField({
@@ -802,7 +802,7 @@ await (async function editableFieldTests() { // NOSONAR javascript:S3776 -- line
 	coerceLeaf.dispatch('focusout', { relatedTarget: null });
 	await flush();
 	out.editableField_fulfillStringUsesIt =
-		textOf(coerceLeaf.querySelector('.jc-editable-field-view')).indexOf('coerced') >= 0;
+		textOf(coerceLeaf.querySelector('.jc-editable-field-view')).includes('coerced');
 
 	let explicitGridSaves = 0;
 	const explicitGrid2 = H.fieldGrid(

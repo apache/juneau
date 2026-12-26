@@ -112,7 +112,7 @@ function parseAttrs(raw, node) {
 }
 
 // NOSONAR javascript:S5843 -- this mini tag/text tokenizer's alternation+quantifier shape is inherent to correctly
-// splitting `<tag attrs>`/`</tag>`/text runs in one pass; test fixtures are handwritten (not attacker-controlled),
+// splitting `<tag attrs>`/`</tag>`/text runs in one pass; test fixtures are handwritten (not caller-supplied),
 // and splitting the alternation risks subtly changing this parser's tokenization behavior without a spec to verify
 // against.
 function parseTestHtml(html) {
@@ -173,7 +173,7 @@ const window = { document: document, console: console, jQuery: undefined, DOMPar
 const sandbox = { window: window, document: document, console: console, DOMParser: DOMParser };
 // NOSONAR javascript:S1523 -- loading the production juneau-renders.js/juneau-views.js sources into a VM sandbox
 // is this harness's intended mechanism for exercising them under the local DOM shim; inputs are fixed local file
-// paths supplied by the test, never attacker-controlled data.
+// paths supplied by the test, never caller-supplied data.
 vm.runInNewContext(fs.readFileSync(path.resolve(rendersJsPath), 'utf8'), sandbox, { filename: 'juneau-renders.js' }); // NOSONAR javascript:S1523 -- harness evaluates the module's own bundled script, a fixed local file
 // NOSONAR javascript:S1523 -- same fixed-local-file harness mechanism as above, for juneau-views.js.
 vm.runInNewContext(fs.readFileSync(path.resolve(viewsJsPath), 'utf8'), sandbox, { filename: 'juneau-views.js' }); // NOSONAR javascript:S1523 -- harness evaluates the module's own bundled script, a fixed local file
@@ -210,27 +210,25 @@ const linkedHtml = '<a href="/x">Go</a>';
 const withTrigger = I.appendPopoverTrigger(linkedHtml, { data: 'name' }, {
 	popover: { title: 'More', fields: [{ data: 'id' }] }
 });
-out.trigger_hasButton = withTrigger.indexOf('jc-cell-popover-trigger') >= 0;
-out.trigger_hasAnchor = withTrigger.indexOf('<a href="/x">Go</a>') >= 0;
-out.trigger_buttonAfterAnchor = withTrigger.indexOf('<a href="/x">Go</a><button') >= 0;
+out.trigger_hasButton = withTrigger.includes('jc-cell-popover-trigger');
+out.trigger_hasAnchor = withTrigger.includes('<a href="/x">Go</a>');
+out.trigger_buttonAfterAnchor = withTrigger.includes('<a href="/x">Go</a><button');
 out.trigger_noButtonWrap = withTrigger.indexOf('<button') > withTrigger.indexOf('</a>');
-const hostileTitle = I.appendPopoverTrigger('x', { data: 'used' }, {
+const quotedTitle = I.appendPopoverTrigger('x', { data: 'used' }, {
 	popover: { title: '" onclick=alert(1)', fields: [{ data: 'a' }] }
 });
-out.trigger_titleEscaped = hostileTitle.indexOf('" onclick=') < 0 && hostileTitle.indexOf('&quot;') >= 0;
+out.trigger_titleEscaped = !quotedTitle.includes('" onclick=') && quotedTitle.includes('&quot;');
 out.trigger_colEscaped = I.appendPopoverTrigger('x', { data: 'a&b' }, {
 	popover: { fields: [{ data: 'a' }] }
-}).indexOf('data-juneau-popover-col="a&amp;b"') >= 0
-	|| I.appendPopoverTrigger('x', { data: 'a&b' }, { popover: { fields: [{ data: 'a' }] } })
-		.indexOf('a&amp;b') >= 0;
+}).includes('data-juneau-popover-col="a&amp;b"');
 
 const ts = NS.resolveRenderer('ts-zulu');
 const tsHtml = String(ts.display('2026-08-20T20:11:00Z', {}, {}));
-out.ts_hasDataAttr = tsHtml.indexOf('data-juneau-ts') >= 0;
-out.ts_noTrigger = tsHtml.indexOf('jc-cell-popover-trigger') < 0;
+out.ts_hasDataAttr = tsHtml.includes('data-juneau-ts');
+out.ts_noTrigger = !tsHtml.includes('jc-cell-popover-trigger');
 out.ts_plusTrigger = I.appendPopoverTrigger(tsHtml, { data: 'created' }, {
 	popover: { fields: [{ data: 'id' }] }
-}).indexOf('jc-cell-popover-trigger') >= 0;
+}).includes('jc-cell-popover-trigger');
 
 const pop = el('div');
 pop.id = 'juneau-cell-popover';
@@ -245,19 +243,19 @@ I.fillCellPopover(pop, {
 		{ data: 'ts', title: 'TS', render: { id: 'ts-zulu' } }
 	]
 }, { actual: 12, created: '2026-08-20T20:11:00Z', ts: '2026-08-20T20:11:00Z' });
-out.fill_title = pop.textContent.indexOf('CPU') >= 0;
-out.fill_actual = pop.textContent.indexOf('12') >= 0;
-out.fill_missingBlank = pop.textContent.indexOf('undefined') < 0 && pop.textContent.indexOf('null') < 0;
+out.fill_title = pop.textContent.includes('CPU');
+out.fill_actual = pop.textContent.includes('12');
+out.fill_missingBlank = !pop.textContent.includes('undefined') && !pop.textContent.includes('null');
 out.fill_noTsHost = !hasTsHost(pop);
 
 window.JuneauViews.registerRenderer('date', { display: function () { return '<img src=x onerror=alert(1)>'; } });
-out.freeze_dateStillText = String(NS.resolveSinkRenderer('date').display('2026-08-20T20:11:00Z', {}, {})).indexOf('<img') < 0;
+out.freeze_dateStillText = !String(NS.resolveSinkRenderer('date').display('2026-08-20T20:11:00Z', {}, {})).includes('<img');
 
-const hostile = el('div');
-I.fillCellPopover(hostile, {
+const shapedHost = el('div');
+I.fillCellPopover(shapedHost, {
 	fields: [{ data: 'v', render: { id: 'tag' } }]
 }, { v: 'x' });
-out.fill_htmlShapedFallsBack = hostile.textContent.indexOf('x') >= 0;
-out.fill_noElementCopy = !hasSpanBelow(hostile, hostile);
+out.fill_htmlShapedFallsBack = shapedHost.textContent.includes('x');
+out.fill_noElementCopy = !hasSpanBelow(shapedHost, shapedHost);
 
 process.stdout.write(JSON.stringify(out));

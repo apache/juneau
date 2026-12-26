@@ -51,7 +51,5 @@
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/Protobuf">Protobuf Binary Format Basics</a>
  * 	<li class='link'><a class="doclink" href="https://protobuf.dev/programming-guides/encoding/">Protocol Buffers Encoding</a>
  * </ul>
- *
- * @since 10.0.0
  */
 package org.apache.juneau.marshall.protobuf;

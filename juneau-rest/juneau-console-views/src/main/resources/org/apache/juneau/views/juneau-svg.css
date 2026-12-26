@@ -1,0 +1,71 @@
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+/*
+ * juneau-svg.css - styles for the SVG drawing kit (juneau-svg.js).
+ *
+ * Colour comes from CSS variables, never from inline style, so a live theme switch recolours drawn SVG with no redraw.
+ * Stroke widths are unitless numbers.
+ */
+
+.jc-svg { display: inline-block; vertical-align: middle; overflow: visible; --jc-svg-c: var(--jc-chart-1, #1b6ac9); }
+.jc-svg-line { fill: none; stroke: var(--jc-svg-c); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.jc-svg-area { fill: var(--jc-svg-c); fill-opacity: 0.15; stroke: none; }
+.jc-svg-bar { fill: var(--jc-svg-c); fill-opacity: 0.7; stroke: none; }
+.jc-svg-dot { fill: var(--jc-svg-c); stroke: none; }
+.jc-svg-axis { fill: none; stroke: var(--jc-chart-axis, #dddbda); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.jc-svg-grid { fill: none; stroke: var(--jc-chart-grid, #ececec); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.jc-svg-text { fill: var(--jc-chart-text, #080707); font: inherit; }
+.jc-svg-glyph { fill: currentColor; stroke: none; }
+
+/* Series colours: one class per chart token. */
+.jc-svg-s1 { --jc-svg-c: var(--jc-chart-1, #1b6ac9); }
+.jc-svg-s2 { --jc-svg-c: var(--jc-chart-2, #e07a1f); }
+.jc-svg-s3 { --jc-svg-c: var(--jc-chart-3, #2e8540); }
+.jc-svg-s4 { --jc-svg-c: var(--jc-chart-4, #9b3fb5); }
+.jc-svg-s5 { --jc-svg-c: var(--jc-chart-5, #c23934); }
+.jc-svg-s6 { --jc-svg-c: var(--jc-chart-6, #0e8a8a); }
+.jc-svg-s7 { --jc-svg-c: var(--jc-chart-7, #7a6a00); }
+.jc-svg-s8 { --jc-svg-c: var(--jc-chart-8, #5a5a5a); }
+
+/* Tone colours reuse the views tone tokens. */
+.jc-svg-success { --jc-svg-c: var(--jc-tone-success, #2e8540); }
+.jc-svg-warning { --jc-svg-c: var(--jc-tone-warning, #b86e00); }
+.jc-svg-error { --jc-svg-c: var(--jc-tone-error, #c23934); }
+
+.jc-svg-tip {
+	position: absolute;
+	z-index: 1000;
+	max-width: 20rem;
+	padding: 0.25rem 0.5rem;
+	border-radius: 3px;
+	background: var(--jc-chart-tooltip-bg, #ffffff);
+	color: var(--jc-chart-tooltip-text, #080707);
+	border: 1px solid var(--jc-chart-axis, #dddbda);
+	pointer-events: none;
+}
+.jc-svg-tip[hidden] { display: none; }
+
+/* Forced colors: nothing relies on author colour. */
+@media (forced-colors: active) {
+	.jc-svg-line { stroke: Highlight; }
+	.jc-svg-axis, .jc-svg-grid { stroke: CanvasText; }
+	.jc-svg-dot { fill: Highlight; }
+	.jc-svg-glyph, .jc-svg-text { fill: CanvasText; }
+	.jc-svg-area, .jc-svg-bar { fill: Highlight; }
+	.jc-svg-tip { background: Canvas; color: CanvasText; border-color: CanvasText; }
+}

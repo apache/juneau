@@ -71,8 +71,6 @@ import org.apache.juneau.rest.server.processor.*;
  * 	<li class='link'><a class="doclink" href="https://www.w3.org/TR/trace-context/">W3C Trace Context</a>
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerObservability">Observability — Micrometer + OpenTelemetry</a>
  * </ul>
- *
- * @since 10.0.0
  */
 public class TraceContextResponseProcessor implements ResponseProcessor {
 
@@ -100,8 +98,6 @@ public class TraceContextResponseProcessor implements ResponseProcessor {
 	 * stashed purely so a dated MCP adapter can echo it into a successful result's {@code _meta} (added in
 	 * a later task). Ordinary HTTP response-header behavior for {@code traceparent} / {@code tracestate} is
 	 * unaffected by this constant's existence.
-	 *
-	 * @since 10.0.0
 	 */
 	public static final String ATTR_BAGGAGE = "juneau.baggage";
 
@@ -118,8 +114,6 @@ public class TraceContextResponseProcessor implements ResponseProcessor {
 	 * JSON-RPC error response &mdash; a JSON-RPC error is dispatched over HTTP {@code 200}, so it never
 	 * otherwise reaches {@link Scope#setStatusCode(int)} with anything but the adapter's uniform success
 	 * status.
-	 *
-	 * @since 10.0.0
 	 */
 	public static final String ATTR_SCOPE = "juneau.tracerScope";
 

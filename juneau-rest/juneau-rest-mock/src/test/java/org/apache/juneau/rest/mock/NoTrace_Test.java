@@ -32,8 +32,6 @@ import org.junit.jupiter.params.provider.*;
  * Verifies that the <c>No-Trace</c> request header and the <js>"NoTrace"</js> request attribute keep the stack trace off
  * the access-log record of a failed call, and that the next-gen {@link MockRestClient} can send the header from its
  * builder and per request.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // MockRestClient instances are short-lived test fixtures.

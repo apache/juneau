@@ -42,8 +42,6 @@ import org.apache.juneau.console.widgets.*;
  *     .build();
  *   JsonMap <jv>frag</jv> = <jk>new</jk> DatatablesCardType().toFragment(<jv>s</jv>);  <jc>// {"table": {...}}</jc>
  * </p>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192", // Repeated literals are contract wire keys; named constants would obscure the contract shape.
@@ -66,7 +64,8 @@ public final class DatatablesCardType implements CardTypeHandler {
 	private static final Set<String> KNOWN_COLUMN_KEYS = Set.of(
 		"key", "data", "label", "title", "description", "search", "render", "href", "className",
 		"orderable", "searchable", "defaultVisible", "html", "pinned", "formats",
-		"searchType", "searchOperators", "customOperators");
+		"searchType", "searchOperators", "customOperators", "exportFormat", "aggregate", "aggregateFormat", "groupable",
+		"width", "minWidth", "maxWidth", "resizable", "priority");
 
 	/** Public no-arg constructor, required by {@link java.util.ServiceLoader}. */
 	public DatatablesCardType() {
@@ -105,10 +104,10 @@ public final class DatatablesCardType implements CardTypeHandler {
 		return out;
 	}
 
-	/** A table applies {@code filter:}-shaped (or mapped) payloads as a {@code set-filter} patch. */
+	/** A table applies {@code filter:}-shaped (or mapped) payloads as a {@code set-filter} patch, and {@code rows} frames as live row patches. */
 	@Override
 	public Set<String> acceptedRoles() {
-		return Set.of("filter");
+		return Set.of("filter", "rows");
 	}
 
 	@Override

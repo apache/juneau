@@ -60,8 +60,6 @@ import org.apache.juneau.console.*;
  * 	{ kind: 'line', x: { field: 'day' }, series: [ { field: 'placed', label: 'Placed' } ] }
  * 	&lt;/@card&gt;
  * </p>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192", // Repeated literals are contract wire keys; named constants would obscure the contract shape.

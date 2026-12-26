@@ -46,8 +46,6 @@ import org.apache.juneau.commons.bean.*;
  * 	Badge <jv>badge</jv> = Badge.<jsm>count</jsm>(120).tone(StatusTone.<jsf>ERROR</jsf>).max(99).label(<js>"unread notifications"</js>);
  * 	<jv>badge</jv>.validate();
  * </p>
- *
- * @since 10.0.0
  */
 @BeanType(properties="count,dot,max,tone,label")
 @SuppressWarnings({

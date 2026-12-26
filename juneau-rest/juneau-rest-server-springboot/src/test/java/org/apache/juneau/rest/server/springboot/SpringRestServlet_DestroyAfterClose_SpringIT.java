@@ -35,8 +35,6 @@ import org.springframework.context.annotation.*;
  *
  * <p>
  * Binds a socket, so it is off by default.  Run it with {@code -Djuneau.busIt=true}, outside the sandbox.
- *
- * @since 10.0.0
  */
 @EnabledIfSystemProperty(named="juneau.busIt", matches="true",
 	disabledReason="binds a socket; run with -Dtest='SpringRestServlet_DestroyAfterClose_SpringIT' -Djuneau.busIt=true")

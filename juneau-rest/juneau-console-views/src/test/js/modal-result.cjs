@@ -158,15 +158,15 @@ const PROBE = async function () {
 		out.mergeCtxRow = ctx._row;
 	}
 
-	// ---- Modal overlay + typed-field confirmation via textContent (XSS-safe) ----
+	// ---- Modal overlay + typed-field confirmation via textContent (script-safe) ----
 	async function checkModalOverlay() {
 		const dom = makeRow('INC-1');
-		const evil = '<img src=x onerror=alert(1)>';
+		const other = '<img src=x onerror=alert(1)>';
 		const modal = {
 			title: 'Acknowledge this incident?',
 			fields: [
 				{ label: 'Incident', value: 'INC-1' },
-				{ label: 'Title', value: evil }
+				{ label: 'Title', value: other }
 			],
 			idempotencyKey: 'key-abc'
 		};
@@ -180,8 +180,8 @@ const PROBE = async function () {
 			backdropVisible: rendered(backdrop),
 			title: backdrop ? backdrop.querySelector('.juneau-view-dialog-title')?.textContent : null,
 			fieldCount: dds.length,
-			evilFieldText: dds.length > 1 ? dds[1].textContent : null,
-			// The XSS proof: the HTML-shaped value must NOT have become an <img> element anywhere in the dialog.
+			otherFieldText: dds.length > 1 ? dds[1].textContent : null,
+			// The script proof: the HTML-shaped value must NOT have become an <img> element anywhere in the dialog.
 			injectedImgCount: backdrop ? backdrop.querySelectorAll('img').length : -1
 		};
 		// Confirm-button click submits with the idempotency key + target id (stub fetch to capture the body).
@@ -203,17 +203,17 @@ const PROBE = async function () {
 		}
 	}
 
-	// ---- FormDef inputs: typed textarea/text via createElement + .value; XSS prefill stays inert ----
+	// ---- FormDef inputs: typed textarea/text via createElement + .value; script-bearing prefill stays inert ----
 	async function checkFormDefInputs() {
 		const dom = makeRow('QABCDEF');
-		const evil = '<img src=x onerror=alert(1)>';
+		const other = '<img src=x onerror=alert(1)>';
 		const modal = {
 			title: 'Close this incident?',
-			fields: [{ label: 'Incident', value: evil }],
+			fields: [{ label: 'Incident', value: other }],
 			form: {
 				template: '<img src=x onerror=alert(2)>',
 				fields: [
-					{ name: 'resolution', label: 'Resolution comment', type: 'textarea', required: true, value: evil },
+					{ name: 'resolution', label: 'Resolution comment', type: 'textarea', required: true, value: other },
 					{ name: 'note', label: 'Note', type: 'text', value: 'ok' },
 					{ name: 'skipme', label: 'Bad', type: 'radio', value: 'secret' }
 				]
@@ -234,7 +234,7 @@ const PROBE = async function () {
 			notePrefill: text ? text.value : null,
 			passwordSkipped: !password,
 			injectedImgCount: backdrop ? backdrop.querySelectorAll('img').length : -1,
-			templateNotInFormHtml: formEl ? formEl.innerHTML.indexOf('<img') < 0 : false
+			templateNotInFormHtml: formEl ? !formEl.innerHTML.includes('<img') : false
 		};
 		if (textarea) textarea.value = 'fixed in change';
 		const fetchCalls = [];

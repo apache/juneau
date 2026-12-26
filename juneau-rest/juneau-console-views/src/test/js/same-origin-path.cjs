@@ -70,7 +70,7 @@ function constText(file, name) {
 // One evaluated guard: the named production functions, plus any production consts they close over.
 function load(file, fns, consts, target, extraGlobals) {
 	const text = (consts || []).map(c => constText(file, c)).concat(fns.map(f => fnText(file, f))).join('\n');
-	const ctx = vm.createContext({ URL: URL, ...extraGlobals || {} });
+	const ctx = vm.createContext({ URL: URL, ...extraGlobals });
 	vm.runInContext(text + '\nthis.__guard = ' + target + ';', ctx); // NOSONAR javascript:S1523 - loads the shipped script into a vm sandbox for the test
 	return { fn: ctx.__guard, text: fnText(file, target) };
 }
@@ -104,13 +104,13 @@ const FETCH_CASES = [
 	['same-origin absolute', FETCH_ORIGIN + '/x', true],
 	['same-origin absolute with query', FETCH_ORIGIN + '/x?a=b', true],
 	['same-origin path', '/x', true],
-	['other host', 'https://evil.test/x', false],
+	['other host', 'https://other.test/x', false],
 	['other scheme, same host', 'http://app.example/x', false],
-	['scheme without slashes', 'http:evil.test', false],
+	['scheme without slashes', 'http:other.test', false],
 	['same host, other port', 'https://app.example:8443/x', false],
-	['userinfo trick', 'https://app.example@evil.test/x', false],
-	['protocol-relative', '//evil.test/x', false],
-	['backslash host', String.raw`https:\\evil.test/x`, false],
+	['userinfo trick', 'https://app.example@other.test/x', false],
+	['protocol-relative', '//other.test/x', false],
+	['backslash host', String.raw`https:\\other.test/x`, false],
 	['leading space', ' ' + FETCH_ORIGIN + '/x', false],
 	['trailing newline', FETCH_ORIGIN + '/x\n', false],
 	['javascript scheme', 'javascript:alert(1)', false],
@@ -156,7 +156,7 @@ const helperFiles = ['views', 'console', 'charts', 'terminalView', 'calendar', '
 const helperTexts = helperFiles.map(f => fnText(f, HELPER));
 const helperIdentical = helperTexts.every(t => t === helperTexts[0]);
 // A guard that never calls the helper is a stub or a regression; the line guards reach it through isSafePath.
-const notUsingHelper = Object.keys(GUARDS).filter(n => GUARDS[n].kind !== 'line' && GUARDS[n].g.text.indexOf(HELPER + '(') < 0);
+const notUsingHelper = Object.keys(GUARDS).filter(n => GUARDS[n].kind !== 'line' && !GUARDS[n].g.text.includes(HELPER + '('));
 
 const out = {
 	count: corpus.cases.length,
@@ -170,7 +170,7 @@ const out = {
 	helperIdentical: helperIdentical,
 	helperText: helperTexts[0],
 	notUsingHelper: notUsingHelper,
-	nodeFoldsBackslash: crossHostOf(String.raw`\\evil.test/x`) === true && crossHostOf(String.raw`/\evil.test`) === true,
-	nodeStripsLeadingSpace: crossHostOf(' //evil.test') === true
+	nodeFoldsBackslash: crossHostOf(String.raw`\\other.test/x`) === true && crossHostOf(String.raw`/\other.test`) === true,
+	nodeStripsLeadingSpace: crossHostOf(' //other.test') === true
 };
 process.stdout.write(JSON.stringify(out));

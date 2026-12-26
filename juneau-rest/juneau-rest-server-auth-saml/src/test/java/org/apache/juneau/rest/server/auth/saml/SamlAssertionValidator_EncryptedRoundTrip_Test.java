@@ -30,8 +30,6 @@ import org.opensaml.xmlsec.encryption.support.*;
  * Round-trip tests for {@link SamlAssertionValidator}: a signed assertion encrypted to the SP's key is decrypted,
  * its signature verified, and the resulting principal returned; one signed by any other key is rejected after
  * decryption.
- *
- * @since 10.0.0
  */
 class SamlAssertionValidator_EncryptedRoundTrip_Test extends TestBase {
 

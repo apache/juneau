@@ -35,8 +35,6 @@ import org.junit.jupiter.api.*;
  * {@code visible=false} drops a node and its whole subtree from the contract, and an unknown
  * {@code <@node>} attribute is rejected. The shell renders the nav markup and {@code aria-current} from
  * this contract data (covered by {@code ConsoleNavDepth_BrowserTest}, a later task), not server HTML.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // MockRestClient/RestResponse are closed in try-with-resources; fluent assertStatus returns this.

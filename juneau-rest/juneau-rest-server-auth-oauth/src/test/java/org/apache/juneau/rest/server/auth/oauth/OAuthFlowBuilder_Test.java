@@ -30,8 +30,6 @@ import com.nimbusds.oauth2.sdk.pkce.*;
  * Builder validation tests for the flow helpers: the role-neutral client-credentials, authorization-code, and
  * refresh-token flows.
  * Network round-trips are not exercised here; those need a stub IdP fixture.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S5778" // assertThrows lambdas with chained calls; intermediate invocations do not throw in practice

@@ -85,7 +85,7 @@ def _ports(pid):
     return ",".join(l[1:] for l in out.splitlines() if l.startswith("n"))
 
 
-def report(path, reap=False, grace=10):
+def report(path, reap=False, grace=10):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
     """Print the recorded processes that are still alive with the same start time; with reap, TERM then KILL exactly those PIDs."""
     try:
         with open(path) as f:

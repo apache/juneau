@@ -108,7 +108,6 @@ public @interface MarshalledProp {
 	 * </ul>
 	 *
 	 * @return The annotation value.
-	 * @since 10.0.0
 	 */
 	String[] view() default {};
 
@@ -309,7 +308,6 @@ public @interface MarshalledProp {
 	 * {@link org.apache.juneau.marshall.parser.Parser.Builder#nulls(Nulls)} applies.
 	 *
 	 * @return The annotation value.
-	 * @since 10.0.0
 	 */
 	Nulls nulls() default Nulls.NOT_SET;
 }

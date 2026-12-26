@@ -19,6 +19,7 @@ package org.apache.juneau.rest.server.convention;
 import java.io.*;
 
 import org.apache.juneau.rest.server.*;
+import org.apache.juneau.rest.server.guard.*;
 import org.apache.juneau.rest.server.servlet.*;
 
 /**
@@ -42,6 +43,15 @@ import org.apache.juneau.rest.server.servlet.*;
  * 	}
  * </p>
  *
+ * <h2 class='section'>Default-deny security posture:</h2>
+ *
+ * <p>
+ * This class implements {@link ReadOnlyManagementEndpoint}, so it is reachable by default (the management level is
+ * {@code DELEGATE}) and the application's own guards decide.  Set {@link Rest#management() @Rest(management)} to
+ * <js>"DENY"</js>, <js>"AUTHENTICATED"</js> or <js>"ROLES"</js> to restrict it.  The management check runs in front of any
+ * {@link RestGuardList} the application registers, and both must pass.  A refused request receives a bare
+ * {@code 403 Forbidden}.
+ *
  * <h2 class='section'>See Also:</h2><ul>
  * 	<li class='jc'>{@link VersionMixin}
  * 	<li class='jc'>{@link VersionProvider}
@@ -49,11 +59,10 @@ import org.apache.juneau.rest.server.servlet.*;
  * </ul>
  *
  * @serial exclude
- * @since 10.0.0
  */
 // @formatter:off
 @Rest(paths="/version/*")
-public class VersionServlet extends RestServlet {
+public class VersionServlet extends RestServlet implements ReadOnlyManagementEndpoint {
 
 	private static final long serialVersionUID = 1L;
 

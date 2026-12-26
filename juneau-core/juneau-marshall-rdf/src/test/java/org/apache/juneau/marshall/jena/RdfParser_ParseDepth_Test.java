@@ -26,8 +26,6 @@ import org.junit.jupiter.api.*;
 
 /**
  * Nesting-depth and malformed-input tests for {@link RdfParserSession} and {@link RdfStreamParserSession}.
- *
- * @since 10.0.0
  */
 class RdfParser_ParseDepth_Test extends TestBase {
 

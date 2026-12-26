@@ -84,8 +84,6 @@ import jakarta.servlet.*;
  * 	<li class='jc'>{@link CsrfBoundary}
  * 	<li class='jc'>{@link ServletFilterRegistration}
  * </ul>
- *
- * @since 10.0.0
  */
 public final class AdminBoundary {
 

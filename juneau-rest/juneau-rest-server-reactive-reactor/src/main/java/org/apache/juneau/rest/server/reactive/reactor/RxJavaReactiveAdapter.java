@@ -34,8 +34,6 @@ import io.reactivex.rxjava3.core.*;
  * 	<li>{@link Observable Observable&lt;T&gt;} &rarr; stream (converted to a {@link Flowable} with
  * 		{@link BackpressureStrategy#BUFFER} first, since {@code Observable} has no native backpressure).
  * </ul>
- *
- * @since 10.0.0
  */
 public class RxJavaReactiveAdapter implements ReactiveStreamsAdapter {
 

@@ -285,8 +285,8 @@ class ConsoleCards_Shell_Test extends TestBase {
 		assertEquals(Map.of("v", "/b"), c.get("r2"));
 	}
 
-	@Test void b02_csrfHeaderOnNonGetOnly() {
-		var calls = list(context("csrf").get("calls"));
+	@Test void b02_requestTokenHeaderOnNonGetOnly() {
+		var calls = list(context("requestToken").get("calls"));
 		assertEquals(Map.of("url", "/get", "method", "GET", "headers", Map.of("Accept", "application/json")), calls.get(0));
 		assertEquals(Map.of("url", "/post", "method", "POST", "headers", Map.of("Accept", "application/json", "X-My-Csrf", "tok-123")), calls.get(1));
 	}

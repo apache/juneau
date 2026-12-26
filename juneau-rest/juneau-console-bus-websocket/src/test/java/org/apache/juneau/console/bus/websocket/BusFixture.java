@@ -42,6 +42,8 @@ final class BusFixture {
 	static JsonMap post(MockRestClient client, Principal principal, String body, String...headers) throws Exception {
 		var r = client.post("/juneau-bus/session").userPrincipal(principal).contentString(body).contentType("application/json")
 			.header("Accept", "application/json");
+		if (headers.length == 0) // A state-changing request must carry a same-origin Origin under the default check.
+			r = r.header("Host", "app.example").header("Origin", "http://app.example");
 		for (var i = 0; i < headers.length; i += 2)
 			r = r.header(headers[i], headers[i + 1]);
 		return JsonMap.ofString(r.run().assertStatus(200).getContent().asString(), JsonParser.DEFAULT);

@@ -32,6 +32,8 @@ public class Order {
 	private long petId;
 	private String shipDate;
 	private OrderStatus status;
+	private double total;
+	private boolean expedited;
 
 	/**
 	 * Returns the order ID.
@@ -110,6 +112,46 @@ public class Order {
 	 */
 	public Order setStatus(OrderStatus value) {
 		status = value;
+		return this;
+	}
+
+	/**
+	 * Returns the order total in US dollars.
+	 *
+	 * @return The order total in US dollars.
+	 */
+	public double getTotal() {
+		return total;
+	}
+
+	/**
+	 * Sets the order total in US dollars.
+	 *
+	 * @param value The new value.
+	 * @return This object.
+	 */
+	public Order setTotal(double value) {
+		total = value;
+		return this;
+	}
+
+	/**
+	 * Returns whether the order ships with priority handling.
+	 *
+	 * @return <jk>true</jk> if the order is expedited.
+	 */
+	public boolean isExpedited() {
+		return expedited;
+	}
+
+	/**
+	 * Sets whether the order ships with priority handling.
+	 *
+	 * @param value The new value.
+	 * @return This object.
+	 */
+	public Order setExpedited(boolean value) {
+		expedited = value;
 		return this;
 	}
 }

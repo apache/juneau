@@ -69,8 +69,6 @@ import org.apache.juneau.marshall.collections.*;
  * 	<li class='jc'>{@link SearchOperatorSet}
  * 	<li class='jc'>{@link ViewDef}
  * </ul>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1168", // null (not an empty map) is the wire contract: a non-searchable column omits the search block; an empty map would read as searchable.
@@ -78,16 +76,28 @@ import org.apache.juneau.marshall.collections.*;
 })
 public final class Column {
 
+	/** The resize floor the client uses when {@link #minWidth(Integer)} is unset, in pixels. */
+	public static final int DEFAULT_MIN_WIDTH = 48;
+
 	private final String name;
 	private String label;
 	private String description;
 	private SearchType searchType;
 	private SearchOperatorSet operators;  // null means "inherit the table-level set".
 	private Render render;
+	private ExportFormat exportFormat;
 	private String href;
 	private String className;
 	private boolean defaultVisible = true;
 	private boolean html;
+	private Integer width;
+	private Integer minWidth;
+	private Integer maxWidth;
+	private boolean resizable = true;
+	private Integer priority;
+	private Aggregate aggregate;
+	private String aggregateFormat;
+	private boolean groupable;
 
 	private Column(String name) {
 		this.name = name;
@@ -177,6 +187,31 @@ public final class Column {
 	}
 
 	/**
+	 * Sets how this column's value is written by a server export.
+	 *
+	 * <p>
+	 * Only the format's id reaches the client column catalog (the conversion itself never does), so the browser's copy
+	 * and CSV download follow the same cell rules.  Unset means the server chooses from each value's type (see
+	 * {@link ExportFormat#defaultFor(Class)}) and the catalog carries no id.  Renderers and display templates never affect it.
+	 *
+	 * @param value The export format.  Can be <jk>null</jk> to unset.
+	 * @return This object.
+	 */
+	public Column exportFormat(ExportFormat value) {
+		exportFormat = value;
+		return this;
+	}
+
+	/**
+	 * Returns the export format.
+	 *
+	 * @return The export format, or <jk>null</jk> if unset (choose from the property type).
+	 */
+	public ExportFormat exportFormat() {
+		return exportFormat;
+	}
+
+	/**
 	 * Sets the row-data interpolation template this column's rendered cell links to.
 	 *
 	 * <p>
@@ -236,6 +271,156 @@ public final class Column {
 	}
 
 	/**
+	 * Sets the initial width of this column, in pixels.
+	 *
+	 * <p>
+	 * A width the user has stored through resizing wins over this value; this one is only the starting width.
+	 * Unset (the default) leaves the column at its natural width.  Checked by {@link TableSpec#validate()}.
+	 *
+	 * @param px The width in pixels.  Can be <jk>null</jk> to unset.
+	 * @return This object.
+	 */
+	public Column width(Integer px) {
+		width = px;
+		return this;
+	}
+
+	/**
+	 * Sets the narrowest width, in pixels, a user can resize this column to.
+	 *
+	 * <p>
+	 * The client uses {@value #DEFAULT_MIN_WIDTH} when unset.  Checked by {@link TableSpec#validate()}.
+	 *
+	 * @param px The minimum width in pixels.  Can be <jk>null</jk> to unset.
+	 * @return This object.
+	 */
+	public Column minWidth(Integer px) {
+		minWidth = px;
+		return this;
+	}
+
+	/**
+	 * Sets the widest width, in pixels, a user can resize this column to.
+	 *
+	 * <p>
+	 * Unset (the default) leaves the width unbounded apart from the client's auto-fit ceiling.  Checked by
+	 * {@link TableSpec#validate()}.
+	 *
+	 * @param px The maximum width in pixels.  Can be <jk>null</jk> to unset.
+	 * @return This object.
+	 */
+	public Column maxWidth(Integer px) {
+		maxWidth = px;
+		return this;
+	}
+
+	/**
+	 * Sets whether a user can resize this column.
+	 *
+	 * <p>
+	 * Defaults to <jk>true</jk>; only {@code false} is ever emitted by {@link #toCatalogMap()}.  The table-level
+	 * {@link TableSpec#columnResize(boolean)} switch applies first.
+	 *
+	 * @param v Whether the column can be resized.
+	 * @return This object.
+	 */
+	public Column resizable(boolean v) {
+		resizable = v;
+		return this;
+	}
+
+	/**
+	 * Sets the responsive priority of this column.
+	 *
+	 * <p>
+	 * Only used when the table sets {@link TableSpec#responsive(boolean) responsive}.  Priority 1 never folds into the
+	 * row detail; a higher number folds earlier when the table is too narrow.  Unset columns fold in reverse
+	 * declaration order, and the first column never folds.  Checked by {@link TableSpec#validate()}.
+	 *
+	 * @param value The priority, 1 or more.  Can be <jk>null</jk> to unset.
+	 * @return This object.
+	 */
+	public Column priority(Integer value) {
+		priority = value;
+		return this;
+	}
+
+	/**
+	 * Sets the footer total this column shows.
+	 *
+	 * <p>
+	 * Declaring one on any column gives the table a footer.  {@link Aggregate#SUM} and {@link Aggregate#AVG} need a
+	 * {@link SearchType#NUMERIC} column; {@link Aggregate#MIN} and {@link Aggregate#MAX} also take
+	 * {@link SearchType#TIMESTAMP} and {@link SearchType#VERSION}; {@link Aggregate#COUNT} takes any type.  Checked by
+	 * {@link TableSpec#validate()}.
+	 *
+	 * @param value The aggregate.  Can be <jk>null</jk> to unset.
+	 * @return This object.
+	 */
+	public Column aggregate(Aggregate value) {
+		aggregate = value;
+		return this;
+	}
+
+	/**
+	 * Returns the footer aggregate.
+	 *
+	 * @return The aggregate, or <jk>null</jk> if the column has no footer total.
+	 */
+	public Aggregate aggregate() {
+		return aggregate;
+	}
+
+	/**
+	 * Sets the display format of this column's footer total, when it differs from the cells above it.
+	 *
+	 * <p>
+	 * One of <js>"number"</js>, <js>"integer"</js>, <js>"percent"</js>, <js>"currency:CODE"</js> (for example
+	 * <js>"currency:USD"</js>), <js>"date"</js>, <js>"datetime"</js> or <js>"raw"</js>.  The browser formats it in the
+	 * reader's own locale; unset, a number shows with the locale's grouping.
+	 *
+	 * @param value The format token.  Can be <jk>null</jk> to unset.
+	 * @return This object.
+	 */
+	public Column aggregateFormat(String value) {
+		aggregateFormat = value;
+		return this;
+	}
+
+	/**
+	 * Returns the footer total's display format.
+	 *
+	 * @return The format token, or <jk>null</jk> if unset.
+	 */
+	public String aggregateFormat() {
+		return aggregateFormat;
+	}
+
+	/**
+	 * Sets whether viewers can group the table's rows by this column.
+	 *
+	 * <p>
+	 * A grouped table sorts by the group columns first, then by the viewer's own sort, and shows a collapsible header row
+	 * where the group value changes.  {@link TableSpec#groupBy(String...)} must name only groupable columns.
+	 *
+	 * @param value <jk>true</jk> to allow grouping by this column.
+	 * @return This object.
+	 */
+	public Column groupable(boolean value) {
+		groupable = value;
+		return this;
+	}
+
+	/**
+	 * Returns whether viewers can group by this column.
+	 *
+	 * @return <jk>true</jk> if the column is groupable.
+	 */
+	public boolean groupable() {
+		return groupable;
+	}
+
+	/**
 	 * Builds this column's catalog entry: {@code key} and {@code label} (and {@code description} when set) plus the display ({@code render},
 	 * {@code href}, {@code className}, {@code defaultVisible}) and search ({@code searchType},
 	 * {@code searchOperators}, {@code customOperators}) metadata, flattened onto one entry, in the form the
@@ -288,6 +473,24 @@ public final class Column {
 			m.put("defaultVisible", false);
 		if (html)
 			m.put("html", true);
+		if (width != null)
+			m.put("width", width);
+		if (minWidth != null)
+			m.put("minWidth", minWidth);
+		if (maxWidth != null)
+			m.put("maxWidth", maxWidth);
+		if (! resizable)
+			m.put("resizable", false);
+		if (priority != null)
+			m.put("priority", priority);
+		if (exportFormat != null)
+			m.put("exportFormat", exportFormat.id());
+		if (aggregate != null)
+			m.put("aggregate", aggregate.wire());
+		if (aggregateFormat != null)
+			m.put("aggregateFormat", aggregateFormat);
+		if (groupable)
+			m.put("groupable", true);
 		if (searchType != null) {
 			m.put("searchType", searchType.wire());
 			var effective = operators != null ? operators : tableDefault;
@@ -309,6 +512,31 @@ public final class Column {
 			}
 		}
 		return m;
+	}
+
+	/** @return The initial width in pixels, or <jk>null</jk> if unset. */
+	public Integer width() {
+		return width;
+	}
+
+	/** @return The minimum resize width in pixels, or <jk>null</jk> if unset. */
+	public Integer minWidth() {
+		return minWidth;
+	}
+
+	/** @return The maximum resize width in pixels, or <jk>null</jk> if unset. */
+	public Integer maxWidth() {
+		return maxWidth;
+	}
+
+	/** @return Whether a user can resize this column. */
+	public boolean resizable() {
+		return resizable;
+	}
+
+	/** @return The responsive priority, or <jk>null</jk> if unset. */
+	public Integer priority() {
+		return priority;
 	}
 
 	/** @return The column name. */
@@ -382,7 +610,7 @@ public final class Column {
 		if (opName == null)
 			return false;
 		for (var op : effectiveOperators())
-			if (op.name().equals(opName))
+			if (eq(op.name(), opName))
 				return true;
 		return false;
 	}

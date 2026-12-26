@@ -38,16 +38,39 @@
 	container-type: inline-size;
 }
 
-/* Saved-views bar: one row of picker, Save, Save as..., "..." and the unsaved note; the name field replaces it while naming. */
-.juneau-config-dialog .juneau-config-saved-bar {
+/* Saved-filters bar: one row of picker, Save, Save as..., Rename, Delete and the unsaved note; the name field replaces it while naming. */
+.juneau-config-dialog .juneau-config-filters-bar {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
 	gap: var(--jc-space-2);
 }
 
-.juneau-config-dialog .juneau-config-view-select {
+.juneau-config-dialog .juneau-config-filter-select {
 	min-width: 10em;
+}
+
+.juneau-config-ribbon-filters {
+	max-width: 14em;
+}
+
+.juneau-config-ribbon-filters:focus-visible,
+.juneau-config-dialog .juneau-config-filter-select:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+.juneau-config-dialog .juneau-config-filters-error,
+.juneau-config-dialog .juneau-config-filters-notice {
+	flex: 1 0 100%;
+	padding: var(--jc-space-1, 0.25em) var(--jc-space-2);
+	border: 1px solid currentColor;
+}
+
+.juneau-config-dialog .juneau-config-filters-error[hidden],
+.juneau-config-dialog .juneau-config-filters-notice[hidden],
+.juneau-config-dialog .juneau-config-reset-preset[hidden] {
+	display: none;
 }
 
 .juneau-config-dialog .juneau-config-name-field {
@@ -136,7 +159,7 @@
 .juneau-config-dialog .juneau-config-col-head,
 .juneau-config-dialog .juneau-config-col-row {
 	display: grid;
-	grid-template-columns: 20px 130px minmax(0, 150px) 112px 1fr 24px;
+	grid-template-columns: 20px 130px minmax(0, 150px) 112px 64px 56px 1fr 24px;
 	align-items: center;
 	gap: var(--jc-space-2);
 }
@@ -181,10 +204,16 @@
 }
 
 .juneau-config-dialog .juneau-config-col-label,
-.juneau-config-dialog .juneau-config-col-format {
+.juneau-config-dialog .juneau-config-col-format,
+.juneau-config-dialog .juneau-config-col-width {
 	min-width: 0;
 	width: 100%;
 }
+
+/* Freeze toggle: a column inside the frozen block keeps a bold label, the last one is also pressed. */
+.juneau-config-dialog .juneau-config-col-freeze { min-width: 0; padding-inline: var(--jc-space-1); }
+.juneau-config-dialog .juneau-config-col-frozen { font-weight: 600; }
+.juneau-config-dialog .juneau-config-reset-widths { margin-top: var(--jc-space-2); }
 
 .juneau-config-dialog .juneau-config-col-handle,
 .juneau-config-dialog .juneau-config-col-remove {
@@ -225,7 +254,10 @@
 	.juneau-config-dialog .juneau-config-col-head > .juneau-config-col-head-label,
 	.juneau-config-dialog .juneau-config-col-head > .juneau-config-col-head-format,
 	.juneau-config-dialog .juneau-config-col-head > .juneau-config-col-head-spacer,
+	.juneau-config-dialog .juneau-config-col-head > .juneau-config-col-head-width,
+	.juneau-config-dialog .juneau-config-col-head > .juneau-config-col-head-freeze,
 	.juneau-config-dialog .juneau-config-col-spacer,
+	.juneau-config-dialog .juneau-config-col-width-none,
 	.juneau-config-dialog .juneau-config-col-format-none {
 		display: none;
 	}
@@ -233,7 +265,9 @@
 	.juneau-config-dialog .juneau-config-col-name { grid-column: 2; grid-row: 1; }
 	.juneau-config-dialog .juneau-config-col-remove { grid-column: 3; grid-row: 1; }
 	.juneau-config-dialog .juneau-config-col-label,
-	.juneau-config-dialog .juneau-config-col-format { grid-column: 2; }
+	.juneau-config-dialog .juneau-config-col-format,
+	.juneau-config-dialog .juneau-config-col-width,
+	.juneau-config-dialog .juneau-config-col-freeze { grid-column: 2; }
 }
 
 /* Search and Sort lists, Options rows. */
@@ -345,7 +379,7 @@
 	min-height: var(--jc-space-5, 1.5em);
 }
 
-/* Naming a view swaps the whole row for the labelled name field. */
-.juneau-config-dialog .juneau-config-saved-bar[data-naming="true"] > :not(.juneau-config-name-field) {
+/* Naming a filter swaps the whole row for the labelled name field; its error line stays visible. */
+.juneau-config-dialog .juneau-config-filters-bar[data-naming="true"] > :not(.juneau-config-name-field):not(.juneau-config-filters-error) {
 	display: none;
 }

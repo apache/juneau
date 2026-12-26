@@ -53,8 +53,6 @@ import org.apache.juneau.commons.beanquery.*;
  * 	<jc>// where.sql():   "age" &gt; ? AND "name" = ?</jc>
  * 	<jc>// where.binds(): [21, Bob]</jc>
  * </p>
- *
- * @since 10.0.0
  */
 public final class SqlSearchCompiler {
 

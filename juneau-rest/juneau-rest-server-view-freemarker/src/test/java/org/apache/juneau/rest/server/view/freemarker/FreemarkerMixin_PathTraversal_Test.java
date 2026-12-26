@@ -41,8 +41,6 @@ import org.junit.jupiter.api.*;
  * MockRest does not URL-normalize request paths the way a real servlet container does, so
  * {@code @Path("/*") String path} receives the raw {@code ..} segments &mdash; which is what the
  * handler-layer boundary check is designed to catch. (Real-container coverage is deferred to the
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // Closeable test fixtures held in static fields; lifecycle managed by the test/framework, not a real leak.

@@ -262,7 +262,7 @@ const out = {};
 		capErrors: cap.length, message: cap.length ? cap[0].message : null,
 		from: cap.length ? cap[0].from : null, paintOn: cap.length ? cap[0].paintOn : null,
 		dropped: bus.history().filter(function (h) { return h.dropped; }).length,
-		consoleLogged: logs.error.filter(function (l) { return l.indexOf('E-JS-44') >= 0; }).length,
+		consoleLogged: logs.error.filter(function (l) { return l.includes('E-JS-44'); }).length,
 		nextDrainWorks: bus.publish('app.other', {})
 	};
 }
@@ -412,7 +412,7 @@ out.t19 = {
 	out.t20 = {
 		got: got, sinkThrow: sinkThrow,
 		consoleErrors: logs.error.filter(function (l) { return l.indexOf('[juneau-bus] E-JS-45: ') === 0; }).length,
-		sinkLogged: logs.error.some(function (l) { return l.indexOf('error sink threw: sink broke') >= 0; })
+		sinkLogged: logs.error.some(function (l) { return l.includes('error sink threw: sink broke'); })
 	};
 }
 
@@ -437,7 +437,7 @@ out.t19 = {
 		reclaim: bus.owner('other').claim('selection:changes'),
 		filterReleased: bus.owner('other').claim('filter:changes'),
 		afterDispose: card.publish('app.n', {}),
-		warned: logs.warn.some(function (l) { return l.indexOf("owner 'changes' is disposed; publish ignored") >= 0; })
+		warned: logs.warn.some(function (l) { return l.includes("owner 'changes' is disposed; publish ignored"); })
 	};
 }
 

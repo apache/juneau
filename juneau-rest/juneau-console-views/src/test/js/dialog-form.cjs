@@ -65,14 +65,14 @@ out.notes_value = notes.value === 'hi';
 out.notes_required = notes.required === true && notes.getAttribute('aria-required') === 'true';
 out.notes_maxLength = notes.maxLength === 500;
 out.notes_helpText = (function () { const h = dialog.querySelector('[data-juneau-help]'); return h?.textContent === 'help text'; })();
-out.notes_describedByHelp = (notes.getAttribute('aria-describedby') || '').indexOf('-help') >= 0;
+out.notes_describedByHelp = (notes.getAttribute('aria-describedby') || '').includes('-help');
 out.notes_errorSibling = (function () { const e = dialog.querySelector('[data-juneau-error-for]'); return e?.getAttribute('aria-live') === 'polite'; })();
 
 // toggle
 const notify = dialog.querySelector('[data-juneau-form-field="notify"]');
 out.notify_isCheckboxInput = notify.tagName === 'INPUT' && String(notify.type) === 'checkbox';
 out.notify_roleSwitch = notify.getAttribute('role') === 'switch';
-out.notify_toggleClass = (notify.className || '').indexOf('juneau-view-toggle') >= 0;
+out.notify_toggleClass = (notify.className || '').includes('juneau-view-toggle');
 out.notify_checkedFromToken = notify.checked === true && notify.getAttribute('aria-checked') === 'true';
 
 // checkbox (unchecked, required)

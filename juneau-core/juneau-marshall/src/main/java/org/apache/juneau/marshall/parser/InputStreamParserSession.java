@@ -122,7 +122,7 @@ public class InputStreamParserSession extends ParserSession {
 	 */
 	@Override /* Overridden from ParserSession */
 	public final ParserPipe createPipe(Object input) {
-		return setPipe(new ParserPipe(input, isDebug(), ctx.isAutoCloseStreams(), ctx.isUnbuffered(), getBinaryFormat()));
+		return setPipe(new ParserPipe(input, isDebug(), ctx.isAutoCloseStreams(), ctx.isUnbuffered(), getBinaryFormat()).setMaxInput(getMaxInput()));
 	}
 
 	@Override /* Overridden from ParserSession */

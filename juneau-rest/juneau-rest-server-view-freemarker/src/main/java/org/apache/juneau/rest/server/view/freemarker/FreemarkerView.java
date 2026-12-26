@@ -82,8 +82,6 @@ import org.apache.juneau.rest.server.view.*;
  * 	<li class='jc'>{@link FreemarkerViewRenderer}
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/FreemarkerViewSupport">FreeMarker View Support</a>
  * </ul>
- *
- * @since 10.0.0
  */
 public final class FreemarkerView implements View {
 

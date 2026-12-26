@@ -55,14 +55,14 @@ public final class UsersPageBuilders {
 					Column.create("lastName").label("Last name").searchType(SearchType.TEXT),
 					Column.create("userStatus").label("Status").render(PillRenders.userStatus()).searchType(SearchType.ENUM))
 				.columnConfig(true)
-				.ribbon(Ribbons.standard()
+				.ribbon(Ribbons.standard().exportButtons("export-copy", "csv")
 					.create(RibbonItem.dialog("add-user").title("+ Add user").symbol("plus")
 						.form("/console/users/form").endpoint("/console/users").method(Method.POST).onSuccess(OnSuccess.REDRAW))
 					.filter(RibbonItem.optionGroup("userStatus",
 						RibbonItem.option("active").title("Active").symbol("user_check").column("userStatus").value("$eq(ACTIVE)"),
 						RibbonItem.option("inactive").title("Inactive").symbol("user_x").column("userStatus").value("$eq(INACTIVE)"))
 						.title("User status").deselectable(true))
-					.export("excel", "pdf")
+					.exportOptional("excel", "pdf")
 					.build())
 				.rowActions(
 					RowAction.create("edit").label("Edit").form("/console/users/form?username={username}").present(Present.DIALOG)

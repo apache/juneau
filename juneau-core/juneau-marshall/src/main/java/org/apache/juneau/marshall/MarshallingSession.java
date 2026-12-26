@@ -174,7 +174,6 @@ public class MarshallingSession extends ContextSession implements ConverterSessi
 		 *
 		 * @param value The active view name.  Use <jk>null</jk> to disable view filtering for this call.
 		 * @return This object.
-		 * @since 10.0.0
 		 */
 		public SELF activeView(String value) {
 			activeView = value;
@@ -720,7 +719,6 @@ public class MarshallingSession extends ContextSession implements ConverterSessi
 	 * @see MarshallingContext.Builder#activeView(String)
 	 * @see MarshallingSession.Builder#activeView(String)
 	 * @return The active view for this session, or <jk>null</jk> if view filtering is not active.
-	 * @since 10.0.0
 	 */
 	public final String getActiveView() { return activeView; }
 
@@ -955,7 +953,6 @@ public class MarshallingSession extends ContextSession implements ConverterSessi
 	 * @return
 	 * 	<jk>true</jk> if bean property values should be validated against their {@code @Schema}-declared constraints
 	 * 	during parsing and serialization.
-	 * @since 10.0.0
 	 */
 	public final boolean isValidateSchema() { return ctx.isValidateSchema(); }
 

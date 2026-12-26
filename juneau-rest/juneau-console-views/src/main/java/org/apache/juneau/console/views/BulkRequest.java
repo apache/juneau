@@ -34,8 +34,6 @@ import org.apache.juneau.commons.bean.*;
  * 		<jc>// ... apply, then record the result under request.idempotencyKey ...</jc>
  * 	}
  * </p>
- *
- * @since 10.0.0
  */
 @BeanType(properties="ids,idempotencyKey")
 public final class BulkRequest {

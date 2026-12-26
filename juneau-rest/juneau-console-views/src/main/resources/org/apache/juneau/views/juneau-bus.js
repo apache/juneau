@@ -1236,6 +1236,9 @@
 		});
 	}
 
+	/** Last manual-retry time per bridge id, for the rate limit in retryBridge. */
+	const lastRetryAt = Object.create(null);
+
 	function disposeRecord(rec) {
 		if (rec.disposed) return;
 		rec.disposed = true;
@@ -1254,7 +1257,7 @@
 			setState(rec, 'closed');
 		}
 		rec.owner.dispose();                                         // clears bridge:<id> and claimed job: topics
-		if (bridges[rec.id] === rec) delete bridges[rec.id];
+		if (bridges[rec.id] === rec) { delete bridges[rec.id]; delete lastRetryAt[rec.id]; }
 	}
 
 	/**
@@ -1289,6 +1292,7 @@
 				return { detach: function () {} };
 			}
 			const bad = newRecord({ id: id, downstream: [], transport: source.transport });
+			bad.badSource = true;
 			fail(bad, 'E-JS-52', ': ' + problem);
 			return { detach: function () { disposeRecord(bad); } };
 		}
@@ -1298,6 +1302,34 @@
 		return { detach: function () { disposeRecord(rec); } };
 	}
 	NS.bus.attachSource = attachSource;
+
+	/** Minimum gap between two manual retries of the same bridge. */
+	const RETRY_MIN_MS = 2000;
+
+	/**
+	 * Retries a bridge now, skipping the rest of its backoff.  Works from `reconnecting`, `failed` and `closed`.
+	 * Returns false for an unknown or unusable bridge, for one that is `open` or `connecting`, and when the same
+	 * bridge was retried less than 2 seconds ago.
+	 *
+	 * @param {string} id The bridge id.
+	 * @returns {boolean} True when a new connection attempt was started.
+	 */
+	function retryBridge(id) {
+		const rec = Object.prototype.hasOwnProperty.call(bridges, id) ? bridges[id] : null;
+		if (!rec || rec.disposed || rec.badSource) return false;
+		if (rec.state === 'open' || rec.state === 'connecting') return false;
+		const now = bridgeTimers().now();
+		if (lastRetryAt[id] != null && now - lastRetryAt[id] < RETRY_MIN_MS) return false;
+		lastRetryAt[id] = now;
+		clearTimers(rec);
+		rec.attempt = 0;
+		rec.refusals = 0;
+		rec.error = null;
+		rec.nextRetryMs = 0;
+		connect(rec);
+		return true;
+	}
+	NS.bus.retryBridge = retryBridge;
 	// ---- end bridge runtime ----
 
 	// ---- frame codec ---------------------

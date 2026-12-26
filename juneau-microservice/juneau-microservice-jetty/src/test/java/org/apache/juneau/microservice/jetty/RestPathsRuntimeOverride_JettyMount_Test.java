@@ -50,8 +50,6 @@ import jakarta.servlet.*;
  * (the {@link org.apache.juneau.rest.server.server.RestContext RestContext} is constructed lazily on first request,
  * not at mount time), so users substitute via {@code getPaths()} or by leaning on SVL inside
  * {@code @Rest(paths=...)} elements.
- *
- * @since 10.0.0
  */
 @org.apache.juneau.testing.JettyMicroserviceTest
 @SuppressWarnings({

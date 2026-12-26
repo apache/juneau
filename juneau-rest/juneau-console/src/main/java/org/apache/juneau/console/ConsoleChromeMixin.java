@@ -105,8 +105,6 @@ import org.apache.juneau.rest.server.util.*;
  * <p>
  * Custom palettes aren't configured here. Author them in the FreeMarker chrome with {@code <@theme>}/{@code <@token>}
  * (see the {@link Theme} example), which emits the stock-theme {@code <link>} plus an inline override block.
- *
- * @since 10.0.0
  */
 // @formatter:off
 @Rest
@@ -269,6 +267,36 @@ public class ConsoleChromeMixin {
 
 	/** Classpath resource behind {@link #DASHBOARD_JS_PATH}. */
 	public static final String DASHBOARD_JS_RESOURCE = "/org/apache/juneau/console/juneau-dashboard.js";
+
+	/**
+	 * Context-root-absolute path of the dashboard layout editing runtime.
+	 */
+	public static final String DASHBOARD_LAYOUT_JS_PATH = "/juneau-console/juneau-dashboard-layout.js";
+
+	/**
+	 * {@link #DASHBOARD_LAYOUT_JS_PATH} minus the {@code /juneau-console} prefix.
+	 */
+	public static final String DASHBOARD_LAYOUT_JS_PATH_UNPREFIXED = "/juneau-dashboard-layout.js";
+
+	/**
+	 * Classpath resource behind {@link #DASHBOARD_LAYOUT_JS_PATH}.
+	 */
+	public static final String DASHBOARD_LAYOUT_JS_RESOURCE = "/org/apache/juneau/console/juneau-dashboard-layout.js";
+
+	/**
+	 * Context-root-absolute path of the connection-status runtime (header chip and stale markers).
+	 */
+	public static final String CONNECTION_JS_PATH = "/juneau-console/juneau-connection.js";
+
+	/**
+	 * {@link #CONNECTION_JS_PATH} minus the {@code /juneau-console} prefix.
+	 */
+	public static final String CONNECTION_JS_PATH_UNPREFIXED = "/juneau-connection.js";
+
+	/**
+	 * Classpath resource behind {@link #CONNECTION_JS_PATH}.
+	 */
+	public static final String CONNECTION_JS_RESOURCE = "/org/apache/juneau/console/juneau-connection.js";
 
 	/** Context-root-absolute path of the switcher card runtime. */
 	public static final String SWITCHER_JS_PATH = "/juneau-console/juneau-switcher.js";
@@ -546,6 +574,36 @@ public class ConsoleChromeMixin {
 	}
 
 	/**
+	 * [GET /juneau-console/juneau-dashboard-layout.js] &mdash; serve the dashboard layout editing runtime.
+	 *
+	 * @return The script.
+	 */
+	@RestGet(
+		path={DASHBOARD_LAYOUT_JS_PATH, DASHBOARD_LAYOUT_JS_PATH_UNPREFIXED},
+		summary="Console dashboard layout editing runtime",
+		description="Edit mode for a PageSpec dashboard that opts in with editableLayout(): reorder, resize and hide panels.",
+		swagger=@OpSwagger(ignore=true)
+	)
+	public HttpResource getDashboardLayoutJs() {
+		return ASSET_CACHE.serve(DASHBOARD_LAYOUT_JS_RESOURCE, JS_CONTENT_TYPE, CACHE_CONTROL);
+	}
+
+	/**
+	 * [GET /juneau-console/juneau-connection.js] &mdash; serve the connection-status runtime.
+	 *
+	 * @return The script.
+	 */
+	@RestGet(
+		path={CONNECTION_JS_PATH, CONNECTION_JS_PATH_UNPREFIXED},
+		summary="Console connection-status runtime",
+		description="The header connection chip, its retry button and the per-card stale markers of a page with bridges.",
+		swagger=@OpSwagger(ignore=true)
+	)
+	public HttpResource getConnectionJs() {
+		return ASSET_CACHE.serve(CONNECTION_JS_RESOURCE, JS_CONTENT_TYPE, CACHE_CONTROL);
+	}
+
+	/**
 	 * [GET /juneau-console/juneau-switcher.js] &mdash; serve the switcher card runtime.
 	 *
 	 * @return The script.
@@ -639,7 +697,7 @@ public class ConsoleChromeMixin {
 	 * {@code joblog} toolkit packs.
 	 *
 	 * @param req The current request.
-	 * @param path {@link #CHARTS_JS_PATH}, {@link #JOBLOG_JS_PATH}, {@link #DASHBOARD_JS_PATH} or {@link #SWITCHER_JS_PATH}.
+	 * @param path {@link #CHARTS_JS_PATH}, {@link #JOBLOG_JS_PATH}, {@link #DASHBOARD_JS_PATH}, {@link #DASHBOARD_LAYOUT_JS_PATH}, {@link #CONNECTION_JS_PATH} or {@link #SWITCHER_JS_PATH}.
 	 * @return The URL.
 	 * @throws IllegalArgumentException If {@code path} is neither.
 	 */
@@ -650,6 +708,10 @@ public class ConsoleChromeMixin {
 			return consoleMountUrl(req, JOBLOG_JS_PATH, JOBLOG_JS_RESOURCE);
 		if (DASHBOARD_JS_PATH.equals(path))
 			return consoleMountUrl(req, DASHBOARD_JS_PATH, DASHBOARD_JS_RESOURCE);
+		if (eq(DASHBOARD_LAYOUT_JS_PATH, path))
+			return consoleMountUrl(req, DASHBOARD_LAYOUT_JS_PATH, DASHBOARD_LAYOUT_JS_RESOURCE);
+		if (eq(CONNECTION_JS_PATH, path))
+			return consoleMountUrl(req, CONNECTION_JS_PATH, CONNECTION_JS_RESOURCE);
 		if (SWITCHER_JS_PATH.equals(path))
 			return consoleMountUrl(req, SWITCHER_JS_PATH, SWITCHER_JS_RESOURCE);
 		throw iaex("Unknown console asset '%s'.", path);

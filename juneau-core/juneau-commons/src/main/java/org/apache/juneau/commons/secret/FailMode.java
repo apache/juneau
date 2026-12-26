@@ -29,8 +29,6 @@ package org.apache.juneau.commons.secret;
  * <p>
  * Note this is orthogonal to a key simply being <i>absent</i> &mdash; a store that successfully answers "no secret
  * under this key" is not a failure and is never resolved through a {@link FailMode}.
- *
- * @since 10.0.0
  */
 public enum FailMode {
 

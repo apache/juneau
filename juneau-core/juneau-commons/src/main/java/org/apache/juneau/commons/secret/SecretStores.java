@@ -35,8 +35,6 @@ import org.apache.juneau.commons.inject.*;
  * {@link InMemorySecretStore} rather than silently becoming whatever store happens to be on the classpath (which, for
  * an environment-variable-backed provider, would quietly turn arbitrary env vars into secrets).  A consumer that
  * <i>wants</i> a classpath-contributed store can seed its {@link BeanStore} from {@link #fromServiceLoader()}.
- *
- * @since 10.0.0
  */
 public final class SecretStores {
 

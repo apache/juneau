@@ -29,8 +29,6 @@ import jakarta.servlet.http.*;
 
 /**
  * Tests for {@link AuthenticatedRequestWrapper}.
- *
- * @since 10.0.0
  */
 class AuthenticatedRequestWrapper_Test extends TestBase {
 

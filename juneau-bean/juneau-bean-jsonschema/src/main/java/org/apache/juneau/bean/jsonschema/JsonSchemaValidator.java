@@ -115,7 +115,6 @@ import org.apache.juneau.marshall.marshaller.*;
  *
  * @see PropertyValidator
  * @see JsonSchemaPropertyValidatorFactory
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S3776" // validateAgainst(), validateNumber() and validateObject() check many independent JSON Schema keywords in a single pass each

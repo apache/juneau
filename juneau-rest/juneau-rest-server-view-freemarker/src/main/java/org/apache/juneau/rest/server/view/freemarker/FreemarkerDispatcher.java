@@ -50,8 +50,6 @@ import freemarker.template.*;
  * 	<li class='jc'>{@link FreemarkerResource}
  * 	<li class='jic'>{@link RawTemplateDispatcher}
  * </ul>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // Closeables here are framework-managed and not owned/closed by this class; not a real leak.
@@ -70,7 +68,15 @@ public class FreemarkerDispatcher implements RawTemplateDispatcher {
 	/** Default template-cache flag &mdash; {@code true} (production-safe). */
 	public static final boolean DEFAULT_CACHE_TEMPLATES = true;
 
-	/** Default field-exposure flag &mdash; {@code true} (public-field DTOs render out of the box). */
+	/**
+	 * Default field-exposure flag &mdash; {@code true} (public-field DTOs render out of the box).
+	 *
+	 * <p>
+	 * When {@code true}, the {@code public} fields of the objects placed in a view's attribute map are readable from
+	 * templates in addition to their getters, so any public field of a model object is visible to the template author.
+	 * Pass only view-model objects that are meant to be rendered, or set this to {@code false} through the builder's
+	 * {@code exposeFields(false)} so templates see getters only.
+	 */
 	public static final boolean DEFAULT_EXPOSE_FIELDS = true;
 
 	private final String basePath;

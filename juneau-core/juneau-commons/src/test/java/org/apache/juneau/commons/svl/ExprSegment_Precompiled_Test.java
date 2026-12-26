@@ -70,7 +70,7 @@ class ExprSegment_Precompiled_Test extends TestBase {
 
 	@SafeVarargs
 	private static CountingResolver counting(VarFunction fn, Class<? extends Var>...vars) {
-		return new CountingResolver(VarResolver.create().functions(fn).vars(vars));
+		return new CountingResolver(VarResolver.create().allowFunctions("*").functions(fn).vars(vars));
 	}
 
 	private static Object astOf(TemplateSegment seg) throws Exception {
@@ -118,7 +118,7 @@ class ExprSegment_Precompiled_Test extends TestBase {
 	@Test void a04_nestedArgsEvaluatedOncePerResolve() throws Exception {
 		var fn = new CountingFn();
 		var echo = new EchoVar();
-		var vr = new CountingResolver(VarResolver.create().functions(fn).vars(echo));
+		var vr = new CountingResolver(VarResolver.create().allowFunctions("*").functions(fn).vars(echo));
 		var tpl = vr.compile("#{count(${E:name})}");
 		var ast = astOf(tpl.segments()[0]);
 		var s = vr.createSession();

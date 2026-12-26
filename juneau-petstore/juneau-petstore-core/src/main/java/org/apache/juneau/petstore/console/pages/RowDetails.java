@@ -99,7 +99,7 @@ public final class RowDetails {
 	 */
 	public static RowDetail order(Function<String,Order> lookup) {
 		return RowDetail.fromBean(Order.class, lookup).basePath("/console/orders").title("Order {id}").columns(2)
-			.section("Details", "id", "petId", "shipDate", "status")
+			.section("Details", "id", "petId", "shipDate", "status", "total", "expedited")
 			.label("petId", "Pet")
 			.tab(DetailTab.table("Pet", TableSpec.create("order-pet").rowType("Pet").dataMode(DataMode.CLIENT).dataUrl("/console/orders/pet/rows")
 				.columns(

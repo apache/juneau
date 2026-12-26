@@ -45,7 +45,5 @@
  * When no backend is installed, {@link org.apache.juneau.rest.server.observation.Observations#observe(String, String) Observations#observe(String, String)}
  * returns {@link org.apache.juneau.rest.server.observation.Observation#NOOP Observation#NOOP} &mdash; no timestamp taken,
  * no span opened, zero allocation beyond the try-with-resources scaffolding.
- *
- * @since 10.0.0
  */
 package org.apache.juneau.rest.server.observation;

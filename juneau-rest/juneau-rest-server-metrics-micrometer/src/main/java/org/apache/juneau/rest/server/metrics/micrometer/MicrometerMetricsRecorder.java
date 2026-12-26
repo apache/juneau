@@ -96,8 +96,6 @@ import io.micrometer.core.instrument.*;
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerObservability">Observability — Micrometer + OpenTelemetry</a>
  * 	<li class='link'><a class="doclink" href="https://micrometer.io/docs/concepts">Micrometer Concepts</a>
  * </ul>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192", // Duplicated literals (argument/property names) read more clearly inline than as constants

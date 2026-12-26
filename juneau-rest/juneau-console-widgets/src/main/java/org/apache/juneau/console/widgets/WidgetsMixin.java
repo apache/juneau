@@ -90,8 +90,6 @@ import org.apache.juneau.rest.server.util.*;
  * 	<li class='jc'>{@link CalendarDef}
  * 	<li class='jc'>{@link WidgetValidationProcessor}
  * </ul>
- *
- * @since 10.0.0
  */
 // @formatter:off
 @Rest(responseProcessors=WidgetsMixin.WidgetValidationProcessor.class, mergeResponseProcessorsIntoHost=true)
@@ -294,8 +292,6 @@ public class WidgetsMixin {
 	 * A resource that must serve a deliberately-invalid {@link Widget} can override the response-processor chain
 	 * entirely with a {@code @Bean ResponseProcessorList} factory method, which replaces the whole list. There is
 	 * no narrower, dedicated opt-out.
-	 *
-	 * @since 10.0.0
 	 */
 	public static class WidgetValidationProcessor implements ResponseProcessor {
 

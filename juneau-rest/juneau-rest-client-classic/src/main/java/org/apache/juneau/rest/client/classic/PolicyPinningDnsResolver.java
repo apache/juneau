@@ -32,8 +32,6 @@ import org.apache.juneau.http.remote.*;
  * It is installed only on the dedicated pinned pool of {@link SsrfGuardConnectionManager}, so every connection in that
  * pool is opened through the pin.  Ordinary (non-{@code @Remote}) requests lease from the other pool, which uses the
  * system resolver, and are completely unaffected.
- *
- * @since 10.0.0
  */
 final class PolicyPinningDnsResolver implements DnsResolver {
 

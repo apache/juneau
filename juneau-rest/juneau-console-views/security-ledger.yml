@@ -47,16 +47,16 @@ files:
     blob: ecd235af0e79731b571ef7c8a9c99ce653020384
     tier: 0
     tier-source: rules
-    status: reviewed-safe
+    status: needs-review
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-20"
     reviewed-tier: 0
     reviewer: haiku
-    note: Async job reference with capability-based access and proper URL handling.
+    note: ""
     depends-on:
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: f510ef477a066feade4cd1697d0d17531f170e70
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 72b247ca7d83c2fdefec5d1a1a9e614a052569ab
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: a09db8dcc5f9f33886b16625698ed8f74545ff9d
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 52a07e273d4ada3e0d4a3a7f616867b06c079027
   src/main/java/org/apache/juneau/console/views/AsyncJobRegistry.java:
     blob: 9d599f5599e3fbf3bd21b6624b9ee50d9841271a
     tier: 1
@@ -73,27 +73,27 @@ files:
     blob: 3ca56f8769c20d8ced0c2c56667a89c20a9c39a6
     tier: 1
     tier-source: rules
-    status: needs-review
+    status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: ""
+    note: "Job stream and cancel endpoints; lookup filtered by owner, subscriber count capped"
     depends-on:
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/sse/SseParserSession.java: f5001aa93c759b49a2e3ee0e57eb926e53f1f138
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
   src/main/java/org/apache/juneau/console/views/BadgeDef.java:
-    blob: 9979f2b47f124ccbea6c01586232bdb87e38e73f
+    blob: fcb5b82a9a02dfd8b3dbcd36f9f56dee4ad832e0
     tier: 1
     tier-source: rules
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "Badge definition builder with validation of same-origin paths, minimum refresh interval, and table references."
+    reviewer: sonnet
+    note: "Badge definition builder; paths checked as same-origin, refresh floor"
     depends-on: {}
   src/main/java/org/apache/juneau/console/views/BulkMutateDef.java:
     blob: de775cdf12e4abc47a03a27ce4bdc463c8ec3529
@@ -325,16 +325,16 @@ files:
     note: "Builder for quick-stat tiles and meters with bounded segment count, validated numeric ranges, and type checking."
     depends-on: {}
   src/main/java/org/apache/juneau/console/views/RegionDef.java:
-    blob: 9029812af62d4ee8b1a80ea1ca24ea917ae18b55
+    blob: 24d495a55a17fe9254fb901189f92cd17601447c
     tier: 1
     tier-source: rules
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "Region configuration bean with comprehensive validation: same-origin endpoints, cycle detection in configs, bounded charts, duplicate field key checks."
+    reviewer: sonnet
+    note: "Region definition builder; paths same-origin, config values restricted to plain types"
     depends-on: {}
   src/main/java/org/apache/juneau/console/views/RegionTable.java:
     blob: c18342cb02479325fd8bb3d14d34dd88fa132f6d
@@ -427,13 +427,13 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: "Row ids and segments validated by patterns; only declared servable properties projected; lookup failures return not-found"
+    note: "Row detail endpoints; key and id checked by fixed patterns, properties limited to a served set"
     depends-on:
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: 3af33e664f2573d145205bb838fae406eb5d7f5d
-      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: d5ca36b2be13a24392d5c5c97470ac5a1c53eb24
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassFormat.java: a09db8dcc5f9f33886b16625698ed8f74545ff9d
+      juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/ClassMeta.java: 52a07e273d4ada3e0d4a3a7f616867b06c079027
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
   src/main/java/org/apache/juneau/console/views/RowJobSubmit.java:
     blob: 1799297f9257aa60ec4ae6dd8a4b753acbb65da4
@@ -487,16 +487,16 @@ files:
     note: "Renderer id allowlist; validates against fixed Sets of preset ids."
     depends-on: {}
   src/main/java/org/apache/juneau/console/views/TableSpec.java:
-    blob: 0415b78339e755883270277ca07072f15ae7cb2a
+    blob: 6250cd946c79bb0ed3b46fef7e6b2ce45f069f74
     tier: 1
     tier-source: rules
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "Table spec builder; dataUrl/columnSearchHelpUrl validated, id matches pattern, all fields from validated sub-builders."
+    reviewer: sonnet
+    note: "Table spec builder; id, url-state names and params checked by fixed patterns"
     depends-on: {}
   src/main/java/org/apache/juneau/console/views/TerminalViewAccess.java:
     blob: d0473620ccb28bbf4fd204c0a1efe2a1facfd264
@@ -505,12 +505,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-20"
     reviewed-tier: 0
     reviewer: haiku
-    note: Functional interface defining access-control contract for terminal-view callers.
+    note: SPI callback interface with no implementation here
     depends-on:
-      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: ee572ec307e9cc807309022a962c8ad9262f92e1
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
   src/main/java/org/apache/juneau/console/views/TerminalViewDef.java:
     blob: b2b4a6eb962644041db756478a167d8a9d5ca6c0
     tier: 1
@@ -531,10 +531,10 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: Run id and token validated by pattern and page size capped at 2000 events
+    note: "Terminal view events helper; run id and token validated, page size capped"
     depends-on:
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json/JsonParserSession.java: d2480368982a4e275fe58d656b222644ee2b4006
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
@@ -559,10 +559,10 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: "TerminalViewMixin: plain library class with accessors and helpers in module juneau-console-views"
+    note: "Terminal view endpoint; access check precedes source lookup"
     depends-on:
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json/JsonParserSession.java: d2480368982a4e275fe58d656b222644ee2b4006
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
@@ -573,10 +573,10 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: "TerminalViewPage: plain library class with accessors and helpers in module juneau-console-views"
+    note: "Terminal view page value; event count and total size capped, token checked"
     depends-on:
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json/JsonParserSession.java: d2480368982a4e275fe58d656b222644ee2b4006
       juneau-rest/juneau-terminal-report:src/main/java/org/apache/juneau/terminal/report/JUnitXmlParser.java: d9f7e3072dee4fa354c9b06f032b2179ababd3ee
@@ -612,13 +612,13 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-17"
+    reviewed: "2026-12-20"
     reviewed-tier: 0
     reviewer: haiku
-    note: "Constants class defining DOM/CSS contract for view tables; no code paths."
+    note: constant names only
     depends-on:
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/filter/CsrfBoundary.java: 91ab902e6a06957494326ba16a41f262fcdced4c
-      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/filter/CsrfTokens.java: 62f586ccc5c44ac993ee1b022ea6c4e1c1961a1f
+      juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/filter/CsrfTokens.java: e12412f7b869244c90ac619baf5a776cb03455f4
   src/main/java/org/apache/juneau/console/views/ViewsMixin.java:
     blob: ed95a3a2ccd4cb84092a62c51a7210fca7c93f08
     tier: 1
@@ -626,10 +626,10 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: "Serves fixed classpath assets by constant path; symbol route name must match a lowercase alnum pattern up to 64 chars and svg with script is refused."
+    note: "Static asset mixin; symbol name checked by fixed pattern before use"
     depends-on:
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
   src/main/java/org/apache/juneau/console/views/VisibilityRule.java:

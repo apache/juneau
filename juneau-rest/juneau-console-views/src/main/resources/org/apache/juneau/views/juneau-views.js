@@ -155,6 +155,18 @@
 	const TABLE_SCROLL_CLASS = "juneau-view-table-scroll";
 	// A generic (Juneau-vocabulary) label applied to the scroll region ONLY when it actually overflows.
 	const TABLE_SCROLL_LABEL = "Table, horizontally scrollable";
+	// Label for a region that scrolls vertically (alone or together with horizontally).
+	const TABLE_SCROLL_LABEL_ANY = "Table, scrollable";
+	// Sticky header: the region attribute the CSS keys on, the author's length check, and the log code for a bad length.
+	const STICKY_ATTR = "data-juneau-sticky";
+	const STICKY_LENGTH_RE = /^\d+(\.\d+)?(px|em|rem|vh|dvh|svh|lvh|%)$/;
+	const STICKY_LENGTH_ERROR = "E-JS-134";
+	const STICKY_DEFAULT_HEIGHT_PROP = "--jc-table-max-height";
+	// Multi-column sort: the limit when neither the card nor the URL-state module says otherwise, and the log code for a bad limit.
+	const DEFAULT_MAX_SORT_KEYS = 8;
+	const SORT_LIMIT_ERROR = "E-JS-135";
+	const SORT_POS_CLASS = "juneau-view-sort-pos";
+	const SORT_HINT = "Shift-click to add a secondary sort.";
 	// Per-cell opt-out from the `.juneau-view-table td` clip/ellipsis default (see ViewTable.CELL_WRAP_CLASS).  Used
 	// by the named emitters' `class` facets and by any cell whose content is a panel rather than a line of text.
 	const CELL_WRAP_CLASS = "juneau-cell-wrap";
@@ -203,7 +215,9 @@
 
 	// View-level catalog keys copied verbatim onto view (defaultOrder is lifted separately).
 	const VIEW_KEYS = ["dataUrl", "rowType", "dataMode", "ribbon", "pollIntervalMs", "pausePollingWhileEditing",
-		"columnConfig", "cleanAddress", "primary", "copyLink", "savedViewsInRibbon", "rowActions", "rowClassRules", "urlState", "columnSearchHelpUrl"];
+		"columnConfig", "cleanAddress", "primary", "copyLink", "savedFiltersInRibbon", "filterPresets", "defaultFilter", "rowActions", "rowClassRules", "urlState", "columnSearchHelpUrl",
+		"exportUrl", "exportAsyncAbove", "exportMaxRows", "exportFilename", "stickyHeader", "maxSortKeys", "copyMaxRows", "keyboardGrid",
+		"freezeColumns", "columnResize", "responsive", "footer", "group"];
 
 	/**
 	 * Lift a datatables card's author catalog (`card.table`) into the SLOT_META envelope `paintSlotTable` consumes,
@@ -379,7 +393,8 @@
 				break;
 			}
 		}
-		return out;
+		// A default order, saved filter or preset can name more keys than the table allows; keep the first ones.
+		return out.slice(0, viewSortLimit(viewDef));
 	}
 
 	/** Loose value equality that also matches boolean true vs "true", 1 vs "1", etc. (JSON type coercion). */
@@ -438,7 +453,9 @@
 		if (url == null || String(url).trim() === "") return false;
 		const s = String(url);
 		if (hasUnsafeUrlChars(s)) return false;
-		if (s.indexOf("://") >= 0) return false;
+		if (s.includes("://")) {
+			return false;
+		}
 		if (s.startsWith("//")) return false;
 		const colon = s.indexOf(":");
 		const slash = s.indexOf("/");
@@ -1074,6 +1091,8 @@
 	 * a reload there would GET the current page).  `holdPosition` keeps the current page.
 	 */
 	function reloadTableData(d, holdPosition) {
+		footForceNext(d);
+		groupForceNext(d);
 		if (isInlineRows(d)) { d.draw(holdPosition ? false : undefined); return; }
 		if (holdPosition) d.ajax.reload(null, false); else d.ajax.reload();
 	}
@@ -1126,7 +1145,7 @@
 	function appendQueryParams(url, params) {
 		const keys = params ? Object.keys(params) : [];
 		if (keys.length === 0) return url;
-		const sep = url.indexOf("?") >= 0 ? "&" : "?";
+		const sep = url.includes("?") ? "&" : "?";
 		const qs = keys.map(function (k) { return encodeURIComponent(k) + "=" + encodeURIComponent(params[k]); }).join("&");
 		return url + sep + qs;
 	}
@@ -1260,25 +1279,15 @@
 			// JuneauDataTables.ajax's own data() stringifies it.  `opts.columns` is read at request time, so it is
 			// the full post-assembleFullColumnArray array (live dtIndex), not the catalog-only one built above.
 			data: function (d) {
-				if (!ribbon) return d;
-				const columnSearches = ribbon.ribbonColumnSearches(viewDef, activeState(), opts.columns);
-				const userSearch = {};
-				(d.columns || []).forEach(function (c, i) {
-					if (c?.search?.value) userSearch[i] = c.search.value;
-				});
-				const merged = ribbon.mergeColumnSearches(userSearch, columnSearches);
-				Object.keys(merged).forEach(function (i) {
-					d.columns = d.columns || [];
-					d.columns[i] = d.columns[i] || {};
-					d.columns[i].search = d.columns[i].search || { value: "", regex: false };
-					d.columns[i].search.value = merged[i];
-				});
-				// A ribbon filter may target a column the author marked searchable:false (no search box); the
-				// server skips non-searchable columns, so without this the filter would be silently dropped.  The
-				// server's own column/operator checks still apply - this flag is not an authorization boundary.
-				Object.keys(columnSearches || {}).forEach(function (i) {
-					d.columns[i].searchable = true;
-				});
+				buildServerRequest(opts, viewDef, deps, d);
+				const aggs = deps?.footerAggregates ? deps.footerAggregates(d) : null;
+				if (aggs) {
+					d.juneau = { ...d.juneau, aggregates: aggs };
+				}
+				const groups = deps?.groupRequest ? deps.groupRequest(d) : null;
+				if (groups) {
+					d.juneau = { ...d.juneau, groups: groups };
+				}
 				return d;
 			},
 			// URL-only params (any `param:`-scoped ribbon option; applyNestedScope wraps this to add the
@@ -1293,6 +1302,42 @@
 					jqXHR.setRequestHeader(csrf.headerName, csrf.token);
 			}
 		});
+	}
+
+	/**
+	 * Completes a DataTables request body `d` for a server-mode table: merges column-scoped ribbon filters into the
+	 * per-column searches (ANDed with any existing per-column user search via ribbon.mergeColumnSearches).  Shared by
+	 * the table's `data` hook and the server export, so an export carries exactly the filters the table shows.
+	 * `opts.columns` is read at call time, so it is the full post-assembleFullColumnArray array (live dtIndex), not the
+	 * catalog-only one.  Returns `d`.
+	 */
+	function buildServerRequest(opts, viewDef, deps, d) {
+		const ribbon = NS.ribbon;
+		if (!ribbon) {
+			return d;
+		}
+		const activeState = deps?.ribbonActiveState ? deps.ribbonActiveState() : {};
+		const columnSearches = ribbon.ribbonColumnSearches(viewDef, activeState, opts.columns);
+		const userSearch = {};
+		(d.columns || []).forEach(function (c, i) {
+			if (c?.search?.value) {
+				userSearch[i] = c.search.value;
+			}
+		});
+		const merged = ribbon.mergeColumnSearches(userSearch, columnSearches);
+		Object.keys(merged).forEach(function (i) {
+			d.columns = d.columns || [];
+			d.columns[i] = d.columns[i] || {};
+			d.columns[i].search = d.columns[i].search || { value: "", regex: false };
+			d.columns[i].search.value = merged[i];
+		});
+		// A ribbon filter may target a column the author marked searchable:false (no search box); the
+		// server skips non-searchable columns, so without this the filter would be silently dropped.  The
+		// server's own column/operator checks still apply - this flag is not an authorization boundary.
+		Object.keys(columnSearches || {}).forEach(function (i) {
+			d.columns[i].searchable = true;
+		});
+		return d;
 	}
 
 	/**
@@ -1581,8 +1626,16 @@
 			if (th.classList.contains("juneau-view-select-th")
 				|| th.classList.contains("juneau-view-detail-th")
 				|| th.classList.contains("juneau-view-actions-th")) return;
-			if (closest.call(e.target, "input, button, a, .juneau-view-col-search-icon, .juneau-view-col-sort-icon, span.dt-column-order"))
+			if (closest.call(e.target, "input, button, a, .juneau-view-col-search-icon, .juneau-view-col-sort-icon, span.dt-column-order")) {
+				// Any sort-control click (plain or Shift) is announced once the order changes.
+				if (closest.call(e.target, "span.dt-column-order, .juneau-view-col-sort-icon")) {
+					ctx._sortAnnounce = true;
+				}
+				if (e.shiftKey) {
+					guardShiftSort(table, ctx, e, th);
+				}
 				return;
+			}
 			e.stopImmediatePropagation();
 			e.preventDefault();
 		}, true);
@@ -1605,23 +1658,243 @@
 			const hidden = def?.visible === false;
 			if (hidden) return;
 			if (!isSynthetic && def.orderable !== false)
-				ensureHeaderSortControl(header, col, ctx.dataTable);
+				ensureHeaderSortControl(header, col, ctx.dataTable, ctx, table);
 			if (!isSynthetic && def.searchable !== false)
 				renderHeaderSearchIcon(header, col, ctx, table);
 		});
+		wireSortChain(table, ctx);
+	}
+
+	/** The sort-key limit a view declares, quietly: its valid {@code maxSortKeys}, otherwise the shared cap. */
+	function viewSortLimit(viewDef) {
+		const cap = Number(NS.urlState?.MAX_SORT_KEYS) || DEFAULT_MAX_SORT_KEYS;
+		const v = viewDef?.maxSortKeys;
+		return Number.isInteger(v) && v >= 1 && v <= cap ? v : cap;
+	}
+
+	/**
+	 * The most sort keys a viewer may stack on {@code ctx}'s table: the card's {@code maxSortKeys} when it is a whole
+	 * number from 1 to the shared cap, otherwise the shared cap (the URL-state module's limit, 8).  A bad value is
+	 * logged once (E-JS-135) and ignored.
+	 */
+	function sortKeyLimit(ctx) {
+		const cap = Number(NS.urlState?.MAX_SORT_KEYS) || DEFAULT_MAX_SORT_KEYS;
+		const v = ctx?.viewDef?.maxSortKeys;
+		if (v == null) {
+			return cap;
+		}
+		if (Number.isInteger(v) && v >= 1 && v <= cap) {
+			return v;
+		}
+		if (!ctx._sortLimitWarned) {
+			ctx._sortLimitWarned = true;
+			console.warn("[juneau-views] " + SORT_LIMIT_ERROR + ": maxSortKeys '" + v + "' is not a whole number from 1 to " + cap + "; using " + cap);
+		}
+		return cap;
+	}
+
+	/**
+	 * The sort keys that are really in force.  DataTables 2 keeps a key whose Shift-click cycle reached "none" in
+	 * {@code order()} with an empty direction (it sorts nothing); that is not a position in the chain.
+	 */
+	function activeSortKeys(dt) {
+		return (dt.order() || []).filter(function (k) { return k?.[1]; });
+	}
+
+	/** The data-column index a header cell sorts, or -1. */
+	function sortColumnIndex(th, ctx) {
+		const raw = th?.getAttribute?.("data-dt-column");
+		if (raw != null && raw !== "" && Number.isInteger(Number(raw))) {
+			return Number(raw);
+		}
+		try {
+			const i = ctx?.dataTable?.column?.(th)?.index?.();
+			return Number.isInteger(i) ? i : -1;
+		} catch (e) { return -1; } // NOSONAR javascript:S2486 -- an unresolvable header simply is not a sort target
+	}
+
+	/**
+	 * Runs ahead of DataTables' own handler for a Shift-click on a DT2 sort control.  With a limit of 1 the click is
+	 * replayed as a plain click (Shift adds nothing).  At the limit, a Shift-click that would ADD a key is swallowed and
+	 * announced.  Otherwise the click is swallowed and applied here with the shared cycle (ascending, descending, then
+	 * removed), because DataTables 2's own Shift-click cycle leaves an empty placeholder key behind that needs one more
+	 * click to clear; the order change is then announced.
+	 */
+	function guardShiftSort(table, ctx, e, th) {
+		const dt = ctx?.dataTable;
+		if (!dt || typeof dt.order !== "function") {
+			return;
+		}
+		const sortCtl = e.target.closest?.("span.dt-column-order, .juneau-view-col-sort-icon");
+		if (!sortCtl || sortCtl.dataset?.juneauSortOwn === "1") {
+			return; // the DT1 control handles Shift itself
+		}
+		const limit = sortKeyLimit(ctx);
+		if (limit <= 1) {
+			e.stopImmediatePropagation();
+			e.preventDefault();
+			sortCtl.dispatchEvent(new window.MouseEvent("click", { bubbles: true, cancelable: true, shiftKey: false }));
+			return;
+		}
+		const idx = sortColumnIndex(th, ctx);
+		const current = activeSortKeys(dt);
+		const present = current.some(function (k) { return k[0] === idx; });
+		if (!present && current.length >= limit) {
+			e.stopImmediatePropagation();
+			e.preventDefault();
+			ctx._sortAnnounce = false;
+			announce(table, ANNOUNCE.sortLimit(limit));
+			return;
+		}
+		if (idx < 0) {
+			return;
+		}
+		e.stopImmediatePropagation();
+		e.preventDefault();
+		ctx._sortAnnounce = true;
+		cycleColumnOrder(dt, idx, true, limit);
+	}
+
+	/** The title text of column {@code idx} for sort names and announcements. */
+	function sortColumnName(ctx, idx) {
+		const dt = ctx.dataTable;
+		let header = null;
+		try { header = dt.column(idx).header(); } catch (e) { /* column gone */ } // NOSONAR javascript:S2486 -- best-effort lookup; the options fall-back below covers it
+		const t = header?.querySelector?.(".dt-column-title")?.textContent?.trim();
+		if (t) {
+			return t;
+		}
+		const def = (ctx.optsColumns || [])[idx];
+		return String(def?.title ?? def?.data ?? "column");
+	}
+
+	/**
+	 * Brings every sort affordance in line with the live order: position numerals (only with 2+ keys), {@code aria-sort}
+	 * on every visible sorted header, and each control's accessible name and hint.  Hidden sorted columns keep their
+	 * place in the numbering and are counted in the announcement.  Announces only after a Shift-driven change.
+	 */
+	function refreshSortChain(table, ctx) {
+		const dt = ctx?.dataTable;
+		if (!dt || typeof dt.order !== "function" || typeof dt.columns !== "function") {
+			return;
+		}
+		const order = activeSortKeys(dt);
+		const total = order.length;
+		const limit = sortKeyLimit(ctx);
+		let hidden = 0;
+		const parts = [];
+		order.forEach(function (k) {
+			let visible = true;
+			try { visible = dt.column(k[0]).visible(); } catch (e) { /* column gone */ } // NOSONAR javascript:S2486 -- an unknown column counts as visible
+			if (visible) {
+				parts.push(sortColumnName(ctx, k[0]) + " " + (k[1] === "desc" ? "descending" : "ascending"));
+			} else {
+				hidden++;
+			}
+		});
+		dt.columns().every(function () { // NOSONAR javascript:S3776 - one flat pass over a column header: the add, flip, remove and limit branches read best together
+			const col = this; // NOSONAR javascript:S7740 -- DataTables columns().every() binds `this` to the column API
+			const th = typeof col.header === "function" ? col.header() : null;
+			if (!th?.querySelector) {
+				return;
+			}
+			const idx = col.index();
+			const pos = order.findIndex(function (k) { return k?.[0] === idx; });
+			if (pos >= 0 && total > 1) {
+				th.dataset.sortPos = String(pos + 1);
+				th.dataset.sortTotal = String(total);
+			} else {
+				delete th.dataset.sortPos;
+				delete th.dataset.sortTotal;
+			}
+			const flex = th.querySelector("div.dt-column-header") || th;
+			const ctl = th.querySelector("span.dt-column-order");
+			let numeral = th.querySelector("." + SORT_POS_CLASS);
+			if (pos >= 0 && total > 1 && ctl) {
+				if (!numeral) {
+					numeral = document.createElement("span");
+					numeral.className = SORT_POS_CLASS;
+					numeral.setAttribute("aria-hidden", "true");
+					flex.insertBefore(numeral, ctl.nextSibling); // NOSONAR javascript:S7768 -- the Node test-harness DOM shim implements insertBefore/appendChild only
+				}
+				numeral.textContent = String(pos + 1);
+			} else if (numeral) {
+				numeral.remove();
+			}
+			if (pos >= 0) {
+				th.setAttribute("aria-sort", order[pos][1] === "desc" ? "descending" : "ascending");
+				th.dataset.juneauAriaSort = "1";
+			} else if (th.dataset.juneauAriaSort === "1") {
+				th.removeAttribute("aria-sort");
+				delete th.dataset.juneauAriaSort;
+			}
+			if (ctl) {
+				const name = th.querySelector(".dt-column-title")?.textContent?.trim() || "column";
+				let label = "Sort " + name;
+				if (pos >= 0) {
+					label += ", " + (order[pos][1] === "desc" ? "descending" : "ascending");
+					if (total > 1) {
+						label += ", position " + (pos + 1) + " of " + total;
+					}
+				}
+				ctl.setAttribute("aria-label", label);
+				if (limit > 1) {
+					ctl.setAttribute("title", SORT_HINT);
+				} else {
+					ctl.removeAttribute("title");
+				}
+			}
+		});
+		if (ctx._sortAnnounce) {
+			ctx._sortAnnounce = false;
+			if (total > 0) {
+				announce(table, ANNOUNCE.sortedBy(parts, hidden));
+			}
+		}
+	}
+
+	/** Refreshes the sort affordances now and after every order or draw change of this table's own DataTable. */
+	function wireSortChain(table, ctx) {
+		const dt = ctx.dataTable;
+		if (typeof dt.on === "function" && ctx._sortChainFor !== dt) {
+			ctx._sortChainFor = dt;
+			const onChange = function (e) {
+				if (e?.target && e.target !== table) {
+					return;
+				}
+				refreshSortChain(table, ctx);
+			};
+			dt.on("order.dt", onChange);
+			dt.on("draw.dt", onChange);
+		}
+		refreshSortChain(table, ctx);
 	}
 
 	/** DT2 already emits {@code span.dt-column-order}; DT1 does not, so inject a Juneau sort control. */
-	function ensureHeaderSortControl(header, col, dt) {
+	function ensureHeaderSortControl(header, col, dt, ctx, table) {
 		const flex = header.querySelector("div.dt-column-header") || header;
 		let orderSpan = header.querySelector("span.dt-column-order");
 		if (!orderSpan) {
 			orderSpan = document.createElement("span");
 			orderSpan.className = "dt-column-order juneau-view-col-sort-icon";
 			flex.appendChild(orderSpan);
+			orderSpan.dataset.juneauSortOwn = "1";
 			orderSpan.addEventListener("click", function (e) {
 				e.stopPropagation();
-				cycleColumnOrder(dt, col.index());
+				const limit = ctx ? sortKeyLimit(ctx) : DEFAULT_MAX_SORT_KEYS;
+				const additive = !!e.shiftKey && limit > 1;
+				// Set before the cycle: the draw it triggers runs synchronously and is what consumes the flag.
+				if (ctx) {
+					ctx._sortAnnounce = true;
+				}
+				if (!cycleColumnOrder(dt, col.index(), additive, limit)) {
+					if (ctx) {
+						ctx._sortAnnounce = false;
+					}
+					if (table) {
+						announce(table, ANNOUNCE.sortLimit(limit));
+					}
+				}
 			});
 		}
 		// Header order is label, search icon, sort control: the sort control is last (right-aligned), so keep
@@ -1643,21 +1916,55 @@
 				if (e.key !== "Enter" && e.key !== " " && e.key !== "Spacebar") return;
 				e.preventDefault();
 				e.stopPropagation();
-				orderSpan.click();
+				// A synthetic click carries the Shift state, so Shift+Enter / Shift+Space reaches DataTables (or the
+				// DT1 control above) as the additive sort a Shift-click is.
+				orderSpan.dispatchEvent(new window.MouseEvent("click", { bubbles: true, cancelable: true, shiftKey: !!e.shiftKey }));
 			});
 		}
 	}
 
-	function cycleColumnOrder(dt, idx) {
-		if (!dt || typeof dt.order !== "function") return;
-		const current = dt.order() || [];
-		let dir = null;
-		for (const entry of current) {
-			if (entry?.[0] === idx) { dir = entry[1]; break; }
+	/**
+	 * Cycles the sort of column {@code idx}.  Plain (the default): replaces the order with this one column, ascending,
+	 * then descending, then none.  {@code additive} (Shift): adds the column as the lowest-priority key ascending, or
+	 * cycles an existing key ascending, then descending, then removes it (a sole key goes back to ascending instead).
+	 * Mirrors DataTables 2's Shift-click so both generations behave alike.  Returns {@code false} only when an
+	 * additive add is refused because the order already holds {@code max} keys (the order is left alone).
+	 */
+	function cycleColumnOrder(dt, idx, additive, max) { // NOSONAR javascript:S3776 - one decision table over the DataTables order states, kept in one place
+		if (!dt || typeof dt.order !== "function") {
+			return false;
 		}
-		if (dir === "asc") dt.order([[idx, "desc"]]).draw();
-		else if (dir === "desc") dt.order([]).draw();
-		else dt.order([[idx, "asc"]]).draw();
+		const current = activeSortKeys(dt);
+		let pos = -1;
+		for (let i = 0; i < current.length; i++) {
+			if (current[i]?.[0] === idx) { pos = i; break; }
+		}
+		const dir = pos >= 0 ? current[pos][1] : null;
+		if (!additive) {
+			if (dir === "asc") {
+				dt.order([[idx, "desc"]]).draw();
+			} else if (dir === "desc") {
+				dt.order([]).draw();
+			} else {
+				dt.order([[idx, "asc"]]).draw();
+			}
+			return true;
+		}
+		const next = current.map(function (k) { return [k[0], k[1]]; });
+		if (pos < 0) {
+			if (next.length >= (max || DEFAULT_MAX_SORT_KEYS)) {
+				return false;
+			}
+			next.push([idx, "asc"]);
+		} else if (dir === "asc") {
+			next[pos][1] = "desc";
+		} else if (next.length === 1) {
+			next[0][1] = "asc";
+		} else {
+			next.splice(pos, 1);
+		}
+		dt.order(next).draw();
+		return true;
 	}
 
 	function renderHeaderSearchIcon(header, col, ctx, table) {
@@ -2192,10 +2499,94 @@
 	 * The live-announcer's message catalog: one small constant map so every announced string is defined
 	 * in one place and tests can compare exact text.  A function entry builds a message from its argument.
 	 */
+	/** Formats a count in the reader's own locale (the browser default), never a fixed one. */
+	function formatCount(n) {
+		return Number(n).toLocaleString();
+	}
+
 	const ANNOUNCE = {
 		searchNotApplied: function (title) { return "Search for '" + title + "' not applied."; },
 		linkCopied: "Link copied.",
-		linkCopyFailed: "Could not copy link."
+		columnsFolded: function (n) { return n + (n === 1 ? " column" : " columns") + " moved to row details"; },
+		pageOf: function (n, total) { return "Page " + n + " of " + total; },
+		gridHelpTitle: "Table keyboard shortcuts",
+		gridHelpClose: "Close",
+		linkCopyFailed: "Could not copy link.",
+		linkTooLong: "The link is too long to copy; save the filter instead.",
+		filterApplied: function (name) { return "Applied " + name; },
+		filterSaved: function (name) { return "Saved " + name; },
+		filterDeleted: function (name) { return "Deleted " + name; },
+		filterRenamed: function (from, to) { return "Renamed " + from + " to " + to; },
+		filterReset: function (name) { return "Reset " + name + " to its preset"; },
+		rowsUpdated: function (n) { return n + (n === 1 ? " row updated" : " rows updated"); },
+		rowsRemoved: function (n) { return n + (n === 1 ? " row removed" : " rows removed"); },
+		sortedBy: function (parts, hidden) {
+			const hiddenText = hidden + (hidden === 1 ? " hidden column" : " hidden columns");
+			if (parts.length === 0) {
+				return "Sorted by " + hiddenText + ".";
+			}
+			let msg = "Sorted by " + parts.join(", then ");
+			if (hidden > 0) {
+				msg += ", and " + hiddenText;
+			}
+			return msg + ".";
+		},
+		sortLimit: function (n) { return "Sort limit of " + n + " columns reached."; },
+		copyKindCsv: "Download CSV",
+		copyKindCsvPage: "Download page as CSV",
+		copyKindLabel: function (name, page) { return "Copy " + (page ? "page " : "") + "as " + name; },
+		copyAria: function (label, n) {
+			if (n > 0) {
+				return label + " (" + n + " selected row" + (n === 1 ? "" : "s") + ")";
+			}
+			return label;
+		},
+		copyTruncated: function (verb, count, total) { return verb + " first " + formatCount(count) + " of " + formatCount(total) + " rows."; },
+		copyDone: function (verb, count, kindName) { return verb + " " + formatCount(count) + " " + (count === 1 ? "row" : "rows") + " as " + kindName + "."; },
+		copyMissing: function (n) { return " " + formatCount(n) + " selected " + (n === 1 ? "row was" : "rows were") + " not available."; },
+		copyEmptyOne: "The selected row is not available.",
+		copyEmptyMany: function (n) { return formatCount(n) + " selected rows are not available."; },
+		copyEmptyNone: "Nothing to copy.",
+		copyFailed: "Copy failed. Use Download CSV instead.",
+		verbCopied: "Copied",
+		verbDownloaded: "Downloaded",
+		exportStarted: function (rows) { return Number.isFinite(rows) ? "Export started: " + formatCount(rows) + " rows" : "Export started"; },
+		exportReady: function (rows) { return Number.isFinite(rows) ? "Export ready: " + formatCount(rows) + " rows" : "Export ready"; },
+		exportReadyLink: "Export ready, download link available",
+		footLabelPage: "(this page)",
+		footLabelAll: "(all matching rows)",
+		footCellName: function (label, title) { return label + ": " + title; },
+		footUpdated: "Total updated.",
+		footNoValues: "no values",
+		footApprox: "approximate, the first rows only",
+		footStale: "may be out of date",
+		footUnavailable: "The server did not return totals.",
+		groupBarLabel: "Row grouping",
+		groupBy: "Group by",
+		groupThenBy: "Then by",
+		groupOff: "No grouping",
+		groupNone: "(none)",
+		groupRows: function (n) { return n === 1 ? "1 row" : formatCount(n) + " rows"; },
+		groupToggleLabel: function (title, value, rows, expanded) { return title + ": " + value + (rows ? ", " + rows : "") + ", " + (expanded ? "expanded" : "collapsed"); },
+		groupContinued: "(continued)",
+		groupToggled: function (value, expanded) { return value + (expanded ? " expanded." : " collapsed."); },
+		groupApplied: function (titles) { return "Grouped by " + titles.join(", then ") + "."; },
+		groupRemoved: "Grouping removed.",
+		groupDirLabel: function (title, desc) { return "Group order for " + title + ": " + (desc ? "descending" : "ascending"); },
+		groupCollapseAll: "Collapse all",
+		groupExpandAll: "Expand all",
+		groupAllCollapsed: "All groups collapsed.",
+		groupAllExpanded: "All groups expanded.",
+		groupSelect: "Select group",
+		groupSelectLabel: function (value) { return "Select the rows in " + value; },
+		groupSelected: function (n, value, loadedOnly) { return "Selected " + formatCount(n) + (n === 1 ? " row" : " rows") + " in " + value + (loadedOnly ? " (the loaded rows only)." : "."); },
+		groupOverflow: "There are too many groups to count, so group totals are not shown.",
+		groupPartial: "partial, the first rows only",
+		groupPartialWarn: "Group counts and totals cover only the first rows the server read.",
+		groupStale: "may be out of date",
+		groupUnavailable: "The server did not return group totals.",
+		selectedHidden: function (n, hidden) { return n + " selected, " + hidden + " hidden \u00b7"; },
+		filtersRemoved: function (n) { return n + (n === 1 ? " saved filter" : " saved filters") + " from an older version " + (n === 1 ? "was" : "were") + " removed."; }
 	};
 
 	/** Locates (or lazily creates) `table`'s live-announcer element, as the DataTables wrapper's next sibling. */
@@ -2627,7 +3018,7 @@
 			return true;
 		if (t.startsWith("/"))
 			return !isProtocolRelativeUrl(t);
-		return lower.indexOf(":") < 0;
+		return !lower.includes(":");
 	}
 
 	function clearElementChildren(el) {
@@ -2686,7 +3077,15 @@
 		}
 	}
 
-	function appendSanitizedMarkdownChild(n, to, doc) {
+	/**
+	 * Hard cap on the markdown copier's rebuild-tree depth, the same 200 as {@code SANITIZED_HTML_MAX_DEPTH}.  The two
+	 * copy functions call each other once per level of nesting, so deeply nested input (thousands of levels of one
+	 * allowed tag) would otherwise exhaust the call stack and throw a {@code RangeError}.  Nodes past the cap are
+	 * dropped with their subtree.
+	 */
+	const MARKDOWN_MAX_DEPTH = 200;
+
+	function appendSanitizedMarkdownChild(n, to, doc, depth) {
 		if (!n) return;
 		if (n.nodeType === 3) {
 			const text = n.nodeValue == null ? "" : String(n.nodeValue);
@@ -2695,21 +3094,26 @@
 			return;
 		}
 		if (n.nodeType !== 1) return;
+		if (depth > MARKDOWN_MAX_DEPTH) {
+			return;
+		}
 		const tag = n.tagName ? String(n.tagName).toUpperCase() : "";
 		if (MARKDOWN_DROP_TAGS[tag]) return;
 		if (!MARKDOWN_ALLOWED_TAGS[tag]) {
-			copySanitizedMarkdownChildren(n, to, doc);
+			copySanitizedMarkdownChildren(n, to, doc, depth + 1);
 			return;
 		}
 		const dest = doc.createElement(tag.toLowerCase());
 		copyAllowedMarkdownAttrs(n, dest);
-		copySanitizedMarkdownChildren(n, dest, doc);
+		copySanitizedMarkdownChildren(n, dest, doc, depth + 1);
 		to.appendChild(dest);
 	}
 
-	function copySanitizedMarkdownChildren(from, to, doc) {
+	function copySanitizedMarkdownChildren(from, to, doc, depth) {
 		if (!from || !to || !from.childNodes) return;
-		for (const n of from.childNodes) appendSanitizedMarkdownChild(n, to, doc);
+		for (const n of from.childNodes) {
+			appendSanitizedMarkdownChild(n, to, doc, depth);
+		}
 	}
 
 	/**
@@ -2756,7 +3160,7 @@
 			return;
 		}
 		if (!res.wrap) return;
-		copySanitizedMarkdownChildren(res.wrap, el, res.doc);
+		copySanitizedMarkdownChildren(res.wrap, el, res.doc, 0);
 	}
 
 	// ------------------------------------------------------------------------------------------------------
@@ -2824,7 +3228,7 @@
 			return true;
 		if (t.startsWith("/"))
 			return !isProtocolRelativeUrl(t);
-		return !t.startsWith("#") && lower.indexOf(":") < 0;
+		return !t.startsWith("#") && !lower.includes(":");
 	}
 
 	/** Copies `name` from `from` to `to` when its value is an integer in [min,max].  Rejects everything else. */
@@ -3387,7 +3791,9 @@
 	 */
 	function probeTargetIndex(key, currentIndex, enabled) { // NOSONAR javascript:S3776 -- encodes a views/widgets state machine; complexity is inherent.
 		const n = enabled.length;
-		if (n === 0 || enabled.indexOf(true) < 0) return -1;
+		if (n === 0 || !enabled.includes(true)) {
+			return -1;
+		}
 		if (key === "Home") {
 			for (let i = 0; i < n; i++) if (enabled[i]) return i;
 			return -1;
@@ -4211,6 +4617,7 @@
 			publishDetail(ctx, tr.getAttribute(ROW_ID_ATTR), false, ctx._detailGeneration?.get(tr) || 0);
 			notifyPollPausedChange(ctx);
 			modelTable(table)?._rowCollapsed(tr);
+			gridRefresh(table, ctx);
 			return;
 		}
 		expandDetailRow(table, ctx, viewDef, tpl, dt, tr, row);
@@ -4811,7 +5218,12 @@
 				const shown = cell.querySelector(".juneau-edit-value");
 				if (shown) shown.textContent = newValue;
 			}
-			if (typeof pencil.focus === "function") pencil.focus();
+			if (gridActive(ctx) && ctx._grid) {
+				gridSetCursor(table, ctx, cell, true);
+			} else if (typeof pencil.focus === "function") {
+				pencil.focus();
+			}
+			scheduleRowFlush(table, ctx);
 		}
 		function commit() {
 			if (state.busy || state.done) return;
@@ -4838,6 +5250,12 @@
 				error.textContent = o.message || "The change could not be saved.";
 				error.hidden = false;
 				if (typeof field.focus === "function") field.focus();
+			}).catch(function (e) {
+				state.busy = false;
+				field.disabled = false;
+				state.failed = true;
+				error.textContent = e?.message || "The change could not be saved.";
+				error.hidden = false;
 			});
 		}
 		field.addEventListener("keydown", function (e) {
@@ -4903,7 +5321,7 @@
 	}
 
 	// NOSONAR javascript:S3776 -- encodes a views/widgets state machine; complexity is inherent.
-	function expandDetailRow(table, ctx, viewDef, tpl, dt, tr, row, initialTabId) { // NOSONAR javascript:S107,javascript:S3776 - one expand sequence sharing the detail context
+	function expandDetailRow(table, ctx, viewDef, tpl, dt, tr, row, initialTabId) { // NOSONAR javascript:S3776 - one expand sequence sharing the detail context, which also makes S107 inherent
 		const gen = (ctx._detailGeneration.get(tr) || 0) + 1;
 		ctx._detailGeneration.set(tr, gen);
 		const rowId = tr.getAttribute(ROW_ID_ATTR);
@@ -4945,6 +5363,10 @@
 		if (panel.parentNode?.classList) panel.parentNode.classList.add(CELL_WRAP_CLASS);
 		tr.classList.add("juneau-view-detail-open");
 		setDetailToggleExpanded(tr, true);
+		if (ctx._layout) {
+			layoutSyncFold(table, ctx, [tr]);
+		}
+		gridRefresh(table, ctx);
 		// The panel is in the document now, so an opted-in view is already suspending its poll - say so on this
 		// click rather than up to a second later, when the pill would still be claiming to be live.
 		notifyPollPausedChange(ctx);
@@ -5358,6 +5780,9 @@
 	function refreshSelectAllHeaderState(table, ctx) {
 		const selectionState = ctx.selectionState;
 		if (!selectionState) return;
+		if (typeof ctx.refreshCopyButtons === "function") {
+			ctx.refreshCopyButtons();
+		}
 		const allCb = table.querySelector(".juneau-view-select-all-checkbox");
 		if (!allCb) return;
 		let selectable = 0, selected = 0;
@@ -5628,7 +6053,12 @@
 
 		function refresh(count) {
 			el.hidden = count === 0;
-			countEl.textContent = count > 0 ? (count + " selected \u00b7") : "";
+			const hidden = count > 0 ? groupHiddenSelected(table) : 0;
+			let summary = "";
+			if (count > 0) {
+				summary = hidden > 0 ? ANNOUNCE.selectedHidden(count, hidden) : (count + " selected \u00b7");
+			}
+			countEl.textContent = summary;
 			clearLink.hidden = count === 0;
 			if (actions.length === 1) actionTrigger.textContent = (actions[0].label || actions[0].id) + " selected (" + count + ")";
 		}
@@ -5751,12 +6181,16 @@
 			if (typeof pending?.catch === "function") pending.catch(function () { /* already logged by the pipeline */ }); // NOSONAR javascript:S2486 -- a rejected confirm (unregistered renderer) is logged where it is raised
 			return;
 		}
-		buildFallbackConfirmModal(opts, table, selectionState);
+		buildFallbackConfirmModal(opts, table, selectionState).catch(function (e) {
+			reportBulkFailure("E-JS-26", "bulk confirm dialog failed: '" + (e?.message || e) + "'", table);
+		});
 	}
 
 	/** Hands a confirmed bulk action to the executor; read at click time so the executor can change independently. */
 	function runBulkActionDeferred(action, table, ctx, selectionState, ids) {
-		runBulkAction(action, table, ctx, selectionState, ids);
+		runBulkAction(action, table, ctx, selectionState, ids).catch(function (e) {
+			reportBulkFailure("E-JS-26", "bulk action '" + action.id + "' failed: '" + (e?.message || e) + "'", table);
+		});
 	}
 
 	/**
@@ -5901,7 +6335,7 @@
 			.then(function (resp) {
 				if (resp.status === 404) return { status: "notFound" };
 				if (!resp.ok) return { status: "failed", message: "HTTP " + resp.status, httpStatus: resp.status };
-				return readBodyText(resp).then(function (text) {
+				return readBodyText(resp).then(function (text) { // NOSONAR javascript:S9381 - nested on purpose: the inner promise carries the response in scope and its outcome must settle before the outer step continues; flattening would reorder events
 					const result = parseActionResult(text);
 					// A bare 2xx (no typed result) is a success, exactly as the single-row path treats it.
 					if (!result || normalizeOutcome(result) === "success") return { status: "succeeded" };
@@ -5945,23 +6379,36 @@
 	}
 
 	/** Runs the per-row writes at most BULK_PER_ROW_CONCURRENCY at a time; resolves to `{succeeded, notFound, failed}` id lists. */
-	async function submitPerRowBulk(action, table, ctx, selectionState, ids) {
+	function submitPerRowBulk(action, table, ctx, selectionState, ids) {
 		const out = { succeeded: [], notFound: [], failed: [], failedStatus: {} };
 		const queue = ids.slice();
-		const inFlight = new Set();
-		while (queue.length || inFlight.size) {
-			while (queue.length && inFlight.size < BULK_PER_ROW_CONCURRENCY) {
-				const id = queue.shift();
-				const p = submitRowActionForId(action, table, id, selectionState.snapshots[id], ctx, null).then(function (o) {
-					out[o.status].push(id);
-					if (o.status === "failed") out.failedStatus[id] = o.httpStatus || 0;
-					inFlight.delete(p);
-				});
-				inFlight.add(p);
+		let inFlight = 0;
+		return new Promise(function (resolve) {
+			// A completion refills the free slots, so no more than BULK_PER_ROW_CONCURRENCY run at once and there is no await inside a loop.
+			function pump() {
+				while (queue.length && inFlight < BULK_PER_ROW_CONCURRENCY) {
+					const id = queue.shift();
+					inFlight++;
+					submitRowActionForId(action, table, id, selectionState.snapshots[id], ctx, null).then(function (o) {
+						out[o.status].push(id);
+						if (o.status === "failed") {
+							out.failedStatus[id] = o.httpStatus || 0;
+						}
+						inFlight--;
+						pump();
+					}, function () {
+						out.failed.push(id);   // a write that rejected outright still counts as failed
+						out.failedStatus[id] = 0;
+						inFlight--;
+						pump();
+					});
+				}
+				if (! queue.length && inFlight === 0) {
+					resolve(out);
+				}
 			}
-			if (inFlight.size) await Promise.race(inFlight);
-		}
-		return out;
+			pump();
+		});
 	}
 
 	/**
@@ -6083,7 +6530,7 @@
 						return { outcome: "refusal", message: transportRefusal(resp.status, boundary, parseJsonSafe(text)).message };
 					});
 				}
-				return readBodyText(resp).then(function (text) {
+				return readBodyText(resp).then(function (text) { // NOSONAR javascript:S9381 - nested on purpose: the inner promise carries the response in scope and its outcome must settle before the outer step continues; flattening would reorder events
 					const result = parseActionResult(text);
 					if (!result) return { outcome: "success", result: null };
 					return { outcome: normalizeOutcome(result), message: result.message, result: result };
@@ -6908,8 +7355,834 @@
 		}
 	}
 
+	// ---- Server-side filtered export ----------------------------------------------------------------------------
+
+	/** Log code for an `exportUrl` that is missing or not on this site. */
+	const EXPORT_ORIGIN_ERROR = "E-JS-133";
+
+	/** A server-chosen download filename is used only when it matches this; anything else gets a safe local name. */
+	const EXPORT_FILENAME_PATTERN = /^[A-Za-z0-9._-]{1,100}$/;
+
+	/** Longest server message shown for a 400, 413 or 429 export response. */
+	const EXPORT_MESSAGE_MAX = 300;
+
 	/**
-	 * Requests cancellation of a running job (fail-closed CSRF POST to the job's cancelUrl).  The SERVER is
+	 * Wires a table context for server export: records whether `exportUrl` is usable (relative or same-origin),
+	 * installs `ctx.runServerExport` for the ribbon's export buttons, and creates the abort controller that closes the
+	 * export's progress stream when the table is torn down.  Runs before the ribbon is built.
+	 */
+	function installServerExport(ctx, viewDef) {
+		const wanted = (viewDef.ribbon || []).some(function (a) { return a?.type === "export" && a.mode === "server"; });
+		ctx.exportUrlOk = typeof viewDef.exportUrl === "string" && isTrustedJobUrl(viewDef.exportUrl);
+		if (wanted && !ctx.exportUrlOk && !ctx.__exportOriginWarned) {
+			ctx.__exportOriginWarned = true;
+			console.error("[juneau-views] " + EXPORT_ORIGIN_ERROR + ": exportUrl must be set and same-origin");
+		}
+		ctx.exportBusy = false;
+		ctx.exportJobActive = false;
+		ctx.exportAbort = typeof AbortController === "function" ? new AbortController() : null;
+		ctx.runServerExport = function (format) { runServerExport(ctx, viewDef, format); };
+	}
+
+	/** Releases the export's progress stream and busy state (table teardown). */
+	function releaseServerExport(ctx, keepToasts) {
+		try { if (ctx.exportAbort) ctx.exportAbort.abort(); } catch (e) { /* already aborted */ } // NOSONAR javascript:S2486 -- best-effort cleanup
+		ctx.exportAbort = null;
+		ctx.exportBusy = false;
+		ctx.exportJobActive = false;
+		if (keepToasts === true) {
+			return; // a rebuild keeps a finished export's toast (and its Download link)
+		}
+		if (ctx._exportToast?.el?.remove) {
+			ctx._exportToast.el.remove();
+		}
+		ctx._exportToast = null;
+		(ctx._exportKept || []).forEach(function (h) { if (h?.el?.remove) h.el.remove(); });
+		ctx._exportKept = [];
+	}
+
+	/** The data keys of the visible, non-synthetic columns, in display order. */
+	function exportColumnKeys(ctx) {
+		const dt = ctx?.dataTable;
+		const cols = ctx?.optsColumns || [];
+		const keys = [];
+		if (!dt || typeof dt.column !== "function") {
+			return keys;
+		}
+		cols.forEach(function (c, i) {
+			if (!c || c._juneau || typeof c.data !== "string" || c.data === "") {
+				return;
+			}
+			if (dt.column(i).visible()) {
+				keys.push(c.data);
+			}
+		});
+		return keys;
+	}
+
+	/** The table's live DataTables request (search, order, per-column search) with the paging reset to "everything". */
+	function exportRequestSnapshot(ctx) {
+		const dt = ctx.dataTable;
+		const order = typeof dt?.order === "function" ? (dt.order() || []) : [];
+		return {
+			draw: 0,
+			start: 0,
+			length: -1,
+			search: { value: typeof dt?.search === "function" ? (dt.search() || "") : "", regex: false },
+			// DataTables keeps an entry with an empty direction after a sort is cleared but never sends it; neither do we.
+			order: order.filter(function (o) { return o?.[1] === "asc" || o?.[1] === "desc"; }).map(function (o) { return { column: o[0], dir: o[1] }; }),
+			columns: (ctx.optsColumns || []).map(function (c, i) {
+				return {
+					data: typeof c?.data === "string" ? c.data : null,
+					name: c?.name || "",
+					searchable: c?.searchable !== false,
+					orderable: c?.orderable !== false,
+					search: { value: typeof dt?.column === "function" ? (dt.column(i).search() || "") : "", regex: false }
+				};
+			})
+		};
+	}
+
+	/** The export request: URL (ribbon and URL-state params, nested scope), request headers (including the security token) and JSON body. */
+	function buildExportRequest(ctx, viewDef, format, keys) {
+		const deps = { ribbonActiveState: function () { return ctx.activeState || {}; } };
+		const request = buildServerRequest({ columns: ctx.optsColumns }, viewDef, deps, exportRequestSnapshot(ctx));
+		request.length = -1;   // a marker only; the server pages the export itself
+		const ribbon = NS.ribbon;
+		const extra = { ...(ribbon ? ribbon.ribbonQueryParams(viewDef, ctx.activeState || {}) : {}), ...urlStateRequestParams(ctx) };
+		const scope = ctx.nestedScope;
+		if (scope?.param) {
+			const pid = typeof scope.parentId === "function" ? scope.parentId() : scope.parentId;
+			if (pid != null && String(pid) !== "") {
+				extra[scope.param] = pid;
+			}
+		}
+		const headers = { "Content-Type": "application/json", "Accept": "application/json" };
+		const csrf = resolveServerCsrf(ctx.table);
+		if (csrf) {
+			headers[csrf.headerName] = csrf.token;
+		}
+		return {
+			url: appendQueryParams(viewDef.exportUrl, extra),
+			headers: headers,
+			body: JSON.stringify({ format: format, columns: keys, request: request })
+		};
+	}
+
+	/** The text shown for a failed export response: the server's own message for 400, 413 and 429, else only the status. */
+	function exportErrorText(status, text) {
+		if (status !== 400 && status !== 413 && status !== 429) {
+			return "HTTP " + status;
+		}
+		let msg = null;
+		try {
+			const o = JSON.parse(text);
+			if (o && typeof o.message === "string") {
+				msg = o.message;
+			}
+		} catch (e) { msg = text; } // NOSONAR javascript:S2486 -- a non-JSON body is used as plain text
+		msg = (msg == null ? "" : String(msg)).trim();
+		if (msg === "") {
+			return "HTTP " + status;
+		}
+		return msg.length > EXPORT_MESSAGE_MAX ? msg.substring(0, EXPORT_MESSAGE_MAX) : msg;
+	}
+
+	/** The download filename: the server's own when it is plain, else the view's `exportFilename` (or id) plus the format's extension. */
+	function exportFilenameFrom(contentDisposition, viewDef, format) {
+		const cd = typeof contentDisposition === "string" ? contentDisposition : "";
+		const star = /filename\*\s*=\s*UTF-8''([^;]+)/i.exec(cd);
+		const plain = /filename\s*=\s*"?([^";]+)"?/i.exec(cd);
+		const candidates = [];
+		if (star) {
+			try { candidates.push(decodeURIComponent(star[1].trim())); } catch (e) { /* undecodable: ignored */ } // NOSONAR javascript:S2486 -- an undecodable name falls through to the next candidate
+		}
+		if (plain) {
+			candidates.push(plain[1].trim());
+		}
+		for (const name of candidates) {
+			if (EXPORT_FILENAME_PATTERN.test(name)) {
+				return name;
+			}
+		}
+		const base = String(viewDef.exportFilename || viewDef.id || "export").replaceAll(/[^A-Za-z0-9._-]/g, "_");
+		return (base + "." + String(format).replaceAll(/[^A-Za-z0-9]/g, "")).substring(0, 100);
+	}
+
+	/** Saves a blob through a temporary link, then releases its object URL. */
+	function saveExportBlob(blob, name) {
+		const url = URL.createObjectURL(blob);
+		const a = document.createElement("a");
+		a.setAttribute("href", url);
+		a.download = name;
+		a.rel = "noopener";
+		document.body.appendChild(a);
+		a.click();
+		a.remove();
+		setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+	}
+
+	/** Disables (or re-enables) every enabled export button and flags it busy for assistive tech. */
+	function setExportBusy(ctx, busy) {
+		(ctx._exportButtons || []).forEach(function (b) {
+			b._exportBusy = busy;
+			b.disabled = busy || b._appDisabled === true;   // never re-enable a button the application disabled
+			if (busy) {
+				b.setAttribute("aria-busy", "true");
+			} else {
+				b.removeAttribute("aria-busy");
+			}
+		});
+	}
+
+	/**
+	 * Shows (replacing any previous) the export toast: text, an optional Cancel button, an optional Download link (only
+	 * for an address the caller already trusted), and a Close button.  Built with textContent and setAttribute only.
+	 * Returns the toast handle `{el, text, download}`.
+	 */
+	function showExportToast(ctx, message, opts) {
+		const o = opts || {};
+		const prev = ctx._exportToast;
+		if (prev?.download) {   // an undismissed Download link stays until closed
+			ctx._exportKept ||= [];
+			ctx._exportKept.push(prev);
+		} else if (prev?.el?.remove) {
+			prev.el.remove();
+		}
+		const toast = document.createElement("div");
+		toast.className = "juneau-view-bulk-toast jc-export-toast " + (o.error ? "juneau-view-bulk-toast-alert" : "juneau-view-bulk-toast-status");
+		toast.setAttribute("role", "group");
+		toast.setAttribute("aria-label", "Export");
+		const text = document.createElement("span");
+		text.className = "jc-export-toast-text";
+		text.textContent = message;
+		toast.appendChild(text);
+		const handle = { el: toast, text: text, download: null, cancel: null };
+		if (typeof o.cancel === "function") {
+			const cancelBtn = document.createElement("button");
+			cancelBtn.type = "button";
+			cancelBtn.className = "jc-export-toast-cancel";
+			cancelBtn.textContent = "Cancel";
+			cancelBtn.addEventListener("click", function () {
+				cancelBtn.disabled = true;
+				o.cancel();
+			});
+			toast.appendChild(cancelBtn);
+			handle.cancel = cancelBtn;
+		}
+		if (typeof o.download === "string") {
+			const link = document.createElement("a");
+			link.className = "jc-export-toast-download";
+			link.setAttribute("href", o.download);
+			link.setAttribute("download", "");
+			link.rel = "noopener";
+			link.textContent = "Download";
+			toast.appendChild(link);
+			handle.download = link;
+		}
+		const closeBtn = document.createElement("button");
+		closeBtn.type = "button";
+		closeBtn.className = "juneau-view-bulk-toast-close";
+		closeBtn.textContent = "Close";
+		closeBtn.addEventListener("click", function () {
+			toast.remove();
+			if (ctx._exportToast === handle) {
+				ctx._exportToast = null;
+			}
+			if (ctx._exportKept) {
+				ctx._exportKept = ctx._exportKept.filter(function (h) { return h !== handle; });
+			}
+		});
+		toast.appendChild(closeBtn);
+		document.body.appendChild(toast);
+		if (handle.download && ctx.exportKeyboard === true && exportFocusUnmoved(ctx) && typeof handle.download.focus === "function") {
+			handle.download.focus();
+		}
+		ctx._exportToast = handle;
+		return handle;
+	}
+
+	/**
+	 * Whether the keyboard focus is still where the export started: nowhere in particular (the disabled button gave it
+	 * up) or on that button.  A user who moved on, say into Search, keeps their focus.
+	 */
+	function exportFocusUnmoved(ctx) {
+		const a = document.activeElement;
+		return !a || a === document.body || a === ctx._exportOrigin;
+	}
+
+	/** Reports a failed export to the live region and the toast. */
+	function failExport(ctx, message) {
+		const msg = "Export failed: " + message;
+		announce(ctx.table, msg);
+		showExportToast(ctx, msg, { error: true });
+	}
+
+	// ==================================================================================================================
+	// COPY AS TSV / MARKDOWN AND CLIENT CSV DOWNLOAD  (the ribbon's `export` item with mode `copy`)
+	// ==================================================================================================================
+
+	/** Log code for a `copyMaxRows` that is not a whole number from 1 to {@link COPY_LIMIT_MAX}. */
+	const COPY_LIMIT_ERROR = "E-JS-136";
+	const COPY_LIMIT_DEFAULT = 10000;
+	const COPY_LIMIT_MAX = 100000;
+	/** The first characters a spreadsheet reads as a formula; the same set the server's CSV writer guards. */
+	const COPY_FORMULA_CHARS = "=+-@\t\n\r";
+	const COPY_KIND_NAMES = { tsv: "TSV", markdown: "Markdown", csv: "CSV" };
+
+	/** The text with a single quote in front when its first character would be read as a formula; empty text is unchanged. */
+	function copyGuard(text) {
+		return text !== "" && COPY_FORMULA_CHARS.includes(text.at(0)) ? "'" + text : text;
+	}
+
+	/** A finite number as plain decimal text, never in exponent form. */
+	function copyNumberText(n) {
+		const s = String(n);
+		const e = s.search(/[eE]/);
+		if (e < 0) {
+			return s;
+		}
+		const exp = Number(s.substring(e + 1));
+		let mantissa = s.substring(0, e);
+		const sign = mantissa.startsWith("-") ? "-" : "";
+		if (sign) {
+			mantissa = mantissa.substring(1);
+		}
+		const dot = mantissa.indexOf(".");
+		const digits = mantissa.replace(".", "");
+		const pos = (dot < 0 ? mantissa.length : dot) + exp;
+		if (pos <= 0) {
+			return sign + "0." + "0".repeat(-pos) + digits;
+		}
+		if (pos >= digits.length) {
+			return sign + digits + "0".repeat(pos - digits.length);
+		}
+		return sign + digits.substring(0, pos) + "." + digits.substring(pos);
+	}
+
+	/** A value as the text of a string cell: strings as they are, objects as compact JSON, anything else its string form. */
+	function copyRawText(value) {
+		if (typeof value === "string") {
+			return value;
+		}
+		if (value !== null && typeof value === "object") {
+			try { return JSON.stringify(value); } catch (e) { return String(value); } // NOSONAR javascript:S2486 -- an unserializable object falls back to its string form
+		}
+		return String(value);
+	}
+
+	/** A date as ISO-8601 in the server's form: whole seconds carry no fraction, anything else the milliseconds. */
+	function copyIsoText(date) {
+		const text = date.toISOString();
+		return text.endsWith(".000Z") ? text.slice(0, -5) + "Z" : text;
+	}
+
+	/**
+	 * One cell as `{text, guard}`: `guard` says the text is a string cell the formula guard applies to.  Numbers and
+	 * booleans are never guarded.  `fmt` is the column's `exportFormat` id; unset infers from the JS value.
+	 */
+	function copyCell(value, fmt) {
+		if (value == null) {
+			return { text: "", guard: false };
+		}
+		const str = function (guard) { return { text: copyRawText(value), guard: guard }; };
+		const num = function () {
+			if (typeof value === "number") {
+				return { text: Number.isFinite(value) ? copyNumberText(value) : "", guard: false };
+			}
+			return str(true);
+		};
+		switch (fmt) {
+			case "unsafe-raw": return str(false);
+			case "raw": case "custom": return str(true);
+			case "number": return num();
+			case "bool": return typeof value === "boolean" ? { text: String(value), guard: false } : str(true);
+			case "iso":
+				if (typeof value === "number" || Object.prototype.toString.call(value) === "[object Date]") {
+					try { return { text: copyIsoText(new Date(value)), guard: true }; } catch (e) { return str(true); } // NOSONAR javascript:S2486 -- an invalid date falls back to its raw text
+				}
+				return str(true);
+			default:
+				if (typeof value === "number") {
+					return num();
+				}
+				if (typeof value === "boolean") {
+					return { text: String(value), guard: false };
+				}
+				return str(true);
+		}
+	}
+
+	/** The cell text as written to a file or the clipboard: guarded when it is a string cell. */
+	function copyCellText(cell) {
+		return cell.guard ? copyGuard(cell.text) : cell.text;
+	}
+
+	/** Replaces tabs and line breaks inside a TSV field with spaces. */
+	function tsv(s) { return s.replaceAll(/\r\n|[\t\r\n]/g, " "); }
+
+	/** Encodes the header labels and cells as TSV, Markdown (a pipe table) or CSV, in the server writer's byte form for CSV. */
+	function copyEncode(kind, labels, rows) {
+		if (kind === "markdown") {
+			const esc = function (s) { return s.replaceAll("\\", String.raw`\\`).replaceAll("|", String.raw`\|`).replaceAll(/\r\n|[\r\n]/g, " "); };
+			const lines = ["| " + labels.map(esc).join(" | ") + " |", "| " + labels.map(function () { return "---"; }).join(" | ") + " |"];
+			rows.forEach(function (r) { lines.push("| " + r.map(function (c) { return esc(c.text); }).join(" | ") + " |"); });
+			return lines.join("\n");
+		}
+		if (kind === "csv") {
+			const field = function (s) { return /[",\r\n]/.test(s) ? "\"" + s.replaceAll("\"", "\"\"") + "\"" : s; };
+			let out = labels.map(function (l) { return field(copyGuard(l)); }).join(",") + "\r\n";
+			rows.forEach(function (r) { out += r.map(function (c) { return field(copyCellText(c)); }).join(",") + "\r\n"; });
+			return out;
+		}
+		const lines = [labels.map(function (l) { return tsv(copyGuard(l)); }).join("\t")];
+		rows.forEach(function (r) { lines.push(r.map(function (c) { return tsv(copyCellText(c)); }).join("\t")); });
+		return lines.join("\n");
+	}
+
+	/** The most rows one copy takes: the view's `copyMaxRows` when valid, else 10000; a bad value is logged once. */
+	function copyLimit(ctx) {
+		const v = ctx?.viewDef?.copyMaxRows;
+		if (v == null) {
+			return COPY_LIMIT_DEFAULT;
+		}
+		if (Number.isInteger(v) && v >= 1 && v <= COPY_LIMIT_MAX) {
+			return v;
+		}
+		if (ctx && !ctx._copyLimitWarned) {
+			ctx._copyLimitWarned = true;
+			console.warn("[juneau-views] " + COPY_LIMIT_ERROR + ": copyMaxRows '" + v + "' is not a whole number from 1 to " + COPY_LIMIT_MAX + "; using " + COPY_LIMIT_DEFAULT);
+		}
+		return COPY_LIMIT_DEFAULT;
+	}
+
+	/** The row ids currently struck as removed by a live update (this table's own rows, never a nested table's); they are on the current page, so the DOM knows them. */
+	function copyGhostIds(ctx) {
+		const out = new Set();
+		const t = ctx?.table;
+		if (!t || typeof t.querySelectorAll !== "function") {
+			return out;
+		}
+		ownNodes(t, t, "tr." + ROW_GHOST_CLASS).forEach(function (tr) {
+			const id = tr.getAttribute(ROW_ID_ATTR);
+			if (id != null) {
+				out.add(String(id));
+			}
+		});
+		return out;
+	}
+
+	/** The rows the table shows: the filtered rows of a client table, the current page of a server table; removed rows left out. */
+	function copyShownRows(ctx) {
+		const dt = ctx?.dataTable;
+		if (!dt || typeof dt.rows !== "function") {
+			return [];
+		}
+		const sel = ctx.clientFiltered === false ? { page: "current" } : { search: "applied", order: "applied" };
+		const rows = dt.rows(sel).data().toArray();
+		const field = ctx.selectionState?.rowIdField;
+		const ghosts = field ? copyGhostIds(ctx) : null;
+		return ghosts?.size ? rows.filter(function (r) { return !ghosts.has(String(r?.[field])); }) : rows;
+	}
+
+	/** The `exportFormat` id each catalog column carries, by data key. */
+	function copyFormatsByKey(ctx) {
+		const out = Object.create(null);
+		(ctx?.viewDef?.columns || []).forEach(function (c) {
+			const k = c?.data ?? c?.key;
+			if (typeof k === "string" && typeof c.exportFormat === "string") {
+				out[k] = c.exportFormat;
+			}
+		});
+		return out;
+	}
+
+	/**
+	 * What a copy would take: the selected rows when any are selected, else the filtered rows (client table) or the
+	 * current page (server table), cut to {@link copyLimit}.  Returns `{scope, count, total, labels, truncated, missing, cells}`.
+	 */
+	function copyBuild(ctx, kind) {
+		const keys = exportColumnKeys(ctx);
+		const catalog = ctx.effectiveColumns || [];
+		const labels = keys.map(function (k) {
+			const c = catalog.find(function (e) { return e?.data === k; });
+			return c?.title != null && String(c.title).trim() !== "" ? String(c.title) : k;
+		});
+		const formats = copyFormatsByKey(ctx);
+		const getters = keys.map(function (k) { return rawCellGetter(k); });
+		const sel = ctx.selectionState;
+		const shown = copyShownRows(ctx);
+		let rows = shown;
+		let scope = ctx.clientFiltered === false ? "page" : "filtered";
+		let missing = 0;
+		if (sel?.selected.size > 0) {
+			// Rows come out in the order they were selected: the row as the table shows it now, else the snapshot taken
+			// while it was last visible; an id with neither is counted as not available.
+			scope = "selection";
+			const field = sel.rowIdField;
+			const byId = new Map();
+			shown.forEach(function (r) { byId.set(String(r?.[field]), r); });
+			rows = [];
+			sel.selected.forEach(function (id) {
+				const row = byId.get(String(id)) || sel.snapshots?.[id];
+				if (row) {
+					rows.push(row);
+				} else {
+					missing++;
+				}
+			});
+		}
+		const total = rows.length;
+		const limit = copyLimit(ctx);
+		const truncated = total > limit;
+		if (truncated) {
+			rows = rows.slice(0, limit);
+		}
+		const cells = rows.map(function (r) {
+			return keys.map(function (k, i) { return copyCell(copyRead(getters[i], r, k), formats[k]); });
+		});
+		return { kind: kind, scope: scope, count: rows.length, total: total, labels: labels, truncated: truncated, missing: missing, cells: cells };
+	}
+
+	/** A cell's raw value: a flat property of that exact name when the row has one, else the dotted path into nested data. */
+	function copyRead(getter, row, key) {
+		if (row == null) {
+			return undefined;
+		}
+		if (Object.hasOwn(row, key)) {
+			return row[key];
+		}
+		return getter(row);
+	}
+
+	/** The download filename: the view's export name, title or id (made plain) plus a local date and time stamp. */
+	function copyFilename(viewDef, when) {
+		const base = String(viewDef?.exportFilename || viewDef?.title || viewDef?.id || "table").replaceAll(/[^A-Za-z0-9._-]+/g, "_").substring(0, 60);
+		const d = when || new Date();
+		const p = function (n) { return String(n).padStart(2, "0"); };
+		return base + "-" + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + "-" + p(d.getHours()) + p(d.getMinutes()) + ".csv";
+	}
+
+	/** The visible label and the accessible name of a copy button; the name counts the selected rows. */
+	function copyButtonText(ctx, kind) {
+		const n = ctx?.selectionState?.selected?.size || 0;
+		const page = ctx?.clientFiltered === false && n === 0;
+		let label;
+		if (kind === "csv") {
+			label = page ? ANNOUNCE.copyKindCsvPage : ANNOUNCE.copyKindCsv;
+		} else {
+			label = ANNOUNCE.copyKindLabel(COPY_KIND_NAMES[kind] || String(kind).toUpperCase(), page);
+		}
+		return { label: label, aria: ANNOUNCE.copyAria(label, n) };
+	}
+
+	/** Writes text to the clipboard through an off-screen read-only textarea; true when the browser accepted the copy. */
+	function copyViaTextarea(text) {
+		try {
+			return copyViaTextareaUnsafe(text);
+		} catch (e) { // NOSONAR javascript:S2486 -- a refused copy is reported to the user
+			return false;
+		}
+	}
+
+	function copyViaTextareaUnsafe(text) {
+		const prev = document.activeElement;
+		const ta = document.createElement("textarea");
+		ta.value = text;
+		ta.setAttribute("readonly", "readonly");
+		ta.setAttribute("aria-hidden", "true");
+		if (ta.style) {
+			ta.style.position = "fixed";
+			ta.style.top = "-1000px";
+			ta.style.left = "0";
+			ta.style.opacity = "0";
+		}
+		document.body.appendChild(ta);
+		if (typeof ta.focus === "function") {
+			ta.focus();
+		}
+		if (typeof ta.select === "function") {
+			ta.select();
+		}
+		let ok = false;
+		try { ok = document.execCommand("copy") === true; } catch (e) { ok = false; } // NOSONAR javascript:S2486 -- a refused copy is reported to the user
+		ta.remove();
+		if (prev && typeof prev.focus === "function") {
+			prev.focus();
+		}
+		return ok;
+	}
+
+	/** Writes text to the clipboard: the async API on a secure page, else (or when it refuses) the textarea route. */
+	function copyToClipboard(text) {
+		if (asyncClipboardUsable()) {
+			// An async wrapper turns a synchronous throw from writeText into a rejection, so both failures take the textarea route.
+			return (async function () { return navigator.clipboard.writeText(text); })()
+				.then(function () { return true; }, function () { return copyViaTextarea(text); });
+		}
+		return Promise.resolve(copyViaTextarea(text));
+	}
+
+	/** True when the async clipboard API can be tried (a secure page that exposes writeText); a probe that throws means "no". */
+	function asyncClipboardUsable() {
+		try {
+			const secure = typeof isSecureContext !== "undefined" && isSecureContext === true;
+			return secure && typeof navigator !== "undefined" && typeof navigator.clipboard?.writeText === "function";
+		} catch (e) { // NOSONAR javascript:S2486 -- a probe that throws falls back to the textarea route
+			return false;
+		}
+	}
+
+	/** The result line for a copy or download: the count (or "first N of M"), then a note for selected rows that were not available. */
+	function copyResultText(plan, verb, kind) {
+		let msg = plan.truncated
+			? ANNOUNCE.copyTruncated(verb, plan.count, plan.total)
+			: ANNOUNCE.copyDone(verb, plan.count, COPY_KIND_NAMES[kind] || kind);
+		if (plan.missing > 0) {
+			msg += ANNOUNCE.copyMissing(plan.missing);
+		}
+		return msg;
+	}
+
+	/** The line for a copy that has no rows: nothing to take, or selected rows whose data is no longer available. */
+	function copyEmptyText(plan) {
+		if (plan.missing === 1) {
+			return ANNOUNCE.copyEmptyOne;
+		}
+		if (plan.missing > 1) {
+			return ANNOUNCE.copyEmptyMany(plan.missing);
+		}
+		return ANNOUNCE.copyEmptyNone;
+	}
+
+	/** Tells the live region and the toast what happened. */
+	function copyReport(ctx, message, isError) {
+		announce(ctx.table, message);
+		showExportToast(ctx, message, { error: isError === true });
+	}
+
+	/** Copies the rows as TSV or Markdown, or downloads them as CSV, and reports the outcome. */
+	async function runCopy(ctx, kind) {
+		const plan = copyBuild(ctx, kind);
+		if (plan.count === 0) {
+			copyReport(ctx, copyEmptyText(plan), false);
+			return;
+		}
+		const text = copyEncode(kind, plan.labels, plan.cells);
+		if (kind === "csv") {
+			try {
+				saveExportBlob(new Blob([text], { type: "text/csv;charset=utf-8" }), copyFilename(ctx.viewDef, new Date()));
+			} catch (e) { // NOSONAR javascript:S2486 -- a failed download is reported to the user via copyReport
+				copyReport(ctx, "Download failed.", true);
+				return;
+			}
+			copyReport(ctx, copyResultText(plan, ANNOUNCE.verbDownloaded, kind), false);
+			return;
+		}
+		let ok = false;
+		try { ok = await copyToClipboard(text); } catch (e) { ok = false; } // NOSONAR javascript:S2486 -- a failed copy is reported to the user
+		if (ok) {
+			copyReport(ctx, copyResultText(plan, ANNOUNCE.verbCopied, kind), false);
+		} else {
+			copyReport(ctx, ANNOUNCE.copyFailed, true);
+		}
+	}
+
+	/**
+	 * The element a copy event came from: its target, or the focused element when the browser reports the page itself
+	 * (a copy with nothing selected is dispatched at the body, whatever has the focus).
+	 */
+	function copyEventElement(ev) {
+		const target = ev?.target?.nodeType === 1 ? ev.target : null;
+		const page = target === document.body || target === document.documentElement;
+		if (target && !page) {
+			return target;
+		}
+		return document.activeElement && document.activeElement !== document.body ? document.activeElement : target;
+	}
+
+	/** Whether the copy event happened in this table (or its DataTables chrome); another table's or the page's copy is not ours. */
+	function copyOwnsEvent(ctx, ev) {
+		const el = copyEventElement(ev);
+		if (!el || !ctx?.table) {
+			return false;
+		}
+		const owner = owningViewTable(el);
+		if (owner && owner !== ctx.table) {
+			return false;
+		}
+		const wrapper = typeof ctx.table.closest === "function" ? ctx.table.closest(".dt-container, .dataTables_wrapper") : null;
+		const container = wrapper || ctx.table;
+		return typeof container.contains === "function" && container.contains(el);
+	}
+
+	/** Whether the focus or the page selection means the user is copying text, not rows. */
+	function copyIsTextCopy(ev) {
+		const el = copyEventElement(ev);
+		if (el && typeof el.tagName === "string") {
+			const tag = el.tagName.toLowerCase();
+			if (tag === "input" || tag === "textarea" || tag === "select" || el.isContentEditable === true) {
+				return true;
+			}
+			if (typeof el.closest === "function" && el.closest("dialog, [role='dialog'], [popover], [role='menu'], [role='listbox']")) {
+				return true;
+			}
+		}
+		const getter = document.getSelection ?? window.getSelection;
+		const sel = typeof getter === "function" ? getter.call(document) : null;
+		return sel?.isCollapsed === false;
+	}
+
+	/**
+	 * Wires a table context for copy: `ctx.runCopy(kind)` and `ctx.copyButtonText(kind)` for the ribbon's buttons, and,
+	 * when the view has a copy item, a Ctrl/Cmd+C listener that copies the selected rows as TSV (only while the focus
+	 * is in this table, and never over a text selection, a form field, a menu or a dialog).  Runs before the ribbon is built.
+	 */
+	function installCopy(ctx, viewDef) {
+		ctx.runCopy = function (kind) { return runCopy(ctx, kind); };
+		ctx.copyButtonText = function (kind) { return copyButtonText(ctx, kind); };
+		releaseCopy(ctx);
+		if (!(viewDef.ribbon || []).some(function (a) { return a?.type === "export" && a.mode === "copy"; })) {
+			return;
+		}
+		ctx._copyHandler = function (ev) {
+			if (ev?.defaultPrevented || !ctx.selectionState || ctx.selectionState.selected.size === 0 || !ev?.clipboardData) {
+				return;
+			}
+			if (!copyOwnsEvent(ctx, ev) || copyIsTextCopy(ev)) {
+				return;
+			}
+			const plan = copyBuild(ctx, "tsv");
+			if (plan.count === 0) {
+				ev.preventDefault();
+				copyReport(ctx, copyEmptyText(plan), false);
+				return;
+			}
+			ev.clipboardData.setData("text/plain", copyEncode("tsv", plan.labels, plan.cells));
+			ev.preventDefault();
+			copyReport(ctx, copyResultText(plan, ANNOUNCE.verbCopied, "tsv"), false);
+		};
+		document.addEventListener("copy", ctx._copyHandler);
+	}
+
+	/** Removes the Ctrl/Cmd+C listener (table teardown). */
+	function releaseCopy(ctx) {
+		if (ctx._copyHandler) {
+			document.removeEventListener("copy", ctx._copyHandler);
+		}
+		ctx._copyHandler = null;
+	}
+
+	/** Follows an accepted export job: toast with Cancel, progress text, then the Download link on success. */
+	function followExportJob(ctx, ref) {
+		const started = { jobId: ref?.jobId, streamUrl: ref?.streamUrl, cancelUrl: ref?.cancelUrl };
+		const rows = Number(ref?.rowsExpected);
+		const label = ANNOUNCE.exportStarted(rows);
+		ctx.exportJobActive = true;
+		let settled = false;
+		announce(ctx.table, ANNOUNCE.exportStarted(Number.NaN));
+		// A cancel that cannot be sent leaves the running toast in place with Cancel usable again; it never replaces a
+		// result that arrived in the meantime.
+		let runningToast = null;
+		function cancelNotSent(message) {
+			if (settled || !runningToast) {
+				return;
+			}
+			if (runningToast.cancel) {
+				runningToast.cancel.disabled = false;
+			}
+			if (runningToast.text) {
+				runningToast.text.textContent = message;
+			}
+			announce(ctx.table, message);
+		}
+		runningToast = showExportToast(ctx, label, { cancel: function () {
+			const csrf = resolveServerCsrf(ctx.table);
+			const req = buildJobCancelRequest(started.cancelUrl, csrf ? csrf.token : null, csrf ? csrf.headerName : null);
+			if (req.refuse) { cancelNotSent("The cancel request was not sent; the export is still running."); return; }
+			fetch(req.url, { method: req.method, headers: req.headers, body: req.body, credentials: "same-origin" })
+				.then(function (resp) { if (resp?.ok === false) cancelNotSent("The cancel request failed; the export is still running."); },
+					function () { cancelNotSent("The cancel request failed; the export is still running."); });
+		} });
+		const action = { id: "export", onSuccess: "none" };
+		startJobStream(started, action, ctx.table, null, ctx, {
+			paint: "none",
+			signal: ctx.exportAbort ? ctx.exportAbort.signal : undefined,
+			hooks: {
+				onProgress: function (data) {
+					if (!settled && ctx._exportToast?.text) {
+						ctx._exportToast.text.textContent = "Exporting " + String(data);
+					}
+				},
+				onResult: function (result) {
+					settled = true;
+					const outcome = normalizeOutcome(result);
+					if (outcome === "success") {
+						const row = result?.row || {};
+						const url = row.downloadUrl;
+						if (!isTrustedJobUrl(url)) { failExport(ctx, "unexpected download address"); return; }
+						const n = Number(row.rows);
+						showExportToast(ctx, ANNOUNCE.exportReady(n), { download: url });
+						announce(ctx.table, ANNOUNCE.exportReadyLink);
+					} else if (outcome === "cancelled" || outcome === "cancelled-after-effect") {
+						showExportToast(ctx, "Export cancelled", {});
+						announce(ctx.table, "Export cancelled");
+					} else {
+						failExport(ctx, result?.message ? String(result.message) : "the export did not finish");
+					}
+				},
+				onEnd: function (x) {
+					if (!settled && x?.state === "error" && x?.error?.reason !== "aborted") {
+						failExport(ctx, "the progress stream ended early");
+					}
+					ctx.exportJobActive = false;
+					ctx.exportBusy = false;
+					setExportBusy(ctx, false);
+				}
+			}
+		});
+	}
+
+	/** Starts a server export of the table's current filtered, sorted view in the given format. */
+	function runServerExport(ctx, viewDef, format) {
+		if (ctx.exportBusy) {
+			return;
+		}
+		if (ctx.exportUrlOk === false) {
+			return;
+		}
+		const keys = exportColumnKeys(ctx);
+		if (!keys.length) { failExport(ctx, "no columns to export"); return; }
+		const req = buildExportRequest(ctx, viewDef, format, keys);
+		ctx.exportBusy = true;
+		setExportBusy(ctx, true);
+		announce(ctx.table, "Exporting");
+		fetch(req.url, { method: "POST", headers: req.headers, body: req.body, credentials: "same-origin" }).then(function (res) {
+			if (res.status === 202) {
+				return res.json().then(function (ref) { followExportJob(ctx, ref); }); // NOSONAR javascript:S9381 - nested on purpose: the inner promise carries the response in scope and its outcome must settle before the outer step continues; flattening would reorder events
+			}
+			if (!res.ok) {
+				return res.text().then(function (t) { throw new Error(exportErrorText(res.status, t)); });
+			}
+			const cd = res.headers?.get ? res.headers.get("Content-Disposition") : null;
+			if (!cd) {
+				throw new Error("unexpected response");
+			}
+			return res.blob().then(function (blob) {
+				saveExportBlob(blob, exportFilenameFrom(cd, viewDef, format));
+				announce(ctx.table, ANNOUNCE.exportReady(Number.NaN));
+			});
+		}).catch(function (err) {
+			failExport(ctx, err?.message ? err.message : "unknown error");
+		}).then(function () {
+			if (!ctx.exportJobActive) { ctx.exportBusy = false; setExportBusy(ctx, false); }
+		}).catch(function (err) {
+			failExport(ctx, err?.message ? err.message : "unknown error");   // the busy reset itself threw: still end loud
+		});
+	}
+
+	/**
+	 * Requests cancellation of a running job (fail-closed token-checked POST to the job's cancelUrl).  The SERVER is
 	 * authoritative - the terminal cancelled / cancelled-after-effect outcome still arrives over the SSE `result`
 	 * event, so this only asks; a blank token or an untrusted or missing cancelUrl renders a visible refusal and sends
 	 * nothing.  Resolves true once the request was sent and accepted, false when it was refused or failed.
@@ -6921,7 +8194,9 @@
 		const cancelAction = { id: "cancel", label: "Cancel" };
 		const req = buildJobCancelRequest(started?.cancelUrl, resolveCsrfToken(table), resolveCsrfHeaderName(table));
 		if (req.refuse) {
-			if (! quiet) host.refusal(cancelAction, req.reason === "missing-token" || req.reason === "untrusted-cancel-url" ? req.reason : "request-failed");
+			if (! quiet) {
+				host.refusal(cancelAction, req.reason === "missing-token" || req.reason === "untrusted-cancel-url" ? req.reason : "request-failed");
+			}
 			return Promise.resolve(false);
 		}
 		return fetch(req.url, { method: req.method, headers: req.headers, body: req.body, credentials: "same-origin" })
@@ -6936,11 +8211,15 @@
 	 * the registered one or is not running.  Concurrent callers share one in-flight request (`entry.cancelling`); an
 	 * accepted cancel is not cached (a 2xx can be a redirected login page, and the server answers a repeat idempotently).
 	 * Sends to the start-time `entry.cancelUrl` snapshot, never the shared ref, and paints a failure only for a
-	 * `paint: "row"` job.  `csrfEl` is the element carrying the CSRF token; `host` is the job host to paint into.
+	 * `paint: "row"` job.  `csrfEl` is the element carrying the request token; `host` is the job host to paint into.
 	 */
 	function cancelRowJob(entry, csrfEl, host, action) {
-		if (! entry || ROW_JOBS.get(entry.key) !== entry || entry.state !== "running") return Promise.resolve(false);
-		if (entry.cancelling) return entry.cancelling;
+		if (! entry || ROW_JOBS.get(entry.key) !== entry || entry.state !== "running") {
+			return Promise.resolve(false);
+		}
+		if (entry.cancelling) {
+			return entry.cancelling;
+		}
 		function clear() { entry.cancelling = null; }
 		const sending = cancelJob({ cancelUrl: entry.cancelUrl }, csrfEl, host, action, entry.paint === "none");
 		entry.cancelling = sending;
@@ -6956,13 +8235,16 @@
 	 * local path, not this helper's job.
 	 */
 	function resolveRowActionFormUrl(form, rowData) {
-		if (hasBlankSubstitution(form, rowData))
+		if (hasBlankSubstitution(form, rowData)) {
 			return { refuse: true, reason: "empty-substitution" };
+		}
 		const url = substituteRowActionEndpoint(form, rowData);
-		if (hasResidualToken(url))
+		if (hasResidualToken(url)) {
 			return { refuse: true, reason: "unresolved-endpoint" };
-		if (hasDotDotSegment(url))
+		}
+		if (hasDotDotSegment(url)) {
 			return { refuse: true, reason: "unsafe-endpoint" };
+		}
 		return { url };
 	}
 
@@ -6984,8 +8266,12 @@
 	 * substitution).  A token whose row value is absent or blank refuses, as it does for `endpoint`.
 	 */
 	function resolveConfirmText(text, rowData) {
-		if (typeof text !== "string" || !ROW_ACTION_TOKEN_RE.test(text)) return { text: text };
-		if (hasBlankSubstitution(text, rowData)) return { refuse: true, reason: "empty-substitution" };
+		if (typeof text !== "string" || !ROW_ACTION_TOKEN_RE.test(text)) {
+			return { text: text };
+		}
+		if (hasBlankSubstitution(text, rowData)) {
+			return { refuse: true, reason: "empty-substitution" };
+		}
 		return { text: text.replaceAll(new RegExp(ROW_ACTION_TOKEN_RE, "g"), function (m, key) { return String(rowData[key]); }) }; // NOSONAR javascript:S5852 -- ROW_ACTION_TOKEN_RE is linear ([^}] cannot match the closing brace)
 	}
 
@@ -7018,7 +8304,9 @@
 			rowIdField: ctx?.selectionState?.rowIdField ?? table?.getAttribute?.(ROW_ID_FIELD_ATTR),
 			action: action
 		}).then(function (ok) {
-			if (ok) submitActionDialog(modal, action, table, tr, ctx, null, extra);
+			if (ok) {
+				submitActionDialog(modal, action, table, tr, ctx, null, extra);
+			}
 		}).catch(function () { /* already logged by the pipeline; the action does not run */ }) // NOSONAR javascript:S2486 -- the unregistered-renderer rejection is logged where it is raised
 			.then(release, release);
 	}
@@ -7053,7 +8341,7 @@
 						renderActionOutcomeFor(tr, { outcome: "refusal", transport: true, refusalCode: t.code, message: t.message }, ctx);
 					});
 				}
-				return readBodyText(resp).then(function (text) {
+				return readBodyText(resp).then(function (text) { // NOSONAR javascript:S9381 - nested on purpose: the inner promise carries the response in scope and its outcome must settle before the outer step continues; flattening would reorder events
 					const payload = parseJsonSafe(text);
 					if (! payload) {
 						// A form-source GET that did not parse: do NOT optimistically open a title-only dialog once forms
@@ -8411,7 +9699,9 @@
 		if (! dialog?.querySelectorAll) return;
 		const prior = hold.disabledChildren || [];
 		for (const c of dialog.querySelectorAll(".juneau-view-dialog-form-action")) {
-			if (prior.indexOf(c) >= 0) continue;
+			if (prior.includes(c)) {
+				continue;
+			}
 			c.disabled = false;
 			c.removeAttribute("aria-disabled");
 		}
@@ -8649,7 +9939,7 @@
 		fetch(url, { method: "GET", credentials: "same-origin", headers: { "Accept": "application/json" } })
 			.then(function (resp) {
 				if (! resp?.ok) { resultFormTerminal(RESULT_FORM_UNAVAILABLE_NOTICE); return null; }
-				return readBodyText(resp).then(function (text) {
+				return readBodyText(resp).then(function (text) { // NOSONAR javascript:S9381 - nested on purpose: the inner promise carries the response in scope and its outcome must settle before the outer step continues; flattening would reorder events
 					const payload = parseJsonSafe(text);
 					if (! payload) { resultFormTerminal(RESULT_FORM_UNAVAILABLE_NOTICE); return; }
 					if (payload.form) { resultFormTerminal(RESULT_FORM_REFUSED_NOTICE); return; }
@@ -8730,7 +10020,7 @@
 		const copy = {};
 		for (const k of Object.keys(childAction)) copy[k] = childAction[k];
 		const url = String(childAction.form);
-		copy.form = url + (url.indexOf("?") >= 0 ? "&" : "?") + "juneauDrafts=" + encoded;
+		copy.form = url + (url.includes("?") ? "&" : "?") + "juneauDrafts=" + encoded;
 		return copy;
 	}
 
@@ -8933,6 +10223,7 @@
 				});
 			});
 		}
+		ownNodes(table, table, "tfoot.juneau-view-foot").forEach(removeEl);
 		[
 			"thead th.juneau-view-actions-th",
 			"thead th.juneau-view-select-th",
@@ -8947,7 +10238,7 @@
 	 */
 	function restoreHeaderShell(table, ctx) {
 		const headRow = ownNodes(table, table, "thead tr")[0];
-		if (headRow && findRowDetailTemplate(table) && !headRow.querySelector(".juneau-view-detail-th")) {
+		if (headRow && (findRowDetailTemplate(table) || wantsFoldControl(ctx.viewDef)) && !headRow.querySelector(".juneau-view-detail-th")) {
 			const dcTh = document.createElement("th");
 			dcTh.className = "juneau-view-detail-th";
 			dcTh.setAttribute("aria-label", "Expand");
@@ -8968,7 +10259,7 @@
 		}
 	}
 
-	function teardownTable(table, ctx) {
+	function teardownTable(table, ctx, rebuild) {
 		// Removal path 5/5: the reinit/destroy path.  First and unguarded - unlike the preDraw.dt
 		// guard below, there is no in-flight redraw to protect against here, and every region this table (or any
 		// open row-detail panel beneath it) still owns must be torn down before the DataTable instance is
@@ -8984,6 +10275,8 @@
 			});
 			ctx._jobSources.clear();
 		}
+		releaseServerExport(ctx, rebuild === true);
+		releaseCopy(ctx);
 		// Auto-refresh timer (Options tab): cleared here so a destroyed table never keeps reloading; Apply re-wires it
 		// from the committed draft (applyRestoredOptionsToLiveGrid) after the rebuild.
 		if (ctx._autoRefreshTimerId != null) {
@@ -8996,15 +10289,22 @@
 		// a rebuild drops column filters, exactly as it always has for native col.search() (destroy()
 		// discards them and nothing re-applies them), so the client-mode DSL store is cleared with them.
 		ctx._colExprs = {};
+		footRelease(table, ctx);
+		groupRelease(table, ctx);
 		if (table?.dataset) {
 			delete table.dataset.juneauHeaderSortSearch;
 			delete table.dataset.juneauUrlStateWired;
+		}
+		if (ctx._popstateHandler) {
+			window.removeEventListener("popstate", ctx._popstateHandler);
+			ctx._popstateHandler = null;
 		}
 		// DT1 table-overflow-wrap discipline: disconnect the scroll-region ResizeObserver before destroy (re-stamped on reconstruct).
 		if (ctx._scrollRegionObserver) {
 			try { ctx._scrollRegionObserver.disconnect(); } catch (e) { /* already gone */ } // NOSONAR javascript:S2486 -- best-effort cleanup; the observer may already be gone
 			ctx._scrollRegionObserver = null;
 		}
+		teardownColumnLayout(table, ctx);
 		if (ctx.dataTable) {
 			try { ctx.dataTable.destroy(); } catch (e) { /* already destroyed */ } // NOSONAR javascript:S2486 -- best-effort cleanup; the table may already be destroyed
 			ctx.dataTable = null;
@@ -9042,6 +10342,10 @@
 			const dc = buildDetailsControlColumnDef();
 			dc._juneau = "detail";
 			cols.push(dc);
+		} else if (wantsFoldControl(viewDef)) {
+			const fc = buildDetailsControlColumnDef();
+			fc._juneau = "fold";
+			cols.push(fc);
 		}
 		if (ctx.selectionState) {
 			const sel = buildSelectionColumnDef(ctx.selectionState, ctx);
@@ -9114,7 +10418,9 @@
 	function unwrapTableScroll(table) {
 		if (!table?.parentNode) return;
 		const box = table.parentNode;
-		if (!box.className || (" " + box.className + " ").indexOf(" " + TABLE_SCROLL_CLASS + " ") < 0) return;
+		if (!box.className || !(" " + box.className + " ").includes(" " + TABLE_SCROLL_CLASS + " ")) {
+			return;
+		}
 		const grandparent = box.parentNode;
 		if (!grandparent) return;
 		// NOSONAR javascript:S7768 -- `box.before(table)` would be equivalent, but the Node test-harness DOM
@@ -9135,24 +10441,985 @@
 	}
 
 	/**
+	 * The scroll region that belongs to {@code table} itself: {@link #scrollRegionFor}, unless another table sits between
+	 * the two (a table nested in a detail panel lives inside its parent's region and must not restyle it).
+	 */
+	function ownScrollRegion(table) {
+		const region = scrollRegionFor(table);
+		if (!region) {
+			return null;
+		}
+		for (let n = table.parentNode; n && n !== region; n = n.parentNode) {
+			if (n.tagName === "TABLE") {
+				return null;
+			}
+		}
+		return region;
+	}
+
+	/**
+	 * Resolves whether the sticky header applies to {@code table}, and with which explicit height.  An author value of
+	 * {@code false} turns it off, {@code true} keeps the stylesheet default, and a length string sets the height.
+	 * With no author value a top-level table is sticky and a nested one is not.  A malformed length is logged
+	 * (E-JS-134) and the stylesheet default height is used.  Returns {@code {on, height}} where {@code height} is
+	 * {@code null} unless the author gave a valid length.
+	 */
+	function resolveStickyHeader(table, ctx) {
+		const v = ctx?.viewDef?.stickyHeader;
+		if (v === false) {
+			return { on: false, height: null };
+		}
+		if (typeof v === "string") {
+			if (STICKY_LENGTH_RE.test(v)) {
+				return { on: true, height: v };
+			}
+			console.warn("[juneau-views] " + STICKY_LENGTH_ERROR + ": stickyHeader '" + v + "' is not a length; using the default height");
+			return { on: true, height: null };
+		}
+		if (v === true) {
+			return { on: true, height: null };
+		}
+		return { on: !isNestedTable(table), height: null };
+	}
+
+	/**
+	 * Marks the table's scroll region sticky (or clears the mark), so the stylesheet pins the header row while a long
+	 * table scrolls vertically inside the region.  Only {@code setAttribute} and {@code style.setProperty} are used.
+	 * Also arranges the scroll-to-top that follows a page, sort or search change (never a poll or live-row patch).
+	 */
+	function applyStickyHeader(table, ctx) {
+		const region = ownScrollRegion(table);
+		if (!region) {
+			return;
+		}
+		const r = resolveStickyHeader(table, ctx);
+		if (!r.on) {
+			region.removeAttribute(STICKY_ATTR);
+			region.style.removeProperty(STICKY_DEFAULT_HEIGHT_PROP);
+			region.style.removeProperty("scroll-padding-top");
+			return;
+		}
+		region.setAttribute(STICKY_ATTR, "true");
+		if (r.height) {
+			region.style.setProperty(STICKY_DEFAULT_HEIGHT_PROP, r.height);
+		} else {
+			region.style.removeProperty(STICKY_DEFAULT_HEIGHT_PROP);
+		}
+		const dt = ctx?.dataTable;
+		if (dt && typeof dt.on === "function" && ctx._stickyResetFor !== dt) {
+			ctx._stickyResetFor = dt;
+			// DataTables also fires these events for a redraw that changed nothing the viewer chose (a live-row patch, a
+			// poll), so each handler resets only when its own signature moved.
+			const signature = function (kind) {
+				try {
+					if (kind === "order") {
+						return JSON.stringify(dt.order());
+					}
+					if (kind === "page") {
+						return String(dt.page());
+					}
+					// Column filters (the DSL expressions live outside DataTables) and ribbon options also change the rows shown.
+					return JSON.stringify([dt.search(), dt.columns().search().toArray(), ctx._colExprs || null, ctx.activeState || null]);
+				} catch (e) { return ""; } // NOSONAR javascript:S2486 -- an unreadable signature just means "changed"
+			};
+			const seen = { order: signature("order"), page: signature("page"), search: signature("search") };
+			const resetOn = function (kind) {
+				return function (e) {
+					if (e?.target && e.target !== table) {
+						return;
+					}
+					const now = signature(kind);
+					if (now === seen[kind]) {
+						return;
+					}
+					seen[kind] = now;
+					if (region.getAttribute(STICKY_ATTR) === "true") {
+						region.scrollTop = 0;
+					}
+				};
+			};
+			dt.on("page.dt", resetOn("page"));
+			dt.on("order.dt", resetOn("order"));
+			dt.on("search.dt", resetOn("search"));
+		}
+	}
+
+	/** Keeps a focused control from sitting under the sticky header: scroll padding follows the header height. */
+	function syncStickyScrollPadding(region, table) {
+		if (region.getAttribute(STICKY_ATTR) !== "true") {
+			return;
+		}
+		const thead = table.querySelector?.("thead");
+		if (!thead) {
+			return;
+		}
+		const h = thead.offsetHeight || thead.getBoundingClientRect?.().height || 0;
+		region.style.setProperty("scroll-padding-top", h + "px");
+	}
+
+	// ------------------------------------------------------------------------------------------------------------
+	// Keyboard grid: one tab stop per table, a roving cell cursor and the ARIA grid roles.  The key map and the
+	// pure cell arithmetic live in juneau-grid.js (NS.grid); this section binds them to a DataTables DOM.  The cursor
+	// is remembered as (row id, column key), never as a DOM node, so it survives every redraw.
+	// ------------------------------------------------------------------------------------------------------------
+	const GRID_CONTROL_SEL = "a, button, input, select, textarea, [role='button']";
+	const GRID_TEXT_INPUT_TYPES = new Set(["checkbox", "radio", "button", "submit", "reset", "image", "file", "range", "color"]);
+
+	/** True when the table opted in (the default) and the grid script is loaded. */
+	function gridWanted(viewDef) {
+		return !!NS.grid && typeof NS.grid.nextCell === "function" && viewDef?.keyboardGrid !== false;
+	}
+
+	function gridActive(ctx) {
+		return ctx?._gridOn === true;
+	}
+
+	function gridElementChildren(node) {
+		return Array.prototype.filter.call(node?.childNodes || [], function (c) { return c.nodeType === 1; });
+	}
+
+	/** Every cell of a row, collapsed ones included (their DOM position is their column position). */
+	function gridAllCells(tr) {
+		return gridElementChildren(tr).filter(function (c) { return c.tagName === "TD" || c.tagName === "TH"; });
+	}
+
+	function gridCells(tr) {
+		return gridElementChildren(tr).filter(function (c) {
+			return (c.tagName === "TD" || c.tagName === "TH") && !c.classList.contains(COL_COLLAPSED);
+		});
+	}
+
+	/** A detail child row or the empty-table row: one cell spanning the table.  Not part of the navigable grid. */
+	function gridIsSpanRow(tr) {
+		const cells = gridElementChildren(tr);
+		return cells.length === 1 && cells[0].hasAttribute?.("colspan") === true;
+	}
+
+	/** A row-group header: one spanning cell holding the toggle (and select) buttons.  Navigable, unlike a detail child row. */
+	function gridIsGroupRow(tr) {
+		return gridIsSpanRow(tr) && tr.classList?.contains(GROUP_ROW_CLASS) === true;
+	}
+
+	function gridCellKind(cell) {
+		const cl = cell.classList;
+		if (cl.contains("juneau-view-detail-control") || cl.contains("juneau-view-detail-th")) {
+			return "detail";
+		}
+		if (cl.contains("juneau-view-select-cell") || cl.contains("juneau-view-select-th")) {
+			return "select";
+		}
+		if (cl.contains("juneau-view-actions-cell") || cl.contains("juneau-view-actions-th")) {
+			return "actions";
+		}
+		return "data";
+	}
+
+	function gridColKey(th, pos, ctx) {
+		const kind = gridCellKind(th);
+		if (kind !== "data") {
+			return "__" + kind;
+		}
+		const di = th.getAttribute("data-dt-column"); // NOSONAR javascript:S7761 - attribute API kept: null-vs-undefined and kebab-case names are part of the contract
+		const def = di == null ? null : ctx?.optsColumns?.[Number(di)];
+		if (def?.data != null && typeof def.data !== "object") {
+			return String(def.data);
+		}
+		return "#" + pos;
+	}
+
+	/** The table's own header rows, navigable body rows and detail child rows, plus its column keys. */
+	function gridModel(table, ctx) {
+		const head = [], body = [], spans = [];
+		const hiddenBefore = new Map();
+		let hidden = 0;
+		ownNodes(table, table, "tr").forEach(function (tr) {
+			const tag = tr.parentNode?.tagName;
+			if (tag === "THEAD") { head.push(tr); return; }
+			if (tag !== "TBODY") {
+				return;
+			}
+			// A row a collapsed group hides is not part of the grid, and the rows after it count it in their row index.
+			if (tr.hasAttribute?.(GROUP_HIDE_ATTR)) {
+				if (!gridIsSpanRow(tr)) {
+					hidden++;
+				}
+				return;
+			}
+			hiddenBefore.set(tr, hidden);
+			(gridIsSpanRow(tr) && !gridIsGroupRow(tr) ? spans : body).push(tr);
+		});
+		const colKeys = head.length ? gridCells(head[0]).map(function (th, i) { return gridColKey(th, i, ctx); }) : [];
+		return { head: head, body: body, spans: spans, all: head.concat(body), colKeys: colKeys, hiddenBefore: hiddenBefore };
+	}
+
+	function gridRowKey(model, tr) {
+		const h = model.head.indexOf(tr);
+		if (h >= 0) {
+			return "h" + h;
+		}
+		if (gridIsGroupRow(tr)) {
+			return "g" + tr.getAttribute("data-juneau-group-level") + ":" + tr.getAttribute("data-juneau-group-key"); // NOSONAR javascript:S7761 - attribute API kept: null-vs-undefined and kebab-case names are part of the contract
+		}
+		return tr.getAttribute(ROW_ID_ATTR) || "p" + model.body.indexOf(tr);
+	}
+
+	function gridNewState() {
+		return { rowKey: null, colKey: null, rowPos: 0, colPos: 0, cell: null, anchor: null, rangeKeys: null,
+			pendingFocus: false, hadFocus: false, announcePage: false, cellMode: null, busy: 0, placed: false };
+	}
+
+	/** The (row, column) the remembered cursor now points at, falling back to the nearest surviving cell. */
+	function gridResolve(model, g) { // NOSONAR javascript:S3776 - one resolution over every grid source
+		if (!model.all.length) {
+			return null;
+		}
+		let r = -1;
+		if (g.rowKey != null) {
+			for (let i = 0; i < model.all.length && r < 0; i++) {
+				if (gridRowKey(model, model.all[i]) === g.rowKey) {
+					r = i;
+				}
+			}
+		}
+		// A row that is gone keeps its position on the page (clamped to the surviving rows) and its column; a page
+		// change (no row key) lands on the first body row.
+		const lostRow = r < 0 && g.rowKey != null;
+		if (r < 0) {
+			if (!model.body.length) {
+				r = 0;
+			} else if (lostRow && !/^h\d+$/.test(g.rowKey)) {
+				r = model.head.length + Math.min(Math.max(g.rowPos || 0, 0), model.body.length - 1);
+			} else {
+				r = model.head.length;
+			}
+		}
+		const cells = gridCells(model.all[r]);
+		if (!cells.length) {
+			return null;
+		}
+		let c = g.colKey == null ? -1 : model.colKeys.indexOf(g.colKey);
+		if (c < 0) {
+			c = g.colKey == null ? 0 : Math.min(Math.max(g.colPos || 0, 0), cells.length - 1);
+		}
+		c = Math.min(c, cells.length - 1);
+		return { r: r, c: c, tr: model.all[r], cell: cells[c] };
+	}
+
+	function gridControlsIn(cell) {
+		return Array.prototype.filter.call(cell.querySelectorAll(GRID_CONTROL_SEL), function (n) {
+			if (n.disabled === true || n.hidden === true || n.getAttribute("aria-disabled") === "true") {
+				return false;
+			}
+			return !(n.tagName === "INPUT" && n.getAttribute("type") === "hidden");
+		});
+	}
+
+	/** Gives each cell tabindex -1 (the cursor cell 0) and takes the controls inside cells out of the tab order. */
+	function gridStamp(table, ctx) {
+		const g = ctx._grid;
+		const model = gridModel(table, ctx);
+		const cur = gridResolve(model, g);
+		model.all.forEach(function (tr) {
+			gridCells(tr).forEach(function (cell) {
+				cell.setAttribute("tabindex", cur && cell === cur.cell ? "0" : "-1");
+				Array.prototype.forEach.call(cell.querySelectorAll(GRID_CONTROL_SEL + ", [tabindex]"), function (n) {
+					if (n.getAttribute("tabindex") !== "-1") {
+						n.setAttribute("tabindex", "-1");
+					}
+				});
+			});
+		});
+		if (cur) {
+			g.cell = cur.cell;
+			// With no body rows the cursor sits on a header only by default; remember no row so the first body row
+			// takes it once data arrives (unless the user put the cursor on the header themselves).
+			const autoHeader = !g.placed && !model.body.length;
+			g.rowKey = autoHeader ? null : gridRowKey(model, cur.tr);
+			// A group header has one spanning cell: the cursor keeps the column it had for the rows around it.
+			if (!gridIsGroupRow(cur.tr)) {
+				g.colKey = model.colKeys[cur.c] ?? null;
+				g.colPos = cur.c;
+			}
+			g.rowPos = Math.max(0, cur.r - model.head.length);
+		}
+		return model;
+	}
+
+	function gridPageInfo(ctx) {
+		try { return ctx.dataTable?.page?.info?.() || null; } catch (e) { return null; } // NOSONAR javascript:S2486 -- a table mid-teardown has no page info; callers treat null as unknown
+	}
+
+	function gridSyncSelected(table, ctx, model) {
+		const m = model || gridModel(table, ctx);
+		if (!ctx.selectionState) {
+			return;
+		}
+		m.body.forEach(function (tr) {
+			const cb = tr.querySelector(".juneau-view-select-checkbox");
+			if (cb) {
+				tr.setAttribute("aria-selected", cb.checked ? "true" : "false");
+			} else {
+				tr.removeAttribute("aria-selected");
+			}
+		});
+	}
+
+	/**
+	 * Gives the grid an accessible name when the page did not: the view title, else the title of the card it sits in.
+	 * A name the page set itself (label, labelledby or caption) is never replaced.
+	 */
+	function gridNameTable(table, ctx) {
+		const own = table.getAttribute("data-juneau-grid-name") === "1"; // NOSONAR javascript:S7761 - attribute API kept: null-vs-undefined and kebab-case names are part of the contract
+		if (!own && (table.getAttribute("aria-label") || table.getAttribute("aria-labelledby")
+				|| gridElementChildren(table).some(function (c) { return c.tagName === "CAPTION"; }))) {
+			return;
+		}
+		let name = ctx.viewDef?.title ? String(ctx.viewDef.title).trim() : "";
+		for (let n = table.parentNode; !name && n?.nodeType === 1; n = n.parentNode) {
+			if (!n.classList?.contains("jc-card")) {
+				continue;
+			}
+			name = n.querySelector(".jc-card-title")?.textContent.trim() || "";
+			break;
+		}
+		if (!name) {
+			return;
+		}
+		table.setAttribute("aria-label", name);
+		table.setAttribute("data-juneau-grid-name", "1"); // NOSONAR javascript:S7761 - attribute API kept: null-vs-undefined and kebab-case names are part of the contract
+	}
+
+	/** Roles and counts of the ARIA grid (applied only while the keyboard grid is on). */
+	function gridApplyAria(table, ctx, model) {
+		const info = gridPageInfo(ctx);
+		const headRows = model.head.length;
+		const filtered = info && typeof info.recordsDisplay === "number" ? info.recordsDisplay : -1;
+		const base = info && typeof info.start === "number" ? info.start : 0;
+		const defs = ctx.optsColumns;
+		// Count every header cell, collapsed ones included, so aria-colcount / aria-colindex name real column positions.
+		const domCols = model.head.length ? gridAllCells(model.head[0]).length : model.colKeys.length;
+		let colTotal = domCols;
+		let colMap = null;
+		if (Array.isArray(defs) && defs.some(function (d) { return d?.visible === false; })) {
+			const visible = [];
+			defs.forEach(function (d, i) { if (d?.visible !== false) visible.push(i); });
+			if (visible.length === domCols) { colMap = visible; colTotal = defs.length; }
+		}
+		const indexed = !!colMap || domCols !== model.colKeys.length;
+		gridNameTable(table, ctx);
+		table.setAttribute("role", "grid");
+		table.setAttribute("aria-rowcount", filtered < 0 ? "-1" : String(filtered + headRows));
+		table.setAttribute("aria-colcount", String(colTotal));
+		if (ctx.selectionState) {
+			table.setAttribute("aria-multiselectable", "true");
+		}
+		let dataRow = 0;
+		model.all.forEach(function (tr, r) {
+			const isHead = r < headRows;
+			tr.setAttribute("role", "row");
+			if (!isHead && gridIsGroupRow(tr)) {
+				// A group header is a row of the grid but not a record: it takes no row number and spans every column.
+				tr.removeAttribute("aria-rowindex");
+				gridAllCells(tr).forEach(function (cell) {
+					cell.setAttribute("role", "gridcell");
+					cell.setAttribute("aria-colspan", String(colTotal));
+					cell.removeAttribute("aria-colindex");
+				});
+				return;
+			}
+			tr.setAttribute("aria-rowindex", String(isHead ? r + 1 : headRows + base + dataRow + (model.hiddenBefore?.get(tr) ?? 0) + 1));
+			if (!isHead) {
+				dataRow++;
+			}
+			gridAllCells(tr).forEach(function (cell, c) {
+				if (cell.classList.contains(COL_COLLAPSED)) {
+					return;
+				}
+				cell.setAttribute("role", isHead ? "columnheader" : "gridcell");
+				if (indexed) {
+					cell.setAttribute("aria-colindex", String((colMap ? colMap[c] : c) + 1));
+				} else {
+					cell.removeAttribute("aria-colindex");
+				}
+			});
+		});
+		model.spans.forEach(function (tr) {
+			tr.setAttribute("role", "row");
+			gridCells(tr).forEach(function (cell) {
+				cell.setAttribute("role", "gridcell");
+				cell.setAttribute("aria-colspan", String(colTotal));
+			});
+		});
+		gridSyncSelected(table, ctx, model);
+	}
+
+	/** True when keyboard focus is nowhere in particular (or still in this grid), so a redraw may hand it back to the cursor. */
+	function gridFocusFree(table) {
+		const a = typeof document === "undefined" ? null : document.activeElement;
+		if (!a || a === document.body || a === table) {
+			return true;
+		}
+		if (typeof document.contains === "function" && !document.contains(a)) {
+			return true; // the focused node was replaced by the redraw
+		}
+		return !!gridOwnCell(table, a);
+	}
+
+	/** Re-stamps the tab order and the ARIA grid after a draw, restoring focus when the redraw took it away. */
+	function gridRefresh(table, ctx) {
+		if (!gridActive(ctx)) {
+			return;
+		}
+		ctx._grid = ctx._grid || gridNewState();
+		const g = ctx._grid;
+		const model = gridStamp(table, ctx);
+		gridApplyAria(table, ctx, model);
+		if (!g.busy) {
+			table.removeAttribute("aria-busy");
+		}
+		if ((g.pendingFocus || g.hadFocus) && gridFocusFree(table) && g.cell && typeof g.cell.focus === "function") {
+			g.cell.focus();
+		}
+		if (g.announcePage) {
+			const info = gridPageInfo(ctx);
+			if (info) {
+				announce(table, ANNOUNCE.pageOf(info.page + 1, info.pages));
+			}
+		}
+		g.pendingFocus = false;
+		g.hadFocus = false;
+		g.announcePage = false;
+	}
+
+	/** The navigable cell {@code node} sits in (or is), or null for anything in a detail panel or a nested table. */
+	function gridOwnCell(table, node) {
+		for (let n = node; n && n !== table; n = n.parentNode) {
+			if (n.tagName !== "TD" && n.tagName !== "TH") {
+				continue;
+			}
+			const tr = n.parentNode;
+			const section = tr?.parentNode;
+			if (section?.parentNode === table && (section.tagName === "THEAD" || section.tagName === "TBODY") && (!gridIsSpanRow(tr) || gridIsGroupRow(tr))) {
+				return n;
+			}
+		}
+		return null;
+	}
+
+	function gridCellPos(model, cell) {
+		const r = model.all.indexOf(cell.parentNode);
+		if (r < 0) {
+			return null;
+		}
+		return { r: r, c: gridCells(cell.parentNode).indexOf(cell) };
+	}
+
+	/** Moves the roving cursor to {@code cell}; with {@code focus} also moves keyboard focus and scrolls it into view. */
+	function gridSetCursor(table, ctx, cell, focus) {
+		const g = ctx._grid;
+		const model = gridModel(table, ctx);
+		const pos = gridCellPos(model, cell);
+		if (!pos) {
+			return;
+		}
+		g.rowKey = gridRowKey(model, model.all[pos.r]);
+		g.rowPos = Math.max(0, pos.r - model.head.length);
+		if (!gridIsGroupRow(model.all[pos.r])) {
+			g.colKey = model.colKeys[pos.c] ?? null;
+			g.colPos = pos.c;
+		}
+		if (g.cell && g.cell !== cell) {
+			g.cell.setAttribute("tabindex", "-1");
+		}
+		cell.setAttribute("tabindex", "0");
+		g.cell = cell;
+		g.placed = true;
+		if (!focus) {
+			return;
+		}
+		cell.focus();
+		if (typeof cell.scrollIntoView === "function") {
+			cell.scrollIntoView({ block: "nearest", inline: "nearest" });
+		}
+	}
+
+	function gridIsTextEntry(t) {
+		if (!t) {
+			return false;
+		}
+		if (t.isContentEditable === true) {
+			return true;
+		}
+		if (t.tagName === "TEXTAREA" || t.tagName === "SELECT") {
+			return true;
+		}
+		return t.tagName === "INPUT" && !GRID_TEXT_INPUT_TYPES.has((t.getAttribute("type") || "text").toLowerCase());
+	}
+
+	function gridFireChange(cb) {
+		const Ev = window.Event || window.MouseEvent;
+		cb.dispatchEvent(new Ev("change", { bubbles: true }));
+	}
+
+	function gridSetChecked(cb, on) {
+		if (!cb || cb.disabled === true || cb.checked === on) {
+			return false;
+		}
+		cb.checked = on;
+		gridFireChange(cb);
+		return true;
+	}
+
+	function gridSearchInput(table) {
+		const wrapper = findViewWrapper(table);
+		const box = wrapper?.querySelector ? wrapper.querySelector(".dt-search, .dataTables_filter") : null;
+		return box ? box.querySelector("input") : null;
+	}
+
+	/** Pages the table; the draw hook then lands the cursor on the first body row, same column, and announces it. */
+	function gridChangePage(table, ctx, dir) {
+		const info = gridPageInfo(ctx);
+		if (!info || info.pages <= 1) {
+			return;
+		}
+		const target = dir === "next" ? info.page + 1 : info.page - 1;
+		if (target < 0 || target >= info.pages) {
+			return;
+		}
+		const g = ctx._grid;
+		g.rowKey = null;
+		g.rowPos = 0;
+		g.anchor = null;
+		g.rangeKeys = null;
+		g.pendingFocus = true;
+		g.announcePage = true;
+		ctx.dataTable.page(target).draw("page");
+	}
+
+	function gridDescribe(table, ctx, model, pos, cell, shift) {
+		const tr = model.all[pos.r];
+		const header = pos.r < model.head.length;
+		const pencil = header ? null : cell.querySelector("[data-juneau-edit]");
+		return {
+			header: header,
+			kind: gridCellKind(cell),
+			shift: shift,
+			sortable: header && !!cell.querySelector(".dt-column-order"),
+			controls: gridControlsIn(cell).length,
+			editable: !!pencil && pencil.hidden !== true,
+			hasDetail: !header && !!tr.querySelector(".juneau-view-detail-toggle"),
+			ghost: !header && tr.classList.contains(ROW_GHOST_CLASS)
+		};
+	}
+
+	function gridEnterCellMode(ctx, cell) {
+		const controls = gridControlsIn(cell);
+		if (!controls.length) {
+			return false;
+		}
+		ctx._grid.cellMode = cell;
+		controls[0].focus();
+		return true;
+	}
+
+	/** Enter on a cell: the cell's one obvious action (see NS.grid.primaryAction). */
+	function gridPrimary(table, ctx, model, pos, cell, shift) {
+		const tr = model.all[pos.r];
+		if (gridIsGroupRow(tr)) {
+			tr.querySelector("button.juneau-view-group-toggle")?.click();
+			return;
+		}
+		const desc = gridDescribe(table, ctx, model, pos, cell, shift);
+		const act = NS.grid.primaryAction(desc);
+		if (act === "sort" || act === "sortAdd") {
+			const span = cell.querySelector(".dt-column-order");
+			const Ev = window.MouseEvent;
+			if (span && Ev) {
+				span.dispatchEvent(new Ev("click", { bubbles: true, cancelable: true, shiftKey: act === "sortAdd" }));
+			}
+		} else if (act === "selectAll" || act === "select") {
+			const cb = cell.querySelector(act === "selectAll" ? ".juneau-view-select-all-checkbox" : ".juneau-view-select-checkbox");
+			if (cb) {
+				gridSetChecked(cb, !cb.checked);
+			}
+		} else if (act === "detail") {
+			tr.querySelector(".juneau-view-detail-toggle")?.click();
+		} else if (act === "actions") {
+			tr.querySelector(".juneau-view-action-trigger")?.click();
+		} else if (act === "control") {
+			gridControlsIn(cell)[0]?.click();
+		} else if (act === "edit") {
+			cell.querySelector("[data-juneau-edit]")?.click();
+		} else if (desc.controls > 1) {
+			gridEnterCellMode(ctx, cell);
+		}
+	}
+
+	/** Space / Shift+Space / Shift+Arrow on a body row: toggle the row, or grow a page-scoped range from the anchor. */
+	function gridSelect(table, ctx, model, pos, cell, toR) {
+		const g = ctx._grid;
+		const headRows = model.head.length;
+		if (pos.r < headRows) {
+			const all = cell.querySelector(".juneau-view-select-all-checkbox");
+			if (!all) {
+				return false;
+			}
+			gridSetChecked(all, !all.checked);
+			return true;
+		}
+		const tr = model.all[pos.r];
+		const cb = tr.querySelector(".juneau-view-select-checkbox");
+		if (!cb) {
+			return false;
+		}
+		if (toR == null) {
+			gridSetChecked(cb, !cb.checked);
+			g.anchor = gridRowKey(model, tr);
+			g.rangeKeys = null;
+			return true;
+		}
+		if (g.anchor == null) {
+			g.anchor = gridRowKey(model, tr);
+		}
+		let from = model.body.findIndex(function (b) { return gridRowKey(model, b) === g.anchor; });
+		if (from < 0) {
+			from = pos.r - headRows;
+		}
+		const idxs = NS.grid.rangeBetween(from, toR - headRows);
+		const next = new Set(idxs.map(function (i) { return gridRowKey(model, model.body[i]); }));
+		const tracked = g.rangeKeys || new Set();
+		model.body.forEach(function (b) {
+			const k = gridRowKey(model, b);
+			if (tracked.has(k) && !next.has(k)) {
+				gridSetChecked(b.querySelector(".juneau-view-select-checkbox"), false);
+				tracked.delete(k);
+			}
+		});
+		idxs.forEach(function (i) {
+			const rb = model.body[i].querySelector(".juneau-view-select-checkbox");
+			if (rb && !rb.checked && gridSetChecked(rb, true)) {
+				tracked.add(gridRowKey(model, model.body[i]));
+			}
+		});
+		g.rangeKeys = tracked;
+		return true;
+	}
+
+	/** A click on a row checkbox: remember it as the range anchor, or with Shift select every row from the anchor to it. */
+	function gridCheckboxClick(table, ctx, e) {
+		const cb = e.target;
+		if (!cb?.classList?.contains("juneau-view-select-checkbox")) {
+			return;
+		}
+		const g = ctx._grid;
+		const model = gridModel(table, ctx);
+		const tr = gridOwnCell(table, cb)?.parentNode;
+		const to = model.body.indexOf(tr);
+		if (to < 0) {
+			return;
+		}
+		const from = e.shiftKey && g.anchor != null ? model.body.findIndex(function (b) { return gridRowKey(model, b) === g.anchor; }) : -1;
+		if (from < 0) {
+			g.anchor = gridRowKey(model, tr);
+			g.rangeKeys = null;
+			return;
+		}
+		NS.grid.rangeBetween(from, to).forEach(function (i) {
+			gridSetChecked(model.body[i].querySelector(".juneau-view-select-checkbox"), cb.checked);
+		});
+	}
+
+	function gridHelpFeatures(table, ctx) {
+		const info = gridPageInfo(ctx);
+		return { paging: info?.pages > 1, selection: !!ctx.selectionState, search: !!gridSearchInput(table) };
+	}
+
+	/** The "?" overlay: the key map, filtered to what this table can do.  Text only; closed with Escape or Close. */
+	function gridShowHelp(table, ctx, cell) {
+		const features = gridHelpFeatures(table, ctx);
+		const backdrop = document.createElement("div");
+		backdrop.className = "juneau-view-dialog-backdrop juneau-view-grid-help-backdrop";
+		const dlg = document.createElement("div");
+		dlg.className = "juneau-view-dialog juneau-view-grid-help";
+		dlg.setAttribute("role", "dialog");
+		dlg.setAttribute("aria-modal", "true");
+		dlg.setAttribute("aria-label", ANNOUNCE.gridHelpTitle);
+		const header = document.createElement("div");
+		header.className = "juneau-view-dialog-header";
+		const title = document.createElement("h2");
+		title.className = "juneau-view-dialog-title";
+		title.textContent = ANNOUNCE.gridHelpTitle;
+		header.appendChild(title);
+		const list = document.createElement("dl");
+		list.className = "juneau-view-grid-help-list";
+		NS.grid.KEYMAP.forEach(function (entry) {
+			if (entry.needs && !features[entry.needs]) {
+				return;
+			}
+			const dt = document.createElement("dt");
+			dt.textContent = entry.keys.join(" / ");
+			const dd = document.createElement("dd");
+			dd.textContent = entry.label;
+			list.appendChild(dt);
+			list.appendChild(dd);
+		});
+		const close = document.createElement("button");
+		close.type = "button";
+		close.className = "juneau-view-grid-help-close";
+		close.textContent = ANNOUNCE.gridHelpClose;
+		close.addEventListener("click", function () { popLayer(backdrop); });
+		dlg.appendChild(header);
+		dlg.appendChild(list);
+		dlg.appendChild(close);
+		backdrop.appendChild(dlg);
+		pushLayer(backdrop, { kind: "dialog", trapFocus: true, lightDismiss: true, returnFocusTo: cell });
+	}
+
+	/** Keys pressed while a control inside a cell has focus ("cell mode"): Escape leaves it, Tab cycles several. */
+	function gridControlKeydown(table, ctx, cell, target, e) {
+		if (e.key === "Escape") {
+			e.preventDefault();
+			ctx._grid.cellMode = null;
+			cell.focus();
+			return;
+		}
+		if (e.key !== "Tab") {
+			return;
+		}
+		// Tab cycles inside the cell only while cell mode (Enter or F2 on a multi-control cell) is on, so a
+		// pointer-focused control never traps keyboard focus.
+		if (ctx._grid.cellMode !== cell) {
+			return;
+		}
+		const controls = gridControlsIn(cell);
+		const i = controls.indexOf(target);
+		if (controls.length < 2 || i < 0) {
+			return;
+		}
+		e.preventDefault();
+		controls[(i + (e.shiftKey ? controls.length - 1 : 1)) % controls.length].focus();
+	}
+
+	/** Escape inside a detail panel returns focus to the row's cursor cell. */
+	function gridPanelKeydown(table, ctx, target, e) {
+		if (e.key !== "Escape" || popupLayerStack.length) {
+			return;
+		}
+		let tr = null;
+		for (let n = target; n && n !== table; n = n.parentNode) {
+			if (n.tagName === "TR" && n.parentNode?.parentNode === table && n.parentNode.tagName === "TBODY" && gridIsSpanRow(n) && !gridIsGroupRow(n)) { tr = n; break; }
+		}
+		if (!tr) {
+			return;
+		}
+		let prev = tr.previousSibling;
+		while (prev && prev.nodeType !== 1) {
+			prev = prev.previousSibling;
+		}
+		if (!prev) {
+			return;
+		}
+		const cells = gridCells(prev);
+		const cell = cells[Math.min(ctx._grid.colPos || 0, cells.length - 1)];
+		if (!cell) {
+			return;
+		}
+		e.preventDefault();
+		gridSetCursor(table, ctx, cell, true);
+	}
+
+	function gridCellKeydown(table, ctx, cell, e) { // NOSONAR javascript:S3776 - one key-dispatch table; splitting it would scatter the key map
+		const g = ctx._grid;
+		const model = gridModel(table, ctx);
+		const pos = gridCellPos(model, cell);
+		if (!pos) {
+			return;
+		}
+		// A group header's one cell stands in for the remembered column, so moving off it keeps the column.
+		if (gridIsGroupRow(model.all[pos.r])) {
+			pos.c = Math.min(Math.max(g.colPos || 0, 0), Math.max(model.colKeys.length - 1, 0));
+		}
+		const mods = { ctrl: !!e.ctrlKey, meta: !!e.metaKey, alt: !!e.altKey, shift: !!e.shiftKey };
+		const plain = !mods.ctrl && !mods.meta && !mods.alt;
+		const headRows = model.head.length;
+		if (plain && e.key === "?") { e.preventDefault(); gridShowHelp(table, ctx, cell); return; }
+		if (plain && e.key === "/") {
+			const input = gridSearchInput(table);
+			if (!input) {
+				return;
+			}
+			e.preventDefault();
+			input.focus();
+			return;
+		}
+		if (plain && e.key === "F2") { if (gridEnterCellMode(ctx, cell)) { e.preventDefault(); } return; }
+		if (plain && e.key === "Enter") { e.preventDefault(); gridPrimary(table, ctx, model, pos, cell, mods.shift); return; }
+		const isSpace = e.key === " " || e.key === "Spacebar";
+		if (plain && isSpace && pos.r < headRows && gridCellKind(cell) === "data" && cell.querySelector(".dt-column-order")) {
+			// Space on a sortable column header sorts (Shift+Space adds the column), the same as Enter.
+			e.preventDefault();
+			gridPrimary(table, ctx, model, pos, cell, mods.shift);
+			return;
+		}
+		if (plain && isSpace && ctx.selectionState) {
+			const toR = mods.shift && pos.r >= headRows ? pos.r : null;
+			if (gridSelect(table, ctx, model, pos, cell, toR)) {
+				e.preventDefault();
+			}
+			return;
+		}
+		if (plain && mods.shift && (e.key === "ArrowDown" || e.key === "ArrowUp") && ctx.selectionState && pos.r >= headRows) {
+			const toR = pos.r + (e.key === "ArrowDown" ? 1 : -1);
+			if (toR < headRows || toR >= model.all.length) { e.preventDefault(); return; }
+			e.preventDefault();
+			if (g.anchor == null) {
+				g.anchor = gridRowKey(model, model.all[pos.r]);
+			}
+			gridSelect(table, ctx, model, pos, cell, toR);
+			gridSetCursor(table, ctx, gridCells(model.all[toR])[Math.min(pos.c, gridCells(model.all[toR]).length - 1)], true);
+			return;
+		}
+		const info = gridPageInfo(ctx);
+		if ((e.key === "PageUp" || e.key === "PageDown") && !(info?.pages > 1)) { // NOSONAR javascript:S1940 - the opposite operator differs when info or pages is missing; the negation keeps those cases returning early
+			return;
+		}
+		const nx = NS.grid.nextCell(e.key, mods, pos, { rows: model.all.length, cols: model.colKeys.length, headerRows: headRows });
+		if (!nx) {
+			return;
+		}
+		e.preventDefault();
+		if (nx.page) { gridChangePage(table, ctx, nx.page); return; }
+		const cells = gridCells(model.all[nx.r]);
+		const target = cells[Math.min(nx.c, cells.length - 1)];
+		if (target) {
+			gridSetCursor(table, ctx, target, true);
+		}
+	}
+
+	function gridOnKeydown(table, e) {
+		const ctx = table.__juneauGridCtx;
+		if (!gridActive(ctx) || !isOwnTableEvent(table, e) || e.defaultPrevented) {
+			return;
+		}
+		const t = e.target;
+		if (gridIsTextEntry(t)) {
+			return;
+		}
+		const cell = gridOwnCell(table, t);
+		if (!cell) { gridPanelKeydown(table, ctx, t, e); return; }
+		if (t !== cell) { gridControlKeydown(table, ctx, cell, t, e); return; }
+		gridCellKeydown(table, ctx, cell, e);
+	}
+
+	/**
+	 * Turns the keyboard grid on for a freshly built table: records the opt-in on {@code ctx} BEFORE the scroll region
+	 * recheck runs (so it skips its tab stop), installs the table listeners once (capture phase, ahead of the header
+	 * sort handlers) and the per-DataTable draw hooks, then stamps the grid.
+	 */
+	function bindKeyboardGrid(table, ctx) {
+		ctx._gridOn = gridWanted(ctx.viewDef);
+		table.__juneauGridCtx = ctx;
+		if (!ctx._gridOn) {
+			return;
+		}
+		ctx._grid = ctx._grid || gridNewState();
+		if (!table.__juneauGridBound) {
+			table.__juneauGridBound = true;
+			table.addEventListener("keydown", function (e) { gridOnKeydown(table, e); }, true);
+			table.addEventListener("focusin", function (e) {
+				const c = table.__juneauGridCtx;
+				if (!gridActive(c) || !isOwnTableEvent(table, e)) {
+					return;
+				}
+				const cell = gridOwnCell(table, e.target);
+				if (cell && cell !== c._grid.cell) {
+					gridSetCursor(table, c, cell, false);
+				}
+				if (c._grid.cellMode && (e.target === cell || cell !== c._grid.cellMode)) {
+					c._grid.cellMode = null;
+				}
+			});
+			table.addEventListener("focusout", function (e) {
+				const c = table.__juneauGridCtx;
+				if (!gridActive(c) || !c._grid.cellMode) {
+					return;
+				}
+				const to = e.relatedTarget;
+				if (!to || !table.contains(to)) {
+					c._grid.cellMode = null;
+				}
+			});
+			table.addEventListener("click", function (e) {
+				const c = table.__juneauGridCtx;
+				if (gridActive(c) && c.selectionState && isOwnTableEvent(table, e)) {
+					gridCheckboxClick(table, c, e);
+				}
+			});
+			table.addEventListener("change", function (e) {
+				const c = table.__juneauGridCtx;
+				if (!gridActive(c) || !isOwnTableEvent(table, e) || !c.selectionState) {
+					return;
+				}
+				gridSyncSelected(table, c);
+			});
+		}
+		const dt = ctx.dataTable;
+		if (dt && typeof dt.on === "function") {
+			const busy = function (e) { if (!e || e.target === table) table.setAttribute("aria-busy", "true"); };
+			dt.on("preDraw.dt preXhr.dt", busy);
+			// A request in flight keeps the table busy even if another redraw (a live row patch) finishes first.
+			dt.on("preXhr.dt", function (e) { if (!e || e.target === table) ctx._grid.busy++; });
+			dt.on("xhr.dt", function (e) { if (!e || e.target === table) ctx._grid.busy = Math.max(0, ctx._grid.busy - 1); });
+			dt.on("error.dt dt-error.dt", function (e) {
+				if (e && e.target !== table) {
+					return;
+				}
+				ctx._grid.busy = 0;
+				table.removeAttribute("aria-busy");
+			});
+			dt.on("preDraw.dt", function (e) {
+				if (e && e.target !== table) {
+					return;
+				}
+				const a = typeof document === "undefined" ? null : document.activeElement;
+				ctx._grid.hadFocus = !!a && a !== table && !!gridOwnCell(table, a);
+			});
+			dt.on("draw.dt", function (e) { if (!e || e.target === table) gridRefresh(table, ctx); });
+		}
+		gridRefresh(table, ctx);
+	}
+
+	/**
 	 * Keyboard-reachable scroll region ONLY when it actually overflows (WCAG 2.1.1).  When
-	 * {@code scrollWidth > clientWidth} the region gets {@code tabindex="0"} + a generic Juneau-vocabulary label;
-	 * otherwise both are removed (an unconditional tab stop on a non-overflowing table is a false "scrollable"
-	 * announcement, and a focus ring can inflate {@code documentElement.scrollWidth}).  A {@code ResizeObserver}
-	 * keeps it honest; the observer is stored on {@code ctx} so {@code teardownTable} can disconnect it.
+	 * {@code scrollWidth > clientWidth} or {@code scrollHeight > clientHeight} the region gets {@code tabindex="0"} +
+	 * a generic Juneau-vocabulary label (horizontal-only keeps the horizontal wording, anything vertical says
+	 * "scrollable"); otherwise both are removed (an unconditional tab stop on a non-overflowing table is a false
+	 * "scrollable" announcement, and a focus ring can inflate {@code documentElement.scrollWidth}).  A
+	 * {@code ResizeObserver} keeps it honest and also tracks the header height for the sticky scroll padding; the
+	 * observer is stored on {@code ctx} so {@code teardownTable} can disconnect it.  The sticky mark is applied first.
 	 */
 	function applyScrollRegionA11y(table, ctx) {
-		const region = scrollRegionFor(table);
-		if (!region) return;
+		const region = ownScrollRegion(table);
+		if (!region) {
+			return;
+		}
+		applyStickyHeader(table, ctx);
 		const recheck = function () {
-			const overflowing = (region.scrollWidth || 0) > (region.clientWidth || 0) + 1;
-			if (overflowing) {
-				if (!region.getAttribute("tabindex")) region.setAttribute("tabindex", "0");
-				if (!region.getAttribute("aria-label")) region.setAttribute("aria-label", TABLE_SCROLL_LABEL);
+			const wide = (region.scrollWidth || 0) > (region.clientWidth || 0) + 1;
+			const tall = (region.scrollHeight || 0) > (region.clientHeight || 0) + 1;
+			if (wide || tall) {
+				// With the keyboard grid on, the grid is the table's single tab stop; the region keeps only its label.
+				if (ctx?._gridOn) {
+					region.removeAttribute("tabindex");
+				} else if (!region.getAttribute("tabindex")) {
+					region.setAttribute("tabindex", "0");
+				}
+				region.setAttribute("aria-label", tall ? TABLE_SCROLL_LABEL_ANY : TABLE_SCROLL_LABEL);
 			} else {
 				region.removeAttribute("tabindex");
 				region.removeAttribute("aria-label");
 			}
+			syncStickyScrollPadding(region, table);
 		};
 		recheck();
 		if (ctx?._scrollRegionObserver) {
@@ -9163,17 +11430,866 @@
 			try {
 				const ro = new window.ResizeObserver(recheck);
 				ro.observe(region);
-				if (ctx) ctx._scrollRegionObserver = ro;
+				const thead = table.querySelector?.("thead");
+				if (thead) {
+					ro.observe(thead);
+				}
+				if (ctx) {
+					ctx._scrollRegionObserver = ro;
+				}
 			} catch (e) { /* observer unavailable — the one-shot recheck above still ran */ } // NOSONAR javascript:S2486 -- documented best-effort fallback; the one-shot recheck already ran
 		}
+	}
+
+	// ---------------------------------------------------------------------------------------------------------
+	// Column layout: freeze, resize and responsive collapse.  The arithmetic lives in the pure juneau-colayout.js
+	// module; this section only measures the table, applies the result and persists the widths.  A pass reads
+	// first and writes second so a pass never forces more than one layout.
+	// ---------------------------------------------------------------------------------------------------------
+
+	const COL_COLLAPSED = "juneau-col-collapsed";
+	const COL_FROZEN = "juneau-col-frozen";
+	const COL_HANDLE = "juneau-col-resize-handle";
+	const COL_RESIZING = "juneau-col-resizing";
+	const FOLD_BLOCK = "juneau-view-folded";
+	const FOLD_HOST = "juneau-view-fold-host";
+	const DETAIL_OPEN_CLASS = "juneau-view-detail-open";
+	const COL_FIXED_ATTR = "data-juneau-fixed";
+	const COL_FROZEN_ATTR = "data-juneau-frozen";
+	const COL_GROUP_ATTR = "data-juneau-colgroup";
+	const COL_SAVE_MS = 250;
+	const COL_SAMPLE_ROWS = 50;
+	const COL_SYNTH_PX = 28;
+
+	/** True when a responsive table without an authored detail template needs its own fold control column. */
+	function wantsFoldControl(viewDef) {
+		return viewDef?.responsive === true;
+	}
+
+	/** The visible DataTables columns in display order, each with its key, kind, header cell and catalog entry. */
+	function layoutModel(table, ctx) {
+		const dt = ctx.dataTable;
+		const catalog = {};
+		(ctx.effectiveColumns || ctx.viewDef?.columns || []).forEach(function (c) {
+			if (c?.data != null) {
+				catalog[c.data] = c;
+			}
+		});
+		const out = [];
+		(ctx.optsColumns || []).forEach(function (def, i) {
+			let visible = def.visible !== false;
+			let th = null;
+			try {
+				const col = dt.column(i);
+				visible = col.visible();
+				th = col.header();
+			} catch (e) { /* a column mid-rebuild reports nothing */ } // NOSONAR javascript:S2486 -- best-effort read of a table that may be mid-rebuild
+			if (!visible) {
+				return;
+			}
+			const kind = def._juneau || "data";
+			let key = "__" + kind;
+			if (kind === "data") {
+				key = typeof def.data === "string" ? def.data : null;
+			}
+			out.push({ idx: i, kind: kind, key: key, th: th, def: kind === "data" && key != null ? (catalog[key] || {}) : {}, shown: true, rendered: 0 });
+		});
+		return out;
+	}
+
+	/** The table's own header and body rows (detail child rows and the empty-table row are not part of the grid). */
+	function layoutRows(table) {
+		const head = [], body = [];
+		ownNodes(table, table, "tr").forEach(function (tr) {
+			const tag = tr.parentNode?.tagName;
+			if (gridIsSpanRow(tr)) {
+				return;
+			}
+			if (tag === "THEAD" || tag === "TFOOT") {
+				head.push(tr);
+			} else if (tag === "TBODY") {
+				body.push(tr);
+			}
+		});
+		return { head: head, body: body };
+	}
+
+	/** Every cell of a row, collapsed ones included (position in the row is the column position). */
+	function layoutCells(tr) {
+		return gridElementChildren(tr).filter(function (c) { return c.tagName === "TD" || c.tagName === "TH"; });
+	}
+
+	function layoutMin(entry) {
+		const n = Number(entry.def?.minWidth);
+		return Number.isFinite(n) && n > 0 ? n : NS.colayout.DEFAULT_MIN_WIDTH;
+	}
+
+	function layoutMax(entry) {
+		const n = Number(entry.def?.maxWidth);
+		return Number.isFinite(n) && n > 0 ? n : null;
+	}
+
+	function layoutIsRtl(table) {
+		try { return window.getComputedStyle(table).direction === "rtl"; } catch (e) { return false; } // NOSONAR javascript:S2486 -- direction is cosmetic; a table without a computed style is treated as left to right
+	}
+
+	function layoutColgroup(table) {
+		return Array.prototype.find.call(table.childNodes || [], function (n) {
+			return n.nodeType === 1 && n.tagName === "COLGROUP" && n.hasAttribute(COL_GROUP_ATTR);
+		}) || null;
+	}
+
+	/** Width of a column for planning: its fixed width once fixed, else its stored, authored or measured content width. */
+	function layoutColWidth(st, key) {
+		return st.vector?.[key] ?? st.widths[key] ?? st.base[key] ?? st.natural[key] ?? 0;
+	}
+
+	/**
+	 * Installs the table's layout listeners once.  Called before {@code bindKeyboardGrid} so that a focused resize
+	 * handle (or an Alt+Arrow on a header cell) is handled here and never reaches the grid's own key listener.
+	 */
+	function bindColumnLayoutListeners(table) {
+		if (table.__juneauLayoutBound) {
+			return;
+		}
+		table.__juneauLayoutBound = true;
+		table.addEventListener("keydown", function (e) { layoutOnKeydown(table, e); }, true);
+		table.addEventListener("click", function (e) { layoutOnClick(table, e); });
+	}
+
+	function initColumnLayout(table, ctx) { // NOSONAR javascript:S3776 - column layout orchestration is one cohesive sequence; splitting hurts readability
+		teardownColumnLayout(table, ctx);
+		const colayout = NS.colayout;
+		const viewDef = ctx.viewDef || {};
+		if (!colayout || !ctx.dataTable) {
+			return;
+		}
+		const resize = viewDef.columnResize !== false;
+		const responsive = viewDef.responsive === true;
+		let saved = ctx._layoutDraft;
+		ctx._layoutDraft = null;
+		if (!saved) {
+			const blob = NS.config?.readViewSettings?.(table)?.settings;
+			if (blob) {
+				saved = { widths: NS.config.normalizeWidths(blob.widths), frozen: NS.config.normalizeFrozen(blob.frozen) };
+			}
+		}
+		const authoredFreeze = Number.isInteger(viewDef.freezeColumns) && viewDef.freezeColumns > 0 ? viewDef.freezeColumns : 0;
+		const requested = saved?.frozen != null ? saved.frozen : authoredFreeze;
+		const base = {};
+		(ctx.effectiveColumns || viewDef.columns || []).forEach(function (c) {
+			if (c && typeof c.data === "string" && Number.isFinite(Number(c.width)) && Number(c.width) > 0) {
+				base[c.data] = Math.round(Number(c.width));
+			}
+		});
+		const widths = resize && saved?.widths ? { ...saved.widths } : {};
+		if (!resize && !responsive && !requested && !Object.keys(base).length) {
+			return;
+		}
+		const st = ctx._layout = {
+			resize: resize, responsive: responsive, requested: requested, widths: widths, base: base,
+			fixed: false, vector: null, collapsed: [], natural: {}, model: null, busy: false,
+			scheduled: 0, saveTimer: 0, drag: null, observer: null, onDraw: null
+		};
+		table.__juneauLayoutCtx = ctx;
+		st.onDraw = function (e) {
+			if (e && e.target !== table) {
+				return;
+			}
+			layoutPass(table, ctx);
+		};
+		ctx.dataTable.on("draw.dt", st.onDraw);
+		const region = scrollRegionFor(table);
+		if (region && typeof window.ResizeObserver === "function") {
+			try {
+				st.observer = new window.ResizeObserver(function () { layoutSchedule(table, ctx); });
+				st.observer.observe(region);
+			} catch (e) { st.observer = null; } // NOSONAR javascript:S2486 -- without an observer the pass still runs on every draw
+		}
+		layoutPass(table, ctx);
+	}
+
+	function layoutSchedule(table, ctx) {
+		const st = ctx._layout;
+		if (!st || st.scheduled) {
+			return;
+		}
+		const run = function () { st.scheduled = 0; layoutPass(table, ctx); };
+		st.scheduled = typeof window.requestAnimationFrame === "function" ? window.requestAnimationFrame(run) : setTimeout(run, 0);
+	}
+
+	/** Applies a toggle to the cell at {@code p} of every row, and to the matching {@code <col>}. */
+	function layoutEachCell(rows, p, fn) {
+		rows.head.concat(rows.body).forEach(function (tr) {
+			const cell = layoutCells(tr)[p];
+			if (cell) {
+				fn(cell);
+			}
+		});
+	}
+
+	function layoutPass(table, ctx) { // NOSONAR javascript:S3776 - one read pass then one write pass share local state
+		const st = ctx._layout, colayout = NS.colayout;
+		if (!st || !ctx.dataTable || st.busy || !table.isConnected) {
+			return;
+		}
+		st.busy = true;
+		try {
+			const region = scrollRegionFor(table);
+			const regionPx = region ? region.clientWidth : 0;
+			const model = st.model = layoutModel(table, ctx);
+			const rows = layoutRows(table);
+			const sample = rows.body.slice(0, COL_SAMPLE_ROWS);
+			const hasRows = sample.length > 0;
+			const sampleCells = sample.map(layoutCells);
+			let cap = Infinity;
+			if (!st.fixed && sampleCells.length) {
+				const probe = sampleCells[0].find(function (c) { return c.tagName === "TD"; });
+				const mw = probe ? Number.parseFloat(window.getComputedStyle(probe).maxWidth) : Number.NaN;
+				if (Number.isFinite(mw)) {
+					cap = mw;
+				}
+			}
+			// ---- read
+			model.forEach(function (e, p) {
+				e.shown = !e.th?.classList.contains(COL_COLLAPSED);
+				e.rendered = e.shown && e.th ? e.th.getBoundingClientRect().width : 0;
+				if (e.kind !== "data" || e.key == null || !e.shown || !e.th) {
+					return;
+				}
+				let w = layoutIntrinsicWidth(e.th);
+				sampleCells.forEach(function (cells) { if (cells[p]) w = Math.max(w, Math.min(layoutIntrinsicWidth(cells[p]), cap)); });
+				if (w > 0) {
+					st.natural[e.key] = Math.ceil(w);
+				}
+			});
+			const dataEntries = model.filter(function (e) { return e.kind === "data" && e.key != null; });
+			const stored = function (key) { return st.widths[key] ?? st.base[key]; };
+			// ---- fix the layout (measure, then fix) once there is something to measure
+			const wantFixed = st.requested > 0 || !!st.drag || dataEntries.some(function (e) { return stored(e.key) != null; });
+			if (wantFixed && !st.fixed && hasRows) {
+				layoutFix(table, st, model);
+			}
+			// ---- responsive plan
+			let collapsed = st.collapsed;
+			if (st.responsive && regionPx > 0 && hasRows) {
+				const synth = model.filter(function (e) { return e.kind !== "data" && e.kind !== "fold" && e.shown; });
+				const hasFold = model.some(function (e) { return e.kind === "fold"; });
+				const reserved = synth.reduce(function (a, e) { return a + (st.vector?.[e.key] || e.rendered || COL_SYNTH_PX); }, hasFold ? COL_SYNTH_PX : 0);
+				const widths = {};
+				dataEntries.forEach(function (e) { widths[e.key] = layoutColWidth(st, e.key); });
+				const frozenKeys = dataEntries.slice(0, Math.max(0, st.requested)).map(function (e) { return e.key; });
+				collapsed = colayout.collapsePlan(dataEntries.map(function (e) { return { key: e.key, priority: e.def.priority }; }),
+					widths, regionPx, frozenKeys, { reserved: reserved, previous: st.collapsed }).collapsed;
+			}
+			const cg = layoutColgroup(table);
+			const colEls = cg ? Array.prototype.filter.call(cg.childNodes, function (n) { return n.nodeType === 1; }) : [];
+			// ---- write: collapse
+			const hadGridFocus = gridActive(ctx) && typeof document !== "undefined" && !!document.activeElement
+				&& document.activeElement !== table && !!gridOwnCell(table, document.activeElement);
+			model.forEach(function (e, p) {
+				let hide = e.kind === "data" && e.key != null && collapsed.includes(e.key);
+				if (e.kind === "fold") {
+					hide = collapsed.length === 0;
+				}
+				e.shown = !hide;
+				layoutEachCell(rows, p, function (cell) { cell.classList.toggle(COL_COLLAPSED, hide); });
+				if (colEls[p]) {
+					colEls[p].classList.toggle(COL_COLLAPSED, hide);
+				}
+			});
+			const grew = collapsed.length > st.collapsed.length;
+			const changed = collapsed.length !== st.collapsed.length || collapsed.some(function (k) { return !st.collapsed.includes(k); });
+			st.collapsed = collapsed;
+			// ---- write: frozen cells
+			layoutApplyFrozen(table, st, model, rows, regionPx);
+			// ---- write: colgroup widths and handles
+			if (st.fixed) {
+				layoutWriteColgroup(table, st, model);
+			}
+			layoutSyncHandles(table, ctx, model);
+			layoutSyncFold(table, ctx, null);
+			layoutSyncAria(table, st, model, rows, ctx);
+			layoutSyncFoldToggles(table, ctx, rows);
+			if (changed && gridActive(ctx) && ctx._grid) {
+				// Hidden cells drop out of the keyboard grid: re-stamp it, handing focus to the nearest surviving cell.
+				ctx._grid.hadFocus = ctx._grid.hadFocus || hadGridFocus;
+				gridRefresh(table, ctx);
+			}
+			if (grew) {
+				announce(table, ANNOUNCE.columnsFolded(collapsed.length));
+			}
+		} finally {
+			st.busy = false;
+		}
+	}
+
+	/** Switches to a fixed layout using the widths the browser just laid out, with stored or authored widths on top. */
+	function layoutFix(table, st, model) {
+		const vector = {};
+		model.forEach(function (e) {
+			if (e.key == null) {
+				return;
+			}
+			let w;
+			if (e.kind === "data") {
+				w = st.widths[e.key] ?? st.base[e.key] ?? (e.rendered || st.natural[e.key] || layoutMin(e) * 2);
+				const max = layoutMax(e);
+				w = NS.colayout.clampWidth(w, layoutMin(e), max == null ? Infinity : max);
+			} else {
+				w = e.rendered > 0 ? e.rendered : COL_SYNTH_PX;
+			}
+			vector[e.key] = Math.round(w);
+		});
+		st.vector = vector;
+		st.fixed = true;
+		table.setAttribute(COL_FIXED_ATTR, "");
+	}
+
+	function layoutWriteColgroup(table, st, model) {
+		let cg = layoutColgroup(table);
+		if (!cg) {
+			cg = document.createElement("colgroup");
+			cg.setAttribute(COL_GROUP_ATTR, "");
+			const first = Array.prototype.find.call(table.childNodes, function (n) { return n.nodeType === 1 && n.tagName !== "CAPTION"; });
+			table.insertBefore(cg, first || null);
+		}
+		while (cg.firstChild) {
+			cg.firstChild.remove();
+		}
+		model.forEach(function (e) {
+			const col = document.createElement("col");
+			const w = e.key == null ? null : st.vector[e.key];
+			if (w) {
+				col.style.width = w + "px";
+			}
+			if (!e.shown) {
+				col.classList.add(COL_COLLAPSED);
+			}
+			cg.appendChild(col);
+		});
+		// A trailing filler absorbs the space the fixed columns do not use, so a narrowed column leaves a gap
+		// instead of stretching its neighbours.
+		cg.appendChild(document.createElement("col"));
+	}
+
+	function layoutApplyFrozen(table, st, model, rows, regionPx) { // NOSONAR javascript:S3776 - column layout orchestration is one cohesive sequence; splitting hurts readability
+		const colayout = NS.colayout;
+		let frozen = [], offsets = [], total = 0;
+		if (st.requested > 0 && st.fixed) {
+			const shown = model.filter(function (e) { return e.shown; });
+			const lead = [];
+			for (const e of shown) {
+				if (e.kind === "data") {
+					break;
+				}
+				lead.push(e);
+			}
+			const cells = lead.concat(shown.filter(function (e) { return e.kind === "data"; }).slice(0, st.requested));
+			const widths = cells.map(function (e) { return (e.key != null && st.vector[e.key]) || e.rendered; });
+			let n = colayout.effectiveFrozen(widths, cells.length, regionPx);
+			if (n <= lead.length) {
+				n = 0;
+			}
+			frozen = cells.slice(0, n);
+			offsets = colayout.frozenOffsets(widths, n);
+			if (n > 0) {
+				total = offsets[n - 1] + (widths[n - 1] || 0);
+			}
+		}
+		model.forEach(function (e, p) {
+			const at = frozen.indexOf(e);
+			layoutEachCell(rows, p, function (cell) {
+				if (at >= 0) {
+					cell.classList.add(COL_FROZEN);
+					cell.style.setProperty("--jc-fz-left", offsets[at] + "px");
+				} else if (cell.classList.contains(COL_FROZEN)) {
+					cell.classList.remove(COL_FROZEN);
+					cell.style.removeProperty("--jc-fz-left");
+				}
+			});
+		});
+		const region = scrollRegionFor(table);
+		if (region) {
+			if (frozen.length) {
+				region.style.setProperty("scroll-padding-inline-start", total + "px");
+			} else {
+				region.style.removeProperty("scroll-padding-inline-start");
+			}
+		}
+		if (frozen.length) {
+			table.setAttribute(COL_FROZEN_ATTR, String(frozen.length));
+			table.style.setProperty("--jc-fz-total", total + "px");
+			table.style.setProperty("--jc-region-w", regionPx + "px");
+		} else {
+			table.removeAttribute(COL_FROZEN_ATTR);
+			table.style.removeProperty("--jc-fz-total");
+			table.style.removeProperty("--jc-region-w");
+		}
+		st.frozenCount = frozen.length;
+	}
+
+	function layoutSyncHandles(table, ctx, model) {
+		const st = ctx._layout;
+		const on = st.resize;
+		table.toggleAttribute?.("data-juneau-resizable", on);
+		model.forEach(function (e) {
+			if (!e.th) {
+				return;
+			}
+			const resizable = on && e.kind === "data" && e.key != null && e.def.resizable !== false && e.shown;
+			let handle = Array.prototype.find.call(e.th.childNodes, function (n) { return n.nodeType === 1 && n.classList.contains(COL_HANDLE); });
+			if (!resizable) {
+				if (handle) {
+					removeEl(handle);
+				}
+				return;
+			}
+			if (!handle) {
+				handle = layoutBuildHandle(table, ctx, e);
+			}
+			if (handle.parentNode !== e.th) {
+				e.th.appendChild(handle);
+			}
+			handle._juneauKey = e.key;
+			const w = st.vector?.[e.key] ?? e.rendered;
+			handle.setAttribute("aria-valuenow", String(Math.round(w)));
+			handle.setAttribute("aria-valuemin", String(layoutMin(e)));
+			const max = layoutMax(e);
+			if (max != null) {
+				handle.setAttribute("aria-valuemax", String(max));
+			} else {
+				handle.removeAttribute("aria-valuemax");
+			}
+		});
+	}
+
+	function layoutEntryFor(ctx, key) {
+		return (ctx._layout?.model || []).find(function (e) { return e.key === key; }) || null;
+	}
+
+	/** Click guard on a resize handle: keeps the click from reaching the header sort control. */
+	function layoutStopPropagation(e) {
+		e.stopPropagation();
+	}
+
+	function layoutBuildHandle(table, ctx, entry) {
+		const handle = document.createElement("div");
+		handle.className = COL_HANDLE;
+		handle.setAttribute("role", "separator");
+		handle.setAttribute("aria-orientation", "vertical");
+		handle.setAttribute("aria-label", "Resize " + (entry.def.title || entry.th?.textContent?.trim() || entry.key));
+		handle.setAttribute("tabindex", "-1");
+		handle.addEventListener("click", layoutStopPropagation);
+		handle.addEventListener("dblclick", function (e) {
+			e.stopPropagation();
+			layoutAutoFit(table, ctx, handle._juneauKey);
+		});
+		handle.addEventListener("pointerdown", function (e) { layoutBeginDrag(table, ctx, handle, e); });
+		return handle;
+	}
+
+	/**
+	 * Width a cell needs for its own content, independent of how far the table currently stretches it (a cell's
+	 * {@code scrollWidth} never drops below its rendered width, so it cannot be used to measure or shrink).  Sums
+	 * the text runs and replaced elements (icons, images, form controls) plus the cell padding and borders.
+	 */
+	function layoutIntrinsicWidth(cell) {
+		let w = 0;
+		const range = document.createRange();
+		const walker = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+		let n = walker.nextNode();
+		while (n) {
+			if (n.nodeType === 3) {
+				if (n.nodeValue.trim()) {
+					range.selectNodeContents(n);
+					w += range.getBoundingClientRect().width;
+				}
+			} else if (!n.ownerSVGElement && /^(svg|img|input|select|canvas|progress|meter)$/i.test(n.tagName)) {
+				w += n.getBoundingClientRect().width;
+			}
+			n = walker.nextNode();
+		}
+		if (w <= 0) {
+			return 0;
+		}
+		const cs = window.getComputedStyle(cell);
+		const pad = (Number.parseFloat(cs.paddingLeft) || 0) + (Number.parseFloat(cs.paddingRight) || 0)
+			+ (Number.parseFloat(cs.borderLeftWidth) || 0) + (Number.parseFloat(cs.borderRightWidth) || 0);
+		return w + pad + 4;
+	}
+
+	/** Content width of a column: the widest of its header and the sampled body cells, unclipped. */
+	function layoutContentWidth(table, ctx, entry) {
+		const rows = layoutRows(table);
+		const p = ctx._layout.model.indexOf(entry);
+		let w = entry.th ? layoutIntrinsicWidth(entry.th) : 0;
+		rows.body.slice(0, COL_SAMPLE_ROWS).forEach(function (tr) {
+			const c = layoutCells(tr)[p];
+			if (c) {
+				w = Math.max(w, layoutIntrinsicWidth(c));
+			}
+		});
+		return w;
+	}
+
+	/** Makes sure the table is in fixed layout; false when there are no rows to measure yet. */
+	function layoutEnsureFixed(table, ctx) {
+		const st = ctx._layout;
+		if (st.fixed) {
+			return true;
+		}
+		const rows = layoutRows(table);
+		if (!rows.body.length) {
+			return false;
+		}
+		st.model = layoutModel(table, ctx);
+		st.model.forEach(function (e) {
+			e.rendered = e.th && !e.th.classList.contains(COL_COLLAPSED) ? e.th.getBoundingClientRect().width : 0;
+		});
+		layoutFix(table, st, st.model);
+		layoutWriteColgroup(table, st, st.model);
+		return true;
+	}
+
+	function layoutSetWidth(table, ctx, key, px, commit) {
+		const st = ctx._layout;
+		const entry = layoutEntryFor(ctx, key);
+		if (!st || !entry) {
+			return;
+		}
+		const max = layoutMax(entry);
+		const w = Math.round(NS.colayout.clampWidth(px, layoutMin(entry), max == null ? Infinity : max));
+		st.vector[key] = w;
+		const cg = layoutColgroup(table);
+		const col = cg ? Array.prototype.filter.call(cg.childNodes, function (n) { return n.nodeType === 1; })[st.model.indexOf(entry)] : null;
+		if (col) {
+			col.style.width = w + "px";
+		}
+		if (commit) {
+			st.widths[key] = w;
+			layoutScheduleSave(table, ctx);
+		}
+		layoutSchedule(table, ctx);
+	}
+
+	function layoutAutoFit(table, ctx, key) {
+		const st = ctx._layout;
+		if (!st?.resize || !layoutEnsureFixed(table, ctx)) {
+			return;
+		}
+		const entry = layoutEntryFor(ctx, key);
+		if (!entry) {
+			return;
+		}
+		const max = layoutMax(entry);
+		layoutSetWidth(table, ctx, key, NS.colayout.autoFitWidth(layoutContentWidth(table, ctx, entry) + 2, layoutMin(entry), max), true);
+	}
+
+	function layoutBeginDrag(table, ctx, handle, e) {
+		const st = ctx._layout;
+		if (!st || e.button !== 0 || st.drag) {
+			return;
+		}
+		const key = handle._juneauKey;
+		if (!layoutEnsureFixed(table, ctx)) {
+			return;
+		}
+		e.preventDefault();
+		e.stopPropagation();
+		const drag = st.drag = { key: key, startX: e.clientX, lastX: e.clientX, startW: st.vector[key], rtl: layoutIsRtl(table), raf: 0, pid: e.pointerId };
+		try { handle.setPointerCapture(e.pointerId); } catch (err) { /* the pointer may already be gone */ } // NOSONAR javascript:S2486 -- capture is an enhancement; the document-level fallbacks below still end the drag
+		handle.classList.add(COL_RESIZING);
+		const widthAt = function () { return drag.startW + (drag.lastX - drag.startX) * (drag.rtl ? -1 : 1); };
+		const apply = function () { drag.raf = 0; layoutSetWidth(table, ctx, key, widthAt(), false); };
+		const move = function (ev) {
+			drag.lastX = ev.clientX;
+			if (!drag.raf) {
+				drag.raf = typeof window.requestAnimationFrame === "function" ? window.requestAnimationFrame(apply) : setTimeout(apply, 0);
+			}
+		};
+		const finish = function (commit) {
+			handle.removeEventListener("pointermove", move);
+			handle.removeEventListener("pointerup", up);
+			handle.removeEventListener("pointercancel", cancel);
+			document.removeEventListener("keydown", esc, true);
+			try { handle.releasePointerCapture(drag.pid); } catch (err) { /* already released */ } // NOSONAR javascript:S2486 -- release is best effort
+			handle.classList.remove(COL_RESIZING);
+			if (drag.raf) {
+				if (typeof window.cancelAnimationFrame === "function") {
+					window.cancelAnimationFrame(drag.raf);
+				}
+				drag.raf = 0;
+			}
+			st.drag = null;
+			if (commit) {
+				layoutSetWidth(table, ctx, key, widthAt(), true);
+			} else {
+				layoutSetWidth(table, ctx, key, drag.startW, false);
+			}
+		};
+		const up = function () { finish(true); };
+		const cancel = function () { finish(false); };
+		const esc = function (ev) {
+			if (ev.key !== "Escape") {
+				return;
+			}
+			ev.preventDefault();
+			ev.stopPropagation();
+			finish(false);
+		};
+		handle.addEventListener("pointermove", move);
+		handle.addEventListener("pointerup", up);
+		handle.addEventListener("pointercancel", cancel);
+		document.addEventListener("keydown", esc, true);
+	}
+
+	/** Keys on a focused handle, or Alt+Arrow / Alt+Home / Alt+Enter on a header cell when the keyboard grid owns the arrows. */
+	function layoutOnKeydown(table, e) { // NOSONAR javascript:S3776 - column layout orchestration is one cohesive sequence; splitting hurts readability
+		const ctx = table.__juneauLayoutCtx;
+		const st = ctx?._layout;
+		if (!st?.resize || !isOwnTableEvent(table, e)) {
+			return;
+		}
+		const t = e.target;
+		let key = null;
+		if (t?.classList?.contains(COL_HANDLE)) {
+			key = t._juneauKey;
+		} else if (e.altKey && t?.tagName === "TH" && t.parentNode?.parentNode?.tagName === "THEAD") {
+			const entry = (st.model || []).find(function (m) { return m.th === t; });
+			key = entry?.kind === "data" ? entry.key : null;
+		}
+		if (key == null) {
+			return;
+		}
+		const entry = layoutEntryFor(ctx, key);
+		if (!entry) {
+			return;
+		}
+		let act = null;
+		if (e.key === "Enter") {
+			act = "fit";
+		} else if (e.key === "Home" || e.key === "ArrowLeft" || e.key === "ArrowRight") {
+			act = "move";
+		}
+		if (!act) {
+			return;
+		}
+		if (!layoutEnsureFixed(table, ctx)) {
+			return;
+		}
+		e.preventDefault();
+		e.stopImmediatePropagation();
+		if (act === "fit") { layoutAutoFit(table, ctx, key); return; }
+		const max = layoutMax(entry);
+		const w = NS.colayout.keyboardWidth(e.key, e.shiftKey, layoutIsRtl(table), st.vector[key], layoutMin(entry), max == null ? Infinity : max);
+		if (w != null) {
+			layoutSetWidth(table, ctx, key, w, true);
+		}
+	}
+
+	function layoutScheduleSave(table, ctx) {
+		const st = ctx._layout;
+		if (!st) {
+			return;
+		}
+		if (st.saveTimer) {
+			clearTimeout(st.saveTimer);
+		}
+		st.saveTimer = setTimeout(function () { st.saveTimer = 0; layoutSaveNow(table, ctx); }, COL_SAVE_MS);
+	}
+
+	/** Writes the user's column widths into the table's View Settings blob, keeping every other facet as it was. */
+	function layoutSaveNow(table, ctx) {
+		const st = ctx._layout, cfg = NS.config;
+		if (!st || typeof cfg?.writeViewSettings !== "function") {
+			return;
+		}
+		const widths = cfg.normalizeWidths(st.widths);
+		const blob = { ...(cfg.readViewSettings(table).settings || { schemaVersion: 2 }) };
+		if (Object.keys(widths).length) {
+			blob.widths = widths;
+		} else {
+			delete blob.widths;
+		}
+		cfg.writeViewSettings(table, blob);
+		if (ctx._configDraft) {
+			ctx._configDraft.widths = { ...widths };
+			if (!ctx._configDirty && typeof cfg.snapshotDraft === "function") {
+				ctx._configCleanSnapshot = cfg.snapshotDraft(ctx._configDraft);
+			}
+		}
+	}
+
+	function layoutSyncAria(table, st, model, rows, ctx) {
+		// The keyboard grid owns the column counts and indexes (it counts collapsed columns as real positions).
+		if (gridActive(ctx)) {
+			return;
+		}
+		const shown = model.filter(function (e) { return e.shown; });
+		if (!st.collapsed.length) {
+			table.removeAttribute("aria-colcount");
+			rows.head.concat(rows.body).forEach(function (tr) {
+				layoutCells(tr).forEach(function (c) { c.removeAttribute("aria-colindex"); });
+			});
+			return;
+		}
+		table.setAttribute("aria-colcount", String(shown.length));
+		rows.head.concat(rows.body).forEach(function (tr) {
+			const cells = layoutCells(tr);
+			let n = 0;
+			model.forEach(function (e, p) {
+				if (e.shown && cells[p]) {
+					cells[p].setAttribute("aria-colindex", String(++n));
+				}
+			});
+		});
+	}
+
+	/** Builds the block of collapsed columns shown above a row's detail: one label and value per collapsed column. */
+	function layoutBuildFold(st, tr) {
+		const dl = document.createElement("dl");
+		dl.className = FOLD_BLOCK;
+		const cells = layoutCells(tr);
+		st.model.forEach(function (e, p) {
+			if (e.kind !== "data" || !st.collapsed.includes(e.key) || !cells[p]) {
+				return;
+			}
+			const group = document.createElement("div");
+			const dt = document.createElement("dt");
+			dt.textContent = String(e.def.title ?? e.th?.textContent?.trim() ?? e.key);
+			const dd = document.createElement("dd");
+			Array.prototype.forEach.call(cells[p].childNodes, function (n) {
+				const copy = n.cloneNode(true);
+				if (copy.nodeType === 1) {
+					copy.removeAttribute("id");
+					Array.prototype.forEach.call(copy.querySelectorAll("[id]"), function (x) { x.removeAttribute("id"); });
+				}
+				dd.appendChild(copy);
+			});
+			group.appendChild(dt);
+			group.appendChild(dd);
+			dl.appendChild(group);
+		});
+		return dl;
+	}
+
+	/** Brings the folded block (and the child row's colspan) of the open rows in line with the collapsed set. */
+	function layoutSyncFold(table, ctx, onlyRows) {
+		const st = ctx._layout;
+		if (!st?.model) {
+			return;
+		}
+		const rows = onlyRows || ownNodes(table, table, "tbody > tr").filter(function (tr) {
+			return tr.classList.contains(DETAIL_OPEN_CLASS);
+		});
+		const shownCount = st.model.filter(function (e) { return e.shown; }).length;
+		rows.forEach(function (tr) {
+			const child = tr.nextElementSibling;
+			if (!child || !gridIsSpanRow(child)) {
+				return;
+			}
+			const td = child.firstElementChild;
+			td.colSpan = Math.max(1, shownCount);
+			Array.prototype.filter.call(td.children, function (c) { return c.classList.contains(FOLD_BLOCK); }).forEach(removeEl);
+			if (st.collapsed.length) {
+				td.insertBefore(layoutBuildFold(st, tr), td.firstChild);
+			}
+		});
+	}
+
+	/** An open fold-only row whose child row a redraw discarded no longer reads as open. */
+	function layoutSyncFoldToggles(table, ctx, rows) {
+		if (findRowDetailTemplate(table)) {
+			return;
+		}
+		rows.body.forEach(function (tr) {
+			if (!tr.classList.contains(DETAIL_OPEN_CLASS)) {
+				return;
+			}
+			const child = tr.nextElementSibling;
+			if (child && gridIsSpanRow(child)) {
+				return;
+			}
+			tr.classList.remove(DETAIL_OPEN_CLASS);
+			setDetailToggleExpanded(tr, false);
+		});
+	}
+
+	/** The fold column's own chevron: shows or hides a child row holding just the folded columns. */
+	function layoutOnClick(table, e) {
+		const ctx = table.__juneauLayoutCtx;
+		const st = ctx?._layout;
+		if (!st || findRowDetailTemplate(table) || !isOwnTableEvent(table, e)) {
+			return;
+		}
+		const btn = e.target?.closest?.(".juneau-view-detail-toggle");
+		const tr = btn?.closest?.("tr");
+		if (!btn || !tr || tr.parentNode?.tagName !== "TBODY" || !wantsFoldControl(ctx.viewDef)) {
+			return;
+		}
+		const row = ctx.dataTable.row(tr);
+		if (!row || typeof row.child !== "function") {
+			return;
+		}
+		if (row.child.isShown()) {
+			row.child.hide();
+			tr.classList.remove(DETAIL_OPEN_CLASS);
+			setDetailToggleExpanded(tr, false);
+			return;
+		}
+		const host = document.createElement("div");
+		host.className = FOLD_HOST;
+		row.child(host).show();
+		if (host.parentNode?.classList) {
+			host.parentNode.classList.add(CELL_WRAP_CLASS);
+		}
+		tr.classList.add(DETAIL_OPEN_CLASS);
+		setDetailToggleExpanded(tr, true);
+		layoutSyncFold(table, ctx, [tr]);
+		gridRefresh(table, ctx);
+	}
+
+	/** Removes everything the column layout added: observers, timers, listeners, colgroup, classes and attributes. */
+	function teardownColumnLayout(table, ctx) { // NOSONAR javascript:S3776 - column layout orchestration is one cohesive sequence; splitting hurts readability
+		const st = ctx._layout;
+		if (st) {
+			if (st.saveTimer) { clearTimeout(st.saveTimer); st.saveTimer = 0; layoutSaveNow(table, ctx); }
+			if (st.observer) { try { st.observer.disconnect(); } catch (e) { /* already gone */ } } // NOSONAR javascript:S2486 -- best-effort cleanup
+			if (st.scheduled) {
+				if (typeof window.cancelAnimationFrame === "function") {
+					window.cancelAnimationFrame(st.scheduled);
+				}
+				clearTimeout(st.scheduled);
+			}
+			if (st.onDraw && ctx.dataTable?.off) { try { ctx.dataTable.off("draw.dt", st.onDraw); } catch (e) { /* destroyed */ } } // NOSONAR javascript:S2486 -- best-effort cleanup
+		}
+		ctx._layout = null;
+		if (!table?.querySelectorAll) {
+			return;
+		}
+		removeEl(layoutColgroup(table));
+		["data-juneau-fixed", COL_FROZEN_ATTR, "data-juneau-resizable", "aria-colcount"].forEach(function (a) { table.removeAttribute(a); });
+		["--jc-fz-total", "--jc-region-w"].forEach(function (p) { table.style.removeProperty(p); });
+		scrollRegionFor(table)?.style.removeProperty("scroll-padding-inline-start");
+		ownNodes(table, table, "." + COL_HANDLE + ", dl." + FOLD_BLOCK).forEach(removeEl);
+		ownNodes(table, table, "." + COL_COLLAPSED + ", ." + COL_FROZEN + ", [aria-colindex]").forEach(function (c) {
+			c.classList.remove(COL_COLLAPSED, COL_FROZEN);
+			c.style.removeProperty("--jc-fz-left");
+			c.removeAttribute("aria-colindex");
+		});
 	}
 
 	function bindDetailInflightDrawGuards(table, ctx) {
 		// Guard against a nested table's draw.dt bubbling up (see the paging/poll/prune guards): only this
 		// parent table's own draw clears its in-flight detail set.
 		ctx.dataTable.on("draw.dt", function (e) {
-			if (e && e.target !== table) return;
-			if (ctx._detailInflight) ctx._detailInflight.clear();
+			if (e && e.target !== table) {
+				return;
+			}
+			if (ctx._detailInflight) {
+				ctx._detailInflight.clear();
+			}
 		});
 		// Before a parent redraw destroys its child rows (sort/search/page/poll), tear down any nested tables
 		// living inside still-open detail panels.  preDraw.dt fires while the child-row DOM still exists; draw.dt
@@ -9330,21 +12446,34 @@
 		if (!table) return false;
 		if (viewDef?.copyLink === false) return false;
 		if (viewDef?.primary === false) return false;
-		if (table.getAttribute?.(NESTED_INIT_ATTR) === "1") return false;
-		if (typeof table.closest === "function"
-			&& (table.closest("[" + NESTED_ATTR + "]") || table.closest(".juneau-view-detail-panel")))
+		if (isNestedTable(table)) {
 			return false;
+		}
 		if (viewDef?.primary === true) return true;
 		let topLevelCount = 0;
 		const tables = document.querySelectorAll("table[data-juneau-view]");
 		for (const t of tables) {
-			if (t.getAttribute?.(NESTED_INIT_ATTR) === "1") continue;
-			if (typeof t.closest === "function"
-				&& (t.closest("[" + NESTED_ATTR + "]") || t.closest(".juneau-view-detail-panel")))
+			if (isNestedTable(t)) {
 				continue;
+			}
 			topLevelCount++;
 		}
 		return topLevelCount === 1;
+	}
+
+	/**
+	 * The one definition of a nested table: initialised through the nested path (the {@code NESTED_INIT_ATTR} stamp),
+	 * or sitting inside a nested-table host or a row-detail panel.  Shared by the copy-link and sticky-header rules.
+	 */
+	function isNestedTable(table) {
+		if (!table) {
+			return false;
+		}
+		if (table.getAttribute?.(NESTED_INIT_ATTR) === "1") {
+			return true;
+		}
+		return typeof table.closest === "function"
+			&& !!(table.closest("[" + NESTED_ATTR + "]") || table.closest(".juneau-view-detail-panel"));
 	}
 
 	/** Drops any `?query` / `#fragment` tail and trailing slashes from an href (linear scan - no backtracking regex). */
@@ -9396,18 +12525,25 @@
 				if (String(expr) !== "") filters.push({ column: String(def.data), expr: String(expr) });
 			});
 		}
-		let sort = null;
+		const sort = [];
 		if (dt && typeof dt.order === "function") {
 			const order = dt.order() || [];
-			if (order.length && order[0]) {
-				const idx = order[0][0];
-				const dir = order[0][1];
-				const def = cols[idx];
-				if (def?.data != null && dir)
-					sort = { column: String(def.data), dir: String(dir) };
+			order.forEach(function (pair) {
+				const def = cols[pair?.[0]];
+				if (def?.data != null && pair[1]) {
+					sort.push({ column: String(def.data), dir: String(pair[1]) });
+				}
+			});
+			// A table sitting at its authored default order adds nothing to the address.
+			const authored = ctx?.viewDef ? resolveOrder(ctx.viewDef, cols) : [];
+			if (sort.length === authored.length && sort.every(function (k, i) {
+				return k.column === String(cols[authored[i][0]]?.data) && k.dir === authored[i][1];
+			})) {
+				sort.length = 0;
 			}
 		}
-		return { tab: readLiveShareTab(), filters: filters, sort: sort, ext: { ...ctx?.urlExt } };
+		const search = dt && typeof dt.search === "function" ? String(dt.search() || "") : "";
+		return { tab: readLiveShareTab(), filters: filters, search: search, sort: sort, ext: { ...ctx?.urlExt } };
 	}
 
 	/**
@@ -9417,12 +12553,22 @@
 	function prepareUrlStateDirectives(table, viewDef, ctx) {
 		const U = NS.urlState;
 		if (!U || typeof U.registerDirective !== "function" || ctx._urlDirectivesPrepared) return;
-		if (!viewDef?.urlState || !isShareablePrimaryTable(table, viewDef)) return;
+		if (!isShareablePrimaryTable(table, viewDef)) {
+			return;
+		}
+		const grouping = groupConfig(viewDef) != null;
+		if (!viewDef?.urlState && !grouping) {
+			return;
+		}
 		ctx._urlDirectivesPrepared = true;
-		for (const name of Object.keys(viewDef.urlState)) {
+		const wanted = { ...viewDef.urlState };
+		if (grouping && !wanted.group) {
+			wanted.group = {};
+		}
+		for (const name of Object.keys(wanted)) {
 			const factory = U.builtins?.[name];
 			if (typeof factory !== "function" || U.hasDirective(name)) continue;
-			U.registerDirective(name, factory(viewDef.urlState[name] || {}));
+			U.registerDirective(name, factory(wanted[name] || {}));
 		}
 		const fromUrl = typeof U.readFromSearch === "function" ? U.readFromSearch(window.location.search) : null;
 		ctx.urlExt = { ...fromUrl?.ext };
@@ -9482,6 +12628,72 @@
 	}
 
 	/**
+	 * The initial-state seam.  Seeds DataTables' own constructor options (global search, order and, in server mode,
+	 * per-column searches) from {@code ctx.initialState} - or, on the primary table, from the address bar - so the
+	 * FIRST data request already carries them and no second request follows.  What it seeded is recorded on
+	 * {@code ctx._seeded} so {@link #applyShareableOpenState} does not apply it again.  The seed is consumed here:
+	 * a later rebuild starts from its own state.  A client-mode column filter is never seeded (the DSL engine
+	 * installs it after construction); neither is an address-bar column filter (it is gated for incomplete input).
+	 */
+	function seedInitialState(table, opts, viewDef, ctx) { // NOSONAR javascript:S3776 - one seeding order over every state source
+		let init = ctx.initialState;
+		ctx.initialState = null;
+		ctx._seeded = null;
+		if (!ctx._urlStateOpenApplied && isShareablePrimaryTable(table, viewDef)) {
+			// The address bar wins over an opening saved filter, field by field.
+			const U = NS.urlState;
+			const fromUrl = typeof U?.readFromSearch === "function" ? U.readFromSearch(window.location.search) : null;
+			if (fromUrl && !(typeof U.isEmptyState === "function" && U.isEmptyState(fromUrl))) {
+				const hasSearch = fromUrl.search != null && String(fromUrl.search) !== "";
+				const hasSort = Array.isArray(fromUrl.sort) && fromUrl.sort.length > 0;
+				init = {
+					...init,
+					search: hasSearch ? fromUrl.search : init?.search,
+					order: hasSort ? fromUrl.sort : init?.order
+				};
+				// A column the address bar also filters is the address bar's to apply, after construction.
+				if (init.columns && Array.isArray(fromUrl.filters) && fromUrl.filters.length) {
+					const urlKeys = new Set(fromUrl.filters.map(function (f) { return f?.column; }));
+					init.columns = Object.fromEntries(Object.entries(init.columns).filter(function (e) { return !urlKeys.has(e[0]); }));
+				}
+			}
+		}
+		if (!init) {
+			return;
+		}
+		const seeded = { search: false, order: false, columns: [] };
+		if (init.search != null && String(init.search) !== "") {
+			opts.search = { search: String(init.search) };
+			seeded.search = true;
+		}
+		const pairs = Array.isArray(init.order) ? orderPairsFromSort(init.order, opts.columns).slice(0, viewSortLimit(viewDef)) : [];
+		if (pairs.length) {
+			opts.order = pairs;
+			seeded.order = true;
+		}
+		if (opts.serverSide && init.columns && typeof init.columns === "object") {
+			// DataTables reads an initial column search from the top-level searchCols array (one slot per column).
+			const searchCols = Array.isArray(opts.searchCols) ? opts.searchCols.slice() : [];
+			while (searchCols.length < opts.columns.length) {
+				searchCols.push(null);
+			}
+			Object.keys(init.columns).forEach(function (key) {
+				const idx = liveDtIndex(key, opts.columns);
+				const expr = init.columns[key];
+				if (idx < 0 || expr == null || String(expr) === "") {
+					return;
+				}
+				searchCols[idx] = { search: String(expr) };
+				seeded.columns.push(key);
+			});
+			if (seeded.columns.length) {
+				opts.searchCols = searchCols;
+			}
+		}
+		ctx._seeded = seeded;
+	}
+
+	/**
 	 * Applies an open {@code ?state=} payload to the live grid. Incomplete / rejected filter expressions are
 	 * skipped so a bad link cannot blank the grid. Does not touch View Settings (columns / membership / options).
 	 * Each filter is checked against its column's own `search` metadata (operator membership); on a client-filtered
@@ -9518,8 +12730,13 @@
 		const cols = ctx.optsColumns || [];
 		const search = NS.search;
 		const filters = state.filters || [];
+		const seeded = ctx._seeded || { search: false, order: false, columns: [] };
+		let touched = false;
 		for (const f of filters) {
 			if (f?.column == null || f.expr == null || String(f.expr) === "") continue;
+			if (seeded.columns.includes(String(f.column))) {
+				continue;
+			}
 			const expr = String(f.expr);
 			let colIdx = -1;
 			for (let c = 0; c < cols.length; c++) {
@@ -9537,37 +12754,63 @@
 			const draft = evaluateColumnSearchDraft(expr, columnSearchMeta(ctx, api), search, strict);
 			if (draft.incomplete || draft.rejected) continue;
 			if (setColumnExpr(ctx, api, expr).ok) {
+				touched = true;
 				const header = typeof api.header === "function" ? api.header() : null;
 				const icon = header?.querySelector?.(".juneau-view-col-search-icon");
 				icon?.classList?.add("is-active");
 			}
 		}
 
-		if (state.sort?.column != null && state.sort.dir != null) {
+		if (!seeded.search && state.search != null && String(state.search) !== "" && typeof ctx.dataTable.search === "function") {
+			ctx.dataTable.search(String(state.search));
+			touched = true;
+		}
+		let sortKeys = [];
+		if (!seeded.order) {
+			if (Array.isArray(state.sort)) {
+				sortKeys = state.sort;
+			} else if (state.sort) {
+				sortKeys = [state.sort];
+			}
+		}
+		const orderPairs = [];
+		for (const key of sortKeys) {
+			if (key?.column == null || key.dir == null) {
+				continue;
+			}
 			let sortIdx = -1;
 			for (let c = 0; c < cols.length; c++) {
-				if (cols[c]?.data != null && String(cols[c].data) === String(state.sort.column)) {
+				if (cols[c]?.data != null && String(cols[c].data) === String(key.column)) {
 					sortIdx = c;
 					break;
 				}
 			}
-			if (sortIdx >= 0 && typeof ctx.dataTable.order === "function") {
-				const dir = String(state.sort.dir) === "desc" ? "desc" : "asc";
-				ctx.dataTable.order([[sortIdx, dir]]);
+			if (sortIdx >= 0) {
+				orderPairs.push([sortIdx, String(key.dir) === "desc" ? "desc" : "asc"]);
 			}
 		}
-		if (typeof ctx.dataTable.draw === "function") ctx.dataTable.draw(false);
+		if (orderPairs.length && typeof ctx.dataTable.order === "function") {
+			ctx.dataTable.order(orderPairs.slice(0, sortKeyLimit(ctx)));
+			touched = true;
+		}
+		if (touched && typeof ctx.dataTable.draw === "function") {
+			ctx.dataTable.draw(false);
+		}
 	}
 
 	/** Sync the address bar to the live shareable state (no-op under clean-address). */
 	function syncShareableUrlState(table, ctx) {
 		const U = NS.urlState;
 		if (!U || typeof U.writeToAddressBar !== "function") return false;
-		if (typeof U.syncPage === "function") U.syncPage();
-		if (!isShareablePrimaryTable(table, ctx?.viewDef)) return false;
 		const clean = typeof U.cleanAddressEnabled === "function"
-			? U.cleanAddressEnabled(ctx.viewDef, table)
+			? U.cleanAddressEnabled(ctx?.viewDef, table)
 			: false;
+		if (typeof U.syncPage === "function") {
+			U.syncPage({ clean: clean });
+		}
+		if (!isShareablePrimaryTable(table, ctx?.viewDef)) {
+			return false;
+		}
 		const state = collectLiveUrlState(table, ctx);
 		return U.writeToAddressBar(window.history, window.location, state, { clean: clean });
 	}
@@ -9587,6 +12830,10 @@
 		const U = NS.urlState;
 		const url = buildShareableUrl(table, ctx);
 		if (!U || typeof U.copy !== "function") return Promise.resolve({ ok: false, url: url });
+		// The 4,096-character cap bounds the copied link only; the address bar and saved filters are not capped.
+		if (typeof U.MAX_SHARE_URL_LENGTH === "number" && url.length > U.MAX_SHARE_URL_LENGTH) {
+			return Promise.resolve({ ok: false, url: url, reason: "too-long" });
+		}
 		return U.copy(window.navigator, url).then(function (ok) { return { ok: !!ok, url: url }; });
 	}
 
@@ -9640,7 +12887,11 @@
 		}
 		btn.addEventListener("click", function () {
 			NS.init.copyShareableUrl(table, ctx).then(function (result) {
-				announce(table, result.ok ? ANNOUNCE.linkCopied : ANNOUNCE.linkCopyFailed);
+				let message = ANNOUNCE.linkCopied;
+				if (!result.ok) {
+					message = result.reason === "too-long" ? ANNOUNCE.linkTooLong : ANNOUNCE.linkCopyFailed;
+				}
+				announce(table, message);
 			}).catch(function () {
 				announce(table, ANNOUNCE.linkCopyFailed);
 			});
@@ -9686,13 +12937,14 @@
 		applyUrlStateDirectives(table, ctx);
 		// Back / Forward: re-read the registered directives from the address bar, re-apply them, and refetch.
 		if (U.directiveNames?.().length && typeof window.addEventListener === "function") {
-			window.addEventListener("popstate", function () {
+			ctx._popstateHandler = function () {
 				const st = U.readFromSearch(window.location.search);
 				ctx.urlExt = { ...st?.ext };
 				announceUrlStateStatus(table, ctx);
 				applyUrlStateDirectives(table, ctx);
 				if (ctx.dataTable) reloadTableData(ctx.dataTable);
-			});
+			};
+			window.addEventListener("popstate", ctx._popstateHandler);
 		}
 	}
 
@@ -9745,6 +12997,7 @@
 	function constructTable(table, viewDef, effectiveColumns, ctx) { // NOSONAR javascript:S3776 - the table construction sequence; its steps share local state
 		const $ = window.jQuery;
 		restoreHeaderShell(table, ctx);
+		restoreFooterShell(table);
 		clearReinitNotice(table);
 
 		const deps = {
@@ -9762,14 +13015,21 @@
 			// The view table, so a server-mode data request can carry the CSRF token (read per request).
 			table: table,
 			// Request params contributed by registered ?state= directives (window / ids / day), read at REQUEST time.
-			urlStateParams: function () { return urlStateRequestParams(ctx); }
+			urlStateParams: function () { return urlStateRequestParams(ctx); },
+			// The footer totals a server-mode request asks for (or null when the last totals still stand), read at REQUEST time.
+			footerAggregates: function (d) { return footRequestAggregates(table.__juneauFoot, d, urlStateRequestParams(ctx)); },
+			// The row grouping a server-mode request asks for (or null when the last group totals still stand), read at REQUEST time.
+			groupRequest: function (d) { return groupRequest(table.__juneauGroup, d, urlStateRequestParams(ctx), footColumns(viewDef)); }
 		};
 		prepareUrlStateDirectives(table, viewDef, ctx);
 
 		const opts = buildOptions(viewDef, deps);
 		assembleFullColumnArray(opts, viewDef, ctx);
+		footPrepare(table, ctx);
+		groupPrepare(table, ctx, opts);
 		ctx.optsColumns = opts.columns;
 		ctx.effectiveColumns = effectiveColumns;
+		seedInitialState(table, opts, viewDef, ctx);
 		// the one switch for client-side DSL evaluation - DataTables filters this table itself
 		// (dataMode:'client', or inline `rows`, which forces serverSide:false whatever the dataMode says).
 		ctx.clientFiltered = !opts.serverSide;
@@ -9786,9 +13046,15 @@
 			ctx.dataTable.on("xhr.dt", function () { ctx._searchNow = Date.now(); });
 		if (NS.config && typeof NS.config.paintHeaderTitles === "function")
 			NS.config.paintHeaderTitles(table, effectiveColumns, ctx);
+		bindColumnLayoutListeners(table);
+		bindKeyboardGrid(table, ctx);
 		wireHeaderSortSearch(table, ctx);
+		// The header wiring adds sort controls with their own tab stops; fold them into the single grid stop.
+		gridRefresh(table, ctx);
 		if (ctx._detailInflight) bindDetailInflightDrawGuards(table, ctx);
 		bindModelDrawHooks(table, ctx);
+		bindFooter(table, ctx);
+		bindGroup(table, ctx);
 		ctx.redraw = function () {
 			const d = ctx.dataTable;
 			if (!d) return;
@@ -9804,6 +13070,8 @@
 
 		const pill = buildPagingPill(viewDef, ctx);
 		ctx.hasRowDetail = deps.hasRowDetail;
+		installServerExport(ctx, viewDef);
+		installCopy(ctx, viewDef);
 		const bar = NS.ribbon?.build ? NS.ribbon.build(viewDef, ctx) : null;
 
 		const wrapper = findViewWrapper(table);
@@ -9839,6 +13107,7 @@
 		// .dt-layout-cell already scrolls via CSS), then the scroll region gets an overflow-detected tabindex.
 		ensureTableScroll(table, ctx);
 		applyScrollRegionA11y(table, ctx);
+		initColumnLayout(table, ctx);
 		bindTable(table, ctx);
 	}
 
@@ -9858,12 +13127,12 @@
 
 		const already = !!$?.fn?.dataTable?.isDataTable?.(table);
 		if (already) {
-			if (hasInFlightRow(table) || hasJobRow(table)) {
+			if (hasInFlightRow(table) || hasJobRow(table) || ctx.exportJobActive === true || ctx.exportBusy === true) {
 				renderReinitNotice(table, "Finish the in-progress action first.");
 				return { ok: false, reason: "in-flight" };
 			}
 			ctx._reinitRunning = true;
-			teardownTable(table, ctx);
+			teardownTable(table, ctx, true);
 		}
 
 		try {
@@ -10276,12 +13545,10 @@
 			}
 		}
 
-		function go(saved) {
-			// the per-table View Settings blob, not the named-saved-view blob, is the preferred restore
-			// source - it is the one `applyDraft` writes on EVERY Apply, named or not.  The named-saved-view
-			// path (`saved`, from `resolveActiveView`) is only a fallback for a table with no View Settings blob
-			// at all.  A facet whose tab is hidden by `columnConfig: {tabs:[...]}` is never restored from
-			// it, even if a (possibly stale) blob for it exists.
+		function go(open) {
+			// The opening saved filter's own view snapshot, when it has one, is the preferred restore source; else the
+			// per-table View Settings blob (the one `applyDraft` writes on EVERY Apply) is.  A facet whose tab is hidden
+			// by `columnConfig: {tabs:[...]}` is never restored from it, even if a (possibly stale) blob for it exists.
 			// Gated on columnConfig: a table without the chooser never applies (or deletes) a stored blob.  The
 			// `reset` flag rides on the memoized result and is surfaced by the chooser's single seed point
 			// (mountChooser -> ctx._configResetNotice), so go() need not consume it.
@@ -10291,26 +13558,125 @@
 			const visible = (typeof NS.config?.visibleConfigTabs === "function")
 				? NS.config.visibleConfigTabs(viewDef)
 				: ["view", "search", "sort", "options"];
-			const tabOn = function (tab) { return visible.indexOf(tab) >= 0; };
-			const draft = resolved.draft;
-			const viewSaved = (draft && tabOn("view")) ? draft : saved;
+			const tabOn = function (tab) { return visible.includes(tab); };
+			// The entry the table opens with brings its own view snapshot, which wins over the page-state blob.
+			const openView = open?.state?.view || null;
+			const draft = openView || resolved.draft;
+			const viewSaved = (draft && tabOn("view")) ? draft : null;
+			ctx._layoutDraft = viewSaved;
+			if (open?.state) {
+				seedOpenState(ctx, open.state, open.name);
+			}
 			let effective = resolveEffectiveColumns(viewDef, viewSaved);
 			let effectiveViewDef = viewDef;
 			if (draft && tabOn("sort") && draft.sort?.length)
 				effectiveViewDef = { ...viewDef, defaultOrder: defaultOrderFromSort(draft.sort) };
-			if (draft && tabOn("search") && typeof NS.config?.applySearchMembershipToColumns === "function")
+			if (draft?.search && tabOn("search") && typeof NS.config?.applySearchMembershipToColumns === "function") {
 				effective = NS.config.applySearchMembershipToColumns(effective, draft.search);
+			}
 			// Routed through the NS.init export (rather than the closed-over `buildTable` reference directly) so
 			// a test harness can observe this call the same way it already observes applyView's.
 			NS.init.buildTable(table, effectiveViewDef, effective, ctx);
-			if (draft && tabOn("options")) applyRestoredOptionsToLiveGrid(table, ctx, draft.options);
+			if (draft?.options && tabOn("options")) {
+				applyRestoredOptionsToLiveGrid(table, ctx, draft.options);
+			}
+			if (open?.state) {
+				finishOpenState(ctx, open);
+			}
 		}
 
-		if (viewDef.columnConfig && typeof NS.config?.resolveActiveView === "function")
-			return NS.config.resolveActiveView(table, viewDef).then(go);
-		if (viewDef.columnConfig && typeof NS.config?.resolveActiveView !== "function")
-			return deferUntilConfig(table, function () { return NS.config.resolveActiveView(table, viewDef).then(go); }, function () { go(null); });
+		const lookup = function () { return openEntryRace(table, ctx, viewDef, go); };
+		const wantsLookup = viewDef.columnConfig || (Array.isArray(viewDef.filterPresets) && viewDef.filterPresets.length);
+		if (wantsLookup && typeof NS.config?.resolveOpenEntryAsync === "function") {
+			return lookup();
+		}
+		if (wantsLookup) {
+			return deferUntilConfig(table, lookup, function () { go(null); });
+		}
 		go(null);
+	}
+
+	/**
+	 * Merges the opening entry's ribbon options into the table's own state BEFORE the grid is built, so the first
+	 * request already carries them, and hands its search / sort / column filters to the initial-state seam.  Options
+	 * this table lacks are skipped.  Nothing is persisted: opening an entry does not rewrite the ribbon's stored choices.
+	 */
+	function seedOpenState(ctx, state, name) {
+		Object.keys(state.options || {}).forEach(function (id) {
+			const item = ribbonOptionItem(ctx.viewDef, id);
+			if (!item) {
+				return;
+			}
+			const v = state.options[id];
+			if (item.type === "optionGroup" && v != null && !(item.options || []).some(function (o) { return o.id === v; })) {
+				return;
+			}
+			ctx.activeState[id] = item.type === "option" ? !!v : v;
+		});
+		ctx.initialState = { search: state.search, order: state.order, columns: state.columns };
+		if (name != null) {
+			ctx._configActiveName = name;
+		}
+		ctx._configActiveState = state;
+	}
+
+	/**
+	 * After the grid exists: column filters the seam did not seed (client mode, where the DSL engine installs them)
+	 * go in through one in-memory draw, and the open is announced.
+	 */
+	function finishOpenState(ctx, open) {
+		const seeded = ctx._seeded?.columns || [];
+		const rest = {};
+		Object.keys(open.state.columns || {}).forEach(function (k) {
+			if (!seeded.includes(k) && liveDtIndex(k, ctx.optsColumns) >= 0) {
+				rest[k] = open.state.columns[k];
+			}
+		});
+		if (ctx.dataTable && Object.keys(rest).length) {
+			applyFilterPatch(ctx.table, ctx, { columns: rest }, true);
+		}
+	}
+
+	/**
+	 * Waits for the open lookup, but never longer than {@code NS.config.OPEN_TIMEOUT}.  A lookup that is late builds the
+	 * table without it; the entry then applies through the normal filter path once it arrives, and is announced.
+	 */
+	function openEntryRace(table, ctx, viewDef, go) {
+		const lookup = NS.config.resolveOpenEntryAsync(table, viewDef);
+		return new Promise(function (resolve) {
+			let settled = false;
+			const timer = setTimeout(function () {
+				if (settled) {
+					return;
+				}
+				settled = true;
+				resolve(null);
+			}, NS.config.OPEN_TIMEOUT || 1000);
+			lookup.then(function (open) {
+				if (settled) {
+					if (open?.state && ctx.dataTable) {
+						ctx._configActiveName = open.name;
+						ctx._configActiveState = open.state;
+						applyFilterState(ctx, open.state);
+						if (typeof NS.config?.refreshSavedFilters === "function") {
+							NS.config.refreshSavedFilters(ctx);
+						}
+						announce(table, ANNOUNCE.filterApplied(open.label));
+					}
+					return;
+				}
+				settled = true;
+				clearTimeout(timer);
+				resolve(open);
+			}, function () {
+				if (settled) {
+					return;
+				}
+				settled = true;
+				clearTimeout(timer);
+				resolve(null);
+			});
+		}).then(go);
 	}
 
 	const configDeferred = new Map();
@@ -10338,7 +13704,9 @@
 
 	/** Builds, with the config layer, every table that was waiting for juneau-config.js. */
 	function flushLateConfigRebuilds() {
-		if (typeof NS.config?.resolveActiveView !== "function") return;
+		if (typeof NS.config?.resolveOpenEntryAsync !== "function") {
+			return;
+		}
 		for (const run of Array.from(configDeferred.values())) run();
 	}
 
@@ -10449,7 +13817,7 @@
 		// Rows-only table: the whole row objects are handed to DataTables as `opts.data` (buildOptions), so
 		// `selection.rowIdField`, `{id}` tokens and rowClassRules see typed values and non-column fields.
 		if (staticRows) table.__juneauRows = staticRows;
-		copyCsrfOntoTable(slot, table);
+		copyRequestTokenOntoTable(slot, table);
 		if (envelope.selection) {
 			table.setAttribute(SELECT_ATTR, "1");
 			table.setAttribute(ROW_ID_FIELD_ATTR, envelope.selection.rowIdField);
@@ -10484,7 +13852,7 @@
 		table.__juneauSelectableWhenSidecar = sidecar;
 	}
 
-	function copyCsrfOntoTable(slot, table) {
+	function copyRequestTokenOntoTable(slot, table) {
 		const ancestor = typeof slot.closest === "function" ? slot.closest("[data-juneau-csrf]") : null;
 		if (!ancestor) return;
 		const token = ancestor.dataset.juneauCsrf;
@@ -11084,7 +14452,7 @@
 	/** The tab kinds a row detail understands; pinned against the Java enum by a parity test. */
 	const JUNEAU_DETAIL_TAB_KINDS = Object.freeze(["fields", "table", "chart", "client"]);
 
-	function populateTab(panel, ctx, table, detail, tab, pane, tabCtx, rowId, body) { // NOSONAR javascript:S107,javascript:S3776 - one switch over the tab kinds sharing the detail paint context
+	function populateTab(panel, ctx, table, detail, tab, pane, tabCtx, rowId, body) { // NOSONAR javascript:S3776 - one switch over the tab kinds sharing the detail paint context, which also makes S107 inherent
 		switch (tab.kind) {
 			case "fields": {
 				const names = Array.isArray(tab.fields) ? tab.fields : [];
@@ -11333,11 +14701,8 @@
 			fail(err);
 		}
 
-		try {
-			Promise.resolve(beginInitTable(table)).then(settleOk, settleErr);
-		} catch (e) {
-			settleErr(e);
-		}
+		// The async wrapper runs beginInitTable synchronously; a synchronous throw becomes a rejection and settles through settleErr.
+		(async function () { return beginInitTable(table); })().then(settleOk, settleErr);
 		return p;
 	}
 
@@ -11789,6 +15154,9 @@
 
 	/** Publishes selection:<id> when the selected ids (in selection order) changed since the last publish. */
 	function emitSelection(table, ctx) {
+		if (gridActive(ctx) && ctx.selectionState) {
+			gridSyncSelected(table, ctx);
+		}
 		const bus = ctx?.bus;
 		if (!bus?.topics.selection || !ctx.selectionState) return;
 		const ids = Array.from(ctx.selectionState.selected);
@@ -11881,6 +15249,14 @@
 		});
 		if (!dt) return applied;
 		if (patch.search != null) dt.search(String(patch.search));
+		if (Object.hasOwn(patch, "order")) {
+			const pairs = Array.isArray(patch.order) && patch.order.length
+				? orderPairsFromSort(patch.order, ctx.optsColumns)
+				: resolveOrder(viewDef, ctx.optsColumns);   // null (or nothing resolvable) means the authored default order
+			if (typeof dt.order === "function") {
+				dt.order(pairs);
+			}
+		}
 		Object.keys(patch.columns || {}).forEach(function (key) {
 			const idx = liveDtIndex(key, ctx.optsColumns);
 			if (idx < 0) {
@@ -11900,6 +15276,89 @@
 		}
 		emitFilter(ctx);
 		return applied;
+	}
+
+	/** Maps a {@code [{column, dir}]} sort to DataTables {@code [[index, dir]]} pairs; a column the table lacks is dropped. */
+	function orderPairsFromSort(sort, optsColumns) {
+		const pairs = [];
+		(sort || []).forEach(function (k) {
+			const idx = liveDtIndex(k?.column, optsColumns);
+			if (idx >= 0) {
+				pairs.push([idx, k.dir === "desc" ? "desc" : "asc"]);
+			}
+		});
+		return pairs;
+	}
+
+	/** Every ribbon option/optionGroup at its authored default (false for an option, the {@code default} member or null for a group). */
+	function ribbonAuthoredDefaults(viewDef) {
+		const out = {};
+		(viewDef.ribbon || []).forEach(function (a) {
+			if (a.type === "option") {
+				out[a.id] = a.default === true;
+			} else if (a.type === "optionGroup") {
+				out[a.id] = a.default != null && (a.options || []).some(function (o) { return o.id === a.default; }) ? a.default : null;
+			}
+		});
+		return out;
+	}
+
+	/**
+	 * Applies a saved-filter plan ({@code {search, columns, order, options, view, resetView}}) with REPLACE semantics:
+	 * every column filter currently set but not named is cleared, a column the table no longer has is ignored, and
+	 * {@code order:null} means the authored default order.  Ribbon options not named stay as the user has them unless
+	 * {@code resetView} (the Default entry), which returns every ribbon option to its authored default.  A
+	 * {@code view} snapshot is applied first (it rebuilds the grid), then the filter patch makes the one redraw, one
+	 * request and one filter:&lt;id&gt; event.
+	 */
+	function applyFilterState(ctx, state) {
+		const table = ctx.table;
+		const st = state || {};
+		if (st.view && NS.config?.applyView && table) {
+			NS.config.applyView(table, st.view);
+			if (st.view.options && typeof NS.init?.applyRestoredOptionsToLiveGrid === "function") {
+				NS.init.applyRestoredOptionsToLiveGrid(table, ctx, st.view.options);
+			}
+		} else if (st.resetView && ctx._configAppliedKey != null && NS.config?.applyView && table) {
+			NS.config.applyView(table, null);
+		}
+		if (!ctx.dataTable) {
+			return { options: [], columns: [] };
+		}
+		const cols = {};
+		Object.keys(readFilter(ctx).columns || {}).forEach(function (k) { cols[k] = null; });
+		Object.keys(st.columns || {}).forEach(function (k) {
+			if (liveDtIndex(k, ctx.optsColumns) >= 0) {
+				cols[k] = st.columns[k];
+			}
+		});
+		const options = st.resetView ? { ...ribbonAuthoredDefaults(ctx.viewDef), ...st.options } : { ...st.options };
+		groupApplyState(table, ctx, st.group ?? null);
+		return applyFilterPatch(table, ctx, {
+			search: st.search == null ? "" : st.search,
+			columns: cols,
+			order: Array.isArray(st.order) ? st.order : null,
+			options: options
+		}, true);
+	}
+
+	/** The live filter in capture shape: {@code {search, columns, sort:[{column,dir}], options}}. */
+	function readFilterState(ctx) {
+		const f = readFilter(ctx);
+		const sort = [];
+		const order = typeof ctx.dataTable?.order === "function" ? (ctx.dataTable.order() || []) : [];
+		order.forEach(function (pair) {
+			const def = (ctx.optsColumns || [])[pair?.[0]];
+			if (def?.data != null && pair[1]) {
+				sort.push({ column: String(def.data), dir: pair[1] === "desc" ? "desc" : "asc" });
+			}
+		});
+		const state = { search: f.search, columns: f.columns, sort: sort, options: f.options };
+		const group = groupReadState(ctx);
+		if (group?.by.length) {
+			state.group = group;
+		}
+		return state;
 	}
 
 	/** Runs one cmd:<id> payload against a table.  An op this type does not handle is E-JS-48. */
@@ -11957,9 +15416,16 @@
 				if (e && e.target !== table) return;   // a nested table's draw bubbles up; it is not this table's
 				emitRedraw(ctx);
 				emitFilter(ctx);
+				if (ctx._rowFeed?.deferred.size) {
+					flushRowFrames(table, ctx);
+				}
 			});
+			dt.on("preXhr.dt", function (e) { if (!e || e.target === table) noteFetchStart(ctx); });
+			dt.on("xhr.dt", function (e, settings, json) { if ((!e || e.target === table) && json != null) noteFetchDone(table, ctx); });
 		}
-		if (isInlineRows(dt)) emitRedraw(ctx);
+		if (isInlineRows(dt)) {
+			emitRedraw(ctx);
+		}
 		emitFilter(ctx);
 		emitSelection(table, ctx);
 	}
@@ -11972,7 +15438,9 @@
 	 */
 	function publishState(table) {
 		const ctx = table?.__juneauCtx;
-		if (!ctx?.dataTable) return;
+		if (!ctx?.dataTable) {
+			return;
+		}
 		ctx._lastFilterJson = null;
 		emitFilter(ctx);
 		emitRedraw(ctx);
@@ -11984,8 +15452,9 @@
 		TABLE_OPS.forEach(function (op) {
 			out[op] = function (cmd, card, el) {
 				const table = el.querySelector("table[data-juneau-view]");
-				if (!table?.__juneauCtx)
+				if (!table?.__juneauCtx) {
 					throw busError("E-JS-48", "card '" + card.id + "' (type 'datatables') cannot run op '" + op + "' before its table is mounted");
+				}
 				return applyCmd(table, table.__juneauCtx, cmd);
 			};
 		});
@@ -11994,7 +15463,336 @@
 
 	function cardFilterRole(payload, meta, card, el) {
 		const table = el.querySelector("table[data-juneau-view]");
-		if (table?.__juneauCtx) filterRole(table, table.__juneauCtx, payload);
+		if (table?.__juneauCtx) {
+			filterRole(table, table.__juneauCtx, payload);
+		}
+	}
+
+	// ==================================================================================================================
+	// Live rows: the `rows` card role.  A frame is {schemaVersion:1, op:"upsert"|"remove", key, row?}.  Frames are
+	// batched for ROW_FRAME_WINDOW_MS (last frame per key wins), then applied once: an on-screen row is patched in place
+	// (upsert) or ghosted (remove); any other key is held as a pending change behind a "Show" banner.
+	// ==================================================================================================================
+	const ROW_FRAME_WINDOW_MS = 500;
+	const ROW_HIGHLIGHT_MS = 2500;
+	const ROW_GHOST_CLASS = "juneau-row-removed";
+	const ROW_LIVE_CLASS = "juneau-row-live";
+	const ROW_GHOST_LABEL_CLASS = "juneau-row-removed-label";
+
+	/** The per-table live-row state: queued frames, pending off-screen changes, deferred (busy-row) frames. */
+	function rowFrameState(ctx) {
+		ctx._rowFeed ||= { queue: new Map(), timer: null, pending: new Map(), deferred: new Map(), fetchStartedAt: 0 };
+		return ctx._rowFeed;
+	}
+
+	/** Returns the checked frame, or null after logging E-JS-130 (shape) or E-JS-131 (key does not match the row). */
+	function checkRowFrame(frame, idField) {
+		if (frame?.schemaVersion !== 1 || (frame.op !== "upsert" && frame.op !== "remove") || frame.key == null || frame.key === "") {
+			console.error("[juneau-views] E-JS-130: row frame has an unknown op, schemaVersion or key: " + JSON.stringify(frame));
+			return null;
+		}
+		if (frame.op === "upsert" && (!frame.row || typeof frame.row !== "object" || String(frame.row[idField]) !== String(frame.key))) {
+			console.error("[juneau-views] E-JS-131: row frame key '" + frame.key + "' does not match row." + idField);
+			return null;
+		}
+		return { op: frame.op, key: String(frame.key), row: frame.row };
+	}
+
+	/** The `rows` role: validates one frame and queues it for the next batch.  A table with no rowIdField ignores frames. */
+	function rowsRole(table, ctx, payload) {
+		if (payload == null) {
+			return;
+		}
+		const idField = ctx.selectionState?.rowIdField;
+		if (!idField) {
+			return;
+		}
+		const f = checkRowFrame(payload, idField);
+		if (!f) {
+			return;
+		}
+		const st = rowFrameState(ctx);
+		st.queue.delete(f.key);   // last wins, and a re-sent key moves to the back
+		st.queue.set(f.key, f);
+		if (st.timer == null) {
+			st.timer = setTimeout(function () { st.timer = null; flushRowFrames(table, ctx); }, ROW_FRAME_WINDOW_MS);
+		}
+	}
+
+	/** The DataTables row index of the drawn row with `key`, or -1. */
+	function onScreenIndex(ctx, key) {
+		const idField = ctx.selectionState.rowIdField;
+		let found = -1;
+		ctx.dataTable.rows({ page: "current" }).every(function (idx) {
+			const d = this.data();
+			if (d && String(d[idField]) === key) {
+				found = idx;
+			}
+		});
+		return found;
+	}
+
+	/** Marks a patched row for ROW_HIGHLIGHT_MS; a row already marked has its timer restarted instead. */
+	function highlightRow(tr) {
+		tr.classList.add(ROW_LIVE_CLASS);
+		clearTimeout(tr._juneauLiveTimer);
+		tr._juneauLiveTimer = setTimeout(function () { tr.classList.remove(ROW_LIVE_CLASS); tr._juneauLiveTimer = null; }, ROW_HIGHLIGHT_MS);
+	}
+
+	/** Strikes a removed row in place: disables its actions, labels it for screen readers, drops it from the selection. */
+	function ghostRow(table, ctx, tr, key) {
+		tr.classList.add(ROW_GHOST_CLASS);
+		tr.querySelectorAll("button, input, a[data-juneau-action]").forEach(function (c) {
+			c.setAttribute("disabled", "");
+			c.setAttribute("aria-disabled", "true");
+		});
+		if (!tr.querySelector("." + ROW_GHOST_LABEL_CLASS)) {
+			const s = document.createElement("span");
+			s.className = "juneau-sr-only " + ROW_GHOST_LABEL_CLASS;
+			s.textContent = "removed";
+			(tr.cells?.[0] || tr).appendChild(s);
+		}
+		dropSelectedKey(table, ctx, key);
+	}
+
+	/**
+	 * Takes one row id out of the selection and leaves every other selected row (on this page or another) as it was:
+	 * a removed row is gone, the rest of the selection is untouched.
+	 */
+	function dropSelectedKey(table, ctx, key) {
+		const st = ctx.selectionState;
+		if (!st?.selected.has(key)) {
+			return;
+		}
+		st.selected.delete(key);
+		if (st.snapshots) {
+			delete st.snapshots[key];
+		}
+		ownRowsWithId(table).forEach(function (tr) {
+			if (tr.getAttribute(ROW_ID_ATTR) !== key) {
+				return;
+			}
+			const cb = tr.querySelector(".juneau-view-select-checkbox");
+			if (cb) {
+				cb.checked = false;
+			}
+		});
+		refreshSelectAllHeaderState(table, ctx);
+		if (ctx.bulkToolbar) {
+			ctx.bulkToolbar.refresh(st.selected.size);
+		}
+		emitSelection(table, ctx);
+	}
+
+	function unGhostRow(tr) {
+		tr.classList.remove(ROW_GHOST_CLASS);
+		tr.querySelectorAll("[aria-disabled]").forEach(function (c) { c.removeAttribute("disabled"); c.removeAttribute("aria-disabled"); });
+		tr.querySelector("." + ROW_GHOST_LABEL_CLASS)?.remove();
+	}
+
+	/** Whether `idx`'s row is being edited inline or has a write in flight: such a row is never patched under the user. */
+	function rowBusy(dt, idx) {
+		const tr = dt.row(idx).node();
+		if (!tr) {
+			return false;
+		}
+		if (tr.hasAttribute("data-juneau-inflight")) {
+			return true; // NOSONAR javascript:S7761 - attribute API kept: null-vs-undefined and kebab-case names are part of the contract
+		}
+		return Array.from(tr.cells || []).some(function (c) { return !!c._juneauEditing; });
+	}
+
+	/** Applies every queued (and deferred) frame once. */
+	function flushRowFrames(table, ctx) {
+		const st = rowFrameState(ctx);
+		const dt = ctx.dataTable;
+		if (!dt) {
+			return;
+		}
+		st.deferred.forEach(function (f, k) { if (!st.queue.has(k)) st.queue.set(k, f); });
+		st.deferred.clear();
+		const ops = Array.from(st.queue.values());
+		st.queue.clear();
+		let updated = 0, removed = 0, patched = false;
+		ops.forEach(function (f) {
+			const idx = onScreenIndex(ctx, f.key);
+			if (idx < 0) {
+				// A selected row that is not on screen keeps its place in the selection, with its latest data for a copy.
+				if (f.op === "remove") {
+					dropSelectedKey(table, ctx, f.key);
+				} else if (f.row && ctx.selectionState?.selected.has(f.key)) {
+					captureRowSnapshot(ctx.selectionState, f.key, f.row);
+				}
+				notePending(table, ctx, f);
+				return;
+			}
+			if (st.pending.delete(f.key)) {
+				pendingBanner(table, ctx);
+			}
+			if (rowBusy(dt, idx)) {
+				st.deferred.set(f.key, f);
+				return;
+			}
+			const row = dt.row(idx);
+			const tr = row.node();
+			if (f.op === "remove") {
+				if (tr) {
+					ghostRow(table, ctx, tr, f.key);
+				}
+				removed++;
+				return;
+			}
+			if (tr?.classList.contains(ROW_GHOST_CLASS)) {
+				unGhostRow(tr);
+			}
+			if (ctx.selectionState?.selected.has(f.key)) {
+				captureRowSnapshot(ctx.selectionState, f.key, f.row);
+			}
+			row.data(f.row);
+			row.invalidate();
+			patched = true;
+			updated++;
+			if (tr) {
+				highlightRow(tr);
+			}
+		});
+		// invalidate() rewrites the drawn cells.  Only a client-side table needs the redraw (a patch can change a row's
+		// sort or filter position); a server-side draw would refetch, which a patch must never do.
+		if (patched) {
+			groupBump(ctx);
+		}
+		if (patched && ctx.clientFiltered !== false) {
+			dt.draw(false);
+		}
+		if (patched || removed) {
+			gridRefresh(table, ctx);
+			footAfterPatch(table, ctx);
+			groupAfterPatch(table, ctx);
+		}
+		if (updated) {
+			announce(table, ANNOUNCE.rowsUpdated(updated));
+		}
+		if (removed) {
+			announce(table, ANNOUNCE.rowsRemoved(removed));
+		}
+	}
+
+	/** Re-runs the flush soon, e.g. when an inline edit closes and a deferred frame can land. */
+	function scheduleRowFlush(table, ctx) {
+		const st = ctx?._rowFeed;
+		if (st?.deferred.size) {
+			setTimeout(function () { flushRowFrames(table, ctx); }, 0);
+		}
+	}
+
+	/** Shows, updates or removes the "N rows changed, Show" banner above the table. */
+	function pendingBanner(table, ctx) {
+		const st = rowFrameState(ctx);
+		let b = table.__juneauPendingBanner;
+		if (st.pending.size === 0) {
+			b?.remove();
+			table.__juneauPendingBanner = null;
+			return;
+		}
+		if (!b) {
+			b = document.createElement("div");
+			b.className = "juneau-live-pending";
+			b.setAttribute("role", "status");
+			const host = table.closest?.(".dt-container, .dataTables_wrapper") || table;
+			host.parentNode.insertBefore(b, host);
+			table.__juneauPendingBanner = b;
+		}
+		while (b.firstChild) {
+			b.firstChild.remove();
+		}
+		const n = st.pending.size;
+		const plural = n === 1 ? "" : "s";
+		b.appendChild(document.createTextNode(isInlineRows(ctx.dataTable)
+			? n + " new row" + plural + " "
+			: n + " row" + plural + " changed, "));
+		const show = document.createElement("button");
+		show.type = "button";
+		show.className = "juneau-live-show";
+		show.textContent = "Show";
+		show.addEventListener("click", function () { showPending(table, ctx); });
+		b.appendChild(show);
+	}
+
+	/** Holds an off-screen frame: an upsert joins the pending set, a remove cancels a pending key (else it is ignored). */
+	function notePending(table, ctx, f) {
+		const st = rowFrameState(ctx);
+		if (f.op === "remove") {
+			if (!st.pending.delete(f.key)) {
+				return;
+			}
+		} else {
+			st.pending.set(f.key, { op: "upsert", row: f.row, at: Date.now() });
+		}
+		pendingBanner(table, ctx);
+	}
+
+	/** The index of `key` anywhere in the table's data (not only the drawn page), or -1. */
+	function dataIndexOf(ctx, key) {
+		const idField = ctx.selectionState.rowIdField;
+		let found = -1;
+		ctx.dataTable.rows().every(function (idx) {
+			const d = this.data();
+			if (d && String(d[idField]) === key) {
+				found = idx;
+			}
+		});
+		return found;
+	}
+
+	/** The banner's Show: reloads a server table from page one, or folds the held rows into an inline table. */
+	function showPending(table, ctx) {
+		const st = rowFrameState(ctx);
+		const dt = ctx.dataTable;
+		if (isInlineRows(dt)) {
+			st.pending.forEach(function (op, key) {
+				const idx = dataIndexOf(ctx, key);
+				if (idx >= 0) {
+					dt.row(idx).data(op.row).invalidate();
+				} else {
+					dt.row.add(op.row);
+				}
+			});
+			st.pending.clear();
+			dt.draw();
+		} else {
+			st.pending.clear();
+			reloadTableData(dt, false);
+		}
+		pendingBanner(table, ctx);
+		const target = Array.prototype.find.call(table.querySelectorAll("tbody tr"), function (tr) { return !tr.classList?.contains(GROUP_ROW_CLASS); }) || table.querySelector("caption") || table;
+		if (target !== table && !target.hasAttribute("tabindex")) {
+			target.setAttribute("tabindex", "-1");
+		}
+		target.focus?.();
+	}
+
+	/** Called as a data fetch starts: frames received before this instant are covered by what the fetch returns. */
+	function noteFetchStart(ctx) {
+		rowFrameState(ctx).fetchStartedAt = Date.now();
+	}
+
+	/** Called when a fetch completes: drops every pending change that arrived before that fetch began. */
+	function noteFetchDone(table, ctx) {
+		const st = rowFrameState(ctx);
+		st.pending.forEach(function (op, key) { if (op.at < st.fetchStartedAt) st.pending.delete(key); });
+		pendingBanner(table, ctx);
+	}
+
+	/** A reconnect gap lost frames: reload the table in place and forget every held change. */
+	function reloadAfterGap(table, ctx) {
+		const st = rowFrameState(ctx);
+		st.queue.clear();
+		st.deferred.clear();
+		st.pending.clear();
+		pendingBanner(table, ctx);
+		if (ctx.dataTable) {
+			reloadTableData(ctx.dataTable, true);
+		}
 	}
 
 	NS.tableBus = {
@@ -12021,7 +15819,11 @@
 		publishDetail: publishDetail,
 		publishBulk: publishBulk,
 		cardOps: cardOps,
-		cardFilterRole: cardFilterRole
+		cardFilterRole: cardFilterRole,
+		// live rows
+		rowsRole: rowsRole,
+		flushRowFrames: flushRowFrames,
+		reloadAfterGap: reloadAfterGap
 	};
 
 	/** The cmd:<id> op wire names mapped to the DatatablesCard method that runs each. */
@@ -12031,7 +15833,7 @@
 	/** The datatables card: a view table in a card, with the page-bus filter role and the table cmd ops. */
 	class DatatablesCard extends (NS.model?.Card || window.JuneauConsole?.Card || class {}) { // NOSONAR javascript:S2094 - an inert fallback base for when no Card base has loaded
 		static lateBase = true;   // the shell puts the Card base under this class if it loaded first
-		static roles = { filter: "filter" };
+		static roles = { filter: "filter", rows: "rows" };
 		static ops = DATATABLES_OPS;
 		static implicitTopics(spec) { return implicitTopics(spec); }
 
@@ -12041,6 +15843,8 @@
 		}
 		refresh() { return NS.card.reload(this.spec.id); }
 		destroy() {
+			(this._gapUnsubs || []).forEach(function (u) { u(); });
+			this._gapUnsubs = null;
 			NS.card.teardown(this.spec.id);
 			if (this.el) delete this.el.__juneauBus;
 		}
@@ -12056,6 +15860,39 @@
 		filter(payload) {
 			const table = this.el.querySelector("table[data-juneau-view]");
 			if (table?.__juneauCtx) filterRole(table, table.__juneauCtx, payload);
+		}
+
+		/** The `rows` role: one live row frame, and (once) a reload whenever a bridge feeding the role reports a gap. */
+		rows(payload) {
+			const table = this.el.querySelector("table[data-juneau-view]");
+			if (!table?.__juneauCtx) {
+				return;
+			}
+			this._wireRowGaps();
+			rowsRole(table, table.__juneauCtx, payload);
+		}
+		_wireRowGaps() {
+			if (this._gapUnsubs) {
+				return;
+			}
+			this._gapUnsubs = [];
+			const topics = (this.spec.subscribes || []).filter(function (sub) { return sub.as === "rows"; }).map(function (sub) { return sub.topic; });
+			const contract = window.JuneauConsole?.contract?.() || {};
+			(contract.bridges || []).forEach((b) => {
+				const feeds = (b.downstream || []).some(function (pat) { return topics.some(function (t) { return NS.bus.util.topicMatches(pat, t); }); });
+				if (!feeds) {
+					return;
+				}
+				this._gapUnsubs.push(NS.bus.subscribe("bridge:" + b.id, (fr) => {
+					if (fr?.gap !== true) {
+						return;
+					}
+					const table = this.el?.querySelector("table[data-juneau-view]");
+					if (table?.__juneauCtx) {
+						reloadAfterGap(table, table.__juneauCtx);
+					}
+				}, { retained: false }));
+			});
 		}
 		_runOp(op, cmd) {
 			const table = this.el.querySelector("table[data-juneau-view]");
@@ -12088,6 +15925,52 @@
 		buildColumnDef: buildColumnDef,
 		mergeMeta: mergeMeta,
 		buildOptions: buildOptions,
+		// Server export seams (the ribbon's buttons reach the runner through ctx.runServerExport).
+		buildServerRequest: buildServerRequest,
+		installServerExport: installServerExport,
+		releaseServerExport: releaseServerExport,
+		runServerExport: runServerExport,
+		exportColumnKeys: exportColumnKeys,
+		// Copy as TSV / Markdown and the client CSV download.
+		copyCell: copyCell,
+		footScan: footScan,
+		footFormat: footFormat,
+		footConfig: footConfig,
+		footRequestAggregates: footRequestAggregates,
+		footBuild: footBuild,
+		footPaint: footPaint,
+		footPrepare: footPrepare,
+		bindFooter: bindFooter,
+		groupPrepare: groupPrepare,
+		bindGroup: bindGroup,
+		groupConfig: groupConfig,
+		groupToggle: groupToggle,
+		groupSet: groupSet,
+		groupSetAll: groupSetAll,
+		groupSelect: groupSelect,
+		groupPaint: groupPaint,
+		groupRequest: groupRequest,
+		groupServerIndex: groupServerIndex,
+		groupClean: groupClean,
+		groupReadState: groupReadState,
+		groupApplyState: groupApplyState,
+		groupBump: groupBump,
+		groupAfterPatch: groupAfterPatch,
+		groupRelease: groupRelease,
+		groupClear: groupClear,
+		footColumns: footColumns,
+		copyGuard: copyGuard,
+		copyEncode: copyEncode,
+		copyLimit: copyLimit,
+		copyBuild: copyBuild,
+		copyFilename: copyFilename,
+		copyButtonText: copyButtonText,
+		copyResultText: copyResultText,
+		runCopy: runCopy,
+		installCopy: installCopy,
+		releaseCopy: releaseCopy,
+		COPY_LIMIT_ERROR: COPY_LIMIT_ERROR,
+		EXPORT_ORIGIN_ERROR: EXPORT_ORIGIN_ERROR,
 		initAll: initAll,
 		// ?state= directive hook behind NS.urlState.setDirective (the codec module has no live table).
 		setUrlStateDirective: setUrlStateDirective,
@@ -12113,7 +15996,10 @@
 		// directly (the shim cannot lay out, but it can carry scrollWidth/clientWidth as plain properties).
 		scrollRegionFor: scrollRegionFor,
 		applyScrollRegionA11y: applyScrollRegionA11y,
+		applyStickyHeader: applyStickyHeader,
+		isNestedTable: isNestedTable,
 		TABLE_SCROLL_LABEL: TABLE_SCROLL_LABEL,
+		TABLE_SCROLL_LABEL_ANY: TABLE_SCROLL_LABEL_ANY,
 		beginInitTable: beginInitTable,
 		// Card-hosted identity: the minted sidecar key and the card-scoped sidecar lookup built on it.
 		viewSidecarKey: viewSidecarKey,
@@ -12124,11 +16010,21 @@
 		initCursorTooltip: initCursorTooltip,
 		// Header sort + per-column search glyphs - exposed for the node harness + manual verification.
 		wireHeaderSortSearch: wireHeaderSortSearch,
+		bindKeyboardGrid: bindKeyboardGrid,
+		bindColumnLayoutListeners: bindColumnLayoutListeners,
+		initColumnLayout: initColumnLayout,
+		teardownColumnLayout: teardownColumnLayout,
+		gridRefresh: gridRefresh,
+		gridModel: gridModel,
+		gridWanted: gridWanted,
 		ensureHeaderSortControl: ensureHeaderSortControl,
 		renderHeaderSearchIcon: renderHeaderSearchIcon,
 		openColumnSearchPopover: openColumnSearchPopover,
 		closeColumnSearchPopover: closeColumnSearchPopover,
 		cycleColumnOrder: cycleColumnOrder,
+		sortKeyLimit: sortKeyLimit,
+		viewSortLimit: viewSortLimit,
+		refreshSortChain: refreshSortChain,
 		announce: announce,
 		columnSearchMeta: columnSearchMeta,
 		evaluateColumnSearchDraft: evaluateColumnSearchDraft,
@@ -12159,6 +16055,12 @@
 		isPollSuspended: isPollSuspended,
 		defaultOrderFromSort: defaultOrderFromSort,
 		applyRestoredOptionsToLiveGrid: applyRestoredOptionsToLiveGrid,
+		applyFilterState: applyFilterState,
+		openEntryRace: openEntryRace,
+		seedOpenState: seedOpenState,
+		seedInitialState: seedInitialState,
+		readFilterState: readFilterState,
+		ribbonAuthoredDefaults: ribbonAuthoredDefaults,
 		wireAutoRefresh: wireAutoRefresh,
 		buildStalenessIndicator: buildStalenessIndicator,
 		initPolling: initPolling,
@@ -12489,6 +16391,1301 @@
 		}
 	}
 
+
+	// ==================================================================================================================
+	// FOOTER TOTALS  (a column's `aggregate` adds a total to a `<tfoot>`: a client table computes it over the rows it
+	// holds, a server table asks for it with the data request and shows what the response carries)
+	// ==================================================================================================================
+
+	/** Above this many matching rows a client total is computed on the next tick, so the draw itself stays quick. */
+	const FOOT_DEFER_ROWS = 20000;
+	const FOOT_ROW_CLASS = "juneau-view-foot-row";
+	const FOOT_DASH = "–";
+	const FOOT_FNS = new Set(["sum", "avg", "min", "max", "count"]);
+
+	/** The columns of `viewDef` that carry a footer total, as `{key, fn, type, format}`. */
+	function footColumns(viewDef) {
+		const out = [];
+		(viewDef?.columns || []).forEach(function (c) {
+			const key = c?.data ?? c?.key;
+			if (typeof key === "string" && FOOT_FNS.has(c.aggregate)) {
+				out.push({ key: key, fn: c.aggregate, type: c.searchType ?? null, format: c.aggregateFormat ?? null });
+			}
+		});
+		return out;
+	}
+
+	/** The footer config a catalog declares, or null: `{label, scope, maxRows, cols}`. */
+	function footConfig(viewDef) {
+		const cols = footColumns(viewDef);
+		if (cols.length === 0) {
+			return null;
+		}
+		const f = viewDef.footer || {};
+		return { label: f.label || "Total", scope: f.scope || "filtered", maxRows: f.maxRows || 100000, cols: cols };
+	}
+
+	/** A compensated (Neumaier) sum, so adding many decimals does not drift. */
+	function footCompensatedSum(nums) {
+		let sum = 0;
+		let comp = 0;
+		for (const x of nums) {
+			const t = sum + x;
+			if (Math.abs(sum) >= Math.abs(x)) {
+				comp += (sum - t) + x;
+			} else {
+				comp += (x - t) + sum;
+			}
+			sum = t;
+		}
+		return sum + comp;
+	}
+
+	/**
+	 * One total over `cells`: `{value, kind, skipped}`.  `kind` is "number", "time" (epoch millis) or "text"; `value` is
+	 * null when no cell counted.  Null and blank cells never count; a cell that cannot be read as the column's type is
+	 * skipped and counted.  `type` is the column's search type; reading is the filter's own (NS.search.values).
+	 */
+	function footScan(fn, type, cells) { // NOSONAR javascript:S3776 - one scan over the total kinds
+		const V = NS.search?.values;
+		const isBlank = V?.isBlankCell ?? function (c) { return c == null || String(c).trim() === ""; };
+		const present = cells.filter(function (c) { return !isBlank(c); });
+		if (fn === "count") {
+			return { value: present.length, kind: "number", skipped: 0 };
+		}
+		let kind = "number";
+		let reader = V?.decimalVal ?? Number.parseFloat;
+		if (type === "timestamp") { kind = "time"; reader = V?.millisVal ?? Date.parse; }
+		else if (type === "version") { kind = "text"; reader = String; }
+		const read = present.map(function (c) { return { cell: c, n: reader(c) }; });
+		const ok = read.filter(function (r) { return r.n != null && !Number.isNaN(r.n); });
+		const skipped = read.length - ok.length;
+		if (ok.length === 0) {
+			return { value: null, kind: kind, skipped: skipped };
+		}
+		if (fn === "sum" || fn === "avg") {
+			const total = footCompensatedSum(ok.map(function (r) { return r.n; }));
+			return { value: fn === "sum" ? total : total / ok.length, kind: "number", skipped: skipped };
+		}
+		const cmp = kind === "text" ? function (a, b) { return V?.cmpVersion ? V.cmpVersion(a.n, b.n) : 0; } : function (a, b) { return a.n - b.n; };
+		let best = ok[0];
+		for (const r of ok) {
+			const c = cmp(r, best);
+			if (c != null && (fn === "min" ? c < 0 : c > 0)) {
+				best = r;
+			}
+		}
+		return { value: kind === "text" ? String(best.n) : best.n, kind: kind, skipped: skipped };
+	}
+
+	/** A total as display text in the reader's own locale; null when the total has no value.  `format` is the column's `aggregateFormat`. */
+	function footFormat(res, format) {
+		if (res?.value == null) {
+			return null;
+		}
+		const fmt = format || ""; // NOSONAR javascript:S7760 - callers pass null for an unset format, which a default parameter would not replace
+		if (res.kind === "text") {
+			return String(res.value);
+		}
+		if (res.kind === "time") {
+			const when = new Date(res.value);
+			if (fmt === "date") {
+				return when.toLocaleDateString();
+			}
+			return when.toLocaleString();
+		}
+		if (fmt === "integer") {
+			return Number(res.value).toLocaleString(undefined, { maximumFractionDigits: 0 });
+		}
+		if (fmt === "percent") {
+			return Number(res.value).toLocaleString(undefined, { style: "percent", maximumFractionDigits: 2 });
+		}
+		if (fmt.startsWith("currency:")) {
+			try {
+				return Number(res.value).toLocaleString(undefined, { style: "currency", currency: fmt.substring(9) });
+			} catch (e) { /* an unknown currency code falls back to the plain number */ } // NOSONAR javascript:S2486 -- falls back to the plain number format below
+		}
+		return Number(res.value).toLocaleString(undefined, { maximumFractionDigits: 6 });
+	}
+
+	/**
+	 * The server's total for a column: the entry for its own function when the response carries every function for the
+	 * column (`functions`), else the single total the column's key holds.
+	 */
+	function footServerValue(col, aggregates, functions) {
+		const own = functions?.[col.key];
+		if (own && Object.hasOwn(own, col.fn)) {
+			return own[col.fn];
+		}
+		return aggregates?.[col.key];
+	}
+
+	/** A server total as a result: the number, an ISO time for a timestamp column, else the text. */
+	function footFromServer(col, v) {
+		if (v == null) {
+			return { value: null, kind: "number" };
+		}
+		if (typeof v === "number") {
+			return { value: v, kind: "number" };
+		}
+		if (col.type === "timestamp") {
+			const t = Date.parse(String(v));
+			if (!Number.isNaN(t)) {
+				return { value: t, kind: "time" };
+			}
+		}
+		return { value: String(v), kind: "text" };
+	}
+
+	/** The rows a scope covers: the current page, or every row the filter keeps; rows the live feed removed are left out. */
+	function footRows(ctx, scope) {
+		const dt = ctx.dataTable;
+		if (!dt || typeof dt.rows !== "function") {
+			return [];
+		}
+		const sel = scope === "page" ? { page: "current" } : { search: "applied" };
+		const rows = dt.rows(sel).data().toArray();
+		const field = ctx.selectionState?.rowIdField;
+		const ghosts = field ? copyGhostIds(ctx) : null;
+		return ghosts?.size ? rows.filter(function (r) { return !ghosts.has(String(r?.[field])); }) : rows;
+	}
+
+	/** Every column's total over `rows`, by key. */
+	function footTotals(cols, rows) {
+		const out = Object.create(null);
+		cols.forEach(function (c) {
+			const getter = rawCellGetter(c.key);
+			out[c.key] = footScan(c.fn, c.type, rows.map(function (r) { return copyRead(getter, r, c.key); }));
+		});
+		return out;
+	}
+
+	/** Removes a leftover generated footer; a rebuild builds a fresh one. */
+	function restoreFooterShell(table) {
+		ownNodes(table, table, "tfoot.juneau-view-foot").forEach(removeEl);
+	}
+
+	/** The row label for a scope: the footer label, plus which rows it covers when the footer shows both. */
+	function footRowLabel(f, scope) {
+		if (f.cfg.scope !== "both") {
+			return f.cfg.label;
+		}
+		return f.cfg.label + " " + (scope === "page" ? ANNOUNCE.footLabelPage : ANNOUNCE.footLabelAll);
+	}
+
+	/** The title shown for a column key. */
+	function footColumnTitle(ctx, key) {
+		const c = (ctx.effectiveColumns || []).find(function (e) { return e?.data === key; });
+		return c?.title != null && String(c.title).trim() !== "" ? String(c.title) : key;
+	}
+
+	/** (Re)builds the footer's rows and cells for the visible columns, then paints them. */
+	function footBuild(table, ctx) {
+		const f = ctx._foot;
+		const dt = ctx.dataTable;
+		restoreFooterShell(table);
+		const byKey = new Map(f.cfg.cols.map(function (c) { return [c.key, c]; }));
+		const visible = [];
+		(ctx.optsColumns || []).forEach(function (c, i) {
+			if (dt.column(i).visible()) {
+				visible.push(typeof c?.data === "string" ? c.data : null);
+			}
+		});
+		const labelAt = visible.findIndex(function (k) { return k != null && !byKey.has(k); });
+		const tfoot = document.createElement("tfoot");
+		tfoot.className = "juneau-view-foot";
+		(f.cfg.scope === "both" ? ["page", "filtered"] : [f.cfg.scope]).forEach(function (scope) {
+			const tr = document.createElement("tr");
+			tr.className = FOOT_ROW_CLASS;
+			tr.setAttribute("data-scope", scope); // NOSONAR javascript:S7761 - attribute API kept: null-vs-undefined and kebab-case names are part of the contract
+			const label = footRowLabel(f, scope);
+			visible.forEach(function (key, i) {
+				const col = key == null ? null : byKey.get(key);
+				const cell = document.createElement(i === labelAt ? "th" : "td");
+				if (i === labelAt) {
+					cell.setAttribute("scope", "row");
+					cell.textContent = label;
+				} else if (col) {
+					cell.setAttribute("data-juneau-agg", col.key); // NOSONAR javascript:S7761 - attribute API kept: null-vs-undefined and kebab-case names are part of the contract
+					const name = document.createElement("span");
+					name.className = "juneau-sr-only";
+					name.textContent = ANNOUNCE.footCellName(label, footColumnTitle(ctx, col.key)) + " ";
+					const value = document.createElement("span");
+					value.className = "juneau-view-foot-value";
+					cell.appendChild(name);
+					cell.appendChild(value);
+				}
+				tr.appendChild(cell);
+			});
+			tfoot.appendChild(tr);
+		});
+		table.appendChild(tfoot);
+		f.tfoot = tfoot;
+		footPaint(table, ctx);
+	}
+
+	/** Writes every total cell from the stored results: the value, a dash and "no values" when there is none, an approximate or stale mark. */
+	function footPaint(table, ctx) {
+		const f = ctx._foot;
+		const tfoot = f?.tfoot;
+		if (!tfoot) {
+			return;
+		}
+		if (f.pending) {
+			tfoot.setAttribute("aria-busy", "true");
+		} else {
+			tfoot.removeAttribute("aria-busy");
+		}
+		const byKey = new Map(f.cfg.cols.map(function (c) { return [c.key, c]; }));
+		Array.prototype.forEach.call(tfoot.querySelectorAll("tr." + FOOT_ROW_CLASS), function (tr) {
+			const scope = tr.getAttribute("data-scope"); // NOSONAR javascript:S7761 - attribute API kept: null-vs-undefined and kebab-case names are part of the contract
+			const results = f.values[scope] || {};
+			const marked = scope === "filtered";
+			Array.prototype.forEach.call(tr.querySelectorAll("td[data-juneau-agg]"), function (td) {
+				const col = byKey.get(td.getAttribute("data-juneau-agg")); // NOSONAR javascript:S7761 - attribute API kept: null-vs-undefined and kebab-case names are part of the contract
+				const value = td.querySelector(".juneau-view-foot-value");
+				if (!col || !value) {
+					return;
+				}
+				while (value.firstChild) {
+					value.firstChild.remove();
+				}
+				const text = footFormat(results[col.key], col.format);
+				const approx = marked && f.approx && text != null;
+				const stale = marked && f.stale;
+				value.appendChild(document.createTextNode((approx ? "≈ " : "") + (text ?? FOOT_DASH)));
+				const notes = [];
+				if (text == null) {
+					notes.push(ANNOUNCE.footNoValues);
+				}
+				if (approx) {
+					notes.push(ANNOUNCE.footApprox);
+				}
+				if (stale) {
+					notes.push(ANNOUNCE.footStale);
+				}
+				if (notes.length) {
+					const note = document.createElement("span");
+					note.className = "juneau-sr-only";
+					note.textContent = " " + notes.join(", ");
+					value.appendChild(note);
+				}
+				td.className = (approx ? "juneau-view-foot-cell--approx " : "") + (stale ? "juneau-view-foot-cell--stale" : "");
+				if (!td.className.trim()) {
+					td.removeAttribute("class");
+				}
+			});
+		});
+	}
+
+	/** The filter the user has in place, as text: it changes when a total over the filtered rows has to be recomputed. */
+	function footSignature(ctx) {
+		const dt = ctx.dataTable;
+		try {
+			return JSON.stringify([dt.search(), dt.columns().search().toArray(), ctx._colExprs || null, ctx.activeState || null]);
+		} catch (e) { return ""; } // NOSONAR javascript:S2486 -- an unreadable signature just means "changed"
+	}
+
+	/** Computes the client-side totals now (page and, for a client table, filtered), paints, and announces a user filter change. */
+	function footRun(table, ctx, filterChanged) {
+		const f = ctx._foot;
+		if (!f || ctx._foot !== f || !ctx.dataTable) {
+			return;
+		}
+		const scopes = f.cfg.scope === "both" ? ["page", "filtered"] : [f.cfg.scope];
+		scopes.forEach(function (scope) {
+			if (scope === "filtered" && ctx.clientFiltered === false) {
+				return;
+			}
+			f.values[scope] = footTotals(f.cfg.cols, footRows(ctx, scope));
+		});
+		if (ctx.clientFiltered !== false) { f.stale = false; f.approx = false; }
+		f.pending = f.pending && ctx.clientFiltered === false;
+		footPaint(table, ctx);
+		if (filterChanged) {
+			announce(table, ANNOUNCE.footUpdated);
+		}
+	}
+
+	/** After a draw: recompute, deferring a very large client set to the next tick. */
+	function footOnDraw(table, ctx) {
+		const f = ctx._foot;
+		if (!f) {
+			return;
+		}
+		const sig = footSignature(ctx);
+		const filterChanged = f.drawSig != null && f.drawSig !== sig;
+		f.drawSig = sig;
+		const big = ctx.clientFiltered !== false && f.cfg.scope !== "page" && ctx.dataTable.rows({ search: "applied" }).count() > FOOT_DEFER_ROWS;
+		if (!big) { footRun(table, ctx, filterChanged); return; }
+		const token = ++f.token;
+		f.pending = true;
+		footPaint(table, ctx);
+		setTimeout(function () {
+			if (f.token === token) {
+				footRun(table, ctx, filterChanged);
+			}
+		}, 0);
+	}
+
+	/** After a live-row patch: a client table redraws (and so recomputes); a server table recomputes its page and marks its filtered total stale. */
+	function footAfterPatch(table, ctx) {
+		const f = ctx._foot;
+		if (!f || ctx.clientFiltered !== false) {
+			return;
+		}
+		f.stale = true;
+		footRun(table, ctx, false);
+	}
+
+	/** Flags the next server request to carry totals again (a poll, a refresh or a Show). */
+	function footForceNext(d) {
+		try {
+			const f = d?.table?.()?.node?.()?.__juneauFoot;
+			if (f) {
+				f.force = true;
+			}
+		} catch (e) { /* not a DataTables API object: nothing to flag */ } // NOSONAR javascript:S2486 -- best-effort flag
+	}
+
+	/**
+	 * The totals a server data request asks for, or null when the last totals still stand: a request carries them on the
+	 * first draw, on a reload, and when the filter in `d` (search, column searches, request params) changed; a sort or
+	 * page draw keeps the totals it has.
+	 */
+	function footRequestAggregates(f, d, params) {
+		if (!f || f.cfg.scope === "page") {
+			return null;
+		}
+		const sig = JSON.stringify([d?.search?.value ?? "", (d?.columns || []).map(function (c) { return c?.search?.value ?? ""; }), params ?? null]);
+		if (!f.force && f.haveResponse && f.sentSig === sig) {
+			return null;
+		}
+		f.sentSig = sig;
+		f.sentDraw = d?.draw ?? null;
+		f.force = false;
+		f.pending = true;
+		f.asked = true;
+		if (f.tfoot) {
+			f.tfoot.setAttribute("aria-busy", "true");
+		}
+		return f.cfg.cols.map(function (c) { return { column: c.key, fn: c.fn }; });
+	}
+
+	/**
+	 * Whether a server response answers an older request than the one whose totals are awaited: DataTables echoes the
+	 * request's `draw`, so a response with a different draw than the request that asked for the totals is not painted.
+	 */
+	function answersOlderRequest(sentDraw, json) {
+		return sentDraw != null && json?.draw != null && Number(json.draw) !== Number(sentDraw);
+	}
+
+	/** Creates the footer state before the DataTable exists, so the very first server request already reads it. */
+	function footPrepare(table, ctx) {
+		footRelease(table, ctx);
+		const cfg = footConfig(ctx.viewDef);
+		if (!cfg) {
+			return;
+		}
+		ctx._foot = { cfg: cfg, values: { page: {}, filtered: {} }, approx: false, stale: false, pending: false, force: false, sentSig: null, sentDraw: null, haveResponse: false, asked: false, drawSig: null, token: 0, tfoot: null };
+		table.__juneauFoot = ctx._foot;
+	}
+
+	/** Builds the footer DOM and wires its draw, visibility and response events (the state came from footPrepare). */
+	function bindFooter(table, ctx) {
+		const f = ctx._foot;
+		const dt = ctx.dataTable;
+		if (!f || !dt || typeof dt.on !== "function") {
+			return;
+		}
+		const cfg = f.cfg;
+		const own = function (e) { return !e || e.target === table; };
+		footBuild(table, ctx);
+		dt.on("column-visibility.dt", function (e) { if (own(e) && ctx._foot === f) footBuild(table, ctx); });
+		if (ctx.clientFiltered === false) {
+			dt.on("xhr.dt", function (e, settings, json) {
+				if (!own(e) || ctx._foot !== f) {
+					return;
+				}
+				if (answersOlderRequest(f.sentDraw, json)) {
+					return;
+				}
+				f.pending = false;
+				if (json?.aggregates) {
+					const filtered = Object.create(null);
+					cfg.cols.forEach(function (c) { filtered[c.key] = footFromServer(c, footServerValue(c, json.aggregates, json.aggregatesMeta?.functions)); });
+					f.values.filtered = filtered;
+					f.approx = json.aggregatesMeta?.truncated === true;
+					f.stale = false;
+					f.haveResponse = true;
+				} else if (f.asked) {
+					f.asked = false;
+					warn(ANNOUNCE.footUnavailable);
+				}
+			});
+			dt.on("error.dt", function (e) {
+				if (!own(e) || ctx._foot !== f) {
+					return;
+				}
+				f.pending = false;
+				f.sentSig = null;
+				footPaint(table, ctx);
+			});
+		}
+		dt.on("draw.dt", function (e) { if (own(e) && ctx._foot === f) footOnDraw(table, ctx); });
+		footOnDraw(table, ctx);
+	}
+
+	/** Drops the footer state; pending deferred work sees the changed token and does nothing. */
+	function footRelease(table, ctx) {
+		if (ctx._foot) {
+			ctx._foot.token++;
+		}
+		ctx._foot = null;
+		if (table) {
+			table.__juneauFoot = null;
+		}
+	}
+
+	// ==================================================================================================================
+	// ROW GROUPING  (a column marked `groupable` can head a group: rows with the same value sit together under a header
+	// row that carries a count and the footer-style totals.  The grouping columns are a fixed sort that comes before
+	// the viewer's own sort, so a group is always one run of rows.)
+	// ==================================================================================================================
+
+	const GROUP_ROW_CLASS = "juneau-view-group";
+	const GROUP_HIDE_ATTR = "data-juneau-grouphide";
+	const GROUP_MAX_EXCEPTIONS = 200;
+	const GROUP_MAX_LEVELS = 2;
+	const GROUP_ERROR = "E-JS-137";
+	const GROUP_STATE_KEY = "group";
+	const GROUP_JOIN = " · ";
+
+	/** The grouping a catalog declares, or null when no column is groupable: `{cols, by, collapsed, count, maxGroups}`. */
+	function groupConfig(viewDef) {
+		const cols = [];
+		(viewDef?.columns || []).forEach(function (c) {
+			const key = c?.data ?? c?.key;
+			if (typeof key === "string" && c.groupable === true) {
+				cols.push({ key: key, title: c.title ?? key });
+			}
+		});
+		if (cols.length === 0) {
+			return null;
+		}
+		const g = viewDef.group || {};
+		const known = new Set(cols.map(function (c) { return c.key; }));
+		const by = (Array.isArray(g.by) ? g.by : []).filter(function (k) { return known.has(k); });
+		const max = Number(g.maxGroups);
+		return {
+			cols: cols,
+			by: Array.from(new Set(by)).slice(0, GROUP_MAX_LEVELS),
+			collapsed: g.collapsed === true,
+			count: g.count !== false,
+			maxGroups: Number.isInteger(max) && max > 0 ? max : 500
+		};
+	}
+
+	/** `by` and `dirs` cut down to groupable, distinct columns (at most two), with one direction each. */
+	function groupClean(cfg, by, dirs) {
+		const known = new Set(cfg.cols.map(function (c) { return c.key; }));
+		const outBy = [];
+		const outDirs = [];
+		(Array.isArray(by) ? by : []).forEach(function (k, i) {
+			if (!known.has(k) || outBy.includes(k) || outBy.length >= GROUP_MAX_LEVELS) {
+				return;
+			}
+			outBy.push(k);
+			outDirs.push(dirs?.[i] === "desc" ? "desc" : "asc");
+		});
+		return { by: outBy, dirs: outDirs };
+	}
+
+	/** The page-state scope that remembers a table's grouping. */
+	function groupStore(table) {
+		const id = table?.dataset?.juneauView ?? table?.getAttribute?.("data-juneau-view");
+		if (id == null || id === "" || typeof NS.pageState?.table !== "function") {
+			return null;
+		}
+		return NS.pageState.table(id);
+	}
+
+	/** The fixed sort that keeps each group's rows together, as DataTables `orderFixed`. */
+	function groupFixedOrder(g, optsColumns) {
+		const pre = [];
+		g.by.forEach(function (k, i) {
+			const idx = liveDtIndex(k, optsColumns);
+			if (idx >= 0) {
+				pre.push([idx, g.dirs[i] === "desc" ? "desc" : "asc"]);
+			}
+		});
+		return { pre: pre };
+	}
+
+	/**
+	 * Creates the grouping state before the DataTable exists (so the first request already sorts by the group columns).
+	 * The starting grouping is the address bar's, else an opening saved filter's, else the one this browser remembers,
+	 * else the one the catalog authors.
+	 */
+	function groupPrepare(table, ctx, opts) {
+		groupRelease(table, ctx);
+		const cfg = groupConfig(ctx.viewDef);
+		if (!cfg) {
+			return;
+		}
+		const store = groupStore(table);
+		const saved = store?.get(GROUP_STATE_KEY);
+		const fromUrl = ctx.urlExt?.[GROUP_STATE_KEY];
+		const fromFilter = ctx.initialState?.group;
+		let start = { by: cfg.by, dirs: cfg.by.map(function () { return "asc"; }) };
+		let exceptions = [];
+		let collapsed = cfg.collapsed;
+		if (fromUrl) {
+			start = fromUrl;
+		} else if (fromFilter) {
+			start = fromFilter;
+		} else if (saved && Array.isArray(saved.by)) {
+			start = saved;
+			collapsed = saved.collapsed === true;
+			exceptions = Array.isArray(saved.exceptions) ? saved.exceptions : [];
+		}
+		const clean = groupClean(cfg, start.by, start.dirs);
+		const g = {
+			cfg: cfg, by: clean.by, dirs: clean.dirs, defaultCollapsed: collapsed, exceptions: new Set(exceptions.map(String)),
+			server: null, overflow: false, partial: false, stale: false, haveResponse: false, asked: false, sentSig: null, sentDraw: null, force: false,
+			seq: 0, cache: null, tail: new Map(), tailSig: null, bar: null, store: store, limit: viewSortLimit(ctx.viewDef)
+		};
+		ctx._group = g;
+		table.__juneauGroup = g;
+		if (opts && g.by.length) {
+			opts.orderFixed = groupFixedOrder(g, opts.columns);
+		}
+	}
+
+	/** Drops the grouping state and its controls. */
+	function groupRelease(table, ctx) {
+		const g = ctx?._group;
+		if (g?.bar?.parentNode) {
+			g.bar.remove();
+		}
+		if (g?.onClick && table?.removeEventListener) {
+			table.removeEventListener("click", g.onClick);
+		}
+		if (ctx) {
+			ctx._group = null;
+		}
+		if (table) {
+			table.__juneauGroup = null;
+		}
+	}
+
+	/** Puts the group columns first in the DataTable's fixed sort (no draw). */
+	function groupApplyOrder(ctx) {
+		const g = ctx._group;
+		const dt = ctx.dataTable;
+		if (!g || typeof dt?.order?.fixed !== "function") {
+			return;
+		}
+		dt.order.fixed(groupFixedOrder(g, ctx.optsColumns));
+	}
+
+	/** One cell of the group key: null for a blank cell, else its text. */
+	function groupCell(getter, row, key) {
+		const v = copyRead(getter, row, key);
+		const blank = NS.search?.values?.isBlankCell;
+		const isBlank = typeof blank === "function" ? blank(v) : (v == null || String(v).trim() === "");
+		return isBlank ? null : String(v);
+	}
+
+	/** A row's key values, one per grouping column. */
+	function groupParts(g, row) {
+		return g.by.map(function (k) { return groupCell(rawCellGetter(k), row, k); });
+	}
+
+	/** The key of the first `level` columns, as a string that names the group. */
+	function groupKey(parts, level) {
+		return JSON.stringify(parts.slice(0, level));
+	}
+
+	function groupIsCollapsed(g, key) {
+		return g.defaultCollapsed ? !g.exceptions.has(key) : g.exceptions.has(key);
+	}
+
+	/** The rows and counts of a client table, by group key, over the rows the filter keeps in display order. */
+	function groupClientData(ctx) {
+		const g = ctx._group;
+		const dt = ctx.dataTable;
+		const sig = [g.seq, footSignature(ctx), JSON.stringify(g.by), JSON.stringify(g.dirs), JSON.stringify(dt.order()), dt.rows().count()].join("|");
+		if (g.cache?.sig === sig) {
+			return g.cache;
+		}
+		const list = dt.rows({ order: "current", search: "applied" }).data().toArray();
+		const ghosts = ctx.selectionState?.rowIdField ? copyGhostIds(ctx) : new Set();
+		const field = ctx.selectionState?.rowIdField;
+		const groups = new Map();
+		const parts = list.map(function (row) { return groupParts(g, row); });
+		list.forEach(function (row, i) {
+			if (field && ghosts.has(String(row?.[field]))) {
+				return;
+			}
+			for (let level = 1; level <= g.by.length; level++) {
+				const key = groupKey(parts[i], level);
+				let e = groups.get(key);
+				if (!e) { e = { rows: [], totals: null }; groups.set(key, e); }
+				e.rows.push(row);
+			}
+		});
+		g.cache = { sig: sig, list: list, parts: parts, groups: groups };
+		return g.cache;
+	}
+
+	/** The server's group counts and totals, by group key (level-one keys carry a count only when two columns group). */
+	function groupServerIndex(g, json) {
+		const out = new Map();
+		const total = g.by.length;
+		(json?.groups || []).forEach(function (e) {
+			const key = Array.isArray(e?.key) ? e.key.map(function (k) { return k == null ? null : String(k); }) : [];
+			if (key.length !== total) {
+				return;
+			}
+			const full = groupKey(key, total);
+			out.set(full, { count: Number(e.count) || 0, aggregates: e.aggregates || null, functions: e.functions || null });
+			if (total === 2) {
+				const top = groupKey(key, 1);
+				const prev = out.get(top) || { count: 0, aggregates: null };
+				prev.count += Number(e.count) || 0;
+				out.set(top, prev);
+			}
+		});
+		return out;
+	}
+
+	/** The columns whose totals a group header shows (the footer's). */
+	function groupAggColumns(ctx) {
+		return footColumns(ctx.viewDef);
+	}
+
+	/** The header's totals as text, "Title: value" pairs; the server supplies them for the deepest level only. */
+	function groupAggText(table, ctx, key, level) {
+		const g = ctx._group;
+		const cols = groupAggColumns(ctx);
+		if (cols.length === 0) {
+			return "";
+		}
+		let results = null;
+		if (ctx.clientFiltered === false) {
+			if (level !== g.by.length) {
+				return "";
+			}
+			const e = g.server?.get(key);
+			if (!e?.aggregates) {
+				return "";
+			}
+			results = Object.create(null);
+			cols.forEach(function (c) { results[c.key] = footFromServer(c, footServerValue(c, e.aggregates, e.functions)); });
+		} else {
+			const e = groupClientData(ctx).groups.get(key);
+			if (!e) {
+				return "";
+			}
+			if (!e.totals) {
+				e.totals = footTotals(cols, e.rows);
+			}
+			results = e.totals;
+		}
+		const out = [];
+		cols.forEach(function (c) {
+			const text = footFormat(results[c.key], c.format);
+			if (text != null) {
+				out.push(footColumnTitle(ctx, c.key) + ": " + text);
+			}
+		});
+		return out.join(GROUP_JOIN);
+	}
+
+	/** The number of rows in a group, or -1 when unknown (server overflow, or no response yet). */
+	function groupCount(ctx, key) {
+		const g = ctx._group;
+		if (ctx.clientFiltered === false) {
+			if (g.overflow || !g.server) {
+				return -1;
+			}
+			return g.server.get(key)?.count ?? -1;
+		}
+		return groupClientData(ctx).groups.get(key)?.rows.length ?? -1;
+	}
+
+	/** The label of a key value: the value, or "(none)" for a blank one. */
+	function groupValueText(v) {
+		return v == null ? ANNOUNCE.groupNone : v;
+	}
+
+	/** The class list of a group header row: its level, plus the stale and partial markers. */
+	function groupHeaderClass(g, spec) {
+		let cls = GROUP_ROW_CLASS + " " + GROUP_ROW_CLASS + "--l" + spec.level;
+		if (g.stale) {
+			cls += " " + GROUP_ROW_CLASS + "--stale";
+		}
+		if (g.partial) {
+			cls += " " + GROUP_ROW_CLASS + "--partial";
+		}
+		return cls;
+	}
+
+	/** The row-count text of a header ("" when counts are off or unknown); a partial result is a lower bound, so it reads "\u2265 n". */
+	function groupRowsText(g, spec) {
+		if (spec.count < 0 || ! g.cfg.count) {
+			return "";
+		}
+		return (g.partial ? "\u2265 " : "") + ANNOUNCE.groupRows(spec.count);
+	}
+
+	/** The prefix for aggregate text: a partial result is approximate, so it reads "\u2248 ". */
+	function groupApproxPrefix(g) {
+		return g.partial ? "\u2248 " : "";
+	}
+
+	/** Builds one group header row. */
+	function groupBuildHeader(table, ctx, spec) {
+		const g = ctx._group;
+		const tr = document.createElement("tr");
+		tr.className = groupHeaderClass(g, spec);
+		tr.setAttribute("data-juneau-group-key", spec.key); // NOSONAR javascript:S7761 - attribute API kept: null-vs-undefined and kebab-case names are part of the contract
+		tr.setAttribute("data-juneau-group-level", String(spec.level)); // NOSONAR javascript:S7761 - attribute API kept: null-vs-undefined and kebab-case names are part of the contract
+		const th = document.createElement("th");
+		th.setAttribute("scope", "colgroup");
+		th.setAttribute("colspan", String(spec.span));
+		const btn = document.createElement("button");
+		btn.type = "button";
+		btn.className = "juneau-view-group-toggle";
+		btn.setAttribute("aria-expanded", spec.collapsed ? "false" : "true");
+		const title = footColumnTitle(ctx, g.by[spec.level - 1]);
+		const value = groupValueText(spec.parts[spec.level - 1]);
+		const rows = groupRowsText(g, spec);
+		btn.setAttribute("aria-label", ANNOUNCE.groupToggleLabel(title, value, rows, !spec.collapsed));
+		const chevron = document.createElement("span");
+		chevron.className = "juneau-view-group-chevron";
+		chevron.setAttribute("aria-hidden", "true");
+		chevron.textContent = spec.collapsed ? "▸" : "▾";
+		const label = document.createElement("span");
+		label.className = "juneau-view-group-label";
+		label.textContent = value;
+		btn.appendChild(chevron);
+		btn.appendChild(label);
+		if (rows) {
+			const count = document.createElement("span");
+			count.className = "juneau-view-group-count";
+			count.textContent = " (" + rows + ")";
+			btn.appendChild(count);
+		}
+		th.appendChild(btn);
+		const aggs = groupAggText(table, ctx, spec.key, spec.level);
+		if (aggs) {
+			const a = document.createElement("span");
+			a.className = "juneau-view-group-aggs";
+			a.textContent = groupApproxPrefix(g) + aggs;
+			th.appendChild(a);
+		}
+		if (spec.continued) {
+			const c = document.createElement("span");
+			c.className = "juneau-view-group-continued";
+			c.textContent = ANNOUNCE.groupContinued;
+			th.appendChild(c);
+		}
+		if ((g.stale || g.partial) && spec.level === g.by.length) {
+			const s = document.createElement("span");
+			s.className = "juneau-sr-only";
+			s.textContent = " " + (g.partial ? ANNOUNCE.groupPartial : ANNOUNCE.groupStale);
+			th.appendChild(s);
+		}
+		if (ctx.selectionState) {
+			const sel = document.createElement("button");
+			sel.type = "button";
+			sel.className = "juneau-view-group-select";
+			sel.textContent = ANNOUNCE.groupSelect;
+			sel.setAttribute("aria-label", ANNOUNCE.groupSelectLabel(value));
+			th.appendChild(sel);
+		}
+		tr.appendChild(th);
+		return tr;
+	}
+
+	/** The nodes of a row that a collapse hides: the row and its open detail row. */
+	function groupRowNodes(dt, idx) {
+		const row = dt.row(idx);
+		const out = [];
+		const node = row.node();
+		if (node) {
+			out.push(node);
+		}
+		try {
+			const child = typeof row.child === "function" ? row.child() : null;
+			if (child && typeof child.each === "function") {
+				child.each(function () { out.push(this); });
+			}
+		} catch (e) { /* no detail row to hide */ } // NOSONAR javascript:S2486 -- a row with no child is simply not hidden twice
+		return out;
+	}
+
+	/** Takes every group header out and shows every hidden row again. */
+	function groupClear(table) {
+		ownNodes(table, table, "tr." + GROUP_ROW_CLASS).forEach(removeEl);
+		ownNodes(table, table, "[" + GROUP_HIDE_ATTR + "]").forEach(function (n) { n.removeAttribute(GROUP_HIDE_ATTR); });
+	}
+
+	/** The count of visible columns, which a header row spans. */
+	function groupSpan(ctx) {
+		const dt = ctx.dataTable;
+		let n = 0;
+		(ctx.optsColumns || []).forEach(function (c, i) { if (dt.column(i).visible()) n++; });
+		return Math.max(n, 1);
+	}
+
+	/** The key values of the row before the current page's first row, when they are known. */
+	function groupPreviousParts(table, ctx, info) {
+		const g = ctx._group;
+		if (!info || info.start <= 0) {
+			return null;
+		}
+		if (ctx.clientFiltered === false) {
+			return g.tail.get(info.start) ?? null;
+		}
+		return groupClientData(ctx).parts[info.start - 1] ?? null;
+	}
+
+	/** Paints the group headers into the current page and hides the rows of collapsed groups. */
+	function groupPaint(table, ctx) {
+		const g = ctx._group;
+		const dt = ctx.dataTable;
+		if (!g || !dt) {
+			return;
+		}
+		groupClear(table);
+		if (g.by.length === 0) { gridRefresh(table, ctx); return; }
+		const server = ctx.clientFiltered === false;
+		const sig = footSignature(ctx) + JSON.stringify(dt.order());
+		if (server && g.tailSig !== sig) { g.tail.clear(); g.tailSig = sig; }
+		const info = dt.page.info();
+		const span = groupSpan(ctx);
+		const idxs = dt.rows({ page: "current" }).indexes().toArray();
+		let prev = groupPreviousParts(table, ctx, info);
+		let first = true;
+		let last = null;
+		idxs.forEach(function (idx) {
+			const nodes = groupRowNodes(dt, idx);
+			if (!nodes.length) {
+				return;
+			}
+			const parts = groupParts(g, dt.row(idx).data());
+			let hidden = false;
+			for (let level = 1; level <= g.by.length; level++) {
+				const key = groupKey(parts, level);
+				const same = prev != null && groupKey(prev, level) === key;
+				const collapsed = groupIsCollapsed(g, key);
+				if (!same || first) {
+					const header = groupBuildHeader(table, ctx, { level: level, key: key, parts: parts, span: span, count: groupCount(ctx, key), collapsed: collapsed, continued: same });
+					if (hidden) {
+						header.setAttribute(GROUP_HIDE_ATTR, "1");
+					}
+					nodes[0].parentNode.insertBefore(header, nodes[0]);
+				}
+				if (collapsed) {
+					hidden = true;
+				}
+			}
+			if (hidden) {
+				nodes.forEach(function (n) { n.setAttribute(GROUP_HIDE_ATTR, "1"); });
+			}
+			prev = parts;
+			last = parts;
+			first = false;
+		});
+		if (server && last && info) {
+			g.tail.set(info.end, last);
+		}
+		gridRefresh(table, ctx);
+		ctx.bulkToolbar?.refresh(ctx.selectionState ? ctx.selectionState.selected.size : 0);
+	}
+
+	/** How many selected rows a collapsed group hides on this page. */
+	function groupHiddenSelected(table) {
+		let n = 0;
+		ownNodes(table, table, "tr[" + GROUP_HIDE_ATTR + "]").forEach(function (tr) {
+			if (tr.querySelector?.(".juneau-view-select-checkbox")?.checked) {
+				n++;
+			}
+		});
+		return n;
+	}
+
+	/** Finds a group header by key. */
+	function groupHeaderFor(table, key) {
+		return ownNodes(table, table, "tr." + GROUP_ROW_CLASS).find(function (tr) { return tr.getAttribute("data-juneau-group-key") === key; }) ?? null; // NOSONAR javascript:S7761 - attribute API kept: null-vs-undefined and kebab-case names are part of the contract
+	}
+
+	/** Writes the grouping to this browser's page state. */
+	function groupPersist(table, ctx) {
+		const g = ctx._group;
+		if (!g?.store) {
+			return;
+		}
+		g.store.set(GROUP_STATE_KEY, { by: g.by, dirs: g.dirs, collapsed: g.defaultCollapsed, exceptions: Array.from(g.exceptions).slice(0, GROUP_MAX_EXCEPTIONS) });
+	}
+
+	/** Expands or collapses one group (the viewer's action: it is remembered and announced). */
+	function groupToggle(table, ctx, key) {
+		const g = ctx._group;
+		if (!g || typeof key !== "string") {
+			return;
+		}
+		if (g.exceptions.has(key)) {
+			g.exceptions.delete(key);
+		} else if (g.exceptions.size < GROUP_MAX_EXCEPTIONS) {
+			g.exceptions.add(key);
+		}
+		groupPersist(table, ctx);
+		groupPaint(table, ctx);
+		const header = groupHeaderFor(table, key);
+		const btn = header?.querySelector("button.juneau-view-group-toggle");
+		if (btn?.focus) {
+			btn.focus();
+		}
+		const parts = JSON.parse(key);
+		announce(table, ANNOUNCE.groupToggled(groupValueText(parts.at(-1)), !groupIsCollapsed(g, key)));
+	}
+
+	/** Collapses or expands every group. */
+	function groupSetAll(table, ctx, collapsed) {
+		const g = ctx._group;
+		if (!g) {
+			return;
+		}
+		g.defaultCollapsed = collapsed === true;
+		g.exceptions.clear();
+		groupPersist(table, ctx);
+		groupPaint(table, ctx);
+		announce(table, collapsed ? ANNOUNCE.groupAllCollapsed : ANNOUNCE.groupAllExpanded);
+	}
+
+	/** Adds the rows of a group to the selection (a server table can only know the rows it has loaded). */
+	function groupSelect(table, ctx, key) {
+		const g = ctx._group;
+		const st = ctx.selectionState;
+		if (!g || !st) {
+			return 0;
+		}
+		const field = st.rowIdField;
+		const level = JSON.parse(key).length;
+		let rows;
+		if (ctx.clientFiltered === false) {
+			rows = ctx.dataTable.rows({ page: "current" }).data().toArray().filter(function (r) { return groupKey(groupParts(g, r), level) === key; });
+		} else {
+			rows = groupClientData(ctx).groups.get(key)?.rows ?? [];
+		}
+		const ids = rows.map(function (r) { return r?.[field]; }).filter(function (id) { return id != null; }).map(String);
+		setSelection(table, ctx, Array.from(st.selected).concat(ids));
+		const parts = JSON.parse(key);
+		announce(table, ANNOUNCE.groupSelected(ids.length, groupValueText(parts.at(-1)), ctx.clientFiltered === false));
+		return ids.length;
+	}
+
+	/** Changes the grouping columns.  `by` is up to two groupable column keys; an empty list removes grouping. */
+	function groupSet(table, ctx, by, dirs, opts) {
+		const g = ctx._group;
+		const dt = ctx.dataTable;
+		if (!g || !dt) {
+			return false;
+		}
+		const quiet = opts?.quiet === true;
+		const clean = groupClean(g.cfg, by, dirs);
+		g.by = clean.by;
+		g.dirs = clean.dirs;
+		g.exceptions = new Set();
+		g.defaultCollapsed = opts?.collapsed == null ? g.cfg.collapsed : opts.collapsed === true;
+		g.seq++;
+		g.cache = null;
+		g.server = null;
+		g.overflow = false;
+		g.partial = false;
+		g.stale = false;
+		g.haveResponse = false;
+		g.sentSig = null;
+		g.tail.clear();
+		groupApplyOrder(ctx);
+		groupSyncBar(table, ctx);
+		if (!quiet) {
+			groupPersist(table, ctx);
+			if (ctx._urlDirectivesPrepared && NS.urlState?.hasDirective?.(GROUP_STATE_KEY)) {
+				ctx.urlExt = ctx.urlExt || {};
+				if (g.by.length) {
+					ctx.urlExt[GROUP_STATE_KEY] = { by: g.by.slice(), dirs: g.dirs.slice() };
+				} else {
+					delete ctx.urlExt[GROUP_STATE_KEY];
+				}
+				syncShareableUrlState(table, ctx);
+			}
+			announce(table, g.by.length ? ANNOUNCE.groupApplied(g.by.map(function (k) { return footColumnTitle(ctx, k); })) : ANNOUNCE.groupRemoved);
+		}
+		if (ctx.clientFiltered === false) {
+			reloadTableData(dt);
+		} else {
+			dt.draw();
+		}
+		return true;
+	}
+
+	/** The grouping in saved-filter shape. */
+	function groupReadState(ctx) {
+		const g = ctx._group;
+		if (!g) {
+			return null;
+		}
+		const same = JSON.stringify(g.by) === JSON.stringify(g.cfg.by) && g.dirs.every(function (d) { return d === "asc"; });
+		// The catalog's own grouping is the baseline, so it is not a saved facet (applying none returns to it).
+		return same ? null : { by: g.by.slice(), dirs: g.dirs.slice() };
+	}
+
+	/** Applies a saved filter's grouping (null returns to the catalog's own). */
+	function groupApplyState(table, ctx, state) {
+		const g = ctx._group;
+		if (!g) {
+			return;
+		}
+		const wanted = state?.by ? state : { by: g.cfg.by, dirs: g.cfg.by.map(function () { return "asc"; }) };
+		const clean = groupClean(g.cfg, wanted.by, wanted.dirs);
+		if (JSON.stringify(clean) === JSON.stringify({ by: g.by, dirs: g.dirs })) {
+			return;
+		}
+		groupSet(table, ctx, clean.by, clean.dirs, { quiet: true });
+	}
+
+	/** Makes `<option>`s for the groupable columns. */
+	function groupFillSelect(select, cfg, chosen, skip) {
+		while (select.firstChild) {
+			select.firstChild.remove();
+		}
+		const none = document.createElement("option");
+		none.value = "";
+		none.textContent = ANNOUNCE.groupOff;
+		select.appendChild(none);
+		cfg.cols.forEach(function (c) {
+			if (c.key === skip) {
+				return;
+			}
+			const o = document.createElement("option");
+			o.value = c.key;
+			o.textContent = String(c.title);
+			select.appendChild(o);
+		});
+		select.value = chosen ?? "";
+	}
+
+	/** Brings the controls in line with the grouping. */
+	function groupSyncBar(table, ctx) {
+		const g = ctx._group;
+		const bar = g?.bar;
+		if (!bar) {
+			return;
+		}
+		const first = bar.querySelector("select.juneau-view-group-by1");
+		const second = bar.querySelector("select.juneau-view-group-by2");
+		groupFillSelect(first, g.cfg, g.by[0], g.by[1]);
+		groupFillSelect(second, g.cfg, g.by[1], g.by[0]);
+		second.parentNode.hidden = g.by.length === 0;
+		Array.prototype.forEach.call(bar.querySelectorAll("button.juneau-view-group-dir"), function (b, i) {
+			const desc = g.dirs[i] === "desc";
+			b.hidden = !g.by[i];
+			b.setAttribute("aria-pressed", desc ? "true" : "false");
+			b.textContent = desc ? "↓" : "↑";
+			b.setAttribute("aria-label", ANNOUNCE.groupDirLabel(footColumnTitle(ctx, g.by[i] ?? ""), desc));
+		});
+		Array.prototype.forEach.call(bar.querySelectorAll("button.juneau-view-group-all"), function (b) { b.disabled = g.by.length === 0; });
+	}
+
+	/** Builds the control bar above the table. */
+	function groupBuildBar(table, ctx) {
+		const g = ctx._group;
+		const bar = document.createElement("div");
+		bar.className = "juneau-view-group-bar";
+		bar.setAttribute("role", "group");
+		bar.setAttribute("aria-label", ANNOUNCE.groupBarLabel);
+		const read = function () {
+			const by = [bar.querySelector("select.juneau-view-group-by1").value, bar.querySelector("select.juneau-view-group-by2").value].filter(function (v) { return v !== ""; });
+			return by;
+		};
+		const change = function () { groupSet(table, ctx, read(), g.dirs); };
+		[["juneau-view-group-by1", ANNOUNCE.groupBy], ["juneau-view-group-by2", ANNOUNCE.groupThenBy]].forEach(function (spec, i) {
+			const wrap = document.createElement("label");
+			wrap.className = "juneau-view-group-field";
+			const text = document.createElement("span");
+			text.textContent = spec[1];
+			const select = document.createElement("select");
+			select.className = spec[0];
+			select.addEventListener("change", change);
+			wrap.appendChild(text);
+			wrap.appendChild(select);
+			bar.appendChild(wrap);
+			const dir = document.createElement("button");
+			dir.type = "button";
+			dir.className = "juneau-view-group-dir";
+			dir.addEventListener("click", function () {
+				const dirs = g.dirs.slice();
+				dirs[i] = dirs[i] === "desc" ? "asc" : "desc";
+				groupSet(table, ctx, g.by, dirs, { collapsed: g.defaultCollapsed });
+			});
+			bar.appendChild(dir);
+		});
+		[[ANNOUNCE.groupCollapseAll, true], [ANNOUNCE.groupExpandAll, false]].forEach(function (spec) {
+			const b = document.createElement("button");
+			b.type = "button";
+			b.className = "juneau-view-group-all";
+			b.textContent = spec[0];
+			b.addEventListener("click", function () { groupSetAll(table, ctx, spec[1]); });
+			bar.appendChild(b);
+		});
+		g.bar = bar;
+		let container = null;
+		try { container = ctx.dataTable.table().container(); } catch (e) { container = null; } // NOSONAR javascript:S2486 -- no container (a test double): the bar goes before the table
+		const host = container?.parentNode ? container : table;
+		host.parentNode?.insertBefore(bar, host);
+		groupSyncBar(table, ctx);
+	}
+
+	/** The click handler for the header buttons (delegated, so a repaint needs no rebinding). */
+	function groupOnClick(table, ctx, e) {
+		if (!isOwnTableEvent(table, e)) {
+			return;
+		}
+		const target = e?.target;
+		const toggle = target?.closest?.("button.juneau-view-group-toggle");
+		const select = target?.closest?.("button.juneau-view-group-select");
+		const btn = toggle ?? select;
+		if (!btn) {
+			return;
+		}
+		const key = btn.closest("tr")?.getAttribute("data-juneau-group-key"); // NOSONAR javascript:S7761 - attribute API kept: null-vs-undefined and kebab-case names are part of the contract
+		if (key == null) {
+			return;
+		}
+		if (toggle) {
+			groupToggle(table, ctx, key);
+		} else {
+			groupSelect(table, ctx, key);
+		}
+	}
+
+	/** Flags the next server request to ask for group totals again. */
+	function groupForceNext(d) {
+		try {
+			const g = d?.table?.()?.node?.()?.__juneauGroup;
+			if (g) {
+				g.force = true;
+			}
+		} catch (e) { /* not a DataTables API object: nothing to flag */ } // NOSONAR javascript:S2486 -- best-effort flag
+	}
+
+	/**
+	 * What a server data request adds for grouping, or null when the group totals it has still stand.  It also trims the
+	 * request's sort to the view's limit with the group columns first and no column twice.
+	 */
+	function groupRequest(g, d, params, footCols) {
+		if (!g || g.by.length === 0) {
+			return null;
+		}
+		const seen = new Set();
+		const order = [];
+		(d?.order || []).forEach(function (o) {
+			if (seen.has(o?.column)) {
+				return;
+			}
+			seen.add(o?.column);
+			order.push(o);
+		});
+		if (d) {
+			d.order = order.slice(0, g.limit);
+		}
+		const sig = JSON.stringify([d?.search?.value ?? "", (d?.columns || []).map(function (c) { return c?.search?.value ?? ""; }), params ?? null, g.by]);
+		if (!g.force && g.haveResponse && g.sentSig === sig) {
+			return null;
+		}
+		g.sentSig = sig;
+		g.sentDraw = d?.draw ?? null;
+		g.force = false;
+		g.asked = true;
+		return { by: g.by.slice(), aggregates: footCols.map(function (c) { return { column: c.key, fn: c.fn }; }) };
+	}
+
+	/** Wires the grouping's controls and events (the state came from groupPrepare). */
+	function bindGroup(table, ctx) {
+		const g = ctx._group;
+		const dt = ctx.dataTable;
+		if (!g || !dt || typeof dt.on !== "function") {
+			return;
+		}
+		const own = function (e) { return !e || e.target === table; };
+		groupBuildBar(table, ctx);
+		g.onClick = function (e) { groupOnClick(table, ctx, e); };
+		table.addEventListener("click", g.onClick);
+		if (ctx.clientFiltered === false) {
+			dt.on("xhr.dt", function (e, settings, json) {
+				if (!own(e) || ctx._group !== g || g.by.length === 0) {
+					return;
+				}
+				if (answersOlderRequest(g.sentDraw, json)) {
+					return;
+				}
+				if (json?.groups || json?.groupsMeta) {
+					g.asked = false;
+					g.overflow = json.groupsMeta?.overflow === true;
+					g.partial = json.groupsMeta?.partial === true || json.groupsMeta?.truncated === true;
+					g.server = groupServerIndex(g, json);
+					g.haveResponse = true;
+					g.stale = false;
+					if (g.overflow) {
+						warn("[juneau-views] " + GROUP_ERROR + ": " + ANNOUNCE.groupOverflow);
+					} else if (g.partial) {
+						warn("[juneau-views] " + GROUP_ERROR + ": " + ANNOUNCE.groupPartialWarn);
+					}
+				} else if (g.asked) {
+					g.asked = false;
+					warn(ANNOUNCE.groupUnavailable);
+				}
+			});
+			dt.on("error.dt", function (e) {
+				if (own(e) && ctx._group === g) {
+					g.sentSig = null;
+				}
+			});
+		} else {
+			dt.on("xhr.dt", function (e) { if (own(e) && ctx._group === g) { g.seq++; g.cache = null; } });
+		}
+		dt.on("draw.dt", function (e) { if (own(e) && ctx._group === g) groupPaint(table, ctx); });
+		dt.on("column-visibility.dt", function (e) { if (own(e) && ctx._group === g) groupPaint(table, ctx); });
+		groupPaint(table, ctx);
+	}
+
+	/** Before a live-row patch redraws a client table: its group counts and totals are out of date. */
+	function groupBump(ctx) {
+		const g = ctx._group;
+		if (!g) {
+			return;
+		}
+		g.seq++;
+		g.cache = null;
+	}
+
+	/** After a live-row patch: a server table marks its group totals possibly out of date; either repaints. */
+	function groupAfterPatch(table, ctx) {
+		const g = ctx._group;
+		if (!g || g.by.length === 0) {
+			return;
+		}
+		if (ctx.clientFiltered === false) {
+			g.stale = true;
+		}
+		groupPaint(table, ctx);
+	}
+
 	/**
 	 * Binds the object model to this table's draw cycle: before a draw its row handles are detached (positional ones
 	 * destroyed), after it they are re-made for the rows now present, and a data load fires the table's loaded event.
@@ -12501,7 +17698,7 @@
 		const own = function (e) { return !e || e.target === table; };
 		const rowsNow = function () {
 			return ownNodes(table, table, "tr").filter(function (tr) {
-				return tr.parentNode && !tr.querySelector("." + "juneau-view-detail-panel");
+				return tr.parentNode && !tr.classList?.contains(FOOT_ROW_CLASS) && !tr.classList?.contains(GROUP_ROW_CLASS) && !tr.querySelector("." + "juneau-view-detail-panel");
 			}).map(function (tr) {
 				const k = tr.getAttribute(ROW_ID_ATTR);
 				return { key: k != null && k !== "" ? k : null, el: tr, data: rowDataForTr(ctx, tr) };
@@ -12990,7 +18187,7 @@
 			if (! keyUrl) return null;
 			const cached = JOB_KEY_CACHE.get(cacheKey);
 			if (cached) return cached;
-			return requestJobKey(keyUrl, actionId, t.rowId, csrf, signal).then(function (key) {
+			return requestJobKey(keyUrl, actionId, t.rowId, csrf, signal).then(function (key) { // NOSONAR javascript:S9381 - nested on purpose: the inner promise carries the response in scope and its outcome must settle before the outer step continues; flattening would reorder events
 				JOB_KEY_CACHE.set(cacheKey, key);
 				return key;
 			});
@@ -13005,7 +18202,7 @@
 			if (req.refuse) { refuse(req.reason); return null; }
 			const init = { method: req.method, headers: req.headers, body: req.body, credentials: "same-origin" };
 			if (signal) init.signal = signal;
-			return fetch(req.url, init).then(function (resp) {
+			return fetch(req.url, init).then(function (resp) { // NOSONAR javascript:S9381 - nested on purpose: the inner promise carries the response in scope and its outcome must settle before the outer step continues; flattening would reorder events
 				if (cacheKey) JOB_KEY_CACHE.delete(cacheKey);   // the server answered: this key is spent either way
 				return readBodyText(resp).then(function (text) { return { resp: resp, text: text }; });
 			}, function (e) {

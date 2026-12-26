@@ -46,15 +46,19 @@ import jakarta.servlet.*;
  * {@code RestContext.resolveTopLevelPaths(...)}. This is the cross-runtime parity check that the
  * sibling top-level mount + op-at-{@code /*} shape resolves correctly through a real servlet
  * container (which {@code MockRestClient} cannot fully model for {@code paths()}-based mounts).
- *
- * @since 10.0.0
  */
 @org.apache.juneau.testing.JettyMicroserviceTest
 class StandaloneServlets_JettyMicroservice_Test extends TestBase {
 
+	/** The management level defaults to {@code DENY}; the version servlet is opened for this test. */
+	@Rest(management="DELEGATE")
+	public static class OpenVersionServlet extends VersionServlet {
+		private static final long serialVersionUID = 1L;
+	}
+
 	@Configuration
 	public static class Config {
-		@Bean(name="versionServlet") public Servlet versionServlet() { return new VersionServlet(); }
+		@Bean(name="versionServlet") public Servlet versionServlet() { return new OpenVersionServlet(); }
 		@Bean(name="staticFilesServlet") public Servlet staticFilesServlet() { return new StaticFilesServlet(); }
 		@Bean(name="adminServlet") public Servlet adminServlet() { return new AdminServlet(); }
 	}

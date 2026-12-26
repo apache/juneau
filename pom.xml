@@ -78,7 +78,7 @@
 		<!-- Every multicriteria entry below (and sonar.exclusions) is also mirrored in the SonarCloud project's
 		     Analysis Scope settings, because SonarLint Connected Mode syncs those and never reads the POM. CI uses
 		     the POM values. When adding or changing an entry here, make the same change in SonarCloud. -->
-		<sonar.issue.ignore.multicriteria>e1,e2,e3,e4,e5,e6,e7,e8,e9</sonar.issue.ignore.multicriteria>
+		<sonar.issue.ignore.multicriteria>e1,e2,e3,e4,e5,e6,e7,e8,e9,e10</sonar.issue.ignore.multicriteria>
 		<sonar.issue.ignore.multicriteria.e1.ruleKey>css:S4670</sonar.issue.ignore.multicriteria.e1.ruleKey>
 		<sonar.issue.ignore.multicriteria.e1.resourceKey>**/javadoc.css</sonar.issue.ignore.multicriteria.e1.resourceKey>
 		<!-- HTTP-status response/exception beans (BasicHttpResponse/BasicHttpException CRTP+immutability hierarchy) are intentionally >5 ancestors deep; not a design smell to flatten. -->
@@ -111,6 +111,9 @@
 		<sonar.issue.ignore.multicriteria.e8.resourceKey>**/microservice/logging/LogEntryFormatter.java</sonar.issue.ignore.multicriteria.e8.resourceKey>
 		<sonar.issue.ignore.multicriteria.e9.ruleKey>java:S2143</sonar.issue.ignore.multicriteria.e9.ruleKey>
 		<sonar.issue.ignore.multicriteria.e9.resourceKey>**/bct/assertions/FluentDateAssertion.java</sonar.issue.ignore.multicriteria.e9.resourceKey>
+		<!-- ExportFormat recognises the legacy java.util.Date and java.sql.Date types that bean properties still carry. -->
+		<sonar.issue.ignore.multicriteria.e10.ruleKey>java:S2143</sonar.issue.ignore.multicriteria.e10.ruleKey>
+		<sonar.issue.ignore.multicriteria.e10.resourceKey>**/console/views/ExportFormat.java</sonar.issue.ignore.multicriteria.e10.resourceKey>
 		<!-- Coverage/exclusion config for the SonarScanner-for-Maven (used by CI in .github/workflows/sonarcloud.yml). -->
 		<!-- The Maven scanner reads these from the POM and ignores sonar-project.properties. -->
 		<!-- Aggregate report (cross-module integration-test coverage) via reactor-root path, per-module report via basedir fallback. -->

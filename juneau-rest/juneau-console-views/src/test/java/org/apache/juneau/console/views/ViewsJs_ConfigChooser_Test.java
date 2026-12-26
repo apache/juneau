@@ -32,7 +32,7 @@ import org.junit.jupiter.api.*;
 
 /**
  * Always-on coverage for the View-tab chooser in {@code juneau-config.js} : source-shape pins
- * for the XSS {@code textContent} mandate, last-column refusal, pinned-disabled, and the
+ * for the {@code textContent} mandate, last-column refusal, pinned-disabled, and the
  * {@code mountChooser} seam, plus a Node behavioral harness when {@code node} is on PATH.
  */
 class ViewsJs_ConfigChooser_Test extends TestBase {
@@ -127,11 +127,38 @@ class ViewsJs_ConfigChooser_Test extends TestBase {
 	}
 
 	@Test void a07_saveAsDefault_goesThroughValidateNameBasic() throws Exception {
-		// The saved-views bar (Save as... / Rename / Delete) is built above the tabs by its own helper.
-		var fn = functionBody(configJs(), "function buildSavedViewsBar(");
+		// The saved-filters bar (Save as... / Rename / Delete) is built above the tabs by its own helper.
+		var fn = functionBody(configJs(), "function buildSavedFiltersBar(");
 		assertTrue(fn.contains("validateNameBasic(name)"), fn);
 		assertTrue(fn.contains("Save as"), fn);
 		assertTrue(fn.contains("paintUserText"), fn);
+	}
+
+	@Test void a07b_savedFiltersBar_hasTheAccessibleParts() throws Exception {
+		var fn = functionBody(configJs(), "function buildSavedFiltersBar(");
+		assertTrue(fn.contains("\"aria-label\", \"Saved filter\""), fn);
+		assertTrue(fn.contains("aria-describedby"), fn);
+		assertTrue(fn.contains("\"role\", \"alert\""), fn);
+		assertTrue(fn.contains("Reset to preset"), fn);
+		assertTrue(fn.contains("juneau-config-filters-notice"), fn);
+	}
+
+	@Test void a07c_savedFilterNames_haveNoSavedViewsLeftovers() throws Exception {
+		var js = configJs();
+		assertFalse(js.contains("juneau-config-ribbon-views"), js);
+		assertFalse(js.contains("savedViewsInRibbon"), js);
+		assertFalse(js.contains("(modified)"), js);
+		assertTrue(js.contains("juneau-config-ribbon-filters"), js);
+		String css;
+		try (var in = ViewsMixin.class.getResourceAsStream("/org/apache/juneau/views/juneau-config.css")) {
+			assertNotNull(in, "missing classpath resource: juneau-config.css");
+			css = new String(in.readAllBytes(), UTF_8);
+		}
+		assertFalse(css.contains("ribbon-views"), css);
+		assertFalse(css.contains("saved-bar"), css);
+		assertTrue(css.contains(".juneau-config-ribbon-filters"), css);
+		assertTrue(css.contains(".juneau-config-filters-bar"), css);
+		assertTrue(css.contains(".juneau-config-filters-notice"), css);
 	}
 
 	@Test void a08_configJs_containsNoInnerHtmlAssignment() throws Exception {
@@ -305,9 +332,9 @@ class ViewsJs_ConfigChooser_Test extends TestBase {
 		return report;
 	}
 
-	@Test void b01_xssPaint_setsTextContent_leavesInnerHtmlUntouched() {
+	@Test void b01_scriptPaint_setsTextContent_leavesInnerHtmlUntouched() {
 		var r = report();
-		assertBean(r, "xssTextContent,xssInnerHtmlUntouched,xssInputValue,xssInputInnerHtmlUntouched",
+		assertBean(r, "scriptTextContent,scriptInnerHtmlUntouched,scriptInputValue,scriptInputInnerHtmlUntouched",
 			"<img src=x onerror=alert(1)>,true,<img src=x onerror=alert(1)>,true");
 	}
 

@@ -216,7 +216,6 @@ public class RestOperations {
 	 *
 	 * @param session The HTTP call. Must not be <jk>null</jk>.
 	 * @return The sorted, comma-separated method names.  Empty when nothing answers on the path.  Never <jk>null</jk>.
-	 * @since 10.0.0
 	 */
 	public String allowedMethods(RestSession session) {
 		var methods = map.entrySet().stream()

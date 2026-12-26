@@ -37,8 +37,6 @@ import com.nimbusds.openid.connect.sdk.rp.*;
 
 /**
  * Tests for {@link McpDynamicClientRegistrar} (SEP-837 RFC 7591 registration round-trip).
- *
- * @since 10.0.0
  */
 class McpDynamicClientRegistrar_Test extends TestBase {
 

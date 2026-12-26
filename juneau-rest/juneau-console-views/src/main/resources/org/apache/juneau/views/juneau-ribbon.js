@@ -279,6 +279,20 @@
 	/** Message (and E-JS-69 log text) for a hard export button whose extra library is absent. */
 	const EXPORT_MISSING_MSG = "ribbon export '%s' needs '%s'; load it before juneau-views.js or list the button in optional.";
 
+	/** Log code for an export item whose `mode` is neither `server` nor `buttons`. */
+	const EXPORT_MODE_ERROR = "E-JS-132";
+
+	/** The formats of a `copy` export item, in their default order. */
+	const COPY_KINDS = ["tsv", "markdown", "csv"];
+
+	/** Visible label for each server export format id. */
+	const EXPORT_FORMAT_LABELS = { csv: "Export CSV", ndjson: "Export NDJSON", json: "Export JSON" };
+
+	/** The mode of an `export` item; a missing mode is the client-side `buttons` mode. */
+	function exportModeOf(a) {
+		return a?.mode == null ? "buttons" : a.mode;
+	}
+
 	/** Human-readable library name for a `features` key, for the disabled-button tip and the E-JS-69 log. */
 	const EXPORT_LIB_DISPLAY_NAME = { jszip: "JSZip", pdfmake: "pdfMake" };
 
@@ -315,7 +329,7 @@
 	 * Default built-in id -> icon-name lookup.  Keyed by *button id* for the export
 	 * cluster (one export action renders one button per resolved id) and by *action type* for refresh
 	 * (which renders exactly one button).  `print` is a button id like `copy`/`csv`/`excel`/`pdf` -
-	 * a caller opts into it via an `export` ribbon action (`buttons: ["copy", "csv", "print"]`); unlike `excel`/`pdf` it needs no extra
+	 * a caller opts into it via an `export` ribbon action (`buttons: ["export-copy", "csv", "print"]`); unlike `excel`/`pdf` it needs no extra
 	 * dependency (DataTables Buttons ships a native `print` button that opens the browser print dialog), so a
 	 * caller may put it in the always-on `buttons` list rather than the feature-gated `optional` one. `collapse` IS
 	 * now wired, to the `collapseAll` action type below (added alongside `print` for the same toolbar
@@ -335,7 +349,7 @@
 	 * id, so this needs zero new artwork and never touches the provenance-guarded sprite.
 	 */
 	const DEFAULT_ICONS = {
-		copy: "content_copy", csv: "csv", excel: "table", pdf: "picture_as_pdf", print: "print",
+		copy: "content_copy", "export-copy": "content_copy", csv: "csv", ndjson: "csv", json: "csv", excel: "table", pdf: "picture_as_pdf", print: "print",
 		refresh: "refresh", collapse: "unfold_less",
 		pausePolling: "pause", dialog: "new", resetDefaults: "restore",
 		search: "search", linkButton: "link", columnSettings: "settings", publish: "push"
@@ -659,6 +673,8 @@
 	function buildRibbon(viewDef, ctx) {
 		(ctx._ribbonUnsubs || []).forEach(function (u) { u(); });   // a rebuilt ribbon drops the previous one's listeners
 		ctx._ribbonUnsubs = [];
+		ctx._copyButtons = [];     // the copy item's buttons, repainted when the selection changes
+		ctx._exportButtons = [];   // the enabled server export buttons, so the export runner can toggle their busy state
 		ctx._ribbonOwns = {};   // which auto-mounted toolbar controls this ribbon supplies itself (search, linkButton, columnSettings)
 		ctx.activeState = ctx.activeState || {};
 		const declaredItems = normalizeRibbon(viewDef.ribbon || []);
@@ -682,8 +698,13 @@
 		let curItem = null;     // the model handle of the item being placed, until its first element is placed
 		let curAction = null;   // the declared item being placed
 		let openGroup = null;   // { id, el } - the currently-open adjacent-group wrapper, or null when ungrouped
-		function place(el, groupId) {
+		let lastItem = null;   // the handle whose first element was just placed, so a later element of the same item joins it
+		function place(el, groupId, sameItem) {
+			if (!curItem && sameItem && lastItem && typeof lastItem._addEl === "function") {
+				lastItem._addEl(el);
+			}
 			if (curItem) {
+				lastItem = curItem;
 				const h = curItem;
 				curItem = null;
 				h._attach(el);
@@ -724,6 +745,7 @@
 		});
 		actions.forEach(function (a) { // NOSONAR javascript:S3776 -- one dispatch branch per ribbon action type; complexity is inherent
 			skipItem();   // drop the handle of a previous item that never got an element
+			lastItem = null;
 			if (modelOn && a.type !== "divider") {
 				let mid = null;
 				if (a.id != null) mid = String(a.id);
@@ -747,6 +769,94 @@
 				return;
 			}
 			if (a.type === "export") {
+				const exportMode = exportModeOf(a);
+				if (exportMode === "server") {
+					const exportGroup = a.group ?? "__ungrouped";
+					const usable = typeof ctx.runServerExport === "function" && ctx.exportUrlOk !== false;
+					for (const format of (a.formats || [])) {
+						const b = document.createElement("button");
+						b.type = "button";
+						b.className = "juneau-view-ribbon-btn jc-btn jc-export-btn";
+						b.dataset.exportFormat = String(format);
+						if (a.id != null) {
+							b.dataset.juneauRibbonId = String(a.id);
+						}
+						if (a.appearance === "icon") {
+							b.classList.add("juneau-view-ribbon-btn--icon");
+						}
+						const icon = document.createElement("span");
+						icon.setAttribute("aria-hidden", "true");
+						paintIcon(icon, resolveButtonIcon(null, format));
+						const label = document.createElement("span");
+						label.className = "jc-export-label";
+						label.textContent = Object.hasOwn(EXPORT_FORMAT_LABELS, format) ? EXPORT_FORMAT_LABELS[format] : "Export " + String(format).toUpperCase();
+						b.appendChild(icon);
+						b.appendChild(label);
+						if (usable) {
+							ctx._exportButtons.push(b);
+							b.addEventListener("click", function (ev) {
+								ctx.exportKeyboard = !!(ev?.detail === 0 && document.activeElement === b);
+								ctx._exportOrigin = ctx.exportKeyboard ? b : null;
+								ctx.runServerExport(format);
+							});
+						} else {
+							b.disabled = true;
+							b.title = "Export is not available here";
+						}
+						place(b, exportGroup, true);
+					}
+					return;
+				}
+				if (exportMode === "copy") {
+					const copyGroup = a.group ?? "__ungrouped";
+					const kinds = Array.isArray(a.formats) && a.formats.length ? a.formats : COPY_KINDS;
+					for (const kind of kinds) {
+						if (!COPY_KINDS.includes(kind)) {
+							continue;
+						}
+						const b = document.createElement("button");
+						b.type = "button";
+						b.className = "juneau-view-ribbon-btn jc-btn jc-copy-btn";
+						b.dataset.copyKind = kind;
+						b.dataset.juneauRibbonId = "copy-" + kind;
+						if (a.appearance === "icon") {
+							b.classList.add("juneau-view-ribbon-btn--icon");
+						}
+						const icon = document.createElement("span");
+						icon.setAttribute("aria-hidden", "true");
+						paintIcon(icon, resolveButtonIcon(null, kind === "csv" ? "csv" : "copy"));
+						const label = document.createElement("span");
+						label.className = "jc-copy-label";
+						b.appendChild(icon);
+						b.appendChild(label);
+						const paint = function () {
+							const t = typeof ctx.copyButtonText === "function" ? ctx.copyButtonText(kind) : { label: kind, aria: kind };
+							label.textContent = t.label;
+							stampChromeTip(b, t.label);
+							b.setAttribute("aria-label", t.aria);
+						};
+						paint();
+						if (typeof ctx.runCopy === "function") {
+							b._copyPaint = paint;
+							ctx._copyButtons.push(b);
+							b.addEventListener("click", function () { ctx.runCopy(kind); });
+						} else {
+							b.disabled = true;
+							b.title = "Copy is not available here";
+						}
+						place(b, copyGroup, true);
+					}
+					ctx.refreshCopyButtons = function () { (ctx._copyButtons || []).forEach(function (x) { if (x._copyPaint) x._copyPaint(); }); };
+					return;
+				}
+				if (exportMode !== "buttons") {
+					if (!ctx.__exportModeWarned) {
+						ctx.__exportModeWarned = true;
+						console.error("[juneau-ribbon] " + EXPORT_MODE_ERROR + ": unknown export mode '" + String(exportMode) + "'");
+					}
+					skipItem();
+					return;
+				}
 				const resolved = resolveExportButtons(a, features);
 				const ids = resolved.ok;
 				const exportGroupId = a.group ?? "__ungrouped";
@@ -766,7 +876,7 @@
 						// Each button is registered under its own name, so a click can find it again: Buttons reads a
 						// bare string selector as a filter on its button nodes, which never matches an id like "csv".
 						new $.fn.dataTable.Buttons(ctx.dataTable, {
-							buttons: ids.map(function (id) { return { extend: id, name: id }; }),
+							buttons: ids.map(function (id) { return { extend: id === "export-copy" ? "copy" : id, name: id }; }),
 							exportOptions: { columns: ":visible" }
 						});
 						registered = true;
@@ -822,8 +932,8 @@
 				if (!cb) { skipItem(); return; }
 				cb.dataset.juneauRibbonId = rbId(a);
 				if (typeof cfg.seedChooserDraft === "function") cfg.seedChooserDraft(ctx.table, ctx);
-				// The saved-views drop-down sits immediately before the gear, in the same group.
-				const views = typeof cfg.buildSavedViewsDropdown === "function" ? cfg.buildSavedViewsDropdown(ctx.table, ctx) : null;
+				// The saved-filters drop-down sits immediately before the gear, in the same group.
+				const views = typeof cfg.buildSavedFiltersDropdown === "function" ? cfg.buildSavedFiltersDropdown(ctx.table, ctx) : null;
 				if (views) place(views, a.group || "__ungrouped");
 				place(cb, a.group || "__ungrouped");
 				ctx._ribbonOwns.columnSettings = true;
@@ -1013,6 +1123,7 @@
 		clientRowFilter: clientRowFilter,
 		detectExportFeatures: detectExportFeatures,
 		resolveExportButtons: resolveExportButtons,
+		EXPORT_MODE_ERROR: EXPORT_MODE_ERROR,
 		ribbonStorageKey: ribbonStorageKey,
 		resolveButtonIcon: resolveButtonIcon,
 		assignOptionIcons: assignOptionIcons,

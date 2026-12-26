@@ -85,6 +85,11 @@ public class JcsSerializerSession extends JsonSerializerSession {
 		super(builder);
 	}
 
+	@Override /* Overridden from JsonSerializerSession */
+	protected boolean isNonFiniteWrittenAsNull() {
+		return false; // The number writer rejects non-finite values.
+	}
+
 	/**
 	 * Converts a number to ECMAScript-compatible JSON string per RFC 8785.
 	 *

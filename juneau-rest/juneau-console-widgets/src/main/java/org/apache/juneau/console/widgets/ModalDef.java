@@ -151,8 +151,6 @@ import org.apache.juneau.commons.bean.*;
  * anchors its own region immediately after the title (the {@code ANCHOR_DIALOG_TITLE}
  * placement in {@code juneau-views.js}), owning that placement itself rather than leaning on the shared strip builder,
  * exactly as the row-detail host owns its own ribbon-trailing relocation.
- *
- * @since 10.0.0
  */
 @BeanType(properties="contractVersion,title,fields,form,idempotencyKey,selfTargeted,barSlot,keepOpenOnSubmit,childActions,chrome,steps,nav")
 @SuppressWarnings({
@@ -189,8 +187,6 @@ public class ModalDef implements Widget {
 	/**
 	 * A single typed confirmation field: a label and a value, painted client-side with {@code textContent} (never
 	 * {@code innerHTML}).
-	 *
-	 * @since 10.0.0
 	 */
 	@BeanType(properties="label,value,kind")
 	public static class Field {
@@ -257,8 +253,6 @@ public class ModalDef implements Widget {
 	/**
 	 * One page of a {@link ModalDef#steps} wizard: an id, an optional title and confirm-button label, and the typed
 	 * display fields painted for that page.
-	 *
-	 * @since 10.0.0
 	 */
 	@BeanType(properties="id,title,confirmLabel,fields")
 	public static class Step {
@@ -344,8 +338,6 @@ public class ModalDef implements Widget {
 	 * subject of a child step is the <i>draft in the open dialog</i>, not the parent row &mdash; so evaluating the
 	 * parent row's data would answer a question nobody asked.  Gating a child step is the <b>server's</b> job at
 	 * child-form-GET time; it already owns that GET and can refuse it.
-	 *
-	 * @since 10.0.0
 	 */
 	@BeanType(properties="id,label,form,endpoint,method,onSuccess,carryDrafts")
 	public static class ChildAction {

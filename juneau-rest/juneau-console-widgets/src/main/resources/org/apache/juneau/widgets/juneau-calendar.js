@@ -217,7 +217,7 @@
 	function effectiveAllDay(e) {
 		if (typeof e.allDay === "boolean")
 			return e.allDay;
-		return typeof e.start === "string" && e.start.indexOf("T") < 0;
+		return typeof e.start === "string" && !e.start.includes("T");
 	}
 
 	/**
@@ -350,8 +350,9 @@
 	function isSafeDocumentUrl(url) {
 		if (typeof url !== "string" || url.length === 0 || hasUnsafeUrlChars(url))
 			return false;
-		if (url.indexOf("://") >= 0)
-			return false;
+		if (url.includes("://")) {
+				return false;
+		}
 		if (url.startsWith("//"))
 			return false;
 		const colon = url.indexOf(":");
@@ -795,8 +796,9 @@
 			if (!resp.ok)
 				throw new Error("HTTP " + resp.status);
 			const ct = resp.headers?.get?.("Content-Type") ?? null;
-			if (ct?.indexOf("application/json") < 0)
-				throw new Error("non-JSON response");
+			if (ct != null && !ct.includes("application/json")) {
+					throw new Error("non-JSON response");
+			}
 			return resp.json();
 		}).then(function (envelope) {
 			if (generation !== state.generation)

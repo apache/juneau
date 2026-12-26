@@ -42,28 +42,28 @@ import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 
 /**
- * A {@link CsrfBoundary} behind a real {@link RequestBoundaryFilter}, attacked and used from a real headless browser.
+ * A {@link CsrfBoundary} behind a real {@link RequestBoundaryFilter}, exercised from a real headless browser.
  *
  * <p>
  * The application is a Juneau {@link RestServlet} in a Jetty servlet container, with the boundary filter mapped at
  * {@code /*} in front of it.  Its pages embed the token the filter publishes, the way a page renderer does, and load
  * the real {@code juneau-views.js} and {@code juneau-console.js}.  A second Jetty server on another port plays the
- * attacker: its pages make the browser send forms and fetches to the application.  Every attack is made by the
+ * other origin: its pages make the browser send forms and fetches to the application.  Every cross-origin request is made by the
  * browser itself, so the {@code Origin} and {@code Sec-Fetch-*} headers the boundary judges are the ones a browser
  * really sends.
  *
  * <p>
- * Both servers listen on {@code 127.0.0.1}, so the attacker is a different origin (another port) but the same site:
- * the application's session cookie still rides on the attacker's requests, exactly as it would for a sibling
+ * Both servers listen on {@code 127.0.0.1}, so the other origin is a different origin (another port) but the same site:
+ * the application's session cookie still rides on the other origin's requests, exactly as it would for a sibling
  * application on the same host.  The resources the attacks target are plain counters that need no session, so the
  * only thing standing between an attack and a changed counter is the boundary.  A recording filter in front of the
  * boundary notes every request and the answer it got, so an attack the browser never sent cannot pass as refused.
  *
  * <p>
  * Loopback addresses are one site, so those attacks arrive as {@code same-site}.  For a {@code cross-site} attack the
- * browser is told to resolve two registrable names, {@value #SITE_HOST} and {@value #EVIL_HOST}, to {@code 127.0.0.1}:
+ * browser is told to resolve two registrable names, {@value #SITE_HOST} and {@value #OTHER_HOST}, to {@code 127.0.0.1}:
  * a third Jetty server, behind a boundary that answers only to {@value #SITE_HOST}, is the application, and the
- * attacker's server is reached as {@value #EVIL_HOST}.  Nothing leaves the machine.  A browser sends
+ * other origin's server is reached as {@value #OTHER_HOST}.  Nothing leaves the machine.  A browser sends
  * {@code Sec-Fetch-Site} only to a trustworthy origin, so that browser treats those two origins, and no others, as
  * secure, as it would over https.  Without that switch the browser sends no {@code Sec-Fetch-*} headers to a plain
  * http host name, and the headless shell a bare Playwright launch starts ignores it, so these rows need the full
@@ -73,7 +73,7 @@ import jakarta.servlet.http.*;
  * <h5 class='section'>Off by default:</h5>
  * <p>
  * Disabled unless the {@value #GATE} system property is set, which only the module's opt-in {@code js-tests} Maven
- * profile does.  The prober is {@code csrf-boundary.cjs}, next to the profile's harness.
+ * profile does.  The prober is {@code request-token-boundary.cjs}, next to the profile's harness.
  */
 @EnabledIfSystemProperty(named=CsrfBoundary_BrowserTest.GATE, matches="true",
 	disabledReason="JS-execution harness is opt-in; run with `mvn -Pjs-tests -f juneau-rest/juneau-console-views/pom.xml test`")
@@ -90,8 +90,8 @@ class CsrfBoundary_BrowserTest extends TestBase {
 	/** The application's public host name for the cross-site rows; the browser resolves it to {@code 127.0.0.1}. */
 	static final String SITE_HOST = "app.test";
 
-	/** The attacker's host name for the cross-site rows: another registrable domain, so another site. */
-	static final String EVIL_HOST = "evil.test";
+	/** The other origin's host name for the cross-site rows: another registrable domain, so another site. */
+	static final String OTHER_HOST = "other.test";
 
 	//-----------------------------------------------------------------------------------------------------------------
 	// Fixtures
@@ -213,7 +213,7 @@ class CsrfBoundary_BrowserTest extends TestBase {
 		}
 	}
 
-	/** The attacker's pages, each aimed at its own counter on the application. */
+	/** The other origin's pages, each aimed at its own counter on the application. */
 	static final class AttackServlet extends HttpServlet {
 		private static final long serialVersionUID = 1L;
 		private final String app;
@@ -230,7 +230,7 @@ class CsrfBoundary_BrowserTest extends TestBase {
 				// The same form, aimed at the application on another site.
 				case "/cross-site-form" -> "<form id=\"f\" method=\"post\" action=\"" + site + "/count/a12\"><input name=\"x\" value=\"1\"></form>"
 					+ "<script>document.getElementById('f').submit();</script>";
-				// A fire-and-forget fetch: the response is opaque to the attacker, but the request is still sent.
+				// A fire-and-forget fetch: the response is opaque to the calling page, but the request is still sent.
 				case "/no-cors" -> "<script>fetch('" + app + "/count/a04', { method: 'POST', mode: 'no-cors', credentials: 'include',"
 					+ " headers: { 'Content-Type': 'text/plain' }, body: 'x=1' })"
 					+ ".then(function (r) { window.attackDone = 'sent:' + r.type; }, function (e) { window.attackDone = 'failed:' + e; });</script>";
@@ -310,15 +310,15 @@ class CsrfBoundary_BrowserTest extends TestBase {
 		site.setHandler(siteCtx);
 		site.start();
 
-		var attacker = new Server();
-		var attackPort = listen(attacker).getLocalPort();
+		var otherOriginServer = new Server();
+		var attackPort = listen(otherOriginServer).getLocalPort();
 		attackOrigin = "http://127.0.0.1:" + attackPort;
-		crossSiteAttackOrigin = "http://" + EVIL_HOST + ":" + attackPort;
+		crossSiteAttackOrigin = "http://" + OTHER_HOST + ":" + attackPort;
 		var attackCtx = new ServletContextHandler(ServletContextHandler.NO_SESSIONS);
 		attackCtx.setContextPath("/");
 		attackCtx.addServlet(new ServletHolder(new AttackServlet(appOrigin, siteOrigin)), "/attack/*");
-		attacker.setHandler(attackCtx);
-		attacker.start();
+		otherOriginServer.setHandler(attackCtx);
+		otherOriginServer.start();
 
 		// The contrast for the host-name row: a loopback boundary that answers only to its own 127.0.0.1 authority.
 		var loopback = new Server();
@@ -358,11 +358,11 @@ class CsrfBoundary_BrowserTest extends TestBase {
 	/** Runs the prober, failing with its stderr attached (its exit code alone is not a diagnosis). */
 	private static String runProber(String...args) throws Exception {
 		var dir = Path.of(requiredProperty("juneau.jsTests.dir"));
-		var harness = Path.of(requiredProperty("juneau.jsTests.harness")).getParent().resolve("csrf-boundary.cjs");
+		var harness = Path.of(requiredProperty("juneau.jsTests.harness")).getParent().resolve("request-token-boundary.cjs");
 		var cmd = new ArrayList<>(List.of(System.getProperty("juneau.jsTests.node", "node"), harness.toString()));
 		cmd.addAll(List.of(args));
-		var stdout = dir.resolve("csrf-boundary-stdout.json");
-		var stderr = dir.resolve("csrf-boundary-stderr.txt");
+		var stdout = dir.resolve("request-token-boundary-stdout.json");
+		var stderr = dir.resolve("request-token-boundary-stderr.txt");
 		var pb = new ProcessBuilder(cmd).redirectOutput(stdout.toFile()).redirectError(stderr.toFile());
 		pb.environment().put("NODE_PATH", dir.resolve("node_modules").toString());
 		pb.environment().put("PLAYWRIGHT_BROWSERS_PATH", requiredProperty("juneau.jsTests.browsers"));
@@ -464,7 +464,7 @@ class CsrfBoundary_BrowserTest extends TestBase {
 	// b) Another origin's pages cannot
 	//-----------------------------------------------------------------------------------------------------------------
 
-	@Test void a03_attackerAutoSubmitFormDoesNotChangeState() {
+	@Test void a03_otherOriginAutoSubmitFormDoesNotChangeState() {
 		var r = row("a03");
 		assertEquals(403, num(r.get("status")), r::toString);
 		var s = seenOnce("POST", "/count/a03");
@@ -475,7 +475,7 @@ class CsrfBoundary_BrowserTest extends TestBase {
 		assertEquals(0, count("a03"));
 	}
 
-	@Test void a04_attackerNoCorsFetchRefused() {
+	@Test void a04_otherOriginNoCorsFetchRefused() {
 		var r = row("a04");
 		assertEquals("sent:opaque", r.get("result"), r::toString);
 		var s = seenOnce("POST", "/count/a04");
@@ -485,7 +485,7 @@ class CsrfBoundary_BrowserTest extends TestBase {
 		assertEquals(0, count("a04"));
 	}
 
-	@Test void a05_attackerSandboxedIframeOriginNullRefused() {
+	@Test void a05_otherOriginSandboxedIframeOriginNullRefused() {
 		var r = row("a05");
 		assertEquals(403, num(r.get("status")), r::toString);
 		var s = seenOnce("POST", "/count/a05");
@@ -495,7 +495,7 @@ class CsrfBoundary_BrowserTest extends TestBase {
 		assertEquals(0, count("a05"));
 	}
 
-	@Test void a06_attackerJsonFetchPreflightedAndNeverAnswered() {
+	@Test void a06_otherOriginJsonFetchPreflightedAndNeverAnswered() {
 		var r = row("a06");
 		assertTrue(String.valueOf(r.get("result")).startsWith("failed:"), r::toString);
 		// The browser asked first, was given no CORS permission, and so never sent the write.
@@ -575,7 +575,7 @@ class CsrfBoundary_BrowserTest extends TestBase {
 
 	// The Origin check refuses this before the fetch-site check runs; fetchSite proves the browser saw it as cross-site.
 	// FETCH_SITE_NOT_SAME_ORIGIN itself is covered by CsrfBoundary_Test.
-	@Test void a12_crossSiteAttackerFormRefused() {
+	@Test void a12_crossSiteOriginFormRefused() {
 		var r = row("a12");
 		assertEquals(403, num(r.get("status")), r::toString);
 		var s = seenOnce("POST", "/count/a12");

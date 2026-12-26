@@ -31,8 +31,6 @@ import org.junit.jupiter.api.io.*;
 /**
  * End-to-end tests for {@link SamlAssertionValidator} resolving the IdP signing certificate from real SAML
  * metadata (loaded through {@link SamlMetadataResolvers#file(Path)}), rather than from a pinned credential.
- *
- * @since 10.0.0
  */
 class SamlAssertionValidator_Metadata_Test extends TestBase {
 

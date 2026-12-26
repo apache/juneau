@@ -25,7 +25,5 @@
  * Depends on {@code juneau-console} + {@code juneau-rest-server-view-freemarker} only &mdash; never
  * {@code juneau-console-datatables}. A consumer who wants only chrome pulls this module and does not drag in
  * DataTables.
- *
- * @since 10.0.0
  */
 package org.apache.juneau.console.freemarker;

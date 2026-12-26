@@ -189,7 +189,7 @@ const DIALOG_STATE = () => {
 		});
 		await page.focus(GEAR);
 		await page.keyboard.press('Enter');
-		// The dialog opens with focus on its active tab (the saved-views bar sits above the tab strip, so a Tab from
+		// The dialog opens with focus on its active tab (the saved-filters bar sits above the tab strip, so a Tab from
 		// the frame's first control would land in the bar instead).
 		await page.waitForSelector('.juneau-config-tab[aria-selected="true"]', { timeout: 5000 });
 		const afterTab = await page.evaluate(DIALOG_STATE);

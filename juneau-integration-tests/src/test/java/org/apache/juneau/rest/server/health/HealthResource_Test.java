@@ -43,8 +43,6 @@ import org.junit.jupiter.api.*;
  * 	<li>{@code /health/healthz} returns {@code 503} when any component is down.
  * 	<li>{@code /health/livez} and {@code /health/readyz} filter indicators by probe type.
  * </ul>
- *
- * @since 10.0.0
  */
 class HealthResource_Test extends TestBase {
 

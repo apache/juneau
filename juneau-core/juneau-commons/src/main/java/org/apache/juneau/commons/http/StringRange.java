@@ -72,7 +72,7 @@ public class StringRange {
 		List<NameValuePair> extensions2 = list();
 		for (var p : e.getParameters()) {
 			if (eq(p.getName(), "q")) {
-				qValue2 = Float.parseFloat(p.getValue());
+				qValue2 = parseQValue(p.getValue());
 			} else {
 				extensions2.add(new BasicNameValuePair(p.getName(), p.getValue()));
 			}
@@ -196,5 +196,15 @@ public class StringRange {
 	@Override /* Overridden from Object */
 	public String toString() {
 		return string;
+	}
+
+	// Malformed or non-finite q values fall back to the default weight of 1.
+	private static float parseQValue(String value) {
+		try {
+			var f = Float.parseFloat(value);
+			return Float.isNaN(f) || Float.isInfinite(f) ? 1f : f;
+		} catch (@SuppressWarnings("unused") NumberFormatException e) {
+			return 1f;
+		}
 	}
 }

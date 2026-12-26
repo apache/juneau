@@ -49,8 +49,6 @@ package org.apache.juneau.rest.server.observation;
  * {@link #NOOP} &mdash; a process-wide singleton whose methods do nothing and whose timing is never
  * taken, so an observation in an unconfigured process costs nothing beyond the try-with-resources
  * scaffolding.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // NOOP is an intentional stateless no-op singleton held in a static field; its close() is empty, so there is nothing to leak.

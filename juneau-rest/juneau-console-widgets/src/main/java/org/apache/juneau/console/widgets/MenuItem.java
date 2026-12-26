@@ -31,8 +31,6 @@ import org.apache.juneau.commons.http.*;
  * token, host-interpreted), or a <b>divider</b> (a separator row).  Dividers are <b>exempt</b> from the id/label/href/
  * safe rules entirely: a fail-closed validate must not reject a real menu just because it contains a separator, and
  * {@link #divider()} mints no id.
- *
- * @since 10.0.0
  */
 @BeanType(properties="id,label,icon,href,safe,divider")
 @SuppressWarnings({

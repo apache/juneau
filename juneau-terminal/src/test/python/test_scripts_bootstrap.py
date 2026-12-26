@@ -75,7 +75,7 @@ FAKE_MVN = textwrap.dedent('''\
 POM = '<project><properties><juneau.version>{version}</juneau.version></properties></project>\n'
 
 
-class BootstrapCase(unittest.TestCase):
+class BootstrapCase:
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
@@ -130,7 +130,7 @@ class BootstrapCase(unittest.TestCase):
         return [json.loads(line) for line in self.mvn_log.read_text(encoding="utf-8").splitlines()]
 
 
-class OverrideTest(BootstrapCase):
+class OverrideTest(BootstrapCase, unittest.TestCase):
     def test_zip_override(self):
         z = build_zip(self.tmp / "toolkit.zip")
         self.env = {"JUNEAU_TERMINAL_SCRIPTS_ZIP": str(z), "JUNEAU_TERMINAL_PY": str(SCRIPT)}
@@ -191,7 +191,7 @@ class OverrideTest(BootstrapCase):
         self.assertEqual(self.mvn_calls(), [])
 
 
-class InTreeTest(BootstrapCase):
+class InTreeTest(BootstrapCase, unittest.TestCase):
     def test_in_tree_mode_writes_no_bytecode(self):
         tree = copy_package(self.repo / "juneau-terminal" / "src" / "main" / "python")
         out = self.load(bytecode=True, terminal=True, extra_code=LATE_IMPORTS)
@@ -201,7 +201,7 @@ class InTreeTest(BootstrapCase):
         self.assertEqual(self.mvn_calls(), [])
 
 
-class MavenTest(BootstrapCase):
+class MavenTest(BootstrapCase, unittest.TestCase):
     def test_m2_hit_uses_the_files_in_place(self):
         d = self.m2("10.0.0-SNAPSHOT")
         out = self.load(terminal=True)
@@ -248,7 +248,7 @@ class MavenTest(BootstrapCase):
         self.assertIn("juneau.version", self.load()["error"])
 
 
-class ImportTest(BootstrapCase):
+class ImportTest(BootstrapCase, unittest.TestCase):
     def test_idempotent(self):
         self.m2("10.0.0-SNAPSHOT")
         out = self.load(loads=3, terminal=True)
@@ -617,7 +617,7 @@ class RunRequestedTest(unittest.TestCase):
                 self.assertEqual(bootstrap.run_requested(), expected)
 
 
-class RunDecisionTest(BootstrapCase):
+class RunDecisionTest(BootstrapCase, unittest.TestCase):
     def setUp(self):
         super().setUp()
         self.m2("10.0.0-SNAPSHOT")

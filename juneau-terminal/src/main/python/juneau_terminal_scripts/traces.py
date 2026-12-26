@@ -31,7 +31,7 @@ from . import _base
 
 ANSI_RE = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]|\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)")
 JAVA_FRAME = re.compile(r"^\s*at [\w.$/<>@-]+\([^()]*\)")
-JS_FRAME = re.compile(r"^\s+at (?:async |new )?(?:[^\s()]+(?: \[as [^\]]+\])? \(.+\)|[^\s()]+:\d+:\d+)\s*$")
+JS_FRAME = re.compile(r"^\s+at (?:async |new )?(?:[^\s()]+(?: \[as [^\]]+\])? \(.+\)|[^\s()]+:\d+:\d+)\s*$")  # NOSONAR python:S5843 - one Node stack frame; splitting the pattern would hide its shape
 MORE_LINE = re.compile(r"^\s*\.\.\. \(?\d+ (?:more|common frames omitted)\)?\s*$")
 CAUSE_LINE = re.compile(r"^\s*(?:Caused by|Suppressed): ")
 PY_TRACEBACK = re.compile(r"^\s*Traceback \(most recent call last\):")
@@ -97,7 +97,7 @@ def _python_trace(lines, i):
     return Trace("python", i + 1, header, j - i - 1, context), j + 1
 
 
-def _frame_run(lines, i):
+def _frame_run(lines, i):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
     """The end of the run of frames, continuation lines and joined causes starting at lines[i]."""
     j, last_cause = i, -1
     while j < len(lines):
@@ -200,7 +200,7 @@ class Allowlist:
         return [e for e in self.entries if e.line not in used]
 
 
-_ENTRY_LINE = re.compile(r"^(.*?\S)\s+#(?:\s+(.*\S))?\s*$")
+_ENTRY_LINE = re.compile(r"^(.*?\S)\s+#(?:\s+(.*))?$")  # NOSONAR python:S5857 - the reluctant quantifier splits at the first "#", which a greedy one would not
 
 
 def load_allowlist(path):
@@ -328,7 +328,7 @@ def failure_hint(default):
     return f"   Cannot read the full log {_unreadable} (set by {FULL_LOG_ENV}): check that it exists and is readable."
 
 
-def gate(id, title, allowlist_path, *, since=None, text="", extra=(), warn_only=False, full_run=True, report=None,
+def gate(id, title, allowlist_path, *, since=None, text="", extra=(), warn_only=False, full_run=True, report=None,  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
          label=None):
     """The Traces row.  Reads the full log since `since` (a mark()) (else `text`, the captured output of the gates), plus every string
     in `extra` (for example a dev-server log), scans it, and returns 0 (clean, allowlisted, or a failure downgraded by

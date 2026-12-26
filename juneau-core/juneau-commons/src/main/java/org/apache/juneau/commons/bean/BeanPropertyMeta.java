@@ -76,8 +76,6 @@ public class BeanPropertyMeta implements Comparable<BeanPropertyMeta> {
 	 * Provided as a generic SPI hook so the marshalling layer (or any other transform-installing extension) can
 	 * implement "leave the bean's pre-existing value in place" semantics — used by the per-property null-coercion
 	 * {@code SKIP} mode added to the marshalling layer in 10.0.0.
-	 *
-	 * @since 10.0.0
 	 */
 	public static final Object SKIP_VALUE = new Object();
 

@@ -43,8 +43,6 @@ import org.junit.jupiter.api.*;
  * The full happy-path is covered indirectly by {@link SamlAssertionValidator_HappyPath_Test} using
  * unencrypted assertions; encrypt-path full coverage is deferred to integration testing against a real IdP
  * once the integration-test harness lands (separate task).
- *
- * @since 10.0.0
  */
 class SamlAssertionValidator_EncryptedAssertion_Test extends TestBase {
 

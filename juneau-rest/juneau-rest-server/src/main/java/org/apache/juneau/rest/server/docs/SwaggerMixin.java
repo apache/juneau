@@ -23,6 +23,7 @@ import org.apache.juneau.marshall.*;
 import org.apache.juneau.marshall.html.*;
 import org.apache.juneau.marshall.jsonschema.*;
 import org.apache.juneau.rest.server.*;
+import org.apache.juneau.rest.server.guard.*;
 
 /**
  * Mixin that publishes the Swagger v2 spec endpoint at {@code /api/*}.
@@ -77,14 +78,19 @@ import org.apache.juneau.rest.server.*;
  * {@link Swagger} bean using the host's serializer set.
  * </p>
  *
+ * <h2 class='section'>Default-deny security posture:</h2>
+ *
+ * <p>
+ * This class implements {@link ManagementEndpoint} so the Swagger document follows the same
+ * {@link Rest#management() @Rest(management)} level as {@link SwaggerUiMixin}, which loads it: every request is
+ * refused with {@code 403 Forbidden} until the host enables management endpoints.
+ *
  * <h2 class='section'>See Also:</h2><ul>
  * 	<li class='jc'>{@link SwaggerUiMixin}
  * 	<li class='jc'>{@link OpenApiMixin}
  * 	<li class='jc'>{@link RedocMixin}
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerComposition">REST Server — Mixins and Multi-Mount Paths</a>
  * </ul>
- *
- * @since 10.0.0
  */
 // @formatter:off
 @Rest
@@ -94,7 +100,7 @@ import org.apache.juneau.rest.server.*;
 	ignoreTypes="Swagger,org.apache.juneau.bean.html5.*",
 	useBeanDefs="true"
 )
-public class SwaggerMixin {
+public class SwaggerMixin implements ManagementEndpoint {
 
 	/**
 	 * [GET /api] — emit the Swagger v2 spec for this resource.

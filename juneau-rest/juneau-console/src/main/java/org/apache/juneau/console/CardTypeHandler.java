@@ -44,8 +44,6 @@ import org.apache.juneau.marshall.collections.*;
  *   ConsoleFreemarkerMixin.<jsm>create</jsm>().cardType(<jk>new</jk> KpiCardType()).build();
  *   <jc>// or META-INF/services/org.apache.juneau.console.CardTypeHandler</jc>
  * </p>
- *
- * @since 10.0.0
  */
 public interface CardTypeHandler {
 

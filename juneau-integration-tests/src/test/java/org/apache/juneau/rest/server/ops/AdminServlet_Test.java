@@ -20,9 +20,9 @@ import java.util.*;
 import java.util.concurrent.atomic.*;
 
 import org.apache.juneau.*;
-import org.apache.juneau.commons.inject.*;
 import org.apache.juneau.marshall.json.*;
 import org.apache.juneau.rest.mock.classic.*;
+import org.apache.juneau.rest.server.*;
 import org.apache.juneau.rest.server.guard.*;
 import org.junit.jupiter.api.*;
 
@@ -35,20 +35,17 @@ import org.junit.jupiter.api.*;
  * this mirrors {@link AdminMixin_AsMixin_Test} but exercises the standalone-servlet deployment.
  * Cases:
  * <ul>
- * 	<li>Default-deny: the inherited {@link org.apache.juneau.rest.server.server.guard.DenyAllGuard DenyAllGuard}
- * 		returns {@code 403 Forbidden} on every admin path until an allow-all
- * 		{@code @Bean RestGuardList} replaces it.
- * 	<li>With the guard replaced and a builder-configured delegate, {@code /threads} / {@code /heap}
+ * 	<li>Default-deny: the management level is {@code DENY} unless the subclass sets
+ * 		{@code @Rest(management=...)}, so every admin path returns {@code 403 Forbidden}.
+ * 	<li>With the management level opened and a builder-configured delegate, {@code /threads} / {@code /heap}
  * 		serve JSON and {@code /cache/flush} runs the registered hooks.
  * 	<li>{@code /ratelimit} returns {@code 404} when no {@link RateLimitGuard} bean is registered.
  * </ul>
- *
- * @since 10.0.0
  */
 class AdminServlet_Test extends TestBase {
 
 	// -----------------------------------------------------------------------------------------
-	// Default-deny posture (the inherited DenyAllGuard is still in effect).
+	// Default-deny posture (no management level configured).
 	// -----------------------------------------------------------------------------------------
 
 	private static final MockRestClient ca = MockRestClient.buildLax(AdminServlet.class);
@@ -66,13 +63,14 @@ class AdminServlet_Test extends TestBase {
 	}
 
 	// -----------------------------------------------------------------------------------------
-	// Allow-all RestGuardList override + builder-configured delegate.
+	// Open management level + builder-configured delegate.
 	// -----------------------------------------------------------------------------------------
 
 	static final AtomicInteger PRIMARY_INVOCATIONS = new AtomicInteger();
 	static final Runnable FLUSH_PRIMARY = PRIMARY_INVOCATIONS::incrementAndGet;
 
-	/** Servlet subclass: allow-all guard chain + a configured admin worker. */
+	/** Servlet subclass: open management level + a configured admin worker. */
+	@Rest(management="DELEGATE")
 	public static class B extends AdminServlet {
 		private static final long serialVersionUID = 1L;
 		public B() {
@@ -80,9 +78,6 @@ class AdminServlet_Test extends TestBase {
 				.cacheFlush("primary", FLUSH_PRIMARY)
 				.threadNamePrefixExclude()  // disable filtering to make /threads deterministic
 				.build());
-		}
-		@Bean public RestGuardList guards(BeanStore bs) {
-			return RestGuardList.create(bs).build();
 		}
 	}
 

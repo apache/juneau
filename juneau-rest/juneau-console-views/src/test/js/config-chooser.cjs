@@ -17,7 +17,7 @@
 
 /*
  * config-chooser.cjs - always-on Node harness for the View-tab chooser:
- * last-column-hide refusal, pinned-unhideable, XSS textContent paint, Default-name reserved,
+ * last-column-hide refusal, pinned-unhideable, script-text textContent paint, Default-name reserved,
  * DataTables title sanitization.
  *
  * No Playwright / Chromium — loads the real juneau-config.js IIFE against a minimal fake `window`/`document`.
@@ -76,7 +76,7 @@ const document = {
 const window = { document: document, console: console, prompt: function () { return null; }, confirm: function () { return true; } };
 // NOSONAR javascript:S1523 -- loading the production juneau-config.js source into a VM sandbox is this harness's
 // intended mechanism for exercising it against a minimal fake window/document; the input is a fixed local file
-// path supplied by the test, never attacker-controlled data.
+// path supplied by the test, never caller-supplied data.
 vm.runInNewContext(fs.readFileSync(path.resolve(configJsPath), 'utf8'), { window: window, document: document, console: console }, { filename: 'juneau-config.js' }); // NOSONAR javascript:S1523 -- harness evaluates the module's own bundled script, a fixed local file
 
 const NS = window.JuneauViews;
@@ -111,17 +111,17 @@ out.pinnedCannotHide = C.canHideColumn(twoVisible, catalog, 'A') === false;
 out.unpinnedCanHide = C.canHideColumn(twoVisible, catalog, 'B') === true;
 out.alreadyHiddenCanShow = C.canHideColumn(twoVisible, catalog, 'C') === true;
 
-const xssEl = el('span');
-xssEl.innerHTML = 'UNTOUCHED';
-C.paintUserText(xssEl, '<img src=x onerror=alert(1)>');
-out.xssTextContent = xssEl.textContent;
-out.xssInnerHtmlUntouched = xssEl.innerHTML === 'UNTOUCHED';
+const scriptEl = el('span');
+scriptEl.innerHTML = 'UNTOUCHED';
+C.paintUserText(scriptEl, '<img src=x onerror=alert(1)>');
+out.scriptTextContent = scriptEl.textContent;
+out.scriptInnerHtmlUntouched = scriptEl.innerHTML === 'UNTOUCHED';
 
-const xssInp = el('input');
-xssInp.innerHTML = 'UNTOUCHED';
-C.paintUserInput(xssInp, '<img src=x onerror=alert(1)>');
-out.xssInputValue = xssInp.value;
-out.xssInputInnerHtmlUntouched = xssInp.innerHTML === 'UNTOUCHED';
+const scriptInp = el('input');
+scriptInp.innerHTML = 'UNTOUCHED';
+C.paintUserInput(scriptInp, '<img src=x onerror=alert(1)>');
+out.scriptInputValue = scriptInp.value;
+out.scriptInputInnerHtmlUntouched = scriptInp.innerHTML === 'UNTOUCHED';
 
 out.defaultReserved = C.isReservedName('Default') === true;
 out.defaultReservedCase = C.isReservedName('DEFAULT') === true;

@@ -122,4 +122,10 @@ class RetryAfter_Test extends TestBase {
 		var h = RetryAfter.of((Supplier<Object>) () -> ZDT);
 		assertTrue(h.asInteger().isEmpty());
 	}
+
+	@Test void a99_oversizedNumeric() {
+		assertDoesNotThrow(() -> RetryAfter.of("99999999999999999999"));
+		assertDoesNotThrow(() -> RetryAfter.of("1.5"));
+		assertTrue(RetryAfter.of("99999999999999999999").asInteger().isEmpty());
+	}
 }

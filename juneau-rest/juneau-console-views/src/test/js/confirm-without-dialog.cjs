@@ -49,7 +49,7 @@ function drain() { while (I.topLayer()) I.popLayer(); }
 
 function deleteAction(extra) {
 	return { id: 'delete', label: 'Delete', endpoint: '/x/{id}', method: 'DELETE',
-		confirm: "Delete '{name}'?", confirmLabel: 'Delete', tone: 'danger', ...extra || {} };
+		confirm: "Delete '{name}'?", confirmLabel: 'Delete', tone: 'danger', ...extra };
 }
 
 /** One view table with one row, plus the bits each surface needs to find the row and the action. */

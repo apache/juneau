@@ -37,8 +37,6 @@ import org.apache.juneau.rest.auth.oauth.flow.*;
  * 	<li><b>TTL eviction</b> &mdash; on lookup, an entry whose stored expiry instant has passed (relative to
  * 		the supplied {@code now} clock) is removed and treated as a miss.
  * </ul>
- *
- * @since 10.0.0
  */
 public class BoundedLruTokenCache implements TokenCache {
 

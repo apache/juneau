@@ -1388,6 +1388,88 @@ public final class MarshallUtils {
 	}
 
 	/**
+	 * Serializes a Java object to an Java properties string.
+	 *
+	 * <p>
+	 * A shortcut for calling <c>JavaProps.<jsm>of</jsm>(<jv>object</jv>)</c>.
+	 *
+	 * @param object The object to serialize.
+	 * @return The serialized object.
+	 * @throws SerializeException If a problem occurred trying to convert the output.
+	 */
+	public static String javaProps(Object object) throws SerializeException {
+		return JavaProps.of(object);
+	}
+
+	/**
+	 * Serializes a Java object to the specified Java properties output.
+	 *
+	 * @param object The object to serialize.
+	 * @param output The output object (Writer, OutputStream, File, or StringBuilder).
+	 * @return The output object.
+	 * @throws SerializeException If a problem occurred trying to convert the output.
+	 * @throws IOException Thrown by underlying stream.
+	 */
+	public static Object javaProps(Object object, Object output) throws SerializeException, IOException {
+		JavaProps.DEFAULT.write(object, output); return output;
+	}
+
+	/**
+	 * Parses an Java properties input to the specified Java type.
+	 *
+	 * @param <T> The class type of the object being created.
+	 * @param input The input (Reader, CharSequence, InputStream, byte[], or File).
+	 * @param type The object type to create.
+	 * @return The parsed object.
+	 * @throws ParseException Malformed input encountered.
+	 * @throws IOException Thrown by underlying stream.
+	 */
+	public static <T> T javaProps(Object input, Class<T> type) throws ParseException, IOException {
+		return JavaProps.DEFAULT.read(input, type);
+	}
+
+	/**
+	 * Parses an Java properties input to the specified parameterized Java type.
+	 *
+	 * @param <T> The class type of the object being created.
+	 * @param input The input (Reader, CharSequence, InputStream, byte[], or File).
+	 * @param type The object type to create.
+	 * @param args The type arguments of the class if it's a collection or map.
+	 * @return The parsed object.
+	 * @throws ParseException Malformed input encountered.
+	 * @throws IOException Thrown by underlying stream.
+	 */
+	public static <T> T javaProps(Object input, Type type, Type... args) throws ParseException, IOException {
+		return JavaProps.DEFAULT.read(input, type, args);
+	}
+
+	/**
+	 * Parses an Java properties string to the specified Java type.
+	 *
+	 * @param <T> The class type of the object being created.
+	 * @param o The Java properties input string.
+	 * @param c The object type to create.
+	 * @return The parsed object.
+	 */
+	public static <T> T javaProps(String o, Class<T> c) {
+		return safe(() -> JavaProps.to(o, c));
+	}
+
+	/**
+	 * Parses an Java properties string to the specified parameterized Java type.
+	 *
+	 * @param <T> The class type of the object being created.
+	 * @param input The Java properties input string.
+	 * @param type The object type to create.
+	 * @param args The type arguments of the class if it's a collection or map.
+	 * @return The parsed object.
+	 * @throws ParseException Malformed input encountered.
+	 */
+	public static <T> T javaProps(String input, Type type, Type... args) throws ParseException {
+		return JavaProps.to(input, type, args);
+	}
+
+	/**
 	 * Serializes a Java object to a TOML string.
 	 *
 	 * <p>
@@ -1799,6 +1881,334 @@ public final class MarshallUtils {
 	 */
 	public static <T> T cbor(byte[] input, Type type, Type... args) throws ParseException {
 		return Cbor.to(input, type, args);
+	}
+
+	/**
+	 * Serializes a Java object to Smile bytes.
+	 *
+	 * <p>
+	 * A shortcut for calling <c>Smile.<jsm>of</jsm>(<jv>object</jv>)</c>.
+	 *
+	 * @param object The object to serialize.
+	 * @return The serialized object.
+	 * @throws SerializeException If a problem occurred trying to convert the output.
+	 */
+	public static byte[] smile(Object object) throws SerializeException {
+		return Smile.of(object);
+	}
+
+	/**
+	 * Serializes a Java object to the specified Smile output.
+	 *
+	 * @param object The object to serialize.
+	 * @param output The output object (OutputStream or File).
+	 * @return The output object.
+	 * @throws SerializeException If a problem occurred trying to convert the output.
+	 * @throws IOException Thrown by underlying stream.
+	 */
+	public static Object smile(Object object, Object output) throws SerializeException, IOException {
+		Smile.DEFAULT.write(object, output); return output;
+	}
+
+	/**
+	 * Parses a Smile input to the specified Java type.
+	 *
+	 * @param <T> The class type of the object being created.
+	 * @param input The input (InputStream, byte[], or File).
+	 * @param type The object type to create.
+	 * @return The parsed object.
+	 * @throws ParseException Malformed input encountered.
+	 * @throws IOException Thrown by underlying stream.
+	 */
+	public static <T> T smile(Object input, Class<T> type) throws ParseException, IOException {
+		return Smile.DEFAULT.read(input, type);
+	}
+
+	/**
+	 * Parses a Smile input to the specified parameterized Java type.
+	 *
+	 * @param <T> The class type of the object being created.
+	 * @param input The input (InputStream, byte[], or File).
+	 * @param type The object type to create.
+	 * @param args The type arguments of the class if it's a collection or map.
+	 * @return The parsed object.
+	 * @throws ParseException Malformed input encountered.
+	 * @throws IOException Thrown by underlying stream.
+	 */
+	public static <T> T smile(Object input, Type type, Type... args) throws ParseException, IOException {
+		return Smile.DEFAULT.read(input, type, args);
+	}
+
+	/**
+	 * Parses Smile bytes to the specified Java type.
+	 *
+	 * @param <T> The class type of the object being created.
+	 * @param o The Smile input bytes.
+	 * @param c The object type to create.
+	 * @return The parsed object.
+	 */
+	public static <T> T smile(byte[] o, Class<T> c) {
+		return safe(() -> Smile.to(o, c));
+	}
+
+	/**
+	 * Parses Smile bytes to the specified parameterized Java type.
+	 *
+	 * @param <T> The class type of the object being created.
+	 * @param input The Smile input bytes.
+	 * @param type The object type to create.
+	 * @param args The type arguments of the class if it's a collection or map.
+	 * @return The parsed object.
+	 * @throws ParseException Malformed input encountered.
+	 */
+	public static <T> T smile(byte[] input, Type type, Type... args) throws ParseException {
+		return Smile.to(input, type, args);
+	}
+
+	/**
+	 * Serializes a Java object to Avro bytes.
+	 *
+	 * <p>
+	 * A shortcut for calling <c>Avro.<jsm>of</jsm>(<jv>object</jv>)</c>.
+	 *
+	 * @param object The object to serialize.
+	 * @return The serialized object.
+	 * @throws SerializeException If a problem occurred trying to convert the output.
+	 */
+	public static byte[] avro(Object object) throws SerializeException {
+		return Avro.of(object);
+	}
+
+	/**
+	 * Serializes a Java object to the specified Avro output.
+	 *
+	 * @param object The object to serialize.
+	 * @param output The output object (OutputStream or File).
+	 * @return The output object.
+	 * @throws SerializeException If a problem occurred trying to convert the output.
+	 * @throws IOException Thrown by underlying stream.
+	 */
+	public static Object avro(Object object, Object output) throws SerializeException, IOException {
+		Avro.DEFAULT.write(object, output); return output;
+	}
+
+	/**
+	 * Parses a Avro input to the specified Java type.
+	 *
+	 * @param <T> The class type of the object being created.
+	 * @param input The input (InputStream, byte[], or File).
+	 * @param type The object type to create.
+	 * @return The parsed object.
+	 * @throws ParseException Malformed input encountered.
+	 * @throws IOException Thrown by underlying stream.
+	 */
+	public static <T> T avro(Object input, Class<T> type) throws ParseException, IOException {
+		return Avro.DEFAULT.read(input, type);
+	}
+
+	/**
+	 * Parses a Avro input to the specified parameterized Java type.
+	 *
+	 * @param <T> The class type of the object being created.
+	 * @param input The input (InputStream, byte[], or File).
+	 * @param type The object type to create.
+	 * @param args The type arguments of the class if it's a collection or map.
+	 * @return The parsed object.
+	 * @throws ParseException Malformed input encountered.
+	 * @throws IOException Thrown by underlying stream.
+	 */
+	public static <T> T avro(Object input, Type type, Type... args) throws ParseException, IOException {
+		return Avro.DEFAULT.read(input, type, args);
+	}
+
+	/**
+	 * Parses Avro bytes to the specified Java type.
+	 *
+	 * @param <T> The class type of the object being created.
+	 * @param o The Avro input bytes.
+	 * @param c The object type to create.
+	 * @return The parsed object.
+	 */
+	public static <T> T avro(byte[] o, Class<T> c) {
+		return safe(() -> Avro.to(o, c));
+	}
+
+	/**
+	 * Parses Avro bytes to the specified parameterized Java type.
+	 *
+	 * @param <T> The class type of the object being created.
+	 * @param input The Avro input bytes.
+	 * @param type The object type to create.
+	 * @param args The type arguments of the class if it's a collection or map.
+	 * @return The parsed object.
+	 * @throws ParseException Malformed input encountered.
+	 */
+	public static <T> T avro(byte[] input, Type type, Type... args) throws ParseException {
+		return Avro.to(input, type, args);
+	}
+
+	/**
+	 * Serializes a Java object to Ion binary bytes.
+	 *
+	 * <p>
+	 * A shortcut for calling <c>IonBinary.<jsm>of</jsm>(<jv>object</jv>)</c>.
+	 *
+	 * @param object The object to serialize.
+	 * @return The serialized object.
+	 * @throws SerializeException If a problem occurred trying to convert the output.
+	 */
+	public static byte[] ionBinary(Object object) throws SerializeException {
+		return IonBinary.of(object);
+	}
+
+	/**
+	 * Serializes a Java object to the specified Ion binary output.
+	 *
+	 * @param object The object to serialize.
+	 * @param output The output object (OutputStream or File).
+	 * @return The output object.
+	 * @throws SerializeException If a problem occurred trying to convert the output.
+	 * @throws IOException Thrown by underlying stream.
+	 */
+	public static Object ionBinary(Object object, Object output) throws SerializeException, IOException {
+		IonBinary.DEFAULT.write(object, output); return output;
+	}
+
+	/**
+	 * Parses an Ion binary input to the specified Java type.
+	 *
+	 * @param <T> The class type of the object being created.
+	 * @param input The input (InputStream, byte[], or File).
+	 * @param type The object type to create.
+	 * @return The parsed object.
+	 * @throws ParseException Malformed input encountered.
+	 * @throws IOException Thrown by underlying stream.
+	 */
+	public static <T> T ionBinary(Object input, Class<T> type) throws ParseException, IOException {
+		return IonBinary.DEFAULT.read(input, type);
+	}
+
+	/**
+	 * Parses an Ion binary input to the specified parameterized Java type.
+	 *
+	 * @param <T> The class type of the object being created.
+	 * @param input The input (InputStream, byte[], or File).
+	 * @param type The object type to create.
+	 * @param args The type arguments of the class if it's a collection or map.
+	 * @return The parsed object.
+	 * @throws ParseException Malformed input encountered.
+	 * @throws IOException Thrown by underlying stream.
+	 */
+	public static <T> T ionBinary(Object input, Type type, Type... args) throws ParseException, IOException {
+		return IonBinary.DEFAULT.read(input, type, args);
+	}
+
+	/**
+	 * Parses Ion binary bytes to the specified Java type.
+	 *
+	 * @param <T> The class type of the object being created.
+	 * @param o The Ion binary input bytes.
+	 * @param c The object type to create.
+	 * @return The parsed object.
+	 */
+	public static <T> T ionBinary(byte[] o, Class<T> c) {
+		return safe(() -> IonBinary.to(o, c));
+	}
+
+	/**
+	 * Parses Ion binary bytes to the specified parameterized Java type.
+	 *
+	 * @param <T> The class type of the object being created.
+	 * @param input The Ion binary input bytes.
+	 * @param type The object type to create.
+	 * @param args The type arguments of the class if it's a collection or map.
+	 * @return The parsed object.
+	 * @throws ParseException Malformed input encountered.
+	 */
+	public static <T> T ionBinary(byte[] input, Type type, Type... args) throws ParseException {
+		return IonBinary.to(input, type, args);
+	}
+
+	/**
+	 * Serializes a Java object to an Ion text string.
+	 *
+	 * <p>
+	 * A shortcut for calling <c>Ion.<jsm>of</jsm>(<jv>object</jv>)</c>.
+	 *
+	 * @param object The object to serialize.
+	 * @return The serialized object.
+	 * @throws SerializeException If a problem occurred trying to convert the output.
+	 */
+	public static String ion(Object object) throws SerializeException {
+		return Ion.of(object);
+	}
+
+	/**
+	 * Serializes a Java object to the specified Ion text output.
+	 *
+	 * @param object The object to serialize.
+	 * @param output The output object (Writer, OutputStream, File, or StringBuilder).
+	 * @return The output object.
+	 * @throws SerializeException If a problem occurred trying to convert the output.
+	 * @throws IOException Thrown by underlying stream.
+	 */
+	public static Object ion(Object object, Object output) throws SerializeException, IOException {
+		Ion.DEFAULT.write(object, output); return output;
+	}
+
+	/**
+	 * Parses an Ion text input to the specified Java type.
+	 *
+	 * @param <T> The class type of the object being created.
+	 * @param input The input (Reader, CharSequence, InputStream, byte[], or File).
+	 * @param type The object type to create.
+	 * @return The parsed object.
+	 * @throws ParseException Malformed input encountered.
+	 * @throws IOException Thrown by underlying stream.
+	 */
+	public static <T> T ion(Object input, Class<T> type) throws ParseException, IOException {
+		return Ion.DEFAULT.read(input, type);
+	}
+
+	/**
+	 * Parses an Ion text input to the specified parameterized Java type.
+	 *
+	 * @param <T> The class type of the object being created.
+	 * @param input The input (Reader, CharSequence, InputStream, byte[], or File).
+	 * @param type The object type to create.
+	 * @param args The type arguments of the class if it's a collection or map.
+	 * @return The parsed object.
+	 * @throws ParseException Malformed input encountered.
+	 * @throws IOException Thrown by underlying stream.
+	 */
+	public static <T> T ion(Object input, Type type, Type... args) throws ParseException, IOException {
+		return Ion.DEFAULT.read(input, type, args);
+	}
+
+	/**
+	 * Parses an Ion text string to the specified Java type.
+	 *
+	 * @param <T> The class type of the object being created.
+	 * @param o The Ion text input string.
+	 * @param c The object type to create.
+	 * @return The parsed object.
+	 */
+	public static <T> T ion(String o, Class<T> c) {
+		return safe(() -> Ion.to(o, c));
+	}
+
+	/**
+	 * Parses an Ion text string to the specified parameterized Java type.
+	 *
+	 * @param <T> The class type of the object being created.
+	 * @param input The Ion text input string.
+	 * @param type The object type to create.
+	 * @param args The type arguments of the class if it's a collection or map.
+	 * @return The parsed object.
+	 * @throws ParseException Malformed input encountered.
+	 */
+	public static <T> T ion(String input, Type type, Type... args) throws ParseException {
+		return Ion.to(input, type, args);
 	}
 
 	/**

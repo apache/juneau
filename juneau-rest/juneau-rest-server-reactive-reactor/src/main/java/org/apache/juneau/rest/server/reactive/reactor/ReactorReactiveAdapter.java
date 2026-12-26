@@ -34,8 +34,6 @@ import reactor.core.publisher.*;
  * <p>
  * Registered ahead of {@link ReactiveStreamsPublisherAdapter} so a {@code Mono} (which also implements
  * {@code org.reactivestreams.Publisher}) is treated as a single value rather than a one-element stream.
- *
- * @since 10.0.0
  */
 public class ReactorReactiveAdapter implements ReactiveStreamsAdapter {
 

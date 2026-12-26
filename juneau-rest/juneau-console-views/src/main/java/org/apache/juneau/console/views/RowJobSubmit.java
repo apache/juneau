@@ -52,8 +52,6 @@ import org.apache.juneau.marshall.collections.*;
  * @param targetId The submitted row id.
  * @param idempotencyKey The submitted key value.
  * @param fields The submitted fields; empty when the body omitted them.
- *
- * @since 10.0.0
  */
 public record RowJobSubmit(String action, String targetId, String idempotencyKey, JsonMap fields) {
 

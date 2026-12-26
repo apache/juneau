@@ -43,8 +43,6 @@ import java.util.*;
  *
  * <p>
  * Not part of the public REST API; subject to change without notice.
- *
- * @since 10.0.0
  */
 public final class ClientAborts {
 

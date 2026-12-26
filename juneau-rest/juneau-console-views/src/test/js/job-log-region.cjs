@@ -47,9 +47,9 @@ const SUBMIT = {
 	submitLabel: 'Restock',
 	fields: [{ name: 'count', label: 'How many', type: 'number', default: 1 }]
 };
-const config = o => ({ submit: SUBMIT, ...o || {} });
+const config = o => ({ submit: SUBMIT, ...o });
 const submitWith = fields => ({ ...SUBMIT, fields });
-const result = (outcome, extra) => JSON.stringify({ contractVersion: '1', outcome, ...extra || {} });
+const result = (outcome, extra) => JSON.stringify({ contractVersion: '1', outcome, ...extra });
 
 class FakeES {
 	constructor(url) { this.url = String(url); this.listeners = {}; this.readyState = 1; FakeES.all.push(this); }
@@ -132,7 +132,7 @@ function setup(opts) {
 	const calls = [];
 	const routes = { '/species/r1/key': () => Promise.resolve(jsonResponse({ contractVersion: '1', action: 'restock-species', targetId: 'r1', idempotencyKey: 'k-' + (++keys) })),
 		'/species/r1/restock': () => Promise.resolve(jsonResponse(STARTED, { status: 202 })),
-		'/c/j-1': () => Promise.resolve(jsonResponse({})), ...opts.routes || {} };
+		'/c/j-1': () => Promise.resolve(jsonResponse({})), ...opts.routes };
 	env.setFetch((url, init) => {
 		const i = init || {};
 		calls.push({ url: String(url), method: i.method || 'GET', body: i.body ? JSON.parse(i.body) : null });
@@ -142,7 +142,7 @@ function setup(opts) {
 	/** A job-log region in the (current) panel, populated. */
 	async function region(cfg, extra) {
 		const el = H.mkRegion(env, {id: 'restock', type: 'row-detail', populate: 'job-log', parent: panel,
-			declared: { contractVersion: '1', config: cfg, ...(extra?.declared) || {} }});
+			declared: { contractVersion: '1', config: cfg, ...extra?.declared }});
 		R.initRegion(el);
 		await settle(clock);
 		return el;
@@ -224,8 +224,8 @@ const guard = async (name, fn) => {
 		env.body.appendChild(r);
 		env.dispatchDocument('DOMContentLoaded');
 		loadFns.forEach(fn => fn());
-		return { thrown, logged: errors.filter(e => e.indexOf('E-JS-111') >= 0).length, mountLogged: errors.filter(e => e.indexOf('JuneauViews.jobs') >= 0).length,
-			regionLogged: errors.filter(e => e.indexOf('JuneauViews.regions') >= 0).length };
+		return { thrown, logged: errors.filter(e => e.includes('E-JS-111')).length, mountLogged: errors.filter(e => e.includes('JuneauViews.jobs')).length,
+			regionLogged: errors.filter(e => e.includes('JuneauViews.regions')).length };
 	});
 
 	// 3. Keying: submit stays disabled (inputs enabled) until the row's key arrives; a refused key shows E-JS-109 and

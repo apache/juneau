@@ -69,8 +69,6 @@ import org.apache.juneau.marshall.*;
  * 	<li class='jc'>{@link DataTablesTable}
  * 	<li class='link'><a class="doclink" href="https://datatables.net/reference/option/columns">DataTables columns option</a>
  * </ul>
- *
- * @since 10.0.0
  */
 public class DataTablesColumns {
 

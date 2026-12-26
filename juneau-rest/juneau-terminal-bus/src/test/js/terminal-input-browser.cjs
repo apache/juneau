@@ -50,7 +50,7 @@ function rows(page) {
 
 async function waitRow(page, text, timeout) {
 	await page.waitForFunction(function (t) {
-		return Array.from(document.querySelectorAll('.xterm-rows > div')).some(function (d) { return d.textContent.replaceAll('\u00a0', ' ').indexOf(t) >= 0; });
+		return Array.from(document.querySelectorAll('.xterm-rows > div')).some(function (d) { return d.textContent.replaceAll('\u00a0', ' ').includes(t); });
 	}, text, { timeout: timeout || 15000 });
 }
 

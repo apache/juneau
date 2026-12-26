@@ -57,7 +57,6 @@ import java.util.stream.*;
  * </p>
  *
  * @param <T> The row (bean) type.
- * @since 10.0.0
  */
 public abstract class BeanQuerySession<T> implements AutoCloseable {
 
@@ -392,6 +391,64 @@ public abstract class BeanQuerySession<T> implements AutoCloseable {
 	 * @return The rows.
 	 */
 	protected abstract Stream<Map<String,Object>> doStreamValues(ResolvedQuery query);
+
+	/**
+	 * Reads every matching row of one query, one page at a time, in the query's sort order.
+	 *
+	 * <p>
+	 * The query is resolved <b>once</b>, so every relative time literal in it ({@code -7d}) means the same instant for
+	 * the whole scan, and the context's limit cap does not apply (the caller sets the page size and the row ceiling).
+	 * The query's own position is the first row; its limit and counts are ignored.
+	 *
+	 * <p>
+	 * The in-memory engine filters and sorts the rows once for the whole scan, so a scan costs one sort rather than one
+	 * per page; it holds one reference list of the matches and builds the value maps one page at a time.  An engine
+	 * with no such shortcut pages through the resolved query with offsets, so give the query a sort that is total
+	 * (ends in a unique column) to keep pages from overlapping.
+	 *
+	 * @param query The query.  Must not be <jk>null</jk>.
+	 * @param pageSize The rows per page.  Must be positive.
+	 * @param maxRows The most rows to read.  Must not be negative.
+	 * @param pages Receives each page's rows, in order; return <jk>false</jk> to stop the scan early.
+	 * @return The number of rows delivered.
+	 * @throws BeanQuerySyntaxException If the query breaks a rule.
+	 * @throws BeanQueryExecutionException If the engine fails.
+	 */
+	public final long scanValues(BeanQuery query, int pageSize, long maxRows, Predicate<List<Map<String,Object>>> pages) {
+		reqnn("pages", pages);
+		if (pageSize < 1)
+			throw iaex("pageSize must be positive.");
+		if (maxRows < 0)
+			throw iaex("maxRows must not be negative.");
+		return doScanValues(resolve(query), pageSize, maxRows, pages);
+	}
+
+	/**
+	 * Engine hook behind {@link #scanValues}.  The default pages through the resolved query with offsets.
+	 *
+	 * @param query The resolved query.
+	 * @param pageSize The rows per page.
+	 * @param maxRows The most rows to read.
+	 * @param pages Receives each page; returns <jk>false</jk> to stop.
+	 * @return The number of rows delivered.
+	 */
+	protected long doScanValues(ResolvedQuery query, int pageSize, long maxRows, Predicate<List<Map<String,Object>>> pages) {
+		var delivered = 0L;
+		var position = (long)query.position();
+		var more = true;
+		while (more && delivered < maxRows) {
+			var take = (int)Math.min(pageSize, maxRows - delivered);
+			var rows = doFindValues(query.pageAt((int)Math.min(Integer.MAX_VALUE, position), take)).rows();
+			if (rows.isEmpty()) {
+				more = false;
+			} else {
+				delivered += rows.size();
+				position += rows.size();
+				more = pages.test(rows) && rows.size() >= take;
+			}
+		}
+		return delivered;
+	}
 
 	/**
 	 * Builds a page, computing only the counts the query's {@link ResolvedQuery#counts() policy} selects.

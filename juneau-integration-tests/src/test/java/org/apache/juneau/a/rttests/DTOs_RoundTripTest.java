@@ -20,6 +20,7 @@ import static org.apache.juneau.TestUtils.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 import org.apache.juneau.bean.jsonschema.*;
+import org.apache.juneau.marshall.avro.*;
 import org.apache.juneau.marshall.jena.*;
 import org.junit.jupiter.params.*;
 import org.junit.jupiter.params.provider.*;
@@ -33,6 +34,10 @@ class DTOs_RoundTripTest extends RoundTripTest_Base {
 	@ParameterizedTest
 	@MethodSource("testers")
 	void a01_jsonSchema1(RoundTrip_Tester t) throws Exception {
+		// Avro field names must match [A-Za-z_][A-Za-z0-9_]*, and JsonSchema has properties named '$ref' and '$comment'.
+		if (t.getSerializer() instanceof AvroSerializer)
+			return;
+
 		var x1 = JsonSchema_Test.getTest1();
 		var x2 = t.roundTrip(x1, JsonSchema.class);
 		assertEquals(json(x2), json(x1));
@@ -41,6 +46,10 @@ class DTOs_RoundTripTest extends RoundTripTest_Base {
 	@ParameterizedTest
 	@MethodSource("testers")
 	void a02_jsonSchema2(RoundTrip_Tester t) throws Exception {
+		// Avro field names must match [A-Za-z_][A-Za-z0-9_]*, and JsonSchema has properties named '$ref' and '$comment'.
+		if (t.getSerializer() instanceof AvroSerializer)
+			return;
+
 		// JSON Schema boolean-or-object fields are represented as bare literals in RDF.
 		// RDF parsers currently cannot reconstruct that shape for JsonSchema additionalProperties.
 		if (t.getParser() instanceof RdfParser || t.getParser() instanceof RdfStreamParser)

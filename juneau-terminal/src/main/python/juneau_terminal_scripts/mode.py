@@ -133,7 +133,7 @@ def _can_split(p):
     return p.toolkit and p.tmux and (p.inside or (p.tty_out and p.tty_in))
 
 
-def resolve(requested, probes, env=None, oneshot=False):
+def resolve(requested, probes, env=None, oneshot=False):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
     """(effective mode, warning text or None).  Pure: the probes are passed in.  See the spec's section 4.1."""
     env = os.environ if env is None else env
     if not probes.toolkit:
@@ -237,7 +237,7 @@ def _watch_args(cwd, title, no_close_kept, inner, keep="fail"):
 def _tmux_version():
     """(major, minor) from `tmux -V`, or None."""
     import re
-    m = re.search(r"(\d+)\.(\d+)", _tmux("-V")[1])
+    m = re.search(r"(?<!\d)(\d+)\.(\d+)", _tmux("-V")[1])  # NOSONAR python:S8786 - one short `tmux -V` line; the digit runs cannot overlap
     return (int(m.group(1)), int(m.group(2))) if m else None
 
 

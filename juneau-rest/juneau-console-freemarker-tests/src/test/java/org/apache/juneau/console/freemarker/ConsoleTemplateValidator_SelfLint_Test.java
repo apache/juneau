@@ -27,8 +27,6 @@ import org.junit.jupiter.api.*;
 /**
  * Lints the module's own templates: the shipped {@code base.ftlh} and every test fixture that is not intentionally
  * invalid. Keeps the fixtures honest and proves the validator accepts real console templates.
- *
- * @since 10.0.0
  */
 class ConsoleTemplateValidator_SelfLint_Test extends TestBase {
 

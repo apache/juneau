@@ -48,8 +48,6 @@ import jakarta.servlet.*;
  * so the ephemeral port ({@code TomcatSettings.ports(0)}) is supplied directly via the power-user
  * {@link TomcatMicroservice#run(String[], WritableBeanStore, boolean, Class[])} overload and read back
  * from {@link TomcatServerComponent#getPort()} after start.
- *
- * @since 10.0.0
  */
 @org.apache.juneau.testing.TomcatMicroserviceTest
 class TomcatMicroservice_Test {

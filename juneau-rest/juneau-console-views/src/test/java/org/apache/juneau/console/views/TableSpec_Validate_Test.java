@@ -16,6 +16,7 @@
  */
 package org.apache.juneau.console.views;
 
+import static org.apache.juneau.bct.BctAssertions.assertContains;
 import static org.junit.jupiter.api.Assertions.*;
 
 import org.apache.juneau.*;
@@ -69,7 +70,7 @@ class TableSpec_Validate_Test extends TestBase {
 	}
 
 	@Test void a07_bulkWithoutSelection_rejected() {
-		var permit = org.apache.juneau.console.views.WritePermit.forCapability("slo:bulk");
+		var permit = WritePermit.forCapability("slo:bulk");
 		var selection = SelectionDef.create("id");
 		var bulk = BulkMutateDef.create(permit, selection).actions(RowAction.create("ack"));
 		var t = TableSpec.create("slo").dataUrl("/rest/slo/data")
@@ -80,7 +81,7 @@ class TableSpec_Validate_Test extends TestBase {
 	}
 
 	@Test void a08_bulkWithSelection_passes() {
-		var permit = org.apache.juneau.console.views.WritePermit.forCapability("slo:bulk");
+		var permit = WritePermit.forCapability("slo:bulk");
 		var selection = SelectionDef.create("id");
 		var bulk = BulkMutateDef.create(permit, selection).actions(RowAction.create("ack").endpoint("/rest/slo/ack"));
 		var t = TableSpec.create("slo").dataUrl("/rest/slo/data")
@@ -136,5 +137,73 @@ class TableSpec_Validate_Test extends TestBase {
 			.selection(selection).bulk(BulkMutateDef.create(permit, selection).actions(RowAction.create("ack")));
 		var ex = assertThrows(IllegalStateException.class, t::validate);
 		assertEquals("TableSpec 'slo' bulk action 'ack' requires an endpoint.", ex.getMessage());
+	}
+
+	private static TableSpec presetBase() {
+		return TableSpec.create("slo").dataUrl("/rest/slo/data").columns(Column.create("pod"), Column.create("status"));
+	}
+
+	@Test void v01_presetNeedsColumnConfig() {
+		var t = presetBase().filterPreset(FilterPreset.create("open").label("Open"));
+		assertContains("filterPreset requires columnConfig", assertThrows(IllegalStateException.class, t::validate).getMessage());
+	}
+
+	@Test void v02_defaultFilterNeedsColumnConfig() {
+		var t = presetBase().defaultFilter("open");
+		assertContains("filterPreset requires columnConfig", assertThrows(IllegalStateException.class, t::validate).getMessage());
+	}
+
+	@Test void v03_duplicatePresetId() {
+		var t = presetBase().columnConfig(true)
+			.filterPreset(FilterPreset.create("a").label("A")).filterPreset(FilterPreset.create("a").label("B"));
+		assertContains("duplicate filterPreset id 'a'", assertThrows(IllegalStateException.class, t::validate).getMessage());
+	}
+
+	@Test void v04_presetColumnMustExist() {
+		var t = presetBase().columnConfig(true)
+			.filterPreset(FilterPreset.create("a").label("A").filter("nope", "x"));
+		assertContains("filterPreset 'a' references unknown column 'nope'", assertThrows(IllegalStateException.class, t::validate).getMessage());
+	}
+
+	@Test void v05_presetSortColumnMustExist() {
+		var t = presetBase().columnConfig(true)
+			.filterPreset(FilterPreset.create("a").label("A").sort("nope", TableSpec.Sort.ASC));
+		assertContains("references unknown column 'nope'", assertThrows(IllegalStateException.class, t::validate).getMessage());
+	}
+
+	@Test void v06_defaultFilterMustNameAPreset() {
+		var t = presetBase().columnConfig(true).defaultFilter("ghost");
+		assertContains("defaultFilter 'ghost' is not a declared filterPreset", assertThrows(IllegalStateException.class, t::validate).getMessage());
+	}
+
+	@Test void v07_labelRules() {
+		var reserved = presetBase().columnConfig(true).filterPreset(FilterPreset.create("a").label("default"));
+		assertContains("reserved name 'Default'", assertThrows(IllegalStateException.class, reserved::validate).getMessage());
+		var dup = presetBase().columnConfig(true)
+			.filterPreset(FilterPreset.create("a").label("Open")).filterPreset(FilterPreset.create("b").label("OPEN"));
+		assertContains("already used by another preset", assertThrows(IllegalStateException.class, dup::validate).getMessage());
+		var tooLong = presetBase().columnConfig(true).filterPreset(FilterPreset.create("a").label("x".repeat(129)));
+		assertContains("longer than 128", assertThrows(IllegalStateException.class, tooLong::validate).getMessage());
+	}
+
+	@Test void v08_tooManySortKeys() {
+		var p = FilterPreset.create("a").label("A");
+		for (var i = 0; i < 9; i++)
+			p.sort("pod", TableSpec.Sort.ASC);
+		var t = presetBase().columnConfig(true).filterPreset(p);
+		assertContains("more than 8 sort keys", assertThrows(IllegalStateException.class, t::validate).getMessage());
+	}
+
+	@Test void v09_validPresetsPass() {
+		var t = presetBase().columnConfig(true)
+			.filterPreset(FilterPreset.create("a").label("A").filter("status", "x").sort("pod", TableSpec.Sort.DESC).visibleColumns("pod"))
+			.defaultFilter("a");
+		assertDoesNotThrow(t::validate);
+	}
+
+	@Test void v10_nullPresetAndBlankDefault() {
+		var t = TableSpec.create("slo");
+		assertThrows(NullPointerException.class, () -> t.filterPreset(null));
+		assertThrows(IllegalArgumentException.class, () -> t.defaultFilter(" "));
 	}
 }

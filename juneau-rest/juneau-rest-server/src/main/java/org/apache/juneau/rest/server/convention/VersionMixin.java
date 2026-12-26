@@ -22,6 +22,7 @@ import java.util.jar.*;
 
 import org.apache.juneau.commons.inject.*;
 import org.apache.juneau.rest.server.*;
+import org.apache.juneau.rest.server.guard.*;
 import org.apache.juneau.rest.server.servlet.*;
 
 /**
@@ -124,21 +125,28 @@ import org.apache.juneau.rest.server.servlet.*;
  * Endpoints are excluded from generated Swagger / OpenAPI specs via
  * {@link OpSwagger#ignore() @OpSwagger(ignore=true)}.
  *
+ * <h2 class='section'>Default-deny security posture:</h2>
+ *
+ * <p>
+ * This class implements {@link ReadOnlyManagementEndpoint}, so it is reachable by default (the management level is
+ * {@code DELEGATE}) and the application's own guards decide.  Set {@link Rest#management() @Rest(management)} to
+ * <js>"DENY"</js>, <js>"AUTHENTICATED"</js> or <js>"ROLES"</js> to restrict it.  The management check runs in front of any
+ * {@link RestGuardList} the application registers, and both must pass.  A refused request receives a bare
+ * {@code 403 Forbidden}.
+ *
  * <h2 class='section'>See Also:</h2><ul>
  * 	<li class='jc'>{@link FaviconMixin}
  * 	<li class='jc'>{@link SeoMixin}
  * 	<li class='jc'>{@link WellKnownMixin}
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerComposition">REST Server — Mixins and Multi-Mount Paths</a>
  * </ul>
- *
- * @since 10.0.0
  */
 // @formatter:off
 @Rest
 @SuppressWarnings({
 	"java:S1192" // Duplicate string literals are REST endpoint paths and content-type values; intentional
 })
-public class VersionMixin extends RestMixin {
+public class VersionMixin extends RestMixin implements ReadOnlyManagementEndpoint {
 
 	/** Sentinel value returned for entries that the worker couldn't resolve. */
 	public static final String UNKNOWN = VersionProvider.UNKNOWN;

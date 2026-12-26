@@ -102,10 +102,10 @@ class ViewsJs_Reinit_Test extends TestBase {
 		assertTrue(fn.contains("delete table.dataset.juneauInitPending"), fn);
 	}
 
-	@Test void a02_beginInitTable_awaitsResolveActiveViewWhenColumnConfigPresent() throws Exception {
+	@Test void a02_beginInitTable_awaitsOpenEntryWhenColumnConfigPresent() throws Exception {
 		var fn = functionBody(viewsJs(), "function initTableFromDef(");
 		assertTrue(fn.contains("viewDef.columnConfig"), fn);
-		assertTrue(fn.contains("NS.config.resolveActiveView"), fn);
+		assertTrue(fn.contains("resolveOpenEntryAsync") && fn.contains("openEntryRace(table, ctx, viewDef, go)"), fn);
 		assertTrue(fn.contains("NS.init.buildTable(table, effectiveViewDef, effective, ctx)"), fn);
 		assertTrue(fn.contains("NS.config.resolveLastAppliedViewSettings(table, ctx)"), fn);
 	}
@@ -196,16 +196,18 @@ class ViewsJs_Reinit_Test extends TestBase {
 	@Test void c04_ribbonColumnSearches_usesLiveOptsColumns() throws Exception {
 		var fn = functionBody(ribbonJs(), "function ribbonColumnSearches(");
 		assertTrue(fn.matches("(?s).*indexForRibbonColumn\\(viewDef, \\w+\\.column, optsColumns\\).*"), fn);
-		var views = functionBody(viewsJs(), "function buildServerAjax(");
-		assertTrue(views.contains("ribbon.ribbonColumnSearches(viewDef, activeState(), opts.columns)"), views);
+		var views = functionBody(viewsJs(), "function buildServerRequest(");
+		assertTrue(views.contains("ribbon.ribbonColumnSearches(viewDef, activeState, opts.columns)"), views);
+		var ajax = functionBody(viewsJs(), "function buildServerAjax(");
+		assertTrue(ajax.contains("buildServerRequest(opts, viewDef, deps, d)"), ajax);
 	}
 
-	@Test void c05_config_exportsApplyViewAndResolveActiveView() throws Exception {
+	@Test void c05_config_exportsApplyViewAndResolveOpenEntry() throws Exception {
 		var body = configJs();
 		assertTrue(body.contains("function applyView("), body);
-		assertTrue(body.contains("function resolveActiveView("), body);
+		assertTrue(body.contains("function resolveOpenEntryAsync("), body);
 		assertTrue(body.contains("NS.config.applyView = applyView"), body);
-		assertTrue(body.contains("NS.config.resolveActiveView = resolveActiveView"), body);
+		assertTrue(body.contains("NS.config.resolveOpenEntryAsync = resolveOpenEntryAsync"), body);
 		assertTrue(body.contains("NS.init.buildTable"), body);
 	}
 

@@ -32,8 +32,6 @@ import com.nimbusds.jose.*;
  * Validates {@link JwtTokenValidator.Builder} input rules and {@link JwtTokenValidator}'s read-only
  * getters &mdash; argument validation, mutual-exclusion of {@code jwksUrl(...)} / {@code jwkSource(...)},
  * and the configured-getters round-trip.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S5778"  // assertThrows lambdas with chained calls; intermediate invocations do not throw in practice

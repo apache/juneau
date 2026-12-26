@@ -26,8 +26,6 @@ import org.junit.jupiter.api.*;
 
 /**
  * {@code CardSpec.visibleWhen} serialization tests.
- *
- * @since 10.0.0
  */
 class CardSpec_VisibleWhen_Test {
 

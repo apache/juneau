@@ -50,8 +50,6 @@ import org.junit.jupiter.api.io.*;
  * {@link Config} resolved out of the REST bean store via {@code @RestInit}. The test provides
  * an in-memory Config via {@link MockRestClient.Builder#overridingBeanStore(BeanStore)} so the
  * static state points at the per-test temp directory.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // Closeable resources in tests are intentionally unassigned; closing is handled by test infrastructure.

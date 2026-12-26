@@ -39,8 +39,6 @@ import java.util.regex.*;
  * <p class='bjava'>
  * 	Object <jv>v</jv> = ValueParse.<jsm>parse</jsm>(SearchType.<jsf>NUMERIC</jsf>, <js>"42"</js>);  <jc>// BigDecimal("42")</jc>
  * </p>
- *
- * @since 10.0.0
  */
 final class ValueParse {
 

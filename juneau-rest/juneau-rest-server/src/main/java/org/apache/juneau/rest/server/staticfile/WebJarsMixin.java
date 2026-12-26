@@ -47,8 +47,6 @@ import org.apache.juneau.rest.server.util.*;
  * <p>
  * The mount path is pinned at the op level by {@code @RestGet(path="/webjars/*")}; a class-level
  * {@code @Rest(paths=...)} would be ignored under the mixin pattern.
- *
- * @since 10.0.0
  */
 @Rest
 public class WebJarsMixin {

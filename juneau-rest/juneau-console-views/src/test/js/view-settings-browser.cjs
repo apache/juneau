@@ -17,7 +17,7 @@
 
 /*
  * view-settings-browser.cjs - real-browser prober for the View Settings dialog layout and behaviour: the tab order,
- * the saved-views bar between the header and the tabs, the footer order, the View tab's two panes and its six-column
+ * the saved-filters bar between the header and the tabs, the footer order, the View tab's two panes and its six-column
  * grid (and the stacked three-column fallback at 400px), drag reorder, Find, select-versus-add on the Available list,
  * the restricted-tab dialog, and Rename's restore when deleting the old name fails.
  *
@@ -56,7 +56,19 @@ const MOUNT = (tabs) => {
 		{ data: 'priority', title: 'Priority', orderable: true, defaultVisible: false },
 		{ data: 'region', title: 'Region', defaultVisible: false }
 	];
-	const ctx = { viewDef: { id: 'vsbrowser', columns: catalog, columnConfig: tabs ? { tabs: tabs } : {} } };
+	// A stand-in grid: enough of the DataTables surface for the filter state to be read and applied.
+	const names = catalog.map((c) => c.data);
+	const state = { search: '', cols: {}, order: [[0, 'asc']] };
+	const cols = names.map((n, i) => ({ index: () => i, search(v) { if (arguments.length) { state.cols[n] = v == null ? '' : String(v); return this; } return state.cols[n] || ''; } }));
+	const dt = {
+		search(v) { if (arguments.length) { state.search = String(v); return this; } return state.search; },
+		column: (i) => cols[i],
+		order(v) { if (arguments.length) { state.order = v; return this; } return state.order; },
+		draw() { return this; },
+		on() { return dt; }
+	};
+	const ctx = { viewDef: { id: 'vsbrowser', columns: catalog, columnConfig: tabs ? { tabs: tabs } : {}, defaultOrder: [{ data: 'name', dir: 'asc' }] },
+		dataTable: dt, optsColumns: names.map((n) => ({ data: n })), activeState: {}, clientFiltered: false, redraw() { /* nothing to fetch */ } };
 	window.__ctx = ctx;
 	// No live grid in this fixture: give Apply something to rebuild so it reports success.
 	table.__juneauCtx = ctx;
@@ -86,9 +98,9 @@ const LAYOUT = () => {
 		tabs: Array.prototype.map.call(document.querySelectorAll('.juneau-config-tab'), (b) => b.textContent),
 		nav: dialog?.dataset.nav ?? null,
 		hostChildren: kids,
-		headerBeforeBar: !!(q('.juneau-view-dialog-header') && q('.juneau-config-saved-bar')
-			&& q('.juneau-view-dialog-header').getBoundingClientRect().bottom <= q('.juneau-config-saved-bar').getBoundingClientRect().top),
-		rowButtons: Array.prototype.map.call(document.querySelectorAll('.juneau-config-saved-bar > button'), (b) => b.textContent),
+		headerBeforeBar: !!(q('.juneau-view-dialog-header') && q('.juneau-config-filters-bar')
+			&& q('.juneau-view-dialog-header').getBoundingClientRect().bottom <= q('.juneau-config-filters-bar').getBoundingClientRect().top),
+		rowButtons: Array.prototype.map.call(document.querySelectorAll('.juneau-config-filters-bar > button'), (b) => b.textContent),
 		noMenu: !document.querySelector('.juneau-config-saved-more') && !document.querySelector('.juneau-config-saved-menu'),
 		actionsVisible: ['.juneau-config-rename', '.juneau-config-delete'].every((s) => { const e = document.querySelector(s); return !!e && e.offsetParent !== null; }),
 		saveDisabled: !!q('.juneau-config-save')?.disabled,
@@ -143,8 +155,8 @@ async function open(page, tabs) {
 	await page.evaluate(MOUNT, tabs || null);
 	await page.click(GEAR);
 	await page.waitForSelector('.juneau-config-tab[aria-selected="true"]', { timeout: 5000 });
-	// The saved-views listing resolves asynchronously; Rename/Delete settle once it has.
-	await page.waitForFunction(() => document.querySelector('.juneau-config-view-select')?.options.length >= 1, null, { timeout: 5000 });
+	// The saved-filters listing resolves asynchronously; Rename/Delete settle once it has.
+	await page.waitForFunction(() => document.querySelector('.juneau-config-filter-select')?.options.length >= 1, null, { timeout: 5000 });
 }
 
 async function behaviour(page) {
@@ -179,7 +191,8 @@ async function behaviour(page) {
 
 async function rename(page) {
 	const out = {};
-	const status = () => document.querySelector('.juneau-config-status')?.textContent ?? '';
+	const status = () => document.querySelector('.juneau-config-filters-error')?.textContent ?? '';
+	const announced = () => document.querySelector('.juneau-view-announcer')?.textContent ?? '';
 	const state = async () => page.evaluate(async () => {
 		const NS = window.JuneauViews;
 		const table = document.querySelector('table[data-juneau-view="vsbrowser"]');
@@ -187,7 +200,7 @@ async function rename(page) {
 		return {
 			views: l.views.map((v) => v.name).sort(),
 			active: l.active,
-			select: document.querySelector('.juneau-config-view-select').value,
+			select: document.querySelector('.juneau-config-filter-select').value,
 			renameDisabled: document.querySelector('.juneau-config-rename').disabled,
 			deleteDisabled: document.querySelector('.juneau-config-delete').disabled
 		};
@@ -197,7 +210,7 @@ async function rename(page) {
 	out.saveAsFieldOpen = await page.evaluate(() => !document.querySelector('.juneau-config-name-field').hidden);
 	await page.fill('.juneau-config-name-input', 'Mine');
 	await page.click('.juneau-config-name-ok');
-	await page.waitForFunction(() => document.querySelector('.juneau-config-view-select').value === 'Mine', null, { timeout: 5000 });
+	await page.waitForFunction(() => document.querySelector('.juneau-config-filter-select').value === 'Mine', null, { timeout: 5000 });
 	out.afterSaveAs = await state();
 	out.saveAsFieldClosed = await page.evaluate(() => document.querySelector('.juneau-config-name-field').hidden);
 
@@ -212,7 +225,7 @@ async function rename(page) {
 	out.renameOkLabel = await page.evaluate(() => document.querySelector('.juneau-config-name-ok').textContent);
 	await page.fill('.juneau-config-name-input', 'Theirs');
 	await page.click('.juneau-config-name-ok');
-	await page.waitForFunction(() => (document.querySelector('.juneau-config-status')?.textContent || '').startsWith('Rename failed'), null, { timeout: 5000 });
+	await page.waitForFunction(() => (document.querySelector('.juneau-config-filters-error')?.textContent || '').startsWith('Rename failed'), null, { timeout: 5000 });
 	out.failedStatus = await page.evaluate(status);
 	out.afterFailedRename = await state();
 
@@ -220,8 +233,9 @@ async function rename(page) {
 	await page.evaluate(() => { window.JuneauViews.persistence['delete'] = window.__realDelete; });
 	await page.fill('.juneau-config-name-input', 'Theirs');
 	await page.click('.juneau-config-name-ok');
-	await page.waitForFunction(() => document.querySelector('.juneau-config-view-select').value === 'Theirs', null, { timeout: 5000 });
-	out.okStatus = await page.evaluate(status);
+	await page.waitForFunction(() => document.querySelector('.juneau-config-filter-select').value === 'Theirs', null, { timeout: 5000 });
+	await page.waitForFunction(() => (document.querySelector('.juneau-view-announcer')?.textContent || '') !== '', null, { timeout: 5000 });
+	out.okStatus = await page.evaluate(announced);
 	out.afterRename = await state();
 	return out;
 }
@@ -232,7 +246,7 @@ async function applyCloses(page) {
 	await page.click('.juneau-config-saveas');
 	await page.fill('.juneau-config-name-input', 'foo');
 	await page.click('.juneau-config-name-ok');
-	await page.waitForFunction(() => document.querySelector('.juneau-config-view-select').value === 'foo', null, { timeout: 5000 });
+	await page.waitForFunction(() => document.querySelector('.juneau-config-filter-select').value === 'foo', null, { timeout: 5000 });
 	out.openBeforeApply = await page.evaluate(() => !!document.querySelector('.juneau-config-dialog'));
 	await page.click('.juneau-config-apply');
 	await page.waitForTimeout(300);
@@ -250,23 +264,23 @@ async function saveFlow(page) {
 	const visible = (sel) => page.evaluate((s) => { const e = document.querySelector(s); return !!e && e.offsetParent !== null; }, sel);
 	out.saveDisabledOnDefault = await page.evaluate(() => document.querySelector('.juneau-config-save').disabled);
 	out.rowSameLine = await page.evaluate(() => {
-		const tops = ['.juneau-config-view-select', '.juneau-config-save', '.juneau-config-saveas', '.juneau-config-rename', '.juneau-config-delete']
+		const tops = ['.juneau-config-filter-select', '.juneau-config-save', '.juneau-config-saveas', '.juneau-config-rename', '.juneau-config-delete']
 			.map((s) => Math.round(document.querySelector(s).getBoundingClientRect().top));
 		return Math.max.apply(null, tops) - Math.min.apply(null, tops) < 8;
 	});
 	await page.click('.juneau-config-saveas');
 	out.fieldVisible = await visible('.juneau-config-name-input');
-	out.selectHiddenWhileNaming = !(await visible('.juneau-config-view-select'));
+	out.selectHiddenWhileNaming = !(await visible('.juneau-config-filter-select'));
 	out.prefill = await page.evaluate(() => document.querySelector('.juneau-config-name-input').value);
 	out.placeholder = await page.evaluate(() => document.querySelector('.juneau-config-name-input').placeholder);
 	out.hasLabel = await page.evaluate(() => !!document.querySelector('.juneau-config-name-label')?.textContent);
 	await page.keyboard.press('Escape');
-	out.escCancelled = (await visible('.juneau-config-view-select')) && !(await visible('.juneau-config-name-input'));
+	out.escCancelled = (await visible('.juneau-config-filter-select')) && !(await visible('.juneau-config-name-input'));
 	out.dialogSurvivesEsc = await visible('.juneau-config-dialog');
 	await page.click('.juneau-config-saveas');
 	await page.fill('.juneau-config-name-input', 'Bar');
 	await page.keyboard.press('Enter');
-	await page.waitForFunction(() => document.querySelector('.juneau-config-view-select').value === 'Bar', null, { timeout: 5000 });
+	await page.waitForFunction(() => document.querySelector('.juneau-config-filter-select').value === 'Bar', null, { timeout: 5000 });
 	out.enterSaved = true;
 	out.saveEnabledOnNamed = await page.evaluate(() => !document.querySelector('.juneau-config-save').disabled);
 	await page.click('.juneau-config-saveas');

@@ -49,15 +49,16 @@ class DashboardRest_Test extends TestBase {
 			.hasCard("daily", "chart").hasCard("by-reason", "chart").hasCard("by-weekday", "chart").hasCard("share", "chart")
 			.publishes("daily", "zoom:daily");
 		var d = page.contract().getMap("dashboard");
-		assertBean(d, "id,title,grid,status{length,0}", "overview,Order issues,2,{1,data:orders}");
-		assertBean(d, "panels{length,0{card,span},1{card,span},2{card,span}}", "{3,{daily,2},{by-reason,1},{by-weekday,1}}");
+		assertBean(d, "id,title,grid,editable,layoutVersion,status{length,0}", "overview,Order issues,2,true,1,{1,data:orders}");
+		assertBean(d, "panels{length,0{card,span,required},1{card,span},2{card,span}}",
+			"{3,{daily,2,true},{by-reason,1},{by-weekday,1}}");
 		assertBean(d, "rail{side,width,sections{length,0{kind,id,custom,defaultPreset},1{kind,id},2{kind,id,source,dim},3{kind,card},4{kind,id,name}}}",
 			"{left,280,{5,{range,range,true,30d},{search,q},{choice,reasons,orders,reason},{card,share},{custom,late,petstore.late}}}");
 		assertBean(d, "persist{ns,version,shareLink,topics{length,0,1,2,3}}",
 			"{petstore.dashboard,1,true,{4,filter:range,filter:q,filter:reasons,zoom:daily}}");
 		// The source entry; the page script and the dashboard runtime both load.
 		assertBean(page.contract().getList("dataSources").getMap(0), "id,kind,url,subscribes{length}", "orders,source,/console/dev/dashboard/series/ok,{4}");
-		assertContainsAll(html, "/console/dev/dashboard/dashboard.js", "juneau-dashboard.js", BASE + "/series/ok");
+		assertContainsAll(html, "/console/dev/dashboard/dashboard.js", "juneau-dashboard.js", "juneau-dashboard-layout.js", BASE + "/series/ok");
 	}
 
 	@Test void a02_builderOnly() throws Exception {

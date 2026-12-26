@@ -107,6 +107,8 @@ public class ConfigMap implements ConfigStoreListener {
 					if (c == '[') {
 						var i1 = l.indexOf('[');
 						var i2 = l.indexOf(']');
+						if (i2 < i1)
+							throw new ConfigException("Invalid section name found in configuration:  %s", l);
 						name2 = l.substring(i1 + 1, i2).trim();
 						rawLine2 = l;
 						state = S2;

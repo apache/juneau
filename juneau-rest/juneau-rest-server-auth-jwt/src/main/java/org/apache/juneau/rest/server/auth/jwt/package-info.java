@@ -64,7 +64,5 @@
  * 	<li class='link'><a class="doclink" href="https://datatracker.ietf.org/doc/html/rfc7517">RFC 7517 — JSON Web Key</a>
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerAuthGuards">AuthN Guards — Bearer / API-Key / JWT</a>
  * </ul>
- *
- * @since 10.0.0
  */
 package org.apache.juneau.rest.server.auth.jwt;

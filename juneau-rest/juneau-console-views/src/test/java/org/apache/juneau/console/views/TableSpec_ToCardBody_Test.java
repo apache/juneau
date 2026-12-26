@@ -16,7 +16,7 @@
  */
 package org.apache.juneau.console.views;
 
-import static org.apache.juneau.bct.BctAssertions.assertSize;
+import static org.apache.juneau.bct.BctAssertions.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.*;
@@ -196,10 +196,22 @@ class TableSpec_ToCardBody_Test extends TestBase {
 			assertFalse(body.containsKey(key), key);
 	}
 
-	@Test void b03_savedViewsInRibbon_emittedOnlyWhenFalse() {
-		assertFalse(minimal().toCardBody().containsKey("savedViewsInRibbon"));
-		assertFalse(minimal().savedViewsInRibbon(true).toCardBody().containsKey("savedViewsInRibbon"));
-		assertEquals(false, minimal().savedViewsInRibbon(false).toCardBody().get("savedViewsInRibbon"));
+	@Test void b03_savedFiltersInRibbon_emittedOnlyWhenFalse() {
+		assertFalse(minimal().toCardBody().containsKey("savedFiltersInRibbon"));
+		assertFalse(minimal().savedFiltersInRibbon(true).toCardBody().containsKey("savedFiltersInRibbon"));
+		assertEquals(false, minimal().savedFiltersInRibbon(false).toCardBody().get("savedFiltersInRibbon"));
+	}
+
+	@Test void b04_presetsAndDefaultEmitted() {
+		var b = minimal()
+			.filterPreset(FilterPreset.create("open").label("Open").filter("pod", "placed"))
+			.defaultFilter("open").toCardBody();
+		assertBean(b, "defaultFilter,filterPresets{length,0{id,label,filter{columns{pod}}}}", "open,{1,{open,Open,{{placed}}}}");
+	}
+
+	@Test void b05_absentWhenUnset() {
+		assertFalse(minimal().toCardBody().containsKey("filterPresets"));
+		assertFalse(minimal().toCardBody().containsKey("defaultFilter"));
 	}
 
 	@Test void b02_viewKeys_emittedWhenSet() {
@@ -325,9 +337,9 @@ class TableSpec_ToCardBody_Test extends TestBase {
 	}
 
 	@Test void b02k_urlStateConfig_isDeepCopiedOnInputAndOnEmit() {
-		var params = new java.util.HashMap<String,Object>();
+		var params = new HashMap<String,Object>();
 		params.put("start", "from");
-		var cfg = new java.util.HashMap<String,Object>();
+		var cfg = new HashMap<String,Object>();
 		cfg.put("params", params);
 		var t = minimal().urlState("window", cfg);
 		params.put("start", "mutated");
@@ -341,7 +353,7 @@ class TableSpec_ToCardBody_Test extends TestBase {
 		((Map<String,Object>)emitted.get("window")).put("param", "x");
 		assertEquals(expected, t.toCardBody().get("urlState"));
 		// Same for a flat config.
-		var flat = new java.util.HashMap<String,Object>();
+		var flat = new HashMap<String,Object>();
 		flat.put("param", "pid");
 		var t2 = minimal().urlState("ids", flat);
 		flat.put("param", "mutated");

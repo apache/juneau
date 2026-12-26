@@ -49,8 +49,6 @@ import org.apache.juneau.http.remote.*;
  * &rarr; {@code http} downgrade (see {@link RedirectSecurity#shouldStripCredentials(URI, URI)}); otherwise they are
  * dropped for that hop.  A hop that returns to the first origin gets them back, but only when its method is {@code GET} or {@code HEAD}
  * (a {@code 307}/{@code 308} replay of a {@code POST} after leaving the first origin stays stripped).
- *
- * @since 10.0.0
  */
 public final class PolicyEnforcedRedirects {
 

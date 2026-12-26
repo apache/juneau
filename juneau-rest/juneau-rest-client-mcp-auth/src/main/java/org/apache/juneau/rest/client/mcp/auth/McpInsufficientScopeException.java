@@ -27,8 +27,6 @@ import static org.apache.juneau.commons.utils.Shorts.*;
  * {@link WwwAuthenticateChallenge}) so {@link McpStepUpAuthorizer} can compute the scope union, re-authorize, and retry.
  * It is deliberately <b>not</b> an {@link McpAuthException}: the transient step-up signal must be distinguishable from
  * the permanent authorization failure the authorizer ultimately throws when retries are exhausted.
- *
- * @since 10.0.0
  */
 public class McpInsufficientScopeException extends RuntimeException {
 

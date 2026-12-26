@@ -381,7 +381,6 @@ public class UonSerializerSession extends WriterSerializerSession implements Htt
 		ClassMeta<?> sType = null;			// The serialized type
 
 		aType = push2(attrName, o, eType);
-		boolean isRecursion = aType == null;
 
 		// Handle recursion
 		if (aType == null) {
@@ -451,8 +450,7 @@ public class UonSerializerSession extends WriterSerializerSession implements Htt
 			out.appendObject(o, false);
 		}
 
-		if (! isRecursion)
-			pop();
+		pop();   // A push is always paired with a pop, even when it returns null.
 		return out;
 	}
 }

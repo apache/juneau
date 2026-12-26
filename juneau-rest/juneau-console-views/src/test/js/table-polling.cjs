@@ -145,7 +145,7 @@ function makeTable() {
 	dt.land = function () {
 		const cancelled = (handlers['preDraw.dt'] || [])
 			.map(function (fn) { return fn({ target: table }); })
-			.some(function (r) { return r === false; });
+			.includes(false);
 		if (cancelled) return false;
 		dt.fire('draw.dt');
 		return true;
@@ -247,7 +247,7 @@ const out = {};
 	tick(7000);
 	out.default_labelAfter7s = indicator.dataset.jcTip;
 	out.default_stateAfter7s = indicator.dataset.state;
-	out.default_neverSaysPaused = indicator.dataset.jcTip.indexOf('Paused') < 0;
+	out.default_neverSaysPaused = !indicator.dataset.jcTip.includes('Paused');
 	out.default_noVisibleText = indicator.textContent === '' || indicator.textContent === undefined;
 
 	redrawDiscardsChildRow(open);
@@ -319,7 +319,7 @@ const out = {};
 	fireIntervalsWithPeriod(5000);
 	out.stale_pollStillRunsAfterOrphanedMarker = f.dt.reloads === before + 1;
 	tick(3000);
-	out.stale_pillIsNotStuckOnPaused = indicator.dataset.jcTip.indexOf('Paused') < 0;
+	out.stale_pillIsNotStuckOnPaused = !indicator.dataset.jcTip.includes('Paused');
 }
 
 // ----------------------------------------------------------------------------------------------------------------

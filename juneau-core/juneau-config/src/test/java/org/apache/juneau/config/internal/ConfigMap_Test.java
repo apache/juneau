@@ -23,6 +23,7 @@ import java.util.concurrent.*;
 import java.util.concurrent.atomic.*;
 
 import org.apache.juneau.config.format.*;
+import org.apache.juneau.marshall.*;
 import org.apache.juneau.config.store.*;
 import org.junit.jupiter.api.*;
 
@@ -95,5 +96,10 @@ class ConfigMap_Test {
 		cm.load("[S1]\na = base\nb = 2\n", true);
 		assertEquals("stage", cm.getEntry("S1", "a").getValue());
 		assertEquals("2", cm.getEntry("S1", "b").getValue());
+	}
+
+	@Test void a99_sectionHeaderWithoutClosingBracket_throwsConfigException() {
+		var s = MemoryStore.create().build();
+		assertThrows(ConfigException.class, () -> new ConfigMap(s, "A99.cfg", "k0 = v0\n  [S1\n[S2]\nk1 = v1\n"));
 	}
 }

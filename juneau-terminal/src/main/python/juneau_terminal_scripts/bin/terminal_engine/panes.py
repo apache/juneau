@@ -92,7 +92,7 @@ def equalize(win, agent, excl=""):
 
 def border_setup(win):
     """Turn the window's border line on (top) when it is off, remembering the prior setting; blank the border of every non-toolkit pane."""
-    if not show_option(win, "@tmux_border_prev", "w"):
+    if not show_option(win, "@tmux_border_prev", "w"):  # NOSONAR python:S1192 - a tmux option name spelled out where it is used
         if tmux_out("display-message", "-p", "-t", win, "#{pane-border-status}") != "off":
             return
         cur = show_option(win, "pane-border-status", "w")
@@ -156,7 +156,7 @@ def cmd_equalize(target, closing=False):
     return 0
 
 
-def cmd_close(target="--kept"):
+def cmd_close(target="--kept"):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
     rows = pane_rows()
     if target != "--kept":
         target = pct(target)
@@ -209,7 +209,7 @@ def resolve_pane(t):
     return None
 
 
-def parse_copy_args(argv):
+def parse_copy_args(argv):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
     """(target, lines-or-None) from `PANE|TITLE [-n LINES]`; UsageError when malformed."""
     target = ""
     n = ""

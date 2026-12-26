@@ -346,7 +346,7 @@ const CASES = [
 		await page.fill('.juneau-term-search', 'line 007');
 		await page.press('.juneau-term-search', 'Enter');
 		await page.waitForFunction(function () {
-			return Array.from(document.querySelectorAll('.xterm-rows > div')).some(function (d) { return d.textContent.indexOf('line 007') >= 0; });
+			return Array.from(document.querySelectorAll('.xterm-rows > div')).some(function (d) { return d.textContent.includes('line 007'); });
 		}, null, { timeout: 5000 });
 		const st = await page.evaluate(function () {
 			return { follow: document.querySelector('.juneau-term-follow').getAttribute('aria-pressed') === 'true', invalid: document.querySelector('.juneau-term-search').getAttribute('aria-invalid') };
@@ -657,9 +657,9 @@ const CASES = [
 		await page.evaluate(function () { window.__h.roles.nudge({ end: 13 }, {}, { id: 'card1' }); });
 		expect(await waitRequest(n, first, 1200) >= 0, 'only the nudge can explain a fetch inside the 3000 ms poll: ' + n.urls.slice(first).join(' '));
 		expect(n.urls[first] === '?from=7', 'resumes from the previous next: ' + n.urls[first]);
-		await page.waitForFunction(function () { return window.__delays.slice(window.__mark).indexOf(5000) >= 0; }, null, { timeout: 3000 });
+		await page.waitForFunction(function () { return window.__delays.slice(window.__mark).includes(5000); }, null, { timeout: 3000 });
 		await page.evaluate(function () { window.__mark = window.__delays.length; window.__bridge({ state: 'closed' }); });
-		await page.waitForFunction(function () { return window.__delays.slice(window.__mark).indexOf(3000) >= 0; }, null, { timeout: 3000 });
+		await page.waitForFunction(function () { return window.__delays.slice(window.__mark).includes(3000); }, null, { timeout: 3000 });
 		await page.evaluate(function () { window.__h.destroy({ id: 'card1' }, document.getElementById('host')); });
 	}],
 	['b20_wildcardNudgeTopicNeverLinks', async function (page) {

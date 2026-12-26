@@ -42,8 +42,6 @@ import org.apache.juneau.console.widgets.Op;
  * 			VisibilityRule.<jsm>when</jsm>(<js>"status"</js>).in(<js>"open"</js>, <js>"acked"</js>),
  * 			VisibilityRule.<jsm>when</jsm>(<js>"facts.viewer.roles"</js>).contains(<js>"oncall"</js>));
  * </p>
- *
- * @since 10.0.0
  */
 @BeanType(properties="field,op,value")
 public final class VisibilityRule {

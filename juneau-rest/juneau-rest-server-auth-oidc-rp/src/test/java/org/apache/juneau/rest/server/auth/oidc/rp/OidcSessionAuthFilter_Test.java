@@ -35,8 +35,6 @@ import jakarta.servlet.http.*;
  * <p>
  * Uses {@link MockServletRequest} to drive the filter with controlled cookie arrays,
  * covering the null-cookies, no-matching-cookie, blank-value, and unknown-session branches.
- *
- * @since 10.0.0
  */
 class OidcSessionAuthFilter_Test extends TestBase {
 

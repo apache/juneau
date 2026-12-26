@@ -66,8 +66,6 @@ import org.apache.juneau.commons.reflect.*;
  * 	<li class='jc'>{@link org.apache.juneau.marshall.objecttools.ObjectIntrospector}
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/ObjectTools">Object Tools</a>
  * </ul>
- *
- * @since 10.0.0
  */
 public class IntrospectableSettings {
 

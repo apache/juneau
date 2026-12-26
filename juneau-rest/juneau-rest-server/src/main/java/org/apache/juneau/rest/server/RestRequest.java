@@ -38,6 +38,7 @@ import java.time.temporal.*;
 import java.util.*;
 import java.util.concurrent.atomic.*;
 import java.util.function.*;
+import java.util.regex.*;
 import java.util.stream.*;
 
 import org.apache.juneau.bean.openapi3.OpenApi;
@@ -185,7 +186,7 @@ import jakarta.servlet.http.*;
  *
  */
 @SuppressWarnings({
-	"java:S3776", // checkPreconditions() walks the chained RFC 7232 If-Match/If-Unmodified-Since/If-None-Match/If-Modified-Since steps in order; splitting would obscure the precedence rules
+	"java:S3776", // checkPreconditions() walks the chained RFC 7232 If-Match/If-Unmodified-Since/If-None-Match/If-Modified-Since steps in order; splitting would obscure the precedence rules; isPlainHost() is one character-class scan that reads best as a single method
 	"java:S6539", // Collection.toArray() usage intentional
 	"javabugs:S2259", // Null accesses are guarded by nn() checks; Sonar's flow analysis does not track nn() as a null guard
 	"rawtypes", // Collection constructed from ClassMeta.newInstance() is untyped.
@@ -685,7 +686,7 @@ public class RestRequest extends HttpServletRequestWrapper {
 		if (authorityPath == null) {
 			var scheme = inner.getScheme();
 			var port = inner.getServerPort();
-			var sb = new StringBuilder(inner.getScheme()).append("://").append(inner.getServerName());
+			var sb = new StringBuilder(inner.getScheme()).append("://").append(safeHost(inner.getServerName(), inner.getLocalName()));
 			if (! (port == 80 && eq(scheme, "http") || port == 443 && eq(scheme, "https")))
 				sb.append(':').append(port);
 			authorityPath = sb.toString();
@@ -712,9 +713,7 @@ public class RestRequest extends HttpServletRequestWrapper {
 			// Jetty returns the default charset instead of null if the character is not specified on the request.
 			var h = getHeaderParam("Content-Type").orElse(null);
 			if (nn(h)) {
-				var i = h.indexOf(";charset=");
-				if (i > 0)
-					charset = Charset.forName(h.substring(i + 9).trim());
+				charset = parseCharset(h);
 			}
 			if (charset == null)
 				charset = opContext.getDefaultCharset();
@@ -722,6 +721,94 @@ public class RestRequest extends HttpServletRequestWrapper {
 				charset = StandardCharsets.UTF_8;
 		}
 		return charset;
+	}
+
+	// The charset parameter, allowing optional whitespace around the separator and the equals sign.
+	private static final Pattern CHARSET_PARAM = Pattern.compile(";\\s*charset\\s*=", Pattern.CASE_INSENSITIVE);
+
+	/**
+	 * Extracts the charset from a <c>Content-Type</c> header value.
+	 *
+	 * @param contentType The header value.  Can be <jk>null</jk>.
+	 * @return The charset, or <jk>null</jk> if none is specified or the name is not usable.
+	 */
+	static Charset parseCharset(String contentType) {
+		if (contentType == null)
+			return null;
+		var m = CHARSET_PARAM.matcher(contentType);
+		if (! m.find())
+			return null;
+		var name = contentType.substring(m.end());
+		var j = name.indexOf(';');
+		if (j >= 0)
+			name = name.substring(0, j);
+		name = name.trim();
+		if (name.length() >= 2 && name.startsWith("\"") && name.endsWith("\""))
+			name = name.substring(1, name.length() - 1).trim();
+		try {
+			return Charset.forName(name);
+		} catch (IllegalArgumentException e) {
+			// IllegalCharsetNameException and UnsupportedCharsetException are both IllegalArgumentExceptions.
+			return null;
+		}
+	}
+
+	/**
+	 * Returns the host name if it is a plain host name or bracketed IPv6 literal, otherwise the fallback.
+	 *
+	 * @param host The host name reported by the container.
+	 * @param fallback The value to use when the host name is not usable.  Can be <jk>null</jk>.
+	 * @return The host to use in the authority.
+	 */
+	static String safeHost(String host, String fallback) {
+		var h = bracketIpv6(host);
+		if (isPlainHost(h))
+			return h;
+		var f = bracketIpv6(fallback);
+		if (isPlainHost(f))
+			return f;
+		return "localhost";
+	}
+
+	// Some containers report an IPv6 literal without brackets; a URI authority needs them.
+	private static String bracketIpv6(String h) {
+		return nn(h) && h.indexOf(':') >= 0 && ! h.startsWith("[") ? "[" + h + "]" : h;
+	}
+
+	private static boolean isPlainHost(String h) {
+		if (h == null || h.isEmpty() || h.length() > 255)
+			return false;
+		var start = 0;
+		var end = h.length();
+		if (h.charAt(0) == '[') {
+			if (h.charAt(end - 1) != ']')
+				return false;
+			start = 1;
+			end--;
+			for (var k = start; k < end; k++) {
+				var c = h.charAt(k);
+				if (! (c == ':' || c == '.' || c == '%' || c == '-' || c == '_' || Character.digit(c, 16) >= 0 || c < 128 && Character.isLetterOrDigit(c)))
+					return false;
+			}
+			return end > start;
+		}
+		for (var k = 0; k < end; k++) {
+			var c = h.charAt(k);
+			if (! (c < 128 && Character.isLetterOrDigit(c) || c == '.' || c == '-' || c == '_'))
+				return false;
+		}
+		return true;
+	}
+
+	/**
+	 * Formats a header for diagnostic output, replacing the values of credential-bearing headers.
+	 *
+	 * @param name The header name.
+	 * @param value The header value.
+	 * @return The formatted line.
+	 */
+	static String headerLine(String name, String value) {
+		return name + ": " + (RedactedHeaders.isCredentialLike(name) ? RedactedHeaders.REDACTED : value);
 	}
 
 	/**
@@ -821,7 +908,6 @@ public class RestRequest extends HttpServletRequestWrapper {
 	 * carried in the {@code requestId} log-context field.
 	 *
 	 * @return The resolved request id.  Never <jk>null</jk> (unless a custom id supplier returned <jk>null</jk>).
-	 * @since 10.0.0
 	 */
 	@Override /* Overridden from ServletRequest (jakarta.servlet-api 6.1+ default method) */
 	public String getRequestId() { return session.getRequestId(); }
@@ -2038,7 +2124,6 @@ public class RestRequest extends HttpServletRequestWrapper {
 	 *
 	 * @param value The result. Can be <jk>null</jk> to unset.
 	 * @return This object.
-	 * @since 10.0.0
 	 */
 	public RestRequest setAuthResult(AuthResult value) {
 		authResult = value;
@@ -2057,6 +2142,13 @@ public class RestRequest extends HttpServletRequestWrapper {
 	public boolean isUserInRole(String role) {
 		if (authResult != null && authResult.getRoles().contains(role))
 			return true;
+		// When an authenticator replaced the container's identity with a different principal, the container's roles
+		// belong to the earlier identity and are not consulted.
+		if (authResult != null && authResult.getPrincipal() != null) {
+			var upstream = super.getUserPrincipal();
+			if (upstream != null && ! Objects.equals(upstream.getName(), authResult.getPrincipal().getName()))
+				return false;
+		}
 		return super.isUserInRole(role);
 	}
 
@@ -2306,18 +2398,7 @@ public class RestRequest extends HttpServletRequestWrapper {
 	public String toString() {
 		var sb = new StringBuilder("\n").append(getRequestLine()).append("\n");
 		sb.append("---Headers---\n");
-		getHeaders().forEach(x -> sb.append("\t").append(x).append("\n"));
-		var m = getMethod();
-		if (eqa(m, "PUT", "POST")) {
-			try {
-				sb.append("---Content UTF-8---\n");
-				sb.append(content.asString()).append("\n");
-				sb.append("---Content Hex---\n");
-				sb.append(content.asSpacedHex()).append("\n");
-			} catch (Exception e1) {
-				sb.append(localizedMessage(e1));
-			}
-		}
+		getHeaders().forEach(x -> sb.append("\t").append(headerLine(x.getName(), x.getValue())).append("\n"));
 		return sb.toString();
 	}
 

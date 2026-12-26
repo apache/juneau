@@ -45,8 +45,6 @@ import jakarta.servlet.*;
  *
  * <p>
  * Mirrors {@code RestPathsRuntimeOverride_JettyMount_Test} for the embedded-Tomcat backend.
- *
- * @since 10.0.0
  */
 @org.apache.juneau.testing.TomcatMicroserviceTest
 @SuppressWarnings({

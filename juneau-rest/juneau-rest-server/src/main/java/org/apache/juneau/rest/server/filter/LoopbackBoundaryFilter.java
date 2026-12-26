@@ -42,8 +42,6 @@ import static org.apache.juneau.commons.utils.Shorts.*;
  * 	<li class='jc'>{@link RequestBoundaryFilter}
  * 	<li class='jc'>{@link SynchronizerToken}
  * </ul>
- *
- * @since 10.0.0
  */
 public class LoopbackBoundaryFilter extends RequestBoundaryFilter {
 

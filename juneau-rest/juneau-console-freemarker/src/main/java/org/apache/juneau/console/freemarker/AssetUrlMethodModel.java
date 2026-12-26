@@ -42,8 +42,6 @@ import freemarker.template.*;
  * <p class='bcode'>
  * 	&lt;script src="${assetUrl('/js/app.js')}"&gt;&lt;/script&gt;   &lt;#-- /js/app.js?v=1a2b3c4d --&gt;
  * </p>
- *
- * @since 10.0.0
  */
 public final class AssetUrlMethodModel implements TemplateMethodModelEx {
 

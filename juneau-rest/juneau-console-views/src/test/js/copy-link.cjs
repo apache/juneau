@@ -148,6 +148,29 @@ function makeTable(id) {
 	out.clickCalledExportedFnWithTableAndCtx = capturedArgs?.t === table && capturedArgs.c === ctx;
 })();
 
+// --- Scenario: a link past the cap is refused without touching the clipboard and announces why ------------------
+(async function tooLongLinkIsRefused() {
+	env.body.textContent = '';
+	const wrapper = env.el('div');
+	env.body.appendChild(wrapper);
+	const table = makeTable('only');
+	wrapper.appendChild(table);
+	const ctx = { viewDef: {} };
+	const saved = { copy: NS.urlState.copy, max: NS.urlState.MAX_SHARE_URL_LENGTH };
+	let copies = 0;
+	NS.urlState.copy = function () { copies++; return Promise.resolve(true); };
+	NS.urlState.MAX_SHARE_URL_LENGTH = 1;
+	const refused = await I.copyShareableUrl(table, ctx);
+	out.tooLongReason = refused.reason;
+	out.tooLongNotOk = refused.ok === false;
+	out.tooLongNotCopied = copies === 0;
+	NS.urlState.MAX_SHARE_URL_LENGTH = 4096;
+	const allowed = await I.copyShareableUrl(table, ctx);
+	out.withinCapCopied = allowed.ok === true && copies === 1;
+	NS.urlState.copy = saved.copy;
+	NS.urlState.MAX_SHARE_URL_LENGTH = saved.max;
+})();
+
 // --- Scenario: a rejected copy announces the failure instead of leaving an unhandled rejection -----------------
 (async function rejectedCopyAnnouncesFailure() {
 	env.body.textContent = '';
@@ -164,7 +187,7 @@ function makeTable(id) {
 	process.on('unhandledRejection', function () { unhandled = true; });
 	btn.dispatch('click', {});
 	I.copyShareableUrl = real;
-	await new Promise(function (r) { setTimeout(r, 20); });
+	await new Promise(function (r) { setTimeout(r, 40); });
 	const live = env.document.querySelector('.juneau-view-announcer');
 	out.rejectedCopyHandled = !unhandled;
 	out.rejectedCopyAnnounced = !!live && /Could not copy link/.test(live.textContent);

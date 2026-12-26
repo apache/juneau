@@ -35,8 +35,8 @@ import org.apache.juneau.rest.server.servlet.*;
  * (mirrors {@code HealthResource}).
  *
  * <p>
- * As with the mixin flavor, every endpoint is denied (403) until the importer registers a
- * {@link RestGuardList} bean. See {@link LoggersMixin} for details.
+ * As with the mixin flavor, every endpoint is denied (403) until the host sets
+ * {@link Rest#management() @Rest(management)}. See {@link LoggersMixin} for details.
  *
  * <h2 class='section'>Backend:</h2><ul>
  * 	<li>Drives {@link JulLogBackend java.util.logging} by default; declare a Logback / Log4j2 backend
@@ -48,11 +48,9 @@ import org.apache.juneau.rest.server.servlet.*;
  * 	<li class='jc'>{@link LoggersManager}
  * 	<li class='jc'>{@link LogBackend}
  * </ul>
- *
- * @since 10.0.0
  */
-@Rest(path="/loggers", guards=DenyAllGuard.class)
-public class LoggersResource extends BasicRestResource {
+@Rest(path="/loggers")
+public class LoggersResource extends BasicRestResource implements ManagementEndpoint {
 
 	private final LoggersManager manager = new LoggersManager();
 

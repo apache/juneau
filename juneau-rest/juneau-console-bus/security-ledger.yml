@@ -23,13 +23,13 @@ files:
     blob: b54482956d663f0b6f29d99f96ae93d814e0bb71
     tier: 1
     tier-source: rules
-    status: needs-review
+    status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: ""
+    note: "Bus session endpoints apply boundary or same-origin check, then session lookup bound to principal"
     depends-on:
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/json/JsonParserSession.java: d2480368982a4e275fe58d656b222644ee2b4006
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/RestContext.java: d9dc12f0a47753f5361359a1130f8c72b807a88a
@@ -52,10 +52,10 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: "Policy defaults to deny-all authorizer, same-origin check on, bounded sessions/frames/rates; topics validated by patterns; anyCaller and noSameOriginCheck are explicit opt-outs"
+    note: "Bus policy holder; authorizer denies by default, bounded sessions, queue, frame size and rate"
     depends-on:
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/filter/CsrfBoundary.java: 91ab902e6a06957494326ba16a41f262fcdced4c
       juneau-rest/juneau-rest-server:src/main/java/org/apache/juneau/rest/server/filter/CsrfTokens.java: e12412f7b869244c90ac619baf5a776cb03455f4
@@ -90,10 +90,10 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: Stream pump with a 64 KiB cap on the session body
+    note: Stream pump and session body reader capped at 64 KiB
     depends-on:
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/sse/SseParserSession.java: f5001aa93c759b49a2e3ee0e57eb926e53f1f138
   src/main/java/org/apache/juneau/console/bus/FrameSink.java:
@@ -127,10 +127,10 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: "SseFrameSink: plain library class with accessors and helpers in module juneau-console-bus"
+    note: Frame sink with bounded pending count and slow-consumer close
     depends-on:
       juneau-core/juneau-marshall:src/main/java/org/apache/juneau/marshall/sse/SseParserSession.java: f5001aa93c759b49a2e3ee0e57eb926e53f1f138
   src/main/java/org/apache/juneau/console/bus/UpstreamHandler.java:

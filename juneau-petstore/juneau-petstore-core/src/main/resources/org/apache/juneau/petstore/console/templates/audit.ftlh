@@ -17,6 +17,7 @@
 <@card type="datatables" id="audit">{
   dataMode: 'server',
   dataUrl: '/console/ops/audit/query',
+  stickyHeader: '40vh',
   columnConfig: true,
   defaultOrder: [{ key: 'at', dir: 'desc' }],
   detail: {"mode":"inline","title":"{action} {entity} {entityId}","labels":{"id":"Id","at":"When","actor":"Actor","action":"Action","entity":"Entity","entityId":"Id","detail":"Detail"},"tabs":[{"id":"details","kind":"fields","title":"Details","fields":["id","at","actor","action","entity","entityId","detail"]}]},
@@ -31,7 +32,7 @@
   ],
   ribbon: [
     { type: 'search', id: 'search', group: 'search' },
-    { type: 'export', id: 'export', group: 'export', buttons: [ 'copy', 'csv' ] },
+    { type: 'export', id: 'export-buttons', group: 'export', mode: 'buttons', buttons: [ 'export-copy', 'csv' ] },
     { type: 'linkButton', id: 'link', group: 'export' },
     { type: 'collapseAll', id: 'collapse', group: 'viewing' },
     { type: 'columnSettings', id: 'columns', group: 'viewing' },

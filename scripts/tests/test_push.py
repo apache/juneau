@@ -1507,7 +1507,8 @@ class TestUvCacheCheck:
         calls = self._record(monkeypatch, push_module)
 
         assert self._verdict(push_module).status == "pass"
-        assert len(calls) == 2 and all("--offline" in c for c in calls)
+        assert len(calls) == 2
+        assert all("--offline" in c for c in calls)
 
     def test_offline_failure_retries_online(self, push_module, monkeypatch):
         _which_only(monkeypatch, {"uv"})

@@ -49,7 +49,7 @@ import org.junit.jupiter.api.*;
  */
 class BasicApiDocs_TransitiveDedupe_Test extends TestBase {
 
-	@Rest(mixins={SwaggerUiMixin.class, RedocMixin.class})
+	@Rest(management="DELEGATE", mixins={SwaggerUiMixin.class, RedocMixin.class})
 	public static class A extends BasicRestServlet {
 		private static final long serialVersionUID = 1L;
 	}

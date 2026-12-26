@@ -133,10 +133,14 @@ final class RawContentSinkScanner {
 		VIEWS_JS_DIR + "/juneau-config.js",
 		VIEWS_JS_DIR + "/juneau-icons.js",
 		VIEWS_JS_DIR + "/juneau-renders.js",
+		// The SVG drawing kit turns author data into markup, so it must stay sink-free.
+		VIEWS_JS_DIR + "/juneau-svg.js",
 		// The DataRegistry runtime moves row data between cards, so it must stay sink-free.
 		VIEWS_JS_DIR + "/juneau-data.js",
 		VIEWS_JS_DIR + "/juneau-views.js",
 		VIEWS_JS_DIR + "/juneau-ribbon.js",
+		VIEWS_JS_DIR + "/juneau-grid.js",
+		VIEWS_JS_DIR + "/juneau-colayout.js",
 		VIEWS_JS_DIR + "/juneau-helpers.js",
 		// The REGION RUNTIME.  Omitted until the region emitter landed, which is backwards: this is the one shipped asset that
 		// takes an author-supplied populator NAME off a DOM attribute and hands a container to author-registered
@@ -157,6 +161,10 @@ final class RawContentSinkScanner {
 		CONSOLE_JS_DIR + "/juneau-badges.js",
 		// The dashboard runtime renders share-link and saved-state values and data-source dict values, so it must stay sink-free.
 		CONSOLE_JS_DIR + "/juneau-dashboard.js",
+		// The layout runtime moves and labels dashboard panels from saved state, so it must stay sink-free.
+		CONSOLE_JS_DIR + "/juneau-dashboard-layout.js",
+		// The connection runtime renders bridge state and card titles into the chip and stale markers, so it must stay sink-free.
+		CONSOLE_JS_DIR + "/juneau-connection.js",
 		VIEWS_JS_DIR + "/juneau-bus.js",
 		VIEWS_JS_DIR + "/juneau-model.js",
 		VIEWS_JS_DIR + "/juneau-model-inline.js",

@@ -32,8 +32,6 @@ import org.opensaml.security.credential.*;
 /**
  * Tests for bearer {@code <SubjectConfirmation>} / {@code <SubjectConfirmationData>} validation in
  * {@link SamlAssertionValidator}, enabled by configuring the expected {@code Recipient} (ACS URL).
- *
- * @since 10.0.0
  */
 class SamlAssertionValidator_SubjectConfirmation_Test extends TestBase {
 

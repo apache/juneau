@@ -876,7 +876,7 @@ test('i07_splitIsCodePointSafe', function (t) {
 	expect(d[0] === 'a'.repeat(4094), 'the emoji is not split: first frame ends ' + JSON.stringify(d[0].slice(-3)));
 	expect(d[1] === '\u{1F600}b', 'second frame: ' + JSON.stringify(d[1]));
 	for (const f of d)
-		expect(enc.encode(f).length <= 4096 && f.indexOf('\uFFFD') < 0, 'every frame is whole UTF-8 within 4096 bytes');
+		expect(enc.encode(f).length <= 4096 && !f.includes('\uFFFD'), 'every frame is whole UTF-8 within 4096 bytes');
 });
 
 test('i08_escEscDisarms', function (t) {

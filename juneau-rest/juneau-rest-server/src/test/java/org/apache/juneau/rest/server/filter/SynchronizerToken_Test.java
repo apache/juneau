@@ -25,8 +25,6 @@ import org.junit.jupiter.api.*;
 
 /**
  * Tests for {@link SynchronizerToken}.
- *
- * @since 10.0.0
  */
 class SynchronizerToken_Test extends TestBase {
 

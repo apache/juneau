@@ -65,8 +65,6 @@ import org.apache.juneau.rest.mock.classic.*;
  * The {@link org.apache.juneau.rest.server.processor.ResponseProcessorList} partition pass (added in
  * 10.0.0) then automatically repositions the renderer before
  * {@link org.apache.juneau.rest.server.processor.SerializedPojoProcessor} in the chain.
- *
- * @since 10.0.0
  */
 public abstract class ViewIntegrationTestBase extends TestBase {
 

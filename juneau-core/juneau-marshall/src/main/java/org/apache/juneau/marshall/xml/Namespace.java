@@ -44,6 +44,11 @@ public class Namespace {
 	private static final ConcurrentHashMap<String,Namespace> CACHE = new ConcurrentHashMap<>();
 
 	/**
+	 * Maximum number of name/URI pairs held in the static cache.
+	 */
+	static final int MAX_CACHE_SIZE = 1000;
+
+	/**
 	 * Converts the specified object into a {@link Namespace} object.
 	 *
 	 * <p>
@@ -155,10 +160,18 @@ public class Namespace {
 		var n = CACHE.get(key);
 		if (n == null) {
 			n = new Namespace(key, name, uri);
+			// Beyond the cache bound, return an uncached instance so the static cache cannot grow without limit.
+			if (CACHE.size() >= MAX_CACHE_SIZE)
+				return n;
 			var n2 = CACHE.putIfAbsent(key, n);
 			return (n2 == null ? n : n2); // HTT: n2 != null branch requires concurrent first-load race
 		}
 		return n;
+	}
+
+	// Package-private for tests that fill the cache to its bound.
+	static void clearCache() {
+		CACHE.clear();
 	}
 
 	final String key;
@@ -190,6 +203,16 @@ public class Namespace {
 	 * @return The namespace URI, or <jk>null</jk> if it was not specified.
 	 */
 	public String getUri() { return uri; }
+
+	@Override /* Overridden from Object */
+	public boolean equals(Object o) {
+		return o instanceof Namespace o2 && eq(key, o2.key);
+	}
+
+	@Override /* Overridden from Object */
+	public int hashCode() {
+		return key.hashCode();
+	}
 
 	@Override /* Overridden from Object */
 	public String toString() {

@@ -24,8 +24,6 @@ import org.junit.jupiter.api.*;
  * Validates {@link StaticFilesMixin} deployed as a <em>standalone</em> resource the user extends {@code StaticFilesMixin} directly and the
  * inherited op-level {@code @RestGet(path="/${juneau.staticfiles.path:static}/*")} declares the
  * mount point without any additional configuration.
- *
- * @since 10.0.0
  */
 class StaticFilesMixin_Standalone_Test extends TestBase {
 

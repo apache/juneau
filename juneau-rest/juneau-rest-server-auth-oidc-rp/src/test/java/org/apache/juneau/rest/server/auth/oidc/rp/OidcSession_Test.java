@@ -28,8 +28,6 @@ import org.junit.jupiter.api.*;
 
 /**
  * Tests for {@link OidcSession} &mdash; compact-constructor edge cases.
- *
- * @since 10.0.0
  */
 class OidcSession_Test extends TestBase {
 

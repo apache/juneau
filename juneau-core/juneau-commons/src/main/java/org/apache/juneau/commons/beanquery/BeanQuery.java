@@ -65,8 +65,6 @@ import java.util.stream.*;
  * <p>
  * The HTTP-binding {@code BeanQueryRequest} ({@code juneau-rest-common}) extends this class and adds the
  * {@code @Query} bindings.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192" // Duplicated argument-name literals read more clearly inline than as constants.
@@ -273,8 +271,6 @@ public class BeanQuery {
 	 * 	BeanQuery.<jsm>create</jsm>().or(<jv>g</jv> -&gt; <jv>g</jv>.eq(<js>"a"</js>, 1).eq(<js>"b"</js>, 2));
 	 * 	<jc>// -&gt; "$or(a=$eq(\"1\"),b=$eq(\"2\"))"</jc>
 	 * </p>
-	 *
-	 * @since 10.0.0
 	 */
 	public static final class GroupBuilder {
 
@@ -557,8 +553,6 @@ public class BeanQuery {
 	 * <p class='bjava'>
 	 * 	BeanQuery <jv>q</jv> = BeanQuery.<jsm>create</jsm>().eq(<js>"status"</js>, <js>"active"</js>).build();
 	 * </p>
-	 *
-	 * @since 10.0.0
 	 */
 	public static final class Builder {
 

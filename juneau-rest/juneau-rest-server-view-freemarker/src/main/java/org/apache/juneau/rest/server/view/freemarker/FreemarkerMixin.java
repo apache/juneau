@@ -203,8 +203,6 @@ import freemarker.template.*;
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/FreemarkerViewSupport">FreeMarker View Support</a>
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerComposition">REST Server — Mixins and Multi-Mount Paths</a>
  * </ul>
- *
- * @since 10.0.0
  */
 // @formatter:off
 @Rest(
@@ -222,7 +220,15 @@ public class FreemarkerMixin {
 	/** Default template-cache flag &mdash; {@code true} (production-safe). */
 	public static final boolean DEFAULT_CACHE_TEMPLATES = FreemarkerDispatcher.DEFAULT_CACHE_TEMPLATES;
 
-	/** Default field-exposure flag &mdash; {@code true} (public-field DTOs render out of the box). */
+	/**
+	 * Default field-exposure flag &mdash; {@code true} (public-field DTOs render out of the box).
+	 *
+	 * <p>
+	 * When {@code true}, the {@code public} fields of the objects placed in a view's attribute map are readable from
+	 * templates in addition to their getters, so any public field of a model object is visible to the template author.
+	 * Pass only view-model objects that are meant to be rendered, or set this to {@code false} through the builder's
+	 * {@code exposeFields(false)} so templates see getters only.
+	 */
 	public static final boolean DEFAULT_EXPOSE_FIELDS = FreemarkerDispatcher.DEFAULT_EXPOSE_FIELDS;
 
 	private static final Set<Class<? extends FreemarkerMixin>> SUBTYPES = new CopyOnWriteArraySet<>();

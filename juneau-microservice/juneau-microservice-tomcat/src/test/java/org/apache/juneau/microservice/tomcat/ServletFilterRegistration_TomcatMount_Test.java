@@ -41,8 +41,6 @@ import jakarta.servlet.http.*;
  * Starts a real embedded Tomcat through {@link TomcatServerComponent} and verifies that {@link ServletFilterRegistration} beans are
  * mounted on the requested URL patterns and dispatcher types, in the defined order, with the {@link AuthFilterChain}
  * mount re-expressed through the same path.
- *
- * @since 10.0.0
  */
 @org.apache.juneau.testing.TomcatMicroserviceTest
 @SuppressWarnings({

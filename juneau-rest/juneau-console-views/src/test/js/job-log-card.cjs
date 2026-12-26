@@ -113,7 +113,7 @@ function load(opts) {
 				url: String(url),
 				method: init?.method,
 				contentType: headers['Content-Type'] || null,
-				csrf: Object.values(headers).indexOf('tok') >= 0,
+				requestToken: Object.values(headers).includes('tok'),
 				body: init?.body ? JSON.parse(init.body) : null
 			});
 			return (opts.fetch || (() => ok(REF)))(String(url), init);
@@ -177,7 +177,7 @@ function focused(r) {
 	const a = r.env.getActive();
 	if (!a) return null;
 	for (const [k, sel] of [['submit', '.jc-joblog-submit'], ['newRun', '.jc-joblog-newrun'], ['output', '.jc-joblog-output'], ['input', '.jc-joblog-input']])
-		if (all(r, sel).indexOf(a) >= 0) return k;
+		if (all(r, sel).includes(a)) { return k; }
 	return 'other';
 }
 const out = {};
@@ -322,7 +322,7 @@ const out = {};
 		const cancelling = state(r);
 		await flush();
 		r.es[0].forceEmit('result', result('success', 'too late'));
-		out.cancel = { cancelling, fetches: r.fetches.map(f => ({ url: f.url, method: f.method, csrf: f.csrf, contentType: f.contentType, body: f.url === REF.cancelUrl ? f.body : undefined })), state: state(r), closed: r.es[0].readyState };
+		out.cancel = { cancelling, fetches: r.fetches.map(f => ({ url: f.url, method: f.method, requestToken: f.requestToken, contentType: f.contentType, body: f.url === REF.cancelUrl ? f.body : undefined })), state: state(r), closed: r.es[0].readyState };
 	} catch (e) { const c = { crash: String(e?.stack || e) }; out.cancel = c; }
 
 	// 9. Reload re-attach: the URL param matches the stored job.
@@ -523,9 +523,9 @@ const out = {};
 			await flush();
 			return { state: state(r), streams: r.es.length, fetches: r.fetches.map(f => f.url), stored: stored(r), errors: r.errors.length };
 		};
-		const cancel = await crossRef({ jobId: 'j1', streamUrl: '/jobs/j1/stream', cancelUrl: 'https://evil.test/jobs/j1/cancel' });
-		const stream = await crossRef({ jobId: 'j1', streamUrl: '//evil.test/jobs/j1/stream', cancelUrl: '/jobs/j1/cancel' });
-		const p = load({ search: '?job=j1', storage: { [KEY]: JSON.stringify({ jobId: 'j1', streamUrl: '/jobs/j1/stream', cancelUrl: 'https://evil.test/c' }) } });
+		const cancel = await crossRef({ jobId: 'j1', streamUrl: '/jobs/j1/stream', cancelUrl: 'https://other.test/jobs/j1/cancel' });
+		const stream = await crossRef({ jobId: 'j1', streamUrl: '//other.test/jobs/j1/stream', cancelUrl: '/jobs/j1/cancel' });
+		const p = load({ search: '?job=j1', storage: { [KEY]: JSON.stringify({ jobId: 'j1', streamUrl: '/jobs/j1/stream', cancelUrl: 'https://other.test/c' }) } });
 		p.mount([CARD]);
 		await flush();
 		await clickSubmitButton(p);
@@ -539,7 +539,7 @@ const out = {};
 		await submit(abs);
 		await clickSubmitButton(abs);
 		await flush();
-		const absolute = { streams: abs.es.map(e => e.url), fetches: abs.fetches.map(f => ({ url: f.url, csrf: f.csrf })), phase: state(abs).phase };
+		const absolute = { streams: abs.es.map(e => e.url), fetches: abs.fetches.map(f => ({ url: f.url, requestToken: f.requestToken })), phase: state(abs).phase };
 		out.crossOrigin = { cancel, stream, poisoned, absolute };
 	} catch (e) { const c = { crash: String(e?.stack || e) }; out.crossOrigin = c; }
 
@@ -579,8 +579,8 @@ const out = {};
 			return { fetches: r.fetches.map(f => f.url), streams: r.es.length, state: state(r), errors: r.errors };
 		};
 		out.crossEndpoint = {};
-		for (const [k, ep] of [['backslash', String.raw`\evil.test/x`], ['protocolRelative', '//evil.test'], ['leadingSpace', ' //evil.test'],
-				['absolute', 'https://evil.test/jobs/rebuild'], ['sameOrigin', '/jobs/rebuild'],
+		for (const [k, ep] of [['backslash', String.raw`\other.test/x`], ['protocolRelative', '//other.test'], ['leadingSpace', ' //other.test'],
+				['absolute', 'https://other.test/jobs/rebuild'], ['sameOrigin', '/jobs/rebuild'],
 				['sameOriginQuery', '/jobs/x?a=b'], ['relative', 'jobs/x']])
 			out.crossEndpoint[k] = await tryEndpoint(ep);
 	} catch (e) { const c = { crash: String(e?.stack || e) }; out.crossEndpoint = c; }
@@ -667,7 +667,7 @@ const out = {};
 		const live = r => one(r, '.jc-joblog-output').getAttribute('aria-live');
 		const reattach = async (extra) => {
 			const timers = [];
-			const r = load({ search: '?job=j1', storage: { [KEY]: JSON.stringify(REF) }, timers, ...extra || {} });
+			const r = load({ search: '?job=j1', storage: { [KEY]: JSON.stringify(REF) }, timers, ...extra });
 			r.mount([CARD]);
 			await flush();
 			return { r, timers };
@@ -740,7 +740,7 @@ const out = {};
 			await flush();
 			await submit(r);
 			r.es[0].emit('result', result(outcome, message));
-			return { notes: one(r, 'textarea').value, outside: outside.textContent, errors: r.errors.filter(e => e.indexOf('E-JS-112') >= 0).length };
+			return { notes: one(r, 'textarea').value, outside: outside.textContent, errors: r.errors.filter(e => e.includes('E-JS-112')).length };
 		};
 		out.pageOutput = {
 			success: await run({ target: { field: 'notes' } }, 'success', 'indexed 4 shards'),

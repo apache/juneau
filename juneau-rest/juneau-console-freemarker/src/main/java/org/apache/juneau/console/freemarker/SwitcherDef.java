@@ -42,8 +42,6 @@ import org.apache.juneau.console.*;
  * 		.initialView(<js>"chart"</js>)
  * 		.toCardSpec();
  * </p>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192" // Map keys read more clearly inline than as constants.

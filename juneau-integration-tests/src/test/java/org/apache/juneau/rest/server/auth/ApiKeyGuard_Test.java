@@ -33,8 +33,6 @@ import org.junit.jupiter.api.*;
  * Validates {@link ApiKeyGuard} &mdash; header / query / cookie source configuration, the
  * {@code WWW-Authenticate: ApiKey realm="..."} challenge, principal stashing, store-throws path,
  * and builder validation.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S5778"  // assertThrows lambdas with chained calls; intermediate invocations do not throw in practice

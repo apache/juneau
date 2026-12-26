@@ -47,8 +47,6 @@ import org.junit.jupiter.api.*;
  * 	<li>The handler dispatches on {@code @RestOp(method="*")} &mdash; POST and PUT both work.
  * 	<li>The host's own endpoints remain reachable.
  * </ul>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S5778"  // assertThrows lambdas with chained calls; intermediate invocations do not throw in practice

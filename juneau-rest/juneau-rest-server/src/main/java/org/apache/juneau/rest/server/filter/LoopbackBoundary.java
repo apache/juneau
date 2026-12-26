@@ -182,8 +182,6 @@ import jakarta.servlet.http.*;
  * 	<li class='jc'>{@link LoopbackBoundaryFilter}
  * 	<li class='jc'>{@link SynchronizerToken}
  * </ul>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192" // Duplicate string literals are HTTP header names (e.g. Origin); a constant per header would obscure the wire contract.

@@ -66,7 +66,6 @@ import org.openjdk.jmh.runner.options.*;
  * 	      -Dexec.mainClass=org.apache.juneau.marshall.microbench.observability.ObservabilityNoopBenchmark
  * </pre>
  *
- * @since 10.0.0
  * @see MetricsRecorder
  * @see TracerHook
  * @see NoOpMetricsRecorder

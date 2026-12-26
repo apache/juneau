@@ -82,8 +82,6 @@ import org.apache.juneau.commons.bean.*;
  * 	<li class='jc'>{@link org.apache.juneau.console.widgets.ModalDef}
  * 	<li class='jc'>{@link IdempotencyKey}
  * </ul>
- *
- * @since 10.0.0
  */
 @BeanType(properties="contractVersion,outcome,replay,refusalCode,message,row,resultForm")
 @SuppressWarnings({

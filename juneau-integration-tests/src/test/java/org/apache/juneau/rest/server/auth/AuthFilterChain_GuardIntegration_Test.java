@@ -60,8 +60,6 @@ import jakarta.servlet.http.*;
  * 		credentials already stashed by an upstream filter — simulated here via {@link BearerTokenGuard} (the
  * 		op-level guard), which uses the same {@code "juneau.principal"} stash key.
  * </ol>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"unused" // Unused in this context; kept for API consistency or future use.

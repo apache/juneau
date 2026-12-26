@@ -79,7 +79,7 @@ function streamResponse(s, status) {
 function sessionBody(over) {
 	return { v: 1, sessionId: SID, heartbeatMs: 15000,
 		downstream: [{ topic: 'app.a', retain: true }, { topic: 'app.ev', retain: false }],
-		upstream: [], paths: { sse: '/rest/ops/juneau-bus/stream/' + SID, websocket: '/rest/ops/juneau-bus/ws/' + SID }, ...over || {} };
+		upstream: [], paths: { sse: '/rest/ops/juneau-bus/stream/' + SID, websocket: '/rest/ops/juneau-bus/ws/' + SID }, ...over };
 }
 
 /**
@@ -113,7 +113,7 @@ function fresh(script, bodyAttrs) {
 	bus.subscribe('bridge:s', function (p) { if (p) states.push(p.state); });
 	function attach(over) {
 		return bus.attachSource(bus.sources.sse({ id: 's', session: '/rest/ops/juneau-bus/session', downstream: ['app.a', 'app.ev'],
-			fetch: fetch, location: LOCATION, document: document, TextDecoder: TextDecoder, AbortController: AbortController, ...over || {} }));
+			fetch: fetch, location: LOCATION, document: document, TextDecoder: TextDecoder, AbortController: AbortController, ...over }));
 	}
 	return { bus: bus, clock: clock, errors: errors, requests: requests, signals: signals, states: states, attach: attach };
 }
@@ -264,7 +264,7 @@ async function main() {
 		badId: await badSession({ sessionId: 'abc' }),
 		grant: await badSession({ downstream: [{ topic: 'app.a', retain: true }] }),
 		retain: await badSession({ downstream: [{ topic: 'app.a', retain: false }, { topic: 'app.ev', retain: false }] }),
-		crossOriginStream: await badSession({ paths: { sse: 'https://evil.example.test/s' } })
+		crossOriginStream: await badSession({ paths: { sse: 'https://other.example.test/s' } })
 	};
 
 	// --- CSRF: custom header name, blank token (fail closed, no fetch), no attribute (no header) ---
@@ -279,7 +279,7 @@ async function main() {
 		const h3 = fresh([sessionOk(), function () { return new Promise(function () {}); }], {});
 		h3.attach();
 		await settle();
-		out.csrf = {
+		out.requestToken = {
 			customHeader: h1.requests[0].headers['X-App-Csrf'] || null, defaultAbsent: h1.requests[0].headers['X-Csrf-Token'] === undefined,
 			blank: { fetches: h2.requests.length, state: h2.bus.get('bridge:s').state, codes: codes(h2.errors), message: h2.errors.length ? h2.errors[0].message : null },
 			none: Object.keys(h3.requests[0].headers).sort((a, b) => (a < b ? -1 : Number(a > b)))
@@ -306,13 +306,13 @@ async function main() {
 		const h2 = fresh([], {});
 		h2.attach({ csrf: { token: '  ' } });
 		await settle();
-		out.csrfOpts = { headers: h1.requests[0].headers, blank: { fetches: h2.requests.length, state: h2.bus.get('bridge:s').state,
+		out.requestTokenOpts = { headers: h1.requests[0].headers, blank: { fetches: h2.requests.length, state: h2.bus.get('bridge:s').state,
 			codes: codes(h2.errors) } };
 	}
 
 	// --- control characters cannot smuggle a cross-origin path past the same-origin check ---
 	{
-		const urls = ['/\t/evil.example.test/x', '/\n/evil.example.test/x', '/ok\u0000', String.raw`/\evil.example.test/x`];
+		const urls = ['/\t/other.example.test/x', '/\n/other.example.test/x', '/ok\u0000', String.raw`/\other.example.test/x`];
 		let fetches = 0;
 		const cs = [];
 		for (const u of urls) {

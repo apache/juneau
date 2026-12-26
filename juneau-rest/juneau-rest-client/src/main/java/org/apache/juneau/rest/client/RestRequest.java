@@ -542,7 +542,6 @@ public final class RestRequest {
 	 *
 	 * @param value The correlation id.  Must not be <jk>null</jk>.
 	 * @return This object.
-	 * @since 10.0.0
 	 */
 	public RestRequest requestId(String value) {
 		this.requestId = reqnn("value", value);
@@ -557,7 +556,6 @@ public final class RestRequest {
 	 * field at debug-emit time &mdash; never via a live log-context scope.
 	 *
 	 * @return The sent correlation id, or <jk>null</jk> if none was sent (e.g. {@code sendRequestId(false)}).
-	 * @since 10.0.0
 	 */
 	public String getRequestId() {
 		return requestId;

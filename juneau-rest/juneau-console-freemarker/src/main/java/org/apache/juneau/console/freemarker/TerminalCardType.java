@@ -33,8 +33,6 @@ import org.apache.juneau.terminal.region.*;
  * <p class='bcode'>
  * 	&lt;@card type="terminal" id="build"&gt;{ contractVersion: '1', terminal: { bytesUrl: '/runs/juneau-terminal/r42/bytes' } }&lt;/@card&gt;
  * </p>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192" // Repeated literals are contract wire keys; named constants would obscure the contract shape.

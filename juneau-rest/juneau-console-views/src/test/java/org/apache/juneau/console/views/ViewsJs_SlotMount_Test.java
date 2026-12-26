@@ -67,7 +67,7 @@ class ViewsJs_SlotMount_Test extends TestBase {
 		assertTrue(body.contains("dataset.juneauRegionType"), body);
 		var paintStart = body.indexOf("function paintSlotTable(");
 		assertTrue(paintStart >= 0, body);
-		var paintEnd = body.indexOf("function copyCsrfOntoTable(", paintStart);
+		var paintEnd = body.indexOf("function copyRequestTokenOntoTable(", paintStart);
 		assertTrue(paintEnd > paintStart, body);
 		var paintFn = body.substring(paintStart, paintEnd);
 		assertFalse(paintFn.contains("initTable(table)"), "slot paint must not load a VIEW_META sidecar");
@@ -110,9 +110,9 @@ class ViewsJs_SlotMount_Test extends TestBase {
 		assertAllTrue(r, "t5_urlUsed", "t5_tableFromUrl");
 	}
 
-	@Test void b08_csrfCopiedFromAncestorNotFromSsc() {
+	@Test void b08_requestTokenCopiedFromAncestorNotFromSsc() {
 		var r = report();
-		assertAllTrue(r, "t10_csrfCopied", "t10_csrfHeaderCopied", "t11_noJuneauToken",
+		assertAllTrue(r, "t10_requestTokenCopied", "t10_requestTokenHeaderCopied", "t11_noJuneauToken",
 			"t11_didNotCopySsc", "t11_missingToken");
 	}
 

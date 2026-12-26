@@ -34,8 +34,6 @@ import org.junit.jupiter.api.*;
  * omitting the directive defaults to the {@code open} stock theme; an unknown attribute (and {@code theme=} on
  * {@code <@page>}) are rejected. {@code <@theme>} is only valid inside {@code <@console>} (E-18 is covered
  * in {@link ConsoleDirective_Errors_Test}).
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // MockRestClient/RestResponse are closed in try-with-resources; fluent assertStatus returns this.

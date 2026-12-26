@@ -19,6 +19,8 @@ package org.apache.juneau.rest.server.auth.saml;
 import static org.apache.juneau.commons.utils.Shorts.*;
 import static org.apache.juneau.commons.utils.StringUtils.abbreviate;
 
+import jakarta.servlet.http.*; // NOSONAR java:S1128 - used only by Javadoc {@link} references
+
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.security.*;
@@ -131,8 +133,6 @@ import net.shibboleth.shared.resolver.*;
  * 	<li class='jc'>{@link SamlMetadataResolvers}
  * 	<li class='link'><a class="doclink" href="https://docs.oasis-open.org/security/saml/v2.0/saml-core-2.0-os.pdf">SAML 2.0 Core (OASIS)</a>
  * </ul>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192", // Duplicate string literals are SAML protocol claim names and JWT-style field keys; intentional

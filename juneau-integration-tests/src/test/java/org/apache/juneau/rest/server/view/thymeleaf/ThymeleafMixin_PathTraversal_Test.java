@@ -34,8 +34,6 @@ import org.junit.jupiter.api.*;
  * {@code @Path("/*") String path} that resolves outside the configured {@code basePath} with HTTP
  * 403, via {@link org.apache.juneau.commons.utils.FileUtils#resolveVirtualPathSafely
  * FileUtils.resolveVirtualPathSafely}.
- *
- * @since 10.0.0
  */
 class ThymeleafMixin_PathTraversal_Test extends TestBase {
 

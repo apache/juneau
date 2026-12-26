@@ -76,56 +76,56 @@ class VarFunction_Test extends TestBase {
 	}
 
 	@Test void a01_typedFunctionSingleArg() {
-		var vr = VarResolver.create().functions(new Upper()).build();
+		var vr = VarResolver.create().allowFunctions("*").functions(new Upper()).build();
 		assertEquals("HELLO", vr.resolve("#{upper('hello')}"));
 	}
 
 	@Test void a02_typedFunctionMultiArgIntCoercion() {
-		var vr = VarResolver.create().functions(new Sub()).build();
+		var vr = VarResolver.create().allowFunctions("*").functions(new Sub()).build();
 		assertEquals("3", vr.resolve("#{sub(10, 7)}"));
 	}
 
 	@Test void a03_typedFunctionVariadicStringArray() {
-		var vr = VarResolver.create().functions(new Concat()).build();
+		var vr = VarResolver.create().allowFunctions("*").functions(new Concat()).build();
 		assertEquals("abc", vr.resolve("#{concat('a', 'b', 'c')}"));
 	}
 
 	@Test void a04_typedFunctionWithSessionArg() {
-		var vr = VarResolver.create().functions(new Echo()).build();
+		var vr = VarResolver.create().allowFunctions("*").functions(new Echo()).build();
 		assertEquals("hello", vr.resolve("#{echo('hello')}"));
 	}
 
 	@Test void a05_directVarFunctionPassthrough() {
-		var vr = VarResolver.create().functions(new DirectFn()).build();
+		var vr = VarResolver.create().allowFunctions("*").functions(new DirectFn()).build();
 		assertEquals("got=hello", vr.resolve("#{direct('hello')}"));
 	}
 
 	@Test void a06_unknownFunction() {
 		// Lenient: compile succeeds and the unknown call is kept as literal text.
-		var vr = VarResolver.create().build();
+		var vr = VarResolver.create().allowFunctions("*").build();
 		var tpl = vr.compile("hello #{nope()} world");
 		assertNotNull(tpl);
 		assertEquals("hello #{nope()} world", tpl.resolve(vr.createSession()));
 		// Strict: fails at compile time with the function name.
-		var strict = VarResolver.create().strict(true).build();
+		var strict = VarResolver.create().allowFunctions("*").strict(true).build();
 		var ex = assertThrows(ExprException.class, () -> strict.compile("hello #{nope()} world"));
 		assertTrue(ex.getMessage().contains("unknown function 'nope'"), ex.getMessage());
 	}
 
 	@Test void a07_arityCheckingTooFewArgs() {
-		var vr = VarResolver.create().functions(new Sub()).build();
+		var vr = VarResolver.create().allowFunctions("*").functions(new Sub()).build();
 		var ex = assertThrows(ExprException.class, () -> vr.resolve("#{sub(1)}"));
 		assertTrue(ex.getMessage().contains("function 'sub' expected"), ex.getMessage());
 	}
 
 	@Test void a08_arityCheckingTooManyArgs() {
-		var vr = VarResolver.create().functions(new Sub()).build();
+		var vr = VarResolver.create().allowFunctions("*").functions(new Sub()).build();
 		var ex = assertThrows(ExprException.class, () -> vr.resolve("#{sub(1, 2, 3)}"));
 		assertTrue(ex.getMessage().contains("function 'sub' expected"), ex.getMessage());
 	}
 
 	@Test void a09_typedFunctionByClass() {
-		var vr = VarResolver.create().functions(Upper.class).build();
+		var vr = VarResolver.create().allowFunctions("*").functions(Upper.class).build();
 		assertEquals("HELLO", vr.resolve("#{upper('hello')}"));
 	}
 
@@ -137,14 +137,14 @@ class VarFunction_Test extends TestBase {
 			@Override public int maxArity() { return 1; }
 			@Override public String invoke(VarResolverSession s, List<Object> a) { return "stub"; }
 		};
-		var vr = VarResolver.create().functions(stub).functions(new Upper()).build();
+		var vr = VarResolver.create().allowFunctions("*").functions(stub).functions(new Upper()).build();
 		assertEquals("HELLO", vr.resolve("#{upper('hello')}"));
 	}
 
 	@Test void a11_compositionWithVarLookup() {
 		System.setProperty("VarFunction_Test.composition", "fred");
 		try {
-			var vr = VarResolver.create()
+			var vr = VarResolver.create().allowFunctions("*")
 				.vars(org.apache.juneau.commons.svl.vars.SystemPropertiesVar.class)
 				.functions(new Upper())
 				.build();
@@ -155,7 +155,7 @@ class VarFunction_Test extends TestBase {
 	}
 
 	@Test void a12_nestedScriptCalls() {
-		var vr = VarResolver.create().functions(new Upper(), new Concat()).build();
+		var vr = VarResolver.create().allowFunctions("*").functions(new Upper(), new Concat()).build();
 		assertEquals("ABC", vr.resolve("#{upper(concat('a', 'b', 'c'))}"));
 	}
 }

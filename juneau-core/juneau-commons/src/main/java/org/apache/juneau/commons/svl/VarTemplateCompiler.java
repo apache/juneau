@@ -60,7 +60,7 @@ import org.apache.juneau.commons.lang.*;
  * 		throws in strict mode and keeps the marker as literal text in lenient mode.
  * 	<li><b>Legacy dollar-brace variable syntax</b> (removed in 10.0): strict mode throws a positioned
  * 		{@link VarResolverException}; lenient mode keeps the whole marker as literal text.
- * 	<li><b>Unterminated</b> {@code ${} / {@code #{}: strict mode throws a positioned error; lenient mode appends
+ * 	<li><b>Unterminated</b> <code>${</code> / <code>#{</code>: strict mode throws a positioned error; lenient mode appends
  * 		the rest of the input as literal text.
  * 	<li><b>Nesting depth:</b> {@code ${...}} bodies nest at most {@code maxExprDepth} deep.  A deeper marker throws a
  * 		positioned error in strict mode and is kept as literal text in lenient mode.  ({@code ${...}} inside
@@ -74,7 +74,7 @@ import org.apache.juneau.commons.lang.*;
  * offending marker (or, for an expression parse error, of the offending token).  Errors inside a nested
  * {@code ${...}} body are mapped back to the template exactly only when translating the body to its comma form kept
  * its length (only {@code :} became {@code ,}).  When it did not (an unquoted key, a removed prefix, a {@code \:}
- * escape), the error points at the start of the enclosing {@code ${} marker instead.
+ * escape), the error points at the start of the enclosing <code>${</code> marker instead.
  *
  * <h5 class='section'>Stable-value folding:</h5>
  * <p>
@@ -216,7 +216,7 @@ final class VarTemplateCompiler {
 		if (folded != null) {
 			// A folded var is a value, not author text: keep it a separate segment so a value encoder still sees it.
 			flushLiteral(segments, literal);
-			segments.add(new LiteralSegment(folded, true));
+			segments.add(new LiteralSegment(folded, true, ! call.varDef().allowRecurse()));
 		} else {
 			refs.add(new TemplateReference(TemplateReference.Kind.VAR, call.prefix().isEmpty() ? DOLLAR_BRACE_VAR : call.prefix(), call.varDef() != null, null, start, close + 1));
 			addKeyRef(call, inner, start + 2);
@@ -226,7 +226,7 @@ final class VarTemplateCompiler {
 		return close + 1;
 	}
 
-	/** Handles a {@code #{} at {@code start}; returns the index to continue scanning from. */
+	/** Handles a <code>#{</code> at {@code start}; returns the index to continue scanning from. */
 	private int hash(String input, int start, List<TemplateSegment> segments, StringBuilder literal) {
 		var n = input.length();
 		var close = VarSplit.closeOfExpr(input, start + 2);
@@ -283,7 +283,7 @@ final class VarTemplateCompiler {
 
 	/**
 	 * Records the lookup key of a {@code P} reference ({@code ${name}}, {@code ${name:default}}) as an identifier, since
-	 * the shortcut reads a named value.  The default is not a reference.  A key containing {@code ${} is reported as
+	 * the shortcut reads a named value.  The default is not a reference.  A key containing <code>${</code> is reported as
 	 * written.
 	 */
 	private void addKeyRef(VarCall call, String inner, int innerStart) {
@@ -485,7 +485,7 @@ final class VarTemplateCompiler {
 	record VarCall(String prefix, Var varDef, String body, String error, int restStart) {}
 
 	/**
-	 * Translates the text between {@code ${} and {@code }} into a var and its internal comma-form body.
+	 * Translates the text between <code>${</code> and {@code }} into a var and its internal comma-form body.
 	 *
 	 * <p>
 	 * Used by the template compiler and by the expression evaluator for {@code ${...}} inside {@code #{...}}, so both

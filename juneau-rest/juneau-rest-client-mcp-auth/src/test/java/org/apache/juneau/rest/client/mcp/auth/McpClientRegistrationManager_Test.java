@@ -32,8 +32,6 @@ import org.junit.jupiter.api.*;
 
 /**
  * Tests for {@link McpClientRegistrationManager} (SEP-2352 selection + issuer-keying + migration).
- *
- * @since 10.0.0
  */
 class McpClientRegistrationManager_Test extends TestBase {
 

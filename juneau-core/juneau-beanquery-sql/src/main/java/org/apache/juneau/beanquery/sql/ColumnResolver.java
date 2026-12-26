@@ -32,8 +32,6 @@ import org.apache.juneau.commons.beanquery.*;
  * 	ColumnResolver <jv>columns</jv> = <jv>c</jv> -&gt; <jv>dialect</jv>.quote(<jv>c</jv>);
  * 	SqlFragment <jv>where</jv> = SqlSearchCompiler.<jsm>create</jsm>(<jv>dialect</jv>, <jv>columns</jv>).compile(<jv>context</jv>.resolve(<jv>query</jv>).filter());
  * </p>
- *
- * @since 10.0.0
  */
 @FunctionalInterface
 public interface ColumnResolver {

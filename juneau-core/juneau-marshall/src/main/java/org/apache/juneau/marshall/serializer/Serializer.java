@@ -479,7 +479,6 @@ public class Serializer extends MarshallingTraverseContext {
 		 * </ul>
 		 *
 		 * @return This object.
-		 * @since 10.0.0
 		 */
 		public SELF nonDefault() {
 			return nonDefault(true);
@@ -490,7 +489,6 @@ public class Serializer extends MarshallingTraverseContext {
 		 *
 		 * @param value The value for this setting.
 		 * @return This object.
-		 * @since 10.0.0
 		 */
 		public SELF nonDefault(boolean value) {
 			nonDefault = value;
@@ -1281,7 +1279,6 @@ public class Serializer extends MarshallingTraverseContext {
 	 * @see Serializer.Builder#nonDefault()
 	 * @return
 	 * 	<jk>true</jk> if bean properties whose value equals the type / bean-constructed default are omitted.
-	 * @since 10.0.0
 	 */
 	protected final boolean isNonDefault() { return nonDefault; }
 

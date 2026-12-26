@@ -38,8 +38,6 @@ import org.openjdk.jmh.infra.*;
  * <pre class='bconsole'>
  * 	$ python3 scripts/microbench.py runtime --include ClassMetaBenchmark
  * </pre>
- *
- * @since 10.0.0
  */
 @State(Scope.Benchmark)
 @BenchmarkMode(Mode.AverageTime)

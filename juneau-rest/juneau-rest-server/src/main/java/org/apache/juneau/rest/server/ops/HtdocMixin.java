@@ -41,8 +41,6 @@ import org.apache.juneau.rest.server.staticfile.*;
  * <h2 class='section'>See Also:</h2><ul>
  * 	<li class='jc'>{@link StaticFilesMixin}
  * </ul>
- *
- * @since 10.0.0
  */
 @Rest
 public class HtdocMixin extends RestMixin {

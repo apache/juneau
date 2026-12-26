@@ -27,8 +27,6 @@ import java.util.*;
  * <p>
  * This does not freeze JavaScript functions; the client {@code resolveSinkRenderer} lookup owns that.  The
  * table-cell render path does not call this helper (unknown ids still warn-and-fall-back).
- *
- * @since 10.0.0
  */
 public final class SinkRenderAllowlist {
 

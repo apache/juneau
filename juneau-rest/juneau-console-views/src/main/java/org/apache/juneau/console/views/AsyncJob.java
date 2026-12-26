@@ -76,8 +76,6 @@ import org.apache.juneau.console.views.ActionResult.*;
  * 	<li class='jc'>{@link AsyncJobsMixin}
  * 	<li class='jc'>{@link ActionResult}
  * </ul>
- *
- * @since 10.0.0
  */
 public final class AsyncJob {
 
@@ -99,6 +97,7 @@ public final class AsyncJob {
 
 	private final Object lock = new Object();
 	private final List<String> events = new ArrayList<>();
+	private final List<Runnable> settledHooks = new ArrayList<>();
 	private long outputBytes;
 	private long chargedBytes;   // Payload plus per-event overhead; what the cap is enforced against.
 	private boolean effectStarted;
@@ -183,21 +182,24 @@ public final class AsyncJob {
 	 */
 	public boolean progress(String text) {
 		reqnn("text", text);
+		List<Runnable> hooks;
 		synchronized (lock) {
 			if (result != null)
 				return false;
 			var add = (long) text.getBytes(UTF_8).length;
 			var charge = add + EVENT_OVERHEAD_BYTES;
 			if (chargedBytes + charge > maxOutputBytes) {
-				settle(ActionResult.failure().message("app:output-limit-exceeded"));
-				return false;
+				hooks = settle(ActionResult.failure().message("app:output-limit-exceeded"));
+			} else {
+				outputBytes += add;
+				chargedBytes += charge;
+				events.add(text);
+				lock.notifyAll();
+				return true;
 			}
-			outputBytes += add;
-			chargedBytes += charge;
-			events.add(text);
-			lock.notifyAll();
-			return true;
 		}
+		hooks.forEach(AsyncJob::runHook);
+		return false;
 	}
 
 	/**
@@ -234,12 +236,14 @@ public final class AsyncJob {
 	 */
 	public boolean complete(ActionResult value) {
 		reqnn("value", value);
+		List<Runnable> hooks;
 		synchronized (lock) {
 			if (result != null)
 				return false;
-			settle(value);
-			return true;
+			hooks = settle(value);
 		}
+		hooks.forEach(AsyncJob::runHook);
+		return true;
 	}
 
 	/**
@@ -250,12 +254,14 @@ public final class AsyncJob {
 	 * @return <jk>true</jk> if this call settled the job; <jk>false</jk> if it was already terminal.
 	 */
 	public boolean cancel() {
+		List<Runnable> hooks;
 		synchronized (lock) {
 			if (result != null)
 				return false;
-			settle(cancelledResult(effectStarted));
-			return true;
+			hooks = settle(cancelledResult(effectStarted));
 		}
+		hooks.forEach(AsyncJob::runHook);
+		return true;
 	}
 
 	/**
@@ -270,12 +276,14 @@ public final class AsyncJob {
 	 */
 	public boolean enforceTimeout(Instant now) {
 		reqnn("now", now);
+		List<Runnable> hooks;
 		synchronized (lock) {
 			if (result != null || ! now.isAfter(deadline()))
 				return false;
-			settle(ActionResult.unknown().message("app:hard-timeout-exceeded"));
-			return true;
+			hooks = settle(ActionResult.unknown().message("app:hard-timeout-exceeded"));
 		}
+		hooks.forEach(AsyncJob::runHook);
+		return true;
 	}
 
 	/** @return Whether the job has settled to a terminal result. */
@@ -414,11 +422,52 @@ public final class AsyncJob {
 	/** @return The current number of registered subscribers. */
 	public int subscriberCount() { synchronized (lock) { return subscribers; } }
 
-	/** Settles the terminal result and wakes every waiting subscriber.  Caller must hold {@link #lock}. */
-	private void settle(ActionResult value) {
-		synchronized (lock) {
-			result = value;
+	/**
+	 * Settles the terminal result and wakes every waiting subscriber.  Caller must hold {@link #lock}.
+	 *
+	 * @param value The terminal result.
+	 * @return The hooks to run once the caller has released {@link #lock}.
+	 */
+	private List<Runnable> settle(ActionResult value) {
+		result = value;
+		var toRun = List.copyOf(settledHooks);
+		settledHooks.clear();
+		synchronized (lock) {   // Re-entrant: callers already hold it; stated here so the monitor requirement is explicit.
 			lock.notifyAll();
+		}
+		return toRun;
+	}
+
+	/**
+	 * Registers a hook that runs once when the job settles (cancel, timeout, output cap or producer completion).
+	 *
+	 * <p>
+	 * Runs immediately on the calling thread if the job is already terminal.  Hooks run on the settling thread and
+	 * must be quick and non-blocking; an exception from a hook is swallowed so it cannot keep the job from settling.
+	 *
+	 * @param hook The hook.  Must not be <jk>null</jk>.
+	 */
+	void onSettled(Runnable hook) {
+		reqnn("hook", hook);
+		var runNow = false;
+		synchronized (lock) {
+			if (result != null)
+				runNow = true;
+			else
+				settledHooks.add(hook);
+		}
+		if (runNow)
+			runHook(hook);
+	}
+
+	@SuppressWarnings({
+		"java:S1181" // Catch Throwable: a failing hook must never prevent the job from settling.
+	})
+	private static void runHook(Runnable hook) {
+		try {
+			hook.run();
+		} catch (Throwable t) {
+			// Ignored: hooks are best-effort.
 		}
 	}
 

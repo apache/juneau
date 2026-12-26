@@ -92,11 +92,11 @@ if (out.hasNormalizeRibbon) {
 	const normalizeRibbon = first.NS.ribbon.normalizeRibbon;
 
 	// 1) No refresh action - identity no-op (same array reference back).
-	const noRefresh = [action('export', { buttons: ['copy', 'csv'] }), action('collapseAll')];
+	const noRefresh = [action('export', { buttons: ['export-copy', 'csv'] }), action('collapseAll')];
 	out.pure_noRefresh_isSameReference = normalizeRibbon(noRefresh) === noRefresh;
 
 	// 2) Exactly one refresh - moved last, into '__refresh'; the export action itself is untouched.
-	const oneRefresh = [action('refresh'), action('export', { buttons: ['copy', 'csv'] })];
+	const oneRefresh = [action('refresh'), action('export', { buttons: ['export-copy', 'csv'] })];
 	const oneRefreshResult = normalizeRibbon(oneRefresh);
 	out.pure_oneRefresh_order = oneRefreshResult.map(function (x) { return x.type; }).join(',');
 	out.pure_oneRefresh_lastGroup = oneRefreshResult.at(-1).group;
@@ -104,7 +104,7 @@ if (out.hasNormalizeRibbon) {
 
 	// 3) Two refresh actions - BOTH move, preserving relative order, into the SAME trailing group.
 	const twoRefresh = [
-		action('refresh', { title: 'first' }), action('export', { buttons: ['copy'] }), action('refresh', { title: 'second' })
+		action('refresh', { title: 'first' }), action('export', { buttons: ['export-copy'] }), action('refresh', { title: 'second' })
 	];
 	const twoRefreshResult = normalizeRibbon(twoRefresh);
 	out.pure_twoRefresh_order = twoRefreshResult.map(function (x) { return x.type + (x.title ? ':' + x.title : ''); }).join(',');
@@ -112,19 +112,19 @@ if (out.hasNormalizeRibbon) {
 	out.pure_twoRefresh_relativeOrderPreserved = twoRefreshResult[1].title === 'first' && twoRefreshResult[2].title === 'second';
 
 	// 4) Explicit group on refresh - opts out entirely: stays in place, group left exactly as declared.
-	const explicitGroup = [action('refresh', { group: 'filters' }), action('export', { buttons: ['copy'] })];
+	const explicitGroup = [action('refresh', { group: 'filters' }), action('export', { buttons: ['export-copy'] })];
 	const explicitGroupResult = normalizeRibbon(explicitGroup);
 	out.pure_explicitGroup_order = explicitGroupResult.map(function (x) { return x.type; }).join(',');
 	out.pure_explicitGroup_groupUnchanged = explicitGroupResult[0].group === 'filters';
 
 	// 5a) Trailing divider dropped: '..., divider(), refresh()' leaves no dangling divider once refresh moves.
-	const trailingDivider = [action('export', { buttons: ['copy'] }), action('divider'), action('refresh')];
+	const trailingDivider = [action('export', { buttons: ['export-copy'] }), action('divider'), action('refresh')];
 	const trailingDividerResult = normalizeRibbon(trailingDivider);
 	out.pure_trailingDivider_order = trailingDividerResult.map(function (x) { return x.type; }).join(',');
 	out.pure_trailingDivider_dropped = trailingDividerResult.every(function (x) { return x.type !== 'divider'; });
 
 	// 5b) A NON-trailing divider (still separating two other actions once refresh is gone) survives untouched.
-	const nonTrailingDivider = [action('refresh'), action('divider'), action('export', { buttons: ['copy'] })];
+	const nonTrailingDivider = [action('refresh'), action('divider'), action('export', { buttons: ['export-copy'] })];
 	const nonTrailingDividerResult = normalizeRibbon(nonTrailingDivider);
 	out.pure_nonTrailingDivider_order = nonTrailingDividerResult.map(function (x) { return x.type; }).join(',');
 
@@ -133,7 +133,7 @@ if (out.hasNormalizeRibbon) {
 	// resolveExportButtons' feature gate even with jszip/pdfmake both absent, as long as Buttons itself is present.
 	out.pure_print_icon = first.NS.ribbon.resolveButtonIcon(null, 'print');
 	out.pure_print_resolvedFromAlwaysOnButtons = first.NS.ribbon.resolveExportButtons(
-		action('export', { buttons: ['copy', 'print'] }), { buttons: true, jszip: false, pdfmake: false }
+		action('export', { buttons: ['export-copy', 'print'] }), { buttons: true, jszip: false, pdfmake: false }
 	).ok.join(',');
 
 	// 7) resolveButtonIcon('collapse') resolves to the wired "collapse" icon key (no longer purely
@@ -173,7 +173,7 @@ function buildBar(NS, ribbon) {
 // Case 1 - no refresh action: unaffected. One export cluster, nothing trailing added.
 {
 	const { NS } = loadRibbon(true);
-	const bar = buildBar(NS, [action('export', { buttons: ['copy', 'csv'] })]);
+	const bar = buildBar(NS, [action('export', { buttons: ['export-copy', 'csv'] })]);
 	const groups = groupsOf(bar);
 	out.dom_noRefresh_groupCount = groups.length;
 	out.dom_noRefresh_onlyGroupButtonCount = groups.length ? groups[0].childNodes.length : -1;
@@ -183,7 +183,7 @@ function buildBar(NS, ribbon) {
 // exports first, refresh alone and last.
 {
 	const { NS } = loadRibbon(true);
-	const bar = buildBar(NS, [action('refresh'), action('export', { buttons: ['copy', 'csv'] })]);
+	const bar = buildBar(NS, [action('refresh'), action('export', { buttons: ['export-copy', 'csv'] })]);
 	const groups = groupsOf(bar);
 	out.dom_oneRefresh_groupCount = groups.length;
 	out.dom_oneRefresh_firstGroupButtonCount = groups.length > 0 ? groups[0].childNodes.length : -1;
@@ -197,7 +197,7 @@ function buildBar(NS, ribbon) {
 {
 	const { NS } = loadRibbon(true);
 	const bar = buildBar(NS, [
-		action('refresh', { title: 'A' }), action('export', { buttons: ['copy'] }), action('refresh', { title: 'B' })
+		action('refresh', { title: 'A' }), action('export', { buttons: ['export-copy'] }), action('refresh', { title: 'B' })
 	]);
 	const groups = groupsOf(bar);
 	out.dom_twoRefresh_groupCount = groups.length;
@@ -212,7 +212,7 @@ function buildBar(NS, ribbon) {
 	const { NS } = loadRibbon(true);
 	const bar = buildBar(NS, [
 		action('refresh', { group: 'filters' }), action('collapseAll', { group: 'filters' }),
-		action('export', { buttons: ['copy'] })
+		action('export', { buttons: ['export-copy'] })
 	]);
 	const groups = groupsOf(bar);
 	out.dom_explicitGroup_groupCount = groups.length;
@@ -226,7 +226,7 @@ function buildBar(NS, ribbon) {
 // refresh cluster both survive.
 {
 	const { NS } = loadRibbon(true);
-	const bar = buildBar(NS, [action('export', { buttons: ['copy'] }), action('divider'), action('refresh')]);
+	const bar = buildBar(NS, [action('export', { buttons: ['export-copy'] }), action('divider'), action('refresh')]);
 	const groups = groupsOf(bar);
 	out.dom_trailingDivider_groupCount = groups.length;
 	out.dom_trailingDivider_dividerCount = dividersOf(bar).length;
@@ -238,7 +238,7 @@ function buildBar(NS, ribbon) {
 // cluster, alongside `copy` - it is not silently dropped for lack of an extra dependency.
 {
 	const { NS } = loadRibbon(true);
-	const bar = buildBar(NS, [action('export', { buttons: ['copy', 'print'] })]);
+	const bar = buildBar(NS, [action('export', { buttons: ['export-copy', 'print'] })]);
 	const groups = groupsOf(bar);
 	out.dom_print_groupCount = groups.length;
 	out.dom_print_buttonCount = groups.length > 0 ? groups[0].childNodes.length : -1;
@@ -351,7 +351,7 @@ if (out.hasNormalizeRibbon) {
 
 	// The export group sits between filter and viewing and stays its own cluster; search sorts first.
 	const withExport = [
-		action('collapseAll', { group: 'viewing', title: 'v1' }), action('export', { group: 'export', buttons: ['copy'], title: 'x1' }),
+		action('collapseAll', { group: 'viewing', title: 'v1' }), action('export', { group: 'export', buttons: ['export-copy'], title: 'x1' }),
 		action('option', { id: 'f', group: 'filter', title: 'f1' }), action('search', { id: 'search', group: 'search', title: 's0' })
 	];
 	out.order_exportBetween = normalizeRibbon(withExport).map(keyOf).join(' ');
@@ -363,7 +363,7 @@ if (out.hasNormalizeRibbon) {
 		action('option', { id: 'z', group: 'zeta', title: 'z1' }), action('option', { id: 'v', group: 'viewing', title: 'v1' })
 	]).map(keyOf).join(' ');
 	out.order_refreshKeepsPage = normalizeRibbon([
-		action('refresh', { id: 'refresh', group: 'page', title: 'r1' }), action('export', { group: 'export', buttons: ['copy'], title: 'x1' })
+		action('refresh', { id: 'refresh', group: 'page', title: 'r1' }), action('export', { group: 'export', buttons: ['export-copy'], title: 'x1' })
 	]).map(keyOf).join(' ');
 
 	out.pure_resetDefaults_icon = first.NS.ribbon.resolveButtonIcon(action('resetDefaults'), 'resetDefaults');
@@ -626,7 +626,7 @@ function claimEnv() {
 	// Ribbon ids on rendered buttons.
 	const full = { columnConfig: true, ribbon: [
 		action('search', { id: 'search', group: 'search' }),
-		action('export', { id: 'export', buttons: ['copy', 'csv'], group: 'export' }),
+		action('export', { id: 'export', buttons: ['export-copy', 'csv'], group: 'export' }),
 		action('linkButton', { id: 'link', group: 'export' }),
 		action('collapseAll', { id: 'collapse', group: 'viewing' }),
 		action('columnSettings', { id: 'columns', group: 'viewing' }),

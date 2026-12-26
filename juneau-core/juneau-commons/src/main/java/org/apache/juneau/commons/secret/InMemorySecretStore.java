@@ -42,8 +42,6 @@ import java.util.concurrent.*;
  *
  * <p>
  * <b>Thread-safety.</b> All operations are safe for concurrent invocation.
- *
- * @since 10.0.0
  */
 public class InMemorySecretStore implements SecretStore {
 

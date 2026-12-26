@@ -49,8 +49,6 @@ import javax.crypto.SecretKey;
  * 	<li class='jc'>{@link EphemeralKeyProvider}
  * 	<li class='jc'>{@link StaticKeyProvider}
  * </ul>
- *
- * @since 10.0.0
  */
 public interface KeyProvider {
 

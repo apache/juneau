@@ -46,8 +46,6 @@ import org.junit.jupiter.api.*;
  * coverage (a real {@code GET /healthz}/{@code /readyz}/{@code /livez} over the Jetty connector) now lives in
  * {@code HealthServlet_JettyHttpConnector_Test}; the multi-path auto-mount dispatch bug that previously prevented
  * that round-trip was fixed in the real-HTTP-connector coverage.
- *
- * @since 10.0.0
  */
 @org.apache.juneau.testing.JettyMicroserviceTest
 @SuppressWarnings({

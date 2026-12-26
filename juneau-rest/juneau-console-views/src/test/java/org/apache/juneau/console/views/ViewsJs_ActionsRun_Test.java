@@ -38,16 +38,16 @@ class ViewsJs_ActionsRun_Test {
 	private static int i(String k) { return ((Number)r().get(k)).intValue(); }
 	private static String s(String k) { return (String)r().get(k); }
 
-	@Test void a01_directPostSubstitutesRowAndSendsCsrf() {
+	@Test void a01_directPostSubstitutesRowAndSendsRequestToken() {
 		assertEquals(1, i("a01_calls"));
 		assertEquals("/x/INC-7/ack", s("a01_url"));
 		assertEquals("POST", s("a01_method"));
-		assertEquals(true, r().get("a01_csrf"));
+		assertEquals(true, r().get("a01_requestToken"));
 		assertEquals("success", s("a01_outcome"));
 		assertEquals("done", s("a01_message"));
 	}
 
-	@Test void a02_csrfFallsBackToBodyAndFailsClosed() {
+	@Test void a02_requestTokenFallsBackToBodyAndFailsClosed() {
 		assertEquals(true, r().get("a02_bodyFallbackSent"));
 		assertEquals(0, i("a02_missingSent"));
 		assertEquals("refusal", s("a02_missingOutcome"));
@@ -202,7 +202,7 @@ class ViewsJs_ActionsRun_Test {
 	}
 
 	@Test void i01_aResultFormUrlFromTheBodyMustBeTrusted() {
-		for (var k : new String[]{"evil", "backslash", "lead", "trail", "proto"}) {
+		for (var k : new String[]{"other", "backslash", "lead", "trail", "proto"}) {
 			assertEquals(0, i("i_" + k + "_gets"), k);
 			assertEquals(true, r().get("i_" + k + "_notice"), k);
 		}

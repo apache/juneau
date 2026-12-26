@@ -1131,8 +1131,21 @@
 			runBinding(this, a, levelEvent("click", this, this, Object.assign({ actionId: "click" }, a.payload), { stopped: false }, null));
 			return true;
 		}
-		disable() { if (this._guard("disable") && this._el) this._el.disabled = true; }
-		enable() { if (this._guard("enable") && this._el) this._el.disabled = false; }
+		// An item can own several elements (a server export has one button per format); the app's disable/enable
+		// reaches all of them, and is remembered apart from a busy state the item's own runner may hold.
+		_extraEls() { return this._more || []; }
+		_addEl(el) { (this._more ||= []).push(el); }
+		_setAppDisabled(v) {
+			[this._el, ...this._extraEls()].forEach(function (e) {
+				if (!e) {
+					return;
+				}
+				e._appDisabled = v;
+				e.disabled = v || e._exportBusy === true;
+			});
+		}
+		disable() { if (this._guard("disable")) this._setAppDisabled(true); }
+		enable() { if (this._guard("enable")) this._setAppDisabled(false); }
 	}
 
 	// Switcher and its views: the handle surface only; the views runtime and the chart card fill in the behaviour.
@@ -1307,7 +1320,7 @@
 
 	// Exactly the keyword set of the Java SchemaSubsetValidator.KEYWORDS (a test compares the two).
 	const SCHEMA_KEYWORDS = Object.freeze(["$schema", "$id", "$defs", "$ref", "title", "description", "default", "type", "const", "enum", "required",
-		"properties", "additionalProperties", "propertyNames", "items", "pattern", "minLength", "maxLength", "minItems", "minimum", "allOf", "anyOf", "oneOf", "not"]);
+		"properties", "additionalProperties", "propertyNames", "items", "pattern", "minLength", "maxLength", "minItems", "minimum", "maximum", "allOf", "anyOf", "oneOf", "not"]);
 	let modelSchema = null;
 	let validateOnMount = false;
 	const jsonEq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -1349,6 +1362,14 @@
 		if (node.minimum !== undefined) {
 			if (typeof node.minimum !== "number") throw new Error(path + ": schema 'minimum' must be a number");
 			if (typeof v === "number" && v < node.minimum) errors.push({ path: path, message: "less than " + node.minimum });
+		}
+		if (node.maximum !== undefined) {
+			if (typeof node.maximum !== "number") {
+				throw new Error(path + ": schema 'maximum' must be a number");
+			}
+			if (typeof v === "number" && v > node.maximum) {
+				errors.push({ path: path, message: "greater than " + node.maximum });
+			}
 		}
 		if (Array.isArray(v)) {
 			if (node.minItems !== undefined && v.length < node.minItems) errors.push({ path: path, message: "fewer than " + node.minItems + " items" });

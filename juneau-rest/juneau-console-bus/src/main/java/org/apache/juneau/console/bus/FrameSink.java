@@ -43,8 +43,6 @@ package org.apache.juneau.console.bus;
  *   };
  *   <jv>bus</jv>.connect(<jv>session</jv>, <jv>sink</jv>);   <jc>// resync-begin, retained pubs, resync-end</jc>
  * </p>
- *
- * @since 10.0.0
  */
 public interface FrameSink {
 

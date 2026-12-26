@@ -39,8 +39,6 @@ import com.sun.net.httpserver.*;
  * Covers: null token type (→ "Bearer"), null refresh token (→ empty), null scope (→ empty),
  * custom {@code id_token} param, zero/negative lifetime (→ {@code Instant.MAX}), and the
  * {@code until < cacheTtl} branch in the clientCredentials acquire path.
- *
- * @since 10.0.0
  */
 class Flows_Live_Test extends TestBase {
 

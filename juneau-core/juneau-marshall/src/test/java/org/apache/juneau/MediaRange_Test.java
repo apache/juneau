@@ -116,4 +116,11 @@ class MediaRange_Test extends TestBase {
 		assertSame(x, result);
 		assertInstanceOf(MediaRange.class, result);
 	}
+
+	@Test void a99_malformedQValue() {
+		for (var q : new String[]{"abc", "", "NaN", "Infinity", "1e999x"}) {
+			var x = new MediaRange(HeaderValueParser.readElements("text/html;q=" + q)[0]);
+			assertEquals(1f, x.getQValue(), 0.0001f, q);
+		}
+	}
 }

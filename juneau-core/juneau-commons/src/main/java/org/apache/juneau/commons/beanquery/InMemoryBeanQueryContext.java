@@ -70,7 +70,6 @@ import org.apache.juneau.commons.bean.*;
  * </p>
  *
  * @param <T> The row (bean) type.
- * @since 10.0.0
  */
 public final class InMemoryBeanQueryContext<T> extends BeanQueryContext<T> {
 

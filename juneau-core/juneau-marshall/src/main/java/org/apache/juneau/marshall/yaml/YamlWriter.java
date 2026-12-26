@@ -212,6 +212,13 @@ public class YamlWriter extends SerializerWriter<YamlWriter> {
 		if (looksLikeNumber(s))
 			return true;
 
+		// Block indicators and document markers at the start of a plain scalar.
+		var first = s.charAt(0);
+		if ((first == '-' || first == '?') && (s.length() == 1 || s.charAt(1) == ' ' || s.charAt(1) == '\t'))
+			return true;
+		if (s.startsWith("---") || s.startsWith("..."))
+			return true;
+
 		for (var i = 0; i < s.length(); i++) {
 			var c = s.charAt(i);
 			if (c == '\n' || c == '\r')
@@ -220,9 +227,15 @@ public class YamlWriter extends SerializerWriter<YamlWriter> {
 				return true;
 			if (escapedChars.contains(c))
 				return true;
+			if (isControl(c))
+				return true;
 		}
 
 		return false;
+	}
+
+	private static boolean isControl(char c) {
+		return c < 0x20 || c == 0x7f || c == 0x85 || c == 0x2028 || c == 0x2029;
 	}
 
 	/**
@@ -270,6 +283,8 @@ public class YamlWriter extends SerializerWriter<YamlWriter> {
 						case '\u001b': w('\\').w('e'); break;
 						default: w(c);
 					}
+				} else if (isControl(c)) {
+					w("\\u").w(String.format("%04x", (int)c));
 				} else {
 					w(c);
 				}

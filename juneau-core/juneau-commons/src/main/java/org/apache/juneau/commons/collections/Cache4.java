@@ -95,7 +95,8 @@ import org.apache.juneau.commons.function.*;
  * @param <V> The value type.
  */
 @SuppressWarnings({
-	"java:S1192" // Duplicated literals (argument/property names) read more clearly inline than as constants
+	"java:S1192", // Duplicated literals (argument/property names) read more clearly inline than as constants
+	"java:S3776" // Cognitive complexity is inherent to the multi-key cache lookup and eviction logic
 })
 public class Cache4<K1,K2,K3,K4,V> {
 
@@ -223,7 +224,6 @@ public class Cache4<K1,K2,K3,K4,V> {
 		 *
 		 * @param value The eviction policy.  Can be <jk>null</jk> to use the default.
 		 * @return This object for method chaining.
-		 * @since 10.0.1
 		 */
 		public Builder<K1,K2,K3,K4,V> eviction(CacheEviction value) {
 			eviction = value;
@@ -234,7 +234,6 @@ public class Cache4<K1,K2,K3,K4,V> {
 		 * Shortcut for <c>eviction(CacheEviction.FIFO)</c>.
 		 *
 		 * @return This object for method chaining.
-		 * @since 10.0.1
 		 */
 		public Builder<K1,K2,K3,K4,V> fifo() { return eviction(CacheEviction.FIFO); }
 
@@ -242,7 +241,6 @@ public class Cache4<K1,K2,K3,K4,V> {
 		 * Shortcut for <c>eviction(CacheEviction.CLOCK)</c>.
 		 *
 		 * @return This object for method chaining.
-		 * @since 10.0.1
 		 */
 		public Builder<K1,K2,K3,K4,V> clock() { return eviction(CacheEviction.CLOCK); }
 
@@ -535,7 +533,6 @@ public class Cache4<K1,K2,K3,K4,V> {
 	 * Explicit {@link #clear()} and remove calls are not counted.
 	 *
 	 * @return The eviction count.
-	 * @since 10.0.1
 	 */
 	public long getCacheEvictions() { return evictions.sum(); }
 

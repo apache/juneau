@@ -111,10 +111,14 @@ public class IniWriter extends SerializerWriter<IniWriter> {
 	 * 	<br>Must not contain line breaks or any of <c>=</c>, <c>[</c>, <c>]</c> or <c>#</c>.
 	 * @param value The value (already formatted as string).
 	 * 	<br>Can be <jk>null</jk> (written as the literal <js>"null"</js>).
+	 * 	<br>Must not contain line breaks.
 	 * @return This object.
+	 * @throws IllegalArgumentException If the key or value contains a character that cannot be written.
 	 */
 	public IniWriter keyValue(String key, String value) {
 		checkName(key, "key");
+		if (value != null && (value.indexOf('\n') >= 0 || value.indexOf('\r') >= 0))
+			throw new IllegalArgumentException("INI value cannot contain line breaks.");
 		w(key);
 		if (spacedSeparator)
 			w(" ").w(kvSeparator).w(" ");

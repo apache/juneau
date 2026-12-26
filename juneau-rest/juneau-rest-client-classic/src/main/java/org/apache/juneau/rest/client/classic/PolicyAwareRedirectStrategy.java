@@ -30,8 +30,6 @@ import org.apache.http.protocol.*;
  * <p>
  * Ordinary (non-{@code @Remote}) requests on the same client are completely unaffected: {@link #isRedirected}
  * delegates to the default behavior whenever the request is not guarded.
- *
- * @since 10.0.0
  */
 final class PolicyAwareRedirectStrategy extends DefaultRedirectStrategy {
 

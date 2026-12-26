@@ -173,7 +173,7 @@ async function openParent(opts) {
 		const menu = I.buildRowActionMenu(r.fx.ctx.viewDef, r.fx.table, r.fx.tr, r.fx.ctx);
 		const ids = menu.querySelectorAll('.juneau-view-action-item').map(function (b) { return b.dataset.actionId; });
 		out.scope_rowMenuIds = ids.join(',');
-		out.scope_rowMenuExcludesChild = ids.indexOf('review') < 0;
+		out.scope_rowMenuExcludesChild = !ids.includes('review');
 		// ...and neither can the ribbon resolver.
 		out.scope_ribbonResolverExcludesChild = I.ribbonDialogActionIsOpenable(r.fx.ctx, 'review') === false;
 		// ...nor the row-action resolver.
@@ -217,7 +217,7 @@ async function openParent(opts) {
 			[{ id: 'review', label: 'Review', form: CHILD_FORM }]);
 		await flush();
 		out.shadow_clickIsAVisibleRefusal = dialogRefusalText(env) != null;
-		out.shadow_refusalNamesTheId = (dialogRefusalText(env) || '').indexOf("'review'") >= 0;
+		out.shadow_refusalNamesTheId = (dialogRefusalText(env) || '').includes("'review'");
 		out.shadow_noChildOpened = I.dialogLayerCount() === 1;
 	}
 
@@ -275,7 +275,7 @@ async function openParent(opts) {
 			const parsed = JSON.parse(raw);
 			return parsed.note === 'edited-in-place';
 		})();
-		out.drafts_passwordAbsent = secret != null && childGet != null && childGet.indexOf('hunter2') < 0 && childGet.indexOf('secret') < 0;
+		out.drafts_passwordAbsent = secret != null && childGet != null && !childGet.includes('hunter2') && !childGet.includes('secret');
 		out.drafts_childOpened = I.dialogLayerCount() === 2;
 	}
 
@@ -316,7 +316,7 @@ async function openParent(opts) {
 			fx.table, fx.tr, fx.ctx);
 		out.capRefusal_noChildOpened = I.dialogLayerCount() === 1;
 		out.capRefusal_visible = dialogRefusalText(env) != null;
-		out.capRefusal_namesTheCap = (dialogRefusalText(env) || '').indexOf(String(I.MAX_DRAFT_QUERY_BYTES)) >= 0;
+		out.capRefusal_namesTheCap = (dialogRefusalText(env) || '').includes(String(I.MAX_DRAFT_QUERY_BYTES));
 	}
 
 	// --- 8) A `type=action` click on a BUSY (in-flight or receipt) dialog is a no-op ----------------------
@@ -388,10 +388,10 @@ async function openParent(opts) {
 	// pre-lock state; one that may have landed (typed failure, network reject) leaves it Close-only.  Either way the
 	// notice is shown inside the parent rather than in the ribbon banner behind it.
 	const DEFERRED = new Set(['cancelled', 'pending', 'escape', 'double']);
-	const STACK_ONLY = new Set(['failure', 'pending', 'transport', 'noCsrf', 'netreject']);
+	const STACK_ONLY = new Set(['failure', 'pending', 'transport', 'noRequestToken', 'netreject']);
 	for (const [hosted, verdict] of [['ribbon', 'success'], ['row', 'success'], ['ribbon', 'failure'],
 			['ribbon', 'bare'], ['ribbon', 'cancelled'], ['ribbon', 'pending'], ['row', 'failure'],
-			['ribbon', 'transport'], ['ribbon', 'noCsrf'], ['ribbon', 'netreject'], ['ribbon', 'escape'],
+			['ribbon', 'transport'], ['ribbon', 'noRequestToken'], ['ribbon', 'netreject'], ['ribbon', 'escape'],
 			['ribbon', 'double']]) {
 		const { env, I } = load();
 		const wrapper = env.el('div');
@@ -448,7 +448,7 @@ async function openParent(opts) {
 		if (btn) btn.dispatch('click');
 		await flush();
 		const k = { success: 'commit_', failure: 'failed_', bare: 'bare_', cancelled: 'cancelled_', pending: 'pending_',
-			transport: 'transport_', noCsrf: 'noCsrf_', netreject: 'netreject_', escape: 'escape_', double: 'double_' }[verdict] + hosted + '_';
+			transport: 'transport_', noRequestToken: 'noRequestToken_', netreject: 'netreject_', escape: 'escape_', double: 'double_' }[verdict] + hosted + '_';
 		out[k + 'childStacked'] = I.dialogLayerCount() === 2;
 		const confirms = env.body.querySelectorAll('.juneau-view-dialog-confirm');
 		const top = confirms[confirms.length - 1];
@@ -463,7 +463,7 @@ async function openParent(opts) {
 			extraChild.disabled = true;
 			pb.querySelector('.juneau-view-dialog').appendChild(extraChild);
 		}
-		if (verdict === 'noCsrf') table.dataset.juneauCsrf = '';
+		if (verdict === 'noRequestToken') table.dataset.juneauCsrf = '';
 		if (top) top.dispatch('click');
 		await flush();
 		if (verdict === 'pending' || verdict === 'double') {

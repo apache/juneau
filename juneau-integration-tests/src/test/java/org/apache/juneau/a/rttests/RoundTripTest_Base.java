@@ -25,6 +25,8 @@ import org.apache.juneau.marshall.collections.*;
 import org.apache.juneau.marshall.csv.*;
 import org.apache.juneau.marshall.hjson.*;
 import org.apache.juneau.marshall.html.*;
+import org.apache.juneau.marshall.ion.*;
+import org.apache.juneau.marshall.javaprops.*;
 import org.apache.juneau.marshall.jcs.*;
 import org.apache.juneau.marshall.jena.*;
 import org.apache.juneau.marshall.json.*;
@@ -33,6 +35,8 @@ import org.apache.juneau.marshall.jsonl.*;
 import org.apache.juneau.marshall.markdown.*;
 import org.apache.juneau.marshall.msgpack.*;
 import org.apache.juneau.marshall.parquet.*;
+import org.apache.juneau.marshall.avro.*;
+import org.apache.juneau.marshall.smile.*;
 import org.apache.juneau.marshall.uon.*;
 import org.apache.juneau.marshall.urlencoding.*;
 import org.apache.juneau.marshall.xml.*;
@@ -178,6 +182,31 @@ public abstract class RoundTripTest_Base extends TestBase {
 				|| (o != null && isParquetIncompatibleBeanOrCollection(o))
 				|| (o != null && o.getClass().isArray() && o.getClass().getComponentType().isArray()))
 			.build(),
+		tester(30, "JavaProps - default")
+			.serializer(JavaPropsSerializer.create().keepNullProperties().addBeanTypes().addRootType())
+			.parser(JavaPropsParser.create())
+			.skipIf(RoundTripTest_Base::isJavaPropsIncompatible)
+			.build(),
+		tester(31, "Smile - default")
+			.serializer(SmileSerializer.create().keepNullProperties().addBeanTypes().addRootType())
+			.parser(SmileParser.create())
+			.build(),
+		tester(32, "Smile - shared strings, raw binary")
+			.serializer(SmileSerializer.create().sharedStrings().rawBinary().keepNullProperties().addBeanTypes().addRootType())
+			.parser(SmileParser.create())
+			.build(),
+		tester(33, "Ion - default")
+			.serializer(IonSerializer.create().keepNullProperties().addBeanTypes().addRootType())
+			.parser(IonParser.create())
+			.build(),
+		tester(34, "IonBinary - default")
+			.serializer(IonBinarySerializer.create().keepNullProperties().addBeanTypes().addRootType())
+			.parser(IonBinaryParser.create())
+			.build(),
+		tester(35, "Avro - default")
+			.serializer(AvroSerializer.create().keepNullProperties().addBeanTypes().addRootType())
+			.parser(AvroParser.create())
+			.build(),
 	};
 
 	static RoundTrip_Tester[]  testers() {
@@ -186,6 +215,40 @@ public abstract class RoundTripTest_Base extends TestBase {
 
 	protected static RoundTrip_Tester.Builder tester(int index, String label) {
 		return RoundTrip_Tester.create(index, label);
+	}
+
+	/**
+	 * Returns true if the object is outside what the Java properties format can represent.
+	 *
+	 * <p>
+	 * The format has no line for an empty collection or map nested in another value, so it reads back as a missing
+	 * value.  It cannot name a map entry whose key is null, it has no parent or name back-references, its leaves are
+	 * strings, so untyped numbers and booleans in generic maps and lists read back as strings, and a
+	 * {@code JsonSchema} holds union-typed properties that the string leaves cannot resolve.
+	 */
+	static boolean isJavaPropsIncompatible(Object o) {
+		if (o instanceof MarshalledList || o instanceof MarshalledMap)
+			return true;
+		if (o instanceof Optional<?> opt && opt.isEmpty())
+			return true;
+		if (o instanceof Map<?,?> m)
+			for (var k : m.keySet())
+				if (k == null)
+					return true;
+		if (o == null)
+			return false;
+		var name = o.getClass().getName();
+		if (name.contains("JsonSchema") || name.contains("NameProperty_RoundTripTest") || name.contains("ParentProperty_RoundTripTest"))
+			return true;
+		if (o instanceof Collection<?> c && c.isEmpty() || o instanceof Map<?,?> m2 && m2.isEmpty())
+			return false;
+		try {
+			var json = JsonSerializer.DEFAULT.toString(o);
+			return ! json.equals("{}") && ! json.equals("[]") && (json.contains("[]") || json.contains("{}"));
+		} catch (Exception e) {
+			// Not serializable as JSON, so it has no empty container to detect.
+			return false;
+		}
 	}
 
 	/**

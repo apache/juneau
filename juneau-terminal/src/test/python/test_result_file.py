@@ -66,7 +66,7 @@ def replay(found):
     return started, {k: v or ("fail" if status == "fail" else "skip") for k, v in steps.items()}, status
 
 
-class FileCase(unittest.TestCase):
+class FileCase:
     def setUp(self):
         isolate_run_env(self)
         reset_run_state()
@@ -87,7 +87,7 @@ class FileCase(unittest.TestCase):
         return done
 
 
-class MarkersFileTest(FileCase):
+class MarkersFileTest(FileCase, unittest.TestCase):
     def setUp(self):
         super().setUp()
         os.environ[jr.MARKERS_FILE_ENV] = str(self.markers_file)
@@ -187,7 +187,7 @@ class MarkersFileTest(FileCase):
             self.assertNotIn(key, env)
 
 
-class ResultFileTest(FileCase):
+class ResultFileTest(FileCase, unittest.TestCase):
     def setUp(self):
         super().setUp()
         os.environ[jr.RESULT_ENV] = str(self.result_file)
@@ -290,7 +290,7 @@ class ResultFileTest(FileCase):
         self.assertIn("cannot write the result file", err.getvalue())
 
 
-class ScriptSessionResultTest(FileCase):
+class ScriptSessionResultTest(FileCase, unittest.TestCase):
     """Through juneau_terminal_scripts.run.session, as push.py and test.py run: ok, fail and Ctrl-C."""
 
     def setUp(self):
@@ -305,7 +305,7 @@ class ScriptSessionResultTest(FileCase):
         run._n = 0
         run._session = None
         for name in ("bell", "sound"):
-            patcher = mock.patch.object(notify, name, lambda *a, **kw: None)
+            patcher = mock.patch.object(notify, name, return_value=None)
             patcher.start()
             self.addCleanup(patcher.stop)
 

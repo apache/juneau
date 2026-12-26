@@ -43,8 +43,6 @@ import org.junit.jupiter.api.parallel.*;
  * system properties), and the first top-level {@code :} is rewritten to {@code ,} so it matches
  * {@link org.apache.juneau.commons.svl.DefaultingVar DefaultingVar}'s {@code key,default}
  * separator.
- *
- * @since 10.0.0
  */
 @ResourceLock(Resources.SYSTEM_PROPERTIES)
 class RestOpContext_SvlInOpPath_Test extends TestBase {

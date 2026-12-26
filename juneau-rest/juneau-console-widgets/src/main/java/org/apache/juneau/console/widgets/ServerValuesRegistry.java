@@ -34,8 +34,6 @@ import org.apache.juneau.commons.svl.*;
  * Resolution rejects non-scalar provider results (no {@code List.toString()} join) and memoizes only entries
  * flagged {@link ServerValuesValue#cacheable}.  A missing name returns <jk>null</jk> so the caller's
  * {@code DefaultingVar} default applies; a provider that throws is allowed to propagate (fail-closed).
- *
- * @since 10.0.0
  */
 public class ServerValuesRegistry {
 

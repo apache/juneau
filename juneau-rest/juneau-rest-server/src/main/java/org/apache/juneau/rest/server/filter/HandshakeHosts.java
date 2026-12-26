@@ -39,7 +39,6 @@ import java.util.*;
  * 	for it.  Never <jk>null</jk>.
  * @param synthesised <jk>true</jk> if {@code values} is the single value built from the request URI rather than a
  * 	real {@code Host} header.
- * @since 10.0.0
  */
 public record HandshakeHosts(List<String> values, boolean synthesised) {
 

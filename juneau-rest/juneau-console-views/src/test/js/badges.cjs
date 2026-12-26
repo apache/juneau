@@ -311,7 +311,7 @@ async function tick(h) {
 	// item href that is not a same-origin path is not copied onto the popover row
 	{
 		const h = setup([{ body: { total: 1 } }]);
-		h.NS.mount([{ id: 'badsrc', src: '//evil.test/p' }, { id: 'badhref', src: '/p', href: String.raw`\\evil.test/x` }]);
+		h.NS.mount([{ id: 'badsrc', src: '//other.test/p' }, { id: 'badhref', src: '/p', href: String.raw`\\other.test/x` }]);
 		await flush();
 		report.guard_urls = h.urls.slice();
 		badge(h.doc, 'badhref').dispatch('click');
@@ -319,7 +319,7 @@ async function tick(h) {
 		report.guard_errors = h.errors.filter(e => e.includes('E-JS-82'));
 
 		const h2 = setup([{ body: { total: 2, items: [
-			{ id: '1', label: 'evil', href: '//evil.test/x' }, { id: '2', label: 'tab', href: '/a\tb' }, { id: '3', label: 'ok', href: '/ok/3' }] } }]);
+			{ id: '1', label: 'other', href: '//other.test/x' }, { id: '2', label: 'tab', href: '/a\tb' }, { id: '3', label: 'ok', href: '/ok/3' }] } }]);
 		h2.NS.mount([{ id: 'items', src: '/p' }]);
 		await flush();
 		badge(h2.doc, 'items').dispatch('focus');

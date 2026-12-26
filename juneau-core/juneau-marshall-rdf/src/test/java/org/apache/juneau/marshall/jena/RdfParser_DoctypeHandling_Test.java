@@ -36,8 +36,10 @@ class RdfParser_DoctypeHandling_Test {
 	}
 
 	private static void assertRejectedByBoth(String in) {
-		assertThrows(ParseException.class, () -> RdfParser.create().xml().build().read(in, Object.class));
-		assertThrows(ParseException.class, () -> RdfStreamParser.create().language("RDF/XML").build().read(in, Object.class));
+		var parser = RdfParser.create().xml().build();
+		assertThrows(ParseException.class, () -> parser.read(in, Object.class));
+		var streamParser = RdfStreamParser.create().language("RDF/XML").build();
+		assertThrows(ParseException.class, () -> streamParser.read(in, Object.class));
 	}
 
 	@Test void a01_parameterEntityDeclaringExternalEntity_rejected() {

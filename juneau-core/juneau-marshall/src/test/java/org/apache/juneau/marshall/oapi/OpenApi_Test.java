@@ -773,7 +773,7 @@ public class OpenApi_Test extends TestBase {
 		int[][][] in2 = {{{1,2},{3,4}},{{5,6},{7,8}}};
 		in = in2;
 		s = serialize(ps, in);
-		assertEquals("1\\,2,3\\,4\t5\\,6,7\\,8", s);
+		assertEquals("1\\\\,2,3\\\\,4\t5\\\\,6,7\\\\,8", s);
 		r = parse(ps, s, int[][][].class);
 		assertJson(json(in), r);
 	}

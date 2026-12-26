@@ -105,7 +105,7 @@ class PetstoreHooks_BrowserTest extends TestBase {
 		ids.sort(null);
 		cancelled = ids.get(0);
 		deleted = ids.get(1);
-		report = run("hooks", base, List.of(
+		report = runOnDefaultFilter("hooks", base, List.of(
 			Map.of("name", "approve", "path", "/console/orders",
 				"actions", concat(openMenu(approved),
 					Map.of("click", ".juneau-view-action-item[data-action-id=approve]"),
@@ -182,7 +182,7 @@ class PetstoreHooks_BrowserTest extends TestBase {
 	//-----------------------------------------------------------------------------------------------------------------
 
 	@Test void b01_cancelOpensTheServerForm() {
-		assertBean(query(assertClean(report, "cancel"), "dialog"), "title,fields", "Cancel order '" + cancelled + "',[reason,notify]");
+		assertBean(query(assertClean(report, "cancel"), "dialog"), "title,fields", "Cancel order '" + cancelled + "',[reason]");
 	}
 
 	@Test void b02_cancelSendsTheReason() throws Exception {

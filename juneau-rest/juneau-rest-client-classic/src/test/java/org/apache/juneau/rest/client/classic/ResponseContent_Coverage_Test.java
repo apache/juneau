@@ -67,6 +67,14 @@ class ResponseContent_Coverage_Test {
 			exchange.getResponseBody().write(body);
 			exchange.close();
 		});
+		server.createContext("/badcs", exchange -> {
+			exchange.getRequestBody().readAllBytes();
+			var body = "hello".getBytes(StandardCharsets.UTF_8);
+			exchange.getResponseHeaders().add("Content-Type", "text/plain;charset=no-such-charset");
+			exchange.sendResponseHeaders(200, body.length);
+			exchange.getResponseBody().write(body);
+			exchange.close();
+		});
 		server.createContext("/truncated", exchange -> {
 			exchange.getRequestBody().readAllBytes();
 			var body = "hi".getBytes(StandardCharsets.UTF_8);
@@ -231,6 +239,49 @@ class ResponseContent_Coverage_Test {
 			var os = new ByteArrayOutputStream();
 			res.getContent().pipeTo(os);
 			assertArrayEquals(new byte[0], os.toByteArray());
+		}
+	}
+
+	@Test void a90_asReader_unsupportedCharset_fallsBackToUtf8() throws Exception {
+		try (var client = RestClient.create().build();
+				var req = client.get("http://127.0.0.1:" + port + "/badcs");
+				var res = req.run()) {
+			try (var r = res.getContent().asReader()) {
+				assertEquals("hello", new BufferedReader(r).readLine());
+			}
+		}
+	}
+
+	@Test void a91_toCharset() {
+		assertEquals(StandardCharsets.UTF_8, ResponseContent.toCharset(null));
+		assertEquals(StandardCharsets.UTF_8, ResponseContent.toCharset("bogus"));
+		assertEquals(StandardCharsets.UTF_8, ResponseContent.toCharset("a b!"));
+		assertEquals(StandardCharsets.ISO_8859_1, ResponseContent.toCharset("\"ISO-8859-1\"; x=y"));
+	}
+
+	@Test void a92_maxLength_exceeded() throws Exception {
+		try (var client = RestClient.create().build();
+				var req = client.get(url());
+				var res = req.run()) {
+			var c = res.getContent().maxLength(3);
+			assertThrows(RestCallException.class, c::asBytes);
+		}
+	}
+
+	@Test void a93_maxLength_withinLimit() throws Exception {
+		try (var client = RestClient.create().build();
+				var req = client.get(url());
+				var res = req.run()) {
+			assertEquals("hello", res.getContent().maxLength(5).asString());
+		}
+	}
+
+	@Test void a94_maxLength_defaultIs256MiB() throws Exception {
+		assertEquals(268_435_456, ResponseContent.DEFAULT_MAX_LENGTH);
+		try (var client = RestClient.create().build();
+				var req = client.get(url());
+				var res = req.run()) {
+			assertEquals("hello", res.getContent().maxLength(0).asString());
 		}
 	}
 }

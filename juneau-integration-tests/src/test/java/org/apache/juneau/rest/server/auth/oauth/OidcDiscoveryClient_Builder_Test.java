@@ -27,8 +27,6 @@ import org.junit.jupiter.api.*;
 
 /**
  * Builder tests for {@link OidcDiscoveryClient} and the {@link OidcMetadata} record's defensive copies.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S5778"  // assertThrows lambdas with chained calls; intermediate invocations do not throw in practice

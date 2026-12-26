@@ -52,8 +52,6 @@ import freemarker.template.*;
  * 	  &lt;@footer text="ACME"/&gt;
  * 	&lt;/@console&gt;
  * </p>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192" // Duplicated literals read more clearly inline than as constants

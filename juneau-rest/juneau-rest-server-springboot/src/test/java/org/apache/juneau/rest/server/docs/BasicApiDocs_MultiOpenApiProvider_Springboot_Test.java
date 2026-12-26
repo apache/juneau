@@ -64,8 +64,6 @@ import org.springframework.context.annotation.*;
  * needs to assert against context-load failure, which {@code @SpringBootTest} cannot easily do
  * within a single class. Both apps are configured {@link WebApplicationType#NONE non-web} so the
  * test stays fast and self-contained.
- *
- * @since 10.0.0
  */
 @org.apache.juneau.testing.SpringbootTest
 @SuppressWarnings({

@@ -37,8 +37,6 @@ import org.junit.jupiter.api.*;
  * 	<li>A sensible default drain timeout ({@link TomcatServerComponent#DEFAULT_STOP_TIMEOUT}) backs the bounded
  * 		in-flight drain, overridable via {@link TomcatSettings#stopTimeout(Duration)} / {@code Tomcat/stopTimeout}.
  * </ul>
- *
- * @since 10.0.0
  */
 @org.apache.juneau.testing.TomcatMicroserviceTest
 @SuppressWarnings({

@@ -36,8 +36,6 @@ import org.junit.jupiter.api.*;
  * 	<li>A missing path returns {@code 404}.
  * 	<li>The host's own endpoints are unaffected by the mounted child.
  * </ul>
- *
- * @since 10.0.0
  */
 class StaticFilesResource_Test extends TestBase {
 

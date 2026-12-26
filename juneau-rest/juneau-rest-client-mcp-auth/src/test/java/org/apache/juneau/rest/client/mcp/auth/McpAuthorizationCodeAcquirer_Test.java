@@ -37,8 +37,6 @@ import com.sun.net.httpserver.*;
 /**
  * Tests for {@link McpAuthorizationCodeAcquirer}: the SEP-2468 {@code iss} / CSRF validation logic and a fully-stubbed
  * interactive authorization-code + PKCE acquisition (loopback receiver + simulated IdP + token exchange).
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // HttpServer held as test fixture; lifecycle managed by @AfterEach

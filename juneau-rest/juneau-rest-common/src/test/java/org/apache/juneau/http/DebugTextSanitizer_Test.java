@@ -23,8 +23,6 @@ import org.junit.jupiter.api.*;
 
 /**
  * Unit tests for {@link DebugTextSanitizer} — control-char escaping, cap/truncation, and the original-reference fast path.
- *
- * @since 10.0.0
  */
 class DebugTextSanitizer_Test {
 

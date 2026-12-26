@@ -43,13 +43,25 @@ final class LiteralSegment extends TemplateSegment {
 	 */
 	final boolean value;
 
+	/**
+	 * {@code true} if the text is literal text when it is part of a var argument (see {@link TrackedText}): the folded
+	 * output of a var whose {@link Var#allowRecurse()} is <jk>false</jk>, or of an expression that reads a var.
+	 */
+	final boolean literal;
+
 	LiteralSegment(String text) {
-		this(text, false);
+		this(text, false, false);
 	}
 
-	LiteralSegment(String text, boolean value) {
+	LiteralSegment(String text, boolean value, boolean literal) {
 		this.text = text;
 		this.value = value;
+		this.literal = literal;
+	}
+
+	@Override
+	void resolveTracked(VarResolverSession session, TrackedText out) {
+		out.append(text, literal);
 	}
 
 	@Override

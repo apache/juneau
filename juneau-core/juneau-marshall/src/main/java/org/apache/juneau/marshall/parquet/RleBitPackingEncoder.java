@@ -93,8 +93,8 @@ final class RleBitPackingEncoder {
 			for (int bitIdx = 0; bitIdx < 8; bitIdx++) {
 				var globalBit = byteIdx * 8 + bitIdx;
 				var valIdx = globalBit / bitWidth;
-				var valBit = bitWidth - 1 - (globalBit % bitWidth);
-				var val = values[valIdx] & ((1 << bitWidth) - 1);
+				var valBit = bitWidth - 1 - globalBit % bitWidth;
+				var val = values[valIdx] & (bitWidth >= 32 ? -1 : (1 << bitWidth) - 1);
 				if ((val & (1 << valBit)) != 0)
 					acc |= 1 << bitIdx;
 			}

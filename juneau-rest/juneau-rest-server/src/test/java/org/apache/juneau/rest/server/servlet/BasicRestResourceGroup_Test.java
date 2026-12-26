@@ -32,8 +32,6 @@ import org.junit.jupiter.api.*;
  * These tests verify the static contract of the class (annotations, inheritance, declared API) without
  * spinning up a servlet container.  Runtime child-management methods ({@code addChild}/{@code removeChild})
  * require a live {@link RestContext} and are exercised by higher-level integration tests.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S5778"  // assertThrows lambdas with intermediate invocations; non-throwing paths are intentional

@@ -67,9 +67,9 @@ class ViewsJs_JobHost_Test {
 
 	@Test void r06_offSiteCancelUrlShowsNoCancelButton() { yes("r06_progress"); yes("r06_noCancel"); }
 
-	@Test void r07_cancelPostsOnceWithCsrfAndDisablesTheButton() {
+	@Test void r07_cancelPostsOnceWithRequestTokenAndDisablesTheButton() {
 		assertEquals(1, ((Number)r().get("r07_cancelPosts")).intValue());
-		yes("r07_csrf"); yes("r07_disabled");
+		yes("r07_requestToken"); yes("r07_disabled");
 		assertEquals("cancelled", s("r07_outcome"));
 	}
 

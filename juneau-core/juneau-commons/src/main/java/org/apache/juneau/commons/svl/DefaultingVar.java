@@ -16,6 +16,8 @@
  */
 package org.apache.juneau.commons.svl;
 
+import java.util.*;
+
 /**
  * Interface for the resolution of vars with a default value if the <c>resolve()</c> method returns <jk>null</jk>.
  *
@@ -44,6 +46,9 @@ public abstract class DefaultingVar extends SimpleVar {
 		super(name);
 	}
 
+	// False if a subclass replaces the argument handling, in which case the literal-aware split is not used.
+	private final boolean literalAware = isDeclaredBy(getClass(), DefaultingVar.class, "doResolve");
+
 	@Override /* Overridden from Var */
 	public String doResolve(VarResolverSession session, String s) throws Exception {
 		var i = s.indexOf(',');
@@ -67,6 +72,30 @@ public abstract class DefaultingVar extends SimpleVar {
 		var v = resolveValue(session, s1);
 		if (v == null)
 			v = s2;
+		return v;
+	}
+
+	@Override /* Overridden from Var */
+	String doResolve(VarResolverSession session, String s, BitSet literal) throws Exception {
+		if (! literalAware)
+			return doResolve(session, s);
+		var i = VarSplit.firstSeparator(s, literal);
+		if (i == -1)
+			return resolve(session, VarSplit.restoreCommas(s, literal, 0, s.length()).trim());
+		var v = resolve(session, VarSplit.restoreCommas(s, literal, 0, i));
+		if (v == null)
+			v = VarSplit.restoreCommas(s, literal, i + 1, s.length());
+		return v;
+	}
+
+	@Override /* Overridden from Var */
+	Object doResolveValue(VarResolverSession session, String s, BitSet literal) throws Exception {
+		var i = VarSplit.firstSeparator(s, literal);
+		if (i == -1)
+			return resolveValue(session, VarSplit.restoreCommas(s, literal, 0, s.length()).trim());
+		var v = resolveValue(session, VarSplit.restoreCommas(s, literal, 0, i));
+		if (v == null)
+			v = VarSplit.restoreCommas(s, literal, i + 1, s.length());
 		return v;
 	}
 }

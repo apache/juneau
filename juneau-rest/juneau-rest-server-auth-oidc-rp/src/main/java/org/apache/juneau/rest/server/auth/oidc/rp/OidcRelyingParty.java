@@ -112,8 +112,6 @@ import jakarta.servlet.http.*;
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/OidcRelyingParty">OIDC Relying Party Login (juneau-rest-server-auth-oidc-rp)</a>
  * 	<li class='link'><a class="doclink" href="https://openid.net/specs/openid-connect-core-1_0.html">OpenID Connect Core 1.0</a>
  * </ul>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192", // Duplicate string literals are OIDC protocol parameter names and claim names; intentional
@@ -881,7 +879,8 @@ public class OidcRelyingParty {
 			var verified = logoutTokenProcessor().process(jwt, null);
 			claims = new LogoutTokenClaimsSet(verified);
 		} catch (com.nimbusds.jose.proc.BadJOSEException | com.nimbusds.jose.JOSEException e) {
-			throw new AuthenticationException(e, "Logout token validation failed: %s", e.getMessage());
+			// Fixed text; the validator's detail stays on the cause for logging and is not sent to the caller.
+			throw new AuthenticationException(e, "Logout token validation failed");
 		} catch (com.nimbusds.oauth2.sdk.ParseException e) {
 			throw new AuthenticationException(e, "Logout token claims could not be parsed");
 		}

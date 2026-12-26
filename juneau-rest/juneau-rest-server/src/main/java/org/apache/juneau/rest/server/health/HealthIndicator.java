@@ -22,8 +22,6 @@ import java.util.*;
 
 /**
  * Functional SPI for reporting health of one component.
- *
- * @since 10.0.0
  */
 @FunctionalInterface
 public interface HealthIndicator {

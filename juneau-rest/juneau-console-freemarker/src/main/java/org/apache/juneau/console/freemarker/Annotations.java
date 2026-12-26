@@ -28,8 +28,6 @@ import org.apache.juneau.marshall.collections.*;
  * <p class='bjava'>
  * 	Annotations.<jsm>max</jsm>().withMin().label(<js>"{name}"</js>);
  * </p>
- *
- * @since 10.0.0
  */
 public final class Annotations implements Decorator {
 

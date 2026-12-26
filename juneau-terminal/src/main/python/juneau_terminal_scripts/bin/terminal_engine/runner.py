@@ -61,7 +61,7 @@ def _set(o, flag, value):
         o.keepmin = value
 
 
-def parse_options(argv):
+def parse_options(argv):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
     """The option loop of the old bash script, including every usage error it raised.  Raises UsageError."""
     o = Options()
     pending = ptitle = ""
@@ -189,10 +189,10 @@ def _write_json(path, data):
     os.replace(tmp, path)
 
 
-def run(argv):
+def run(argv):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
     try:
         o = parse_options(argv)
-    except SystemExit as e:
+    except SystemExit as e:  # NOSONAR python:S5754 - parse_options exits on a usage error; run() returns that code instead of exiting
         return e.code
     if not os.environ.get("TMUX"):
         print("tmux-pane.sh: not inside tmux", file=sys.stderr)
@@ -201,7 +201,7 @@ def run(argv):
     import shutil
     import tempfile
     self_path = script_path("tmux-pane.sh")
-    tmpdir = os.environ.get("TMPDIR") or "/tmp"
+    tmpdir = os.environ.get("TMPDIR") or "/tmp"  # NOSONAR python:S5443 - the state directory made from it is a private mkdtemp directory
     try:
         grace = int(os.environ.get("TMUX_PANE_GRACE") or 10)
     except ValueError:
@@ -232,7 +232,7 @@ def run(argv):
                      "keepmin": int(o.keepmin) if o.keepmin else None, "keep": o.keep, "keeponcancel": o.keeponcancel})
         agent = os.environ.get("TMUX_PANE", "")
         leader_cmd = "%s -B %s leader %s" % (shlex.quote(sys.executable), shlex.quote(ENGINE_PY), shlex.quote(state))
-        rc, out = tmux("split-window", "-h", "-d", "-l", "50%", "-P", "-F", "#{pane_id}", leader_cmd)
+        rc, out = tmux("split-window", "-h", "-d", "-l", "50%", "-P", "-F", "#{pane_id}", leader_cmd)  # NOSONAR python:S1192 - a tmux format string spelled out where it is used
         pane = out.strip()
         if rc != 0 or not pane:
             print("tmux-pane.sh: could not open the pane: %s" % (out.strip() or "tmux split-window failed (exit %d)" % rc),
@@ -250,7 +250,7 @@ def run(argv):
         cancelflag = os.path.join(regdir, ident + ".cancel")
         started = int(time.time())
         tmux("set-option", "-p", "-t", pane, "@tmux_pane", "1", ";", "set-option", "-p", "-t", pane, "@tmux_title", title, ";",
-             "set-option", "-p", "-t", pane, "@tmux_state", "running", ";", "set-option", "-p", "-t", pane, "@tmux_start", str(started), ";",
+             "set-option", "-p", "-t", pane, "@tmux_state", "running", ";", "set-option", "-p", "-t", pane, "@tmux_start", str(started), ";",  # NOSONAR python:S1192 - a tmux option name spelled out where it is used
              "set-option", "-p", "-t", pane, "@tmux_reg", regdir, ";", "set-option", "-p", "-t", pane, "@tmux_agent", agent)
         tmux("select-pane", "-T", title, "-t", pane)
         panes.border_frame(pane)
@@ -264,7 +264,7 @@ def run(argv):
         launcher = Launcher(agent, pane)
         started_run[0] = True
         try:
-            return _supervise(o, state, chan, pane, win, agent, title, regdir, reg, reg_fields, pids, cancelflag, grace, self_path, launcher)
+            return _supervise(o, state, chan, pane, win, agent, regdir, reg, reg_fields, pids, cancelflag, grace, self_path, launcher)
         except SystemExit:
             _cancel_run(reg, pane, grace)       # before the finally below removes the files the cancel reads
             raise
@@ -293,7 +293,7 @@ def _cancel_run(reg, pane, grace):
         tmux("kill-pane", "-t", pane)
 
 
-def _supervise(o, state, chan, pane, win, agent, title, regdir, reg, reg_fields, pids, cancelflag, grace, self_path, launcher):
+def _supervise(o, state, chan, pane, win, agent, regdir, reg, reg_fields, pids, cancelflag, grace, self_path, launcher):  # NOSONAR python:S3776 python:S107 - private worker; the arguments are the run context and bundling them would only add indirection
     followers = []
     unsized = [True]
 

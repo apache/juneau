@@ -36,8 +36,6 @@ import jakarta.servlet.http.*;
 /**
  * Tests for {@link SamlAuthFilter} &mdash; path matching, binding selection, request-parameter extraction,
  * and the REDIRECT-binding deflate path.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S5778"  // assertThrows lambdas with chained calls; intermediate invocations do not throw in practice

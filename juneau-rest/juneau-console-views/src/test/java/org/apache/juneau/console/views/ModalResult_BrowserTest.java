@@ -202,7 +202,7 @@ class ModalResult_BrowserTest extends TestBase {
 	}
 
 	//------------------------------------------------------------------------------------------------------------------
-	// e) The modal overlay + typed-field confirmation via textContent (XSS-safe), then a bound submit
+	// e) The modal overlay + typed-field confirmation via textContent (script-safe), then a bound submit
 	//------------------------------------------------------------------------------------------------------------------
 
 	@Test void e01_modalOverlayOpensWithTypedFields() {
@@ -216,7 +216,7 @@ class ModalResult_BrowserTest extends TestBase {
 		// The field value is painted with textContent, so an <img onerror> becomes literal text and
 		// NO <img> element is created anywhere in the dialog.
 		var m = sub("modal");
-		assertEquals("<img src=x onerror=alert(1)>", m.get("evilFieldText"), () -> report.toString());
+		assertEquals("<img src=x onerror=alert(1)>", m.get("otherFieldText"), () -> report.toString());
 		assertEquals(0L, ((Number) m.get("injectedImgCount")).longValue(),
 			() -> "an HTML-shaped field value was parsed into an element - textContent invariant broken: " + report);
 	}
@@ -238,7 +238,7 @@ class ModalResult_BrowserTest extends TestBase {
 		assertEquals("ok", f.get("notePrefill"), () -> report.toString());
 		assertEquals(Boolean.TRUE, f.get("passwordSkipped"), () -> "non-text type was painted: " + report);
 		assertEquals(0L, ((Number) f.get("injectedImgCount")).longValue(),
-			() -> "hostile prefill became an element: " + report);
+			() -> "markup-bearing prefill became an element: " + report);
 		assertEquals(Boolean.TRUE, f.get("templateNotInFormHtml"), () -> "form.template was used as markup: " + report);
 		assertEquals(Boolean.TRUE, f.get("submitIssued"), () -> "confirm did not submit: " + report);
 		var body = String.valueOf(f.get("submitBody"));

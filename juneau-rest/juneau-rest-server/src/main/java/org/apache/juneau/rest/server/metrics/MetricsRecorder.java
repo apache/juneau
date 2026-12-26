@@ -74,8 +74,6 @@ import java.time.*;
  * 	<li class='jc'>{@link org.apache.juneau.rest.server.tracing.TracerHook}
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerObservability">Observability — Micrometer + OpenTelemetry</a>
  * </ul>
- *
- * @since 10.0.0
  */
 @FunctionalInterface
 @SuppressWarnings({

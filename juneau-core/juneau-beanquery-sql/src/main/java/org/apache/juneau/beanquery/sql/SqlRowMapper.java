@@ -71,7 +71,6 @@ import org.apache.juneau.commons.beanquery.*;
  * </p>
  *
  * @param <T> The row (bean) type.
- * @since 10.0.0
  */
 @FunctionalInterface
 public interface SqlRowMapper<T> {
@@ -97,7 +96,6 @@ public interface SqlRowMapper<T> {
 	 * </p>
 	 *
 	 * @return A shared, stateless row mapper.  Always the same instance.
-	 * @since 10.0.0
 	 */
 	static SqlRowMapper<Map<String,Object>> map() {
 		return SqlRowMappers.MAP;
@@ -130,7 +128,6 @@ public interface SqlRowMapper<T> {
 	 * @return A row mapper for {@code type}.
 	 * @throws IllegalArgumentException If {@code type} cannot be planned: an interface, abstract class, enum, array or
 	 * 	primitive type, a class with no public no-arg constructor, or a setter bean with an ambiguous (overloaded) setter.
-	 * @since 10.0.0
 	 */
 	static <T> SqlRowMapper<T> bean(Class<T> type) {
 		reqnn("type", type);
@@ -154,7 +151,6 @@ public interface SqlRowMapper<T> {
 	 * @param beanMeta The bean metadata.  Must not be <jk>null</jk>.
 	 * @return A row mapper for the bean type.
 	 * @throws IllegalArgumentException For the same reasons as {@link #bean(Class)}.
-	 * @since 10.0.0
 	 */
 	static <T> SqlRowMapper<T> bean(BeanMeta<T> beanMeta) {
 		reqnn("beanMeta", beanMeta);

@@ -58,7 +58,7 @@ public final class ChangesPageBuilders {
 					Column.create("state").label("State").render(PillRenders.changeState()).searchType(SearchType.ENUM),
 					Column.create("message").label("Message").searchType(SearchType.TEXT).defaultVisible(false))
 				.columnConfig(true)
-				.ribbon(Ribbons.standard()
+				.ribbon(Ribbons.standard().exportButtons("export-copy", "csv")
 					.filter(RibbonItem.option("pending-only").title("Pending only").symbol("hourglass").column("state").value("$eq(PENDING)").defaultOn())
 					.build())
 				.rowActions(

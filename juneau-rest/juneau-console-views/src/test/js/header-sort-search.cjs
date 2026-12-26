@@ -81,9 +81,9 @@ function glyphOrder(header) {
 	for (const c of flex.childNodes) {
 		if (c.nodeType !== 1) continue;
 		const cls = c.className || '';
-		if (cls.indexOf('dt-column-order') >= 0) tokens.push('sort');
-		else if (cls.indexOf('juneau-view-col-search-icon') >= 0) tokens.push('search');
-		else if (cls.indexOf('dt-column-title') >= 0) tokens.push('title');
+		if (cls.includes('dt-column-order')) { tokens.push('sort'); }
+		else if (cls.includes('juneau-view-col-search-icon')) { tokens.push('search'); }
+		else if (cls.includes('dt-column-title')) { tokens.push('title'); }
 		else tokens.push('?');
 	}
 	return tokens;
@@ -91,7 +91,7 @@ function glyphOrder(header) {
 
 function searchActive(header) {
 	const icon = header.querySelector('.juneau-view-col-search-icon');
-	return !!(icon && (icon.className || '').indexOf('is-active') >= 0);
+	return !!(icon && (icon.className || '').includes('is-active'));
 }
 
 // --- Column set: an orderable+searchable column with no filter, one WITH a filter, one non-orderable ---------

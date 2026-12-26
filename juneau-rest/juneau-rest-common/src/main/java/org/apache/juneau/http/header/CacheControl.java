@@ -110,8 +110,6 @@ public class CacheControl extends HttpStringHeader {
 	 * 	<li class='jc'>{@link CacheControl}
 	 * 	<li class='extlink'><a class='doclink' href='https://www.rfc-editor.org/rfc/rfc9111'>RFC 9111 - HTTP Caching</a>
 	 * </ul>
-	 *
-	 * @since 10.0.0
 	 */
 	@SuppressWarnings({
 		"java:S1192" // Duplicated literals (argument/property names) read more clearly inline than as constants

@@ -52,8 +52,6 @@ import java.util.*;
  * 	<li class='jc'>{@link LoggersSettings}
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/ManagementSurface">Management Surface (Actuator-style endpoints)</a>
  * </ul>
- *
- * @since 10.0.0
  */
 public interface LogBackend {
 

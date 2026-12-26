@@ -32,8 +32,6 @@ import org.apache.juneau.marshall.collections.*;
  * 	Bands.<jsm>from</jsm>(<js>"/rest/outages"</js>).start(<js>"from"</js>).end(<js>"to"</js>).label(<js>"Outage"</js>);
  * 	Bands.<jsm>gaps</jsm>().label(<js>"No data"</js>);
  * </p>
- *
- * @since 10.0.0
  */
 public final class Bands implements Decorator {
 

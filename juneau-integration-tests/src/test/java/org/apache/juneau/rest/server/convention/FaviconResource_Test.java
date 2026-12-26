@@ -34,8 +34,6 @@ import org.junit.jupiter.api.*;
  * 		cache headers.
  * 	<li>The host's own endpoints are unaffected by the mounted child.
  * </ul>
- *
- * @since 10.0.0
  */
 class FaviconResource_Test extends TestBase {
 

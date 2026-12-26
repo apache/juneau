@@ -612,7 +612,8 @@ class TerminalToolConsoleTest(unittest.TestCase):
             r = self.run_child("import time\ntime.sleep(0.3)\nprint('done')", tty=True, capture=True)
         self.assertEqual(r.exit, 0)
         self.assertEqual(calls, [(read_end, jr.termios.TCSADRAIN, ["mode"])])
-        self.assertEqual((signal.getsignal(signal.SIGINT), signal.getsignal(signal.SIGTERM)), before)
+        after = (signal.getsignal(signal.SIGINT), signal.getsignal(signal.SIGTERM))
+        self.assertEqual(after, before)
 
     def test_tty_setup_failure_still_restores_handlers_and_closes_the_child(self):
         read_end, write_end = os.pipe()
@@ -653,7 +654,8 @@ class TerminalToolConsoleTest(unittest.TestCase):
         self.assertEqual(len(children), 1)
         self.assertIsNotNone(children[0].poll())    # the orphan guard took the child down
         self.assertEqual(during, [(signal.SIG_IGN, signal.SIG_IGN)])   # with no handler of ours to re-enter
-        self.assertEqual((signal.getsignal(signal.SIGINT), signal.getsignal(signal.SIGTERM)), before)
+        after = (signal.getsignal(signal.SIGINT), signal.getsignal(signal.SIGTERM))
+        self.assertEqual(after, before)
 
     @staticmethod
     def recording_openpty(masters):
@@ -672,7 +674,7 @@ class TerminalToolConsoleTest(unittest.TestCase):
         self.addCleanup(os.close, write_end)
         before = (signal.getsignal(signal.SIGINT), signal.getsignal(signal.SIGTERM))
         masters = []
-        try:
+        try:  # NOSONAR python:S8714 - an escaped KeyboardInterrupt would abort the whole run instead of failing this test
             with mock.patch.object(jr, "_input_fd", return_value=read_end), \
                     mock.patch.object(jr.os, "isatty", return_value=True), \
                     mock.patch.object(jr.termios, "tcgetattr", return_value=["mode"]), \
@@ -687,7 +689,8 @@ class TerminalToolConsoleTest(unittest.TestCase):
         self.assertEqual(r.exit, 0)
         self.assertIn(mock.call(masters[0]), close.call_args_list)
         self.assertEqual([f["status"] for f in self.bus.of("step_end")], ["ok"])
-        self.assertEqual((signal.getsignal(signal.SIGINT), signal.getsignal(signal.SIGTERM)), before)
+        after = (signal.getsignal(signal.SIGINT), signal.getsignal(signal.SIGTERM))
+        self.assertEqual(after, before)
 
     def test_tty_collapses_a_crlf_split_across_reads(self):
         code = ("import os, time, tty\ntty.setraw(1)    # no ONLCR: the bytes arrive as written\nfor part in (b'a\\r', b'\\nb\\r\\n'):\n    os.write(1, part)\n    time.sleep(0.2)")
@@ -757,7 +760,8 @@ class TerminalToolConsoleTest(unittest.TestCase):
                 self.assertEqual([(f["status"], f["exit"]) for f in self.bus.of("step_end")], [("fail", 127)])
                 self.assertEqual([(m["ev"], m.get("exit")) for m in markers(out.getvalue())],
                                  [("step", None), ("end", 127)])
-                self.assertEqual((signal.getsignal(signal.SIGINT), signal.getsignal(signal.SIGTERM)), before)
+                after = (signal.getsignal(signal.SIGINT), signal.getsignal(signal.SIGTERM))
+                self.assertEqual(after, before)
 
 
 class TerminateGroupTest(unittest.TestCase):
@@ -866,22 +870,24 @@ class RunnerTest(unittest.TestCase):
     def test_pass_through_takes_the_foreground_back_when_the_wait_fails(self):
         os.environ.pop("TERMINAL_MARKERS")
         handed = []
+        command = child("import time; time.sleep(30)")
         with mock.patch.object(jr, "_foreground_tty", return_value=0), \
                 mock.patch.object(jr, "_set_foreground", side_effect=lambda fd, pgid: handed.append(pgid)), \
                 mock.patch.object(jr, "_wait_in_foreground", side_effect=RuntimeError("wait")), \
                 self.assertRaises(RuntimeError):
-            jr.run_tool(child("import time; time.sleep(30)"), "generic", "t", "T")
+            jr.run_tool(command, "generic", "t", "T")
         self.assertEqual(handed[-1], os.getpgrp())
 
     def test_a_ctrl_c_that_ends_the_tool_on_a_terminal_cancels(self):
         os.environ.pop("TERMINAL_MARKERS")
         bus = jr.subscribe(Events())
         for code in ("import sys; sys.exit(130)", "import os, signal; signal.signal(signal.SIGINT, signal.SIG_DFL); os.kill(os.getpid(), signal.SIGINT)"):
+            command = child(code)
             with self.subTest(code=code), mock.patch.object(jr, "_foreground_tty", return_value=0), \
                     mock.patch.object(jr, "_set_foreground"), \
                     mock.patch.object(jr, "_wait_in_foreground", side_effect=lambda proc, fd: proc.wait()), \
                     self.assertRaises(KeyboardInterrupt):
-                jr.run_tool(child(code), "generic", "t", "T")
+                jr.run_tool(command, "generic", "t", "T")
             self.assertEqual(bus.of("step_end")[-1]["exit"], 130)
 
     def test_a_stopped_tool_stops_the_runner_and_is_resumed_with_the_terminal(self):
@@ -1047,9 +1053,10 @@ class RunnerTest(unittest.TestCase):
         threading.Thread(target=killer, daemon=True).start()
         out, err = io.StringIO(), io.StringIO()
         started = time.monotonic()
+        command, parser = child(code), Recording(open_child=True)
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
             with self.assertRaises(KeyboardInterrupt):
-                jr.run_tool(child(code), Recording(open_child=True), "t", "Tool")
+                jr.run_tool(command, parser, "t", "Tool")
         pids = [int(p) for p in pidfile.read_text().split()]
         return out.getvalue(), pids, time.monotonic() - started
 
@@ -1113,9 +1120,10 @@ class RunnerTest(unittest.TestCase):
             os.kill(os.getpid(), signal.SIGTERM)
 
         threading.Thread(target=killer, daemon=True).start()
+        command, parser = child(code), Recording()
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
             with self.assertRaises(KeyboardInterrupt):
-                jr.run_tool(child(code), Recording(), "t", "Tool", grace=grace)
+                jr.run_tool(command, parser, "t", "Tool", grace=grace)
         return done.exists()
 
     def test_grace_longer_than_the_childs_teardown_lets_it_finish(self):
@@ -1127,7 +1135,8 @@ class RunnerTest(unittest.TestCase):
     def test_signal_handlers_are_restored(self):
         before = (signal.getsignal(signal.SIGINT), signal.getsignal(signal.SIGTERM))
         self.go(child("pass"), Recording())
-        self.assertEqual((signal.getsignal(signal.SIGINT), signal.getsignal(signal.SIGTERM)), before)
+        after = (signal.getsignal(signal.SIGINT), signal.getsignal(signal.SIGTERM))
+        self.assertEqual(after, before)
 
 
 class Reporting(jr.Parser):
@@ -1307,7 +1316,7 @@ class ScriptApiTest(unittest.TestCase):
         self.addCleanup(signal.signal, signal.SIGINT, previous)
         pager, _ = self.pager("sys.stdin.read()\nos.kill(os.getppid(), signal.SIGINT)\ntime.sleep(0.3)")
         out = TTYOut()
-        try:
+        try:  # NOSONAR python:S8714 - an escaped KeyboardInterrupt would abort the whole run instead of failing this test
             with mock.patch.object(sys, "stdout", out), mock.patch.dict(os.environ, {"PAGER": pager}):
                 jr.show("diff text", pager=True)
         except KeyboardInterrupt:

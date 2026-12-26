@@ -117,8 +117,6 @@ public class Forwarded extends HttpStringHeader {
 	 * 	<li class='jc'>{@link Forwarded}
 	 * 	<li class='extlink'><a class='doclink' href='https://www.rfc-editor.org/rfc/rfc7239'>RFC 7239 - Forwarded HTTP Extension</a>
 	 * </ul>
-	 *
-	 * @since 10.0.0
 	 */
 	public static class Builder {
 

@@ -60,8 +60,6 @@ import jakarta.servlet.http.*;
  *   <jc>// Only to one user's pages (never retained):</jc>
  *   <jv>bus</jv>.publishTo(<jv>s</jv> -&gt; <js>"jb"</js>.equals(<jv>s</jv>.principalName()), <js>"ops.jobs"</js>, <jv>mine</jv>);
  * </p>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192", // Transport names and refusal reasons are protocol literals; named constants would not clarify them.

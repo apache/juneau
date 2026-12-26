@@ -69,8 +69,6 @@ import java.util.*;
  * 		<jc>// e.code() names the specific grammar problem, e.g. Code.UNKNOWN_OPERATOR or Code.UNBALANCED</jc>
  * 	}
  * </p>
- *
- * @since 10.0.0
  */
 public final class SearchExpressionParser {
 

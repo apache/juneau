@@ -20,8 +20,6 @@ import ch.qos.logback.classic.jul.*;
 
 /**
  * Reset-resistant JUL propagator used by {@link JuneauRestLoggingAutoConfiguration}.
- *
- * @since 10.0.0
  */
 class JuneauResetResistantLevelChangePropagator extends LevelChangePropagator {
 

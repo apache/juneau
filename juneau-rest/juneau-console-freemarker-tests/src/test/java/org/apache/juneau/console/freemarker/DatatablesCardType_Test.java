@@ -642,6 +642,10 @@ class DatatablesCardType_Test extends TestBase {
 		assertDoesNotThrow(() -> h.toFragment(CardSource.create("datatables", "t").bodyMap(body).build()));
 	}
 
+	@Test void acceptedRoles_filterAndRows() {
+		assertEquals(Set.of("filter", "rows"), new DatatablesCardType().acceptedRoles());
+	}
+
 	@Test void dualHat_newMainSources_haveNoSalesforceMarkers() throws Exception {
 		var files = List.of(MAIN.resolve("PageDirectiveModel.java"), MAIN.resolve("CardDirectiveModel.java"),
 			MAIN.resolve("DatatablesCardType.java"), MAIN.resolve("TerminalCardType.java"),

@@ -42,6 +42,8 @@ public class UonUtils {
 	 */
 	private UonUtils() {}
 
+	// Maximum nesting of parenthesized tokens expanded by mergePair; matches the default parse depth of ParserSession.
+	private static final int MAX_MERGE_DEPTH = 500;
 	private static final AsciiSet needsQuoteChars = AsciiSet.of("),=\n\t\r\b\f ");
 	private static final AsciiSet maybeNeedsQuotesFirstChar = AsciiSet.of("),=\n\t\r\b\f tfn+-.#0123456789");
 
@@ -107,12 +109,18 @@ public class UonUtils {
 	 * @throws SchemaValidationException If a UON value fails schema validation.
 	 */
 	public static void mergePair(JsonMap dest, String token) throws ParseException, SchemaValidationException {
+		mergePair(dest, token, 0);
+	}
+
+	private static void mergePair(JsonMap dest, String token, int depth) throws ParseException, SchemaValidationException {
+		if (depth > MAX_MERGE_DEPTH)
+			throw new ParseException("Maximum parse depth exceeded (%s).", MAX_MERGE_DEPTH);
 		if (isBlank(token))
 			return;
 		var t = token.trim();
 		if (t.startsWith("(") && t.endsWith(")")) {
 			for (var piece : splitTopLevelCommas(t.substring(1, t.length() - 1)))
-				mergePair(dest, piece);
+				mergePair(dest, piece, depth + 1);
 			return;
 		}
 		var eq = t.indexOf('=');

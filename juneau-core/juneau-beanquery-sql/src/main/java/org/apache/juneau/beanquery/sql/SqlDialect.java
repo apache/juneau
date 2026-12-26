@@ -47,8 +47,6 @@ import org.apache.juneau.commons.beanquery.*;
  * 	SqlFragment <jv>age</jv> = <jv>dialect</jv>.renderBare(<jv>dialect</jv>.quote(<js>"age"</js>), SearchType.<jsf>NUMERIC</jsf>, <jk>new</jk> BigDecimal(<js>"30"</js>), <jk>false</jk>);
  * 	<jc>// age.sql() == "\"age\" = ?", age.binds() == [30]</jc>
  * </p>
- *
- * @since 10.0.0
  */
 public interface SqlDialect {
 

@@ -28,8 +28,6 @@ package org.apache.juneau.commons.beanquery;
  * <p class='bjava'>
  * 	BeanQuery <jv>q</jv> = BeanQuery.<jsm>create</jsm>().counts(CountRequest.<jsf>BOTH</jsf>).build();
  * </p>
- *
- * @since 10.0.0
  */
 public enum CountRequest {
 

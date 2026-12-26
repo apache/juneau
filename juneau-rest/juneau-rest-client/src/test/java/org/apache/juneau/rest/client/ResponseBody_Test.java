@@ -70,6 +70,41 @@ class ResponseBody_Test extends TestBase {
 		}
 	}
 
+	@Test
+	void a04_asBytesWithLimit() throws Exception {
+		try (var resp = response(200, "text/plain", new ByteArrayInputStream(new byte[10]))) {
+			assertThrows(IOException.class, () -> resp.body().asBytes(5));
+		}
+		try (var resp = response(200, "text/plain", new ByteArrayInputStream(new byte[5]))) {
+			assertEquals(5, resp.body().asBytes(5).length);
+		}
+		try (var resp = response(204, null, null)) {
+			assertNull(resp.body().asBytes(5));
+		}
+	}
+
+	@Test
+	@SuppressWarnings({
+		"resource" // The synthetic stream holds nothing to release.
+	})
+	void a05_readBounded_stopsAtLimit() {
+		// An endless stream must be cut off at the limit instead of being read to the end.
+		InputStream endless = new InputStream() {
+			@Override
+			public int read() {
+				return 0;
+			}
+		};
+		assertThrows(IOException.class, () -> RestResponse.readBounded(endless, 1024));
+		assertEquals(5, assertDoesNotThrow(() -> RestResponse.readBounded(new ByteArrayInputStream(new byte[5]), 5)).length);
+		assertEquals(5, assertDoesNotThrow(() -> RestResponse.readBounded(new ByteArrayInputStream(new byte[5]), 0)).length);
+	}
+
+	@Test
+	void a06_defaultCap_is256MiB() {
+		assertEquals(268_435_456L, ResponseBody.DEFAULT_MAX_BYTES);
+	}
+
 	// ==========================================================================
 	// b — negotiatedParser() (indirectly via as(Class)/asCursor(Class))
 	// ==========================================================================

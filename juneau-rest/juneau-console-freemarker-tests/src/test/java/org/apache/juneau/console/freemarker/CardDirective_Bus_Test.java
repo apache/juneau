@@ -33,8 +33,6 @@ import org.junit.jupiter.api.*;
 
 /**
  * Tests for {@code subscribes=} / {@code publishes=} on {@code <@card>}: attribute and JSON5-body forms, R-10 at {@code </@console>} on FTL and mixed pages, and E-B7.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // MockRestClient/RestResponse are closed in try-with-resources; fluent assertStatus returns this.

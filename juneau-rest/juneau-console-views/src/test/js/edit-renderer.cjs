@@ -47,15 +47,15 @@ const edit = NS.resolveRenderer('edit');
 out.registered = !!edit;
 const html = String(edit.display('a<b', {}, { field: 'assign', column: 'owner', input: 'select', options: 'x,y' }));
 out.markup = {
-	escaped: html.indexOf('a&lt;b') >= 0 && html.indexOf('a<b') < 0,
-	action: html.indexOf('data-juneau-edit="assign"') >= 0,
-	column: html.indexOf('data-juneau-edit-col="owner"') >= 0,
-	input: html.indexOf('data-juneau-edit-input="select"') >= 0,
-	options: html.indexOf('data-juneau-edit-options="x,y"') >= 0
+	escaped: html.includes('a&lt;b') && !html.includes('a<b'),
+	action: html.includes('data-juneau-edit="assign"'),
+	column: html.includes('data-juneau-edit-col="owner"'),
+	input: html.includes('data-juneau-edit-input="select"'),
+	options: html.includes('data-juneau-edit-options="x,y"')
 };
-out.noActionPlain = String(edit.display('v', {}, { column: 'c' })).indexOf('<button') < 0;
-out.hostileActionEscaped = String(edit.display('v', {}, { action: '"><img>', column: 'c' })).indexOf('"><img>') < 0;
-out.wrapClass = edit['class']({}, {}, {}).indexOf('juneau-cell-wrap') >= 0;
+out.noActionPlain = !String(edit.display('v', {}, { column: 'c' })).includes('<button');
+out.specialActionEscaped = !String(edit.display('v', {}, { action: '"><img>', column: 'c' })).includes('"><img>');
+out.wrapClass = edit['class']({}, {}, {}).includes('juneau-cell-wrap');
 
 // ---- fixture ------------------------------------------------------------------------------------------------------
 const ASSIGN = { id: 'assign', label: 'Assign', endpoint: '/x/{id}', method: 'POST', onSuccess: 'mergeRow' };
@@ -221,7 +221,7 @@ const key = function (input, k) { input.dispatch('keydown', { key: k, preventDef
 	const toasts = [];
 	const origAppend = env.body.appendChild;
 	env.body.appendChild = function (n) {
-		if (String(n.className || '').indexOf('juneau-view-bulk-toast') >= 0) toasts.push({ role: n.getAttribute('role'), text: n.textContent });
+		if (String(n.className || '').includes('juneau-view-bulk-toast')) { toasts.push({ role: n.getAttribute('role'), text: n.textContent }); }
 		return origAppend.call(this, n);
 	};
 	respond = function () { return jsonResponse({ outcome: 'success', message: "Staged 'Rex'" }, { status: 200 }); };

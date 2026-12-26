@@ -116,7 +116,7 @@ class Registry:
         start, skip, _ = self._selected(args, checkpoint)
         return [] if start is None else [name for name, _, _ in self._steps[start:] if name not in skip]
 
-    def run(self, args, ctx, checkpoint=None, *, show_unselected=False):
+    def run(self, args, ctx, checkpoint=None, *, show_unselected=False):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
         """Run the selected steps in order, each inside run.step, recording each finished (or skipped) one as the
         checkpoint's "last".  A failure prints the resume hint and returns a failed Result.
 

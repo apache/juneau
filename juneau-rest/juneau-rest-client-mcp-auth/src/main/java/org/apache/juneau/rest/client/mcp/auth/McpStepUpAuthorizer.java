@@ -49,8 +49,6 @@ import java.util.concurrent.*;
  * that reaches the cap without a success (a permanent failure) is <b>not</b> auto-cleared &mdash; the caller can reset it
  * explicitly with {@link #reset(String)} (one operation) or {@link #resetAll()} (all operations) once the underlying
  * cause is resolved.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192" // Duplicated literals (argument/property names) read more clearly inline than as constants

@@ -94,4 +94,9 @@ class RetryAfter_Test extends TestBase {
 	private static RestClient.Builder<?> client() {
 		return MockRestClient.create(A.class);
 	}
+
+	@Test void a99_oversizedNumeric() {
+		assertDoesNotThrow(() -> new RetryAfter("99999999999999999999"));
+		assertDoesNotThrow(() -> new RetryAfter("1.5"));
+	}
 }

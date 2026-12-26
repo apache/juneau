@@ -40,8 +40,6 @@ import java.util.logging.Logger;
  * 	<li class='jc'>{@link AuthFilterChain}
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerAuthenticator">REST Authenticator — Resource-Level Authentication</a>
  * </ul>
- *
- * @since 10.0.0
  */
 public final class AuthResultAccumulator {
 

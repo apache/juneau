@@ -33,6 +33,8 @@ import org.apache.juneau.marshall.hjson.*;
 import org.apache.juneau.marshall.hocon.*;
 import org.apache.juneau.marshall.html.*;
 import org.apache.juneau.marshall.ini.*;
+import org.apache.juneau.marshall.ion.*;
+import org.apache.juneau.marshall.javaprops.*;
 import org.apache.juneau.marshall.jcs.*;
 import org.apache.juneau.marshall.json.*;
 import org.apache.juneau.marshall.json5.*;
@@ -41,6 +43,8 @@ import org.apache.juneau.marshall.markdown.*;
 import org.apache.juneau.marshall.msgpack.*;
 import org.apache.juneau.marshall.parquet.*;
 import org.apache.juneau.marshall.prototext.*;
+import org.apache.juneau.marshall.avro.*;
+import org.apache.juneau.marshall.smile.*;
 import org.apache.juneau.marshall.toml.*;
 import org.apache.juneau.marshall.uon.*;
 import org.apache.juneau.marshall.urlencoding.*;
@@ -206,6 +210,26 @@ class TemporalFormat_LocalTime_RoundTrip_Test extends TestBase {
 			.serializer(ParquetSerializer.create().addBeanTypes().temporalFormat(fmt))
 			.parser(ParquetParser.create().temporalFormat(fmt))
 			.returnOriginalObject()
+			.build(),
+		fmt -> RoundTrip_Tester.create(43, "JavaProps - default | " + fmt)
+			.serializer(JavaPropsSerializer.create().keepNullProperties().addBeanTypes().addRootType().temporalFormat(fmt))
+			.parser(JavaPropsParser.create().temporalFormat(fmt))
+			.build(),
+		fmt -> RoundTrip_Tester.create(44, "Smile - default | " + fmt)
+			.serializer(SmileSerializer.create().keepNullProperties().addBeanTypes().addRootType().temporalFormat(fmt))
+			.parser(SmileParser.create().temporalFormat(fmt))
+			.build(),
+		fmt -> RoundTrip_Tester.create(45, "Ion - default | " + fmt)
+			.serializer(IonSerializer.create().keepNullProperties().addBeanTypes().addRootType().temporalFormat(fmt))
+			.parser(IonParser.create().temporalFormat(fmt))
+			.build(),
+		fmt -> RoundTrip_Tester.create(46, "IonBinary - default | " + fmt)
+			.serializer(IonBinarySerializer.create().keepNullProperties().addBeanTypes().addRootType().temporalFormat(fmt))
+			.parser(IonBinaryParser.create().temporalFormat(fmt))
+			.build(),
+		fmt -> RoundTrip_Tester.create(47, "Avro - default | " + fmt)
+			.serializer(AvroSerializer.create().keepNullProperties().addBeanTypes().addRootType().temporalFormat(fmt))
+			.parser(AvroParser.create().temporalFormat(fmt))
 			.build()
 	);
 

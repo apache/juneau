@@ -51,8 +51,6 @@ import java.util.*;
  * 	<jc>// $EQ resolves to the same operator as $eq.</jc>
  * 	SearchOperator <jv>eq</jv> = <jv>restricted</jv>.get(<js>"$EQ"</js>);
  * </p>
- *
- * @since 10.0.0
  */
 public final class SearchOperatorSet {
 

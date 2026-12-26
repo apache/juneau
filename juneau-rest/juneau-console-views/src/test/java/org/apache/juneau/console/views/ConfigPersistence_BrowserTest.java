@@ -166,8 +166,7 @@ class ConfigPersistence_BrowserTest extends TestBase {
 
 	@Test void b03_loadReturnsTheExactBlobThatWasSaved() {
 		var blob = obj("a_loaded");
-		assertEquals(2.0, ((Number) blob.get("schemaVersion")).doubleValue(), () -> report.toString());
-		assertEquals(List.of("x"), blob.get("columns"), () -> report.toString());
+		assertBean(blob, "schemaVersion,name,filter{search},preset", "3,My View,{x},<null>");
 	}
 
 	@Test void b04_setActiveIsReflectedByGetActive() {
@@ -201,6 +200,31 @@ class ConfigPersistence_BrowserTest extends TestBase {
 	}
 
 	//------------------------------------------------------------------------------------------------------------------
+	// b2) saved-filter entries: schema 3, pointers, name rules, sweep
+	//------------------------------------------------------------------------------------------------------------------
+
+	@Test void b09_entriesAreStoredUnderTheFiltersInfixWithSchema3() {
+		assertBean(report, "e_storedUnderNewInfix,e_entrySchema,e_versions{filter,settings}", "true,3,{3,2}");
+	}
+
+	@Test void b10_defaultAndKnownPresetPointersSurviveButUnknownOnesDoNot() {
+		assertBean(report, "e_defaultPointer,e_presetPointerUnknown,e_presetPointerKnown", "Default,<null>,@preset/open");
+	}
+
+	@Test void b11_presetOverrideNeedsAMatchingPresetId() {
+		assertBean(report, "e_overrideListed,e_overrideIdMismatchRejected,e_userPresetNameRejected", "true,true,true");
+	}
+
+	@Test void b12_danglingUserNameResolvesToDefaultWithTheNotice() {
+		assertBean(obj("e_danglingUserName"), "name,dangling", "<null>,true");
+	}
+
+	@Test void b13_sweepRemovesRetiredKeysAndStaleEntriesOnceAndKeepsGoodOnes() {
+		assertBean(report, "e_sweep{removed},e_afterSweep{oldViewGone,oldActiveGone,staleGone,mineKept},e_secondSweep{removed}",
+			"{3},{true,true,true,true},{0}");
+	}
+
+	//------------------------------------------------------------------------------------------------------------------
 	// c) the per-scope quota is actually enforced by the 51st real localStorage write
 	//------------------------------------------------------------------------------------------------------------------
 
@@ -218,7 +242,7 @@ class ConfigPersistence_BrowserTest extends TestBase {
 		var seen = list("c_storageEventsSeen");
 		assertSize(() -> "expected exactly one in-scope, pre-unwatch storage event to be observed: " + report, 1, seen);
 		var key = (String) seen.get(0);
-		assertTrue(key.endsWith(".columns.views.someKey"), () -> "wrong key observed: " + key);
+		assertTrue(key.endsWith(".filters.items.someKey"), () -> "wrong key observed: " + key);
 		assertFalse(key.contains("SOME-OTHER-SCOPE"), () -> "an out-of-scope key leaked through: " + key);
 	}
 

@@ -29,7 +29,7 @@ import org.apache.juneau.rest.server.servlet.*;
  * {@link Rest#mixins() @Rest(mixins=...)} on top of {@link BasicRestServletGroup}:
  * <ul>
  * 	<li>{@code /healthz}, {@code /readyz}, {@code /livez} &mdash; {@link HealthMixin} (read-through health view)
- * 	<li>{@code /threaddump}, {@code /heapdump} &mdash; {@link DumpsMixin} (deny-by-default diagnostics)
+ * 	<li>{@code /threaddump}, {@code /heapdump} &mdash; {@link DumpsMixin} (diagnostics, denied until {@code @Rest(management)} is set)
  * </ul>
  *
  * <p>
@@ -60,7 +60,7 @@ import org.apache.juneau.rest.server.servlet.*;
  *
  * <p>
  * <b>Exposure policy:</b> of the mounted endpoints, health is on; the mutating/sensitive ones
- * ({@code /threaddump}, {@code /heapdump}) are deny-by-default via {@link DumpsSettings}.  No auth provider is
+ * ({@code /threaddump}, {@code /heapdump}) are deny-by-default via the management level ({@link Rest#management() @Rest(management)} on the group subclass).  No auth provider is
  * auto-wired (explicit-over-magic).
  *
  * <h2 class='section'>See Also:</h2><ul>
@@ -68,7 +68,6 @@ import org.apache.juneau.rest.server.servlet.*;
  * </ul>
  *
  * @serial exclude
- * @since 10.0.0
  */
 @Rest(
 	path="${S:juneau.actuator.path:/actuator}",

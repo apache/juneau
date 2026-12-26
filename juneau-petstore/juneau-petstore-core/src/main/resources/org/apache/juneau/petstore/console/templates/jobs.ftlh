@@ -45,7 +45,7 @@
       ribbon: [
         { type: 'search', id: 'search', group: 'search' },
         { type: 'dialog', id: 'restock', title: 'Restock', endpoint: '/console/ops/jobs/restock', method: 'POST', form: '/console/ops/jobs/restock-form', group: 'entity' },
-        { type: 'export', id: 'export', group: 'export', buttons: [ 'copy', 'csv' ] },
+        { type: 'export', id: 'export-buttons', group: 'export', mode: 'buttons', buttons: [ 'export-copy', 'csv' ] },
         { type: 'linkButton', id: 'link', group: 'export' },
         { type: 'collapseAll', id: 'collapse', group: 'viewing' },
         { type: 'columnSettings', id: 'columns', group: 'viewing' },
@@ -86,7 +86,7 @@
       },
       ribbon: [
         { type: 'search', id: 'search', group: 'search' },
-        { type: 'export', id: 'export', group: 'export', buttons: [ 'copy', 'csv' ] },
+        { type: 'export', id: 'export-buttons', group: 'export', mode: 'buttons', buttons: [ 'export-copy', 'csv' ] },
         { type: 'linkButton', id: 'link', group: 'export' },
         { type: 'collapseAll', id: 'collapse', group: 'viewing' },
         { type: 'columnSettings', id: 'columns', group: 'viewing' },
@@ -114,7 +114,7 @@
           ribbon: [
             { type: 'search', id: 'search', group: 'search' },
             { type: 'dialog', id: 'groom', title: 'Groom', endpoint: '/console/ops/jobs/groom', method: 'POST', form: '/console/ops/jobs/groom-form', group: 'entity' },
-            { type: 'export', id: 'export', group: 'export', buttons: [ 'copy', 'csv' ] },
+            { type: 'export', id: 'export-buttons', group: 'export', mode: 'buttons', buttons: [ 'export-copy', 'csv' ] },
             { type: 'linkButton', id: 'link', group: 'export' },
             { type: 'collapseAll', id: 'collapse', group: 'viewing' },
             { type: 'columnSettings', id: 'columns', group: 'viewing' },

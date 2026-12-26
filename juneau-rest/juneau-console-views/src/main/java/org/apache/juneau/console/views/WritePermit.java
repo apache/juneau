@@ -57,8 +57,6 @@ import static org.apache.juneau.commons.utils.Shorts.*;
  * 	<li class='jc'>{@link BulkMutateDef}
  * 	<li class='jc'>{@link SelectionDef}
  * </ul>
- *
- * @since 10.0.0
  */
 public final class WritePermit {
 

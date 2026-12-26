@@ -28,6 +28,8 @@ import org.apache.juneau.marshall.hjson.*;
 import org.apache.juneau.marshall.hocon.*;
 import org.apache.juneau.marshall.html.*;
 import org.apache.juneau.marshall.ini.*;
+import org.apache.juneau.marshall.ion.*;
+import org.apache.juneau.marshall.javaprops.*;
 import org.apache.juneau.marshall.jcs.*;
 import org.apache.juneau.marshall.json.*;
 import org.apache.juneau.marshall.json5.*;
@@ -40,6 +42,8 @@ import org.apache.juneau.marshall.parser.*;
 import org.apache.juneau.marshall.plaintext.*;
 import org.apache.juneau.marshall.prototext.*;
 import org.apache.juneau.marshall.serializer.*;
+import org.apache.juneau.marshall.avro.*;
+import org.apache.juneau.marshall.smile.*;
 import org.apache.juneau.marshall.sse.*;
 import org.apache.juneau.marshall.toml.*;
 import org.apache.juneau.marshall.uon.*;
@@ -60,11 +64,11 @@ class FormatStreamingCapability_Test extends TestBase {
 	private static List<Parser> parsers() {
 		return List.of(
 			JsonParser.DEFAULT, Json5Parser.DEFAULT, JsonlParser.DEFAULT,
-			CborParser.DEFAULT, MsgPackParser.DEFAULT, BsonParser.DEFAULT,
+			CborParser.DEFAULT, SmileParser.DEFAULT, AvroParser.DEFAULT, IonParser.DEFAULT, IonBinaryParser.DEFAULT, MsgPackParser.DEFAULT, BsonParser.DEFAULT,
 			PrototextParser.DEFAULT, ParquetParser.DEFAULT, YamlParser.DEFAULT,
 			TomlParser.DEFAULT, HoconParser.DEFAULT, HjsonParser.DEFAULT,
 			CsvParser.DEFAULT, PlainTextParser.DEFAULT, MarkdownParser.DEFAULT,
-			IniParser.DEFAULT, UonParser.DEFAULT, OpenApiParser.DEFAULT,
+			IniParser.DEFAULT, JavaPropsParser.DEFAULT, UonParser.DEFAULT, OpenApiParser.DEFAULT,
 			UrlEncodingParser.DEFAULT, XmlParser.DEFAULT, HtmlParser.DEFAULT,
 			SseParser.DEFAULT);
 	}
@@ -72,11 +76,11 @@ class FormatStreamingCapability_Test extends TestBase {
 	private static List<Serializer> serializers() {
 		return List.of(
 			JsonSerializer.DEFAULT, Json5Serializer.DEFAULT, JsonlSerializer.DEFAULT,
-			CborSerializer.DEFAULT, MsgPackSerializer.DEFAULT, BsonSerializer.DEFAULT,
+			CborSerializer.DEFAULT, SmileSerializer.DEFAULT, AvroSerializer.DEFAULT, IonSerializer.DEFAULT, IonBinarySerializer.DEFAULT, MsgPackSerializer.DEFAULT, BsonSerializer.DEFAULT,
 			PrototextSerializer.DEFAULT, ParquetSerializer.DEFAULT, YamlSerializer.DEFAULT,
 			TomlSerializer.DEFAULT, HoconSerializer.DEFAULT, HjsonSerializer.DEFAULT,
 			CsvSerializer.DEFAULT, PlainTextSerializer.DEFAULT, MarkdownSerializer.DEFAULT,
-			IniSerializer.DEFAULT, UonSerializer.DEFAULT, OpenApiSerializer.DEFAULT,
+			IniSerializer.DEFAULT, JavaPropsSerializer.DEFAULT, UonSerializer.DEFAULT, OpenApiSerializer.DEFAULT,
 			UrlEncodingSerializer.DEFAULT, XmlSerializer.DEFAULT, HtmlSerializer.DEFAULT,
 			SseSerializer.DEFAULT, JsonSchemaSerializer.DEFAULT, JcsSerializer.DEFAULT);
 	}

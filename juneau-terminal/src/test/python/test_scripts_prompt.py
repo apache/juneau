@@ -215,7 +215,7 @@ class InlineKindsTest(unittest.TestCase):
                 self.assertTrue(prompt.confirm("Type RELEASE", expect="RELEASE"))
 
 
-class ChannelCase(unittest.TestCase):
+class ChannelCase:
     """A real channel over two pipes.  Answers are written before the prompt is asked (ids are p1, p2, ...)."""
 
     def setUp(self):
@@ -251,7 +251,7 @@ class ChannelCase(unittest.TestCase):
         return [json.loads(line) for line in data.decode().splitlines()]
 
 
-class ChannelTest(ChannelCase):
+class ChannelTest(ChannelCase, unittest.TestCase):
     def test_channel_round_trip_each_kind(self):
         self.answer(id="p1", value="9.2.1", source="entered")
         self.answer(id="p2", value=True)

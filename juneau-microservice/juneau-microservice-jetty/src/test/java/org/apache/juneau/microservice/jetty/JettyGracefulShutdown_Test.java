@@ -40,8 +40,6 @@ import org.junit.jupiter.api.*;
  * 	<li>A programmatic {@link JettySettings#stopTimeout(Duration)} override wins over the default.
  * 	<li>On stop, readiness flips out of service <i>before</i> the connector stops; on start it is marked ready.
  * </ul>
- *
- * @since 10.0.0
  */
 @org.apache.juneau.testing.JettyMicroserviceTest
 @SuppressWarnings({

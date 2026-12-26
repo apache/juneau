@@ -44,8 +44,6 @@ import org.junit.jupiter.api.io.*;
  * The funnel for every public operation on this resource (view, download, delete, upload, info)
  * is the private {@code getFile(String)} method, so the fix is applied once and verified across
  * each operation surface here.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // Closeable resources in tests are intentionally unassigned; closing is handled by test infrastructure.

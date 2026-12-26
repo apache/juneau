@@ -41,8 +41,6 @@ import java.util.*;
  * {@link #candidates(URI)} returns the ordered client lookup sequence &mdash; the path-inserted URI first, then the root
  * fallback &mdash; matching the ordered fallback SEP-2351 specifies.  The server hosts the path-inserted form (and, for
  * a rooted resource, that <i>is</i> the root form).
- *
- * @since 10.0.0
  */
 public final class McpWellKnownRouting {
 

@@ -67,8 +67,6 @@ import jakarta.servlet.*;
  * 	<li class='jm'>{@link RestContext#resolveTopLevelPaths(Class, Object, BeanStore)}
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/JuneauRestServerSpringboot">juneau-rest-server-springboot</a>
  * </ul>
- *
- * @since 10.0.0
  */
 @AutoConfiguration
 @ConditionalOnProperty(name="juneau.rest.auto-register", havingValue="true", matchIfMissing=false)

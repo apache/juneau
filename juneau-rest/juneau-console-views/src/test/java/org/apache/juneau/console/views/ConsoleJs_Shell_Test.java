@@ -287,7 +287,7 @@ class ConsoleJs_Shell_Test extends TestBase {
 	 * exercises them indirectly through nav-link rendering: {@code link()} appends NO element at all for a rejected
 	 * href (not even one with a missing/empty {@code href}) &mdash; the harness mounts all 8 obfuscated-scheme and
 	 * protocol-relative reject strings (tab/newline/control-char-obfuscated {@code javascript:}, mixed-case
-	 * {@code JaVaScRiPt:}, {@code data:}, {@code vbscript:}, {@code //evil.example/x}, {@code /\evil.example/x}) as
+	 * {@code JaVaScRiPt:}, {@code data:}, {@code vbscript:}, {@code //other.example/x}, {@code /\other.example/x}) as
 	 * nav items keyed {@code rej0}..{@code rej7} in {@code hrefSafety.nav}.
 	 */
 	@Test void a08b_hrefSafety_rejectedHrefsRenderNoElementAtAll() {
@@ -352,7 +352,7 @@ class ConsoleJs_Shell_Test extends TestBase {
 	 */
 	@Test void a08d_hrefSafety_htmlCardSrcGateUsesIsSafeHrefToo() {
 		var hcs = map(map(r().get("hrefSafety")).get("htmlCardSrc"));
-		for (var src : List.of("javascript:alert(1)", "//evil.example/x")) {
+		for (var src : List.of("javascript:alert(1)", "//other.example/x")) {
 			var c = map(hcs.get(src));
 			assertNotNull(c, () -> "no htmlCardSrc case recorded for '" + src + "'");
 			var errors = list(c.get("errors"));

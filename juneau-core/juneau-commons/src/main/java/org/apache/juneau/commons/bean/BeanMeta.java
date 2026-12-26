@@ -698,7 +698,8 @@ public class BeanMeta<T> {
 		} catch (BeanRuntimeException e) {
 			throw e;
 		} catch (Exception e) {
-			notABeanReasonTemp = "Exception:  " + getStackTrace(e);
+			// Keep the reason short (class + exception type/message); the full trace is not carried into messages.
+			notABeanReasonTemp = "Introspection of class '" + c.getName() + "' failed with " + e.getClass().getName() + ": " + abbreviate(e.getMessage(), 128);
 		}
 
 		notABeanReason = notABeanReasonTemp;

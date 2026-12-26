@@ -28,8 +28,6 @@ import org.junit.jupiter.api.*;
 
 /**
  * One test per row of the directive-to-contract table (cards are covered separately).
- *
- * @since 10.0.0
  */
 class PageCapture_Contract_Test extends TestBase {
 

@@ -36,6 +36,7 @@ import org.apache.juneau.commons.reflect.ConstructorInfo;
 import org.apache.juneau.commons.reflect.ExecutableException;
 import org.apache.juneau.http.classic.entity.*;
 import org.apache.juneau.http.classic.resource.*;
+import org.apache.juneau.http.classic.response.BasicHttpException;
 import org.apache.juneau.marshall.*;
 import org.apache.juneau.marshall.collections.*;
 import org.apache.juneau.marshall.httppart.*;
@@ -117,6 +118,10 @@ public class ResponseContent implements HttpEntity {
 	private Parser parser;
 	private byte[] body;
 	private boolean cached;
+	/** The default cap, in bytes, on a body buffered into memory. */
+	static final int DEFAULT_MAX_LENGTH = 256 * 1024 * 1024;
+
+	private int maxLength = DEFAULT_MAX_LENGTH;
 	boolean isConsumed;
 
 	/**
@@ -302,7 +307,13 @@ public class ResponseContent implements HttpEntity {
 	 */
 	private <T> T construct(ConstructorInfo ctor, ClassMeta<T> type) throws RestCallException {
 		try {
-			return ctor.newInstance(response);
+			T t = ctor.newInstance(response);
+			// The Thrown header may carry only the exception class name; in that case the message comes from the body.
+			if (t instanceof BasicHttpException e2 && ! ine(e2.getMessage())) {
+				cache();
+				e2.setMessage("%s", asAbbreviatedString(1000));
+			}
+			return t;
 		} catch (ExecutableException e) {
 			// The (HttpResponse) constructor rejected the response (e.g. the status code does not match the class).
 			response.close();
@@ -513,9 +524,9 @@ public class ResponseContent implements HttpEntity {
 		if (body == null) {
 			try {
 				if (entity instanceof BasicHttpEntity<?> entity2) {
-					body = entity2.asBytes();
+					body = checkLength(entity2.asBytes());
 				} else {
-					body = readBytes(entity.getContent());
+					body = readBounded(entity.getContent());
 				}
 			} catch (IOException e) {
 				throw new RestCallException(response, e, "Could not read response body.");
@@ -647,7 +658,7 @@ public class ResponseContent implements HttpEntity {
 				return new ByteArrayInputStream(body);
 
 			if (cached) {
-				body = readBytes(entity.getContent());
+				body = readBounded(entity.getContent());
 				response.close();
 				return new ByteArrayInputStream(body);
 			}
@@ -822,7 +833,39 @@ public class ResponseContent implements HttpEntity {
 		if (nn(ct) && ct.contains("charset="))
 			cs = ct.substring(ct.indexOf("charset=") + 8).trim();
 
-		return asReader(cs == null ? UTF8 : Charset.forName(cs));
+		return asReader(toCharset(cs));
+	}
+
+	/*
+	 * Resolves a charset name from a Content-Type parameter, falling back to UTF-8 when it is missing or unusable.
+	 */
+	static Charset toCharset(String name) {
+		if (name == null)
+			return UTF8;
+		var i = name.indexOf(';');
+		if (i >= 0)
+			name = name.substring(0, i);
+		name = name.trim();
+		if (name.length() >= 2 && name.startsWith("\"") && name.endsWith("\""))
+			name = name.substring(1, name.length() - 1).trim();
+		try {
+			return Charset.forName(name);
+		} catch (IllegalArgumentException e) {
+			// IllegalCharsetNameException and UnsupportedCharsetException are IllegalArgumentExceptions.
+			return UTF8;
+		}
+	}
+
+	private byte[] readBounded(InputStream is) throws IOException {
+		if (maxLength <= 0)
+			return readBytes(is);
+		return checkLength(readBytes(is, maxLength + 1));
+	}
+
+	private byte[] checkLength(byte[] b) throws IOException {
+		if (maxLength > 0 && b.length > maxLength)
+			throw ioex("Response body exceeds the maximum allowed length of %s bytes.", maxLength);
+		return b;
 	}
 
 	/**
@@ -1044,6 +1087,22 @@ public class ResponseContent implements HttpEntity {
 	 */
 	public ResponseContent cache() {
 		this.cached = true;
+		return this;
+	}
+
+	/**
+	 * Sets the maximum number of bytes that will be read when the response body is buffered into memory.
+	 *
+	 * <p>
+	 * Applies to methods that buffer the whole body (e.g. {@link #asBytes()}, {@link #asString()}).
+	 * When the body is longer than this limit, the read fails with a {@link RestCallException} instead of reading
+	 * the remainder.
+	 *
+	 * @param value The maximum number of bytes.  A value of <c>0</c> or less means no limit.  The default is 256 MiB.
+	 * @return This object.
+	 */
+	public ResponseContent maxLength(int value) {
+		this.maxLength = value;
 		return this;
 	}
 

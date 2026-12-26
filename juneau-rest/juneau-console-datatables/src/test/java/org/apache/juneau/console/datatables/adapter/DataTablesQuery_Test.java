@@ -35,6 +35,9 @@ import org.junit.jupiter.api.*;
  * runArrays} response population, and that a malformed query propagates {@link BeanQuerySyntaxException} uncaught
  * (central HTTP&nbsp;400 + {@code X-BeanQuery-Error} mapping, not a 200 response carrying an {@code error} field).
  */
+@SuppressWarnings({
+	"java:S1192" // Fixture names and column lists repeat across the cases; constants would obscure each scenario.
+})
 class DataTablesQuery_Test extends TestBase {
 
 	/** {@code name}&rarr;TEXT, {@code age}&rarr;NUMERIC, {@code active}&rarr;BOOLEAN; declared in this order. */
@@ -314,6 +317,24 @@ class DataTablesQuery_Test extends TestBase {
 			assertList(names(run(order(5, "asc", 0, -1))), "Alice", "Bob", "Carol", "Dave");
 		}
 
+		@Test void d03a_blankDirectionIsClearedSort() {
+			assertList(names(run(order(1, "", 0, -1))), "Alice", "Bob", "Carol", "Dave");
+			assertList(names(run(order(1, "  ", 0, -1))), "Alice", "Bob", "Carol", "Dave");
+		}
+
+		@Test void d03b_nullOrderEntryRejected() {
+			var req = new DataTablesRequest().setLength(-1).setColumns(cols())
+				.setOrder(new ArrayList<>(Arrays.asList((Order)null)));
+			assertThrows(BeanQuerySyntaxException.class, () -> run(req));
+		}
+
+		@Test void d03c_nullColumnEntryRejected() {
+			var columns = cols();
+			columns.add(null);
+			var req = new DataTablesRequest().setLength(-1).setColumns(columns);
+			assertThrows(BeanQuerySyntaxException.class, () -> run(req));
+		}
+
 		@Test void d04_nonOrderableColumnSkipped() {
 			var columns = cols();
 			columns.get(1).setOrderable(false);
@@ -335,6 +356,24 @@ class DataTablesQuery_Test extends TestBase {
 				new Order().setColumn(1).setDir("asc"),
 				new Order().setColumn(1).setDir("desc"))));
 			assertEquals("age", toBeanQuery(req).getSort());
+		}
+
+		@Test void d06b_threeSortKeysKeepDeclaredOrder() {
+			var req = new DataTablesRequest().setLength(-1).setColumns(colsWithActive()).setOrder(new ArrayList<>(List.of(
+				new Order().setColumn(1).setDir("desc"),
+				new Order().setColumn(0).setDir("asc"),
+				new Order().setColumn(2).setDir("asc"))));
+			assertEquals("age:desc,name,active", toBeanQuery(req).getSort());
+		}
+
+		@Test void d06c_nineSortKeysAreRefusedAtTheDefaultCap() {
+			var order = new ArrayList<Order>();
+			for (var i = 0; i < 9; i++)
+				order.add(new Order().setColumn(i % 2).setDir("asc"));
+			var req = new DataTablesRequest().setLength(-1).setColumns(cols()).setOrder(order);
+			var ctx = context();
+			var e = assertThrows(BeanQuerySyntaxException.class, () -> DataTablesQuery.toBeanQuery(req, ctx));
+			assertBean(e, "message,code", "Too many sort keys (max 8).,TOO_MANY_SORT_KEYS");
 		}
 
 		@Test void d07_paging() {
@@ -603,13 +642,28 @@ class DataTablesQuery_Test extends TestBase {
 
 	@Nested class I_jsonInput {
 
-		@Test void i01_deserializesFromJson() throws Exception {
+		@Test void i01_deserializesFromJson() {
 			var json = "{draw:5,start:0,length:10,columns:[{data:'name',searchable:true,orderable:true,search:{value:'$eq(Bob)'}},{data:'age'}]}";
 			var req = Json5.to(json, DataTablesRequest.class);
 			assertEquals(5, req.getDraw());
 			var r = run(req);
 			assertList(names(r), "Bob");
 			assertBean(r, "draw,recordsFiltered", "5,1");
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------------------------
+	// Paging: length=-1 is bounded by the session's maxLimit.
+	//------------------------------------------------------------------------------------------------------------------
+
+	@Test void z01_lengthMinusOneIsClampedToMaxLimitNotAllRows() {
+		var rows = new ArrayList<Rec>();
+		for (var i = 0; i < 1500; i++)
+			rows.add(new Rec("n" + i, i, true));
+		try (var s = context().createSession().rows(rows).build()) {
+			var req = new DataTablesRequest().setColumns(cols()).setStart(0).setLength(-1);
+			var page = s.find(DataTablesQuery.toBeanQuery(req, s.getContext()));
+			assertEquals(1000, page.rows().size(), "the default maxLimit bounds an unbounded page request");
 		}
 	}
 }

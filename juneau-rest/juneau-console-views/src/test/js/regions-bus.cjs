@@ -110,7 +110,7 @@ function kinds(list) {
 		try { p.ctxs.a.emit({ kind: 'nowhere' }, { to: 'does-not-exist' }); } catch (error) { threw = true; } // NOSONAR javascript:S2486 -- the thrown/not-thrown outcome is recorded in a flag and asserted on
 		out.t19_noThrow = threw === false;
 		out.t19_warned = p.rec.warnsMatching("no region matches emit target 'does-not-exist'").length === 1;
-		out.t19_nobodyGotIt = kinds(p.received.b).indexOf('nowhere') < 0 && kinds(p.received.c).indexOf('nowhere') < 0;
+		out.t19_nobodyGotIt = !kinds(p.received.b).includes('nowhere') && !kinds(p.received.c).includes('nowhere');
 
 		// A region addressing ITSELF is refused with a warning rather than delivered.
 		p.ctxs.a.emit({ kind: 'selfie' }, { to: 'a' });
@@ -218,7 +218,7 @@ function kinds(list) {
 		const cycle = errs.length ? errs[0].slice(errs[0].indexOf('Cycle: ') + 7) : '';
 		out['t24_' + n + '_cycle'] = cycle;
 		out['t24_' + n + '_hopCount'] = cycle.split('|').length;
-		out['t24_' + n + '_namesEveryRegion'] = Object.keys(ring).every(function (id) { return cycle.indexOf(id) >= 0; });
+		out['t24_' + n + '_namesEveryRegion'] = Object.keys(ring).every(function (id) { return cycle.includes(id); });
 	}
 
 	// =================================================================================================================
@@ -272,7 +272,7 @@ function kinds(list) {
 		mk(p, 'driver');
 		p.ctxs.driver.emit({ kind: 'm1' });
 		out.t_step4_cGot = kinds(p.received.c);
-		out.t_step4_queuedMessageDropped = kinds(p.received.c).indexOf('from-b') < 0;
+		out.t_step4_queuedMessageDropped = !kinds(p.received.c).includes('from-b');
 	}
 
 	// =================================================================================================================

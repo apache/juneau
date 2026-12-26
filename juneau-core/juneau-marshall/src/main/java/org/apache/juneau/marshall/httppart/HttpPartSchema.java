@@ -4717,7 +4717,7 @@ public class HttpPartSchema {
 		if (x instanceof Short || x instanceof Byte)
 			return maximum == null || x.shortValue() < maximum.shortValue() || (x.intValue() == maximum.shortValue() && (! exclusiveMaximum));
 		if (x instanceof Long || x instanceof AtomicLong || x instanceof BigInteger)
-			return maximum == null || x.longValue() < maximum.longValue() || (x.intValue() == maximum.longValue() && (! exclusiveMaximum));
+			return maximum == null || x.longValue() < maximum.longValue() || (x.longValue() == maximum.longValue() && (! exclusiveMaximum));
 		if (x instanceof Float)
 			return maximum == null || x.floatValue() < maximum.floatValue() || (x.floatValue() == maximum.floatValue() && (! exclusiveMaximum));
 		if (x instanceof Double || x instanceof BigDecimal)
@@ -4761,7 +4761,7 @@ public class HttpPartSchema {
 		if (x instanceof Short || x instanceof Byte)
 			return minimum == null || x.shortValue() > minimum.shortValue() || (x.intValue() == minimum.shortValue() && (! exclusiveMinimum));
 		if (x instanceof Long || x instanceof AtomicLong || x instanceof BigInteger)
-			return minimum == null || x.longValue() > minimum.longValue() || (x.intValue() == minimum.longValue() && (! exclusiveMinimum));
+			return minimum == null || x.longValue() > minimum.longValue() || (x.longValue() == minimum.longValue() && (! exclusiveMinimum));
 		if (x instanceof Float)
 			return minimum == null || x.floatValue() > minimum.floatValue() || (x.floatValue() == minimum.floatValue() && (! exclusiveMinimum));
 		if (x instanceof Double || x instanceof BigDecimal)

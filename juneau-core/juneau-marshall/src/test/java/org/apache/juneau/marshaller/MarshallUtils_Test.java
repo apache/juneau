@@ -57,6 +57,8 @@ class MarshallUtils_Test extends TestBase {
 		assertNotNull(markdown(MAP));
 		assertNotNull(markdownDoc(MAP));
 		assertNotNull(ini(MAP));
+		assertNotNull(javaProps(MAP));
+		assertNotNull(ion(MAP));
 		assertNotNull(toml(MAP));
 		assertNotNull(hocon(MAP));
 		assertNotNull(proto(MAP));
@@ -65,6 +67,9 @@ class MarshallUtils_Test extends TestBase {
 	@Test void a04_binaryFormats() throws Exception {
 		assertTrue(msgPack(MAP).length > 0);
 		assertTrue(cbor(MAP).length > 0);
+		assertTrue(smile(MAP).length > 0);
+		assertTrue(avro(MAP).length > 0);
+		assertTrue(ionBinary(MAP).length > 0);
 		assertTrue(bson(MAP).length > 0);
 		assertTrue(parquet(new A04_Bean()).length > 0);
 	}
@@ -92,6 +97,10 @@ class MarshallUtils_Test extends TestBase {
 		assertString("foo", yaml(yaml("foo"), String.class));
 		// ini/toml/hocon/proto require a Map or bean at root, not a bare String
 		assertEquals("b", ini(ini(MAP), JsonMap.class).getString("a"));
+		assertEquals("b", javaProps(javaProps(MAP), JsonMap.class).getString("a"));
+		assertString("foo", javaProps(javaProps("foo"), String.class));
+		assertEquals("b", ion(ion(MAP), JsonMap.class).getString("a"));
+		assertString("foo", ion(ion("foo"), String.class));
 		assertEquals("b", toml(toml(MAP), JsonMap.class).getString("a"));
 		assertEquals("b", hocon(hocon(MAP), JsonMap.class).getString("a"));
 		assertEquals("b", proto(proto(MAP), JsonMap.class).getString("a"));
@@ -100,6 +109,9 @@ class MarshallUtils_Test extends TestBase {
 	@Test void b04_parseBinaryFormats() throws Exception {
 		assertString("foo", msgPack(msgPack("foo"), String.class));
 		assertString("foo", cbor(cbor("foo"), String.class));
+		assertString("foo", smile(smile("foo"), String.class));
+		assertString("foo", avro(avro("foo"), String.class));
+		assertString("foo", ionBinary(ionBinary("foo"), String.class));
 		assertString("foo", bson(bson("foo"), String.class));
 	}
 
@@ -131,6 +143,8 @@ class MarshallUtils_Test extends TestBase {
 		assertFalse(markdown(MAP, new StringWriter()).toString().isEmpty());
 		assertFalse(markdownDoc(MAP, new StringWriter()).toString().isEmpty());
 		assertFalse(ini(MAP, new StringWriter()).toString().isEmpty());
+		assertFalse(javaProps(MAP, new StringWriter()).toString().isEmpty());
+		assertFalse(ion(MAP, new StringWriter()).toString().isEmpty());
 		assertFalse(toml(MAP, new StringWriter()).toString().isEmpty());
 		assertFalse(hocon(MAP, new StringWriter()).toString().isEmpty());
 		assertFalse(proto(MAP, new StringWriter()).toString().isEmpty());
@@ -142,6 +156,9 @@ class MarshallUtils_Test extends TestBase {
 		assertTrue(os.size() > 0);
 
 		os.reset(); cbor(MAP, os); assertTrue(os.size() > 0);
+		os.reset(); smile(MAP, os); assertTrue(os.size() > 0);
+		os.reset(); avro(MAP, os); assertTrue(os.size() > 0);
+		os.reset(); ionBinary(MAP, os); assertTrue(os.size() > 0);
 		os.reset(); bson(MAP, os); assertTrue(os.size() > 0);
 		os.reset(); parquet(new A04_Bean(), os); assertTrue(os.size() > 0);
 	}
@@ -171,6 +188,18 @@ class MarshallUtils_Test extends TestBase {
 
 		var cborBytes = cbor(List.of(1, 2, 3));
 		assertNotNull(cbor((Object) cborBytes, List.class, Integer.class));
+
+		var smileBytes = smile(List.of(1, 2, 3));
+		assertNotNull(smile((Object) smileBytes, List.class, Integer.class));
+
+		var avroBytes = avro(List.of(1, 2, 3));
+		assertNotNull(avro((Object) avroBytes, List.class, Integer.class));
+
+		var ionBinaryBytes = ionBinary(List.of(1, 2, 3));
+		assertNotNull(ionBinary((Object) ionBinaryBytes, List.class, Integer.class));
+
+		var ionStr = ion(List.of(1, 2, 3));
+		assertNotNull(ion((Object) ionStr, List.class, Integer.class));
 
 		var bsonBytes = bson(List.of(1, 2, 3));
 		assertNotNull(bson((Object) bsonBytes, List.class, Integer.class));
@@ -217,6 +246,14 @@ class MarshallUtils_Test extends TestBase {
 		var iniParsed = MarshallUtils.<JsonMap>ini(iniStr, JsonMap.class);
 		assertNotNull(iniParsed);
 
+		var propsStr = javaProps(new A04_Bean(), new StringWriter()).toString();
+		var propsParsed = MarshallUtils.<JsonMap>javaProps(propsStr, JsonMap.class);
+		assertNotNull(propsParsed);
+
+		var ionStr = ion(new A04_Bean(), new StringWriter()).toString();
+		var ionParsed = MarshallUtils.<JsonMap>ion(ionStr, JsonMap.class);
+		assertNotNull(ionParsed);
+
 		var tomlStr = toml(new A04_Bean(), new StringWriter()).toString();
 		var tomlParsed = MarshallUtils.<JsonMap>toml(tomlStr, JsonMap.class);
 		assertNotNull(tomlParsed);
@@ -254,6 +291,18 @@ class MarshallUtils_Test extends TestBase {
 
 		var cborBytes = cbor(List.of(1, 2, 3));
 		assertNotNull(cbor(cborBytes, List.class, Integer.class));
+
+		var smileBytes = smile(List.of(1, 2, 3));
+		assertNotNull(smile(smileBytes, List.class, Integer.class));
+
+		var avroBytes = avro(List.of(1, 2, 3));
+		assertNotNull(avro(avroBytes, List.class, Integer.class));
+
+		var ionBinaryBytes = ionBinary(List.of(1, 2, 3));
+		assertNotNull(ionBinary(ionBinaryBytes, List.class, Integer.class));
+
+		var ionText = ion(List.of(1, 2, 3));
+		assertNotNull(ion(ionText, List.class, Integer.class));
 
 		var bsonBytes = bson(List.of(1, 2, 3));
 		assertNotNull(bson(bsonBytes, List.class, Integer.class));

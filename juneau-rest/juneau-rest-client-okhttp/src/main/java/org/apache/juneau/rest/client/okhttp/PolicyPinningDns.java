@@ -33,8 +33,6 @@ import okhttp3.*;
  * {@link OkHttpClient#newBuilder()}) for SSRF-guard-active {@code @Remote} calls; that derived client shares the
  * connection pool and dispatcher of the transport's ordinary client but is never used for ordinary (non-{@code @Remote})
  * requests, so no per-call/thread-local guard is needed here.
- *
- * @since 10.0.0
  */
 final class PolicyPinningDns implements Dns {
 

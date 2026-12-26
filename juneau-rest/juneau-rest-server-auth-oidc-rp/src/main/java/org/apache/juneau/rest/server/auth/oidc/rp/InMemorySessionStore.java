@@ -36,8 +36,6 @@ import java.util.*;
  * a miss and removed on lookup).  Because it retains sessions server-side, it
  * {@link #supportsServerSideRevocation() supports} {@link #invalidateBySubject(String)} and
  * {@link #invalidateBySessionId(String)}.
- *
- * @since 10.0.0
  */
 public class InMemorySessionStore implements SessionStore {
 

@@ -36,8 +36,6 @@ import java.util.*;
  * Note that environment variables are inherently more exposed than a dedicated secret backend (they are visible to
  * child processes and to anything that can read the process environment), so this store trades secrecy strength for
  * deployment simplicity.  The retrieved value is never {@code toString()}'d, logged, or dumped by this class.
- *
- * @since 10.0.0
  */
 public class EnvVarSecretStore implements SecretStore {
 

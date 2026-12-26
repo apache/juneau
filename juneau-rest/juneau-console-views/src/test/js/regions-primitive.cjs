@@ -167,7 +167,7 @@ function stateOf(el) {
 		out['t8a_own' + suffix] = !!d;
 		out['t8a_enumerable' + suffix] = d ? d.enumerable : null;
 		out['t8a_writable' + suffix] = d ? d.writable : null;
-		out['t8a_notInOwnKeys' + suffix] = Object.keys(ctx.signal).indexOf('fork') < 0;
+		out['t8a_notInOwnKeys' + suffix] = !Object.keys(ctx.signal).includes('fork');
 
 		// (iii) AbortSignal.prototype.fork is undefined IN A PAGE THAT HAS LOADED THE REGION RUNTIME.  The lazy way
 		// to implement fork() is exactly the prototype patch, which is why this is worth a test.
@@ -232,7 +232,7 @@ function stateOf(el) {
 		out.t4_goodState = stateOf(good);
 		out.t4_goodHasContent = good.querySelectorAll('b').length === 1;
 		out.t4_errorNamesRegion = rec.errorsMatching("region 'bad'").length === 1;
-		out.t4_errorVisibleInContainer = (bad.textContent || '').indexOf('populate exploded') >= 0;
+		out.t4_errorVisibleInContainer = (bad.textContent || '').includes('populate exploded');
 
 		// An unknown populator name fails VISIBLY too - a region has no raw value to fall back to, so a blank
 		// container with no error would read as "no data" rather than "broken page".
@@ -367,7 +367,7 @@ function stateOf(el) {
 		R.teardownRegion(el._juneauRegion);
 		out.t8_topLevelAborted = topLevelSignal.aborted === true;
 		out.t8_forkChildAborted = forkSignal.aborted === true;
-		out.t8_abortReasonNamesTeardown = String(topLevelSignal.reason).indexOf('torn-down') >= 0;
+		out.t8_abortReasonNamesTeardown = String(topLevelSignal.reason).includes('torn-down');
 	}
 
 	// =================================================================================================================
@@ -542,7 +542,7 @@ function stateOf(el) {
 		const refusals = {};
 		for (const [name, args] of Object.entries({
 			safeMethod: ['/rest/x/act', {}, { method: 'GET' }],
-			crossOrigin: ['https://evil.example/act', {}, {}],
+			crossOrigin: ['https://other.example/act', {}, {}],
 			dotDot: ['/rest/../etc', {}, {}]
 		})) {
 			try { await ctx.write(...args); refusals[name] = 'RESOLVED'; }
@@ -584,7 +584,7 @@ function stateOf(el) {
 		out.t8b_totalErrors = rec.errors.length;
 		out.t8b_noCtxHandedOut = seenSignals.length === 0;
 		out.t8b_messageVisible = els.every(function (el) {
-			return (el.textContent || '').indexOf('AbortController') >= 0;
+			return (el.textContent || '').includes('AbortController');
 		});
 	}
 

@@ -34,8 +34,6 @@ import jakarta.servlet.http.*;
 /**
  * Tests for {@link SamlAuthFilter}: the builder's {@code consumerPath}, {@code rolesClaim} and {@code realm}
  * settings, and the ACS-recipient reconstruction used when the container returns no request URL.
- *
- * @since 10.0.0
  */
 class SamlAuthFilter_Fallback_Test extends TestBase {
 

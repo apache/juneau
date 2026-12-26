@@ -41,8 +41,6 @@ import com.sun.net.httpserver.*;
 /**
  * Tests for {@link SamlMetadataResolvers#url(String, java.security.cert.X509Certificate)}: pinned-certificate
  * metadata signature validation, plus fetch failures (interrupt, non-XML body, truncated body).
- *
- * @since 10.0.0
  */
 class SamlMetadataResolvers_Signed_Test extends TestBase {
 

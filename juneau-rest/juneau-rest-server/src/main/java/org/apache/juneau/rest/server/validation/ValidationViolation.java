@@ -42,8 +42,6 @@ import org.apache.juneau.marshall.*;
  * 	<li class='jc'>{@link BeanValidator}
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerValidation">Jakarta Bean Validation</a>
  * </ul>
- *
- * @since 10.0.0
  */
 @Marshalled
 public class ValidationViolation {

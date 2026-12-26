@@ -29,8 +29,6 @@ import org.junit.jupiter.api.*;
  * Tests for {@link EphemeralStore} &mdash; single-use, TTL-bounded, size-bounded {@code state} &rarr;
  * {@code (codeVerifier, expectedIssuer)} storage (CSRF/replay guard).  Ported and adapted from the
  * {@code juneau-rest-server-auth-oidc-rp} original to the headless {@link EphemeralStore.PendingAuthorization} shape.
- *
- * @since 10.0.0
  */
 class EphemeralStore_Test extends TestBase {
 

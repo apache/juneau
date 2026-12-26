@@ -29,8 +29,6 @@ import org.junit.jupiter.api.*;
  * End-to-end server-side proof that the always-on correlation id reaches the debug record on both sinks &mdash; the
  * structured {@code requestId} field and the rendered {@code [requestId=<id>]} message prefix &mdash; with <b>no</b>
  * {@code RequestIdFilter} wiring, including the moved-{@code attributeKey} read-path and the early-404 path.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // MockRestClient instances are short-lived test fixtures.

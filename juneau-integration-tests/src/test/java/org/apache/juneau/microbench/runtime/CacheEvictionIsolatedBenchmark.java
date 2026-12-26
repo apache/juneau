@@ -30,8 +30,6 @@ import org.openjdk.jmh.annotations.*;
  * <pre class='bconsole'>
  * 	$ python3 scripts/microbench.py runtime --include 'CacheEvictionIsolatedBenchmark.*'
  * </pre>
- *
- * @since 10.0.1
  */
 public class CacheEvictionIsolatedBenchmark {
 

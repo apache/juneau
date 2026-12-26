@@ -26,7 +26,6 @@ import org.apache.juneau.commons.inject.*;
 import org.apache.juneau.commons.runtime.*;
 import org.apache.juneau.rest.mock.classic.*;
 import org.apache.juneau.rest.server.*;
-import org.apache.juneau.rest.server.guard.*;
 import org.apache.juneau.rest.server.management.*;
 import org.apache.juneau.rest.server.servlet.*;
 import org.junit.jupiter.api.*;
@@ -52,14 +51,11 @@ class BasicActuatorGroup_Test extends TestBase {
 
 	// The group's @Rest(path) prefix only applies when it is mounted as a routed child, so the tests host it
 	// under a parent servlet via @Rest(children=...).  A child resolves beans from its own bean store, so the
-	// manifest + dumps settings are declared on the child subclass.
-	@Rest(path="/actuator")
+	// manifest is declared on the child subclass, which also sets the management level that opens the dumps.
+	@Rest(path="/actuator", management="DELEGATE")
 	public static class ActuatorChild extends BasicActuatorGroup {
 		private static final long serialVersionUID = 1L;
 		@Bean public ManifestFile manifest() throws IOException { return BasicActuatorGroup_Test.manifest(); }
-		@Bean public DumpsSettings dumpsSettings() {
-			return DumpsSettings.create().enableThreadDump().enableHeapDump().build();
-		}
 	}
 
 	@Rest(children={ActuatorChild.class})
@@ -105,7 +101,7 @@ class BasicActuatorGroup_Test extends TestBase {
 		assertTrue(bytes.length > 0, "Heap dump body should be non-empty");
 	}
 
-	/** Group child with no DumpsSettings bean -> dumps deny-by-default even when assembled in the group. */
+	/** Group child with no management level -> dumps deny-by-default even when assembled in the group. */
 	@Rest(path="/actuator")
 	public static class BareChild extends BasicActuatorGroup {
 		private static final long serialVersionUID = 1L;
@@ -127,11 +123,10 @@ class BasicActuatorGroup_Test extends TestBase {
 	 * endpoints, on top of the {@link org.apache.juneau.rest.server.health.HealthMixin}/{@link DumpsMixin}
 	 * inherited from {@link BasicActuatorGroup} (mixins declared on a subclass are additive, not a replacement).
 	 */
-	@Rest(path="/actuator", mixins={InfoMixin.class, LoggersMixin.class})
+	@Rest(management="DELEGATE", path="/actuator", mixins={InfoMixin.class, LoggersMixin.class})
 	public static class EnabledChild extends BasicActuatorGroup {
 		private static final long serialVersionUID = 1L;
 		@Bean public ManifestFile manifest() throws IOException { return BasicActuatorGroup_Test.manifest(); }
-		@Bean public RestGuardList guards(BeanStore bs) { return RestGuardList.create(bs).build(); }
 	}
 
 	@Rest(children={EnabledChild.class})
@@ -162,11 +157,11 @@ class BasicActuatorGroup_Test extends TestBase {
 		// Confirms subclass mixins are additive: adding Info/Loggers didn't drop the inherited Health/Dumps.
 		var c = MockRestClient.buildLax(C.class);
 		c.get("/actuator/healthz").accept("application/json").run().assertStatus(200);
-		c.get("/actuator/threaddump").run().assertStatus(403);
+		c.get("/actuator/threaddump").run().assertStatus(200);  // EnabledChild sets management="DELEGATE".
 	}
 
 	/** A-la-carte {@link InfoMixin} with no manifest bean registered. */
-	@Rest(path="/actuator", mixins={InfoMixin.class})
+	@Rest(management="DELEGATE", path="/actuator", mixins={InfoMixin.class})
 	public static class D01_BareEnabledChild extends BasicActuatorGroup {
 		private static final long serialVersionUID = 1L;
 	}

@@ -60,8 +60,6 @@ import static org.apache.juneau.commons.utils.Shorts.*;
  * 	<li class='jc'>{@link Observer}
  * 	<li class='jc'>{@link Observation}
  * </ul>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192", // Duplicated literals (argument/property names) read more clearly inline than as constants

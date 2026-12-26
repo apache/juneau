@@ -56,8 +56,6 @@ import org.apache.juneau.marshall.html.*;
  * 	<li class='jc'>{@link DataTablesMixin}
  * 	<li class='link'><a class="doclink" href="https://datatables.net/examples/data_sources/dom">DataTables from a pre-rendered DOM table</a>
  * </ul>
- *
- * @since 10.0.0
  */
 public class DataTablesTable {
 

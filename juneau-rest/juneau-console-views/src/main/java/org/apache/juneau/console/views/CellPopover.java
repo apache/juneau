@@ -28,8 +28,6 @@ import org.apache.juneau.commons.bean.*;
  * <p>
  * Omitted from the {@code VIEW_META} wire when <jk>null</jk>.  The client opens it on click/Enter/Space and
  * fills it from the DataTables row already on the client &mdash; no fetch, no {@code innerHTML}.
- *
- * @since 10.0.0
  */
 @BeanType(properties="title,fields")
 @SuppressWarnings({

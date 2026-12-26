@@ -27,8 +27,6 @@ import org.junit.jupiter.api.*;
  * Tests that {@link Rest#children() @Rest(children)} sub-resources inherit the {@link Bean @Bean} method results and
  * {@link Bean @Bean} fields declared on their group resource, transitively through every nesting level, while
  * framework-managed beans and the children's own beans stay isolated.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // getBeanStore() returns the context's own (already-owned) BeanStore; the test doesn't own it.

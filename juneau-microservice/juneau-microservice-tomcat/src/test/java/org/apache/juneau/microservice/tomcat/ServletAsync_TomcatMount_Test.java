@@ -38,8 +38,6 @@ import jakarta.servlet.http.*;
  * Starts a real embedded Tomcat through {@link TomcatServerComponent} and verifies that the servlets it mounts are
  * async-capable, so that {@link jakarta.servlet.http.HttpServletRequest#startAsync()} and asynchronous REST operations
  * take the real asynchronous path.
- *
- * @since 10.0.0
  */
 @org.apache.juneau.testing.TomcatMicroserviceTest
 @SuppressWarnings({

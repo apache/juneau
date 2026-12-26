@@ -51,8 +51,6 @@ import java.util.function.*;
  * 	<li class='extlink'><a class='doclink' href='https://www.w3.org/TR/CSP3/'>Content Security Policy Level 3 (W3C WD)</a>
  * 	<li class='extlink'><a class='doclink' href='https://www.w3.org/TR/CSP2/'>Content Security Policy Level 2 (W3C Rec)</a>
  * </ul>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S115" // NAME / REPORT_ONLY_NAME mirror the external HTTP header literal exactly.
@@ -201,8 +199,6 @@ public class ContentSecurityPolicy extends HttpStringHeader {
 	 * 	<li class='jc'>{@link ContentSecurityPolicy}
 	 * 	<li class='extlink'><a class='doclink' href='https://www.w3.org/TR/CSP3/'>Content Security Policy Level 3 (W3C WD)</a>
 	 * </ul>
-	 *
-	 * @since 10.0.0
 	 */
 	public static class Builder {
 

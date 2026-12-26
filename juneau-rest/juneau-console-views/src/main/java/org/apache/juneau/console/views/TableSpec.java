@@ -25,6 +25,8 @@ import java.util.regex.*;
 
 import org.apache.juneau.commons.beanquery.*;
 import org.apache.juneau.console.*;
+import org.apache.juneau.console.datatables.adapter.*;
+import org.apache.juneau.marshall.*;
 import org.apache.juneau.marshall.collections.*;
 import org.apache.juneau.marshall.marshaller.Json;
 import org.apache.juneau.console.widgets.Op;
@@ -38,7 +40,16 @@ import org.apache.juneau.console.widgets.Op;
  *
  * <p>
  * {@link Column#defaultVisible(boolean) Column.defaultVisible(false)} only hides a column when the client's
- * {@code columnConfig} (juneau-config.js) is on.
+ * {@code columnConfig} (juneau-config.js) is on; it is a display preference, not an access rule.  A server export
+ * accepts any column the spec lists, hidden by default or not, and a viewer can show or request it.  To keep a column
+ * from a viewer, narrow the query session with
+ * {@code BeanQuerySession.Builder.restrictColumns(String...)}: a column the session does not have is refused by the
+ * table query and by the export alike.
+ *
+ * <p>
+ * A server export orders rows by the viewer's sort and then by {@link #rowIdField(String) rowIdField} ascending, so
+ * rows with equal sort values come out in row-id order.  The table's own query endpoint does not add that tiebreaker,
+ * so ties can be ordered differently on screen.
  *
  * <h2 class='section'>Example:</h2>
  * <p class='bjava'>
@@ -50,7 +61,7 @@ import org.apache.juneau.console.widgets.Op;
  * 			Column.<jsm>create</jsm>(<js>"pod"</js>).label(<js>"Pod"</js>).className(<js>"ssc-id-cell"</js>),
  * 			Column.<jsm>create</jsm>(<js>"incidentKey"</js>).label(<js>"Incident"</js>).render(<js>"linked"</js>).href(<js>"{incidentUrl}"</js>),
  * 			Column.<jsm>create</jsm>(<js>"rootCause"</js>).label(<js>"Root cause"</js>).defaultVisible(<jk>false</jk>))
- * 		.ribbon(RibbonItem.<jsm>refresh</jsm>(), RibbonItem.<jsm>export</jsm>(<js>"copy"</js>, <js>"csv"</js>))
+ * 		.ribbon(RibbonItem.<jsm>refresh</jsm>(), RibbonItem.<jsm>exportButtons</jsm>(<js>"export-copy"</js>, <js>"csv"</js>))
  * 		.rowClass(<js>"analysisState"</js>, Op.<jsf>EQ</jsf>, <js>"degraded"</js>, <js>"row-degraded"</js>)
  * 		.rowActions(RowAction.<jsm>create</jsm>(<js>"analyze"</js>).label(<js>"Analyze pod"</js>)
  * 			.endpoint(<js>"/rest/slo/analyze"</js>).method(RowAction.Method.<jsf>POST</jsf>))
@@ -59,8 +70,6 @@ import org.apache.juneau.console.widgets.Op;
  * 	<jv>t</jv>.validate();
  * 	Map&lt;String,Object&gt; <jv>body</jv> = <jv>t</jv>.toCardBody();   // the unwrapped catalog
  * </p>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192", // Duplicated literals read more clearly inline than as constants.
@@ -116,8 +125,44 @@ public final class TableSpec implements Handled<TableSpec> {
 
 	private static final Logger LOG = Logger.getLogger(TableSpec.class.getName());
 
+	/**
+	 * Default matching-row count above which a server export runs as a background job.
+	 */
+	public static final long DEFAULT_EXPORT_ASYNC_ABOVE = 50_000L;
+
+	/**
+	 * Default hard cap on exported rows.
+	 */
+	public static final long DEFAULT_EXPORT_MAX_ROWS = 1_000_000L;
+
+	/** Highest number of simultaneous sort keys; matches the server default and the URL-state codec. */
+	public static final int MAX_SORT_KEYS_LIMIT = 8;
+
+	/** The default for {@link #copyMaxRows(int)}. */
+	public static final int COPY_MAX_ROWS_DEFAULT = 10_000;
+
+	/** The default for {@link #aggregateMaxRows(int)}. */
+	public static final int AGGREGATE_MAX_ROWS_DEFAULT = 100_000;
+
+	/** The default for {@link #footerLabel(String)}. */
+	public static final String FOOTER_LABEL_DEFAULT = "Total";
+
+	/** The default for {@link #groupMaxGroups(int)}. */
+	public static final int GROUP_MAX_GROUPS_DEFAULT = 500;
+
+	/** The most columns {@link #groupBy(String...)} takes. */
+	public static final int GROUP_COLUMNS_LIMIT = 2;
+
+	/** The upper bound for {@link #copyMaxRows(int)}. */
+	public static final int COPY_MAX_ROWS_LIMIT = 100_000;
+
+	private static final Pattern STICKY_LENGTH = Pattern.compile("\\d+(\\.\\d+)?(px|em|rem|vh|dvh|svh|lvh|%)");
+
+	private static final Pattern EXPORT_FILENAME = Pattern.compile("[A-Za-z0-9._-]{1,64}");
+
 	private final String id;
 	private String rowType;
+	private Class<?> rowTypeClass;
 	private String dataUrl;
 	private DataMode dataMode;
 	private final List<JsonMap> defaultOrder = new ArrayList<>();
@@ -130,6 +175,10 @@ public final class TableSpec implements Handled<TableSpec> {
 	private RowDetail detail;
 	private SelectionDef selection;
 	private String rowIdField;
+	private String exportUrl;
+	private Long exportAsyncAbove;
+	private Long exportMaxRows;
+	private String exportFilename;
 	private BulkMutateDef bulk;
 	private Long pollIntervalMs;
 	private String columnSearchHelpUrl;
@@ -138,7 +187,23 @@ public final class TableSpec implements Handled<TableSpec> {
 	private boolean primary;
 	private Object columnConfig;
 	private Boolean copyLink;
-	private Boolean savedViewsInRibbon;
+	private Object stickyHeader;
+	private Integer maxSortKeys;
+	private Boolean keyboardGrid;
+	private Integer freezeColumns;
+	private Boolean columnResize;
+	private Boolean responsive;
+	private Integer copyMaxRows;
+	private String footerLabel;
+	private FooterScope footerScope;
+	private Integer aggregateMaxRows;
+	private final List<String> groupBy = new ArrayList<>();
+	private Boolean groupCollapsedByDefault;
+	private Boolean groupHeaderCount;
+	private Integer groupMaxGroups;
+	private Boolean savedFiltersInRibbon;
+	private final List<FilterPreset> filterPresets = new ArrayList<>();
+	private String defaultFilter;
 	private Boolean cleanAddress;
 	private Boolean pausePollingWhileEditing;
 	private String cssClass;
@@ -179,14 +244,16 @@ public final class TableSpec implements Handled<TableSpec> {
 	}
 
 	/**
-	 * Sets the row type by its simple name, as {@code TableCatalog} did — documentation metadata only; it has no
-	 * effect on rendering or validation.
+	 * Sets the row type by its simple name, as {@code TableCatalog} did.  The name is documentation metadata; the class
+	 * is also read by {@link #toCardBody()} to give a date column that sets no {@link Column#exportFormat(ExportFormat)}
+	 * the {@code iso} export format, so the browser copy writes the same date text as the server export.
 	 *
 	 * @param type The row type. Can be <jk>null</jk> to unset.
 	 * @return This object.
 	 */
 	public TableSpec rowType(Class<?> type) {
 		rowType = type == null ? null : type.getSimpleName();
+		rowTypeClass = type;
 		return this;
 	}
 
@@ -198,6 +265,7 @@ public final class TableSpec implements Handled<TableSpec> {
 	 */
 	public TableSpec rowType(String name) {
 		rowType = name;
+		rowTypeClass = null;
 		return this;
 	}
 
@@ -255,7 +323,7 @@ public final class TableSpec implements Handled<TableSpec> {
 	public TableSpec columns(Column...cols) {
 		for (var c : cols) {
 			for (var existing : columns)
-				if (existing.name().equals(c.name()))
+				if (eq(existing.name(), c.name()))
 					throw iaex("TableSpec '%s' declares column '%s' twice.", id, c.name());
 			columns.add(c);
 		}
@@ -422,6 +490,86 @@ public final class TableSpec implements Handled<TableSpec> {
 	}
 
 	/**
+	 * Sets the app endpoint that accepts the export envelope (typically a sibling of the query endpoint).
+	 *
+	 * @param value The endpoint URL.  Required when the ribbon has a server {@link RibbonItem#export(String...) export} item.
+	 * @return This object.
+	 */
+	public TableSpec exportUrl(String value) {
+		exportUrl = value;
+		return this;
+	}
+
+	/**
+	 * Sets the matching-row count above which an export runs as a background job.
+	 *
+	 * @param value Must be at least 1 and at most {@link #exportMaxRows(long)}.  Default {@value #DEFAULT_EXPORT_ASYNC_ABOVE}.
+	 * @return This object.
+	 */
+	public TableSpec exportAsyncAbove(long value) {
+		exportAsyncAbove = value;
+		return this;
+	}
+
+	/**
+	 * Sets the hard cap on exported rows; larger exports are refused with a 413.
+	 *
+	 * @param value Default {@value #DEFAULT_EXPORT_MAX_ROWS}.
+	 * @return This object.
+	 */
+	public TableSpec exportMaxRows(long value) {
+		exportMaxRows = value;
+		return this;
+	}
+
+	/**
+	 * Sets the base filename (no extension, no path characters); the server appends a UTC timestamp and extension.
+	 *
+	 * @param value Must match {@code [A-Za-z0-9._-]{1,64}}.  Default is the table id.
+	 * @return This object.
+	 */
+	public TableSpec exportFilename(String value) {
+		exportFilename = value;
+		return this;
+	}
+
+	/**
+	 * Returns the export endpoint.
+	 *
+	 * @return The export endpoint, or <jk>null</jk>.
+	 */
+	public String exportUrl() {
+		return exportUrl;
+	}
+
+	/**
+	 * Returns the async threshold.
+	 *
+	 * @return The async threshold, falling back to {@link #DEFAULT_EXPORT_ASYNC_ABOVE}.
+	 */
+	public long exportAsyncAbove() {
+		return or(exportAsyncAbove, DEFAULT_EXPORT_ASYNC_ABOVE);
+	}
+
+	/**
+	 * Returns the row cap.
+	 *
+	 * @return The row cap, falling back to {@link #DEFAULT_EXPORT_MAX_ROWS}.
+	 */
+	public long exportMaxRows() {
+		return or(exportMaxRows, DEFAULT_EXPORT_MAX_ROWS);
+	}
+
+	/**
+	 * Returns the base export filename.
+	 *
+	 * @return The base filename, falling back to the table id.
+	 */
+	public String exportFilename() {
+		return or(exportFilename, id);
+	}
+
+	/**
 	 * Sets the bulk-mutate opt-in. Requires {@link #selection(SelectionDef)} to also be set.
 	 *
 	 * @param value The bulk config. Can be <jk>null</jk> to clear it.
@@ -575,7 +723,7 @@ public final class TableSpec implements Handled<TableSpec> {
 		}
 		var target = urlState.computeIfAbsent(name, k -> new LinkedHashMap<>());
 		checked.forEach((k, v) -> {
-			if ("window".equals(name) && "params".equals(k) && target.get(k) instanceof Map<?,?> old) {
+			if (eq("window", name) && eq("params", k) && target.get(k) instanceof Map<?,?> old) {
 				var merged = new LinkedHashMap<String,Object>();
 				old.forEach((ok, ov) -> merged.put((String)ok, ov));
 				merged.putAll((Map<String,Object>)v);
@@ -603,27 +751,27 @@ public final class TableSpec implements Handled<TableSpec> {
 	private static Object checkUrlStateOption(String name, String key, Object value) {
 		switch (name) {
 			case "day":
-				if (! "param".equals(key))
+				if (neq("param", key))
 					throw iaex("urlState day: unknown option '%s'; expected param.", key);
 				return checkUrlStateParam("day param", value);
 			case "ids":
-				if ("param".equals(key))
+				if (eq("param", key))
 					return checkUrlStateParam("ids param", value);
-				if ("max".equals(key)) {
+				if (eq("max", key)) {
 					if (! (value instanceof Integer || value instanceof Long || value instanceof Short || value instanceof Byte) || ((Number)value).longValue() < 1)
 						throw iaex("urlState ids max must be a positive integer but was %s.", value);
 					return value;
 				}
 				throw iaex("urlState ids: unknown option '%s'; expected param or max.", key);
 			case "window":
-				if (! "params".equals(key))
+				if (neq("params", key))
 					throw iaex("urlState window: unknown option '%s'; expected params.", key);
 				if (! (value instanceof Map<?,?> m))
 					throw iaex("urlState window params must be a map of start/end parameter names but was %s.", value);
 				var out = new LinkedHashMap<String,Object>();
 				for (var e : m.entrySet()) {
 					var k = e.getKey();
-					if (! "start".equals(k) && ! "end".equals(k))
+					if (neq("start", k) && neq("end", k))
 						throw iaex("urlState window params: unknown key '%s'; expected start or end.", k);
 					out.put((String)k, checkUrlStateParam("window params." + k, e.getValue()));
 				}
@@ -685,13 +833,386 @@ public final class TableSpec implements Handled<TableSpec> {
 	}
 
 	/**
-	 * Sets whether the ribbon shows a saved-views drop-down (when the table has two or more views); on by default.
+	 * Turns the keyboard grid model on or off for this table.
+	 *
+	 * <p>
+	 * On by default.  When on, the table is one tab stop and the arrow, Home, End, PageUp, PageDown, Enter, F2,
+	 * Space and {@code /} keys move around and act on it, and the table is described to assistive technology as an
+	 * ARIA grid.  Pass <jk>false</jk> to keep the plain table markup and the browser tab order, for a table that
+	 * is a simple read-only listing or that embeds its own widgets.
+	 *
+	 * @param on <jk>false</jk> to turn the keyboard grid off.
+	 * @return This object.
+	 */
+	public TableSpec keyboardGrid(boolean on) {
+		keyboardGrid = on;
+		return this;
+	}
+
+	/**
+	 * Freezes the first columns of this table so they stay in view while the rest scroll sideways.
+	 *
+	 * <p>
+	 * The count covers data columns; the row detail and selection columns that lead the table freeze with them
+	 * whenever the count is 1 or more.  The frozen block never takes more than half of the table's width, so a narrow
+	 * window shows fewer frozen columns instead of none that scroll.  A user can change the count in the View
+	 * Settings dialog; that choice is stored with the view.  0 (the default) freezes nothing.
+	 *
+	 * @param n The number of data columns to freeze.  Checked by {@link #validate()}: must not be negative.
+	 * @return This object.
+	 */
+	public TableSpec freezeColumns(int n) {
+		freezeColumns = n;
+		return this;
+	}
+
+	/**
+	 * Turns the column resize handles on or off for this table.
+	 *
+	 * <p>
+	 * On by default.  A user can drag a header edge, or use the arrow keys on it, to change a column's width, and the
+	 * width is stored with the view.  Pass <jk>false</jk> to remove the handles for every column of this table; a single
+	 * column opts out with {@link Column#resizable(boolean)}.
+	 *
+	 * @param on <jk>false</jk> to turn resizing off.
+	 * @return This object.
+	 */
+	public TableSpec columnResize(boolean on) {
+		columnResize = on;
+		return this;
+	}
+
+	/**
+	 * Turns responsive column priority on or off for this table.
+	 *
+	 * <p>
+	 * Off by default.  When on and the table is wider than its container, the lowest-priority columns fold into the row
+	 * detail, one at a time, until the rest fit.  See {@link Column#priority(Integer)}.  Frozen columns and the
+	 * leading selection and detail columns never fold.
+	 *
+	 * @param on <jk>true</jk> to fold columns that do not fit.
+	 * @return This object.
+	 */
+	public TableSpec responsive(boolean on) {
+		responsive = on;
+		return this;
+	}
+
+	/**
+	 * Turns the sticky table header on or off.
+	 *
+	 * <p>
+	 * When on, a long table scrolls inside its own region and the header row stays visible at the top of that
+	 * region.  When unset, top-level tables are sticky with a maximum height of {@code 75vh} and nested tables are not.
+	 * A table inside a dashboard card that already bounds its own height should set a smaller
+	 * {@link #stickyHeader(String) length} or pass <jk>false</jk> and let the card own the scroll.
+	 *
+	 * @param on <jk>true</jk> for the default maximum height, <jk>false</jk> to turn it off.
+	 * @return This object.
+	 */
+	public TableSpec stickyHeader(boolean on) {
+		stickyHeader = on;
+		return this;
+	}
+
+	/**
+	 * Turns the sticky table header on with an explicit maximum height for the scroll region.
+	 *
+	 * <p>
+	 * The value is a non-negative number followed by {@code px}, {@code em}, {@code rem}, {@code vh}, {@code dvh},
+	 * {@code svh}, {@code lvh} or {@code %}, for example {@code "60vh"} or {@code "480px"}.  It is checked by
+	 * {@link #validate()}.
+	 *
+	 * @param maxHeight The maximum height of the scroll region.  Must not be <jk>null</jk>.
+	 * @return This object.
+	 * @throws IllegalArgumentException If {@code maxHeight} is <jk>null</jk>.
+	 */
+	public TableSpec stickyHeader(String maxHeight) {
+		if (maxHeight == null)
+			throw iaex("TableSpec stickyHeader maxHeight must not be null.");
+		stickyHeader = maxHeight;
+		return this;
+	}
+
+	/**
+	 * Sets the most columns a viewer can sort by at once (Shift-click adds a further key).
+	 *
+	 * <p>
+	 * The range is 1 to {@value #MAX_SORT_KEYS_LIMIT}; {@code 1} turns multi-column sorting off for this table.
+	 * The range is checked by {@link #validate()}.
+	 *
+	 * @param n The most sort keys.
+	 * @return This object.
+	 */
+	public TableSpec maxSortKeys(int n) {
+		maxSortKeys = n;
+		return this;
+	}
+
+	/**
+	 * Returns the most sort keys a viewer can use, {@value #MAX_SORT_KEYS_LIMIT} unless {@link #maxSortKeys(int)} set it.
+	 *
+	 * @return The limit.
+	 */
+	public int maxSortKeys() {
+		return or(maxSortKeys, MAX_SORT_KEYS_LIMIT);
+	}
+
+	/**
+	 * Sets the most rows one copy or CSV download from the ribbon's {@link RibbonItem#copy(String...) copy} item takes.
+	 *
+	 * <p>
+	 * The range is 1 to {@value #COPY_MAX_ROWS_LIMIT}; a larger table copies its first rows and says so.  The range is
+	 * checked by {@link #validate()}.
+	 *
+	 * @param n The most rows.
+	 * @return This object.
+	 */
+	public TableSpec copyMaxRows(int n) {
+		copyMaxRows = n;
+		return this;
+	}
+
+	/**
+	 * Sets the label in the footer row's first cell.
+	 *
+	 * @param label The label, {@value #FOOTER_LABEL_DEFAULT} by default.  Must not be blank.
+	 * @return This object.
+	 */
+	public TableSpec footerLabel(String label) {
+		footerLabel = label;
+		return this;
+	}
+
+	/**
+	 * Returns the footer label.
+	 *
+	 * @return The label, {@value #FOOTER_LABEL_DEFAULT} unless {@link #footerLabel(String)} set it.
+	 */
+	public String footerLabel() {
+		return or(footerLabel, FOOTER_LABEL_DEFAULT);
+	}
+
+	/**
+	 * Sets which rows the footer totals cover.
+	 *
+	 * @param scope The scope, {@link FooterScope#FILTERED} by default.
+	 * @return This object.
+	 */
+	public TableSpec footerScope(FooterScope scope) {
+		footerScope = scope;
+		return this;
+	}
+
+	/**
+	 * Returns the footer scope.
+	 *
+	 * @return The scope, {@link FooterScope#FILTERED} unless {@link #footerScope(FooterScope)} set it.
+	 */
+	public FooterScope footerScope() {
+		return or(footerScope, FooterScope.FILTERED);
+	}
+
+	/**
+	 * Sets the most rows a server-mode footer total reads.
+	 *
+	 * <p>
+	 * A larger result is totalled over its first rows and the table marks the total as approximate.  Must be
+	 * positive; checked by {@link #validate()}.
+	 *
+	 * @param n The most rows, {@value #AGGREGATE_MAX_ROWS_DEFAULT} by default.
+	 * @return This object.
+	 */
+	public TableSpec aggregateMaxRows(int n) {
+		aggregateMaxRows = n;
+		return this;
+	}
+
+	/**
+	 * Returns the most rows a server-mode footer total reads.
+	 *
+	 * @return The limit, {@value #AGGREGATE_MAX_ROWS_DEFAULT} unless {@link #aggregateMaxRows(int)} set it.
+	 */
+	public int aggregateMaxRows() {
+		return or(aggregateMaxRows, AGGREGATE_MAX_ROWS_DEFAULT);
+	}
+
+	/**
+	 * Sets the columns the table is grouped by when it first opens.
+	 *
+	 * <p>
+	 * One or two columns, each declared {@link Column#groupable(boolean) groupable}; checked by {@link #validate()}.  Rows
+	 * are ordered by these columns first, then by the viewer's own sort, and a collapsible header row shows where the group
+	 * value changes.  Viewers can change or clear the grouping.  A server-mode table needs {@link #rowIdField(String)} and a
+	 * {@link #maxSortKeys(int)} of at least one more than the group columns.
+	 *
+	 * @param columns The column names.  Empty for no default grouping.
+	 * @return This object.
+	 */
+	public TableSpec groupBy(String...columns) {
+		groupBy.clear();
+		groupBy.addAll(Arrays.asList(columns));
+		return this;
+	}
+
+	/**
+	 * Returns the default group columns.
+	 *
+	 * @return The column names, empty when the table opens ungrouped.
+	 */
+	public List<String> groupBy() {
+		return List.copyOf(groupBy);
+	}
+
+	/**
+	 * Sets whether groups start collapsed.
+	 *
+	 * @param value <jk>true</jk> to start collapsed.  Default <jk>false</jk>.
+	 * @return This object.
+	 */
+	public TableSpec groupCollapsedByDefault(boolean value) {
+		groupCollapsedByDefault = value;
+		return this;
+	}
+
+	/**
+	 * Returns whether groups start collapsed.
+	 *
+	 * @return <jk>true</jk> if groups start collapsed.
+	 */
+	public boolean groupCollapsedByDefault() {
+		return groupCollapsedByDefault != null && groupCollapsedByDefault;
+	}
+
+	/**
+	 * Sets whether a group header shows the number of rows in the group.
+	 *
+	 * @param value <jk>false</jk> to leave the count out.  Default <jk>true</jk>.
+	 * @return This object.
+	 */
+	public TableSpec groupHeaderCount(boolean value) {
+		groupHeaderCount = value;
+		return this;
+	}
+
+	/**
+	 * Returns whether a group header shows the row count.
+	 *
+	 * @return <jk>true</jk> unless {@link #groupHeaderCount(boolean)} turned it off.
+	 */
+	public boolean groupHeaderCount() {
+		return groupHeaderCount == null || groupHeaderCount;
+	}
+
+	/**
+	 * Sets the most distinct groups one server request produces.
+	 *
+	 * <p>
+	 * A request whose filtered rows fall into more groups gets no group counts or totals, and the table says so.  Must
+	 * be positive; checked by {@link #validate()}.
+	 *
+	 * @param n The limit, {@value #GROUP_MAX_GROUPS_DEFAULT} by default.
+	 * @return This object.
+	 */
+	public TableSpec groupMaxGroups(int n) {
+		groupMaxGroups = n;
+		return this;
+	}
+
+	/**
+	 * Returns the most distinct groups one server request produces.
+	 *
+	 * @return The limit, {@value #GROUP_MAX_GROUPS_DEFAULT} unless {@link #groupMaxGroups(int)} set it.
+	 */
+	public int groupMaxGroups() {
+		return or(groupMaxGroups, GROUP_MAX_GROUPS_DEFAULT);
+	}
+
+	/**
+	 * Returns whether any column is {@link Column#groupable(boolean) groupable}.
+	 *
+	 * @return <jk>true</jk> if viewers can group this table.
+	 */
+	public boolean hasGrouping() {
+		return columns.stream().anyMatch(Column::groupable);
+	}
+
+	/**
+	 * Starts the server-side footer totals helper for this table, already allowing each declared aggregate and using
+	 * {@link #aggregateMaxRows(int)} and the table's row-id field.
+	 *
+	 * <p>
+	 * Build it once and keep it (it caches results for a few seconds), then call
+	 * {@link DataTablesAggregates#attach} next to the page query.  Add a
+	 * tenant guard ({@code DataTablesAggregates.Builder.tenantGuard}) when the page query has one.
+	 *
+	 * @return A builder; call <c>build()</c> on it.
+	 */
+	public DataTablesAggregates.Builder aggregateEngine() {
+		var b = DataTablesAggregates.create().maxRows(aggregateMaxRows()).rowIdField(effectiveRowIdField());
+		b.maxGroups(groupMaxGroups());
+		for (var c : columns)
+			if (c.groupable())
+				b.groupable(c.name());
+		for (var c : columns)
+			if (c.aggregate() != null)
+				b.allow(c.name(), c.aggregate().wire(), nm(c.searchType(), st -> lc(st.name())));
+		return b;
+	}
+
+	/**
+	 * Returns whether any column declares a footer {@link Column#aggregate(Aggregate) aggregate}.
+	 *
+	 * @return <jk>true</jk> if the table has a footer.
+	 */
+	public boolean hasFooter() {
+		return columns.stream().anyMatch(c -> c.aggregate() != null);
+	}
+
+	/**
+	 * Returns the most rows one copy takes, {@value #COPY_MAX_ROWS_DEFAULT} unless {@link #copyMaxRows(int)} set it.
+	 *
+	 * @return The limit.
+	 */
+	public int copyMaxRows() {
+		return or(copyMaxRows, COPY_MAX_ROWS_DEFAULT);
+	}
+
+	/**
+	 * Sets whether the ribbon shows the Saved filters drop-down (when the table has at least one entry besides
+	 * Default); on by default.  The dialog bar always remains.
 	 *
 	 * @param v The new value.
 	 * @return This object.
 	 */
-	public TableSpec savedViewsInRibbon(boolean v) {
-		savedViewsInRibbon = v;
+	public TableSpec savedFiltersInRibbon(boolean v) {
+		savedFiltersInRibbon = v;
+		return this;
+	}
+
+	/**
+	 * Adds an author-declared saved filter.  Call order is display order.  Requires
+	 * {@link #columnConfig(boolean) columnConfig}, because the Saved filters control belongs to the View Settings
+	 * feature.
+	 *
+	 * @param preset The preset. Must not be <jk>null</jk>.
+	 * @return This object.
+	 */
+	public TableSpec filterPreset(FilterPreset preset) {
+		filterPresets.add(rnn(preset));
+		return this;
+	}
+
+	/**
+	 * Sets the preset applied on open when the user has made no choice of their own.
+	 *
+	 * @param presetId The id of a declared {@link #filterPreset(FilterPreset) preset}. Must not be blank.
+	 * @return This object.
+	 */
+	public TableSpec defaultFilter(String presetId) {
+		if (ib(presetId))
+			throw iaex("TableSpec defaultFilter must not be null or blank.");
+		defaultFilter = presetId;
 		return this;
 	}
 
@@ -773,7 +1294,7 @@ public final class TableSpec implements Handled<TableSpec> {
 					id, o.get("key"), String.join(", ", names));
 		for (var item : ribbon) {
 			var m = item.toMap();
-			if ("dialog".equals(m.get("type")) && (m.get("form") == null || m.get("endpoint") == null))
+			if (eq("dialog", m.get("type")) && (m.get("form") == null || m.get("endpoint") == null))
 				throw isex("TableSpec '%s' ribbon dialog '%s' requires form and endpoint.", id, m.get("id"));
 		}
 		var actionIds = new HashSet<String>();
@@ -784,7 +1305,7 @@ public final class TableSpec implements Handled<TableSpec> {
 			throw isex("TableSpec '%s' sets bulk without selection.", id);
 		if (rowIdField != null && ib(rowIdField))
 			throw isex("TableSpec '%s' rowIdField must not be blank.", id);
-		if (rowIdField != null && selection != null && ! rowIdField.equals(selection.rowIdField()))
+		if (rowIdField != null && selection != null && neq(rowIdField, selection.rowIdField()))
 			throw isex("TableSpec '%s' rowIdField '%s' differs from selection rowIdField '%s'.", id, rowIdField, selection.rowIdField());
 		if (bulk != null && (isEmpty(bulk.actions)))
 			throw isex("TableSpec '%s' sets bulk with no actions.", id);
@@ -799,7 +1320,157 @@ public final class TableSpec implements Handled<TableSpec> {
 			if (c.searchable() && dataMode == DataMode.SERVER && c.operators() == null && operators == null)
 				throw isex("TableSpec '%s' column '%s' sets searchType but dataMode is '%s' and the table "
 					+ "declares no operators.", id, c.name(), dataMode.wire());
+		validateFilterPresets(names);
+		validateSortAndSticky();
+		validateColumnLayout();
+		validateExport();
+		validateAggregates();
+		validateGrouping();
 		warnIfSearchWithoutTypes();
+	}
+
+	private void validateSortAndSticky() {
+		if (stickyHeader instanceof String stickyHeader2 && ! STICKY_LENGTH.matcher(stickyHeader2).matches())
+			throw isex("TableSpec '%s' stickyHeader '%s' is not a length; use a number followed by px, em, rem, vh, dvh, svh, lvh or %%.", id, stickyHeader);
+		if (maxSortKeys != null && (maxSortKeys < 1 || maxSortKeys > MAX_SORT_KEYS_LIMIT))
+			throw isex("TableSpec '%s' maxSortKeys must be from 1 to %s (was %s).", id, MAX_SORT_KEYS_LIMIT, maxSortKeys);
+		if (copyMaxRows != null && (copyMaxRows < 1 || copyMaxRows > COPY_MAX_ROWS_LIMIT))
+			throw isex("TableSpec '%s' copyMaxRows must be from 1 to %s (was %s).", id, COPY_MAX_ROWS_LIMIT, copyMaxRows);
+		if (defaultOrder.size() > maxSortKeys())
+			throw isex("TableSpec '%s' defaultOrder has %s keys but maxSortKeys is %s.", id, defaultOrder.size(), maxSortKeys());
+	}
+
+	private void validateColumnLayout() {
+		if (freezeColumns != null && freezeColumns < 0)
+			throw isex("TableSpec '%s' freezeColumns must not be negative (was %s).", id, freezeColumns);
+		for (var c : columns) {
+			var w = c.width();
+			var lo = c.minWidth();
+			var hi = c.maxWidth();
+			if (w != null && w < 1)
+				throw isex("TableSpec '%s' column '%s' width must be at least 1 (was %s).", id, c.name(), w);
+			if (lo != null && lo < 1)
+				throw isex("TableSpec '%s' column '%s' minWidth must be at least 1 (was %s).", id, c.name(), lo);
+			if (lo != null && w != null && lo > w)
+				throw isex("TableSpec '%s' column '%s' minWidth (%s) must not exceed width (%s).", id, c.name(), lo, w);
+			if (w != null && hi != null && w > hi)
+				throw isex("TableSpec '%s' column '%s' width (%s) must not exceed maxWidth (%s).", id, c.name(), w, hi);
+			if (lo != null && hi != null && lo > hi)
+				throw isex("TableSpec '%s' column '%s' minWidth (%s) must not exceed maxWidth (%s).", id, c.name(), lo, hi);
+			if (c.priority() != null && c.priority() < 1)
+				throw isex("TableSpec '%s' column '%s' priority must be at least 1 (was %s).", id, c.name(), c.priority());
+		}
+	}
+
+	private void validateAggregates() {
+		if (footerLabel != null && footerLabel.isBlank())
+			throw isex("TableSpec '%s' footerLabel must not be blank.", id);
+		if (aggregateMaxRows != null && aggregateMaxRows < 1)
+			throw isex("TableSpec '%s' aggregateMaxRows must be at least 1 (was %s).", id, aggregateMaxRows);
+		for (var c : columns) {
+			var a = c.aggregate();
+			if (a == null)
+				continue;
+			var type = c.searchType();
+			var numeric = type == SearchType.NUMERIC;
+			var ordered = numeric || type == SearchType.TIMESTAMP || type == SearchType.VERSION;
+			if ((a == Aggregate.SUM || a == Aggregate.AVG) && ! numeric)
+				throw isex("TableSpec '%s' column '%s' aggregate %s needs a numeric column (searchType NUMERIC).", id, c.name(), a.wire());
+			if ((a == Aggregate.MIN || a == Aggregate.MAX) && ! ordered)
+				throw isex("TableSpec '%s' column '%s' aggregate %s needs a numeric, timestamp or version column.", id, c.name(), a.wire());
+		}
+		if (hasFooter() && dataMode == DataMode.SERVER && effectiveRowIdField() == null)
+			throw isex("TableSpec '%s' footer totals in server mode require rowIdField (the paging tiebreaker).", id);
+	}
+
+	private void validateGrouping() {
+		if (groupMaxGroups != null && groupMaxGroups < 1)
+			throw isex("TableSpec '%s' groupMaxGroups must be at least 1 (was %s).", id, groupMaxGroups);
+		if (groupBy.size() > GROUP_COLUMNS_LIMIT)
+			throw isex("TableSpec '%s' groupBy takes at most %s columns (was %s).", id, GROUP_COLUMNS_LIMIT, groupBy.size());
+		var seen = new HashSet<String>();
+		for (var name : groupBy) {
+			var col = columns.stream().filter(c -> eq(c.name(), name)).findFirst().orElse(null);
+			if (col == null)
+				throw isex("TableSpec '%s' groupBy column '%s' is not a column of the table.", id, name);
+			if (! col.groupable())
+				throw isex("TableSpec '%s' groupBy column '%s' is not groupable; call groupable(true) on it.", id, name);
+			if (! seen.add(name))
+				throw isex("TableSpec '%s' groupBy names column '%s' twice.", id, name);
+		}
+		if (! hasGrouping())
+			return;
+		var limit = Math.max(GROUP_COLUMNS_LIMIT, groupBy.size());
+		if (dataMode == DataMode.SERVER && effectiveRowIdField() == null)
+			throw isex("TableSpec '%s' grouping in server mode requires rowIdField (the paging tiebreaker).", id);
+		if (dataMode == DataMode.SERVER && maxSortKeys() < limit + 1)
+			throw isex("TableSpec '%s' grouping in server mode needs maxSortKeys of at least %s (was %s).", id, limit + 1, maxSortKeys());
+	}
+
+	private void validateExport() {
+		if (exportAsyncAbove != null && exportAsyncAbove < 1)
+			throw isex("TableSpec '%s' exportAsyncAbove must be at least 1 (was %s).", id, exportAsyncAbove);
+		if (exportAsyncAbove() > exportMaxRows())
+			throw isex("TableSpec '%s' exportAsyncAbove (%s) must not exceed exportMaxRows (%s).", id, exportAsyncAbove(), exportMaxRows());
+		if (exportFilename != null && ! EXPORT_FILENAME.matcher(exportFilename).matches())
+			throw isex("TableSpec '%s' exportFilename must match [A-Za-z0-9._-]{1,64}.", id);
+		if (hasServerExport()) {
+			if (ib(exportUrl))
+				throw isex("TableSpec '%s' a server export ribbon item requires exportUrl.", id);
+			if (dataMode != DataMode.SERVER)
+				throw isex("TableSpec '%s' a server export ribbon item requires dataMode server.", id);
+			if (effectiveRowIdField() == null)
+				throw isex("TableSpec '%s' a server export ribbon item requires rowIdField (the export paging tiebreaker).", id);
+		}
+	}
+
+	private boolean hasServerExport() {
+		return ribbon.stream().anyMatch(RibbonItem::isServerExport);
+	}
+
+	/** The file formats offered by this table's server export ribbon items, as wire ids (declaration order, no repeats). */
+	Set<String> serverExportFormats() {
+		var ids = new LinkedHashSet<String>();
+		ribbon.stream().filter(RibbonItem::isServerExport).forEach(r -> ids.addAll(r.formats()));
+		return ids;
+	}
+
+	/** The row-id column used as the export tiebreaker: {@code rowIdField}, else the selection's. */
+	String effectiveRowIdField() {
+		if (rowIdField != null)
+			return rowIdField;
+		return nm(selection, s -> s.rowIdField());
+	}
+
+	private void validateFilterPresets(List<String> names) {
+		if ((ine(filterPresets) || defaultFilter != null) && columnConfig == null)
+			throw isex("TableSpec '%s' filterPreset requires columnConfig (the Saved filters control lives with the View Settings feature).", id);
+		var ids = new HashSet<String>();
+		var labels = new HashSet<String>();
+		for (var p : filterPresets) {
+			var pid = p.id();
+			if (p.label() == null)
+				throw isex("TableSpec '%s' filterPreset '%s' needs a label.", id, pid);
+			if (! ids.add(pid))
+				throw isex("TableSpec '%s' declares duplicate filterPreset id '%s'.", id, pid);
+			var label = p.label();
+			if (label.length() > FilterPreset.MAX_LABEL_LENGTH)
+				throw isex("TableSpec '%s' filterPreset '%s' label is longer than %s characters.", id, pid, FilterPreset.MAX_LABEL_LENGTH);
+			if (eqic("default", label))
+				throw isex("TableSpec '%s' filterPreset '%s' label must not be the reserved name 'Default'.", id, pid);
+			if (! labels.add(lcr(label)))
+				throw isex("TableSpec '%s' filterPreset '%s' label '%s' is already used by another preset.", id, pid, label);
+			if (p.sortKeyCount() > FilterPreset.MAX_SORT_KEYS)
+				throw isex("TableSpec '%s' filterPreset '%s' has more than %s sort keys.", id, pid, FilterPreset.MAX_SORT_KEYS);
+			if (p.sortKeyCount() > maxSortKeys())
+				throw isex("TableSpec '%s' filterPreset '%s' has %s sort keys but maxSortKeys is %s.", id, pid, p.sortKeyCount(), maxSortKeys());
+			for (var c : p.referencedColumns())
+				if (! names.contains(c))
+					throw isex("TableSpec '%s' filterPreset '%s' references unknown column '%s'; columns: '%s'.",
+						id, pid, c, String.join(", ", names));
+		}
+		if (defaultFilter != null && ! ids.contains(defaultFilter))
+			throw isex("TableSpec '%s' defaultFilter '%s' is not a declared filterPreset.", id, defaultFilter);
 	}
 
 	// Dev-mode aid: a SERVER table with the search box but no typed column falls back to popover help that advertises
@@ -807,7 +1478,7 @@ public final class TableSpec implements Handled<TableSpec> {
 	private void warnIfSearchWithoutTypes() {
 		if (noSearchTypesWarned || dataMode != DataMode.SERVER || ! Boolean.getBoolean("juneau.console.devMode"))
 			return;
-		if (ribbon.stream().noneMatch(i -> "search".equals(i.toMap().get("type"))) || columns.stream().anyMatch(Column::searchable))
+		if (ribbon.stream().noneMatch(i -> eq("search", i.toMap().get("type"))) || columns.stream().anyMatch(Column::searchable))
 			return;
 		noSearchTypesWarned = true;
 		LOG.log(Level.WARNING, () -> "TableSpec '" + id + "' is SERVER mode with search on but no column declares a search type or operators; "
@@ -832,7 +1503,7 @@ public final class TableSpec implements Handled<TableSpec> {
 	public JsonMap toCardBody() {
 		var t = new JsonMap();
 		t.put("dataUrl", dataUrl);
-		t.put("columns", plain(columns.stream().map(c -> c.toCatalogMap(operators)).toList()));
+		t.put("columns", plain(columns.stream().map(this::columnMap).toList()));
 		if (dataMode != null)
 			t.put("dataMode", dataMode.wire());
 		if (! defaultOrder.isEmpty())
@@ -851,8 +1522,44 @@ public final class TableSpec implements Handled<TableSpec> {
 			t.put("columnConfig", columnConfig);
 		if (copyLink != null)
 			t.put("copyLink", copyLink);
-		if (savedViewsInRibbon != null && ! savedViewsInRibbon)
-			t.put("savedViewsInRibbon", false);
+		if (stickyHeader != null)
+			t.put("stickyHeader", stickyHeader);
+		if (maxSortKeys != null)
+			t.put("maxSortKeys", maxSortKeys);
+		if (keyboardGrid != null && ! keyboardGrid)
+			t.put("keyboardGrid", false);
+		if (freezeColumns != null && freezeColumns > 0)
+			t.put("freezeColumns", freezeColumns);
+		if (columnResize != null && ! columnResize)
+			t.put("columnResize", false);
+		if (responsive != null && responsive)
+			t.put("responsive", true);
+		if (copyMaxRows != null)
+			t.put("copyMaxRows", copyMaxRows);
+		if (hasFooter()) {
+			var f = new JsonMap();
+			f.put("label", footerLabel());
+			f.put("scope", footerScope().wire());
+			f.put("maxRows", aggregateMaxRows());
+			t.put("footer", f);
+		}
+		if (hasGrouping()) {
+			var g = new JsonMap();
+			if (ine(groupBy))
+				g.put("by", List.copyOf(groupBy));
+			if (groupCollapsedByDefault())
+				g.put("collapsed", true);
+			if (! groupHeaderCount())
+				g.put("count", false);
+			g.put("maxGroups", groupMaxGroups());
+			t.put("group", g);
+		}
+		if (ine(filterPresets))
+			t.put("filterPresets", filterPresets.stream().map(FilterPreset::toMap).toList());
+		if (defaultFilter != null)
+			t.put("defaultFilter", defaultFilter);
+		if (savedFiltersInRibbon != null && ! savedFiltersInRibbon)
+			t.put("savedFiltersInRibbon", false);
 		if (cleanAddress != null)
 			t.put("cleanAddress", cleanAddress);
 		if (pausePollingWhileEditing != null)
@@ -868,6 +1575,14 @@ public final class TableSpec implements Handled<TableSpec> {
 			t.put("rowActions", plain(rowActions.stream().filter(a -> a.href == null).toList()));
 		if (rowIdField != null)
 			t.put("rowIdField", rowIdField);
+		if (exportUrl != null)
+			t.put("exportUrl", exportUrl);
+		if (exportAsyncAbove != null)
+			t.put("exportAsyncAbove", exportAsyncAbove);
+		if (exportMaxRows != null)
+			t.put("exportMaxRows", exportMaxRows);
+		if (exportFilename != null)
+			t.put("exportFilename", exportFilename);
 		if (selection != null) {
 			var s = new JsonMap();
 			s.put("rowIdField", selection.rowIdField());
@@ -905,5 +1620,25 @@ public final class TableSpec implements Handled<TableSpec> {
 	/** Converts a bean (or list of beans) to the plain maps, lists and scalars a parsed JSON body would hold. */
 	private static Object plain(Object bean) {
 		return Json.to(Json.of(bean), Object.class);
+	}
+
+	/** One column's catalog map; a date column with no export format of its own carries {@code iso}, read from the row type. */
+	private Map<String,Object> columnMap(Column c) {
+		var m = c.toCatalogMap(operators);
+		if (c.exportFormat() == null && rowTypeClass != null && ExportFormat.defaultFor(propertyType(c.name())) == ExportFormat.ISO)
+			m.put("exportFormat", ExportFormat.ISO.id());
+		return m;
+	}
+
+	/** The declared type of the row type's readable bean property of that name, or <jk>null</jk> when it has none. */
+	private Class<?> propertyType(String name) {
+		var bm = MarshallingContext.DEFAULT.getBeanMeta(rowTypeClass);
+		var pm = nm(bm, b -> b.getProperties().get(name));
+		if (pm == null || ! pm.canRead())
+			return null;
+		// The declared type: the property's own bean info reports the swapped (serialized) type, which is Object for a date.
+		if (pm.getGetter() != null)
+			return pm.getGetter().inner().getReturnType();
+		return nm(pm.getField(), f -> f.inner().getType());
 	}
 }

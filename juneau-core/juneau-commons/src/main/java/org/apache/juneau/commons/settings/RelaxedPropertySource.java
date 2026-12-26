@@ -57,8 +57,6 @@ import java.util.concurrent.*;
  * 	<jc>// Wrap the system-env source so env vars bind relaxedly.</jc>
  * 	<jv>settings</jv> = Settings.<jsm>create</jsm>().addSource(<jk>new</jk> RelaxedPropertySource(Settings.<jsf>SYSTEM_ENV_SOURCE</jsf>)).build();
  * </p>
- *
- * @since 10.0.0
  */
 public class RelaxedPropertySource implements PropertySource {
 
@@ -97,7 +95,6 @@ public class RelaxedPropertySource implements PropertySource {
 	 * @param name The requested property name.  Must not be <jk>null</jk>.
 	 * @return The candidate names to probe, in priority order.  Unmodifiable.
 	 * @throws NullPointerException If <c>name</c> is <jk>null</jk>.
-	 * @since 10.0.0
 	 */
 	public static List<String> candidates(String name) {
 		var cached = CANDIDATES.get(name);  // throws NullPointerException for a null name

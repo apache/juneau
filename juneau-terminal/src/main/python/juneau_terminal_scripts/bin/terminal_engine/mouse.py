@@ -14,13 +14,13 @@
 
 import re
 
-_NUM = re.compile(r"[0-9]+\Z")
+_NUM = re.compile(r"\d+\Z")
 
 
 def left_press(seq, need_y=True):
     """seq is the bytes after the ESC of a report.  Returns (column, row) of a left-button press, else None.  The kept
     prompt requires a numeric row too; the toolbar (need_y=False) only needs the column."""
-    if not seq.startswith("[<") or seq[-1:] != "M":
+    if not seq.startswith("[<") or not seq.endswith("M"):
         return None
     parts = seq[2:-1].split(";")
     b = parts[0]

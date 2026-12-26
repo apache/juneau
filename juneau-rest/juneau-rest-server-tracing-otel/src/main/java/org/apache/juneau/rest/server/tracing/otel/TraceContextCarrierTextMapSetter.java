@@ -35,8 +35,6 @@ import io.opentelemetry.context.propagation.*;
  * with nothing valid to render (no active span context, empty baggage, etc.) simply never calls
  * {@link #set(TraceContextCarrier, String, String)}, so the carrier is left untouched &mdash; the
  * substrate for {@link TracerHook}'s documented default no-op {@code inject(...)} contract.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S6548" // Singleton pattern is intentional; INSTANCE is a stateless, thread-safe TextMapSetter implementation.

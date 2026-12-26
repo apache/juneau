@@ -63,8 +63,6 @@ import java.util.function.*;
  * <h2 class='section'>See Also:</h2><ul>
  * 	<li class='jc'>{@link BasicBeanStore} - The bean store this overlay sits in front of.
  * </ul>
- *
- * @since 10.0.0
  */
 public final class StackOverlay implements BeanStore {
 

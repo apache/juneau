@@ -36,8 +36,6 @@ import ch.qos.logback.classic.jul.*;
  * <p>
  * This is additive by default ({@code juneau.rest.logging.propagate-levels.reset-jul=false}) and
  * silently no-ops when the backend is not Logback.
- *
- * @since 10.0.0
  */
 @AutoConfiguration
 @ConditionalOnClass(name="ch.qos.logback.classic.jul.LevelChangePropagator")

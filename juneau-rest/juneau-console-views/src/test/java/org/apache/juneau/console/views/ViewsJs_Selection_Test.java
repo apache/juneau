@@ -199,7 +199,7 @@ class ViewsJs_Selection_Test extends TestBase {
 	}
 
 	@Test void g02_perRow_usesSnapshotsSoOffScreenRowsStillSubmit() throws Exception {
-		var fn = functionBody(viewsJs(), "async function submitPerRowBulk(");
+		var fn = functionBody(viewsJs(), "function submitPerRowBulk(");
 		assertTrue(fn.contains("selectionState.snapshots[id]"), fn);
 	}
 
@@ -304,7 +304,7 @@ class ViewsJs_Selection_Test extends TestBase {
 	@Test void j02_perRow_concurrencyIsCappedAtFour() throws Exception {
 		var body = viewsJs();
 		assertTrue(body.contains("const BULK_PER_ROW_CONCURRENCY = 4;"));
-		assertTrue(functionBody(body, "async function submitPerRowBulk(").contains("BULK_PER_ROW_CONCURRENCY"));
+		assertTrue(functionBody(body, "function submitPerRowBulk(").contains("BULK_PER_ROW_CONCURRENCY"));
 	}
 
 	@Test void j03_summaryToast_formatMatchesSpecExactly() throws Exception {

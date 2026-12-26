@@ -85,6 +85,22 @@ abstract sealed class TemplateSegment permits LiteralSegment, VarRefSegment, Exp
 	}
 
 	/**
+	 * Resolves this segment as part of a var argument, recording which output is literal text.
+	 *
+	 * <p>
+	 * Default implementation appends the output of {@link #resolve(VarResolverSession, StringBuilder)} as
+	 * non-literal text.
+	 *
+	 * @param session The session to resolve against.  Must not be {@code null}.
+	 * @param out The text to append to.  Must not be {@code null}.
+	 */
+	void resolveTracked(VarResolverSession session, TrackedText out) {
+		var sb = new StringBuilder();
+		resolve(session, sb);
+		out.append(sb.toString(), false);
+	}
+
+	/**
 	 * @return {@code true} if this segment contributes only fixed text (i.e. is a
 	 *	 {@link LiteralSegment}).
 	 */

@@ -583,4 +583,12 @@ class OpenApiUI_Test extends TestBase {
 		var result = UI.swap(SESSION, doc);
 		assertNotNull(result);
 	}
+
+	// Multi-line description without commas is rendered with line breaks.
+	@Test void a99_swap_descriptionWithNewlinesNoComma_rendersLineBreaks() throws Exception {
+		var doc = openApi()
+			.setInfo(info().setTitle("Test").setVersion("1.0").setDescription("LineOne \nLineTwo"));
+		var result = UI.swap(SESSION, doc).toString();
+		assertTrue(result.matches("(?s).*LineOne<sp> </sp><br\\s*/>LineTwo.*"), result);
+	}
 }

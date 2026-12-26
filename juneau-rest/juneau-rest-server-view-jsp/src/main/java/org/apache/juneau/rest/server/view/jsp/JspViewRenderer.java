@@ -78,8 +78,6 @@ import org.apache.juneau.rest.server.view.*;
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/ResponseProcessors">Response Processors</a>
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/JspViewSupport">JSP View Support</a>
  * </ul>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // Closeables here are framework-managed and not owned/closed by this class; not a real leak.

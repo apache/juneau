@@ -70,8 +70,6 @@ import org.apache.juneau.rest.server.*;
  * 	<li class='jm'>{@link #getHostContext()}
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerComposition">REST Server — Mixins and Multi-Mount Paths</a>
  * </ul>
- *
- * @since 10.0.0
  */
 public abstract class RestMixin {
 
@@ -169,7 +167,6 @@ public abstract class RestMixin {
 	 * </ul>
 	 *
 	 * @return The host resource's {@link RestContext}, or {@code null} when this mixin is not composed into a host.
-	 * @since 10.0.0
 	 */
 	public RestContext getHostContext() {
 		var c = context.get();

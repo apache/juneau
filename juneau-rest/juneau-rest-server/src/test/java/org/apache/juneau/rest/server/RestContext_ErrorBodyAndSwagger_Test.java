@@ -34,8 +34,6 @@ import jakarta.servlet.http.*;
  * {@code writeProblemDetailsBody}, {@code writeValidationErrorBody} -- exercised via reflection since they're
  * private), the {@code getSwagger}/{@code getOpenApi} per-locale caches, and the {@code properties()}/
  * {@link Object#toString() toString()} debug dump (which fans out to ~20 getters in one shot).
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // Mocked ServletOutputStream/HttpServletResponse are in-memory test doubles with no-op close(); the code under test owns wrapping/writing them, not this test.

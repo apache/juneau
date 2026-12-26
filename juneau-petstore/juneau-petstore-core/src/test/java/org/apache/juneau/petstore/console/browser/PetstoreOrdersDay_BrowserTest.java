@@ -229,7 +229,7 @@ class PetstoreOrdersDay_BrowserTest extends TestBase {
 		chartActions.add(wait("location.pathname === '/console/orders' && " + ROW_COUNT + " > 0"));
 		chartActions.add(showing(idsA));
 
-		report = run("orders-day", base, List.of(
+		report = runOnDefaultFilter("orders-day", base, List.of(
 			Map.of("name", "link", "path", "/console/orders" + search(dayA), "capture", QUERY, "waitUntil", "load",
 				"actions", List.of(showing(idsA)),
 				"queries", Map.of(

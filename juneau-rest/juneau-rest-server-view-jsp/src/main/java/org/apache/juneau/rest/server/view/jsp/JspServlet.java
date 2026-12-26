@@ -57,7 +57,6 @@ import org.apache.juneau.rest.server.view.*;
  * </ul>
  *
  * @serial exclude
- * @since 10.0.0
  */
 @Rest(
 	paths="/jsp/*",

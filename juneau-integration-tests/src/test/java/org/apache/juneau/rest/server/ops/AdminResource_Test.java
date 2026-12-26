@@ -17,10 +17,8 @@
 package org.apache.juneau.rest.server.ops;
 
 import org.apache.juneau.*;
-import org.apache.juneau.commons.inject.*;
 import org.apache.juneau.rest.mock.classic.*;
 import org.apache.juneau.rest.server.*;
-import org.apache.juneau.rest.server.guard.*;
 import org.apache.juneau.rest.server.servlet.*;
 import org.junit.jupiter.api.*;
 
@@ -37,8 +35,6 @@ import org.junit.jupiter.api.*;
  * 	<li>The host's own endpoints are unaffected by the mounted child.
  * 	<li>With an allow-all {@code @Bean RestGuardList} on the child, {@code /admin/threads} serves.
  * </ul>
- *
- * @since 10.0.0
  */
 class AdminResource_Test extends TestBase {
 
@@ -66,12 +62,9 @@ class AdminResource_Test extends TestBase {
 	// Allow-all child (guard replaced via @Bean RestGuardList).
 	// -----------------------------------------------------------------------------------------
 
-	/** Child subclass that replaces the inherited deny-all guard with an allow-all chain. */
-	public static class AdminChild extends AdminResource {
-		@Bean public RestGuardList guards(BeanStore bs) {
-			return RestGuardList.create(bs).build();
-		}
-	}
+	/** Child subclass that opens the management level. */
+	@Rest(management="DELEGATE")
+	public static class AdminChild extends AdminResource {}
 
 	@Rest(children={AdminChild.class})
 	public static class Q extends RestServlet {

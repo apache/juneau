@@ -184,7 +184,6 @@ public class YamlSerializerSession extends WriterSerializerSession implements Re
 		ClassMeta<?> sType;
 
 		aType = push2(attrName, o, eType);
-		boolean isRecursion = aType == null;
 
 		if (aType == null) {
 			o = null;
@@ -234,8 +233,7 @@ public class YamlSerializerSession extends WriterSerializerSession implements Re
 			out.textValue(toString(o));
 		}
 
-		if (! isRecursion)
-			pop();
+		pop();   // A push is always paired with a pop, even when it returns null.
 		return out;
 	}
 

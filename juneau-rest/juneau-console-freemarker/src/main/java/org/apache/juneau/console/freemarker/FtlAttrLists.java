@@ -30,8 +30,6 @@ import freemarker.template.utility.*;
  * A list attribute (e.g. {@code init=} / {@code css=} / {@code toolkit=}) is first-class as either a
  * comma-separated scalar string (the one-file case) or a FreeMarker sequence literal
  * ({@code init=["one.js","two.js"]}) &mdash; both forms are supported, neither is a fallback.
- *
- * @since 10.0.0
  */
 final class FtlAttrLists {
 

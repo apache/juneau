@@ -25,7 +25,6 @@ import java.nio.channels.*;
 import java.nio.file.*;
 import java.nio.file.attribute.*;
 import java.util.*;
-import java.util.concurrent.atomic.*;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.concurrent.locks.*;
 import java.util.zip.*;
@@ -56,8 +55,6 @@ import java.util.zip.*;
  * 	FileLineIndex.Snapshot <jv>s</jv> = <jv>index</jv>.refresh();
  * 	<jk>long</jk> <jv>offset</jv> = <jv>index</jv>.seek(<jv>s</jv>.indexedLines());
  * </p>
- *
- * @since 10.0.0
  */
 public final class FileLineIndex {
 

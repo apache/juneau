@@ -52,8 +52,6 @@ import jakarta.servlet.*;
  * {@code isAsyncSupported() == false}, so it only exercises the synchronous-fallback stream. This class boots a real
  * Jetty microservice to drive the async-dispatch streaming branch and prove that the single access/debug record is
  * emitted on the <b>stream-termination</b> path (after the final frame), not during synchronous {@code finish()}.
- *
- * @since 10.0.0
  */
 @org.apache.juneau.testing.JettyMicroserviceTest
 class ReactiveResponseProcessor_JettyMicroservice_Test extends TestBase {

@@ -25,7 +25,7 @@ import org.junit.jupiter.api.*;
 /** Tests for {@link StringFunctions}. */
 class StringFunctions_Test extends TestBase {
 
-	private final VarResolver vr = VarResolver.create().defaultFunctions().build();
+	private final VarResolver vr = VarResolver.create().allowFunctions("*").defaultFunctions().build();
 
 	@Test void a01_substring_2arg() { assertEquals("llo", vr.resolve("#{substring('hello', 2)}")); }
 	@Test void a02_substring_3arg() { assertEquals("ell", vr.resolve("#{substring('hello', 1, 4)}")); }

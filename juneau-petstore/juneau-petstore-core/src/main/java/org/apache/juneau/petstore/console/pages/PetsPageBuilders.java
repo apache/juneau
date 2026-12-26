@@ -98,7 +98,7 @@ public final class PetsPageBuilders {
 				Column.create("tags").label("Tags").defaultVisible(false))
 			.rowClass("status", Op.EQ, "SOLD", "is-muted")
 			.detail(RowDetails.pet())
-			.ribbon(Ribbons.standard()
+			.ribbon(Ribbons.standard().exportButtons("export-copy", "csv")
 				.create(RibbonItem.dialog("add-pet").title("+ Add pet").symbol("plus")
 					.form("/console/pets/form").endpoint("/console/pets").method(Method.POST).onSuccess(OnSuccess.REDRAW))
 				.filter(
@@ -110,7 +110,7 @@ public final class PetsPageBuilders {
 						RibbonItem.option("mammals").title("Mammals").symbol("paw_print").column("species").value("$in(DOG,CAT,MOUSE,RABBIT)"),
 						RibbonItem.option("others").title("Others").symbol("shapes").column("species").value("$in(BIRD,FISH,SNAKE)"))
 						.title("Species").deselectable(true).defaultOption("mammals"))
-				.export("excel", "pdf")
+				.exportOptional("excel", "pdf")
 				.build())
 			.rowActions(
 				editPetAction(OnSuccess.MERGE_ROW),
@@ -133,6 +133,7 @@ public final class PetsPageBuilders {
 
 	static TableSpec soldTable() {
 		return TableSpec.create("sold").rowType("Pet").dataMode(DataMode.CLIENT).dataUrl("/console/pets/sold/rows")
+				.keyboardGrid(false) // Showcase of the opt-out: plain document tab order, no grid roles.
 				.columnConfig(true)
 				.detail(RowDetails.soldPet())
 				.columns(
@@ -140,7 +141,7 @@ public final class PetsPageBuilders {
 					Column.create("name").label("Name").searchType(SearchType.TEXT),
 					Column.create("species").label("Species").render(PillRenders.species()).searchType(SearchType.ENUM),
 					Column.create("price").label("Price (USD)").render(Render.of("decimal").meta("places", 2)).searchType(SearchType.NUMERIC))
-				.ribbon(Ribbons.standard()
+				.ribbon(Ribbons.standard().exportButtons("export-copy", "csv")
 					.filter(RibbonItem.optionGroup("species",
 						RibbonItem.option("dogs").title("Dogs").symbol("paw_print").column("species").value("$eq(DOG)"),
 						RibbonItem.option("cats").title("Cats").symbol("shapes").column("species").value("$eq(CAT)"))

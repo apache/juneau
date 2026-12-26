@@ -29,8 +29,6 @@ import static org.apache.juneau.commons.utils.Shorts.*;
  * into the assembled {@code WHERE} clause and appends the {@link #binds()} to the prepared-statement parameter list in
  * order.  Values are always bound as parameters (never string-concatenated) so a custom operator cannot open an
  * injection hole.
- *
- * @since 10.0.0
  */
 public final class SqlFragment {
 

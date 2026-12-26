@@ -502,13 +502,13 @@ class ConsoleCharts_Test extends TestBase {
 	@Test void a25_everyFetchedOrLinkedUrl_isSameOrigin() {
 		var r = part("sameOrigin");
 		assertEquals(List.of(), r.get("fetches"));
-		var bad = List.of("https://evil.example/x", "//evil.example/x", "javascript:alert(1)", "/a/../b", "/a\\b");
+		var bad = List.of("https://other.example/x", "//other.example/x", "javascript:alert(1)", "/a/../b", "/a\\b");
 		var expected = new ArrayList<String>();
 		for (var i = 0; i < bad.size(); i++)
 			expected.add("E-JS-62: chart card 'u" + i + "' fetch failed: ''" + bad.get(i) + "' is not a same-origin path'");
 		assertEquals(expected, r.get("errors"));
-		assertEquals("E-JS-62: chart card 'um' fetch failed: ''https://evil.example/m.json' is not a same-origin path'", r.get("map"));
-		assertEquals("E-JS-98: 'ud' decorator 'markers' failed: ''//evil.example/m' is not a same-origin path'", r.get("dec"));
+		assertEquals("E-JS-62: chart card 'um' fetch failed: ''https://other.example/m.json' is not a same-origin path'", r.get("map"));
+		assertEquals("E-JS-98: 'ud' decorator 'markers' failed: ''//other.example/m' is not a same-origin path'", r.get("dec"));
 		// An export that is not an image data URL is never linked.
 		assertEquals(List.of(), r.get("downloads"));
 		assertEquals(List.of("[juneau-charts] E-JS-103: chart card 'ux' ignored cmd op 'export': the export is not an image data URL"), r.get("log"));

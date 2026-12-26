@@ -23,8 +23,6 @@ import org.springframework.context.annotation.AnnotationConfigApplicationContext
 
 /**
  * Tests {@link SpringRestServlet#createBeanStore(Optional)} when the Spring {@code appContext} field is not injected.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // Stores and contexts here are test-local; no real resources are held.

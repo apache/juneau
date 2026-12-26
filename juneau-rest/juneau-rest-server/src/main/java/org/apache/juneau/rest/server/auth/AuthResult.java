@@ -33,8 +33,6 @@ import java.util.*;
  * 	<li class='jc'>{@link AuthFilterChain}
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/AuthFilterFramework">AuthN Filter Framework — Servlet-Layer Authentication</a>
  * </ul>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192" // Duplicated "principal" literal is an assertion parameter name; a constant would obscure rather than clarify.
@@ -43,8 +41,6 @@ public final class AuthResult {
 
 	/**
 	 * Controls how an {@link AuthResult} merges with results accumulated earlier in an authenticator chain.
-	 *
-	 * @since 10.0.0
 	 */
 	public enum MergeMode {
 		/** Union this result's roles into the accumulated set; principal is optional (<jk>null</jk> keeps the inherited principal). */
@@ -156,7 +152,6 @@ public final class AuthResult {
 	 * Returns the merge mode for this result.
 	 *
 	 * @return The merge mode. Never <jk>null</jk>.
-	 * @since 10.0.0
 	 */
 	public MergeMode getMode() {
 		return mode;

@@ -126,6 +126,10 @@ class SamlXmlSecurity_Test extends TestBase {
 		};
 	}
 
+	@SuppressWarnings({
+		"java:S5738", // OpenSAML's destroy() is the only way to release the resolver; it has no replacement yet.
+		"removal" // OpenSAML's destroy() is the only way to release the resolver; it has no replacement yet.
+	})
 	private String readMetadata() throws Exception {
 		var resolver = SamlMetadataResolvers.url(metadataUrl);
 		try {

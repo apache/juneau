@@ -21,8 +21,6 @@ import java.io.*;
 /**
  * Closeable handle for a live {@link McpClient#listen(org.apache.juneau.bean.mcp.v20260728.SubscriptionFilter, McpSubscriptionListener)}
  * subscription.
- *
- * @since 10.0.0
  */
 public interface McpSubscriptionHandle extends Closeable {
 

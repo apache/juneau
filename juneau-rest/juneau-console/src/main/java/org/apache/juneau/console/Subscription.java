@@ -34,8 +34,6 @@ import org.apache.juneau.marshall.collections.*;
  *   <jc>// Linked filter, raw payload.</jc>
  *   Subscription.<jsm>to</jsm>(Topics.<jsm>filter</jsm>(<js>"changes"</js>)).as(<js>"filter"</js>);
  * </p>
- *
- * @since 10.0.0
  */
 public final class Subscription {
 

@@ -25,7 +25,7 @@ import org.junit.jupiter.api.*;
 /** Tests for {@link ConditionalFunctions}. */
 class ConditionalFunctions_Test extends TestBase {
 
-	private final VarResolver vr = VarResolver.create().functions(ConditionalFunctions.ALL).build();
+	private final VarResolver vr = VarResolver.create().allowFunctions("*").functions(ConditionalFunctions.ALL).build();
 
 	@Test void a01_if_true() { assertEquals("yes", vr.resolve("#{if(true, 'yes', 'no')}")); }
 	@Test void a02_if_false() { assertEquals("no", vr.resolve("#{if(false, 'yes', 'no')}")); }

@@ -65,8 +65,6 @@ import org.apache.juneau.rest.server.*;
  *     <jk>return</jk> BusEventsMixin.<jk>super</jk>.openBusSession(<jv>req</jv>, <jv>res</jv>);
  *   }
  * </p>
- *
- * @since 10.0.0
  */
 public interface BusEventsMixin {
 
@@ -131,7 +129,8 @@ public interface BusEventsMixin {
 	/**
 	 * The default check applied when the policy has no boundary: a request with an {@code Origin} header passes only
 	 * when that origin's scheme and authority equal the request's scheme and {@code Host}, and a {@code Sec-Fetch-Site}
-	 * header, when present, is {@code same-origin}.  A request with no {@code Origin} passes (non-browser clients).
+	 * header, when present, is {@code same-origin}.  A request with no {@code Origin} passes only when it is a safe
+	 * {@code GET} (the SSE stream); a state-changing request must carry an {@code Origin}.
 	 *
 	 * @param req The servlet request.
 	 * @return <jk>true</jk> if the request is allowed.
@@ -142,7 +141,7 @@ public interface BusEventsMixin {
 			return false;
 		var origin = req.getHeader("Origin");
 		if (origin == null)
-			return true;
+			return eqic("GET", req.getMethod());
 		var host = req.getHeader("Host");
 		var i = origin.indexOf("://");
 		return host != null && i > 0

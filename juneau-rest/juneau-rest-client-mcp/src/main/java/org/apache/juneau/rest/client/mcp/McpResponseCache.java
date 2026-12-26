@@ -48,8 +48,6 @@ import org.apache.juneau.bean.jsonrpc.*;
  * <p>
  * Implementations are free to be process-local ({@link InMemoryMcpResponseCache}, the built-in default) or backed
  * by an external store; the SPI itself makes no assumption about storage.
- *
- * @since 10.0.0
  */
 public interface McpResponseCache {
 

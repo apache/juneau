@@ -37,8 +37,6 @@ import java.util.regex.*;
  * 		.topics(Topics.<jsm>filter</jsm>(<js>"range"</js>), Topics.<jsm>zoom</jsm>(<js>"daily"</js>))
  * 		.shareLink();
  * </p>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1845" // Fluent-builder setters intentionally mirror field names (Juneau DSL convention)

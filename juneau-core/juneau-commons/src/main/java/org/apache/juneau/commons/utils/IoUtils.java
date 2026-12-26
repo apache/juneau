@@ -791,7 +791,7 @@ public class IoUtils {
 	 * 	<br>Can be <jk>null</jk> (returns an empty array).
 	 * 	<br>Stream is not automatically closed.
 	 * @param maxBytes
-	 * 	The maximum number of bytes or <c>-1</c> to read the entire stream.
+	 * 	The maximum number of bytes to read (reading stops once that many bytes have been read), or <c>-1</c> to read the entire stream.
 	 * @return A byte array containing the contents.  Never <jk>null</jk>.
 	 * @throws IOException Thrown by underlying stream.
 	 */
@@ -801,8 +801,11 @@ public class IoUtils {
 		var buff = new ByteArrayOutputStream(buffSize(maxBytes));
 		var nRead = 0;
 		var b = byteBuffer(maxBytes);
-		while ((nRead = in.read(b, 0, b.length)) != -1)
+		long remaining = maxBytes > 0 ? maxBytes : Long.MAX_VALUE;
+		while (remaining > 0 && (nRead = in.read(b, 0, (int)Math.min(b.length, remaining))) != -1) {
 			buff.write(b, 0, nRead);
+			remaining -= nRead;
+		}
 		buff.flush();
 		return buff.toByteArray();
 	}
@@ -859,7 +862,6 @@ public class IoUtils {
 	 * @throws IOException
 	 * 	If the input is not valid for the selected format, or if either the absolute cap or the ratio guard is
 	 * 	exceeded.
-	 * @since 10.0.0
 	 */
 	public static byte[] inflate(byte[] compressed, boolean nowrap, long maxOutputBytes, int maxRatio) throws IOException {
 		if (compressed == null || compressed.length == 0)

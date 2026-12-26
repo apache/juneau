@@ -57,7 +57,7 @@ class SpelParity_Test extends TestBase {
 	}
 
 	/** Fixture data is exposed through zero-arg functions (SpEL would use variables/root object). */
-	private static final VarResolver VR = VarResolver.create().defaultFunctions()
+	private static final VarResolver VR = VarResolver.create().allowFunctions("*").defaultFunctions()
 		.functions(fn("nums", () -> List.of(1, 2, 3, 4, 5)))
 		.functions(fn("people", () -> List.of(person("Ann", 30), person("Bob", 15), person("Cy", 40))))
 		.functions(fn("ann", () -> person("Ann", 30)))
@@ -194,7 +194,7 @@ class SpelParity_Test extends TestBase {
 
 	@Test void b08_stringIndexOutOfRange() {
 		assertEquals("", VR.resolve("#{'abc'[5]}"));   // lenient: null renders empty
-		var strict = VarResolver.create().defaultFunctions().strict(true).build();
+		var strict = VarResolver.create().allowFunctions("*").defaultFunctions().strict(true).build();
 		assertThrows(ExprException.class, () -> strict.resolve("#{'abc'[5]}"));
 		assertThrows(ExprException.class, () -> strict.resolve("#{'abc'['x']}"));
 	}

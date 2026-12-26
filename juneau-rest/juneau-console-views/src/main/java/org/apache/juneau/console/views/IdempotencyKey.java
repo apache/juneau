@@ -108,8 +108,6 @@ import java.util.*;
  * 	<li class='jc'>{@link org.apache.juneau.rest.server.filter.SynchronizerToken}
  * 	<li class='jc'>{@link JobKeyLedger}
  * </ul>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192" // Duplicated "action" is a protocol key; a constant would obscure the wire contract.

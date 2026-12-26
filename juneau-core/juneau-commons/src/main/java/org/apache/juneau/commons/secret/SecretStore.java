@@ -57,8 +57,6 @@ import java.util.*;
  * 	<li class='jc'>{@link FailMode}
  * 	<li class='jc'>{@link SecretStores}
  * </ul>
- *
- * @since 10.0.0
  */
 public interface SecretStore {
 

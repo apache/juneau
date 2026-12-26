@@ -44,8 +44,6 @@ import static org.apache.juneau.commons.utils.Shorts.*;
  * 		validator itself (e.g. {@code JwtTokenValidator} enforcing {@code aud} internally, or an introspection AS that
  * 		legitimately omits {@code aud}).
  * </ul>
- *
- * @since 10.0.0
  */
 public final class McpAudienceValidator {
 

@@ -33,8 +33,6 @@ import org.junit.jupiter.api.*;
 /**
  * Placing PageSpec cards from a page template with {@code <@card ref>}: placement and append order, and the
  * already-placed, unknown-card and mixed-attribute rejections.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // MockRestClient/RestResponse are closed in try-with-resources; fluent assertStatus returns this.

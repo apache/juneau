@@ -127,12 +127,12 @@ function clickTab(panel, id) {
 	out.tab_handles = d ? d.tabs.map(function (t) { return t.id; }).join('|') : null;
 	out.tab_lookup = d?.tab('b')?.id === 'b';
 	out.loaded_once_with_count = s.calls.filter(function (c) { return c.indexOf('loaded:') === 0; }).join('|');
-	out.rendered_fired = s.calls.indexOf('rendered:rowdetail') >= 0;
+	out.rendered_fired = s.calls.includes('rendered:rowdetail');
 
 	// strip activation emits activated on the tab handle
 	clickTab(s.panel, 'b');
 	await flush(12);
-	out.activated_emitted = s.calls.indexOf('activated:b') >= 0;
+	out.activated_emitted = s.calls.includes('activated:b');
 
 	// handle.activate() drives the strip
 	d.tab('a').activate();
@@ -155,7 +155,7 @@ function clickTab(panel, id) {
 	try { tb.querySelector('[data-action-id="go"]').dispatch('click', {}); } catch (e) { threw = true; } // NOSONAR javascript:S2486 - the throw is the outcome under test
 	clickTab(t.panel, 'b');
 	await flush(6);
-	out.throwing_handler_contained = !threw && t.calls.indexOf('activated:b') >= 0;
+	out.throwing_handler_contained = !threw && t.calls.includes('activated:b');
 
 	process.stdout.write(JSON.stringify(out));
 })().catch(function (e) { console.error(e); process.exit(1); });

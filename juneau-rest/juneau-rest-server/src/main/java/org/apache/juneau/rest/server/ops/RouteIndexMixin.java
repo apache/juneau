@@ -125,8 +125,6 @@ import org.apache.juneau.rest.server.beans.*;
  * 	<li class='jc'>{@link AdminMixin}
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerComposition">REST Server — Mixins and Multi-Mount Paths</a>
  * </ul>
- *
- * @since 10.0.0
  */
 // @formatter:off
 @Rest

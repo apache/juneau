@@ -182,13 +182,13 @@ class AsyncJob_BrowserTest extends TestBase {
 	// d) Cancel issues a fail-closed CSRF POST; the SERVER-authoritative terminal outcome arrives over SSE
 	//------------------------------------------------------------------------------------------------------------------
 
-	@Test void d01_cancelIssuesFailClosedCsrfPost() {
+	@Test void d01_cancelIssuesFailClosedRequestTokenPost() {
 		var cancel = sub("cancel");
 		assertEquals(Boolean.TRUE, cancel.get("cancelBtnVisible"), () -> "cancel button not visible: " + report);
 		assertEquals(Boolean.TRUE, cancel.get("postIssued"), () -> "cancel did not issue a POST: " + report);
 		assertEquals("/juneau-jobs/cap/cancel", cancel.get("url"), () -> "cancel POST hit the wrong URL: " + report);
 		assertEquals("POST", cancel.get("method"), () -> "cancel must be a non-safe POST: " + report);
-		assertEquals("tok-xyz", cancel.get("csrfHeader"), () -> "cancel POST did not carry the CSRF token: " + report);
+		assertEquals("tok-xyz", cancel.get("requestTokenHeader"), () -> "cancel POST did not carry the CSRF token: " + report);
 	}
 
 	@Test void d02_cancelledOutcomeArrivesOverStream() {

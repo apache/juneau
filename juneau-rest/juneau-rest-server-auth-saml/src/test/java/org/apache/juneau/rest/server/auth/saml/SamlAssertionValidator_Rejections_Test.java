@@ -30,8 +30,6 @@ import org.opensaml.xmlsec.signature.support.*;
 /**
  * Rejection-path tests for {@link SamlAssertionValidator}: non-success response status, structurally invalid or
  * tampered signatures, reference-digest allowlisting, bearer-confirmation edge cases, and missing assertion IDs.
- *
- * @since 10.0.0
  */
 class SamlAssertionValidator_Rejections_Test extends TestBase {
 

@@ -24,8 +24,6 @@ package org.apache.juneau.console.widgets;
  * markup only ever carries a {@code jc-cal-cat--{blue|green|amber|red|neutral}} class built from the
  * <b>sanitized</b> id/color &mdash; no CSS-value injection surface.  Legend text and tooltip are painted with
  * {@code textContent}.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1845" // Fluent-builder setters intentionally mirror field names (Juneau DSL convention).

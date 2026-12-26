@@ -65,8 +65,6 @@ import java.security.*;
  * 	<li class='jc'>{@link ClaimsPrincipal}
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerAuthGuards">AuthN Guards — Bearer / API-Key / JWT</a>
  * </ul>
- *
- * @since 10.0.0
  */
 @Target(PARAMETER)
 @Retention(RUNTIME)

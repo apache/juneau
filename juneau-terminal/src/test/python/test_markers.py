@@ -102,10 +102,13 @@ class MarkersTest(unittest.TestCase):
         self.assertEqual(parse(out), [{"ev": "note", "level": "info", "text": "a\nb"}])
 
     def test_step_exception_ends_fail_and_reraises(self):
+        def failing():
+            with jr.step("commit", 4, "Commit"):
+                raise RuntimeError("boom")
+
         def body():
             with self.assertRaises(RuntimeError):
-                with jr.step("commit", 4, "Commit"):
-                    raise RuntimeError("boom")
+                failing()
         self.assertEqual(parse(capture(body))[-1], {"ev": "end", "id": "commit", "status": "fail", "ms": 0})
 
     def test_unit_is_a_child_step_marker_and_one_bus_pair(self):
@@ -140,11 +143,14 @@ class MarkersTest(unittest.TestCase):
         self.assertEqual([(m["id"], m["status"]) for m in ends], [("s/a", "fail"), ("s/b", "fail"), ("s", "ok")])
 
     def test_unit_exception_ends_it_fail_and_reraises(self):
+        def failing():
+            with jr.step("s", 1, "S") as s:
+                with s.unit("a", "A"):
+                    raise RuntimeError("boom")
+
         def body():
             with self.assertRaises(RuntimeError):
-                with jr.step("s", 1, "S") as s:
-                    with s.unit("a", "A"):
-                        raise RuntimeError("boom")
+                failing()
         ends = [m for m in parse(capture(body)) if m["ev"] == "end"]
         self.assertEqual([(m["id"], m["status"]) for m in ends], [("s/a", "fail"), ("s", "fail")])
 

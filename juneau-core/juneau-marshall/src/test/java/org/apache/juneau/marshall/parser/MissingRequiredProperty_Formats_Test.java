@@ -30,12 +30,16 @@ import org.apache.juneau.marshall.csv.*;
 import org.apache.juneau.marshall.hjson.*;
 import org.apache.juneau.marshall.html.*;
 import org.apache.juneau.marshall.ini.*;
+import org.apache.juneau.marshall.ion.*;
+import org.apache.juneau.marshall.javaprops.*;
 import org.apache.juneau.marshall.markdown.*;
 import org.apache.juneau.marshall.msgpack.*;
 import org.apache.juneau.marshall.oapi.*;
 import org.apache.juneau.marshall.protobuf.*;
 import org.apache.juneau.marshall.prototext.*;
 import org.apache.juneau.marshall.serializer.*;
+import org.apache.juneau.marshall.avro.*;
+import org.apache.juneau.marshall.smile.*;
 import org.apache.juneau.marshall.toml.*;
 import org.apache.juneau.marshall.uon.*;
 import org.apache.juneau.marshall.urlencoding.*;
@@ -80,6 +84,10 @@ class MissingRequiredProperty_Formats_Test extends TestBase {
 			Arguments.of("uon",       UonSerializer.DEFAULT,         UonParser.DEFAULT),
 			Arguments.of("msgpack",   MsgPackSerializer.DEFAULT,     MsgPackParser.DEFAULT),
 			Arguments.of("cbor",      CborSerializer.DEFAULT,        CborParser.DEFAULT),
+			Arguments.of("smile",     SmileSerializer.DEFAULT,       SmileParser.DEFAULT),
+			Arguments.of("avro",      AvroSerializer.DEFAULT,        AvroParser.DEFAULT),
+			Arguments.of("ion",       IonSerializer.DEFAULT,         IonParser.DEFAULT),
+			Arguments.of("ionbinary", IonBinarySerializer.DEFAULT,   IonBinaryParser.DEFAULT),
 			Arguments.of("bson",      BsonSerializer.DEFAULT,        BsonParser.DEFAULT),
 			Arguments.of("yaml",      YamlSerializer.DEFAULT,        YamlParser.DEFAULT),
 			Arguments.of("html",      HtmlSerializer.DEFAULT,        HtmlParser.DEFAULT),
@@ -88,6 +96,7 @@ class MissingRequiredProperty_Formats_Test extends TestBase {
 			Arguments.of("prototext", PrototextSerializer.DEFAULT,   PrototextParser.DEFAULT),
 			Arguments.of("protobuf",  ProtobufSerializer.DEFAULT,    ProtobufParser.DEFAULT),
 			Arguments.of("ini",       IniSerializer.DEFAULT,         IniParser.DEFAULT),
+			Arguments.of("javaprops", JavaPropsSerializer.DEFAULT,   JavaPropsParser.DEFAULT),
 			Arguments.of("markdown",  MarkdownSerializer.DEFAULT,    MarkdownParser.DEFAULT)
 		);
 	}

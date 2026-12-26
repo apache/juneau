@@ -34,8 +34,6 @@ import freemarker.template.*;
  * <p class='bcode'>
  * 	&lt;@facts&gt;{"buildVersion": "1.0"}&lt;/@facts&gt;
  * </p>
- *
- * @since 10.0.0
  */
 public final class FactsDirectiveModel implements TemplateDirectiveModel {
 

@@ -189,7 +189,6 @@ public class ParserSession extends MarshallingSession {
 		 * @param value The new value for this setting.  {@code null} is treated as {@link Nulls#NOT_SET}.
 		 * @return This object.
 		 * @see Parser.Builder#nulls(Nulls)
-		 * @since 10.0.0
 		 */
 		public SELF nulls(Nulls value) {
 			nulls = value == null ? Nulls.NOT_SET : value;
@@ -1238,7 +1237,6 @@ public class ParserSession extends MarshallingSession {
 	 * {@link Parser#getNulls()} value.
 	 *
 	 * @return The current session-level value (never <jk>null</jk>; {@link Nulls#NOT_SET} when unconfigured).
-	 * @since 10.0.0
 	 */
 	public final Nulls getNulls() { return nulls; }
 
@@ -1250,6 +1248,14 @@ public class ParserSession extends MarshallingSession {
 	 * 	<jk>true</jk> if parsers don't use internal buffering during parsing.
 	 */
 	protected final boolean isUnbuffered() { return ctx.isUnbuffered(); }
+
+	/**
+	 * Maximum input size.
+	 *
+	 * @see Parser.Builder#maxInput(long)
+	 * @return The maximum number of bytes/characters read from a single input, or a value &lt;= <c>0</c> for no limit.
+	 */
+	protected final long getMaxInput() { return ctx.getMaxInput(); }
 
 	/**
 	 * Duration parse hint format.

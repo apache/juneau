@@ -175,7 +175,9 @@ public final class PetstoreSeed {
 		for (long id = 104; id <= 2100; id++)
 			orders.add(new Order().setId(id).setPetId(1L + r.nextInt(PETS))
 				.setShipDate(day.format(now.minus(Duration.ofDays(r.nextInt(90)))))
-				.setStatus(orderStatus[r.nextInt(orderStatus.length)]));
+				.setStatus(orderStatus[r.nextInt(orderStatus.length)])
+				.setTotal(5 + r.nextInt(49500) / 100.0)
+				.setExpedited(r.nextInt(5) == 0));
 
 		var stamps = new ArrayList<Instant>();
 		for (var i = 0; i < AUDIT; i++)

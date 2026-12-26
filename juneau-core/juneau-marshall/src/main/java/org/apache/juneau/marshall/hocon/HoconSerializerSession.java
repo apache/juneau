@@ -154,13 +154,19 @@ public class HoconSerializerSession extends WriterSerializerSession implements R
 			var isObject = cMeta.isBean() || cMeta.isMap();
 			writeKeyPrefix(out, key, i, first);
 			if (isObject) {
-				out.append(" ");
-				if (value instanceof BeanMap value2)
-					writeBeanMap(out, value2, getBeanTypeName(this, cMeta, cMeta, pMeta), false);
-				else if (cMeta.isBean())
-					writeBeanMap(out, toBeanMap(value), getBeanTypeName(this, cMeta, cMeta, pMeta), false);
-				else
-					writeMap(out, (Map) value, cMeta, false);
+				if (enterNested(key, value, cMeta)) {
+					out.append(" ");
+					if (value instanceof BeanMap value2)
+						writeBeanMap(out, value2, getBeanTypeName(this, cMeta, cMeta, pMeta), false);
+					else if (cMeta.isBean())
+						writeBeanMap(out, toBeanMap(value), getBeanTypeName(this, cMeta, cMeta, pMeta), false);
+					else
+						writeMap(out, (Map) value, cMeta, false);
+				} else {
+					out.equalsSign();
+					out.w("null");
+				}
+				pop();
 			} else {
 				out.equalsSign();
 				writeAnything(out, value, cMeta, key, pMeta);
@@ -172,6 +178,17 @@ public class HoconSerializerSession extends WriterSerializerSession implements R
 			indent--;
 			out.objectEnd(indent);
 		}
+	}
+
+	/**
+	 * Pushes a nested map/bean value onto the traverse stack so recursion detection and depth limits apply.
+	 *
+	 * <p>
+	 * The caller must always call {@link #pop()} afterwards, including when this returns <jk>false</jk>
+	 * (recursion ignored or depth exceeded).
+	 */
+	private boolean enterNested(String name, Object value, ClassMeta<?> type) throws SerializeException {
+		return nn(push2(name, value, type));
 	}
 
 	private void writeKeyPrefix(HoconWriter out, Object key, int depth, Flag first) throws SerializeException {
@@ -199,11 +216,17 @@ public class HoconSerializerSession extends WriterSerializerSession implements R
 			var isObject = value != null && (value instanceof Map || value instanceof BeanMap);
 			writeKeyPrefix(out, key, i, first);
 			if (isObject) {
-				out.append(" ");
-				if (value instanceof BeanMap value2)
-					writeBeanMap(out, value2, getBeanTypeName(this, valueType, getClassMetaForObject(value), null), false);
-				else
-					writeMap(out, (Map) value, object(), false);
+				if (enterNested(key == null ? null : toString(key), value, valueType)) {
+					out.append(" ");
+					if (value instanceof BeanMap value2)
+						writeBeanMap(out, value2, getBeanTypeName(this, valueType, getClassMetaForObject(value), null), false);
+					else
+						writeMap(out, (Map) value, object(), false);
+				} else {
+					out.equalsSign();
+					out.w("null");
+				}
+				pop();
 			} else {
 				out.equalsSign();
 				writeAnything(out, value, valueType, key == null ? null : toString(key), null);
@@ -256,7 +279,6 @@ public class HoconSerializerSession extends WriterSerializerSession implements R
 			eType = object();
 
 		var aType = push2(attrName, o, eType);
-		var isRecursion = aType == null;
 
 		if (aType == null) {
 			o = null;
@@ -322,8 +344,7 @@ public class HoconSerializerSession extends WriterSerializerSession implements R
 			writeString(hw, toString(o));
 		}
 
-		if (!isRecursion)
-			pop();
+		pop();   // A push is always paired with a pop, even when it returns null.
 		return hw;
 	}
 

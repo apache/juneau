@@ -55,8 +55,6 @@ import jakarta.servlet.*;
  * branch ({@code req.startAsync()}, the {@code AsyncListener} callbacks, the {@code finalizeAsync}
  * pipeline, and the {@code unwrap} static helper) so that the {@code AsyncContext}-driven path is
  * actually exercised at coverage time.
- *
- * @since 10.0.0
  */
 @org.apache.juneau.testing.JettyMicroserviceTest
 @SuppressWarnings({

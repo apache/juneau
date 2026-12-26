@@ -36,8 +36,6 @@ import org.junit.jupiter.api.parallel.*;
  * <p>
  * Uses fresh inner-class resources because {@link MockRestClient} caches {@link RestContext} per
  * resource class &mdash; SVL substitution is captured at context-construction time.
- *
- * @since 10.0.0
  */
 @ResourceLock(Resources.SYSTEM_PROPERTIES)
 class MustacheMixin_SvlPathOverride_Test extends TestBase {

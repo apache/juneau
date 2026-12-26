@@ -651,7 +651,7 @@ public class HtmlParserSession extends XmlParserSession {
 
 	private void skipTag(XmlReader r, HtmlTag...expected) throws ParseException, XMLStreamException {
 		var tag = HtmlTag.forEvent(this, r);
-		if (tag.isOneOf(expected))
+		if (nn(tag) && tag.isOneOf(expected))
 			r.next();
 		else
 			throw new ParseException(this, "Unexpected tag: '%s'.  Expected one of the following: %s", tag, expected);
@@ -794,7 +794,7 @@ public class HtmlParserSession extends XmlParserSession {
 				} else if (tag == FF) {
 					sb.append('\f');
 					r.nextTag();
-				} else if (tag.isOneOf(STRING, NUMBER, BOOLEAN)) {
+				} else if (nn(tag) && tag.isOneOf(STRING, NUMBER, BOOLEAN)) {
 					et = r.next();
 					if (et == CHARACTERS) {
 						sb.append(r.getText());

@@ -27,8 +27,6 @@ import org.junit.jupiter.api.*;
 
 /**
  * End-to-end happy-path test for {@link SamlAssertionValidator} using a real OpenSAML-signed assertion.
- *
- * @since 10.0.0
  */
 class SamlAssertionValidator_HappyPath_Test extends TestBase {
 

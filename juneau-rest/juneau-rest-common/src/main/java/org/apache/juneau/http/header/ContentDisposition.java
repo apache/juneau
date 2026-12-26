@@ -133,8 +133,6 @@ public class ContentDisposition extends HttpStringRangesHeader {
 	 * 	<li class='jc'>{@link ContentDisposition}
 	 * 	<li class='extlink'><a class='doclink' href='https://www.rfc-editor.org/rfc/rfc6266'>RFC 6266 - Use of the Content-Disposition Header Field</a>
 	 * </ul>
-	 *
-	 * @since 10.0.0
 	 */
 	public static class Builder {
 

@@ -35,8 +35,6 @@ import org.junit.jupiter.api.*;
  * load balancer / Kubernetes stops routing new traffic, while {@code /livez} (so the pod is not killed mid-drain)
  * and {@code /healthz} stay unaffected.  A registered {@code ReadinessState} bean (the per-context resolution
  * winner over the process-wide shared instance) drives the gate here so the test is isolated.
- *
- * @since 10.0.0
  */
 class ReadinessGate_Test extends TestBase {
 

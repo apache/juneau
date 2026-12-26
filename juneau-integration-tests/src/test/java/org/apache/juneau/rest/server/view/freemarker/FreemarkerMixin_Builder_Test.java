@@ -33,8 +33,6 @@ import freemarker.template.*;
  * Mirrors the {@code MustacheMixin_Builder_Test} /
  * {@code ThymeleafMixin_Builder_Test} shape so sibling view modules can follow the same
  * template.
- *
- * @since 10.0.0
  */
 class FreemarkerMixin_Builder_Test extends TestBase {
 

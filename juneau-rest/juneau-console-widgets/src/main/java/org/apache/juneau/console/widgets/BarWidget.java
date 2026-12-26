@@ -23,7 +23,5 @@ package org.apache.juneau.console.widgets;
  * <p>
  * Sealed for the MVP: the permitted implementers are frozen so the views emitter's {@code instanceof} dispatch and
  * {@link BarSlot#validate()} are total.  No fourth implementer compiles.
- *
- * @since 10.0.0
  */
 public sealed interface BarWidget permits BarBadge, BarText {}

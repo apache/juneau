@@ -23,8 +23,6 @@ package org.apache.juneau.console.widgets;
  * This slice ships {@link #COLLAPSE} (collapse the child row).  Unlike an {@link ActionRef}, a safe action is
  * enabled immediately &mdash; including during an in-flight expand GET and after a failed GET &mdash; so the
  * user can dismiss a loading or error panel.
- *
- * @since 10.0.0
  */
 public enum SafeAction implements ActionBarItem {
 

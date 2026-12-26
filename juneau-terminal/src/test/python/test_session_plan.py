@@ -294,8 +294,9 @@ class PlanApiTest(unittest.TestCase):
         from juneau_terminal_scripts import run
         with mock.patch.dict(sys.modules):
             sys.modules.pop("juneau_terminal", None)
+            session = run.Session()
             with self.assertRaises(ValueError):
-                run.Session().plan(["a", "a"])
+                session.plan(["a", "a"])
 
     def test_duplicate_id_raises(self):
         with self.assertRaises(ValueError):

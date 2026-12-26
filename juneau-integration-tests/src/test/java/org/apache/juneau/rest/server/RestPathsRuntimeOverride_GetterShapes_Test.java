@@ -51,8 +51,6 @@ import org.junit.jupiter.api.*;
  * Backward-compat with the prior {@code String[]}-typed signature is covered by
  * {@link RestPathsRuntimeOverride_Getter_Test} &mdash; this test focuses on the new shapes the
  * permissive contract enables.
- *
- * @since 10.0.0
  */
 class RestPathsRuntimeOverride_GetterShapes_Test extends TestBase {
 

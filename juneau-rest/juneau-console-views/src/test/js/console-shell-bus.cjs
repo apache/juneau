@@ -162,7 +162,7 @@ function recorder(log, extra) {
 			el.appendChild(p);
 		},
 		refresh(card) { log.push('refresh:' + card.id); },
-		destroy(card) { log.push('destroy:' + card.id); }, ...extra || {} };
+		destroy(card) { log.push('destroy:' + card.id); }, ...extra };
 }
 
 const out = {};
@@ -201,7 +201,7 @@ async function main() {
 		const before = r.errors.length;
 		const accepted = r.bus.publish('selection:t', { schemaVersion: 1, ids: ['x'], count: 1 });
 		out.s3 = { selectionOwner: owner(r, 'selection:t'), redrawOwner: owner(r, 'redraw:t'), accepted: accepted,
-			refused: r.errors.slice(before).some(e => e.indexOf('E-JS-49') >= 0), banner: banner(r) };
+			refused: r.errors.slice(before).some(e => e.includes('E-JS-49')), banner: banner(r) };
 	}
 	// s4. cmd:<id>: refresh for every type, a handler op, and an unknown op (E-JS-48, inline).
 	{
@@ -399,7 +399,7 @@ async function main() {
 				['grid', recorder(log, { implicit: card => ['selection:' + card.id] })]]
 		});
 		out.s14 = { readyThrew: r.readyThrew, okCard: get(r, 'card:ok')?.state, badCard: get(r, 'card:bad')?.state,
-			selectionOwner: owner(r, 'selection:ok'), badInline: codes(r, 'bad'), errors: r.errors.filter(e => e.indexOf('implicit kaput') >= 0).length };
+			selectionOwner: owner(r, 'selection:ok'), badInline: codes(r, 'bad'), errors: r.errors.filter(e => e.includes('implicit kaput')).length };
 	}
 	// s15. as:"toString" is not a role: Object.prototype members are not handler roles.
 	{
@@ -451,7 +451,7 @@ async function main() {
 		try { await r.JC.refreshCard('tasks'); } catch (e) { threw = e.code; }
 		out.s17 = { phaseAwaiting: phaseAwaiting, staleEvents: staleEvents, phaseAfter: phaseAfter, refreshLog: log.slice(mark), threw: threw };
 	}
-	// s18. A {token} that fills to "//" (empty value) is refused after the fill, an encoded "//evil.test" is one
+	// s18. A {token} that fills to "//" (empty value) is refused after the fill, an encoded "//other.test" is one
 	// harmless path segment, and ctx.fetchJson refuses a cross-host URL on its own.
 	{
 		const log = [];
@@ -461,17 +461,17 @@ async function main() {
 				{ id: 'tasks', type: 'grid', src: '/{x}/y', subscribes: [{ topic: 'selection:src', as: 'params', map: { x: 'ids.0' } }] },
 				{ id: 'src2', type: 'grid' },
 				{ id: 'abs', type: 'grid', src: 'http://juneau.test/api/{x}', subscribes: [{ topic: 'selection:src2', as: 'params', map: { x: 'ids.0' } }] },
-				{ id: 'far', type: 'grid', src: 'http://evil.test/{x}', subscribes: [{ topic: 'selection:src2', as: 'params', map: { x: 'ids.0' } }] },
+				{ id: 'far', type: 'grid', src: 'http://other.test/{x}', subscribes: [{ topic: 'selection:src2', as: 'params', map: { x: 'ids.0' } }] },
 				{ id: 'probe', type: 'prober' }]
 		}, { queue: [['grid', recorder(log, { implicit: card => ['selection:' + card.id] })],
-			['prober', { render(card, el, ctx) { ctx.fetchJson('//evil.test/x').catch(e => { fetchErr = e.message; }); } }]] });
+			['prober', { render(card, el, ctx) { ctx.fetchJson('//other.test/x').catch(e => { fetchErr = e.message; }); } }]] });
 		const src = r.bus.owner('src');
 		const mark = log.length;
 		src.publish('selection:src', { schemaVersion: 1, ids: [''], count: 1 });
 		await tick();
 		const empty = { log: log.slice(mark), codes: codes(r, 'tasks'), text: r.doc.getElementById('tasks').querySelectorAll('.jc-card-bus-error').map(n => n.textContent) };
 		const mark2 = log.length;
-		src.publish('selection:src', { schemaVersion: 1, ids: ['//evil.test'], count: 1 });
+		src.publish('selection:src', { schemaVersion: 1, ids: ['//other.test'], count: 1 });
 		await tick();
 		const mark3 = log.length;
 		r.bus.owner('src2').publish('selection:src2', { schemaVersion: 1, ids: ['a'], count: 1 });
@@ -671,6 +671,23 @@ async function main() {
 		pub(['b']);
 		await tick();
 		out.s24 = { afterChange: afterChange, awaiting: awaiting, resolved: order() };
+	}
+	// s25. A table card subscribing as "rows" gets the frame through its declared role; a type with no rows role is E-JS-47.
+	{ // NOSONAR javascript:S1199 - scopes calls and rowsRole per case
+		const calls = [];
+		const rowsRole = (payload, meta) => calls.push(JSON.stringify(payload));
+		const r = await page({
+			topics: [{ topic: 'app.orders', retain: false, publisher: 'script' }],
+			cards: [
+				{ id: 'orders', type: 'live', subscribes: [{ topic: 'app.orders', as: 'rows' }] },
+				{ id: 'plain', type: 'rec', subscribes: [{ topic: 'app.orders', as: 'rows' }] }]
+		}, {
+			queue: [['live', recorder([], { roles: { rows: rowsRole } })], ['rec', recorder([])]],
+			beforeReady: r => { r.bus.declare('app.orders', { retain: false }); }
+		});
+		r.bus.publish('app.orders', { schemaVersion: 1, op: 'upsert', key: '7', row: { id: 7 } });
+		await tick();
+		out.s25 = { calls: calls, banner: banner(r), plain: codes(r, 'plain') };
 	}
 }
 

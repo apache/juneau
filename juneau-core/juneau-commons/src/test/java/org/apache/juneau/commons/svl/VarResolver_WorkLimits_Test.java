@@ -27,7 +27,7 @@ import org.junit.jupiter.api.*;
  */
 class VarResolver_WorkLimits_Test extends TestBase {
 
-	private static final VarResolver R = VarResolver.create().defaultVars().defaultFunctions().build();
+	private static final VarResolver R = VarResolver.create().allowFunctions("*").defaultVars().defaultFunctions().build();
 
 	@Test void a01_externalValuesAreNotReResolved() {
 		System.setProperty("svl.test.wl.a01", "${S:user.dir}");
@@ -50,7 +50,7 @@ class VarResolver_WorkLimits_Test extends TestBase {
 		}
 	}
 
-	private static final VarResolver RP = VarResolver.create().vars(PropVar.class).defaultFunctions().build();
+	private static final VarResolver RP = VarResolver.create().allowFunctions("*").vars(PropVar.class).defaultFunctions().build();
 
 	@Test void a02_substitutionCountIsCapped() {
 		var sb = new StringBuilder();

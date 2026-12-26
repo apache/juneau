@@ -42,7 +42,6 @@ import java.util.*;
  * @param redirectUris The redirect URIs that were registered, in registration order.  Never {@code null}.
  * @param applicationType The declared {@code application_type}.  Never {@code null}.
  * @param extras Any non-standard fields the AS returned.  Read-only map.  Never {@code null}.
- * @since 10.0.0
  */
 public record McpClientRegistration(
 		String clientId,

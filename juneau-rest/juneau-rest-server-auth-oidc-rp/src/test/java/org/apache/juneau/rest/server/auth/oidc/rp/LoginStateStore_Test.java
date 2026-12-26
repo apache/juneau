@@ -44,8 +44,6 @@ import com.nimbusds.jose.jwk.*;
  * These are the substance ("red-on-broken") gates for the login-state-store security hardening: each is constructed so a no-op setter,
  * a mis-ordered check, or a class-only assertion would fail it.  The recording fake plus distinctive
  * hardcoded values ensure the injected instance (not the hidden default store) is actually exercised.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1130", // Test methods declare throws Exception for checked exceptions MockServletResponse may propagate; declarations are intentionally broad.

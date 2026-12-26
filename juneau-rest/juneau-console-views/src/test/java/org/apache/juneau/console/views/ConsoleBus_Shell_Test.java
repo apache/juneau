@@ -234,7 +234,7 @@ class ConsoleBus_Shell_Test extends TestBase {
 		var empty = (Map<?,?>)s.get("empty");
 		assertEquals(List.of(), empty.get("log"), "an empty token fills '/{x}/y' to '//y': no render");
 		assertEquals(List.of("E-JS-83"), empty.get("codes"));
-		assertEquals(List.of("render:/%2F%2Fevil.test/y"), s.get("encoded"), "an encoded '//' is one path segment");
+		assertEquals(List.of("render:/%2F%2Fother.test/y"), s.get("encoded"), "an encoded '//' is one path segment");
 		assertEquals(List.of("render:http://juneau.test/api/a"), s.get("absolute"), "a filled absolute URL on this origin is rechecked with the fetchJson rule and passes");
 		assertEquals(List.of("E-JS-83"), s.get("farCodes"), "a filled absolute URL on another origin is refused");
 		assertTrue(String.valueOf(s.get("fetchErr")).contains("E-JS-84"), String.valueOf(s.get("fetchErr")));
@@ -317,5 +317,11 @@ class ConsoleBus_Shell_Test extends TestBase {
 		assertEquals(List.of("one", "two"), s.get("afterChange"), "the first card stays ahead of the second");
 		assertEquals(List.of("Pick one.", "two"), s.get("awaiting"));
 		assertEquals(List.of("one", "two"), s.get("resolved"));
+	}
+
+	@Test void a25_rowsRoleReachesTheCardAndAnUnsupportedTypeIsE47() {
+		var s = scenario("s25");
+		assertEquals(List.of("{\"schemaVersion\":1,\"op\":\"upsert\",\"key\":\"7\",\"row\":{\"id\":7}}"), s.get("calls"));
+		assertEquals(List.of("E-JS-47"), s.get("plain"), "painted inline on the card that cannot take rows");
 	}
 }

@@ -48,8 +48,6 @@ import jakarta.servlet.http.*;
  *   <jc>// In a page test: every topic the page's bridges request is granted (E-55 otherwise).</jc>
  *   <jv>p</jv>.check(PageCapture.<jsm>of</jsm>(<jv>html</jv>).contract());
  * </p>
- *
- * @since 10.0.0
  */
 public final class BusPolicy {
 

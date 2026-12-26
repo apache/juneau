@@ -163,7 +163,7 @@ class BazelParser(_side.Parser):
             self.records += 1
         return events
 
-    def parse_record(self, obj):
+    def parse_record(self, obj):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
         """The events for one record (a dict); record kinds the parser doesn't use give none."""
         rid = obj["id"]
         sid = self.step_id
@@ -223,7 +223,12 @@ class BazelParser(_side.Parser):
             events = self._enter(2)
             if label in self.done:
                 return events
-            outcome = "pass" if status in PASS else "skip" if status in SKIP else "fail"
+            if status in PASS:
+                outcome = "pass"
+            elif status in SKIP:
+                outcome = "skip"
+            else:
+                outcome = "fail"
             self.total += 1
             if outcome == "fail":
                 self.fail += 1
@@ -241,7 +246,10 @@ class BazelParser(_side.Parser):
         """Close the open row and open the row for phase; rows only move forward."""
         if phase <= self.phase:
             return []
-        events = self._close_row("fail" if self._failed_by(self.phase) else "ok") if self.row else []
+        if self.row:
+            events = self._close_row("fail" if self._failed_by(self.phase) else "ok")
+        else:
+            events = []
         self.phase = phase
         name = PHASES[phase]
         sub = f"{self.step_id}/{name.lower()}"

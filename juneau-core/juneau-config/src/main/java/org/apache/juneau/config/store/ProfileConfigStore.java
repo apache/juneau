@@ -44,8 +44,6 @@ import org.apache.juneau.marshall.*;
  * The profile file name is derived from the base name by inserting {@code -<profile>} before the extension
  * (e.g. base {@code my.cfg} + profile {@code stage} &rarr; {@code my-stage.cfg}); a base with no extension simply
  * appends {@code -<profile>}.  Writes, existence checks, and name resolution delegate to the wrapped store.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // Decorator owns the wrapped delegate store and closes it in close(); the delegate's lifecycle is managed here, not leaked.

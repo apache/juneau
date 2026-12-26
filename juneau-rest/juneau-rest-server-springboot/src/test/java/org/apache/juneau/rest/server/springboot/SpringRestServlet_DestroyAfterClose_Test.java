@@ -24,8 +24,6 @@ import org.springframework.context.annotation.AnnotationConfigApplicationContext
 
 /**
  * Tests that destroying a {@link SpringRestServlet} after its Spring context has closed neither throws nor logs.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // Contexts here are test-local.

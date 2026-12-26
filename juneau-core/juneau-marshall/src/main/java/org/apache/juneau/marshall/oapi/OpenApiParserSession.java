@@ -53,6 +53,7 @@ import org.apache.juneau.marshall.utils.*;
  */
 @SuppressWarnings({
 	"java:S110", // Inheritance depth acceptable for OpenApiParserSession hierarchy
+	"java:S3776", // Branching is inherent to part-format dispatch
 	"unchecked" // (T) casts of parsed part values and (Map<String,Object>) cast of type.newInstance() in the OBJECT part path follow the requested ClassMeta
 })
 public class OpenApiParserSession extends UonParserSession {

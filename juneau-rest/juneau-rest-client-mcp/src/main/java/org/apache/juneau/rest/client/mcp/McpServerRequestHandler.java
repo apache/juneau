@@ -23,8 +23,6 @@ import org.apache.juneau.commons.inject.*;
  * Callback invoked by {@link McpDuplexDispatcher} to handle a single server-initiated JSON-RPC request
  * delivered over an MCP client's duplex event-stream channel (for example {@code sampling/createMessage};
  * illustrative only, as sampling is deprecated per SEP-2577).
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S112" // This SPI callback intentionally declares 'throws Exception' so handler implementations can throw any exception type, which the dispatcher wraps.

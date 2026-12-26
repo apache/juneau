@@ -38,8 +38,6 @@ import org.apache.juneau.console.*;
  * 			<js>"measures"</js>, List.<jsm>of</jsm>(<js>"count"</js>)))
  * 		.as(<js>"noqcByReason"</js>));
  * </p>
- *
- * @since 10.0.0
  */
 public final class Derived {
 

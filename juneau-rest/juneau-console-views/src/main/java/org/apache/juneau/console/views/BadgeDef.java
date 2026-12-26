@@ -42,8 +42,6 @@ import org.apache.juneau.commons.http.*;
  * 		.refreshMs(60_000);
  * 	<jv>badge</jv>.validate();  <jc>// throws IllegalArgumentException with an E-6x message</jc>
  * </p>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S3776" // Validation and rendering chains many independent guards; splitting them adds no clarity.

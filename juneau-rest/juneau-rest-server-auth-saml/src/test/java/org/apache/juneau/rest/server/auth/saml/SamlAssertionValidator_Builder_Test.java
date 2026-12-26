@@ -30,8 +30,6 @@ import org.opensaml.xmlsec.signature.support.*;
 
 /**
  * Builder validation tests for {@link SamlAssertionValidator}.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S5778"  // assertThrows lambdas with chained calls; intermediate invocations do not throw in practice

@@ -41,7 +41,7 @@ class ValueFormatter_Test extends TestBase {
 	}
 
 	static VarResolver.Builder base() {
-		return VarResolver.create().defaultFunctions()
+		return VarResolver.create().allowFunctions("*").defaultFunctions()
 			.functions(fn("names", () -> List.of("a", "b")))
 			.functions(fn("nums", () -> List.of(1, 2.5, 3.0, true)))
 			.functions(fn("themap", () -> new LinkedHashMap<>(Map.of("k", "v"))))
@@ -208,7 +208,7 @@ class ValueFormatter_Test extends TestBase {
 		assertThrows(ExprException.class, () -> s.resolve("#{names()}"));
 	}
 	@Test void f03_foldTimeFailureFallsThroughToRender() {
-		var vr = VarResolver.create().defaultFunctions().valueFormatter(o -> { throw new IllegalStateException("boom"); }).build();
+		var vr = VarResolver.create().allowFunctions("*").defaultFunctions().valueFormatter(o -> { throw new IllegalStateException("boom"); }).build();
 		var tpl = vr.compile("#{1+1}");   // compile must not throw
 		var session = vr.createSession();
 		assertThrows(ExprException.class, () -> tpl.resolve(session));

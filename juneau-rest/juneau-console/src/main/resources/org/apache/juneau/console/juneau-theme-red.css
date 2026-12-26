@@ -36,7 +36,7 @@ html:root {
 	--jc-search-help-fg: #2b6cb0;
 	--jc-text: #172B4D;
 	--jc-text-soft: #172B4Dcc;
-	--jc-text-muted: #5E6C84;
+	--jc-text-muted: #4f5d75;
 	--jc-border: #DFE1E6;
 	--jc-border-2: #727f94;
 	--jc-card-bg: #ffffff;
@@ -170,6 +170,7 @@ html:root {
 	html:root[data-jc-scheme="dark"] {
 		--jc-link: #ff8a70;
 		--jc-chrome-bg: #7a1a05;
+		--jc-text-muted: #b4b9c2;
 		--jc-accent-wash: rgba(255,86,48,0.22);
 		--jc-tab-selected-bg: #54312e;
 	}

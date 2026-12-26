@@ -26,10 +26,14 @@ import org.apache.juneau.*;
 import org.apache.juneau.marshall.hjson.*;
 import org.apache.juneau.marshall.hocon.*;
 import org.apache.juneau.marshall.ini.*;
+import org.apache.juneau.marshall.ion.*;
+import org.apache.juneau.marshall.javaprops.*;
 import org.apache.juneau.marshall.jcs.*;
 import org.apache.juneau.marshall.json.*;
 import org.apache.juneau.marshall.prototext.*;
 import org.apache.juneau.marshall.serializer.*;
+import org.apache.juneau.marshall.avro.*;
+import org.apache.juneau.marshall.smile.*;
 import org.apache.juneau.marshall.toml.*;
 import org.apache.juneau.marshall.uon.*;
 import org.apache.juneau.marshall.xml.*;
@@ -527,7 +531,7 @@ class NullInclusionAndCoercion_Test extends TestBase {
 		// regardless of char/stream output shape.
 		var bean = new G1();
 		List<Serializer> serializers = List.of(
-			HjsonSerializer.DEFAULT, HoconSerializer.DEFAULT, IniSerializer.DEFAULT, JcsSerializer.DEFAULT,
+			HjsonSerializer.DEFAULT, HoconSerializer.DEFAULT, IniSerializer.DEFAULT, JavaPropsSerializer.DEFAULT, JcsSerializer.DEFAULT, SmileSerializer.DEFAULT, AvroSerializer.DEFAULT, IonSerializer.DEFAULT, IonBinarySerializer.DEFAULT,
 			PrototextSerializer.DEFAULT, TomlSerializer.DEFAULT, UonSerializer.DEFAULT, XmlSerializer.DEFAULT,
 			YamlSerializer.DEFAULT);
 		for (var s : serializers)

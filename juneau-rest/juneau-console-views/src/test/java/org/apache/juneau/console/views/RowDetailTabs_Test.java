@@ -86,8 +86,8 @@ class RowDetailTabs_Test extends TestBase {
 
 	@Test void a10_scriptPayloads_areInertText() {
 		var r = report();
-		assertEquals(true, r.get("xss_noScriptEl"));
-		assertEquals(true, r.get("xss_valueIsText"));
+		assertEquals(true, r.get("script_noScriptEl"));
+		assertEquals(true, r.get("script_valueIsText"));
 	}
 
 	@Test void a11_nestedSidecar_taggedForFindNestedSidecar() {

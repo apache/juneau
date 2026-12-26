@@ -30,8 +30,6 @@ import java.util.*;
  * 	<li>{@link #formatHeaders(RestRequest, RestResponse)} added at {@code FINE}.
  * 	<li>{@link #formatBody(RestRequest, RestResponse)} added at {@code FINEST}.
  * </ul>
- *
- * @since 10.0.0
  */
 public interface RestClientDebugFormatter {
 

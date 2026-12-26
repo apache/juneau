@@ -41,8 +41,6 @@ import java.util.function.*;
  * @param protocol The protocol name (e.g. {@code "HTTP"}). Must not be <jk>null</jk>.
  * @param major The major version number (e.g. {@code 1}).
  * @param minor The minor version number (e.g. {@code 1}).
- *
- * @since 10.0.0
  */
 public record HttpProtocolVersion(String protocol, int major, int minor) {
 

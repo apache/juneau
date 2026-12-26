@@ -37,7 +37,6 @@ import java.util.*;
  * @param authorizationServers The {@code authorization_servers} issuer URIs, in document order.  May be empty.
  * @param scopesSupported The {@code scopes_supported} values, in document order.  May be empty.
  * @param extras Unknown / server-specific fields.  Read-only map.
- * @since 10.0.0
  */
 public record McpProtectedResourceMetadata(
 		URI resource,

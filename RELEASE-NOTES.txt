@@ -13,6 +13,78 @@
 
 Release Notes - Juneau - Version 10.0.1
 
+** Saved Filters in the Console Views
+
+    * A table's ribbon drop-down now lists saved filters: Default, the author's filter presets and the viewer's own entries. An entry holds the search, column filters, sort and ribbon options; it can also carry a View Settings snapshot. The "(edited)" marker shows when the table differs from the chosen entry.
+    * TableSpec.filterPreset(FilterPreset) and defaultFilter(String) let an author ship starting filters; a preset requires columnConfig, and TableSpec.validate() rejects one that has none. The new FilterPreset type carries the id, label, search, column filters, sort keys, visible columns and ribbon options.
+    * A table opens from ?state=, then the entry the viewer last chose, then defaultFilter, then Default. The first server-mode request already carries the opened filter.
+    * The ?state= address now carries the global search and every sort key, for example search(urgent);sort(petId=desc,id=asc). Copy link refuses a link longer than 4,096 characters; the address bar and saved entries are not capped.
+    * An override of an authored preset is stored per table as @preset/<id>, with Reset to preset to drop it.
+    * BREAKING: the table option savedViewsInRibbon is renamed savedFiltersInRibbon with no alias, and the stored shape changed to schema version 3. Entries saved by earlier 10.0 snapshots are not read; viewers start with Default.
+
+** SVG Drawing Kit in the Console Views
+
+    * A new dependency-free browser kit, window.JuneauSvg (juneau-svg.js and juneau-svg.css), serves the "svg" toolkit pack. The "views" pack depends on it, so its script loads before the bus. The API is frozen at version 1 and additive only: linear, time and band scales, niceTicks and timeTicks, formatNumber and formatTime, linePath, areaPath, barRects and arcPath, parseSeries, summary, sparkline, tokens and token, and tooltip.attach.
+    * Markup comes from an allowlisted element tree (el, toString, toDom); no innerHTML-family sink is used and text is escaped. Colour comes from CSS classes (jc-svg-*) and the --jc-chart-* tokens, with a forced-colors block. ViewsMixin serves the files at SVG_JS_PATH and SVG_CSS_PATH. See the SVG Drawing Kit topic.
+
+** Live Rows and Connection Status in the Console
+
+    * A table card can patch its rows while the viewer watches. Subscribe the card to a downstream topic with as("rows") and name the row key with TableSpec.rowIdField(String); the new RowFrames helper in juneau-console-bus publishes upsert and remove frames (create, upsert, remove, upsertTo, removeFrom). Frames are batched for 500 ms, an on-screen row is patched in place and highlighted, a removed row is ghosted, and a change to an off-page row waits behind a "Show" banner. A row being edited is not patched until the edit ends.
+    * BusWiringValidator reports E-78 for a rows subscription whose table has no rowIdField, and the browser logs E-JS-130 and E-JS-131 for a malformed frame or a key that does not match its row.
+    * A page that declares a bridge now shows a connection chip in the header (Live, Connecting, Reconnecting in N s, Offline) with a Retry button, and cards fed by a bridge that is not live show a "Stale since" marker. PageSpec.connectionStatus(false) turns both off. JuneauViews.bus.retryBridge(id) restarts a bridge by hand.
+    * The Petstore Orders page updates live when an order is placed, approved, delivered or cancelled.
+
+** Sticky Header and Multi-Column Sort in the Console Views
+
+    * TableSpec.stickyHeader(boolean) and stickyHeader(String) keep a table's header row in view while the rows scroll. Top-level tables are sticky by default (nested tables are not); stickyHeader(false) turns it off. The table is bounded at 75vh or the height given (px, em, rem, vh, dvh, svh, lvh or %), and a region that overflows carries the label "Table, scrollable". It is its own keyboard tab stop only when the keyboard grid is off (TableSpec.keyboardGrid(false)); with the grid on, the grid is the table's single tab stop. Printing drops the bound.
+    * Shift+click, Shift+Enter and Shift+Space on a sortable header add a sort key; a plain click replaces the sort. Sorted headers show their position as a numeral, and the chain is announced to assistive technology.
+    * TableSpec.maxSortKeys(int) sets how many columns can be sorted at once (1 to 8, default 8). The limit also applies to default orders, saved filters, shared links and presets, and a sort that fills it still exports with every key and no tiebreaker.
+    * The browser logs E-JS-134 for a malformed stickyHeader height and E-JS-135 for an invalid maxSortKeys value.
+
+** Copy as TSV or Markdown and Client CSV in the Console Views
+
+    * RibbonItem.copy(String...) and Ribbons.standard().copy(...) add Copy as TSV, Copy as Markdown and Download CSV buttons that work in the browser. Selected rows win; otherwise the filtered rows in client mode or the current page in server mode.
+    * Cell text follows the column's exportFormat, which the column catalog now carries as its id. Text that starts with =, +, -, @, a tab or a carriage return gets a leading apostrophe. CSV uses CRLF and no byte-order mark.
+    * TableSpec.copyMaxRows(int) sets how many rows one copy takes (default 10,000, up to 100,000). The browser logs E-JS-136 for an invalid value.
+    * Strings that look like numbers are guarded like any other text. Dates under iso use the same text in the browser and the server export, and the raw format writes nested values as compact JSON in both. TableSpec.rowType(Class) gives date-typed bean properties the iso format in the column catalog.
+    * Ctrl+C or Cmd+C belongs to the table that holds the focus; text boxes, menus and a text selection keep the ordinary copy. Selected rows copy in selection order, a selection survives live removal of other rows, and rows that are no longer available are reported instead of copying nothing. A clipboard that throws falls back to the text-area copy. Columns folded by responsive mode are still copied and exported.
+
+** Keyboard Navigation in the Console Views
+
+    * Console tables are a keyboard grid by default: one Tab stop per table, arrow/Home/End/Ctrl+Home/Ctrl+End/PageUp/PageDown move the cell cursor, and the table carries role="grid" with row and column positions and aria-selected rows.
+    * Enter sorts a header, toggles selection, expands a detail row or opens row actions; Shift+Enter adds a sort key; Space and Shift+Space on a header sort or add a sort key, and on a row they select it, with Shift+Arrow and Shift+click extending the selection; / goes to the search box; ? lists the shortcuts; F2 works inside a cell.
+    * BEHAVIOR CHANGE: the table is a single Tab stop and a sticky-header scroll region is no longer a separate stop. TableSpec.keyboardGrid(false) restores the plain tab order.
+
+** Column Freeze, Resize and Responsive Columns in the Console Views
+
+    * TableSpec.freezeColumns(int) keeps the first N data columns at the start edge while the table scrolls sideways; the frozen columns take at most half of the table width.
+    * Every header has a resize handle: drag, double click to fit the content, or use the arrow keys on the focused handle (Shift for larger steps, Home for the minimum). TableSpec.columnResize(boolean) and Column.resizable(boolean) turn the handles off.
+    * Column.width, minWidth and maxWidth set sizes in px; Column.priority and TableSpec.responsive(true) fold the columns that do not fit into the row details, lowest priority first.
+    * A viewer's widths and freeze count are saved with the view settings as optional keys (schema version 2 stays readable); the View Settings dialog has Width and Freeze controls and Reset column widths.
+    * The Petstore Orders page is the showcase for freeze, resize and responsive columns.
+
+** Footer Totals in the Console Views
+
+    * Column.aggregate(Aggregate) (SUM, AVG, MIN, MAX, COUNT) and Column.aggregateFormat(String) add a totals row under a console table; TableSpec.footerLabel, footerScope(FooterScope) and aggregateMaxRows tune it.
+    * A server table receives its totals in the same response through the new DataTablesAggregates engine (TableSpec.aggregateEngine()); only the declared column and function pairs are accepted.
+    * The Petstore Orders page totals its sales.
+
+** Row Grouping in the Console Views
+
+    * Column.groupable(boolean) marks the columns a viewer may group by; TableSpec.groupBy, groupCollapsedByDefault, groupHeaderCount and groupMaxGroups set how the table opens. Each group gets a collapsible header with its row count and aggregates, and a group bar lets the viewer pick up to two group columns.
+    * A server table answers with the group summaries in the same response through DataTablesAggregates.attachGroups; only columns declared groupable are accepted.
+    * The grouping is saved with saved filters and the shareable URL. The Petstore Orders page can be grouped by status.
+    * Fixed: footer settings of a table declared as a card were dropped before they reached the browser.
+
+** Server-Side Export in the Console Views
+
+    * A table can export every row it matches. The browser sends the current search, column filters, sort and visible columns to the endpoint named by TableSpec.exportUrl; the endpoint calls the new TableExport, which streams CSV, NDJSON or JSON. Above exportAsyncAbove rows (default 50,000) the export runs as a background job and the toast offers a download link; exportMaxRows (default 1,000,000) caps it and exportFilename names the file.
+    * New ExportArtifactStore holds finished files (default store under java.io.tmpdir/juneau-export; override exportArtifactStore() for a multi-node app). AsyncJobsMixin serves GET /juneau-jobs/{jobId}/download. Jobs and downloads are bound to the principal that started them.
+    * CSV text cells that start with =, +, -, @, a tab or a carriage return are prefixed with a single quote; ExportFormat.UNSAFE_RAW turns that off for a column.
+    * BREAKING: RibbonItem.export(...) and Ribbons.Standard.export(...) now build the server-side export. The DataTables Buttons export moved to exportButtons(...), with no alias, and Ribbons.standard() no longer includes an export item by default. TableSpec gains exportUrl, exportAsyncAbove, exportMaxRows, exportFilename and rowIdField (required for a server export). To keep the old behavior replace export("copy","csv") with exportButtons("copy","csv") and export("excel","pdf") with exportOptional("excel","pdf").
+    * BREAKING: the DataTables Buttons copy button is now named export-copy (RibbonItem.exportButtons("export-copy", "csv")), with no alias, so Ribbons.standard().without("copy") drops only the browser copy group and without("export-copy") only that Buttons button.
+    * The Petstore Orders page is the showcase for the server-side export; its other tables use exportButtons.
+
 ** Input Handling and Resource Limit Refinements
 
     * HTML5 Input formaction values are now validated as navigation URIs.
@@ -69,12 +141,68 @@ Release Notes - Juneau - Version 10.0.1
       (or context: / servlet: URIs), matching the existing rule for init scripts.
     * Switcher card bodies nested deeper than 64 levels are rejected with a validation message.
 
+** Behavior Changes - Management endpoint access level
+
+    * The sensitive management endpoints (AdminMixin, OpenApiMixin, LoggersMixin and their Resource/Servlet forms, plus RedocMixin and SwaggerUiMixin, which follow the OpenAPI document) are denied by default.
+    * The read-only management endpoints (VersionMixin, VersionResource, VersionServlet, InfoMixin, InfoResource, StatsMixin, MetricsMixin, MetricsResource) are NOT gated by default (level DELEGATE); your own guards, if any, decide.
+    * One setting, @Rest(management=...), changes this. It takes DENY, AUTHENTICATED, ROLES (with @Rest(managementRoles)) or DELEGATE (no management check; your own guards decide). When set, it applies to every management endpoint on the resource; when unset, each class uses its own default. ManagementLevel has constants for the values.
+    * The management check runs in front of any RestGuardList your application registers, and both must pass. Previously a registered RestGuardList bean replaced the deny-all guard; remove those opt-in beans and set management instead (@Rest(management="DELEGATE") keeps the old behavior; AUTHENTICATED or ROLES is preferred).
+    * A denied request receives a bare 403, and a one-time startup message names each denied class and the setting to change. An unrecognised level fails at startup.
+    * New classes: ManagementLevel, ManagementGuard and the ManagementEndpoint and ReadOnlyManagementEndpoint marker interfaces, which your own management classes can implement.
+    * SwaggerMixin (the /api document that SwaggerUiMixin loads) is also a management endpoint and is denied by default, so /api returns 403 until @Rest(management) is set; set management="DELEGATE" to keep it open to your own guards. Operations a management class inherits from an unmarked base class are gated too, and a management level applies only to the resource that declares it. DumpsMixin and DumpsResource (/threaddump, /heapdump) now follow the same policy, and DumpsSettings has been removed; set @Rest(management) to open them.
+
 ** New Features - RequestContent.hasContent()
 
     * New RequestContent.hasContent() reports whether the request carries a body: false when the declared
       content length is 0, or when the length is unknown and there is no Transfer-Encoding header.
       Handlers with an optional body can check it before calling as(...). The behavior of as(...)
       for empty bodies is unchanged.
+
+** New Features - Java properties format
+
+    * New JavaPropsSerializer and JavaPropsParser (package org.apache.juneau.marshall.javaprops) read and write Java .properties text
+      (text/x-java-properties, alias text/properties). Nested beans, maps and lists use dotted keys with bracket indices (a.b[0].c).
+    * The parser accepts the full .properties syntax: comments, line continuations, the = : and whitespace separators, and unicode escapes.
+      It enforces maxLineLength, maxKeyLength and maxParseDepth.
+    * Output can be made Properties.store-compatible with asciiEscape(). New shortcuts JavaProps and JavaPropsR in the marshaller package,
+      and the format is registered with BasicUniversalConfig and the classic RestClient.
+
+** New Features - Smile (binary JSON) format
+
+    * New SmileSerializer and SmileParser (package org.apache.juneau.marshall.smile) read and write the Smile binary JSON format
+      (application/x-jackson-smile, alias application/smile), implemented in juneau-marshall with no new dependency.
+    * Serializer options: sharedNames (default true), sharedStrings, rawBinary, endMarker, addBeanTypesSmile and nullKeyString
+      (the name written for a null map key, default "<NULL>", since Smile names must be strings). Parser options: maxLength, nullKeyString.
+      The parser also enforces the standard maxParseDepth limit and rejects malformed input, invalid UTF-8 and trailing data.
+    * New Smile, SmileSpacedHex and SmileBase64 shortcuts in the marshaller package, a @SmileConfig annotation, and ContentType.APPLICATION_SMILE.
+      The format is registered with BasicUniversalConfig and the classic RestClient.
+
+** New Features - Amazon Ion format
+
+    * New IonSerializer and IonParser (text, text/ion) and IonBinarySerializer and IonBinaryParser (binary, application/ion)
+      in the new package org.apache.juneau.marshall.ion, implemented in juneau-marshall with no new dependency.
+    * The writers emit Ion 1.0 text and binary (local symbol tables, VarUInt/VarInt lengths, blobs for byte arrays). The readers accept
+      the full value set, including decimals, timestamps, symbols, s-expressions, clobs and annotations (annotations are read and discarded).
+    * Serializer options: addBeanTypesIon and nullKeyString (the field name written for a null map key, default "<NULL>").
+      Parser options: maxLength (default 16 MiB, 0 disables), maxSymbols for the binary parser, nullKeyString.
+      The parsers also enforce the standard maxParseDepth limit and reject malformed input, invalid UTF-8 and trailing data.
+    * New Ion, IonR, IonBinary, IonBinarySpacedHex and IonBinaryBase64 shortcuts in the marshaller package, an @IonConfig annotation,
+      and ContentType.APPLICATION_ION and ContentType.TEXT_ION. The format is registered with BasicUniversalConfig and the classic RestClient.
+
+** New Features - Apache Avro format
+
+    * New AvroSerializer and AvroParser (package org.apache.juneau.marshall.avro) read and write Avro Object Container Files with the schema
+      embedded (application/avro, alias avro/binary), implemented in juneau-marshall with no new dependency.
+    * The serializer derives the Avro schema from the data and the bean types: beans become records, maps and collections become maps and arrays,
+      and nullable positions become unions. The null and deflate codecs are supported. A Juneau-specific "juneau.root" metadata entry records
+      whether the root was a single value or a list of records.
+    * Serializer options: codec, blockSize, addBeanTypesAvro and nullKeyString (the key written for a null map key, default "<NULL>").
+      Parser options: maxLength (default 16 MiB), maxElements (default 1,000,000), maxSchemaLength (default 1 MiB) and nullKeyString.
+      The parser also enforces the standard maxParseDepth limit, bounds every declared length and count by the remaining input, and rejects
+      malformed input.
+    * New Avro, AvroSpacedHex and AvroBase64 shortcuts in the marshaller package, @Avro, @AvroApply and @AvroConfig annotations, and
+      ContentType.APPLICATION_AVRO. The format is registered with BasicUniversalConfig and the classic RestClient.
+    * Property names that cannot be Avro names (for example JSON Schema "$ref") and local classes are rejected with a SerializeException.
 
 ** Additional Hardening and Fixes
 

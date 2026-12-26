@@ -113,8 +113,6 @@ import org.apache.juneau.console.widgets.Op;
  * <ul>
  * 	<li class='jc'>{@link Render}
  * </ul>
- *
- * @since 10.0.0
  */
 @BeanType(properties="id,label,icon,endpoint,method,confirm,confirmTitle,bulkMode,form,present,onSuccess,enabledWhen,visibleWhen,tone,confirmLabel,confirmRenderer,href")
 @SuppressWarnings({
@@ -261,8 +259,6 @@ public class RowAction {
 
 	/**
 	 * How an action behaves when driven from a bulk-mutate toolbar.
-	 *
-	 * @since 10.0.0
 	 */
 	public enum BulkMode {
 

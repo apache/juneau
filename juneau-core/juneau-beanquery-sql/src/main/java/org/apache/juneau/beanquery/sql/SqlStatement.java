@@ -25,8 +25,6 @@ import java.util.*;
  * <p>
  * {@link SqlBeanQueryContext} renders these purely (no {@code DataSource} needed), so callers &mdash; and tests
  * &mdash; can inspect the generated SQL and binds before any execution.
- *
- * @since 10.0.0
  */
 public final class SqlStatement {
 

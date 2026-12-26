@@ -120,7 +120,7 @@ function statusText(ctx) {
 	const s = popEl(ctx).querySelector('.juneau-view-col-search-popover-status');
 	return s ? (s.textContent || '') : '';
 }
-function popHasClass(ctx, cls) { return (popEl(ctx).className || '').indexOf(cls) >= 0; }
+function popHasClass(ctx, cls) { return (popEl(ctx).className || '').includes(cls); }
 
 // --- Scenario: operator help rendered from VIEW_META ----------------------------------------------------------
 (function help() {
@@ -402,8 +402,8 @@ function clickOn(ctx, cls) {
 	const buttons = popEl(ctx).querySelectorAll('button');
 	out.footerOrder = buttons.map(suffix);
 	out.footerApplyClass = buttons[0].className;
-	out.footerCancelHasJcBtn = (buttons[1].className || '').indexOf('jc-btn') >= 0;
-	out.footerClearHasJcBtn = (buttons[2].className || '').indexOf('jc-btn') >= 0;
+	out.footerCancelHasJcBtn = (buttons[1].className || '').includes('jc-btn');
+	out.footerClearHasJcBtn = (buttons[2].className || '').includes('jc-btn');
 	out.footerMoreAria = popEl(ctx).querySelector('.juneau-view-col-search-popover-more').getAttribute('aria-expanded');
 	out.footerInFooter = popEl(ctx).querySelector('.juneau-view-col-search-popover-footer').querySelectorAll('button').length === 4;
 	out.tabOrder = focusables(ctx).map(suffix);
@@ -496,7 +496,7 @@ function clickOn(ctx, cls) {
 	clickOn(ctx, 'clear');
 	out.clearApplied = col.appliedValue();
 	out.clearClosed = ctx._colSearchPopover == null;
-	out.clearIconInactive = (icon.className || '').indexOf('is-active') < 0;
+	out.clearIconInactive = !(icon.className || '').includes('is-active');
 })();
 
 (function incompleteStatusNoApply() {
@@ -540,7 +540,7 @@ function clickOn(ctx, cls) {
 	out.moreLinkAbsolute = open('https://example.com/search');
 	out.moreLinkRootRelative = open('/docs/search');
 	out.moreLinkUnsafe = open('javascript:alert(1)');
-	out.moreLinkProtocolRelative = open('//evil.example/x');
+	out.moreLinkProtocolRelative = open('//other.example/x');
 	out.moreLinkNone = open(undefined);
 })();
 

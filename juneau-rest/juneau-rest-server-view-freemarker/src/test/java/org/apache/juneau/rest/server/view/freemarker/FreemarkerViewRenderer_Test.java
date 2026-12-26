@@ -27,8 +27,6 @@ import org.junit.jupiter.api.*;
 
 /**
  * Unit tests for {@link FreemarkerViewRenderer}.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // MockRestClient/RestResponse are closed in try-with-resources; fluent run() returns this.

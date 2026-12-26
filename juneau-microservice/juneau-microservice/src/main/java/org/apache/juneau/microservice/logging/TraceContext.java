@@ -41,8 +41,6 @@ import java.util.logging.*;
  * {@link org.apache.juneau.rest.server.observation.Observations observation}) wrapped by the OTel
  * {@code TracerHook}, that is the request / observation span. An invalid (no active trace) context
  * yields the empty string.
- *
- * @since 10.0.0
  */
 public final class TraceContext {
 

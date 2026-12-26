@@ -43,7 +43,6 @@ import java.util.stream.*;
  * </p>
  *
  * @param <T> The row (bean) type.
- * @since 10.0.0
  */
 public final class InMemoryBeanQuerySession<T> extends BeanQuerySession<T> {
 
@@ -165,6 +164,22 @@ public final class InMemoryBeanQuerySession<T> extends BeanQuerySession<T> {
 	@Override /* BeanQuerySession */
 	public void close() {
 		// Nothing to release: the rows belong to the caller.
+	}
+
+	@Override /* BeanQuerySession */
+	protected long doScanValues(ResolvedQuery query, int pageSize, long maxRows, Predicate<List<Map<String,Object>>> pages) {
+		var all = sorted(matched(query), query);   // One filter and one sort for the whole scan.
+		var delivered = 0L;
+		var from = Math.min(query.position(), all.size());
+		while (delivered < maxRows && from < all.size()) {
+			var to = (int)Math.min(from + Math.min(pageSize, maxRows - delivered), all.size());
+			var rows = values(all.subList(from, to), query);
+			delivered += rows.size();
+			from = to;
+			if (! pages.test(rows))
+				break;
+		}
+		return delivered;
 	}
 
 	private List<T> matched(ResolvedQuery query) {

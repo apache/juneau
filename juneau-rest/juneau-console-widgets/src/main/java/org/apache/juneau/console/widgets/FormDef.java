@@ -78,8 +78,6 @@ import org.apache.juneau.commons.bean.*;
  * 	<li class='jc'>{@link ModalDef}
  * 	<li class='jc'>{@link ActionRef}
  * </ul>
- *
- * @since 10.0.0
  */
 @BeanType(properties="contractVersion,template,fields,sections")
 @SuppressWarnings({
@@ -103,16 +101,12 @@ public class FormDef implements Widget {
 
 	/**
 	 * A single typed form input painted client-side with {@code createElement} (never {@code innerHTML}).
-	 *
-	 * @since 10.0.0
 	 */
 	@BeanType(properties="name,label,type,required,value,options,pattern,maxLength,help,actionId")
 	public static class Input {
 
 		/**
 		 * A single {@code select} option: a submit value and its visible label.
-		 *
-		 * @since 10.0.0
 		 */
 		@BeanType(properties="value,label")
 		public static class Option {
@@ -442,8 +436,6 @@ public class FormDef implements Widget {
 	 * <p>
 	 * A sectioned form is <b>not</b> a stack of dialogs.  The strip opens no layer of its own, so a sectioned dialog
 	 * consumes exactly one entry of the runtime's modal-depth budget, the same as a flat one.
-	 *
-	 * @since 10.0.0
 	 */
 	@BeanType(properties="id,label,fields")
 	public static class Section {

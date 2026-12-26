@@ -33,8 +33,6 @@ import jakarta.servlet.http.*;
  * coincidental {@code 0}.  An unmatched request must be a 404 (or 405 for a known path with the wrong method) even
  * when the start call explicitly set {@code 200}; a start call that left a 4xx status other than 404/405/412 must keep
  * that status; a 5xx left by a start call stays an HTTP 500.
- *
- * @since 10.0.0
  */
 class RestContext_UnmatchedStartCallStatus_Test {
 

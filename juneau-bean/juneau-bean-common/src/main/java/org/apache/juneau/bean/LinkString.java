@@ -61,7 +61,7 @@ public class LinkString implements Comparable<LinkString> {
 
 	@Override /* Overridden from Comparable */
 	public int compareTo(LinkString o) {
-		return name.compareTo(o.name);
+		return cmp(name, o.name);
 	}
 
 	@Override /* Overridden from Object */

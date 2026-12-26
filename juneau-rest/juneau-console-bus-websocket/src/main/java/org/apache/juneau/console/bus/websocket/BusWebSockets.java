@@ -46,8 +46,6 @@ import jakarta.websocket.server.*;
  *   JakartaWebSocketServletContainerInitializer.<jsm>configure</jsm>(<jv>context</jv>,
  *     (<jv>servletContext</jv>, <jv>container</jv>) -&gt; BusWebSockets.<jsm>register</jsm>(<jv>container</jv>, JobsRest.<jsf>BUS</jsf>));
  * </p>
- *
- * @since 10.0.0
  */
 public final class BusWebSockets {
 

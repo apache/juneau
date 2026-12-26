@@ -28,8 +28,6 @@ import org.junit.jupiter.api.*;
 
 /**
  * Tests for {@link AuthResultAccumulator} fold semantics ({@code ADD} union, {@code REPLACE} reset, roles-only).
- *
- * @since 10.0.0
  */
 class AuthResultAccumulator_Test extends TestBase {
 

@@ -31,8 +31,6 @@ import org.junit.jupiter.api.*;
  * Proves that a formatter (or scrubber) that throws while rendering the debug record during {@link RestSession#finish()}
  * cannot escape and fail a completed request, and that only a fixed token — never the secret, the message, or a second
  * formatter pass — is logged.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // MockRestClient instances are short-lived test fixtures.

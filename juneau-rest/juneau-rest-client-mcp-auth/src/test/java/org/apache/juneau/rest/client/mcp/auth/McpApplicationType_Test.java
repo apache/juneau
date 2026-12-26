@@ -25,8 +25,6 @@ import com.nimbusds.openid.connect.sdk.rp.*;
 
 /**
  * Tests for {@link McpApplicationType} (SEP-837 {@code application_type} enum + Nimbus mapping).
- *
- * @since 10.0.0
  */
 class McpApplicationType_Test extends TestBase {
 

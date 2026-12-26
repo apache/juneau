@@ -27,8 +27,6 @@ import org.junit.jupiter.api.*;
 
 /**
  * Tests for {@link InMemoryMcpClientRegistrationStore} (SEP-2352 issuer-keyed persistence).
- *
- * @since 10.0.0
  */
 class InMemoryMcpClientRegistrationStore_Test extends TestBase {
 

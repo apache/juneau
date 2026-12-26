@@ -645,7 +645,6 @@ public class RestSession extends ContextSession {
 	 * a spurious 500 when 404/405/412 paths bypass operation creation entirely.
 	 *
 	 * @return The operation session, or {@code null} if one was never created (e.g. early routing failure).
-	 * @since 10.0.0
 	 */
 	public RestOpSession getOpSessionOrNull() { return opSession; }
 
@@ -792,7 +791,8 @@ public class RestSession extends ContextSession {
 		var o = origin.endsWith("/") ? origin.substring(0, origin.length() - 1) : origin;
 		if (trusted.contains(o))
 			return true;
-		var fwd = req.getHeader("X-Forwarded-Host");
+		// The forwarded host is a client-supplied header unless a proxy rewrites it, so it is honoured only on opt-in.
+		var fwd = context.isTrustForwardedHeaders() ? req.getHeader("X-Forwarded-Host") : null;
 		if (fwd == null)
 			return false;
 		for (var t : trusted) {

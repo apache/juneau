@@ -57,8 +57,6 @@ import com.nimbusds.oauth2.sdk.http.*;
  *
  * <p>
  * Thread-safe.  <b>Never logged:</b> {@link #toString()} discloses only non-secret configuration.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192" // Duplicated literals (argument/property names) read more clearly inline than as constants

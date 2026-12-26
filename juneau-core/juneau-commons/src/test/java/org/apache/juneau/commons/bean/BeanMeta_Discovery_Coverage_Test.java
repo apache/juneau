@@ -723,7 +723,9 @@ class BeanMeta_Discovery_Coverage_Test extends TestBase {
 		var r = BeanMeta.create(new FakeBeanInfo<>(IntrospectableBean.class, cfg), null);
 		assertNull(r.beanMeta());
 		assertNotNull(r.notABeanReason());
-		assertTrue(r.notABeanReason().startsWith("Exception:"));
+		assertTrue(r.notABeanReason().startsWith("Introspection of class '"), r.notABeanReason());
+		assertTrue(r.notABeanReason().contains("IntrospectionException"), r.notABeanReason());
+		assertFalse(r.notABeanReason().contains("\tat "), r.notABeanReason());
 	}
 
 	// A setter with no matching getter: Introspector still creates a PropertyDescriptor for it, but with a

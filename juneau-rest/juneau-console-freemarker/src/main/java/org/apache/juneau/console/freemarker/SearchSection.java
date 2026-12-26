@@ -29,8 +29,6 @@ import java.util.*;
  * <p class='bjava'>
  * 	SearchSection.<jsm>create</jsm>().placeholder(<js>"status:open"</js>).publishes(Topics.<jsm>filter</jsm>(<js>"search"</js>));
  * </p>
- *
- * @since 10.0.0
  */
 public final class SearchSection extends Section {
 

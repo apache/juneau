@@ -198,7 +198,7 @@ public abstract class JsonWriter<SELF extends JsonWriter<SELF>> extends Serializ
 		boolean doConvert = false;
 		for (var i = 0; i < s.length() && ! doConvert; i++) {
 			var c = s.charAt(i);
-			doConvert |= ec.contains(c);
+			doConvert |= ec.contains(c) || isLineSeparator(c);
 		}
 		q();
 		if (! doConvert) {
@@ -206,7 +206,9 @@ public abstract class JsonWriter<SELF extends JsonWriter<SELF>> extends Serializ
 		} else {
 			for (var i = 0; i < s.length(); i++) {
 				var c = s.charAt(i);
-				if (ec.contains(c)) {
+				if (isLineSeparator(c)) {
+					w('\\').w('u').w('2').w('0').w('2').w(HEX[c & 0xf]);
+				} else if (ec.contains(c)) {
 					if (c == '\n')
 						w('\\').w('n');
 					else if (c == '\t')
@@ -234,6 +236,11 @@ public abstract class JsonWriter<SELF extends JsonWriter<SELF>> extends Serializ
 		}
 		q();
 		return self();
+	}
+
+	// U+2028 and U+2029 are valid in JSON strings but are line terminators in some JavaScript hosts, so they are escaped.
+	private static boolean isLineSeparator(char c) {
+		return c == '\u2028' || c == '\u2029';
 	}
 
 	/**

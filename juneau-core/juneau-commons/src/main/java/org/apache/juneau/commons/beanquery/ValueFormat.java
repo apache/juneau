@@ -40,8 +40,6 @@ import java.util.*;
  * 	String <jv>wire1</jv> = ValueFormat.<jsm>format</jsm>(<jk>new</jk> BigDecimal(<js>"1E+3"</js>));  <jc>// "1000"</jc>
  * 	String <jv>wire2</jv> = ValueFormat.<jsm>format</jsm>(Instant.<jsm>now</jsm>());  <jc>// "2026-09-30T12:00:00Z"</jc>
  * </p>
- *
- * @since 10.0.0
  */
 final class ValueFormat {
 

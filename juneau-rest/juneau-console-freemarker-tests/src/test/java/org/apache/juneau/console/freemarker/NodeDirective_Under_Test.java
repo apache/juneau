@@ -33,8 +33,6 @@ import org.junit.jupiter.api.*;
  * {@code </@console>}, before {@code activeNav} resolves.  Covers the happy path (any depth, deferred
  * {@code selected=true}), E-B14 (wrong position), E-B8 (unknown {@code under=} path), E-3 (duplicate sibling under
  * the resolved parent) and E-6 (double selection within the subtree).
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // MockRestClient/RestResponse are closed in try-with-resources; fluent assertStatus returns this.

@@ -74,8 +74,6 @@ import jakarta.servlet.http.*;
  * <h2 class='section'>See Also:</h2><ul>
  * 	<li class='jc'>{@link SynchronizerToken}
  * </ul>
- *
- * @since 10.0.0
  */
 public abstract sealed class CsrfTokens {
 

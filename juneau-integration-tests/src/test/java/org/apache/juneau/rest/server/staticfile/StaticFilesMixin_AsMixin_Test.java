@@ -44,8 +44,6 @@ import org.junit.jupiter.api.*;
  * multi-path collapse, the {@code /htdocs/*} mount alias (formerly a dual default)
  * is now reached via {@code -Djuneau.staticfiles.path=htdocs}; that behavior is covered by
  * {@code StaticFilesMixin_SvlPathOverride_Test}.
- *
- * @since 10.0.0
  */
 class StaticFilesMixin_AsMixin_Test extends TestBase {
 

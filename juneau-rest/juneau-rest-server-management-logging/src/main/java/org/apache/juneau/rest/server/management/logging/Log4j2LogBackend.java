@@ -52,8 +52,6 @@ import org.apache.logging.log4j.core.config.*;
  * Log4j2 has no "inherited / no own level" sentinel the way JUL/Logback do &mdash; every {@link LoggerConfig} in
  * the configuration carries a concrete level &mdash; so reads return a level name (never the empty-string
  * "inherited" marker) for configured loggers, and {@code null} for a name that has no {@code LoggerConfig}.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // The LoggerContext (AutoCloseable) is the shared Log4j2 context owned by LogManager, not by this backend
@@ -118,7 +116,7 @@ public class Log4j2LogBackend implements LogBackend {
 		// to match the JUL backend's IllegalArgumentException contract.
 		var l = Level.getLevel(level.toUpperCase(Locale.ROOT));
 		if (l == null)
-			throw iaex("Not a valid Log4j2 level: '%s'.", level);
+			throw iaex("Not a valid Log4j2 level.");
 		return l;
 	}
 

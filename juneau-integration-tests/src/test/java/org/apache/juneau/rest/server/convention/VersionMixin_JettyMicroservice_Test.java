@@ -54,13 +54,11 @@ import jakarta.servlet.*;
  * 		registered on the host: the mixin serves the host-supplied configuration end-to-end through
  * 		the network stack.
  * </ul>
- *
- * @since 10.0.0
  */
 @org.apache.juneau.testing.JettyMicroserviceTest
 class VersionMixin_JettyMicroservice_Test extends TestBase {
 
-	@Rest(mixins=VersionMixin.class)
+	@Rest(management="DELEGATE", mixins=VersionMixin.class)
 	public static class Host extends RestServlet {
 		private static final long serialVersionUID = 1L;
 		@Bean public VersionMixin version() {

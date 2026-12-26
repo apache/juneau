@@ -51,8 +51,6 @@ import org.commonmark.renderer.html.HtmlRenderer;
  * 	<li class='jc'>{@link MarkdownRenderer}
  * 	<li class='link'><a class="doclink" href="https://github.github.com/gfm/#tables-extension-">GFM tables extension</a>
  * </ul>
- *
- * @since 10.0.0
  */
 public class CommonmarkMarkdownRenderer implements MarkdownRenderer {
 

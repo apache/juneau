@@ -39,30 +39,30 @@ class RibbonItem_Test extends TestBase {
 	}
 
 	@Test void a03_export_toMap() {
-		var m = RibbonItem.export("copy", "csv", "print", "pdf").toMap();
+		var m = RibbonItem.exportButtons("export-copy", "csv", "print", "pdf").toMap();
 		assertEquals("export", m.get("type"));
-		assertEquals(List.of("copy", "csv", "print", "pdf"), m.get("buttons"));
+		assertEquals(List.of("export-copy", "csv", "print", "pdf"), m.get("buttons"));
 		assertFalse(m.containsKey("optional"));
 	}
 
 	@Test void a04_export_optional() {
-		var m = RibbonItem.export("copy").optional("excel", "pdf").toMap();
+		var m = RibbonItem.exportButtons("export-copy").optional("excel", "pdf").toMap();
 		assertEquals(List.of("excel", "pdf"), m.get("optional"));
 	}
 
 	@Test void a05_export_unknownButton_rejected() {
-		var ex = assertThrows(IllegalArgumentException.class, () -> RibbonItem.export("copy", "xml"));
-		assertEquals("RibbonItem export button 'xml' is not one of 'copy, csv, print, excel, pdf'.", ex.getMessage());
+		var ex = assertThrows(IllegalArgumentException.class, () -> RibbonItem.exportButtons("export-copy", "xml"));
+		assertEquals("RibbonItem export button 'xml' is not one of 'export-copy, csv, print, excel, pdf'.", ex.getMessage());
 	}
 
 	@Test void a06_export_emptyButtons_buildsButToMapRejects() {
-		var item = RibbonItem.export();
+		var item = RibbonItem.exportButtons();
 		var ex = assertThrows(IllegalArgumentException.class, item::toMap);
 		assertEquals("RibbonItem export requires at least one button.", ex.getMessage());
 	}
 
 	@Test void a07_optional_unknown_rejected() {
-		var item = RibbonItem.export("copy");
+		var item = RibbonItem.exportButtons("export-copy");
 		var ex = assertThrows(IllegalArgumentException.class, () -> item.optional("csv"));
 		assertEquals("RibbonItem optional export button 'csv' is not one of 'excel, pdf'.", ex.getMessage());
 	}
@@ -185,13 +185,13 @@ class RibbonItem_Test extends TestBase {
 	}
 
 	@Test void a25_export_optionalOnly_allowed() {
-		var m = RibbonItem.export().optional("excel").toMap();
+		var m = RibbonItem.exportButtons().optional("excel").toMap();
 		assertFalse(m.containsKey("buttons"));
 		assertEquals(List.of("excel"), m.get("optional"));
 	}
 
 	@Test void a26_export_buttonBothRequiredAndOptional_rejected() {
-		var item = RibbonItem.export("excel");
+		var item = RibbonItem.exportButtons("excel");
 		var ex = assertThrows(IllegalArgumentException.class, () -> item.optional("excel"));
 		assertEquals("RibbonItem export button 'excel' is both required and optional.", ex.getMessage());
 	}
@@ -232,8 +232,8 @@ class RibbonItem_Test extends TestBase {
 		assertIgnored("collapseAll", RibbonItem.collapseAll().onSuccess(RowAction.OnSuccess.REDRAW), "onSuccess");
 		assertIgnored("pausePolling", RibbonItem.pausePolling().optional("excel"), "optional");
 		assertIgnored("dialog", dlg.persist(true), "persist");
-		assertIgnored("export", RibbonItem.export("copy").title("t"), "title");
-		assertIgnored("export", RibbonItem.export("copy").symbol("s"), "symbol");
+		assertIgnored("export", RibbonItem.exportButtons("export-copy").title("t"), "title");
+		assertIgnored("export", RibbonItem.exportButtons("export-copy").symbol("s"), "symbol");
 		assertIgnored("refresh", RibbonItem.refresh().column("c"), "column");
 		assertIgnored("option", RibbonItem.option("a").column("c").value("v").deselectable(true), "deselectable");
 		assertIgnored("option", RibbonItem.option("a").column("c").value("v").form("f"), "form");
@@ -297,7 +297,7 @@ class RibbonItem_Test extends TestBase {
 		RibbonItem.validate(Map.of("type", "optionGroup", "id", "g", "default", "a", "options", List.of(Map.of("id", "a"))));
 		var arg12 = Map.of("type", "export", "buttons", List.of("bogus"));
 		assertThrows(IllegalArgumentException.class, () -> RibbonItem.validate(arg12));
-		var arg13 = Map.of("type", "export", "buttons", List.of("copy"), "optional", List.of("csv"));
+		var arg13 = Map.of("type", "export", "buttons", List.of("export-copy"), "optional", List.of("csv"));
 		assertThrows(IllegalArgumentException.class, () -> RibbonItem.validate(arg13));
 		var arg6 = Map.of("type", "refresh", "appearance", "big");
 		assertThrows(IllegalArgumentException.class, () -> RibbonItem.validate(arg6));
@@ -334,7 +334,7 @@ class RibbonItem_Test extends TestBase {
 
 	@Test void a40_id_rejectedWhereTheRuntimeIgnoresIt() {
 		assertIgnored("divider", RibbonItem.divider().id("x"), "id");
-		assertEquals("x", RibbonItem.export("copy").id("x").toMap().get("id"));
+		assertEquals("x", RibbonItem.exportButtons("export-copy").id("x").toMap().get("id"));
 	}
 
 	@Test void a41_id_blank_rejected() {
@@ -405,5 +405,57 @@ class RibbonItem_Test extends TestBase {
 
 	@Test void a46_divider_needs_no_id() {
 		RibbonItem.validateList("t", List.of(RibbonItem.divider(), RibbonItem.divider()));
+	}
+
+	private static Map<String,Object> exportMap(Object...kv) {
+		var m = new LinkedHashMap<String,Object>();
+		m.put("type", "export");
+		for (var i = 0; i < kv.length; i += 2)
+			m.put((String)kv[i], kv[i + 1]);
+		return m;
+	}
+
+	@Test void k01_validate_accepts_a_server_export_with_formats() {
+		assertDoesNotThrow(() -> RibbonItem.validate(exportMap("mode", "server", "formats", List.of("csv", "json"))));
+	}
+
+	@Test void k02_validate_rejects_an_unknown_export_mode() {
+		var bad1 = exportMap("mode", "stream");
+		var e = assertThrows(IllegalArgumentException.class, () -> RibbonItem.validate(bad1));
+		assertTrue(e.getMessage().contains("stream"), e.getMessage());
+	}
+
+	@Test void k03_validate_rejects_buttons_or_optional_on_a_server_export() {
+		var bad1 = exportMap("mode", "server", "formats", List.of("csv"), "buttons", List.of("export-copy"));
+		assertThrows(IllegalArgumentException.class, () -> RibbonItem.validate(bad1));
+		var bad2 = exportMap("mode", "server", "formats", List.of("csv"), "optional", List.of("excel"));
+		assertThrows(IllegalArgumentException.class, () -> RibbonItem.validate(bad2));
+	}
+
+	@Test void k04_validate_requires_a_non_empty_list_of_formats_on_a_server_export() {
+		var bad1 = exportMap("mode", "server");
+		assertThrows(IllegalArgumentException.class, () -> RibbonItem.validate(bad1));
+		var bad2 = exportMap("mode", "server", "formats", List.of());
+		assertThrows(IllegalArgumentException.class, () -> RibbonItem.validate(bad2));
+		var bad3 = exportMap("mode", "server", "formats", "csv");
+		assertThrows(IllegalArgumentException.class, () -> RibbonItem.validate(bad3));
+	}
+
+	@Test void k05_validate_rejects_an_unknown_format() {
+		var bad1 = exportMap("mode", "server", "formats", List.of("xlsx"));
+		assertThrows(IllegalArgumentException.class, () -> RibbonItem.validate(bad1));
+	}
+
+	@Test void k06_validate_rejects_repeated_formats() {
+		var bad1 = exportMap("mode", "server", "formats", List.of("csv", "csv"));
+		var e = assertThrows(IllegalArgumentException.class, () -> RibbonItem.validate(bad1));
+		assertTrue(e.getMessage().contains("repeat"), e.getMessage());
+	}
+
+	@Test void k07_validate_rejects_formats_on_a_buttons_export() {
+		var bad1 = exportMap("formats", List.of("csv"));
+		assertThrows(IllegalArgumentException.class, () -> RibbonItem.validate(bad1));
+		var bad2 = exportMap("mode", "buttons", "formats", List.of("csv"));
+		assertThrows(IllegalArgumentException.class, () -> RibbonItem.validate(bad2));
 	}
 }

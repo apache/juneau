@@ -49,8 +49,6 @@ import org.apache.juneau.http.resource.*;
  * <p>
  * Backed by {@link ConcurrentHashMap}s; safe to share across concurrent requests. Classpath-shipped resources
  * are assumed immutable for the lifetime of the JVM, so bytes and hashes are computed at most once per resource.
- *
- * @since 10.0.0
  */
 public class ClasspathAssetCache {
 

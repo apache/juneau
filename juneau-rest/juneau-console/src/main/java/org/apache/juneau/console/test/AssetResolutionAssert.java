@@ -41,8 +41,6 @@ import java.util.regex.*;
  * 	String <jv>html</jv> = <jv>client</jv>.get(<js>"/page"</js>).run().getContent().asString();
  * 	AssetResolutionAssert.<jsm>assertAssetsResolve</jsm>(<jv>html</jv>, <jv>url</jv> -&gt; <jv>client</jv>.get(<jv>url</jv>).run().getStatusCode());
  * </p>
- *
- * @since 10.0.0
  */
 public final class AssetResolutionAssert {
 

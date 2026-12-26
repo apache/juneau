@@ -32,8 +32,6 @@ import org.apache.juneau.rest.server.servlet.*;
  * <p>
  * Servlet chains often redirect to {@code /error} when an error condition occurs (such as failed
  * authentication) and set appropriate response parameters (such as a {@code WWW-Authenticate} header).
- *
- * @since 10.0.0
  */
 @Rest
 public class ErrorMixin extends RestMixin {

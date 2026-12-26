@@ -33,8 +33,6 @@ import java.util.*;
  * {@link McpOperationContext#params() params}) could plug into via
  * {@link McpResourceServerConfig#setOperationScopeResolver(McpOperationScopeResolver)}; that dynamic capability is
  * deliberately not built for 10.0.
- *
- * @since 10.0.0
  */
 @FunctionalInterface
 public interface McpOperationScopeResolver {

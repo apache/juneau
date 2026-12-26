@@ -28,8 +28,6 @@ import org.junit.jupiter.api.*;
 /**
  * Builder-guard tests for {@link OidcRelyingParty} — covers the missing-required-field branches
  * and the validator branches on setters that accept bad values.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S5778"  // assertThrows lambdas with chained calls; intermediate invocations do not throw in practice

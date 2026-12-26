@@ -1386,6 +1386,8 @@
 		compile: compile,
 		registerCustom: registerCustom,
 		hasCustom: hasCustom,
-		MAX_REGEX_LENGTH: MAX_REGEX_LENGTH
+		MAX_REGEX_LENGTH: MAX_REGEX_LENGTH,
+		// Value coercion shared with the footer totals, so a total reads a cell exactly as a filter does.
+		values: { decimalVal: decimalVal, isBlankCell: isBlankCell, millisVal: millisVal, cmpVersion: cmpVersion }
 	};
 })();

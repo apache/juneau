@@ -120,8 +120,6 @@ import org.junit.jupiter.api.extension.*;
  * 	<li class='je'>{@link Scope} - Per-method vs per-class lifecycle selector.
  * 	<li class='je'>{@link Mode} - Mode INJECT (fresh instance) vs Mode OVERLAY (existing instance push/pop) selector.
  * </ul>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S3011", // setAccessible(true) is required to read package-private/private @TestBean members on user test classes
@@ -149,7 +147,6 @@ public class JuneauBeanStoreExtension implements BeforeAllCallback, AfterAllCall
 	 * </p>
 	 *
 	 * @return A new extension instance.  Never <jk>null</jk>.
-	 * @since 10.0.0
 	 */
 	public static JuneauBeanStoreExtension create() {
 		return new JuneauBeanStoreExtension();
@@ -188,7 +185,6 @@ public class JuneauBeanStoreExtension implements BeforeAllCallback, AfterAllCall
 	 * @param store The bean store to push/pop overlays against.  Must not be <jk>null</jk>.
 	 * @return This extension, for fluent chaining.
 	 * @throws NullPointerException If {@code store} is <jk>null</jk>.
-	 * @since 10.0.0
 	 */
 	public JuneauBeanStoreExtension attach(WritableBeanStore store) {
 		Objects.requireNonNull(store, "store must not be null");
@@ -204,7 +200,6 @@ public class JuneauBeanStoreExtension implements BeforeAllCallback, AfterAllCall
 	 * if the extension is not currently attached.
 	 *
 	 * @return This extension, for fluent chaining.
-	 * @since 10.0.0
 	 */
 	public JuneauBeanStoreExtension detach() {
 		attached.set(null);
@@ -218,7 +213,6 @@ public class JuneauBeanStoreExtension implements BeforeAllCallback, AfterAllCall
 	 * Surface for diagnostic / testability purposes &mdash; the push/pop lifecycle uses the field directly.
 	 *
 	 * @return The attached store, or {@link Optional#empty()} if not currently attached.
-	 * @since 10.0.0
 	 */
 	public Optional<WritableBeanStore> getAttachedStore() {
 		return o(attached.get());
@@ -235,7 +229,6 @@ public class JuneauBeanStoreExtension implements BeforeAllCallback, AfterAllCall
 	 * @return The current overlay.  Never <jk>null</jk>.
 	 * @throws IllegalStateException If no class-scope or method-scope overlay is currently active (e.g. the accessor
 	 * 	is called from a {@code @BeforeAll} body and the extension is not yet bound to a test class).
-	 * @since 10.0.0
 	 */
 	public TestBeanStore getStore() {
 		var s = currentMethodStore();
@@ -257,7 +250,6 @@ public class JuneauBeanStoreExtension implements BeforeAllCallback, AfterAllCall
 	 *
 	 * @param scope The lifecycle scope to query.  Must not be <jk>null</jk>.
 	 * @return The overlay for that scope, or {@link Optional#empty()} if no such overlay is active.
-	 * @since 10.0.0
 	 */
 	public Optional<TestBeanStore> getStore(Scope scope) {
 		Objects.requireNonNull(scope, "scope must not be null");
@@ -433,7 +425,6 @@ public class JuneauBeanStoreExtension implements BeforeAllCallback, AfterAllCall
 	 * @param testInstance The test-class instance to scan. Must not be <jk>null</jk>.
 	 * @return The discovered overrides + their unified mode. Never <jk>null</jk>; {@link OverrideSet#isEmpty()} is
 	 * 	<jk>true</jk> when no {@code @TestBean} members were found.
-	 * @since 10.0.0
 	 */
 	public static OverrideSet discoverOverrides(Object testInstance) {
 		reqnn("testInstance", testInstance);
@@ -459,7 +450,6 @@ public class JuneauBeanStoreExtension implements BeforeAllCallback, AfterAllCall
 	 * 	or as a {@code pushOverlay(...)} argument for {@link Mode#OVERLAY}.
 	 * @param mode The unified declaration mode ({@link Mode#INJECT} by default).
 	 * @param empty Whether no {@code @TestBean} members were discovered.
-	 * @since 10.0.0
 	 */
 	public record OverrideSet(TestBeanStore store, Mode mode, boolean empty) {
 

@@ -41,8 +41,6 @@ import org.junit.jupiter.api.*;
  * {@link RestContext#RestContext(RestContext.Args)} constructor against small {@link Rest @Rest}-annotated
  * fixture classes, exercising construction-time wiring, memoizer edge branches, and getters that are otherwise
  * only reachable through a real construction pass.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // ctx.getBeanStore() returns ctx's own (already-owned) BeanStore; the test doesn't own it and shouldn't close it.

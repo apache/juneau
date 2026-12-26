@@ -28,8 +28,6 @@ import org.junit.jupiter.params.provider.*;
 
 /**
  * Tests for {@link WwwAuthenticateChallenge} (RFC 6750 / RFC 9728 challenge parsing).
- *
- * @since 10.0.0
  */
 class WwwAuthenticateChallenge_Test extends TestBase {
 

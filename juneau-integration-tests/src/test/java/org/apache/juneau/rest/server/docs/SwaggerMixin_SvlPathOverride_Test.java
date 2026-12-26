@@ -31,13 +31,11 @@ import org.junit.jupiter.api.parallel.*;
  * resource class &mdash; SVL substitution is captured at context-construction time, so the same
  * resource class with a different system property would otherwise hit the cached resolution and
  * silently mask the override.
- *
- * @since 10.0.0
  */
 @ResourceLock(Resources.SYSTEM_PROPERTIES)
 class SwaggerMixin_SvlPathOverride_Test extends TestBase {
 
-	@Rest(mixins=SwaggerMixin.class)
+	@Rest(mixins=SwaggerMixin.class, management="DELEGATE")
 	public static class A01_OverridePath extends BasicRestServlet {
 		private static final long serialVersionUID = 1L;
 	}
@@ -67,7 +65,7 @@ class SwaggerMixin_SvlPathOverride_Test extends TestBase {
 		}
 	}
 
-	@Rest(mixins=SwaggerMixin.class)
+	@Rest(mixins=SwaggerMixin.class, management="DELEGATE")
 	public static class A02_BareToken extends BasicRestServlet {
 		private static final long serialVersionUID = 1L;
 	}
@@ -85,7 +83,7 @@ class SwaggerMixin_SvlPathOverride_Test extends TestBase {
 		}
 	}
 
-	@Rest(mixins=SwaggerMixin.class)
+	@Rest(mixins=SwaggerMixin.class, management="DELEGATE")
 	public static class A03_LeadingSlash extends BasicRestServlet {
 		private static final long serialVersionUID = 1L;
 	}
@@ -103,7 +101,7 @@ class SwaggerMixin_SvlPathOverride_Test extends TestBase {
 		}
 	}
 
-	@Rest(mixins=SwaggerMixin.class)
+	@Rest(mixins=SwaggerMixin.class, management="DELEGATE")
 	public static class A04_TrailingSlash extends BasicRestServlet {
 		private static final long serialVersionUID = 1L;
 	}
@@ -121,7 +119,7 @@ class SwaggerMixin_SvlPathOverride_Test extends TestBase {
 		}
 	}
 
-	@Rest(mixins=SwaggerMixin.class)
+	@Rest(mixins=SwaggerMixin.class, management="DELEGATE")
 	public static class A05_BothSlashes extends BasicRestServlet {
 		private static final long serialVersionUID = 1L;
 	}
@@ -139,7 +137,7 @@ class SwaggerMixin_SvlPathOverride_Test extends TestBase {
 		}
 	}
 
-	@Rest(mixins=SwaggerMixin.class)
+	@Rest(mixins=SwaggerMixin.class, management="DELEGATE")
 	public static class A06_WildcardSuffix extends BasicRestServlet {
 		private static final long serialVersionUID = 1L;
 	}
@@ -157,7 +155,7 @@ class SwaggerMixin_SvlPathOverride_Test extends TestBase {
 		}
 	}
 
-	@Rest(mixins=SwaggerMixin.class)
+	@Rest(mixins=SwaggerMixin.class, management="DELEGATE")
 	public static class A07_MultiSegment extends BasicRestServlet {
 		private static final long serialVersionUID = 1L;
 	}

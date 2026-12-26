@@ -68,7 +68,7 @@ out.replacedStoreRecorded = Object.keys(recorded).length > 0;
 out.replacedStoreValue = ps.table('orders').get('pageIndex');   // expect 3, read back through the custom store
 // The write landed in the custom store, NOT in the (now-bypassed) default localStorage.
 out.defaultStoreUntouchedByReplaced =
-	Object.keys(env.window.localStorage._dump()).every(function (k) { return k.indexOf('orders') < 0; });
+	Object.keys(env.window.localStorage._dump()).every(function (k) { return !k.includes('orders'); });
 
 // --- A blocked store degrades to a no-op WITHOUT throwing -----------------------------------------------------
 ps.useStore({

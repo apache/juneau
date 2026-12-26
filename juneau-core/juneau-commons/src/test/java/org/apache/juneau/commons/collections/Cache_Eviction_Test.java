@@ -46,13 +46,17 @@ class Cache_Eviction_Test {
 	}
 
 	@Test void a04_explicitWeakWithExplicitEvictionThrows_inEitherOrder() {
-		assertThrows(IllegalArgumentException.class, () -> Cache.of(String.class, Integer.class).weak().fifo().build());
-		assertThrows(IllegalArgumentException.class, () -> Cache.of(String.class, Integer.class).clock().cacheMode(CacheMode.WEAK).build());
+		var b1 = Cache.of(String.class, Integer.class).weak().fifo();
+		assertThrows(IllegalArgumentException.class, b1::build);
+		var b2 = Cache.of(String.class, Integer.class).clock().cacheMode(CacheMode.WEAK);
+		assertThrows(IllegalArgumentException.class, b2::build);
 	}
 
 	@Test void a05_explicitMaxSizeBelowOneWithExplicitEvictionThrows() {
-		assertThrows(IllegalArgumentException.class, () -> Cache.of(String.class, Integer.class).maxSize(0).fifo().build());
-		assertThrows(IllegalArgumentException.class, () -> Cache.of(String.class, Integer.class).clock().maxSize(-5).build());
+		var b3 = Cache.of(String.class, Integer.class).maxSize(0).fifo();
+		assertThrows(IllegalArgumentException.class, b3::build);
+		var b4 = Cache.of(String.class, Integer.class).clock().maxSize(-5);
+		assertThrows(IllegalArgumentException.class, b4::build);
 	}
 
 	@Test void a06_clearAllAcceptsAnyMaxSize() {
@@ -153,7 +157,7 @@ class Cache_Eviction_Test {
 		c.get(null, () -> 3);
 		c.get(null, () -> 4);                               // null key cached and hit
 		assertEquals(2, c.getCacheHits());
-		c.get(new String[]{"z"}, () -> 5);                  // evicts the array key {"a"}
+		c.get(new String[]{"z"}, () -> 5);                  // evicts the array key that holds "a"
 		assertFalse(c.containsKey(new String[]{"a"}));
 		assertEquals(2, c.size());
 		assertEquals(3, c.get(null, () -> 99));             // null key survived

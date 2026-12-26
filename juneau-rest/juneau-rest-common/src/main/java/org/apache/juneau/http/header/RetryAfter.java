@@ -69,8 +69,13 @@ public class RetryAfter extends HttpHeaderBean {
 	 */
 	public RetryAfter(String value) {
 		super(NAME, (String)null);
-		if (isNumeric(value)) {
-			this.delaySeconds = Integer.parseInt(value);
+		var seconds = isNumeric(value) ? parseSeconds(value) : null;
+		if (nn(seconds)) {
+			this.delaySeconds = seconds;
+			this.retryAt = null;
+		} else if (isNumeric(value)) {
+			// Numeric but out of range; treated as having no value.
+			this.delaySeconds = null;
 			this.retryAt = null;
 		} else {
 			this.delaySeconds = null;
@@ -178,5 +183,13 @@ public class RetryAfter extends HttpHeaderBean {
 
 	private static ZonedDateTime parseHttpDate(String value) {
 		return ZonedDateTime.from(RFC_1123_DATE_TIME.parse(value)).truncatedTo(SECONDS);
+	}
+
+	private static Integer parseSeconds(String value) {
+		try {
+			return Integer.valueOf(value);
+		} catch (@SuppressWarnings("unused") NumberFormatException e) {
+			return null;
+		}
 	}
 }

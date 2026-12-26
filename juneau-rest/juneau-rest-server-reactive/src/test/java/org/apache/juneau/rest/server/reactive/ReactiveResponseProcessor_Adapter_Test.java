@@ -34,8 +34,6 @@ import org.junit.jupiter.api.*;
  * <p>
  * The registration file deliberately lists a class that does not exist between the two real adapters, so the
  * processor must skip the broken entry and still load the adapters around it.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // MockRestClient and its responses are in-memory test doubles that hold no OS resource; the shared client lives in a static field for the class lifetime.

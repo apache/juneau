@@ -16,6 +16,8 @@
  */
 package org.apache.juneau.rest.client;
 
+import static org.apache.juneau.commons.utils.Shorts.*;
+
 import java.io.*;
 import java.nio.charset.*;
 import java.time.*;
@@ -115,7 +117,6 @@ public final class RestResponse implements Closeable {
 	 * {@code onConnect} never ran &mdash; it never silently falls back to the sent id.
 	 *
 	 * @return The echoed correlation id, or <jk>null</jk> if none was observed.
-	 * @since 10.0.0
 	 */
 	public String getRequestId() {
 		return requestId;
@@ -159,7 +160,24 @@ public final class RestResponse implements Closeable {
 		var stream = this.body;
 		if (stream == null)
 			return null;
-		return new String(stream.readAllBytes(), StandardCharsets.UTF_8);
+		return new String(readBounded(stream, ResponseBody.DEFAULT_MAX_BYTES), StandardCharsets.UTF_8);
+	}
+
+	/**
+	 * Reads a stream fully, failing when it holds more than the given number of bytes.
+	 *
+	 * @param stream The stream to read.
+	 * @param maxBytes The maximum number of bytes to accept.  A value of <c>0</c> or less means unlimited.
+	 * @return The bytes read.
+	 * @throws IOException If an I/O error occurs, or the stream holds more than <c>maxBytes</c> bytes.
+	 */
+	static byte[] readBounded(InputStream stream, long maxBytes) throws IOException {
+		if (maxBytes <= 0)
+			return stream.readAllBytes();
+		var b = stream.readNBytes((int)Math.min(Integer.MAX_VALUE - 8L, maxBytes + 1));
+		if (b.length > maxBytes)
+			throw ioex("Response body exceeds the maximum allowed length of %s bytes.", maxBytes);
+		return b;
 	}
 
 	/**

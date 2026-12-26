@@ -53,8 +53,6 @@ import java.util.concurrent.atomic.*;
  * check-and-record step is a single {@link ConcurrentHashMap#putIfAbsent} call, so of any two concurrent calls
  * with the same identifier, exactly one observes a first-seen (<jk>true</jk>) outcome.  The throttled sweep is
  * guarded by an atomic compare-and-set so at most one thread sweeps per interval.
- *
- * @since 10.0.0
  */
 public class InMemoryReplayCache implements ReplayCache {
 

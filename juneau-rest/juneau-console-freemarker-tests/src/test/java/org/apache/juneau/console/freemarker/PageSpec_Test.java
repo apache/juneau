@@ -27,8 +27,6 @@ import org.junit.jupiter.api.*;
 /**
  * {@link PageSpec} core: template/attrs/headers passthrough, tab/toolkit/css/init/theme/title, the restricted header
  * setter, the card-id-uniqueness check, and {@code applyTo}.
- *
- * @since 10.0.0
  */
 class PageSpec_Test extends TestBase {
 

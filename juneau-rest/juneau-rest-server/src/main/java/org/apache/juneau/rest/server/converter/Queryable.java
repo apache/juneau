@@ -104,8 +104,6 @@ import org.apache.juneau.rest.server.*;
  * 	<li class='ja'>{@link RestOp#converters()} - Registering converters with REST resources.
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/Converters">Converters</a>
  * </ul>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"unchecked" // convertBeanRows() casts the runtime element Class<?> to Class<Object> to build the in-memory query context

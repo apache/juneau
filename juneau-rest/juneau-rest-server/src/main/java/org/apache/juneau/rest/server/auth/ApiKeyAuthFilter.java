@@ -58,8 +58,6 @@ import jakarta.servlet.http.*;
  * 	<li class='jc'>{@link AuthFilter}
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/AuthFilterFramework">AuthN Filter Framework — Servlet-Layer Authentication</a>
  * </ul>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192" // Duplicate string literals are HTTP header names and error message fragments; intentional

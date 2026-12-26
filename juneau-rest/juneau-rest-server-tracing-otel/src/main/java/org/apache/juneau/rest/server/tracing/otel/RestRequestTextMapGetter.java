@@ -35,8 +35,6 @@ import io.opentelemetry.context.propagation.*;
  * <p>
  * Header lookups are case-insensitive at the underlying {@code RequestHeaderList}, matching the
  * RFC 9110 contract.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S6548" // Singleton pattern is intentional; INSTANCE is a stateless, thread-safe TextMapGetter implementation.

@@ -32,6 +32,7 @@ import org.apache.juneau.commons.collections.*;
 import org.apache.juneau.commons.reflect.*;
 import org.apache.juneau.commons.svl.*;
 import org.apache.juneau.commons.utils.*;
+import org.apache.juneau.marshall.avro.*;
 import org.apache.juneau.marshall.bson.*;
 import org.apache.juneau.marshall.cbor.*;
 import org.apache.juneau.marshall.csv.*;
@@ -39,6 +40,8 @@ import org.apache.juneau.marshall.hjson.*;
 import org.apache.juneau.marshall.hocon.*;
 import org.apache.juneau.marshall.html.*;
 import org.apache.juneau.marshall.ini.*;
+import org.apache.juneau.marshall.ion.*;
+import org.apache.juneau.marshall.javaprops.*;
 import org.apache.juneau.marshall.jcs.*;
 import org.apache.juneau.marshall.json.*;
 import org.apache.juneau.marshall.jsonl.*;
@@ -51,6 +54,7 @@ import org.apache.juneau.marshall.parser.*;
 import org.apache.juneau.marshall.plaintext.*;
 import org.apache.juneau.marshall.prototext.*;
 import org.apache.juneau.marshall.serializer.*;
+import org.apache.juneau.marshall.smile.*;
 import org.apache.juneau.marshall.soap.*;
 import org.apache.juneau.marshall.toml.*;
 import org.apache.juneau.marshall.uon.*;
@@ -424,6 +428,8 @@ public abstract class Context {
 		 * 	<li class='ja'>{@link HjsonConfig}
 		 * 	<li class='ja'>{@link HoconConfig}
 		 * 	<li class='ja'>{@link IniConfig}
+		 * 	<li class='ja'>{@link IonConfig}
+		 * 	<li class='ja'>{@link JavaPropsConfig}
 		 * 	<li class='ja'>{@link JsonConfig}
 		 * 	<li class='ja'>{@link JsonlConfig}
 		 * 	<li class='ja'>{@link JsonSchemaConfig}
@@ -432,10 +438,12 @@ public abstract class Context {
 		 * 	<li class='ja'>{@link MsgPackConfig}
 		 * 	<li class='ja'>{@link OpenApiConfig}
 		 * 	<li class='ja'>{@link ParserConfig}
+		 * 	<li class='ja'>{@link AvroConfig}
 		 * 	<li class='ja'>{@link ParquetConfig}
 		 * 	<li class='ja'>{@link PrototextConfig}
 		 * 	<li class='ja'>{@link PlainTextConfig}
 		 * 	<li class='ja'>{@link SerializerConfig}
+		 * 	<li class='ja'>{@link SmileConfig}
 		 * 	<li class='ja'>{@link SoapXmlConfig}
 		 * 	<li class='ja'>{@link TomlConfig}
 		 * 	<li class='ja'>{@link UonConfig}

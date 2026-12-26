@@ -53,8 +53,6 @@ import org.apache.juneau.commons.beanquery.*;
  * <ul>
  * 	<li class='jc'>{@link Column}
  * </ul>
- *
- * @since 10.0.0
  */
 public final class ViewDef {
 

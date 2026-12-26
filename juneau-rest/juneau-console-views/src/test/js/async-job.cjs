@@ -193,7 +193,7 @@ const PROBE = async function () {
 		if (fetchCalls.length > 0) {
 			out.cancel.url = fetchCalls[0].url;
 			out.cancel.method = fetchCalls[0].opts.method;
-			out.cancel.csrfHeader = fetchCalls[0].opts.headers?.['X-Csrf-Token'];
+			out.cancel.requestTokenHeader = fetchCalls[0].opts.headers?.['X-Csrf-Token'];
 		}
 		// The authoritative terminal outcome still arrives over the stream: cancelled.
 		lastEs().emit('result', JSON.stringify({ contractVersion: V, outcome: 'cancelled' }));

@@ -60,8 +60,6 @@ import org.apache.juneau.commons.bean.*;
  * 		}
  * 	}
  * </p>
- *
- * @since 10.0.0
  */
 public class DataTablesRequest {
 

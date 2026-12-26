@@ -23,8 +23,6 @@ import org.junit.jupiter.api.*;
 /**
  * Pins {@link MockServletResponse}'s initial status to the servlet-spec default of {@code 200}, matching a real
  * servlet container, so the mock cannot hide behavior that only appears under a real container.
- *
- * @since 10.0.0
  */
 class MockServletResponse_DefaultStatus_Test {
 

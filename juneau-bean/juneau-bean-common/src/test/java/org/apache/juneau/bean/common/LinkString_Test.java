@@ -99,4 +99,12 @@ class LinkString_Test extends TestBase {
 		var a = new LinkString();
 		assertNull(a.toString());
 	}
+
+	@Test void a12_compareTo_nullName() {
+		var a = new LinkString();
+		var b = new LinkString("Banana", "http://b.org/");
+		assertTrue(a.compareTo(b) < 0);
+		assertTrue(b.compareTo(a) > 0);
+		assertEquals(0, a.compareTo(new LinkString()));
+	}
 }

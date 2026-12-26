@@ -39,8 +39,6 @@ import org.apache.juneau.bean.mcp.v20260728.*;
  * {@link ElicitAction#DECLINE}/{@link ElicitAction#CANCEL} to refuse. Decline/cancel answers are still sent back
  * to the server (which decides the terminal outcome of a refused elicitation); the client does not short-circuit
  * them locally.
- *
- * @since 10.0.0
  */
 @FunctionalInterface
 public interface McpElicitationHandler {

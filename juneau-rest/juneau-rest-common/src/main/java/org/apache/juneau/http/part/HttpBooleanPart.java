@@ -27,8 +27,6 @@ import java.util.function.*;
  * <p>
  * Mirrors the semantics of {@code BasicBooleanPart} from {@code juneau-rest-common-classic} without
  * the Apache HttpCore dependency. The wire value uses {@code "true"} / {@code "false"}.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S2160" // Equality is fully determined by name + getValue() in HttpPartBean; the typed fields are derived from the wire value and add no state to compare

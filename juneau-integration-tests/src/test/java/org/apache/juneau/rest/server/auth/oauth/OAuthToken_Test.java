@@ -28,8 +28,6 @@ import org.junit.jupiter.api.*;
 
 /**
  * Tests for the {@link OAuthToken} record.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S5778"  // assertThrows lambdas with chained calls; intermediate invocations do not throw in practice

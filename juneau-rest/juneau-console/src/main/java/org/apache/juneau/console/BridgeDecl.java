@@ -33,8 +33,6 @@ import org.apache.juneau.marshall.collections.*;
  *   BridgeDecl.<jsm>websocket</jsm>(<js>"ops"</js>, <js>"servlet:/juneau-bus/session"</js>)
  *     .downstream(<js>"ops.jobs"</js>).upstream(<js>"ops.cancel-all"</js>);
  * </p>
- *
- * @since 10.0.0
  */
 public final class BridgeDecl {
 

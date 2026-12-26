@@ -50,6 +50,7 @@ class PetstoreDashboard_BrowserTest extends TestBase {
 	private static final String SEARCH = "document.querySelector('.jc-dash-rail input[type=search]')";
 	private static final String CHART = "JuneauConsole.cardApi('daily').chart()";
 	private static final String SAVED = "JSON.parse(localStorage.getItem('juneau.pagestate.page.petstore.dashboard.state'))";
+	private static final String PANELS = "Array.from(document.querySelectorAll('.jc-dash-grid > .jc-dash-panel')).map(c => c.firstElementChild.id).join(',')";
 	private static final String COPY_FIELD = "document.querySelector('.jc-dash-copy-field input')";
 
 	private static Map<String,Map<String,Object>> report;
@@ -220,6 +221,19 @@ class PetstoreDashboard_BrowserTest extends TestBase {
 					"mid", "sessionStorage.getItem('mid')",
 					"zoom", "(o => o.dataZoom[0].start + '-' + o.dataZoom[0].end)(" + CHART + ".getOption())",
 					"savedV", SAVED + ".v")),
+			m("name", "layout", "path", PAGE,
+				"actions", List.of(waitFor(READY),
+					m("click", ".jc-dash-layout-toggle"),
+					m("evaluate", "sessionStorage.setItem('hideDaily', document.querySelectorAll('button[data-act=\"hide\"][data-id=\"daily\"]').length);"
+						+ " sessionStorage.setItem('hideWeekday', document.querySelectorAll('button[data-act=\"hide\"][data-id=\"by-weekday\"]').length)"),
+					m("click", "button[data-act=\"later\"][data-id=\"by-reason\"]"),
+					m("click", ".jc-dash-layout-toggle"),
+					m("reload", true), waitFor(READY)),
+				"queries", m(
+					"order", PANELS,
+					"hideDaily", "sessionStorage.getItem('hideDaily')",
+					"hideWeekday", "sessionStorage.getItem('hideWeekday')",
+					"customized", "document.querySelectorAll('.jc-dash-customized:not([hidden])').length")),
 			m("name", "version", "path", PAGE,
 				"actions", List.of(waitFor(READY),
 					m("click", ".jc-dash-presets button:nth-child(1)"),
@@ -366,5 +380,13 @@ class PetstoreDashboard_BrowserTest extends TestBase {
 		var buttonRight = Double.parseDouble(r[3]);
 		assertTrue(menuTop >= buttonBottom - 1, () -> "menu top " + menuTop + " is above the button bottom " + buttonBottom);
 		assertTrue(Math.abs(menuRight - buttonRight) <= 4, () -> "menu right " + menuRight + " is far from the button right " + buttonRight);
+	}
+
+	@Test void a13_layoutEditingKeepsTheRequiredPanelAndPersists() {
+		var c = assertClean(report, "layout");
+		assertString("0", String.valueOf(query(c, "hideDaily")));   // the required chart has no Hide button
+		assertString("1", String.valueOf(query(c, "hideWeekday")));
+		assertString("daily,by-weekday,by-reason", query(c, "order"));
+		assertString("1", String.valueOf(query(c, "customized")));
 	}
 }

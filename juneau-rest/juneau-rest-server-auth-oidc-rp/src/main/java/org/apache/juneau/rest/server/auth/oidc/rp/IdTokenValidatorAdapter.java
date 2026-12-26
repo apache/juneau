@@ -57,8 +57,6 @@ import com.nimbusds.openid.connect.sdk.validators.*;
  * For production, configure {@link Builder#jwksUri(URI)} (Nimbus builds a cached remote key source).
  * For tests / HSM-backed signers / multi-issuer setups, inject a {@link Builder#jwkSet(JWKSet)} or
  * {@link Builder#jwkSource(JWKSource)} directly.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192" // Duplicate string literals are OIDC/JWT claim names (e.g. "iss", "aud", "exp"); intentional
@@ -252,7 +250,8 @@ public class IdTokenValidatorAdapter {
 		try {
 			claims = validator.validate(jwt, expectedNonce == null ? null : new Nonce(expectedNonce));
 		} catch (BadJOSEException e) {
-			throw new AuthenticationException(e, "ID token validation failed: %s", e.getMessage());
+			// Fixed text; the validator's detail stays on the cause for logging and is not sent to the caller.
+			throw new AuthenticationException(e, "ID token validation failed");
 		} catch (JOSEException e) {
 			throw new AuthenticationException(e, "ID token signature verification failed");
 		}

@@ -25,8 +25,6 @@ package org.apache.juneau.commons.secret;
  * {@code META-INF/services/org.apache.juneau.commons.secret.SecretStoreProvider} file.  Discovery is opt-in through
  * {@link SecretStores#fromServiceLoader()}; it does not change the {@link SecretStores#resolve} default, which
  * remains {@link InMemorySecretStore}.
- *
- * @since 10.0.0
  */
 public interface SecretStoreProvider {
 

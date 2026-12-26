@@ -37,8 +37,6 @@ import org.apache.juneau.commons.*;
  * 		<jk>throw new</jk> InternalServerError(<jv>e</jv>, <js>"Search failed."</js>);  <jc>// Ours.</jc>
  * 	}
  * </p>
- *
- * @since 10.0.0
  */
 public class BeanQueryExecutionException extends BasicRuntimeException {
 

@@ -41,7 +41,6 @@ import org.apache.juneau.rest.server.servlet.*;
  * </ul>
  *
  * @serial exclude
- * @since 10.0.0
  */
 @Rest(paths={"/healthz","/readyz","/livez"})
 public class HealthServlet extends BasicRestServlet {

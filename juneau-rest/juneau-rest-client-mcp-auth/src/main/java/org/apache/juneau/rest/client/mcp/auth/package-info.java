@@ -41,7 +41,5 @@
  *
  * <p>
  * Adoption-focused documentation for this module is intentionally tracked as a separate follow-up.
- *
- * @since 10.0.0
  */
 package org.apache.juneau.rest.client.mcp.auth;

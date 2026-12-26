@@ -32,8 +32,6 @@ import org.apache.juneau.marshall.collections.*;
  *   PageSpec.<jsm>create</jsm>().topic(TopicDecl.<jsm>of</jsm>(<js>"app.region-picked"</js>).retain(<jk>true</jk>)
  *     .publisher(TopicDecl.Publisher.<jsf>SCRIPT</jsf>));
  * </p>
- *
- * @since 10.0.0
  */
 public final class TopicDecl {
 

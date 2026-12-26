@@ -45,8 +45,6 @@ import org.junit.jupiter.api.parallel.*;
  * Jetty binds an OS-assigned port &mdash; this avoids the bundled default port {@code 10000} colliding with
  * whatever else is bound on the developer's machine, and avoids the race of reserving a port and releasing it
  * before Jetty binds.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"serial"  // serialVersionUID not required for test classes.

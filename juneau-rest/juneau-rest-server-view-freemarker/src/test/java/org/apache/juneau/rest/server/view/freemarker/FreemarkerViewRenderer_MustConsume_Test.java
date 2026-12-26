@@ -28,8 +28,6 @@ import org.junit.jupiter.api.*;
 
 /**
  * {@link FreemarkerView.MustConsume}: the renderer's post-render adoption check.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // MockRestClient/RestResponse are closed in try-with-resources; fluent run() returns this.

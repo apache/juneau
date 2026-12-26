@@ -45,7 +45,7 @@ def _copy(src, dst):
         f.write(data)
 
 
-def cancel_one(reg_file, target, grace):
+def cancel_one(reg_file, target, grace):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
     """0 = handled, 3 = reg_file is not the target, 4 = nothing to cancel."""
     reg = registry.read_reg(reg_file)
     if not matches(reg, target):
@@ -66,7 +66,7 @@ def cancel_one(reg_file, target, grace):
     tmux("set-option", "-p", "-t", pane, "@tmux_cancelled", "1")
     flag = os.path.join(rd, ident + ".cancel")
     open(flag, "a").close()
-    fd, copy = tempfile.mkstemp(prefix="tmux-pane-cancel.", dir=os.environ.get("TMPDIR") or "/tmp")
+    fd, copy = tempfile.mkstemp(prefix="tmux-pane-cancel.", dir=os.environ.get("TMPDIR") or "/tmp")  # NOSONAR python:S5443 - mkstemp creates a private 0600 file
     os.close(fd)
     try:
         _copy(pidsfile, copy)

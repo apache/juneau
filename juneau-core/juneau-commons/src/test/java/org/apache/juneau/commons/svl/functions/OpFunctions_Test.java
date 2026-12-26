@@ -28,8 +28,8 @@ import org.junit.jupiter.api.*;
 /** Tests for {@link OpFunctions}. */
 class OpFunctions_Test extends TestBase {
 
-	private static final VarResolver LENIENT = VarResolver.create().defaultFunctions().build();
-	private static final VarResolver STRICT = VarResolver.create().defaultFunctions().strict(true).build();
+	private static final VarResolver LENIENT = VarResolver.create().allowFunctions("*").defaultFunctions().build();
+	private static final VarResolver STRICT = VarResolver.create().allowFunctions("*").defaultFunctions().strict(true).build();
 
 	private static Object op(VarResolver vr, String name, Object...args) {
 		var s = vr.createSession();

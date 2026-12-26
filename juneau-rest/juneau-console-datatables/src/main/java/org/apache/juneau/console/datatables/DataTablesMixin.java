@@ -125,8 +125,6 @@ import org.apache.juneau.rest.server.*;
  * 	<li class='jc'>{@link org.apache.juneau.console.datatables.adapter.DataTablesQuery}
  * 	<li class='link'><a class="doclink" href="https://datatables.net/examples/data_sources/dom">DataTables from a pre-rendered DOM table</a>
  * </ul>
- *
- * @since 10.0.0
  */
 // @formatter:off
 @Rest

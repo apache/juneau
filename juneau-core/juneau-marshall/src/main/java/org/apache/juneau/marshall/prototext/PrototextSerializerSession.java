@@ -171,8 +171,10 @@ public class PrototextSerializerSession extends WriterSerializerSession implemen
 				aType = getClassMetaForObject(o);
 		}
 
-		if (o == null)
+		if (o == null) {
+			pop();
 			return;
+		}
 
 		var sType = aType;
 		var typeName = getBeanTypeName(this, eType, aType, pMeta);
@@ -261,12 +263,17 @@ public class PrototextSerializerSession extends WriterSerializerSession implemen
 			var cMeta = (ClassMeta<?>) pMeta.getBeanInfo();
 			if (canIgnoreValue(pMeta, key, value))
 				return;
+			var aType = getClassMetaForObject(value, cMeta);
+			var isMessage = aType.isBean() || aType.isMap();
+			if (isMessage && !enterNested(key, value, cMeta)) {
+				pop();
+				return;
+			}
 			var protoPMeta = ctx.getPrototextBeanPropertyMeta(pMeta);
 			if (nn(protoPMeta) && !protoPMeta.getComment().isEmpty())
 				out.comment(protoPMeta.getComment());
 			out.cr(indent);
-			var aType = getClassMetaForObject(value, cMeta);
-			if (aType.isBean() || aType.isMap()) {
+			if (isMessage) {
 				out.messageStart(key, ctx.useColonForMessages);
 				indent++;
 				if (aType.isBean())
@@ -275,6 +282,7 @@ public class PrototextSerializerSession extends WriterSerializerSession implemen
 					writeMap(out, (Map) value, aType);
 				indent--;
 				out.messageEnd(indent);
+				pop();
 			} else if (aType.isCollection() || aType.isArray()) {
 				var c = aType.isArray() ? toList(aType.inner(), value) : (Collection<?>) value;
 				// getClassMetaForObject(value, cMeta) above always returns the *runtime* class's ClassMeta
@@ -341,10 +349,15 @@ public class PrototextSerializerSession extends WriterSerializerSession implemen
 			var v = e.getValue();
 			if (v == null)
 				return;
-			out.cr(indent);
 			var valueType = type.getValueType();
 			var aType = getClassMetaForObject(v, valueType);
-			if (aType.isBean() || aType.isMap()) {
+			var nested = aType.isBean() || aType.isMap();
+			if (nested && !enterNested(k, v, valueType)) {
+				pop();
+				return;
+			}
+			out.cr(indent);
+			if (nested) {
 				out.messageStart(k, ctx.useColonForMessages);
 				indent++;
 				if (aType.isBean())
@@ -353,6 +366,7 @@ public class PrototextSerializerSession extends WriterSerializerSession implemen
 					writeMap(out, (Map) v, aType);
 				indent--;
 				out.messageEnd(indent);
+				pop();
 			} else if (aType.isCollection() || aType.isArray()) {
 				var c = aType.isArray() ? toList(aType.inner(), v) : (Collection<?>) v;
 				writeCollection(out, c, aType, k);
@@ -366,11 +380,15 @@ public class PrototextSerializerSession extends WriterSerializerSession implemen
 
 	private void writeCollectionItem(PrototextWriter out, Object item) throws SerializeException {
 		var aType = getClassMetaForObject(item);
-		if (aType.isBean())
-			writeBeanMap(out, toBeanMap(item), null);
-		else if (aType.isMap())
-			writeMap(out, (Map) item, aType);
-		else if (isNestedCollection(aType)) {
+		if (aType.isBean() || aType.isMap()) {
+			if (enterNested("<iterator>", item, aType)) {
+				if (aType.isBean())
+					writeBeanMap(out, toBeanMap(item), null);
+				else
+					writeMap(out, (Map) item, aType);
+			}
+			pop();
+		} else if (isNestedCollection(aType)) {
 			out.cr(indent);
 			writeCollection(out, aType.isArray() ? toList(aType.inner(), item) : (Collection<?>) item, aType, "_value");
 		} else
@@ -390,10 +408,24 @@ public class PrototextSerializerSession extends WriterSerializerSession implemen
 
 	private void writeBeanOrMapItem(PrototextWriter out, Object item) throws SerializeException {
 		var aType = getClassMetaForObject(item);
-		if (aType.isMap())
-			writeMap(out, (Map) item, aType);
-		else
-			writeBeanMap(out, toBeanMap(item), null);
+		if (enterNested("<iterator>", item, aType)) {
+			if (aType.isMap())
+				writeMap(out, (Map) item, aType);
+			else
+				writeBeanMap(out, toBeanMap(item), null);
+		}
+		pop();
+	}
+
+	/**
+	 * Pushes a nested map/bean value onto the traverse stack so recursion detection and depth limits apply.
+	 *
+	 * <p>
+	 * The caller must always call {@link #pop()} afterwards, including when this returns <jk>false</jk>
+	 * (recursion ignored or depth exceeded).
+	 */
+	private boolean enterNested(String name, Object value, ClassMeta<?> type) throws SerializeException {
+		return nn(push2(name, value, type));
 	}
 
 	private void writeCollection(PrototextWriter out, Collection<?> c, ClassMeta<?> type, String fieldName) throws SerializeException {

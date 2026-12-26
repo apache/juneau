@@ -34,8 +34,6 @@ import jakarta.servlet.http.*;
  * length cap is honored verbatim; only an oversize/truncated or empty candidate is reminted.  The filter's per-instance
  * validator / idSupplier / attributeKey knobs are documented no-ops, and {@code apply()} is idempotent (re-echoes the
  * session-cached id, immune to later attribute tampering).
- *
- * @since 10.0.0
  */
 class RequestIdFilter_Malformed_Test extends TestBase {
 

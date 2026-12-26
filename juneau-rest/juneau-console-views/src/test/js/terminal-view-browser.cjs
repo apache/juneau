@@ -56,7 +56,7 @@ async function open(page, c, opts) {
 async function waitText(page, selector, text, timeout) {
 	await page.waitForFunction(a => {
 		const e = document.querySelector(a[0]);
-		return !!e && e.textContent.indexOf(a[1]) >= 0;
+		return !!e && e.textContent.includes(a[1]);
 	}, [selector, text], { timeout: timeout || 10000 });
 }
 
@@ -152,7 +152,7 @@ kase('a04', async page => {
 	await page.waitForFunction(() => {
 		const f = document.querySelector('.juneau-rv:not(.juneau-rv-compact) .juneau-rv-headline');
 		const c = document.querySelector('.juneau-rv.juneau-rv-compact .juneau-rv-headline');
-		return !!f && !!c && f.textContent.indexOf('Failed at') >= 0 && f.textContent === c.textContent;
+		return !!f && !!c && f.textContent.includes('Failed at') && f.textContent === c.textContent;
 	}, null, { timeout: 10000 }).catch(() => {});
 	return page.evaluate(() => {
 		const full = document.querySelector('.juneau-rv:not(.juneau-rv-compact)');
@@ -169,7 +169,7 @@ kase('a04', async page => {
 kase('a05', async page => {
 	await open(page, 'a05');
 	const requests = [];
-	page.on('request', r => { if (r.url().indexOf('/events') >= 0) requests.push(r.url()); });
+	page.on('request', r => { if (r.url().includes('/events')) requests.push(r.url()); });
 	await page.evaluate(() => {
 		const rv = window.JuneauViews.terminalView.of('a05');
 		rv.append([{ ev: 'step', id: 's1', title: 'Pushed' }, { ev: 'end', id: 's1', status: 'fail' }, { ev: 'done', status: 'fail' }]);
@@ -186,7 +186,7 @@ kase('a06', async page => {
 	await ctl(page, 'a06', 'step', 'id=fresh&title=Fresh');
 	await waitText(page, '.juneau-rv-steps', 'Fresh', 15000);
 	return {
-		hasOldStep: (await page.textContent('.juneau-rv-steps')).indexOf('Before reset') >= 0,
+		hasOldStep: (await page.textContent('.juneau-rv-steps')).includes('Before reset'),
 		banner: await page.locator('[role=alert]').count()
 	};
 });

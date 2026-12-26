@@ -43,7 +43,6 @@ import java.util.*;
  * </p>
  *
  * @param <T> The row type.
- * @since 10.0.0
  */
 public final class Page<T> {
 

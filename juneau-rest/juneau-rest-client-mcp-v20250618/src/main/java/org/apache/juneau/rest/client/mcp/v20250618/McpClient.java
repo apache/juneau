@@ -35,8 +35,6 @@ import org.apache.juneau.rest.client.mcp.*;
  * {@link JsonRpcRequest}, delegates to the inherited {@link #send(JsonRpcRequest)}, and then either returns the
  * <c>result</c> re-marshaled into its typed v1 result bean, or throws an {@link McpException} built from the
  * response's <c>error</c>.
- *
- * @since 10.0.0
  */
 public class McpClient extends AbstractMcpClient {
 
@@ -244,8 +242,6 @@ public class McpClient extends AbstractMcpClient {
 
 	/**
 	 * Fluent builder for {@link McpClient}.
-	 *
-	 * @since 10.0.0
 	 */
 	public static class Builder extends AbstractMcpClient.Builder<Builder> {
 

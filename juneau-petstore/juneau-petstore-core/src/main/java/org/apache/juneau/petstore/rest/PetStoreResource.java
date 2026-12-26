@@ -27,6 +27,7 @@ import org.apache.juneau.petstore.dto.*;
 import org.apache.juneau.petstore.marshall.*;
 import org.apache.juneau.petstore.service.*;
 import org.apache.juneau.rest.server.*;
+import org.apache.juneau.rest.server.guard.*;
 import org.apache.juneau.rest.server.servlet.*;
 
 /**
@@ -66,6 +67,7 @@ import org.apache.juneau.rest.server.servlet.*;
 	path="/petstore",
 	title="Petstore",
 	description="Apache Juneau petstore sample resource.",
+	management=ManagementLevel.DELEGATE_NAME,
 	swagger=@Swagger(
 		tags={
 			@Tag(name="pet", description="Everything about your pets"),

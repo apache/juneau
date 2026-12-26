@@ -67,8 +67,6 @@ import com.nimbusds.openid.connect.sdk.rp.*;
  * matching {@code McpProtectedResourceMetadataClient.requireSecure}).  Client secrets are never logged &mdash;
  * {@link #toString()} discloses only non-secret configuration and {@link McpClientRegistration} redacts its
  * secret-bearing fields.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192" // Duplicated literals (argument/property names) read more clearly inline than as constants

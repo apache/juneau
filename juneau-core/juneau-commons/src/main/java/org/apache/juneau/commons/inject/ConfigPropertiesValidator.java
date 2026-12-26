@@ -23,8 +23,6 @@ package org.apache.juneau.commons.inject;
  * The binder invokes {@link #validate(Object)} once on each fully-bound target. {@link #NO_OP} is the default and
  * performs no validation; supply a custom implementation to enforce constraints on a bound object without changing
  * {@link ConfigPropertiesBinder}'s public shape.
- *
- * @since 10.0.0
  */
 @FunctionalInterface
 public interface ConfigPropertiesValidator {

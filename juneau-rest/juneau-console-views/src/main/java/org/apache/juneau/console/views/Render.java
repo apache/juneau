@@ -45,8 +45,6 @@ import org.apache.juneau.console.widgets.*;
  * <ul>
  * 	<li class='jc'>{@link ViewTable}
  * </ul>
- *
- * @since 10.0.0
  */
 @BeanType(properties="id,meta,popover")
 @SuppressWarnings({
@@ -136,7 +134,6 @@ public class Render {
 	 * @return This object.
 	 * @throws IllegalStateException If this is not a {@code pill} renderer.
 	 * @throws IllegalArgumentException If {@code value} is <jk>null</jk> or blank, or {@code tone} is <jk>null</jk>.
-	 * @since 10.0.0
 	 */
 	public Render tone(String value, StatusTone tone) {
 		requirePill("tone");
@@ -158,7 +155,6 @@ public class Render {
 	 *
 	 * @return This object.
 	 * @throws IllegalStateException If this is not a {@code pill} renderer.
-	 * @since 10.0.0
 	 */
 	public Render categorical() {
 		requirePill("categorical");
@@ -179,7 +175,6 @@ public class Render {
 	 * @return This object.
 	 * @throws IllegalStateException If this is not a {@code pill} renderer.
 	 * @throws IllegalArgumentException If {@code value} is <jk>null</jk> or blank, or {@code slot} is out of range.
-	 * @since 10.0.0
 	 */
 	public Render category(String value, int slot) {
 		requirePill("category");

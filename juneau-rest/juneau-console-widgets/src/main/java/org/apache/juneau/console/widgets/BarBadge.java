@@ -21,8 +21,6 @@ import org.apache.juneau.commons.bean.*;
 /**
  * A labelled count widget in a {@link BarSlot} &mdash; the "N change pending"-style badge to the right of the subtab
  * ribbon.
- *
- * @since 10.0.0
  */
 @BeanType(properties="id,label,badge")
 @SuppressWarnings({

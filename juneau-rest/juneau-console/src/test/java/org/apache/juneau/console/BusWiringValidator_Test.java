@@ -58,6 +58,7 @@ class BusWiringValidator_Test extends TestBase {
 		.add(new Box())
 		.add(new Stub("grid", Set.of("highlight"), Set.of("reload"), List.of("grid.picked")))
 		.add(new Stub("meter", null, null, List.of()))
+		.add(new Stub("live", Set.of("rows"), Set.of(), List.of()))
 		.build();
 
 	private static List<String> problems(String contract) throws Exception {
@@ -105,6 +106,17 @@ class BusWiringValidator_Test extends TestBase {
 			+ "{\"topic\":\"card:a\",\"as\":\"sparkle\"},"
 			+ "{\"topic\":\"grid.pick\",\"as\":\"refresh\"}]},"
 			+ "{\"id\":\"m\",\"type\":\"meter\",\"subscribes\":[{\"topic\":\"card:a\",\"as\":\"anything\"}]}]")));
+	}
+
+	@Test void a04b_rowsRoleNeedsRowIdField() throws Exception {
+		var topics = "\"topics\":[{\"topic\":\"app.orders\",\"retain\":false,\"publisher\":\"server\"}],"
+			+ "\"bridges\":[{\"id\":\"b\",\"transport\":\"sse\",\"session\":\"/s\",\"downstream\":[\"app.orders\"]}],";
+		var sub = "\"subscribes\":[{\"topic\":\"app.orders\",\"as\":\"rows\"}]";
+		assertEquals(List.of(), problems(page(topics + "\"cards\":[{\"id\":\"a\",\"type\":\"live\",\"rowIdField\":\"id\"," + sub + "}]")));
+		assertEquals(List.of(), problems(page(topics + "\"cards\":[{\"id\":\"a\",\"type\":\"live\",\"table\":{\"rowIdField\":\"id\"}," + sub + "}]")));
+		var msg = List.of("E-78 card 'a' subscribes with role 'rows' but its table does not declare rowIdField");
+		assertEquals(msg, problems(page(topics + "\"cards\":[{\"id\":\"a\",\"type\":\"live\"," + sub + "}]")));
+		assertEquals(msg, problems(page(topics + "\"cards\":[{\"id\":\"a\",\"type\":\"live\",\"table\":{\"rowIdField\":\" \"}," + sub + "}]")));
 	}
 
 	@Test void a05_ribbonTargetUsesAcceptedOps() throws Exception {

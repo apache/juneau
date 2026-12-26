@@ -60,10 +60,10 @@ function fail(calls, i, err) {
 }
 
 function page(o) {
-	return { contractVersion: '1', events: [], next: '0', more: false, terminal: false, ...o || {} };
+	return { contractVersion: '1', events: [], next: '0', more: false, terminal: false, ...o };
 }
 
-function stepEv(id, extra) { return { ev: 'step', id: id, title: id.toUpperCase(), ...extra || {} }; }
+function stepEv(id, extra) { return { ev: 'step', id: id, title: id.toUpperCase(), ...extra }; }
 
 function mkHost(t) {
 	const host = t.env.document.createElement('div');
@@ -83,7 +83,7 @@ function start(t, createOpts, pollOpts) {
 		steps: function () { return host.querySelectorAll('.juneau-rv-step').map(function (l) { return l.dataset.step ?? null; }); },
 		code: function () { const i = q('.jc-console-error-item'); return i ? (i.dataset.juneauError ?? null) : null; }
 	};
-	t.NS.terminalView.poll(api, { eventsUrl: '/x/events', ...pollOpts || {} })
+	t.NS.terminalView.poll(api, { eventsUrl: '/x/events', ...pollOpts })
 		.then(function () { c.outcome = 'resolved'; }, function () { c.outcome = 'rejected'; });
 	return c;
 }
@@ -172,7 +172,7 @@ test('poll06_stopsOnDoneWithoutMore', async function (t) {
 	d.calls.resolve(0, page({ events: [stepEv('a'), { ev: 'done', status: 'fail' }], next: '2' }));
 	await settle();
 	t.clock.advance(120000);
-	expect(d.outcome === 'resolved' && d.calls.length === 1 && d.head().indexOf('Failed') >= 0, 'done stops at once');
+	expect(d.outcome === 'resolved' && d.calls.length === 1 && d.head().includes('Failed'), 'done stops at once');
 });
 
 test('poll07_abortStops', async function (t) {
@@ -251,7 +251,7 @@ test('poll10_4xxIsFatal', async function (t) {
 	await settle();
 	const banner = host.querySelector('.jc-console-error');
 	expect(banner?.getAttribute('role') === 'alert', 'banner');
-	expect(banner.textContent.indexOf('fetching events failed (HTTP 404)') >= 0, banner.textContent);
+	expect(banner.textContent.includes('fetching events failed (HTTP 404)'), banner.textContent);
 	expect(host.querySelector('.jc-console-error-item').dataset.juneauError === 'E-RV-4', 'code');
 	expect(host.querySelectorAll('.juneau-rv-step').length === 1, 'content kept');
 	expect(host.dataset.juneauRegionState === 'error', 'host marked as errored');
@@ -317,7 +317,7 @@ test('poll14_contractMismatchIsFatal', async function (t) {
 	c.calls.resolve(0, page({ contractVersion: '2', events: [stepEv('a')], next: '1' }));
 	await settle();
 	t.clock.advance(0);
-	expect(c.code() === 'E-RV-2' && c.q('.jc-console-error').textContent.indexOf("contractVersion '2'") >= 0, 'E-RV-2 banner');
+	expect(c.code() === 'E-RV-2' && c.q('.jc-console-error').textContent.includes("contractVersion '2'"), 'E-RV-2 banner');
 	expect(c.steps().length === 0, 'the bad page is not applied');
 	const b = start(t);
 	b.calls.resolveText(0, '<html>oops</html>');
@@ -424,7 +424,7 @@ test('mount01_returnsCleanupSynchronously', function (t) {
 	expect(typeof cleanup === 'function', 'a function, not a promise');
 	expect(calls.length === 1 && calls[0].url === '/x/events', 'polling started');
 	const root = host.querySelector('.juneau-rv');
-	expect(root.getAttribute('aria-label') === 'T' && root.className.indexOf('juneau-rv-compact') >= 0, 'options applied');
+	expect(root.getAttribute('aria-label') === 'T' && root.className.includes('juneau-rv-compact'), 'options applied');
 	cleanup();
 });
 

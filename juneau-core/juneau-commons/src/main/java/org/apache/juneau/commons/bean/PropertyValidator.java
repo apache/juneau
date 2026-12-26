@@ -38,7 +38,6 @@ import org.apache.juneau.commons.httppart.*;
  *
  * @see PropertyValidatorFactory
  * @see PropertyValidators
- * @since 10.0.0
  */
 @FunctionalInterface
 public interface PropertyValidator {

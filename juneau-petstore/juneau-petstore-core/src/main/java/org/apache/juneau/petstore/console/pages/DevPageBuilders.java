@@ -222,7 +222,7 @@ public final class DevPageBuilders {
 	}
 
 	/**
-	 * Dashboard (builder only): a rail of every section kind over a 2-column grid of charts, bound to one CSV source.
+	 * Dashboard (builder only): a rail of every section kind over a 2-column grid of charts, bound to one CSV source. The grid is viewer-editable, with the main chart required.
 	 *
 	 * @param variant The source variant: {@code ok}, {@code slow}, {@code truncated}, {@code error} or {@code right} (the {@code ok} source with the rail on the right).
 	 * @param version The persist version; bumping it discards saved state.
@@ -249,8 +249,10 @@ public final class DevPageBuilders {
 					CardSection.of(share),
 					Section.custom("petstore.late", JsonMap.of("label", "Late only")).publishes(Topics.filter("late"))))
 				.grid(2)
+				// The layout version stays at 1: the ?v= drill bumps only the persist (filter state) version.
+				.editableLayout()
 				.panel(ChartDef.line("daily").title("Orders per day").source(Topics.data("orders")).x("day", "time", "Day")
-					.series("orders", "Orders").publishZoom().patch("{dataZoom:[{type:'inside'},{type:'slider'}]}"), 2)
+					.series("orders", "Orders").publishZoom().patch("{dataZoom:[{type:'inside'},{type:'slider'}]}"), 2, true)
 				.panel(ChartDef.bar("by-reason").title("Orders by reason").src(base + "/reasons").x("reason").series("orders", "Orders"))
 				.panel(ChartDef.bar("by-weekday").title("Orders by weekday").src(base + "/weekdays").x("weekday").series("orders", "Orders"))
 				.status(Topics.data("orders"))

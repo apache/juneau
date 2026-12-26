@@ -48,8 +48,6 @@ import org.apache.juneau.rest.server.servlet.*;
  * 	<li class='jc'>{@link HealthAggregator}
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerComposition">REST Server — Mixins and Multi-Mount Paths</a>
  * </ul>
- *
- * @since 10.0.0
  */
 @Rest(path="/health")
 public class HealthResource extends BasicRestResource {

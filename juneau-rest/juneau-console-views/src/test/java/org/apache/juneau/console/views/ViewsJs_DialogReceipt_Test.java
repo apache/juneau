@@ -279,7 +279,7 @@ class ViewsJs_DialogReceipt_Test extends TestBase {
 		assertTrue(functionBody(views, "\tfunction removeDialogActionsRow(").contains("removeEl(el)"), views);
 	}
 
-	/** Painters use createElement + textContent only - live result data is attacker-influenceable. */
+	/** Painters use createElement + textContent only - live result data is untrusted. */
 	@Test void a10_noInnerHtmlInAnyNewPainter() throws Exception {
 		var views = viewsJs();
 		for (var fn : List.of("\tfunction paintDialogReceipt(", "\tfunction buildModalFieldValueNode(",

@@ -58,8 +58,6 @@ import org.springframework.test.annotation.*;
  * 		Servlet.init()} runs &mdash; without which the mixin's {@code RestContext.getStaticFiles()}
  * 		lookup would fail.
  * </ul>
- *
- * @since 10.0.0
  */
 @org.apache.juneau.testing.SpringbootTest
 @SpringBootTest(classes = StaticFilesMixin_Springboot_Test.TestApp.class,

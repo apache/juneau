@@ -676,4 +676,12 @@ public class JsonSchema_Test extends TestBase {
 		assertEquals("prop-summary", prop.getSummary());
 		assertEquals("ref-summary", ref.getSummary());
 	}
+
+	@Test void b28_addAllOf_mutuallyReferencingSchemas() {
+		var a = new JsonSchema();
+		var b = new JsonSchema();
+		a.addAllOf(b);
+		b.addAllOf(a);
+		assertDoesNotThrow(() -> a.addAllOf(b));
+	}
 }

@@ -32,8 +32,6 @@ import freemarker.template.*;
  * {@code aria-current}. An omitted {@code layout=} leaves {@code navLayout} out of the contract (the shell defaults
  * to horizontal). {@code format=}, any unknown attribute, and nesting inside another {@code <@navigation>} or outside
  * {@code <@console>} are all rejected (fail closed).
- *
- * @since 10.0.0
  */
 public final class NavigationDirectiveModel implements TemplateDirectiveModel {
 

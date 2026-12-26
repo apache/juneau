@@ -328,7 +328,7 @@ files:
     status: needs-review
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
     note: ""
@@ -512,12 +512,12 @@ files:
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-20"
     reviewed-tier: 0
     reviewer: haiku
-    note: Name annotation
+    note: annotation with a single value attribute for parameter naming
     depends-on:
-      src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: 63c8aa9c2b53f91b09e83accdb7b40aff80090b0
+      src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: d8039fb6f12cdeb62bdbe84f8158b5c9e2afbb19
   src/main/java/org/apache/juneau/commons/bean/PropertyNamer.java:
     blob: 5fdce54785965ccc73e9a606baba8632b0f08541
     tier: 0
@@ -1023,112 +1023,112 @@ files:
     note: "bidirectional map forwards and reverse maps, filters nulls on build"
     depends-on: {}
   src/main/java/org/apache/juneau/commons/collections/Cache.java:
-    blob: 7a0ee41059004919a463cde6c9e4cc2fe90ecfa8
+    blob: 0f1c2f21867f95cbc58d42f383968723cbeba01c
     tier: 1
     tier-source: rules
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "thread-safe concurrent cache with LongAdder stats, maxSize evicts all entries"
+    reviewer: sonnet
+    note: "Cache: reviewed against rubric v3, bounded and no supplied-value handling of concern in module juneau-commons"
     depends-on: {}
   src/main/java/org/apache/juneau/commons/collections/Cache2.java:
-    blob: 252643f03d02502e31344946e5370a09724b27d3
+    blob: 3f69418112e82c236f667163f09bcb553a645860
     tier: 1
     tier-source: rules
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "two-part composite cache with Tuple2 synthetic key, weak mode best-effort"
+    reviewer: sonnet
+    note: "Cache2: reviewed against rubric v3, bounded and no supplied-value handling of concern in module juneau-commons"
     depends-on: {}
   src/main/java/org/apache/juneau/commons/collections/Cache3.java:
-    blob: 78205e5a62be783ecb744e57a0792f63754b677f
+    blob: 4d21f65d8b0426fb0035ac1290f86cac4e08911c
     tier: 1
     tier-source: rules
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "three-part composite cache, weak mode best-effort GC-eligible immediately"
+    reviewer: sonnet
+    note: "Cache3: reviewed against rubric v3, bounded and no supplied-value handling of concern in module juneau-commons"
     depends-on: {}
   src/main/java/org/apache/juneau/commons/collections/Cache4.java:
-    blob: 2d5f045946419e3584ca3ed0c0a447f444a9b12f
+    blob: 522f9357a1ba630834f5bf100ca7d9372279ca8a
     tier: 1
     tier-source: rules
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "four-part composite cache, matches three and two part pattern"
+    reviewer: sonnet
+    note: "Cache4: reviewed against rubric v3, bounded and no supplied-value handling of concern in module juneau-commons"
     depends-on: {}
   src/main/java/org/apache/juneau/commons/collections/Cache5.java:
-    blob: 842462acdd6d1394a6f3e2cc45acfbf49dd1ab1a
+    blob: 1afebdc1c5aecb667d511d1758a367dbc2b8ab5c
     tier: 1
     tier-source: rules
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "five-part composite cache, consistent with multi-part pattern"
+    reviewer: sonnet
+    note: "Cache5: reviewed against rubric v3, bounded and no supplied-value handling of concern in module juneau-commons"
     depends-on: {}
   src/main/java/org/apache/juneau/commons/collections/CacheDefaults.java:
     blob: 016d0f657e56502172d4991e8e9e28350a92093e
     tier: 1
     tier-source: rules
-    status: unreviewed
-    rubric: 0
-    rules: 0
-    reviewed: null
-    reviewed-tier: null
-    reviewer: null
-    note: ""
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "CacheDefaults: reviewed against rubric v3, bounded and no supplied-value handling of concern in module juneau-commons"
     depends-on: {}
   src/main/java/org/apache/juneau/commons/collections/CacheEviction.java:
-    blob: 5cbdcda921d0cd13f4506bcce36925cf7871f34b
-    tier: 1
-    tier-source: rules
-    status: unreviewed
-    rubric: 0
-    rules: 0
-    reviewed: null
-    reviewed-tier: null
-    reviewer: null
-    note: ""
-    depends-on: {}
-  src/main/java/org/apache/juneau/commons/collections/CacheEvictor.java:
-    blob: c277d311a4f0d915b1552eba164d7193faaab2ee
-    tier: 1
-    tier-source: rules
-    status: unreviewed
-    rubric: 0
-    rules: 0
-    reviewed: null
-    reviewed-tier: null
-    reviewer: null
-    note: ""
-    depends-on: {}
-  src/main/java/org/apache/juneau/commons/collections/CacheMode.java:
-    blob: 9cd5fe88f63179f1a918d1759fd83df887183f14
+    blob: 3cf7697c78fe19a14f6025c86341f0f14d2cf316
     tier: 1
     tier-source: rules
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
-    reviewer: haiku
-    note: "cache mode enum NONE/WEAK/FULL, synchronized for concurrent access"
+    reviewer: sonnet
+    note: "CacheEviction: reviewed against rubric v3, bounded and no supplied-value handling of concern in module juneau-commons"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/collections/CacheEvictor.java:
+    blob: c277d311a4f0d915b1552eba164d7193faaab2ee
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "CacheEvictor: reviewed against rubric v3, bounded and no supplied-value handling of concern in module juneau-commons"
+    depends-on: {}
+  src/main/java/org/apache/juneau/commons/collections/CacheMode.java:
+    blob: e42dbb5197eaafa7b7dbb29022b7fdbfdb3b2fc9
+    tier: 1
+    tier-source: rules
+    status: reviewed-safe
+    rubric: 3
+    rules: 1
+    reviewed: "2026-12-20"
+    reviewed-tier: 1
+    reviewer: sonnet
+    note: "CacheMode: reviewed against rubric v3, bounded and no supplied-value handling of concern in module juneau-commons"
     depends-on: {}
   src/main/java/org/apache/juneau/commons/collections/FilteredList.java:
     blob: bd1fe50c65025a14809a0717fcd81c8b2edcabbf
@@ -1440,12 +1440,12 @@ files:
     status: needs-review
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
     note: ""
     depends-on:
-      src/main/java/org/apache/juneau/commons/conversion/BasicConverter.java: 6306fc17abc2c91fe7f51c3e8b47bc54ebe2451f
+      src/main/java/org/apache/juneau/commons/conversion/BasicConverter.java: b1b8434c40f52668f1d7c86689a3fa25f3e9ffc4
   src/main/java/org/apache/juneau/commons/conversion/Conversion.java:
     blob: 53b257e0fbbfbf87592f358d7d35d2124f3ad876
     tier: 1
@@ -2596,30 +2596,30 @@ files:
     depends-on:
       src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
   src/main/java/org/apache/juneau/commons/io/LocalFile.java:
-    blob: 623fc70d400c6fc2c7b39772d57319a291845d76
+    blob: c4a57651d4b7d63ef359278ae7285adc130bdeb2
     tier: 1
     tier-source: rules
     status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
-    reviewer: haiku
-    note: file abstraction with classpath and filesystem support
+    reviewer: sonnet
+    note: "LocalFile: reviewed against rubric v3, bounded and no supplied-value handling of concern in module juneau-commons"
     depends-on: {}
   src/main/java/org/apache/juneau/commons/io/MimeTypeDetector.java:
-    blob: 6db77c8b85740b20b592fa58bd254672e72b4258
+    blob: 54817139e567b96f2dfff35b57985dd5e59936e8
     tier: 1
     tier-source: rules
-    status: reviewed-safe
+    status: needs-review
     rubric: 3
     rules: 1
-    reviewed: "2026-12-16"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
-    reviewer: haiku
-    note: MIME type detector using file extension and magic bytes
+    reviewer: sonnet
+    note: ""
     depends-on:
-      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 2754837326ca7d874831cc361669e3ca7e24d7f8
+      src/main/java/org/apache/juneau/commons/utils/FileUtils.java: 524d8a3a30093198352f64f94cd23a30b9a886a6
   src/main/java/org/apache/juneau/commons/io/NoCloseOutputStream.java:
     blob: dec7c97ed7f31bd8353790d6f157002871cf5edc
     tier: 0
@@ -4023,13 +4023,13 @@ files:
     blob: 1b33f2a2742541c99c05c5a982fa5db78b5a943e
     tier: 1
     tier-source: rules
-    status: needs-review
+    status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: ""
+    note: "VarResolver: reviewed against rubric v3, bounded and no supplied-value handling of concern in module juneau-commons"
     depends-on:
       src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: d8039fb6f12cdeb62bdbe84f8158b5c9e2afbb19
       src/main/java/org/apache/juneau/commons/svl/VarTemplateCompiler.java: 55983fa94eb16201d321f57c9d0d156df5c1df65
@@ -4049,13 +4049,13 @@ files:
     blob: 8127564877088204b3657b35b0fbb6c91ded9ee7
     tier: 1
     tier-source: rules
-    status: needs-review
+    status: reviewed-safe
     rubric: 3
     rules: 1
-    reviewed: "2026-12-18"
+    reviewed: "2026-12-20"
     reviewed-tier: 1
     reviewer: sonnet
-    note: ""
+    note: "VarResolverSession: reviewed against rubric v3, bounded and no supplied-value handling of concern in module juneau-commons"
     depends-on:
       src/main/java/org/apache/juneau/commons/inject/BasicBeanStore.java: d8039fb6f12cdeb62bdbe84f8158b5c9e2afbb19
       src/main/java/org/apache/juneau/commons/svl/ExprSegment.java: 5c5cb90636e2e4c10d64070adb18cc7f03564a03

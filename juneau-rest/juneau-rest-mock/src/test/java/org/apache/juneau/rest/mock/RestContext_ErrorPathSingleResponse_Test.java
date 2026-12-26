@@ -26,8 +26,6 @@ import org.junit.jupiter.api.*;
 
 /**
  * Tests that a request failing during routing is handled exactly once and is not dispatched to an operation afterwards.
- *
- * @since 10.0.0
  */
 class RestContext_ErrorPathSingleResponse_Test {
 

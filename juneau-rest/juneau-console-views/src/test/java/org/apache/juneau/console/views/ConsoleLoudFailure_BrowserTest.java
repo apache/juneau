@@ -55,7 +55,7 @@ class ConsoleLoudFailure_BrowserTest extends TestBase {
 			.page("e5", ORIGIN + "/e5", contractPage(c("\"nav\":[{\"id\":\"a\",\"label\":\"A\",\"href\":\"/a\"}],\"activeNav\":[\"a\",\"zz\"]"), ""))
 			.page("e6", ORIGIN + "/e6", contractPage(c("\"nav\":[{\"id\":\"a\",\"label\":\"A\",\"href\":\"/a\"},{\"id\":\"a\",\"label\":\"B\",\"href\":\"/b\"}]"), ""))
 			.page("e7", ORIGIN + "/e7", contractPage(c(""), "<template data-card=\"x\">1</template><template data-card=\"x\">2</template>"))
-			.page("e8", ORIGIN + "/e8", contractPage(c("\"cards\":[{\"id\":\"h\",\"type\":\"html\",\"src\":\"https://evil.test/x\"}]"), ""))
+			.page("e8", ORIGIN + "/e8", contractPage(c("\"cards\":[{\"id\":\"h\",\"type\":\"html\",\"src\":\"https://other.test/x\"}]"), ""))
 			.page("e9", ORIGIN + "/e9", contractPage(c("\"nav\":[{\"id\":\"a\",\"label\":\"A\",\"href\":\"javascript:alert(1)\"}]"), ""))
 			.page("e10", ORIGIN + "/e10", contractPage(c("\"cards\":[{\"id\":\"t\",\"type\":\"datatables\",\"table\":\"/rest/t\"}]"), ""))
 			.page("e14", ORIGIN + "/e14", contractPage(c("\"cards\":[{\"id\":\"rv\",\"type\":\"terminal-view\",\"terminalView\":{\"eventsUrl\":\"/runs/1/events\"}}]"), ""))
@@ -146,7 +146,7 @@ class ConsoleLoudFailure_BrowserTest extends TestBase {
 	}
 
 	@Test void a09_handlerThrew() {
-		assertFailure(report.get("e8"), "E-JS-8", "card 'h' (type 'html') handler threw: 'src 'https://evil.test/x' is not same-origin'");
+		assertFailure(report.get("e8"), "E-JS-8", "card 'h' (type 'html') handler threw: 'src 'https://other.test/x' is not same-origin'");
 	}
 
 	@Test void a10_unsafeHref() {

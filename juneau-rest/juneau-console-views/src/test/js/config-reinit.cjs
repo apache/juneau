@@ -17,7 +17,7 @@
 
 /*
  * config-reinit.cjs - always-on Node harness for the destroy/reinit index rebind:
- * resolveOrder against the live opts.columns array via dtIndex, plus applyView / resolveActiveView
+ * resolveOrder against the live opts.columns array via dtIndex, plus applyView / resolveOpenEntryAsync
  * export presence.
  *
  * No Playwright / Chromium / DataTables — loads the real juneau-config.js then juneau-views.js IIFEs
@@ -72,7 +72,7 @@ const out = {
 	hasInit: !!NS?.init,
 	hasDtIndex: typeof NS?.config?.dtIndex === 'function',
 	hasApplyView: typeof NS?.config?.applyView === 'function',
-	hasResolveActiveView: typeof NS?.config?.resolveActiveView === 'function',
+	hasResolveOpenEntryAsync: typeof NS?.config?.resolveOpenEntryAsync === 'function',
 	hasBuildTable: typeof NS?.init?.buildTable === 'function',
 	hasResolveOrder: typeof NS?.init?.resolveOrder === 'function'
 };
@@ -104,8 +104,8 @@ if (out.hasResetToDefaultsAndApply) {
 	out.reset_appliedOrder = resetCaptured?.effective?.map(function (c) { return c.data; }).join(',');
 	out.reset_appliedDefaultOrder = resetCaptured?.viewDef?.defaultOrder;
 	out.reset_draftLabelsCleared = Object.keys(resetCtx._configDraft.labels).length === 0;
-	out.reset_activeNameCleared = resetCtx._configActiveName === null;
-	out.reset_activeCleared = activeCalls.length === 1 && activeCalls[0] === null;
+	out.reset_activeNameCleared = resetCtx._configActiveName === 'Default';
+	out.reset_activeCleared = activeCalls.length === 1 && activeCalls[0] === 'Default';
 	out.reset_clean = resetCtx._configDirty === false;
 	out.reset_noChooserOpened = resetCtx._configBackdrop == null;
 }
@@ -239,8 +239,8 @@ if (out.hasResetToDefaultsAndApply) {
 	out.reset_appliedOrder = resetCaptured?.effective?.map(function (c) { return c.data; }).join(',');
 	out.reset_appliedDefaultOrder = resetCaptured?.viewDef?.defaultOrder;
 	out.reset_draftLabelsCleared = Object.keys(resetCtx._configDraft.labels).length === 0;
-	out.reset_activeNameCleared = resetCtx._configActiveName === null;
-	out.reset_activeCleared = activeCalls.length === 1 && activeCalls[0] === null;
+	out.reset_activeNameCleared = resetCtx._configActiveName === 'Default';
+	out.reset_activeCleared = activeCalls.length === 1 && activeCalls[0] === 'Default';
 	out.reset_clean = resetCtx._configDirty === false;
 	out.reset_noChooserOpened = resetCtx._configBackdrop == null;
 }

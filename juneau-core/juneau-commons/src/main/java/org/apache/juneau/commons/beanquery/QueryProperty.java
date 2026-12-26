@@ -39,8 +39,6 @@ import org.apache.juneau.commons.bean.*;
  * 	SearchType <jv>type</jv> = <jv>age</jv>.getSearchType();  <jc>// NUMERIC</jc>
  * 	Object <jv>value</jv> = <jv>age</jv>.read(<jv>person</jv>);
  * </p>
- *
- * @since 10.0.0
  */
 public final class QueryProperty {
 

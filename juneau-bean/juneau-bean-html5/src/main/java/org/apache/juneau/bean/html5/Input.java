@@ -612,7 +612,7 @@ public class Input extends HtmlElementVoid<Input> {
 	 * @return This object.
 	 */
 	public Input src(Object value) {
-		attr("src", value);
+		attrUri("src", value);
 		return this;
 	}
 

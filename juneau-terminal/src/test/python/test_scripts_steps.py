@@ -218,8 +218,9 @@ class RegistryTest(RegistryCase):
         parser = argparse.ArgumentParser(prog="r.py")
         reg.add_arguments(parser)
         out = io.StringIO()
+        args = parser.parse_args([])
         with redirect_stdout(out), self.assertRaises(KeyboardInterrupt):
-            reg.run(parser.parse_args([]), ctx=None)
+            reg.run(args, ctx=None)
         self.assertIn("To resume: r.py --start-step one", out.getvalue())
 
     def test_registry_plan_start_skip_and_resume(self):
@@ -358,8 +359,9 @@ class RegistryLabelsAndUnselectedTest(RegistryCase):
 class RegistryErrorsTest(RegistryCase):
     def parse_exit(self, *argv):
         err = io.StringIO()
+        args = list(argv)
         with redirect_stderr(err), self.assertRaises(SystemExit) as cm:
-            self.parser.parse_args(list(argv))
+            self.parser.parse_args(args)
         return cm.exception.code, err.getvalue()
 
     def test_argparse_errors_exit_2(self):
@@ -376,10 +378,12 @@ class RegistryErrorsTest(RegistryCase):
     def test_programming_errors_raise(self):
         with self.assertRaisesRegex(ValueError, "already registered"):
             self.reg.step("build", "Again")
+        unknown = argparse.Namespace(list_steps=False, start_step="nope", resume=False, skip_step=[])
         with self.assertRaisesRegex(ValueError, "unknown step 'nope'"):
-            self.reg.run(argparse.Namespace(list_steps=False, start_step="nope", resume=False, skip_step=[]), {})
+            self.reg.run(unknown, {})
+        resume = argparse.Namespace(list_steps=False, start_step=None, resume=True, skip_step=[])
         with self.assertRaisesRegex(ValueError, "--resume needs a checkpoint"):
-            self.reg.run(argparse.Namespace(list_steps=False, start_step=None, resume=True, skip_step=[]), {})
+            self.reg.run(resume, {})
 
 
 if __name__ == "__main__":

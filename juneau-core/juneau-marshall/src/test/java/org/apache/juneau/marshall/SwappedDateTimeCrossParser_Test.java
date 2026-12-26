@@ -33,6 +33,8 @@ import org.apache.juneau.marshall.html.*;
 import org.apache.juneau.commons.httppart.*;
 import org.apache.juneau.marshall.httppart.*;
 import org.apache.juneau.marshall.ini.*;
+import org.apache.juneau.marshall.ion.*;
+import org.apache.juneau.marshall.javaprops.*;
 import org.apache.juneau.marshall.json.*;
 import org.apache.juneau.marshall.json5.*;
 import org.apache.juneau.marshall.json5l.*;
@@ -45,6 +47,8 @@ import org.apache.juneau.marshall.parser.*;
 import org.apache.juneau.marshall.protobuf.*;
 import org.apache.juneau.marshall.prototext.*;
 import org.apache.juneau.marshall.serializer.*;
+import org.apache.juneau.marshall.avro.*;
+import org.apache.juneau.marshall.smile.*;
 import org.apache.juneau.marshall.toml.*;
 import org.apache.juneau.marshall.uon.*;
 import org.apache.juneau.marshall.urlencoding.*;
@@ -108,6 +112,7 @@ class SwappedDateTimeCrossParser_Test extends TestBase {
 			new Pair("yaml", YamlSerializer.DEFAULT, YamlParser.DEFAULT),
 			new Pair("toml", TomlSerializer.DEFAULT, TomlParser.DEFAULT),
 			new Pair("ini", IniSerializer.DEFAULT, IniParser.DEFAULT),
+			new Pair("javaprops", JavaPropsSerializer.DEFAULT, JavaPropsParser.DEFAULT),
 			new Pair("xml", XmlSerializer.DEFAULT, XmlParser.DEFAULT),
 			new Pair("html", HtmlSerializer.DEFAULT, HtmlParser.DEFAULT),
 			new Pair("markdown", MarkdownSerializer.DEFAULT, MarkdownParser.DEFAULT),
@@ -119,6 +124,10 @@ class SwappedDateTimeCrossParser_Test extends TestBase {
 			new Pair("protobuf", ProtobufSerializer.DEFAULT, ProtobufParser.DEFAULT),
 			new Pair("msgpack", MsgPackSerializer.DEFAULT, MsgPackParser.DEFAULT),
 			new Pair("cbor", CborSerializer.DEFAULT, CborParser.DEFAULT),
+			new Pair("smile", SmileSerializer.DEFAULT, SmileParser.DEFAULT),
+			new Pair("avro", AvroSerializer.DEFAULT, AvroParser.DEFAULT),
+			new Pair("ion", IonSerializer.DEFAULT, IonParser.DEFAULT),
+			new Pair("ionbinary", IonBinarySerializer.DEFAULT, IonBinaryParser.DEFAULT),
 			new Pair("bson", BsonSerializer.DEFAULT, BsonParser.DEFAULT),
 			new Pair("parquet", ParquetSerializer.DEFAULT, ParquetParser.DEFAULT)
 		);

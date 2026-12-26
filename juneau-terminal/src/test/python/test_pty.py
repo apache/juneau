@@ -257,8 +257,9 @@ class PtyTest(unittest.TestCase):
         jr._events = jr._EventsFile(Path(self.tmp) / "e.jsonl", "generic")
         try:
             sinks = Boom("none", str(Path(self.tmp) / "o.log"))
+            command = py(code)
             with self.assertRaises(RuntimeError):
-                jr.run_pty(py(code), "generic", "t", "T", cols=80, rows=24, sinks=sinks)
+                jr.run_pty(command, "generic", "t", "T", cols=80, rows=24, sinks=sinks)
         finally:
             jr._events.close()
             jr._events = None

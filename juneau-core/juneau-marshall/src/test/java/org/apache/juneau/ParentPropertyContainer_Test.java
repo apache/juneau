@@ -25,15 +25,18 @@ import java.util.*;
 import java.util.stream.*;
 
 import org.apache.juneau.marshall.*;
+import org.apache.juneau.marshall.avro.*;
 import org.apache.juneau.marshall.bson.*;
 import org.apache.juneau.marshall.cbor.*;
 import org.apache.juneau.marshall.hjson.*;
 import org.apache.juneau.marshall.hocon.*;
 import org.apache.juneau.marshall.html.*;
+import org.apache.juneau.marshall.ion.*;
 import org.apache.juneau.marshall.json.*;
 import org.apache.juneau.marshall.msgpack.*;
 import org.apache.juneau.marshall.parser.*;
 import org.apache.juneau.marshall.serializer.*;
+import org.apache.juneau.marshall.smile.*;
 import org.apache.juneau.marshall.uon.*;
 import org.apache.juneau.marshall.urlencoding.*;
 import org.apache.juneau.marshall.xml.*;
@@ -110,6 +113,11 @@ class ParentPropertyContainer_Test extends TestBase {
 			new Fmt("Yaml", YamlSerializer.DEFAULT, YamlParser.DEFAULT),
 			new Fmt("MsgPack", MsgPackSerializer.DEFAULT, MsgPackParser.DEFAULT),
 			new Fmt("Cbor", CborSerializer.DEFAULT, CborParser.DEFAULT),
+			new Fmt("Smile", SmileSerializer.DEFAULT, SmileParser.DEFAULT),
+			new Fmt("Avro", AvroSerializer.DEFAULT, AvroParser.DEFAULT),
+			new Fmt("Ion", IonSerializer.DEFAULT, IonParser.DEFAULT),
+			new Fmt("IonBinary", IonBinarySerializer.DEFAULT, IonBinaryParser.DEFAULT),
+			// JavaProps is not enrolled: the parser builds beans from a generic tree and does not populate @ParentProperty back-references.
 			new Fmt("Bson", BsonSerializer.DEFAULT, BsonParser.DEFAULT),
 			new Fmt("Hocon", HoconSerializer.DEFAULT, HoconParser.DEFAULT),
 			new Fmt("Hjson", HjsonSerializer.DEFAULT, HjsonParser.DEFAULT)

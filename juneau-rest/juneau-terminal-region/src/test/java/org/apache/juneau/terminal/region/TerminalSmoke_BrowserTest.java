@@ -62,8 +62,6 @@ import com.sun.net.httpserver.*;
  * The tool is a generated executable script run as a one-token command, not a shell string.  {@link #tearDown()} stops
  * the server, shuts its executor down with {@code shutdownNow()} and kills the run with {@code destroyForcibly()}, each in
  * its own {@code finally}, so a failing setup leaves no thread, socket or process behind.
- *
- * @since 10.0.0
  */
 @DisabledOnOs(OS.WINDOWS)
 @EnabledIfSystemProperty(named=TerminalSmoke_BrowserTest.GATE, matches="true",

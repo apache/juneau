@@ -34,8 +34,6 @@ import org.junit.jupiter.api.*;
  * {@code "max-age=86400, public"} baked into {@link BasicStaticFiles}). The mixin reads
  * {@code RestRequest.getStaticFiles()} at request time, which delegates to
  * {@code BeanStore.getBean(StaticFiles.class)}, so the importer's bean wins.
- *
- * @since 10.0.0
  */
 class StaticFilesMixin_ImporterOverride_Test extends TestBase {
 

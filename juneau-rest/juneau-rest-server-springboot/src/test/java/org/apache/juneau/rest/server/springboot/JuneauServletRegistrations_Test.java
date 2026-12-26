@@ -29,8 +29,6 @@ import org.junit.jupiter.api.*;
  * Validates {@link JuneauServletRegistrations#forServlet} &mdash; the always-available factory
  * helper that derives a {@code ServletRegistrationBean}'s URL mapping from a Juneau servlet's
  * self-declared top-level paths (no hard-coded path string).
- *
- * @since 10.0.0
  */
 @org.apache.juneau.testing.SpringbootTest
 @SuppressWarnings({

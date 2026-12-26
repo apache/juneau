@@ -38,8 +38,6 @@ import org.junit.jupiter.api.parallel.*;
  * 	<li>{@code ${S:prop:default}} &mdash; system property with literal default.
  * 	<li>An unresolved SVL reference falls back to the literal element (no exception during construction).
  * </ul>
- *
- * @since 10.0.0
  */
 @ResourceLock(Resources.SYSTEM_PROPERTIES)
 class RestPathsRuntimeOverride_SVL_Test extends TestBase {

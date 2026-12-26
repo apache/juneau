@@ -156,7 +156,7 @@ public class RetryAfter extends BasicDateHeader {
 	 */
 	public RetryAfter(String value) {
 		super(NAME, isNumeric(value) ? null : value);
-		this.value = isNumeric(value) ? Integer.parseInt(value) : null;
+		this.value = isNumeric(value) ? parseSeconds(value) : null;
 		this.supplier = null;
 	}
 
@@ -219,5 +219,14 @@ public class RetryAfter extends BasicDateHeader {
 		if (nn(value))
 			return s(value);
 		return super.getValue();
+	}
+
+	// Numeric values that do not fit an int are treated as having no value.
+	private static Integer parseSeconds(String value) {
+		try {
+			return Integer.valueOf(value);
+		} catch (@SuppressWarnings("unused") NumberFormatException e) {
+			return null;
+		}
 	}
 }

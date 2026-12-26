@@ -58,8 +58,6 @@ import org.apache.juneau.console.*;
  * 		.hasBridge(<js>"ops"</js>)
  * 		.hasNoWiringErrors();
  * </p>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192", // Duplicated literals read more clearly inline than as constants.
@@ -75,6 +73,8 @@ public final class PageContractAssert {
 	private final String json;
 	private final JsonMap contract;
 	private final Map<String,String> templates;
+	private final String html;
+	private final Map<String,String> templateKinds;
 
 	private PageContractAssert(String html) {
 		var m = ISLAND.matcher(html);
@@ -89,6 +89,8 @@ public final class PageContractAssert {
 		if (contract.containsKey("version"))
 			throw new AssertionError("page contract key 'version' was renamed to 'contractVersion'; regenerate the page with a current Juneau");
 		templates = scanTemplates(html);
+		this.html = html;
+		templateKinds = scanTemplateKinds(html);
 	}
 
 	/**
@@ -133,7 +135,7 @@ public final class PageContractAssert {
 	/** @param idPath The expected active path, root first. @return This object. */
 	public PageContractAssert hasActiveNav(String... idPath) {
 		var actual = strings(contract.getList("activeNav"));
-		if (! actual.equals(List.of(idPath)))
+		if (neq(actual, List.of(idPath)))
 			throw new AssertionError("activeNav: expected " + List.of(idPath) + " but was " + actual);
 		return this;
 	}
@@ -175,7 +177,7 @@ public final class PageContractAssert {
 		var n = node(List.of(idPath.split("/")));
 		var kids = n.getList("children");
 		var actual = kids == null ? List.<String>of() : kids.stream().map(k -> ((JsonMap)k).getString("id")).toList();
-		if (! actual.equals(List.of(childIds)))
+		if (neq(actual, List.of(childIds)))
 			throw new AssertionError("nav '" + idPath + "' children: expected " + List.of(childIds) + " but was " + actual);
 		return this;
 	}
@@ -217,7 +219,7 @@ public final class PageContractAssert {
 	/** @param ids The expected card ids, in contract order. @return This object. */
 	public PageContractAssert hasCardOrder(String... ids) {
 		var actual = cardIds();
-		if (! actual.equals(List.of(ids)))
+		if (neq(actual, List.of(ids)))
 			throw new AssertionError("card order: expected " + List.of(ids) + " but was " + actual);
 		return this;
 	}
@@ -293,7 +295,7 @@ public final class PageContractAssert {
 		if (l != null)
 			for (var o : l) {
 				var m = (JsonMap)o;
-				if (! topic.equals(m.getString("topic")))
+				if (neq(topic, m.getString("topic")))
 					continue;
 				if (role == null || role.equals(m.getString("as")))
 					return m;
@@ -433,6 +435,111 @@ public final class PageContractAssert {
 	}
 
 	/**
+	 * Runs every accessibility rule with default options (all rules on, no exemptions).
+	 *
+	 * <p>
+	 * The checks read the contract and the server-rendered HTML only, so they are a floor, not proof of conformance:
+	 * client-built DOM is invisible to them. All violations of all enabled rules are collected into one
+	 * {@link AssertionError}, one per line, each starting with its rule id in brackets.
+	 *
+	 * @return This object.
+	 * @throws AssertionError If any rule is violated.
+	 */
+	public PageContractAssert hasNoA11yViolations() {
+		return hasNoA11yViolations(A11yOptions.create());
+	}
+
+	/**
+	 * Runs every accessibility rule with the given opt-outs.
+	 *
+	 * @param options Skipped rules, exemptions (reason required) and extra contrast pairs.
+	 * @return This object.
+	 * @throws AssertionError If any rule is violated, or an exemption matches nothing.
+	 */
+	public PageContractAssert hasNoA11yViolations(A11yOptions options) {
+		A11yChecker.run(this, options, EnumSet.allOf(A11yRule.class));
+		return this;
+	}
+
+	/**
+	 * Checks only the CONTROL_NAME rule.
+	 *
+	 * @return This object.
+	 * @throws AssertionError If a control has no accessible name.
+	 */
+	public PageContractAssert hasNamedControls() {
+		A11yChecker.run(this, A11yOptions.create(), EnumSet.of(A11yRule.CONTROL_NAME));
+		return this;
+	}
+
+	/**
+	 * Checks only the LANDMARKS rule.
+	 *
+	 * @return This object.
+	 * @throws AssertionError If a landmark rule is violated.
+	 */
+	public PageContractAssert hasLandmarks() {
+		A11yChecker.run(this, A11yOptions.create(), EnumSet.of(A11yRule.LANDMARKS));
+		return this;
+	}
+
+	/**
+	 * The landmarks the console shell renders for this page's contract, in document order: <c>banner</c>,
+	 * <c>navigation:&lt;label&gt;</c>, <c>main</c>, <c>contentinfo</c>. Exposed so a test can compare the prediction with
+	 * what the shell actually renders.
+	 *
+	 * @return The landmark tokens.
+	 */
+	public List<String> predictedLandmarks() {
+		return A11yLandmarkRule.predict(contract, templates);
+	}
+
+	/**
+	 * Checks only the HEADING_ORDER rule.
+	 *
+	 * @return This object.
+	 * @throws AssertionError If a heading rule is violated.
+	 */
+	public PageContractAssert hasHeadingOrder() {
+		A11yChecker.run(this, A11yOptions.create(), EnumSet.of(A11yRule.HEADING_ORDER));
+		return this;
+	}
+
+	/**
+	 * Checks only the TEXT_ALTERNATIVE rule.
+	 *
+	 * @return This object.
+	 * @throws AssertionError If a text-alternative rule is violated.
+	 */
+	public PageContractAssert hasTextAlternatives() {
+		A11yChecker.run(this, A11yOptions.create(), EnumSet.of(A11yRule.TEXT_ALTERNATIVE));
+		return this;
+	}
+
+	/**
+	 * Checks only the THEME_CONTRAST rule for the theme named in the contract (a stock theme; a page with no theme is checked as <js>"open"</js>).
+	 *
+	 * @return This object.
+	 * @throws AssertionError If a token pair is below its minimum ratio, or the theme name is not a stock theme.
+	 */
+	public PageContractAssert hasThemeContrast() {
+		A11yChecker.run(this, A11yOptions.create(), EnumSet.of(A11yRule.THEME_CONTRAST));
+		return this;
+	}
+
+	/**
+	 * Checks only the THEME_CONTRAST rule for an explicit (for example custom) theme.
+	 *
+	 * @param theme The theme.
+	 * @return This object.
+	 * @throws AssertionError If a token pair is below its minimum ratio.
+	 */
+	public PageContractAssert hasThemeContrast(Theme theme) {
+		A11yChecker.run(this, A11yOptions.create().theme(theme), EnumSet.of(A11yRule.THEME_CONTRAST));
+		return this;
+	}
+
+	/**
 	 * Escape hatch for asserts this class does not offer.
 	 *
 	 * @return The parsed contract.
@@ -486,6 +593,8 @@ public final class PageContractAssert {
 				throw new AssertionError("nav path " + path + " not found (failed at '" + id + "')");
 			level = found.getList("children");
 		}
+		if (found == null)
+			throw new AssertionError("nav path must not be empty");
 		return found;
 	}
 
@@ -523,10 +632,11 @@ public final class PageContractAssert {
 		return this;
 	}
 
-	// Depth-first through views[*].card, views[*].sections[*].card and views[*].cards[*].
-	private static JsonMap findNested(JsonMap card, String id) {
+	// The cards a card holds directly: views[*].card, views[*].cards[*] and views[*].sections[*].card.
+	static List<JsonMap> nestedCards(Map<String,Object> card) {
+		var out = new ArrayList<JsonMap>();
 		if (! (card.get("views") instanceof List<?> views))
-			return null;
+			return out;
 		for (var v : views) {
 			if (! (v instanceof Map<?,?> vm))
 				continue;
@@ -538,16 +648,21 @@ public final class PageContractAssert {
 				for (var s : secs)
 					if (s instanceof Map<?,?> sm)
 						candidates.add(sm.get("card"));
-			for (var c : candidates) {
-				if (! (c instanceof Map<?,?> cm))
-					continue;
-				var j = cm instanceof JsonMap jm ? jm : new JsonMap(toStringKeys(cm));
-				if (id.equals(j.getString("id")))
-					return j;
-				var deeper = findNested(j, id);
-				if (deeper != null)
-					return deeper;
-			}
+			for (var c : candidates)
+				if (c instanceof Map<?,?> cm)
+					out.add(cm instanceof JsonMap jm ? jm : new JsonMap(toStringKeys(cm)));
+		}
+		return out;
+	}
+
+	// Depth-first through the cards a card holds.
+	private static JsonMap findNested(JsonMap card, String id) {
+		for (var j : nestedCards(card)) {
+			if (! neq(id, j.getString("id")))
+				return j;
+			var deeper = findNested(j, id);
+			if (deeper != null)
+				return deeper;
 		}
 		return null;
 	}
@@ -587,6 +702,23 @@ public final class PageContractAssert {
 	}
 
 	// Depth-aware: page markup may itself contain <template> elements.
+	// The kind ("card" or "slot") each template declared; used by the accessibility rules to label targets.
+	private static Map<String,String> scanTemplateKinds(String html) {
+		var out = new LinkedHashMap<String,String>();
+		var m = TEMPLATE_OPEN.matcher(html);
+		while (m.find())
+			out.putIfAbsent(m.group(2), m.group(1));
+		return out;
+	}
+
+	String html() {
+		return html;
+	}
+
+	Map<String,String> templateKinds() {
+		return templateKinds;
+	}
+
 	private static Map<String,String> scanTemplates(String html) {
 		var out = new LinkedHashMap<String,String>();
 		var m = TEMPLATE_OPEN.matcher(html);

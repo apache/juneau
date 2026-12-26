@@ -35,8 +35,6 @@ import javax.crypto.SecretKey;
  * cross-instance-unseal-fails guarantee (see {@code AeadRequestStateCodec_Test}'s {@code a06}), just relocated
  * one layer down. Operators who need cross-restart or multi-instance RESUME must supply {@link StaticKeyProvider}
  * (or a custom {@link KeyProvider}) instead of relying on this default.
- *
- * @since 10.0.0
  */
 public class EphemeralKeyProvider implements KeyProvider {
 

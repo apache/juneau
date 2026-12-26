@@ -35,8 +35,6 @@ import org.junit.jupiter.api.*;
  * Directive emission of the client object model scripts and the inline-handler CSP check: the model script follows
  * the bus in the runtime pack, the inline compiler is a separate tag only for a page that opts in, and an opted-in
  * page fails fast under a response CSP that lacks {@code 'unsafe-eval'}.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // MockRestClient/RestResponse are closed in try-with-resources; fluent assertStatus returns this.

@@ -47,8 +47,6 @@ import jakarta.servlet.http.*;
  * 	<li class='jc'>{@link AuthFilter}
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/OidcRelyingParty">OIDC Relying Party Login (juneau-rest-server-auth-oidc-rp)</a>
  * </ul>
- *
- * @since 10.0.0
  */
 public class OidcSessionAuthFilter extends AuthFilter {
 

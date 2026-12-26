@@ -63,7 +63,7 @@ public class PetstorePages_ContractTest extends TestBase {
 			.hasNestedCard("jobs-sw", "groom-output", "terminal").hasNestedCard("jobs-sw", "groom-file", "terminal")
 			.hasNestedCard("jobs-sw", "groom-runs", "datatables")
 			.hasCardKey("jobs-sw", "/style", "slider")),
-		new Page("audit", "/console/ops/audit", p -> p.hasActiveNav("ops", "audit").hasCard("audit", "datatables")),
+		new Page("audit", "/console/ops/audit", p -> p.hasActiveNav("ops", "audit").hasCard("audit", "datatables").hasCardKey("audit", "/table/stickyHeader", "40vh")),
 		new Page("flavors-html", "/console/dev/flavors/html", p -> p.hasActiveNav("dev", "flavors", "html").hasCardOrder("caption", "flavor")),
 		new Page("flavors-freemarker", "/console/dev/flavors/freemarker", p -> p.hasActiveNav("dev", "flavors", "freemarker").hasCardOrder("caption", "flavor")),
 		new Page("flavors-mustache", "/console/dev/flavors/mustache", p -> p.hasActiveNav("dev", "flavors", "mustache").hasCardOrder("caption", "flavor")),
@@ -99,10 +99,26 @@ public class PetstorePages_ContractTest extends TestBase {
 			.hasCardKey("pet-orders", "/table/detail/endpoint", "/console/pets/1/orders/{id}/detail")),
 		new Page("P4h", "/console/pets/1/history", p -> p.hasActiveNav("pets", "p1", "history").hasCard("history", "datatables")),
 		new Page("P5", "/console/orders", p -> p.hasActiveNav("orders").hasCard("orders", "datatables").hasCardKey("orders", "/table/dataMode", "server")
+			.hasCardKey("orders", "/table/freezeColumns", 1).hasCardKey("orders", "/table/responsive", true)
+			.hasCardKey("orders", "/table/selection/rowIdField", "id")
+			.hasCardKey("orders", "/table/selection/selectAll", true)
+			.hasCardKey("orders", "/table/columns/4/key", "total")
+			.hasCardKey("orders", "/table/columns/3/groupable", true)
+			.hasCardKey("orders", "/table/columns/5/key", "expedited")
 			.hasCardKey("orders", "/table/rowActions/3/confirm", "Delete order '{id}'?")
 			.hasCardKey("orders", "/table/urlState/day", Map.of())
 			.hasCardKey("orders", "/table/urlState/window", Map.of())
-			.hasCardKey("orders", "/table/columnConfig", Map.of("tabs", List.of("columns", "sort")))),
+			.hasCardKey("orders", "/table/columnConfig", Map.of("tabs", List.of("columns", "sort")))
+			.hasCardKey("orders", "/table/filterPresets/0/id", "needs-approval")
+			.hasCardKey("orders", "/table/filterPresets/0/filter/columns/status", "$eq(PLACED)")
+			.hasCardKey("orders", "/table/filterPresets/1/id", "delivered")
+			.hasCardKey("orders", "/table/filterPresets/2/id", "recent")
+			.hasCardKey("orders", "/table/filterPresets/2/sort/0/column", "shipDate")
+			.hasCardKey("orders", "/table/filterPresets/3/id", "by-status")
+			.hasCardKey("orders", "/table/filterPresets/3/sort/0/column", "status")
+			.hasCardKey("orders", "/table/filterPresets/3/sort/1/column", "shipDate")
+			.hasCardKey("orders", "/table/filterPresets/3/sort/1/dir", "desc")
+			.hasCardKey("orders", "/table/defaultFilter", "needs-approval")),
 		new Page("P11", "/console/users", p -> p.hasActiveNav("users").hasCard("users", "datatables").hasCardKey("users", "/table/dataMode", "server").hasCardKey("users", "/table/rowIdField", "username"))
 		// Later tasks append rows here.
 	);
@@ -146,6 +162,42 @@ public class PetstorePages_ContractTest extends TestBase {
 		p.expect().accept(a);
 	}
 
+	/** Exemptions for the accessibility floor, keyed by path; every entry names a follow-up. Empty means none. */
+	@SuppressWarnings({
+		"java:S1172", // The path keys the exemptions added here once the first run is triaged.
+		"unused" // The path keys the exemptions added here once the first run is triaged.
+	})
+	static A11yOptions a11y(String path) {
+		// Exemptions are added here, keyed by path, once the first run is triaged.
+		return A11yOptions.create();
+	}
+
+	private static void collectA11y(List<String> failures, String label, String path, String html) {
+		try {
+			assertPage(html).hasNoA11yViolations(a11y(path));
+		} catch (AssertionError e) {
+			failures.add(label + "\n" + e.getMessage());
+		}
+	}
+
+	/**
+	 * Every page (FTL and builder twin) and every builder-only page meets the accessibility floor. Failures from all
+	 * pages are listed together so one run shows the whole backlog.
+	 */
+	@Test
+	void a04_accessibilityFloor() throws Exception {
+		var failures = new ArrayList<String>();
+		var twins = builderPages().toList();
+		for (var p : PAGES) {
+			collectA11y(failures, p.path() + " (ftl)", p.path(), page(client, p.path()));
+			if (twins.contains(p))
+				collectA11y(failures, p.path() + " (builder)", p.path(), page(client, p.path() + "?builder"));
+		}
+		for (var path : BUILDER_ONLY)
+			collectA11y(failures, path + " (builder-only)", path, page(client, path));
+		assertTrue(failures.isEmpty(), () -> failures.size() + " page(s) violate the accessibility floor:\n\n" + String.join("\n\n", failures));
+	}
+
 	@Test
 	void a02b_usersHasRowIdFieldAndNoSelection() throws Exception {
 		var t = assertPage(page(client, "/console/users")).card("users").getMap("table");
@@ -168,7 +220,7 @@ public class PetstorePages_ContractTest extends TestBase {
 		var price = find(t.getList("columns"), "key", "price");
 		assertBean(price, "label", "Price (USD)");
 		var export = find(ribbon, "type", "export");
-		assertBean(export, "buttons,optional", "[copy,csv],[excel,pdf]");
+		assertBean(export, "id,mode,buttons,optional", "export-buttons,buttons,[export-copy,csv],[excel,pdf]");
 	}
 
 	private static JsonMap find(JsonList list, String key, String value) {

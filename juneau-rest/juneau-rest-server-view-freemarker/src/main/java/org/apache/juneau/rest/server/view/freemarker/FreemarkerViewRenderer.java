@@ -69,8 +69,6 @@ import freemarker.template.*;
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/ResponseProcessors">Response Processors</a>
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/FreemarkerViewSupport">FreeMarker View Support</a>
  * </ul>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"resource" // Closeables here are framework-managed and not owned/closed by this class; not a real leak.
@@ -162,11 +160,11 @@ public class FreemarkerViewRenderer implements ViewRenderer {
 		} catch (IOException ex) {
 			throw ex;
 		} catch (TemplateException | RuntimeException ex) {
-			// Surface the deepest cause's message in the response body.  FreeMarker's DEBUG exception handler only
-			// writes a diagnostic to the *output writer* it was rendering into; a directive that throws while a
-			// parent directive (e.g. <@page>) is capturing its body into a throwaway buffer therefore leaves no
-			// trace in the response.  Appending the root-cause message makes the diagnostic deterministic
-			// regardless of which buffer FreeMarker happened to be writing to.
+			// The deepest cause's message reaches the response body only when response stack-trace rendering is on
+			// (development diagnostics, such as a directive that was never adopted); otherwise the caller gets a
+			// fixed message and the detail stays on the cause for logging.
+			if (! req.getContext().isRenderResponseStackTraces())
+				throw new InternalServerError(ex, "FreeMarker render failed for '%s'", templateName);
 			throw new InternalServerError(ex, "FreeMarker render failed for '%s': %s", templateName, rootMessage(ex));
 		}
 	}

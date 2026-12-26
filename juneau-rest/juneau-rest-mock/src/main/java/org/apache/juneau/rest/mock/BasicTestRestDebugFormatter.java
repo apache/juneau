@@ -31,7 +31,5 @@ import org.apache.juneau.rest.server.logging.*;
  * <h2 class='section'>See Also:</h2><ul>
  * 	<li class='link'><a class="doclink" href="https://juneau.apache.org/docs/topics/RestServerLoggingAndDebugging">Logging / Debugging</a>
  * </ul>
- *
- * @since 10.0.0
  */
 public class BasicTestRestDebugFormatter extends BasicRestDebugFormatter {}

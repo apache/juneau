@@ -354,7 +354,7 @@ public class OpenApiUI extends ObjectSwap<OpenApi,Div> {
 	private static List<Object> toBRL(String s) {
 		if (s == null)
 			return emptyList();
-		if (s.indexOf(',') == -1)
+		if (s.indexOf('\n') == -1)
 			return singletonList(s);
 		var l = list();
 		var sa = s.split("\n");

@@ -72,14 +72,14 @@ class TypedFunction_Coverage_Test extends TestBase {
 
 	@Test
 	void a01_multiOverload_dispatchSkipsNonMatchingArityToFindLaterMatch() {
-		var vr = VarResolver.create().functions(new Substring()).build();
+		var vr = VarResolver.create().allowFunctions("*").functions(new Substring()).build();
 		assertEquals("llo", vr.resolve("#{substring('hello', 2)}"));
 		assertEquals("el", vr.resolve("#{substring('hello', 1, 3)}"));
 	}
 
 	@Test
 	void a02_fixedArityOverloadCombinedWithVariadic_fixedArityPreferredWhenMatching() {
-		var vr = VarResolver.create().functions(new MultiVariadic()).build();
+		var vr = VarResolver.create().allowFunctions("*").functions(new MultiVariadic()).build();
 		assertEquals("pair:a,b", vr.resolve("#{multi('a', 'b')}"));
 		assertEquals("variadic:3", vr.resolve("#{multi('a', 'b', 'c')}"));
 	}
@@ -89,19 +89,19 @@ class TypedFunction_Coverage_Test extends TestBase {
 		// MultiVariadic's variadic overload has fixedCount 0 (String[] alone), so any n >= 0 matches it,
 		// but the 2-arg fixed overload takes precedence for n==2. Verify a 0-arg call still resolves via
 		// the variadic overload (n=0 >= fixedCount=0), confirming acceptsArity's variadic branch works both ways.
-		var vr = VarResolver.create().functions(new MultiVariadic()).build();
+		var vr = VarResolver.create().allowFunctions("*").functions(new MultiVariadic()).build();
 		assertEquals("variadic:0", vr.resolve("#{multi()}"));
 	}
 
 	@Test
 	void a04_nullInvokeResult_resolvesToEmptyString() {
-		var vr = VarResolver.create().functions(new NullReturning()).build();
+		var vr = VarResolver.create().allowFunctions("*").functions(new NullReturning()).build();
 		assertEquals("", vr.resolve("#{nullfn('x')}"));
 	}
 
 	@Test
 	void a05_checkedExceptionFromInvoke_wrappedAsExprException() {
-		var vr = VarResolver.create().functions(new CheckedThrower()).build();
+		var vr = VarResolver.create().allowFunctions("*").functions(new CheckedThrower()).build();
 		var ex = assertThrows(ExprException.class, () -> vr.resolve("#{checkedthrow('x')}"));
 		assertTrue(ex.getMessage().contains("checkedthrow"), ex.getMessage());
 		assertTrue(ex.getMessage().contains("boom"), ex.getMessage());
@@ -109,7 +109,7 @@ class TypedFunction_Coverage_Test extends TestBase {
 
 	@Test
 	void a06_runtimeExceptionFromInvoke_wrappedAsExprExceptionCause() {
-		var vr = VarResolver.create().functions(new RuntimeThrower()).build();
+		var vr = VarResolver.create().allowFunctions("*").functions(new RuntimeThrower()).build();
 		var ex = assertThrows(ExprException.class, () -> vr.resolve("#{runtimethrow('x')}"));
 		assertInstanceOf(IllegalStateException.class, ex.getCause());
 		assertEquals("kaboom", ex.getCause().getMessage());

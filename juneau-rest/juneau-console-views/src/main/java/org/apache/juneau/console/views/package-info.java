@@ -98,7 +98,5 @@
  * 	<li class='jc'>{@link org.apache.juneau.console.datatables.DataTablesColumns}
  * 	<li class='link'><a class="doclink" href="https://datatables.net/manual/server-side">DataTables Server-Side Processing</a>
  * </ul>
- *
- * @since 10.0.0
  */
 package org.apache.juneau.console.views;

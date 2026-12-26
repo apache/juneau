@@ -427,4 +427,10 @@ class OpenApiSerializerSession_Test extends TestBase {
 		var e = assertThrows(Exception.class, () -> DS.write(HttpPartType.QUERY, ps, new J_NoMutaterPojo()));
 		assertTrue(e.getMessage().contains("Input is not a valid array type"), e.getMessage());
 	}
+
+	@Test
+	void i15_tsvTrailingBackslashEscaped() {
+		var ps = tArrayTsv().build();
+		assertEquals("a\\\\\tb", w(ps, List.of("a\\", "b")));
+	}
 }

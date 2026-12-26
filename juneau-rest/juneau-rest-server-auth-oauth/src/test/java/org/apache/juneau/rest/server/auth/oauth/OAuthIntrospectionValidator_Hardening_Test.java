@@ -34,8 +34,6 @@ import com.sun.net.httpserver.*;
 
 /**
  * Tests for the audience requirement, issuer check, timeouts and negative cache of {@link OAuthIntrospectionValidator}.
- *
- * @since 10.0.0
  */
 class OAuthIntrospectionValidator_Hardening_Test extends TestBase {
 

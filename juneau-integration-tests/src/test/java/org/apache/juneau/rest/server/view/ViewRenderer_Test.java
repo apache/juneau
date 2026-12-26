@@ -44,8 +44,6 @@ import org.junit.jupiter.api.*;
  * real template files for the renderer to dispatch to, so the renderer fails with a 500 — but
  * a 500 from the renderer is categorically different from a 200 with Juneau-bean HTML content
  * that would appear if the catch-all serializer ran first.
- *
- * @since 10.0.0
  */
 class ViewRenderer_Test extends TestBase {
 

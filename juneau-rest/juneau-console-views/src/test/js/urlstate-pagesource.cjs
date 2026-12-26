@@ -83,4 +83,18 @@ window.location.search = '';
 out.currentAbsent = U.currentDirective('sw') === undefined;
 out.currentUnregistered = U.currentDirective('unknown') === undefined;
 
+// clean-address: syncPage leaves the address bar alone, a normal call still writes
+window.location.search = '?other=1';
+const before = histCalls.length;
+out.cleanSyncReturned = U.syncPage({ clean: true });
+out.cleanWroteNothing = histCalls.length === before;
+out.normalSyncStillWrites = U.syncPage({ clean: false }) === true && histCalls.length === before + 1;
+
+// tab(...) with grammar and query characters round-trips through encode/decode
+const tabs = ['a;b)c', 'x&y=z#w+v', '100%', 'tab (one)', 'a,b=c'];
+out.tabRoundTrips = tabs.every(function (t) {
+	const enc = U.encode({ tab: t, filters: [], search: '', sort: [] });
+	return U.decode(enc).tab === t;
+});
+
 process.stdout.write(JSON.stringify(out));

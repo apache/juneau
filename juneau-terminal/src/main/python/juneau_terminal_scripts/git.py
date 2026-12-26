@@ -75,33 +75,33 @@ def _ticker():
     return getattr(jr, "tick", None)
 
 
-def _polled(cmd, cwd, input, pipe, text, tick):
-    stdin = subprocess.PIPE if input is not None else None
+def _polled(cmd, cwd, data, pipe, text, tick):
+    stdin = subprocess.PIPE if data is not None else None
     with subprocess.Popen(cmd, cwd=cwd, env=env(), stdin=stdin, stdout=pipe, stderr=pipe, **text) as proc:
         while True:
             try:
                 # communicate, not wait: it drains the pipes, so a chatty command can't block on a full one.
-                out, err = proc.communicate(input, timeout=POLL_SECONDS)
+                out, err = proc.communicate(data, timeout=POLL_SECONDS)
                 return proc.returncode, out, err
             except subprocess.TimeoutExpired:
-                input = None   # already being sent; a second communicate(input) raises ValueError
+                data = None   # already being sent; a second communicate(data) raises ValueError
                 tick()
 
 
-def _run(cmd, *, cwd=".", input=None, capture=True, binary=False):
+def _run(cmd, *, cwd=".", data=None, capture=True, binary=False):
     """
     The one subprocess entry point.  A git that can't start gives Result(False, 127, err=str(e)).  binary=True reads
-    out (and takes input) as bytes; err is still decoded.  Polled under an active console (see the module docstring).
+    out (and takes data) as bytes; err is still decoded.  Polled under an active console (see the module docstring).
     """
     pipe = subprocess.PIPE if capture else None
     text = {} if binary else {"text": True, "errors": "replace"}
     tick = _ticker()
     try:
         if tick is None:
-            done = subprocess.run(cmd, cwd=cwd, env=env(), input=input, stdout=pipe, stderr=pipe, **text)
+            done = subprocess.run(cmd, cwd=cwd, env=env(), input=data, stdout=pipe, stderr=pipe, **text)
             code, out, err = done.returncode, done.stdout, done.stderr
         else:
-            code, out, err = _polled(cmd, cwd, input, pipe, text, tick)
+            code, out, err = _polled(cmd, cwd, data, pipe, text, tick)
     except OSError as e:
         return Result(False, 127, out=b"" if binary else "", err=str(e))
     if binary:
@@ -218,7 +218,7 @@ def has_upstream(repo=".", branch=None):
     """True when branch (default: the current one) has an upstream.  Raises GitError when git can't run or repo isn't
     a repository, so False only ever means "no upstream"."""
     _require_repo(repo)
-    ref = f"{branch}@{{upstream}}" if branch else "@{upstream}"
+    ref = f"{branch}@{{upstream}}" if branch else "@{upstream}"  # NOSONAR python:S1192 - a git ref spelled out where it is used
     return _run(["git", "rev-parse", "--abbrev-ref", "--symbolic-full-name", ref], cwd=repo).ok
 
 
@@ -226,7 +226,7 @@ def ahead_behind(repo=".", *, fetch):
     """(ahead, behind, err) against the upstream.  fetch=True runs `git fetch -q` first.  Any failure gives
     (None, None, err); no upstream gives (None, None, "no upstream").  Raises GitError when repo isn't a repository."""
     if not has_upstream(repo):
-        return None, None, "no upstream"
+        return None, None, "no upstream"  # NOSONAR python:S1192 - an error text compared where it is produced and consumed
     if fetch:
         result = _run(["git", "fetch", "-q"], cwd=repo)
         if not result.ok:
@@ -308,15 +308,15 @@ def _to_sinks(jr, text):
         sinks.close()
 
 
-def _write(cmd, repo, *, input=None, capture=False):
+def _write(cmd, repo, *, data=None, capture=False):
     _base.remember(" ".join(cmd[:2]))
     jr = _base.jr()
     if _quiet(jr) and not capture:
-        result = _run(cmd, cwd=repo, input=input, capture=True)
+        result = _run(cmd, cwd=repo, data=data, capture=True)
         _to_sinks(jr, result.out + result.err)
         return Result(result.ok, result.code)
     console = jr is not None and jr.console_active()
-    result = _run(cmd, cwd=repo, input=input, capture=capture or console)
+    result = _run(cmd, cwd=repo, data=data, capture=capture or console)
     if console and not capture:
         level = "info" if result.ok else "error"
         for line in (result.out + result.err).splitlines():
@@ -339,7 +339,7 @@ def _warn(text):
 def commit_index(message, repo=".", *, stdin=False, capture=False):
     """Commit the index exactly as found: `git commit -m <message>`, or `git commit -F -` with the message on stdin."""
     if stdin:
-        return _write(["git", "commit", "-F", "-"], repo, input=message, capture=capture)
+        return _write(["git", "commit", "-F", "-"], repo, data=message, capture=capture)
     return _write(["git", "commit", "-m", message], repo, capture=capture)
 
 
@@ -424,7 +424,7 @@ def stash_entry_ref(repo, sha):
     return None
 
 
-def restore_stash_index(repo, sha):
+def restore_stash_index(repo, sha):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
     """
     Re-apply stash sha's staged changes (its index commit against its base) to the index and the working tree, all or
     nothing, then drop that stash entry.  This is `git stash pop --index` except that a staged deletion the rebased
@@ -435,7 +435,7 @@ def restore_stash_index(repo, sha):
     holds the warning).
     """
     def git(*argv, stdin=None):
-        return _run(["git", "--literal-pathspecs", *argv], cwd=repo, input=stdin, binary=True)
+        return _run(["git", "--literal-pathspecs", *argv], cwd=repo, data=stdin, binary=True)
 
     def names(out):
         return [os.fsdecode(n) for n in out.split(b"\0") if n]
@@ -492,7 +492,7 @@ class KeepIndex:
     hint: tuple = ()
 
 
-def rebase_keeping_index(repo=".", *, fetch=True, merges=False, exempt=()):
+def rebase_keeping_index(repo=".", *, fetch=True, merges=False, exempt=()):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
     """
     Rebase the branch onto its upstream and bring the staged (reviewed) changes back staged, with the reviewed blobs.
     In order: refuse on unreviewed_paths(repo, exempt=exempt) before anything is stashed; fetch (when fetch); stop at
@@ -507,7 +507,7 @@ def rebase_keeping_index(repo=".", *, fetch=True, merges=False, exempt=()):
         return KeepIndex(False, "refused", reason=reason, hint=hint)
     if current_branch(repo) is None:
         return KeepIndex(False, "error", reason="detached HEAD: there is no branch to rebase")
-    ahead, behind, err = ahead_behind(repo, fetch=fetch)
+    _, behind, err = ahead_behind(repo, fetch=fetch)
     if err == "no upstream":
         return KeepIndex(True, "no-upstream", reason="no upstream branch configured")
     if err:

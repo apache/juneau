@@ -27,8 +27,6 @@ import org.springframework.context.annotation.AnnotationConfigApplicationContext
 /**
  * Tests that {@link Rest#children() @Rest(children)} sub-resources of a {@link SpringRestServlet} group resolve both
  * Spring-context-only beans (via the root's {@link SpringBeanStore}) and the group's own {@link Bean @Bean} methods.
- *
- * @since 10.0.0
  */
 @org.apache.juneau.testing.SpringbootTest
 @SuppressWarnings({

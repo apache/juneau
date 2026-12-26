@@ -85,8 +85,6 @@ import org.apache.juneau.rest.server.processor.*;
  * 	<li class='ja'>{@link Rest#mixinDefs()}
  * 	<li class='ja'>{@link Rest#mixins()}
  * </ul>
- *
- * @since 10.0.0
  */
 @Target({})
 @Retention(RUNTIME)
@@ -137,7 +135,6 @@ public @interface Mixin {
 	 * </p>
 	 *
 	 * @return The annotation value.
-	 * @since 10.0.0
 	 */
 	boolean mergeIntoHost() default false;
 

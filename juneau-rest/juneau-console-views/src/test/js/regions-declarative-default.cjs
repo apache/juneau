@@ -255,7 +255,7 @@ function load(opts) {
 		};
 		await R.defaultPopulate(ctx, container);
 		out.t16g_fetchDeclaredNotCalledWhenCtxDataSet = fetchDeclaredCalls === 0;
-		out.t16g_paintedFromCtxData = container.textContent.indexOf('preset-value') >= 0;
+		out.t16g_paintedFromCtxData = container.textContent.includes('preset-value');
 	}
 
 	// =================================================================================================================
@@ -274,8 +274,8 @@ function load(opts) {
 		await H.flush();
 		const keys = Object.keys(ctx.data).sort((a, b) => Number(a > b) - Number(a < b));
 		out.t16h_ctxDataKeys = keys; // must be exactly ['count','status'] - no contractVersion/status(transport)/ok/text
-		out.t16h_noEnvelopeLeak = keys.indexOf('contractVersion') < 0 && keys.indexOf('fields') < 0;
-		out.t16h_noTransportLeak = keys.indexOf('ok') < 0 && keys.indexOf('text') < 0;
+		out.t16h_noEnvelopeLeak = !keys.includes('contractVersion') && !keys.includes('fields');
+		out.t16h_noTransportLeak = !keys.includes('ok') && !keys.includes('text');
 	}
 
 	// =================================================================================================================
@@ -405,7 +405,7 @@ function load(opts) {
 		out.t12_containerConnectedBeforeCall = env.document.contains(detachedContainer);
 		await R.defaultPopulate(handBuiltCtx, detachedContainer);
 		out.t12_fetchDeclaredCalledOnce = fetchDeclaredCalled === 1;
-		out.t12_painted = detachedContainer.textContent.indexOf('from-hand-built-fetch') >= 0;
+		out.t12_painted = detachedContainer.textContent.includes('from-hand-built-fetch');
 		out.t12_containerStillDetached = !env.document.contains(detachedContainer);
 		out.t12_html = serializeChildren(detachedContainer);
 	}

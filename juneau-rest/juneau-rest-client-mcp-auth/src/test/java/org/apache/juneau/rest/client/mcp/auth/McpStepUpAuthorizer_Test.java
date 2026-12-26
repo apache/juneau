@@ -30,8 +30,6 @@ import org.junit.jupiter.api.*;
 
 /**
  * Tests for {@link McpStepUpAuthorizer} (SEP-2350 client step-up state machine).
- *
- * @since 10.0.0
  */
 class McpStepUpAuthorizer_Test extends TestBase {
 

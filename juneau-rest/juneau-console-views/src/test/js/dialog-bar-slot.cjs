@@ -56,7 +56,7 @@ if (!viewsJsPath || !consoleJsPath) {
 
 function matchesClassToken(node, tok) {
 	const raw = ' ' + (node.className || node.getAttribute('class') || '') + ' ';
-	return raw.indexOf(' ' + tok + ' ') >= 0;
+	return raw.includes(' ' + tok + ' ');
 }
 
 function matchesAttrToken(node, name, value) {
@@ -67,7 +67,7 @@ function matchesAttrToken(node, name, value) {
 
 function elMatches(node, sel) { // NOSONAR javascript:S3776 -- linear test scenario; complexity is inherent
 	if (node?.nodeType !== 1) return false;
-	if (sel.indexOf(',') >= 0)
+	if (sel.includes(','))
 		return sel.split(',').some(function (part) { return elMatches(node, part.trim()); });
 	let rest = sel.trim();
 	const tm = /^[a-zA-Z][\w-]*/.exec(rest);
@@ -299,7 +299,7 @@ const sandbox = {
 };
 
 // NOSONAR javascript:S1523 -- this harness's entire purpose is to load the production runtime under test (a
-// repo-local file path from argv, not attacker-controlled input) into an isolated VM sandbox; that IS the test.
+// repo-local file path from argv, not caller-supplied input) into an isolated VM sandbox; that IS the test.
 if (rendersJsPath)
 	vm.runInNewContext(fs.readFileSync(path.resolve(rendersJsPath), 'utf8'), sandbox, { filename: 'juneau-renders.js' }); // NOSONAR javascript:S1523 -- harness evaluates the module's own bundled script, a fixed local file
 vm.runInNewContext(fs.readFileSync(path.resolve(viewsJsPath), 'utf8'), sandbox, { filename: 'juneau-views.js' }); // NOSONAR javascript:S1523 -- harness evaluates the module's own bundled script, a fixed local file

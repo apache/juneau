@@ -82,8 +82,6 @@ import org.apache.juneau.commons.bean.*;
  * 	<li class='jc'>{@link RowAction}
  * 	<li class='jc'>{@link ActionResult}
  * </ul>
- *
- * @since 10.0.0
  */
 @BeanType(properties="contractVersion,actions")
 public final class BulkMutateDef {

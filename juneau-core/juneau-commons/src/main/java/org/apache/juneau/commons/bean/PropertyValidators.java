@@ -35,7 +35,6 @@ import java.util.concurrent.atomic.*;
  *
  * @see PropertyValidator
  * @see PropertyValidatorFactory
- * @since 10.0.0
  */
 public final class PropertyValidators {
 

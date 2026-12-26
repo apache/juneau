@@ -75,7 +75,7 @@ const pinnedResult = C.validateView(
 	{ schemaVersion: 2, visible: ['B', 'C'], order: ['B', 'A', 'C'], labels: {}, formats: {} },
 	catalog
 );
-out.b_pinnedForcedVisible = pinnedResult.ok && pinnedResult.view.visible.indexOf('A') >= 0;
+out.b_pinnedForcedVisible = pinnedResult.ok && pinnedResult.view.visible.includes('A');
 out.b_pinnedOk = pinnedResult.ok;
 
 // ---- c) ≥1 visible — all-hidden blob is repaired (first catalog column forced visible) ----

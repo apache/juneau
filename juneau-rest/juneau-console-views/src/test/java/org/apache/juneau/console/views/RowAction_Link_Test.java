@@ -51,6 +51,11 @@ class RowAction_Link_Test extends TestBase {
 		assertThrows(IllegalArgumentException.class, iconOnly::toMap);
 	}
 
+	@Test void a04b_hrefOnlyActionWithNoLabelOrIcon_needsLabel() {
+		var nameless = RowDetail.inline().action(RowAction.link("o","/a"));
+		assertThrows(IllegalArgumentException.class, nameless::toMap);
+	}
+
 	@Test void a05_rowMenu_ignoresLinkActions() {
 		var t = TableSpec.create("t").dataUrl("/rows").columns(Column.create("id"))
 			.rowActions(RowAction.link("o", "/a/{id}").label("Open"));

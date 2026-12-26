@@ -145,14 +145,14 @@ def hint(lines):
 
 class _NullStep:
     status = "ok"
-    exit = None
+    exit = None  # NOSONAR python:S5806 - mirrors juneau_terminal.Step.exit
     summary = None
 
     def fail(self, exit=None):  # NOSONAR python:S5806 - mirrors juneau_terminal.Step.fail
-        pass
+        """Mirrors juneau_terminal.Step.fail: in a plain run there is no row to mark."""
 
     def skip(self, reason=None):
-        pass
+        """Mirrors juneau_terminal.Step.skip: in a plain run there is no row to mark."""
 
     def warn(self, text):
         """Mirrors juneau_terminal.Step.warn: in a plain run the text is printed."""
@@ -172,10 +172,10 @@ class _NullUnit:
     status = "ok"
 
     def dot(self, outcome):
-        pass
+        """Mirrors juneau_terminal.UnitHandle.dot: in a plain run there is no bar to draw."""
 
     def fail(self):
-        pass
+        """Mirrors juneau_terminal.UnitHandle.fail: in a plain run there is no bar to mark."""
 
 
 @contextlib.contextmanager
@@ -186,7 +186,10 @@ def step(id, title, *, n=None, parent=None, label=None):  # NOSONAR python:S5806
     if jr is None:
         yield _NullStep()
         return
-    num = (n if n is not None else 1) if parent is not None else _next_n(n)
+    if parent is None:
+        num = _next_n(n)
+    else:
+        num = n if n is not None else 1
     with jr.step(id, num, title, parent=parent, label=label) as s:
         _open_steps.append(id)
         try:
@@ -220,7 +223,7 @@ def _slug(title):
     return re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:60] or "step"
 
 
-def cmd(cmd, *, title, id=None, n=None, tool=None, cwd=None, env=None, capture=False, tty=False,  # NOSONAR python:S5806
+def cmd(cmd, *, title, id=None, n=None, tool=None, cwd=None, env=None, capture=False, tty=False,  # NOSONAR python:S5806 - id= is the public keyword name callers pass; renaming it would break them
         summarize=None, input=None, parent=None, label=None, reports=True, bar=None, grace=None):
     """Run cmd as one step.  parent (a step id) makes it a child row of that step; its n defaults to 1, as step()'s
     does, and a plain run just runs it.  label is the row's short console label.  Under markers or the console it goes through jr.run_tool with the named parser (or a
@@ -241,8 +244,11 @@ def cmd(cmd, *, title, id=None, n=None, tool=None, cwd=None, env=None, capture=F
         raise ValueError("input= cannot be combined with tty=True")
     _base.remember(title)
     if routed() or (summarize is not None and _base.jr() is not None):
-        num = (n if n is not None else 1) if parent is not None else _next_n(n)
-        id = id or _slug(title)
+        if parent is None:
+            num = _next_n(n)
+        else:
+            num = n if n is not None else 1
+        id = id or _slug(title)  # NOSONAR python:S5806 - the id= parameter keeps its public name
         if id == parent:    # a command titled like its step: the same id would end (and draw) the step's own row twice
             id = f"{id[:60]}-run"
         return _routed(cmd, title=title, id=id, n=num, parent=parent, tool=tool, cwd=cwd,
@@ -250,21 +256,21 @@ def cmd(cmd, *, title, id=None, n=None, tool=None, cwd=None, env=None, capture=F
                        reports=reports, bar=bar, grace=grace)
     if parent is None:
         _next_n(n)
-    return _plain(cmd, cwd=cwd, env=env, capture=capture, input=input)
+    return _plain(cmd, cwd=cwd, env=env, capture=capture, data=input)
 
 
 _cmd = cmd  # gate()'s first parameter is also called cmd
 
 
-def _plain(cmd, *, cwd, env, capture, input=None):
+def _plain(cmd, *, cwd, env, capture, data=None):
     t0 = time.monotonic()
     text = capture or None
     try:
-        if input is None:
+        if data is None:
             done = subprocess.run(cmd, cwd=cwd, env=env, capture_output=capture, text=text,
                                   errors="replace" if capture else None)
         else:   # bytes input needs a binary pipe; decode the captured streams ourselves
-            done = subprocess.run(cmd, cwd=cwd, env=env, capture_output=capture, input=input)
+            done = subprocess.run(cmd, cwd=cwd, env=env, capture_output=capture, input=data)
     except OSError as e:
         return Result(False, 127, err=str(e), ms=int((time.monotonic() - t0) * 1000))
     out, err = done.stdout or "", done.stderr or ""
@@ -351,7 +357,7 @@ def child_env(*, strip_protocol=True, keep=("JUNEAU_TERMINAL_PY",)):
     JUNEAU_PUSH_ACTIVE and every JUNEAU_TERMINAL_* variable, except those in keep."""
     env = dict(os.environ)
     if strip_protocol:
-        for key in list(env):
+        for key in list(env):  # NOSONAR python:S7504 - entries are deleted while looping
             if key not in keep and (key in PROTOCOL_ENV or key == PUSH_ACTIVE_ENV or key.startswith("JUNEAU_TERMINAL_")):
                 del env[key]
     return env
@@ -435,13 +441,18 @@ _run_checks = checks     # Session.checks's parameter of the same name hides it
 
 def _print_verdicts(verdicts):
     for name, v in verdicts.items():
-        say(f"{_VERDICT_ICON[v.status]} {name}" + (f": {v.reason}" if v.status != "pass" and v.reason else ""),
-            "info" if v.status == "pass" else "warn" if v.status == "warn" else "error")
+        if v.status == "pass":
+            level = "info"
+        elif v.status == "warn":
+            level = "warn"
+        else:
+            level = "error"
+        say(f"{_VERDICT_ICON[v.status]} {name}" + (f": {v.reason}" if v.status != "pass" and v.reason else ""), level)
     for line in _checks.summary(verdicts)[2]:
         say(f"  {line}", "error")
 
 
-class _SessionFailed(BaseException):
+class _SessionFailed(BaseException):  # NOSONAR python:S5709 - must not be an Exception subclass: a script's broad exception handler would swallow it
     """Raised by Session.fail; only session() catches it.  BaseException, so a script's `except Exception` can't
     swallow it."""
 
@@ -574,8 +585,8 @@ def repo_key(repo="."):
 
 
 @contextlib.contextmanager
-def session(title, *, header=(), lines=(), bell=False, sound=False, silence_env=(), mode=None, project=None, repo=".",
-            exit=True, plan=None, history_key=None, run=None, dividers=(), history_alias=None):
+def session(title, *, header=(), lines=(), bell=False, sound=False, silence_env=(), mode=None, project=None, repo=".",  # NOSONAR python:S3776 python:S107 - keyword-only options of the public entry point; orchestration flow kept in one function; splitting would only scatter it
+            exit=True, plan=None, history_key=None, run=None, dividers=(), history_alias=None):  # NOSONAR python:S5806 - exit= is the public keyword
     """
     One script run: the run marker, the console view when requested, a SIGTERM handler, and on every path the summary,
     exactly one done marker, the bell and the sound.  ok exits 0, s.fail(msg)/s.require() 1, Ctrl-C or SIGTERM 130, any
@@ -614,14 +625,19 @@ def session(title, *, header=(), lines=(), bell=False, sound=False, silence_env=
                 jr.session(title, header, lines=tuple(lines), repo=repo, **keyed, **alias)
             if plan is not None:
                 s.plan(plan, run=run, dividers=dividers)
-            yield s
+            yield s  # NOSONAR python:S9152 - every exception thrown in at the yield is handled below; the code after it is the bookkeeping that ends the session
         except _SessionFailed:
             status, code = "fail", 1
         except KeyboardInterrupt:
             say("\n❌ Cancelled.", "error")
             status, code = "cancelled", 130
-        except SystemExit as e:
-            code = e.code if isinstance(e.code, int) else (0 if e.code is None else 1)
+        except SystemExit as e:  # NOSONAR python:S5754 - the code is recorded here and raised again as SystemExit(code) at the end when exit=True
+            if isinstance(e.code, int):
+                code = e.code
+            elif e.code is None:
+                code = 0
+            else:
+                code = 1
             if e.code is not None and not isinstance(e.code, int):
                 say(f"\n❌ ERROR: {e.code}", "error")
             status = "ok" if code == 0 else "fail"

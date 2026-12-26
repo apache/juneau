@@ -1949,7 +1949,7 @@ class LiveTest(unittest.TestCase):
                   *[cls("a") for _ in range(100)])
         subs = self.live.region(self.board, 39, 8)[1:]
         self.assertEqual(len(subs), 1)
-        self.assertTrue(jr._vlen(subs[0]) <= 39, subs)
+        self.assertLessEqual(jr._vlen(subs[0]), 39, subs)
         self.assertTrue(subs[0].startswith("    " + "测试" * 4 + "测  "), subs[0])
 
     def test_close_is_idempotent_and_stops_redraws(self):
@@ -2468,12 +2468,12 @@ class RobustnessTest(unittest.TestCase):
         console.sinks.console = "none"
         order = []
         console.pause.side_effect = lambda: order.append("pause")
+        sinks = jr.Sinks(console="none")
         with mock.patch.object(jr, "_console", console), \
                 mock.patch.object(jr, "_terminate_group", side_effect=lambda p, grace=None: kill(order, p, grace)), \
                 mock.patch.object(jr.select, "select", side_effect=KeyboardInterrupt), \
                 self.assertRaises(KeyboardInterrupt):
-            jr.run_tool([sys.executable, "-c", "pass"], "generic", "t", "T",
-                        sinks=jr.Sinks(console="none"))
+            jr.run_tool([sys.executable, "-c", "pass"], "generic", "t", "T", sinks=sinks)
         self.assertEqual(order[:2], ["pause", "kill"])
 
     def test_ctrl_c_pauses_with_signals_ignored_and_a_failing_pause_still_kills_the_child(self):
@@ -2487,13 +2487,15 @@ class RobustnessTest(unittest.TestCase):
 
         console.screen.pause = pause
         before = (signal.getsignal(signal.SIGINT), signal.getsignal(signal.SIGTERM))
+        sinks = jr.Sinks(console="none")
         with mock.patch.object(jr, "_console", console), \
                 mock.patch.object(jr, "_terminate_group", side_effect=lambda p, grace=None: kill(seen, p, grace)), \
                 mock.patch.object(jr.select, "select", side_effect=KeyboardInterrupt), \
                 self.assertRaises(KeyboardInterrupt):
-            jr.run_tool([sys.executable, "-c", "pass"], "generic", "t", "T", sinks=jr.Sinks(console="none"))
+            jr.run_tool([sys.executable, "-c", "pass"], "generic", "t", "T", sinks=sinks)
         self.assertEqual(seen[:2], [signal.SIG_IGN, "kill"])
-        self.assertEqual((signal.getsignal(signal.SIGINT), signal.getsignal(signal.SIGTERM)), before)
+        after = (signal.getsignal(signal.SIGINT), signal.getsignal(signal.SIGTERM))
+        self.assertEqual(after, before)
 
     def test_a_non_interrupt_error_in_the_read_loop_does_not_leave_the_child_running(self):
         children = []
@@ -2503,12 +2505,12 @@ class RobustnessTest(unittest.TestCase):
             children.append(real_popen(*args, **kwargs))
             return children[-1]
 
+        sinks = jr.Sinks(console="none")
         try:
             with mock.patch.object(jr.subprocess, "Popen", side_effect=spawn), \
                     mock.patch.object(jr.select, "select", side_effect=RuntimeError("renderer")), \
                     self.assertRaises(RuntimeError):
-                jr.run_tool([sys.executable, "-c", "import time; time.sleep(30)"], "generic", "t", "T",
-                            sinks=jr.Sinks(console="none"))
+                jr.run_tool([sys.executable, "-c", "import time; time.sleep(30)"], "generic", "t", "T", sinks=sinks)
             self.assertEqual(len(children), 1)
             self.assertIsNotNone(children[0].poll())
         finally:
@@ -2775,8 +2777,9 @@ class HintTest(RowCase):
         with mock.patch.dict(os.environ, {"TERMINAL_MARKERS": ""}), mock.patch.dict(sys.modules, {"juneau_terminal": jr}):
             jr._console = jr.subscribe(jr.Console(jr.Sinks(console="board"), stream=out))
             self.assertEqual(jr._console.board.detail, "actionable")
+            session = run.Session()
             with self.assertRaises(run._SessionFailed):
-                run.Session().fail("❌ No.", hint=["   try this"])
+                session.fail("❌ No.", hint=["   try this"])
             jr._console.close()
         self.assertIn("   try this", out.getvalue())
 
@@ -3024,12 +3027,21 @@ class StickyHeaderTest(unittest.TestCase):
                 board = jr.Board(clock=Clock())
                 board.apply("plan", {"ids": ["build"], "labels": {"build": "Compile"}})
                 console = mock.Mock(mode="live", board=board, header_blocks=[], sticky=[])
-                with self.assertRaises(error), mock.patch.object(jr, "_console", console), jr.handoff() as env:
-                    Path(env["JUNEAU_TERMINAL_HANDBACK"]).write_text(json.dumps([["build", "fail", "Compile"]]))
-                    raise error()
+                outcomes = json.dumps([["build", "fail", "Compile"]])
+
+                def handoff_that_wrote_then_raised():
+                    with mock.patch.object(jr, "_console", console), jr.handoff() as env:
+                        Path(env["JUNEAU_TERMINAL_HANDBACK"]).write_text(outcomes)
+                        raise error()
+
+                def handoff_that_raised():
+                    with mock.patch.object(jr, "_console", console), jr.handoff():
+                        raise error()                                   # Ctrl-C before the child wrote anything
+                with self.assertRaises(error):
+                    handoff_that_wrote_then_raised()
                 self.assertEqual(board.handed_back, {"build": "fail"})
-                with self.assertRaises(error), mock.patch.object(jr, "_console", console), jr.handoff():
-                    raise error()                                       # Ctrl-C before the child wrote anything
+                with self.assertRaises(error):
+                    handoff_that_raised()
                 console.log_only.assert_not_called()
 
     def test_a_missing_or_malformed_handback_counts_nothing_and_notes_once(self):

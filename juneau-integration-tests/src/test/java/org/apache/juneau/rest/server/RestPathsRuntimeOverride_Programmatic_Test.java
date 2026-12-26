@@ -30,8 +30,6 @@ import org.junit.jupiter.api.*;
  * <p>
  * See {@link RestContext#getPaths()} for the full precedence order
  * (programmatic &gt; getter &gt; annotation default).
- *
- * @since 10.0.0
  */
 class RestPathsRuntimeOverride_Programmatic_Test extends TestBase {
 

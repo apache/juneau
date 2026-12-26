@@ -46,8 +46,6 @@ import freemarker.template.*;
  * {@code <@scripts phase="after-toolkit">} lands scripts <b>between</b> the toolkit JS and the page-local
  * {@code <@page init=>} scripts (e.g. {@code one.js}). Any other slot rejects {@code phase=}; an
  * unrecognized value is rejected fail-closed.
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S1192" // Duplicated literals read more clearly inline than as constants

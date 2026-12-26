@@ -27,8 +27,6 @@ import java.util.*;
  * The predicate never receives a parsed tree: only the already-split literal string arguments the parser produced
  * (for example, {@code $myOp(a,b)} yields {@code ["a","b"]}).  This keeps the raw-string boundary intact &mdash; no
  * parse tree crosses into caller code.
- *
- * @since 10.0.0
  */
 @FunctionalInterface
 public interface SearchPredicate {

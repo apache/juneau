@@ -196,12 +196,12 @@ async function run(opts) {
 		region.closest('[data-juneau-row-id]')?.getAttribute('data-juneau-row-id') === ROW_ID; // NOSONAR javascript:S7761 -- deliberately asserts the literal data-juneau-row-id attribute name consumers resolve
 
 	// End to end: the region's declared `{id}` url was substituted with the REAL id.
-	out.regionFetchedSubstitutedUrl = ok.fetches.indexOf('/scripts/' + ROW_ID + '/source') >= 0;
-	out.regionNeverFetchedNull = !ok.fetches.some(function (u) { return u.indexOf('/null/') >= 0; });
-	out.regionNeverFetchedLiteralTemplate = !ok.fetches.some(function (u) { return u.indexOf('{id}') >= 0; });
+	out.regionFetchedSubstitutedUrl = ok.fetches.includes('/scripts/' + ROW_ID + '/source');
+	out.regionNeverFetchedNull = !ok.fetches.some(function (u) { return u.includes('/null/'); });
+	out.regionNeverFetchedLiteralTemplate = !ok.fetches.some(function (u) { return u.includes('{id}'); });
 
 	// The panel's own detail GET is substituted too - proof the fixture drove the real expand path, not a stub.
-	out.panelFetchedItsOwnDetailUrl = ok.fetches.indexOf('/scripts/' + ROW_ID) >= 0;
+	out.panelFetchedItsOwnDetailUrl = ok.fetches.includes('/scripts/' + ROW_ID);
 
 	// --- CONTROL 1: the containment gap is real, so the stamp is load-bearing ------------------------------------
 	out.gap_panelIsNotInsideTheRowTr = ok.fx.tr.contains(ok.fx.panel) === false;

@@ -55,7 +55,9 @@ import org.apache.juneau.console.datatables.*;
  * 	<li>Each {@code order[i]} resolves through {@code columns[i]} to a {@link org.apache.juneau.commons.beanquery.BeanQuery.Builder#sort(String) sort} /
  * 		{@link org.apache.juneau.commons.beanquery.BeanQuery.Builder#sortDesc(String) sortDesc} entry; duplicate keys keep the first occurrence.
  * 	<li>{@code start}/{@code length} become the {@link org.apache.juneau.commons.beanquery.BeanQuery.Builder#page(int,int) page} window
- * 		({@code length=-1} means all rows; a negative {@code start} is clamped to {@code 0}).
+ * 		({@code length=-1} is passed through as an unbounded page request, which the session's {@code maxLimit} then
+ * 		clamps &mdash; it never means "all rows" unless the row count is within that limit; a negative {@code start} is
+ * 		clamped to {@code 0}).
  * 	<li>Counts are always requested ({@link CountRequest#BOTH}); the context's own {@code CountPolicy} still wins.
  * </ul>
  *
@@ -96,8 +98,6 @@ import org.apache.juneau.console.datatables.*;
  * 	var <jv>page</jv> = <jv>session</jv>.find(<jv>guarded</jv>);
  * 	<jk>return</jk> DataTablesResults.&lt;Release&gt;create().setDraw(<jv>request</jv>.getDraw()).setData(<jv>page</jv>.rows());
  * </p>
- *
- * @since 10.0.0
  */
 @SuppressWarnings({
 	"java:S3776" // Cognitive complexity acceptable: query translation walks each DataTables request section in one pass.
@@ -178,6 +178,9 @@ public class DataTablesQuery {
 		var order = request.getOrder();
 		var declared = context.columns();
 
+		if (columns != null && columns.stream().anyMatch(c -> c == null))
+			throw new BeanQuerySyntaxException(BeanQuerySyntaxException.Code.UNKNOWN_COLUMN, "Column entry is missing.");
+
 		// Caps are checked before any column is resolved.
 		var columnCount = columns == null ? 0 : columns.size();
 		var orderCount = order == null ? 0 : order.size();
@@ -247,6 +250,11 @@ public class DataTablesQuery {
 		if (order != null && columns != null) {
 			var seen = new LinkedHashSet<String>();
 			for (var o : order) {
+				if (o == null)
+					throw new BeanQuerySyntaxException(BeanQuerySyntaxException.Code.UNKNOWN_COLUMN, "Order entry is missing.");
+				// A blank direction means the sort was cleared on the client; such an entry does not order anything.
+				if (o.getDir() != null && o.getDir().isBlank())
+					continue;
 				var key = resolveOrderKey(o, columns, declared);
 				if (key != null && seen.add(key)) {
 					if (eqic(o.getDir(), "desc"))
@@ -257,7 +265,7 @@ public class DataTablesQuery {
 			}
 		}
 
-		// Paging: length=-1 means all rows (passed through); a negative start is clamped rather than rejected.
+		// Paging: length=-1 is passed through as an unbounded request that the session's maxLimit clamps; a negative start is clamped rather than rejected.
 		b.page(Math.max(request.getStart(), 0), request.getLength());
 
 		// Counts: always requested; the context's own CountPolicy (NONE/MATCHED) still wins.

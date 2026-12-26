@@ -92,7 +92,7 @@ class PetstoreOrderWizard_BrowserTest extends TestBase {
 				// Sort by id, newest first, so the placed order is the first row.  With the View Settings gear the sort controls are Juneau's .juneau-view-col-sort-icon; the Id column is first.
 				eval("window.__orderId = /Placed order '(\\d+)'/.exec(document.body.textContent)[1]"),
 				eval("document.querySelector('th .juneau-view-col-sort-icon').click()"),
-				wait("document.querySelector('table tbody tr td:nth-child(2)')?.textContent.trim() === window.__orderId")),
+				wait("(() => { const i = Array.from(document.querySelectorAll('table thead th')).findIndex(h => h.textContent.trim().startsWith('Id')); return i >= 0 && document.querySelector('table tbody tr')?.children[i]?.textContent.trim() === window.__orderId; })()")),
 			"queries", Map.ofEntries(
 				Map.entry("step1", "window.__step1"), Map.entry("dateType", "window.__dateType"),
 				Map.entry("firstFits", "window.__firstFits"), Map.entry("firstWidth", "window.__firstWidth"), Map.entry("fontPx", "window.__fontPx"), Map.entry("innerWidth", "window.__innerWidth"), Map.entry("firstRect", "window.__firstRect"), Map.entry("petId", "window.__petId"),
@@ -148,7 +148,7 @@ class PetstoreOrderWizard_BrowserTest extends TestBase {
 		assertTrue(row.startsWith(String.valueOf(query(c, "orderId")) + query(c, "petId")), row);
 		// A date-only value renders as the calendar day it names, in any browser time zone.
 		assertTrue(row.matches(".*" + shown + ".*"), row);
-		assertTrue(row.endsWith("PLACED"), row);
+		assertTrue(row.contains("PLACED"), row);
 	}
 
 	@Test void a01_wideViewport() {

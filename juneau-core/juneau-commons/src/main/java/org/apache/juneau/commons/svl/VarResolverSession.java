@@ -49,6 +49,8 @@ import org.apache.juneau.commons.utils.*;
  *
  * <h2 class='section'>Notes:</h2><ul>
  * 	<li class='warn'>This class is not guaranteed to be thread safe.
+ * 	<li class='note'>Output of vars whose {@link Var#allowRecurse()} method returns <jk>false</jk> is treated as literal
+ * 		text when it is passed through other vars.  See {@link Var#allowRecurse()}.
  * </ul>
  *
  * <h2 class='section'>See Also:</h2><ul>
@@ -178,8 +180,13 @@ public class VarResolverSession {
 			return null;
 		}
 		try {
-			var b = (v.allowNested() && body.indexOf('$') != -1) ? resolve(body) : body;
-			var r = v.doResolveValue(this, b);
+			Object r;
+			if (v.allowNested() && body.indexOf('$') != -1) {
+				var t = resolveTracked(body);
+				r = t.hasLiteral() ? v.doResolveValue(this, t.toString(), t.literal()) : v.doResolveValue(this, t.toString());
+			} else {
+				r = v.doResolveValue(this, body);
+			}
 			// HTML-doc chrome: values are escaped unless the var is an HTML passthrough, as in templates.
 			if (! state.get().htmlDocEncode || r == null || r instanceof Number || r instanceof Boolean)
 				return r;
@@ -374,20 +381,35 @@ public class VarResolverSession {
 	 * Re-resolves a var's output, enforcing the resolver's maximum recursion depth.
 	 *
 	 * @param s The string to resolve.
-	 * @return The resolved string.
+	 * @return The resolved text, recording which of it is literal text (see {@link TrackedText}).
 	 * @throws VarResolverException If the maximum recursion depth is exceeded.
 	 */
-	String resolveRecursive(String s) {
+	TrackedText resolveRecursive(String s) {
 		var st = state.get();
 		if (++st.recursionDepth > context.maxRecursionDepth) {
 			st.recursionDepth--;
 			throw new VarResolverException("Maximum variable recursion depth (%s) exceeded while resolving '%s'", context.maxRecursionDepth, abbreviate(s, 80));
 		}
 		try {
-			return resolve(s);
+			return resolveTracked(s);
 		} finally {
 			st.recursionDepth--;
 		}
+	}
+
+	/*
+	 * Same as resolve(String), but records which of the output is literal text.
+	 */
+	private TrackedText resolveTracked(String s) {
+		var t = new TrackedText();
+		var st = state.get();
+		enterResolve(st);
+		try {
+			context.compile(s).resolveTracked(this, t);
+		} finally {
+			exitResolve(st);
+		}
+		return t;
 	}
 
 	/**

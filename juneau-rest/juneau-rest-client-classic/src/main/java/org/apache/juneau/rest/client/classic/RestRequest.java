@@ -60,6 +60,7 @@ import org.apache.juneau.http.classic.header.*;
 import org.apache.juneau.http.classic.header.ContentType;
 import org.apache.juneau.http.classic.part.*;
 import org.apache.juneau.http.classic.resource.*;
+import org.apache.juneau.http.classic.response.BasicHttpException;
 import org.apache.juneau.http.remote.*;
 import org.apache.juneau.rest.client.RedirectSecurity;
 import org.apache.juneau.rest.client.classic.remote.*;
@@ -2183,11 +2184,11 @@ public class RestRequest extends MarshallingSession implements HttpUriRequest, C
 						if (thrownInstance == null) {
 							c = ci.getPublicConstructor(x -> x.hasParameterTypes(String.class)).orElse(null);
 							if (nn(c)) {
-								thrownInstance = c.<Throwable>newInstance(nn(message) ? message : response.getContent().asString());
+								thrownInstance = c.<Throwable>newInstance(ine(message) ? message : response.getContent().asString());
 							} else {
 								c = ci.getPublicConstructor(x -> x.hasParameterTypes(String.class, Throwable.class)).orElse(null);
 								if (nn(c)) {
-									thrownInstance = c.<Throwable>newInstance(nn(message) ? message : response.getContent().asString(), null);
+									thrownInstance = c.<Throwable>newInstance(ine(message) ? message : response.getContent().asString(), null);
 								} else {
 									c = ci.getPublicConstructor(cons -> cons.getParameterCount() == 0).orElse(null);
 									if (nn(c)) {
@@ -2196,6 +2197,8 @@ public class RestRequest extends MarshallingSession implements HttpUriRequest, C
 								}
 							}
 						}
+						if (thrownInstance instanceof BasicHttpException e2 && ! ine(message) && ! ine(e2.getMessage()))
+							e2.setMessage("%s", response.getContent().asAbbreviatedString(1000));
 						if (nn(thrownInstance)) {
 							if (thrownInstance instanceof Exception thrownInstance2)
 								throw thrownInstance2;

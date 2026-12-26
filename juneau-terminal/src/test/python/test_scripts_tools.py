@@ -31,7 +31,7 @@ from juneau_terminal_scripts import run, testing, tools
 TOOLS = ("mvn", "npm", "npx", "gradle", "uv")
 
 
-class ToolsCase(unittest.TestCase):
+class ToolsCase:
     def setUp(self):
         cm = testing.clean_run_env()
         cm.__enter__()
@@ -58,7 +58,7 @@ class ToolsCase(unittest.TestCase):
         return [json.loads(line) for line in self.log.read_text(encoding="utf-8").splitlines()]
 
 
-class MavenTest(ToolsCase):
+class MavenTest(ToolsCase, unittest.TestCase):
     def test_argv_and_exit_code(self):
         r = tools.maven(["-q", "verify"], cwd=self.work)
         self.assertEqual((r.ok, r.code), (True, 0))
@@ -88,7 +88,7 @@ class MavenTest(ToolsCase):
                          ("Build", "generic"))
 
 
-class PytestTest(ToolsCase):
+class PytestTest(ToolsCase, unittest.TestCase):
     def test_launcher_order(self):
         self.assertEqual(tools.pytest_cmd(self.work), list(tools.UV_PYTEST))
         (self.bin / "uv").unlink()
@@ -124,7 +124,7 @@ class PytestTest(ToolsCase):
         self.assertEqual(cmd.call_args.kwargs["tool"], "pytest")
 
 
-class PlaywrightTest(ToolsCase):
+class PlaywrightTest(ToolsCase, unittest.TestCase):
     def deps(self, *, lock_age=None):
         probe = self.work / "node_modules" / "@playwright" / "test"
         probe.mkdir(parents=True)
@@ -182,7 +182,7 @@ class PlaywrightTest(ToolsCase):
         self.assertEqual(self.calls(), [["npx", "playwright", "test", "--grep", "smoke"]])
 
 
-class NpmTest(ToolsCase):
+class NpmTest(ToolsCase, unittest.TestCase):
     def test_npm(self):
         tools.npm(["run", "build"], cwd=self.work)
         self.assertEqual(self.calls(), [["npm", "run", "build"]])
@@ -196,7 +196,7 @@ class NpmTest(ToolsCase):
         self.assertEqual(self.calls(), [["npm", "run", "build"]])
 
 
-class GradleTest(ToolsCase):
+class GradleTest(ToolsCase, unittest.TestCase):
     def test_gradle_on_path_then_gradlew(self):
         tools.gradle(["build"], cwd=self.work)
         testing.fake_tool(self.work, "gradlew", log_env="FAKE_LOG")

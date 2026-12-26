@@ -249,7 +249,7 @@ const PROBE = async function () {
 			trapFirstIsRendered: candidates.length > 0 && candidates[0].getClientRects().length > 0,
 			trapLastIsRendered: candidates.length > 0 && candidates.at(-1).getClientRects().length > 0,
 			// Header dismiss may precede the ribbon; the ribbon must still precede the form body.
-			stripPrecedesBody: order.indexOf('basics') !== -1 && order.indexOf('title') > order.indexOf('basics'),
+			stripPrecedesBody: order.includes('basics') && order.indexOf('title') > order.indexOf('basics'),
 			focusTrappedIntoDialog: p.backdrop.contains(document.activeElement)
 		};
 		// Real Tab from the last tabbable wraps back to the first, inside the layer.

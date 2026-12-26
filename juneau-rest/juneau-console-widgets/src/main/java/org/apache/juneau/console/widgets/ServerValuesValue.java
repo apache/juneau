@@ -32,8 +32,6 @@ import org.apache.juneau.commons.svl.*;
  * <p>
  * {@code cacheable} defaults to <jk>false</jk> &mdash; the provider re-runs on every reference within a render.
  * Set it <jk>true</jk> only for values that are stable across all references in a single response.
- *
- * @since 10.0.0
  */
 public final class ServerValuesValue {
 

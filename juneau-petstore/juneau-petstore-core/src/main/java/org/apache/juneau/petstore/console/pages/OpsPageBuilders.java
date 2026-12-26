@@ -80,7 +80,7 @@ public final class OpsPageBuilders {
 					Column.create("submitted").label("Submitted").render("timestamp"),
 					Column.create("state").label("State").render(PillRenders.jobState()),
 					Column.create("result.message").label("Result"))
-				.ribbon(Ribbons.standard()
+				.ribbon(Ribbons.standard().exportButtons("export-copy", "csv")
 					.create(RibbonItem.dialog("restock").title("Restock").endpoint("/console/ops/jobs/restock").method(Method.POST).form("/console/ops/jobs/restock-form"))
 					.build());
 	}
@@ -100,7 +100,7 @@ public final class OpsPageBuilders {
 					.detail(JobLogRegion.Detail.of("fieldGrid", RegionDef.Field.of("available").label("Available")))
 					.output(JobLogRegion.Output.field("available").from("row.available"))
 					.toRegion()))
-				.ribbon(Ribbons.standard().build());
+				.ribbon(Ribbons.standard().exportButtons("export-copy", "csv").build());
 	}
 
 	private static TableSpec groomRunsTable() {
@@ -113,7 +113,7 @@ public final class OpsPageBuilders {
 				.detail(RowDetail.create("/console/ops/jobs/groom-runs/{id}")
 					.region(RegionDef.create("regroom").type(RegionDef.TYPE_ROW_DETAIL).populate("petstore-regroom").allowPopulators("petstore-regroom")))
 				.columnConfig(true)
-				.ribbon(Ribbons.standard()
+				.ribbon(Ribbons.standard().exportButtons("export-copy", "csv")
 					.create(RibbonItem.dialog("groom").title("Groom").endpoint("/console/ops/jobs/groom").method(Method.POST).form("/console/ops/jobs/groom-form"))
 					.refreshId("groom-refresh")
 					.build());
@@ -127,6 +127,7 @@ public final class OpsPageBuilders {
 	public static PageSpec audit() {
 		return PageSpec.create().tab("ops/audit").toolkit("views", "datatables-buttons")
 			.table(TableSpec.create("audit").dataMode(DataMode.SERVER).dataUrl("/console/ops/audit/query")
+				.stickyHeader("40vh")
 				.operators(SearchOperatorSet.standard())
 				.defaultOrder("at", Sort.DESC)
 				.detail(RowDetails.audit())
@@ -139,6 +140,6 @@ public final class OpsPageBuilders {
 					Column.create("entityId").label("Id").searchType(SearchType.TEXT),
 					Column.create("detail").label("Detail").searchType(SearchType.TEXT))
 				.columnConfig(true)
-				.ribbon(Ribbons.standard().build()));
+				.ribbon(Ribbons.standard().exportButtons("export-copy", "csv").build()));
 	}
 }

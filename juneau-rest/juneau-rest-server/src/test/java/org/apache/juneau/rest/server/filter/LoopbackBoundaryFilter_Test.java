@@ -37,8 +37,6 @@ import jakarta.servlet.http.*;
  * Tests for {@link LoopbackBoundaryFilter} — that a refused request never reaches the chain, that the refusal is
  * rendered explicitly rather than as a silent no-op, and that an allowed request passes through with the token
  * available to the page renderer.
- *
- * @since 10.0.0
  */
 class LoopbackBoundaryFilter_Test extends TestBase {
 

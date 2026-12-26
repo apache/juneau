@@ -206,6 +206,8 @@ public class HjsonWriter extends SerializerWriter<HjsonWriter> {
 			return false;
 		if (value.contains("\n") || value.contains("\r"))
 			return false;
+		if (Character.isWhitespace(value.charAt(0)) || Character.isWhitespace(value.charAt(value.length() - 1)))
+			return false;
 		for (var i = 0; i < value.length(); i++) {
 			if (QUOTE_VALUE_CHARS.contains(value.charAt(i)))
 				return false;
@@ -299,8 +301,12 @@ public class HjsonWriter extends SerializerWriter<HjsonWriter> {
 			w("null");
 			return this;
 		}
+		// Multiline text has no escapes, so a closing delimiter or a carriage return cannot be represented.
+		// Those values use the escaped form instead.
+		if (value.contains("'''") || value.indexOf('\r') >= 0)
+			return quotedString(value);
 		w("'''");
-		w(value.replace("\r\n", "\n").replace("\r", "\n"));
+		w(value);
 		w("'''");
 		return this;
 	}

@@ -34,8 +34,6 @@ import com.sun.net.httpserver.*;
  * when one is configured via {@link OAuthIntrospectionValidator.Builder#audience(String...)} /
  * {@link OAuthIntrospectionValidator.Builder#resource(String...)}, and leaves today's active/scope-only
  * behavior unchanged when no audience is configured.
- *
- * @since 10.0.0
  */
 class OAuthIntrospectionValidator_Audience_Test extends TestBase {
 

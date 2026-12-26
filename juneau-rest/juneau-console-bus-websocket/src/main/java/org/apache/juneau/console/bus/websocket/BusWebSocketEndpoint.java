@@ -46,8 +46,6 @@ import jakarta.websocket.*;
  *   <jc>// Do not construct this class; register the endpoint instead:</jc>
  *   BusWebSockets.<jsm>register</jsm>(<jv>servletContext</jv>, JobsRest.<jsf>BUS</jsf>);
  * </p>
- *
- * @since 10.0.0
  */
 public final class BusWebSocketEndpoint extends Endpoint {
 

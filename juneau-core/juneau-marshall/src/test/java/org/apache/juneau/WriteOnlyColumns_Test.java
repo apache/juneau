@@ -18,12 +18,14 @@ package org.apache.juneau;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.nio.charset.*;
 import java.util.*;
 
 import org.apache.juneau.commons.bean.*;
 import org.apache.juneau.marshall.csv.*;
 import org.apache.juneau.marshall.html.*;
 import org.apache.juneau.marshall.cbor.*;
+import org.apache.juneau.marshall.ion.*;
 import org.apache.juneau.marshall.json.*;
 import org.apache.juneau.marshall.msgpack.*;
 import org.apache.juneau.marshall.xml.*;
@@ -31,6 +33,8 @@ import org.apache.juneau.marshall.json5.*;
 import org.apache.juneau.marshall.jsonschema.*;
 import org.apache.juneau.marshall.markdown.*;
 import org.apache.juneau.marshall.parquet.*;
+import org.apache.juneau.marshall.avro.*;
+import org.apache.juneau.marshall.smile.*;
 import org.junit.jupiter.api.*;
 
 /**
@@ -108,7 +112,7 @@ class WriteOnlyColumns_Test extends TestBase {
 
 	@Test void a08_parquet() throws Exception {
 		var bytes = ParquetSerializer.DEFAULT.write(list());
-		var text = new String(bytes, java.nio.charset.StandardCharsets.ISO_8859_1);
+		var text = new String(bytes, StandardCharsets.ISO_8859_1);
 		assertTrue(text.contains("name"), "name column expected");
 		assertFalse(text.contains("secretword"), "write-only column present in schema");
 		assertFalse(text.contains("s3cr3t"));
@@ -165,7 +169,7 @@ class WriteOnlyColumns_Test extends TestBase {
 	@Test void c01_dyna_msgpackRoundTrip() throws Exception {
 		var s = MsgPackSerializer.create().keepNullProperties().build();
 		var bytes = s.write(Dyna.create());
-		assertFalse(new String(bytes, java.nio.charset.StandardCharsets.ISO_8859_1).contains("secretword"));
+		assertFalse(new String(bytes, StandardCharsets.ISO_8859_1).contains("secretword"));
 		var x = MsgPackParser.DEFAULT.read(bytes, Dyna.class);
 		assertEquals("alice", x.name);
 		assertEquals("red", x.extras.get("color"));
@@ -174,8 +178,44 @@ class WriteOnlyColumns_Test extends TestBase {
 	@Test void c02_dyna_cborRoundTrip() throws Exception {
 		var s = CborSerializer.create().keepNullProperties().build();
 		var bytes = s.write(Dyna.create());
-		assertFalse(new String(bytes, java.nio.charset.StandardCharsets.ISO_8859_1).contains("secretword"));
+		assertFalse(new String(bytes, StandardCharsets.ISO_8859_1).contains("secretword"));
 		var x = CborParser.DEFAULT.read(bytes, Dyna.class);
+		assertEquals("alice", x.name);
+		assertEquals("red", x.extras.get("color"));
+	}
+
+	@Test void c02b_dyna_smileRoundTrip() throws Exception {
+		var s = SmileSerializer.create().keepNullProperties().build();
+		var bytes = s.write(Dyna.create());
+		assertFalse(new String(bytes, StandardCharsets.ISO_8859_1).contains("secretword"));
+		var x = SmileParser.DEFAULT.read(bytes, Dyna.class);
+		assertEquals("alice", x.name);
+		assertEquals("red", x.extras.get("color"));
+	}
+
+	@Test void c02b2_dyna_avroRoundTrip() throws Exception {
+		var s = AvroSerializer.create().keepNullProperties().build();
+		var bytes = s.write(Dyna.create());
+		assertFalse(new String(bytes, StandardCharsets.ISO_8859_1).contains("secretword"));
+		var x = AvroParser.DEFAULT.read(bytes, Dyna.class);
+		assertEquals("alice", x.name);
+		assertEquals("red", x.extras.get("color"));
+	}
+
+	@Test void c02c_dyna_ionBinaryRoundTrip() throws Exception {
+		var s = IonBinarySerializer.create().keepNullProperties().build();
+		var bytes = s.write(Dyna.create());
+		assertFalse(new String(bytes, StandardCharsets.ISO_8859_1).contains("secretword"));
+		var x = IonBinaryParser.DEFAULT.read(bytes, Dyna.class);
+		assertEquals("alice", x.name);
+		assertEquals("red", x.extras.get("color"));
+	}
+
+	@Test void c02d_dyna_ionRoundTrip() throws Exception {
+		var s = IonSerializer.create().keepNullProperties().build();
+		var text = s.write(Dyna.create());
+		assertFalse(text.contains("secretword"), text);
+		var x = IonParser.DEFAULT.read(text, Dyna.class);
 		assertEquals("alice", x.name);
 		assertEquals("red", x.extras.get("color"));
 	}

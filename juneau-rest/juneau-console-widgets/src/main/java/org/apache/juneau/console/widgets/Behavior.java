@@ -26,8 +26,6 @@ package org.apache.juneau.console.widgets;
  * 	<li class='jc'>{@link #MENU} &mdash; open an attached single-level menu.  The menu manager has not shipped
  * 		yet; until it lands, the trigger is disabled and the list is omitted (no fake disclosure).
  * </ul>
- *
- * @since 10.0.0
  */
 public enum Behavior {
 

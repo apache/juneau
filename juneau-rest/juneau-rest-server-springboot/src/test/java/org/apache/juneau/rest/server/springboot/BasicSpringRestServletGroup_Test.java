@@ -25,8 +25,6 @@ import org.junit.jupiter.api.*;
  * Validates that {@link BasicSpringRestServletGroup} is instantiable through a concrete subclass
  * (the class itself contributes no logic beyond the {@code @Rest(mixins=NavigationMixin.class)}
  * annotation and inherited {@link BasicSpringRestServlet} behavior).
- *
- * @since 10.0.0
  */
 @org.apache.juneau.testing.SpringbootTest
 class BasicSpringRestServletGroup_Test extends TestBase {

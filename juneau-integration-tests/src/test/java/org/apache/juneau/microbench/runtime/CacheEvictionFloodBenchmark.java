@@ -32,8 +32,6 @@ import org.openjdk.jmh.annotations.*;
  * <pre class='bconsole'>
  * 	$ python3 scripts/microbench.py runtime --include 'CacheEvictionFloodBenchmark.*'
  * </pre>
- *
- * @since 10.0.1
  */
 @State(Scope.Benchmark)
 @BenchmarkMode(Mode.Throughput)
@@ -114,7 +112,6 @@ public class CacheEvictionFloodBenchmark {
 			return getter.apply("u-" + unique.incrementAndGet());
 		var k = hot[r.nextInt(HOT)];
 		hotOps.increment();
-		var v = getter.apply(k);
-		return v;
+		return getter.apply(k);
 	}
 }

@@ -33,8 +33,6 @@ import org.apache.juneau.marshall.collections.*;
  * 	Markers.<jsm>from</jsm>(<js>"/rest/releases"</js>).at(<js>"date"</js>).label(<js>"name"</js>).onClick(Topics.<jsm>custom</jsm>(<js>"app"</js>, <js>"release"</js>));
  * 	Markers.<jsm>now</jsm>(<js>"Today"</js>);
  * </p>
- *
- * @since 10.0.0
  */
 public final class Markers implements Decorator {
 

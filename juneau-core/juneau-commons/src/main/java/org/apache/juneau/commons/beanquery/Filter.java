@@ -51,8 +51,6 @@ import java.util.*;
  * Unlike the package-private {@link SearchItem} it mirrors, {@code Filter} is public: {@code SqlSearchCompiler}
  * (above) lives in {@code juneau-beanquery-sql}, a separate module downstream of this one, and must be able to
  * pattern-match over this tree directly.
- *
- * @since 10.0.0
  */
 public sealed interface Filter {
 

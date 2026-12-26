@@ -31,8 +31,6 @@ import java.util.concurrent.atomic.AtomicReference;
  * <p>
  * The value is trimmed first; a non-empty trimmed value enables the gate except case-insensitive {@code false} or
  * {@code 0}. A <jk>null</jk>, empty or all-whitespace value disables it.
- *
- * @since 10.0.0
  */
 public final class RestDebugBodyGate {
 

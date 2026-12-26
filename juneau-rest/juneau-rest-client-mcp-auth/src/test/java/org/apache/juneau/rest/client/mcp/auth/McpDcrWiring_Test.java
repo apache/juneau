@@ -26,8 +26,6 @@ import org.junit.jupiter.api.*;
 
 /**
  * Tests for {@link McpClientRegistrations} (feeding DCR-issued credentials into the acquirer + token provider).
- *
- * @since 10.0.0
  */
 class McpDcrWiring_Test extends TestBase {
 

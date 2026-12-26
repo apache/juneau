@@ -30,8 +30,6 @@ import org.junit.jupiter.api.*;
  * Tests for the {@link RestRequest} authentication overrides ({@link RestRequest#getUserPrincipal()},
  * {@link RestRequest#isUserInRole(String)}, {@link RestRequest#getRemoteUser()}) backed by a stored
  * {@link AuthResult} via {@link RestRequest#setAuthResult(AuthResult)}.
- *
- * @since 10.0.0
  */
 class RestRequestAuthResult_Test extends TestBase {
 
