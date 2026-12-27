@@ -39,11 +39,11 @@ Run from the docs checkout root.
 ## What it does
 
 1. Resolves the Juneau checkout (`juneau_root.find_juneau_root`) and changes into the docs directory.
-2. With a Juneau checkout that has `juneau-terminal`, each stage below is a row of its live view (Clean, npm, Install, Site, Copy, Docs build, Verify, Links); skipped stages show as skipped rows. Without it, or with `--dry-run`, output is plain.
+2. With a Juneau checkout that has `juneau-terminal`, each stage below is a row of its live view (Clean, npm, Install, Site prep, Javadoc, Copy, Docs build, Verify, Links); skipped stages show as skipped rows. Without it, or with `--dry-run`, output is plain.
 3. **Clean:** checks that `node`, `npm`, `mvn` and `java` are on the path, then deletes `build/`.
 4. **npm:** runs `npm ci`. It is skipped automatically when a Docusaurus dev server is detected (a `docusaurus start` process, something listening on port 3000, or a `.dev-server-running` file), because both would corrupt the shared webpack cache. The Docusaurus build is skipped for the same reason.
 5. When the Juneau checkout exists (or `--skip-maven` is not set), reads the current release with the Juneau checkout's `scripts/current-release.py`, and regenerates `artifact-paths.json` from the module `pom.xml` files (it refuses to overwrite the file if no jar-packaged module is found).
-6. **Install and Site:** runs `mvn clean install -DskipTests` and `mvn site -DskipTests` in the Juneau checkout, then checks that `target/site/apidocs` exists.
+6. **Install and Site:** runs `mvn clean install -DskipTests` and `mvn site -DskipTests` in the Juneau checkout, then checks that `target/site/apidocs` exists. The `mvn site` run is split over two rows. **Site prep** counts the `Forking <module>` lines Maven prints while it builds every module again for the aggregate reports (three passes over the reactor, so 3 x the module count, clamped to that total). **Javadoc** starts at Maven's `Generating "Javadoc" report` line and counts the modules whose site Maven has finished (`Building ... [k/N]` means k-1 done). Without the live view, or with `--dry-run`, it is one plain `mvn site` command; `--skip-maven` skips both rows.
 7. **Copy:** copies `target/site/apidocs` to `static/javadocs/<version>/` and adds or updates the entry in `static/javadocs/releases.json`; unless `--skip-copy`, replaces `static/site` with the Maven site.
 8. Regenerates `artifact-packages.json` (module to base javadoc package), then points `static/site/apidocs` at the committed `static/javadocs/<version>` with a relative symlink.
 9. **Docs build:** runs `npm run build`, setting `JUNEAU_VERSION` and, with `--staging`, `SITE_URL`.
@@ -63,7 +63,7 @@ Progress is the `juneau-terminal` live view or plain stage banners; the finished
 
 ## Gotchas
 
-- Maven runs are serialized with the Juneau push and agent builds: the Install, Site and Copy stages hold the shared Maven lock (`mvn_lock.py`, the same `mkdir` lock directory as `~/agents/skills/juneau-worktrees/juneau-mvn-lock.sh`; `JUNEAU_MVN_LOCKDIR` overrides it), so a concurrent `push.py` in the Juneau checkout cannot clean `target/` mid-build. The wait is announced with the holder's pid and command, then about every minute. A killed build releases the lock. `--dry-run` and `--skip-maven` take no lock.
+- Maven runs are serialized with the Juneau push and agent builds: the Install, Site prep, Javadoc and Copy stages hold the shared Maven lock (`mvn_lock.py`, the same `mkdir` lock directory as `~/agents/skills/juneau-worktrees/juneau-mvn-lock.sh`; `JUNEAU_MVN_LOCKDIR` overrides it), so a concurrent `push.py` in the Juneau checkout cannot clean `target/` mid-build. The wait is announced with the holder's pid and command, then about every minute. A killed build releases the lock. `--dry-run` and `--skip-maven` take no lock.
 - It changes tracked files (`artifact-paths.json`, `artifact-packages.json`, `static/javadocs/`); check `git status` afterwards.
 - A full build runs Maven over the whole Juneau tree and is slow; use the skip flags for iteration.
 - The completion reminder is suppressed when `JUNEAU_PUSH_ACTIVE` is set and the live view is active.

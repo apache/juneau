@@ -318,7 +318,7 @@ def test_build_rows_default_runs_everything():
 
 
 @pytest.mark.parametrize('flags, skipped', [
-    ({'skip_maven': True}, {'install': '--skip-maven', 'site': '--skip-maven', 'copy': '--skip-maven',
+    ({'skip_maven': True}, {'install': '--skip-maven', 'site': '--skip-maven', 'javadoc': '--skip-maven', 'copy': '--skip-maven',
                             'links': '--skip-maven'}),
     ({'skip_npm': True}, {'npm': '--skip-npm', 'docs': '--skip-npm'}),
     ({'skip_verify': True}, {'verify': '--skip-verify'}),

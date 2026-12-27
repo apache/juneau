@@ -24,12 +24,17 @@ banners and the tools' own output on the terminal, as the scripts printed before
 never depends on juneau-terminal.
 """
 
+import collections
 import contextlib
 import importlib
 import importlib.util
 import os
+import queue
+import re
+import signal
 import subprocess
 import sys
+import threading
 from pathlib import Path
 
 import mvn_lock
@@ -45,7 +50,8 @@ BUILD_ROWS = (
     ('clean', 'Clean'),
     ('npm', 'npm'),
     ('install', 'Install'),
-    ('site', 'Site'),
+    ('site', 'Site prep'),
+    ('javadoc', 'Javadoc'),
     ('copy', 'Copy'),
     ('docs', 'Docs build'),
     ('verify', 'Verify'),
@@ -172,6 +178,104 @@ def branch_warning(repo):
     return None
 
 
+def _pump(stream, lines):
+    """Reader thread: the child's output as raw lines on the queue, then None at the end."""
+    try:
+        for raw in iter(stream.readline, b''):
+            lines.put(raw)
+    finally:
+        lines.put(None)
+
+
+def _stop(proc):
+    """Take down the child's process group if it is still running (Ctrl-C, or an error in the loop)."""
+    if proc.poll() is not None:
+        return
+    with contextlib.suppress(ProcessLookupError, PermissionError):
+        os.killpg(proc.pid, signal.SIGTERM)
+    try:
+        proc.wait(timeout=5)
+    except subprocess.TimeoutExpired:
+        with contextlib.suppress(ProcessLookupError, PermissionError):
+            os.killpg(proc.pid, signal.SIGKILL)
+        proc.wait()
+
+
+class SiteProgress:
+    """
+    Turns the lines of `mvn site` into progress for two rows.
+
+    Site prep: before it renders anything, `mvn site` forks a per-module build (about FORK_PASSES passes over every
+    module), one `Forking <module>` line each.  Its total is FORK_PASSES times the reactor size, which the first
+    `Building ... [1/N]` line gives; the count is clamped to the total, so a pass more than expected never overruns
+    the bar.  Javadoc: from the `Generating "Javadoc" report` line (or the first Building line past module 1, if that
+    line never shows) the row counts the modules whose site Maven has finished, k-1 at `Building ... [k/N]`.
+
+    feed(line) returns events: ('count', row, done, total) and ('phase', 'javadoc').
+    """
+
+    FORK_PASSES = 3     # javadoc:aggregate, jxr:aggregate and jxr:test-aggregate each fork every module
+    BUILDING = re.compile(r"^\[INFO\] Building .+\[(\d+)/(\d+)\]\s*$")
+    FORKING = re.compile(r"^\[INFO\] Forking \S")
+    JAVADOC = re.compile(r'^\[INFO\] Generating "Javadoc" report')
+
+    def __init__(self):
+        self.phase = 'prep'
+        self.modules = 0
+        self.forks = 0
+        self.sent = None    # the last (row, done, total) sent, so a repeated figure is not sent twice
+
+    @property
+    def prep_total(self):
+        return self.modules * self.FORK_PASSES
+
+    def feed(self, line):
+        """The events one output line causes (usually none)."""
+        if self.phase == 'prep':
+            return self._prep(line)
+        return self._javadoc(line)
+
+    def _prep(self, line):
+        building = self.BUILDING.match(line)
+        if building:
+            self.modules = int(building.group(2))
+            if int(building.group(1)) > 1:      # no Javadoc line seen: the per-module site has begun
+                return self._switch(line)
+            return self._count('site', self.forks, self.prep_total)
+        if self.JAVADOC.match(line):
+            return self._switch(line)
+        if self.FORKING.match(line):
+            self.forks += 1
+            return self._count('site', self.forks, self.prep_total)
+        return []
+
+    def _switch(self, line):
+        self.phase = 'javadoc'
+        events = [('phase', 'javadoc')]
+        return events + self._javadoc(line) if self.BUILDING.match(line) else events + self._count('javadoc', 0, self.modules)
+
+    def _javadoc(self, line):
+        building = self.BUILDING.match(line)
+        if not building:
+            return []
+        self.modules = int(building.group(2))
+        return self._count('javadoc', int(building.group(1)) - 1, self.modules)
+
+    def _count(self, row, done, total):
+        if total <= 0:
+            return []
+        figure = (row, min(done, total), total)
+        if figure == self.sent:
+            return []
+        self.sent = figure
+        return [('count', *figure)]
+
+    def done(self, row):
+        """The closing count for a row: all of its units."""
+        total = self.prep_total if row == 'site' else self.modules
+        return [('count', row, total, total)] if total > 0 else []
+
+
 class _PlainStep:
     """What View.stage yields in a plain run: the row's outcome, printed when it matters."""
 
@@ -265,6 +369,86 @@ class View:
                               tty=tty)
         if not result.ok:
             raise subprocess.CalledProcessError(result.code, cmd)
+
+    def site_cmd(self, cmd, *, cwd, env=None, tool_title="Generating Maven site"):
+        """
+        Run `mvn site` as two rows, Site prep then Javadoc, with a count bar each (see SiteProgress).  The Maven
+        output goes to the same full log (and console, under --console full) as any routed command.  Plain, it is
+        one subprocess.  Raises CalledProcessError when Maven fails; Ctrl-C takes the whole Maven process group down.
+        """
+        if self.run is None:
+            self.cmd(cmd, id='site', title=tool_title, label='Site prep', cwd=cwd, env=env)
+            return
+        progress, tail = SiteProgress(), collections.deque(maxlen=400)
+        jr = sys.modules.get('juneau_terminal')
+        sinks = jr.Sinks() if jr is not None and hasattr(jr, 'Sinks') else None
+        proc = None
+        try:
+            if sinks is not None:
+                sinks.open()
+            with contextlib.ExitStack() as rows:
+                current = [rows.enter_context(self.stage('site', 'Site prep', "Preparing Maven site (forked module builds)"))]
+                proc = subprocess.Popen(cmd, cwd=cwd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                        start_new_session=True)
+                lines = queue.Queue()
+                threading.Thread(target=_pump, args=(proc.stdout, lines), daemon=True).start()
+                self._site_loop(lines, progress, tail, sinks, rows, current, jr)
+                code = proc.wait()
+                if code != 0:
+                    self._site_failed(tail, code)
+                    raise subprocess.CalledProcessError(code, cmd)
+                self._site_end(progress, rows, current)
+        finally:
+            if proc is not None:
+                _stop(proc)
+            if sinks is not None:
+                sinks.close()
+
+    def _site_loop(self, lines, progress, tail, sinks, rows, current, jr):
+        while True:
+            try:
+                raw = lines.get(timeout=0.2)
+            except queue.Empty:
+                if jr is not None and hasattr(jr, 'tick'):
+                    jr.tick()
+                continue
+            if raw is None:
+                return
+            if sinks is not None:
+                sinks.write_full(raw)
+            text = raw.decode('utf-8', errors='replace').rstrip('\r\n')
+            tail.append(text)
+            for event in progress.feed(text):
+                self._site_event(event, rows, current)
+
+    def _site_event(self, event, rows, current):
+        if event[0] == 'phase':
+            self._site_switch(rows, current)
+        else:
+            self._count(event[2], event[3])
+
+    def _count(self, done, total):
+        if hasattr(self.run, 'count'):
+            self.run.count(done, total, 'modules')
+
+    def _site_switch(self, rows, current):
+        rows.close()    # ends Site prep
+        current[0] = rows.enter_context(self.stage('javadoc', 'Javadoc', "Generating the javadoc and site reports"))
+
+    def _site_end(self, progress, rows, current):
+        """Maven exited cleanly: the open row counts complete.  A run that never reached the Javadoc phase still
+        draws its row, as skipped."""
+        for event in progress.done('site' if progress.phase == 'prep' else 'javadoc'):
+            self._count(event[2], event[3])
+        if progress.phase == 'prep':
+            self._site_switch(rows, current)
+            current[0].skip("no Javadoc phase in the Maven output")
+
+    def _site_failed(self, tail, code):
+        """The Maven error lines under the failed row, as a routed command's failure notes would be."""
+        errors = [line for line in tail if line.startswith('[ERROR]')][:12]
+        for line in errors or [f"mvn site exited with code {code}"]:
+            self.run.err(line)
 
     def remote_cmd(self, cmd, **kwargs):
         """

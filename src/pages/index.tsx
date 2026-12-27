@@ -21,7 +21,7 @@ import SAMPLES from '@site/src/data/hero-samples.json';
 import styles from './index.module.css';
 
 const DESCRIPTION =
-  'Apache Juneau: one bean, every format. Serialize any Java object to 38 formats (JSON, XML, HTML, YAML, CSV, MessagePack, RDF and more) with one API, then serve it over REST.';
+  'Apache Juneau: one bean, every format. Serialize any Java object to 43 formats (JSON, XML, HTML, YAML, CSV, MessagePack, RDF and more) with one API, then serve it over REST.';
 
 interface Sample {
   id: string;
@@ -181,7 +181,7 @@ export default function Home() {
               <div>
                 <h1 className={styles.tagline}>One bean. Every format.</h1>
                 <p className={styles.subline}>
-                  Serialize any Java object to 38 formats (JSON, XML, HTML, YAML, CSV, MessagePack, RDF and more) with one API,
+                  Serialize any Java object to 43 formats (JSON, XML, HTML, YAML, CSV, MessagePack, RDF and more) with one API,
                   then serve it over REST.
                 </p>
                 <div className={styles.buttons}>

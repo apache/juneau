@@ -38,14 +38,15 @@ FACADES = {
     'CBOR': ('Cbor', 'text'), 'BSON': ('Bson', 'text'), 'MessagePack': ('MsgPack', 'text'),
     'Protobuf': ('Protobuf', 'text'), 'Prototext': ('Prototext', 'text'), 'UON': ('Uon', 'text'),
     'URL-Encoding': ('UrlEncoding', 'text'), 'OpenAPI': ('OpenApi', 'text'), 'CSV': ('Csv', 'text'),
-    'Parquet': ('Parquet', 'text'), 'Markdown': ('Markdown', 'markdown'), 'MarkdownDoc': ('MarkdownDoc', 'markdown'),
+    'Parquet': ('Parquet', 'text'), 'JavaProps': ('JavaProps', 'text'), 'Smile': ('Smile', 'text'),
+    'Ion': ('Ion', 'text'), 'IonBinary': ('IonBinary', 'text'), 'Avro': ('Avro', 'text'), 'Markdown': ('Markdown', 'markdown'), 'MarkdownDoc': ('MarkdownDoc', 'markdown'),
     'SSE': ('Sse', 'text'), 'PlainText': ('PlainText', 'text'),
     'RDF/XML': ('RdfXml', 'xml'), 'RDF/XML-ABBREV': ('RdfXmlAbbrev', 'xml'), 'N-Triple': ('NTriple', 'text'),
     'N-Quads': ('NQuads', 'text'), 'N3': ('N3', 'text'), 'Turtle': ('Turtle', 'text'), 'TriG': ('TriG', 'text'),
     'TriX': ('TriX', 'xml'), 'JSON-LD': ('JsonLd', 'json'), 'RDF/JSON': ('RdfJson', 'json'),
     'RDF/Proto': ('RdfProto', 'text'), 'RDF/Thrift': ('RdfThrift', 'text'),
 }
-CORE_COUNT = 26
+CORE_COUNT = 31
 # Formats whose facade cannot take the bare Person; the shown call differs.
 CALL_OVERRIDES = {'SSE': 'Sse.of(new SseEvent("person", Json.of(new Person("Ada", 36))))'}
 

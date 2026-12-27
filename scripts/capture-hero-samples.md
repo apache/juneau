@@ -23,7 +23,7 @@ python3 scripts/capture-hero-samples.py --classpath-file /tmp/hero-cp.txt
 
 ## What it does
 
-It reads the format badges from the JuneauMarshall page (the order and the 26 core + RDF split), runs each facade's `of(new Person("Ada", 36))` through a small single-file Java program against the `10.0.0-SNAPSHOT` jars in `~/.m2`, and writes one entry per format. Binary formats are stored as a hex dump (truncated). SSE only serializes `SseEvent`, so its call wraps the Json output in an event.
+It reads the format badges from the JuneauMarshall page (the order and the 31 core + RDF split), runs each facade's `of(new Person("Ada", 36))` through a small single-file Java program against the `10.0.0-SNAPSHOT` jars in `~/.m2`, and writes one entry per format. Binary formats are stored as a hex dump (truncated). SSE only serializes `SseEvent`, so its call wraps the Json output in an event.
 
 ## Output and exit codes
 

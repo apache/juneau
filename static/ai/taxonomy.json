@@ -38,7 +38,7 @@
     "35": 2,
     "36": 6,
     "37": 4,
-    "38": 2,
+    "38": 3,
     "39": 3,
     "40": 2,
     "41": 2,
@@ -50,10 +50,10 @@
     "47": 2,
     "48": 8,
     "49": 2,
-    "50": 1,
-    "51": 1,
-    "52": 1,
-    "53": 1,
+    "50": 2,
+    "51": 2,
+    "52": 2,
+    "53": 2,
     "54": 1,
     "55": 1,
     "56": 1,
@@ -62,11 +62,11 @@
     "59": 1,
     "60": 1,
     "61": 1,
-    "62": 7,
+    "62": 17,
     "63": 1,
     "64": 1,
     "65": 1,
-    "66": 14,
+    "66": 17,
     "67": 1,
     "JuneauExamples": 1,
     "JuneauMicroserviceTomcat": 1,
@@ -85,13 +85,13 @@
     "juneau-rest-server": 1,
     "juneau-rest-server-mcp": 1,
     "juneau-terminal": 1,
-    "release-notes": 18
+    "release-notes": 20
   },
   "schema_version": "1.0.0",
   "source_types": {
     "about": 11,
     "api-metadata": 16,
-    "release-note": 18,
-    "topic": 445
+    "release-note": 20,
+    "topic": 463
   }
 }

@@ -198,6 +198,51 @@
     "output": "50 41 52 31 15 00 15 14 15 14 2c 15 02 15 00 15 06 15 06 00 00 02 00 00 00 03 01 24 00 00 00 15 00 15 1a 15 1a 2c 15 02 15 00 15 06 15 06 00 00 02 00 00 00 03 01 03 00 00 00 41 64 61 15 02 19 3c 48 04 72 6f 6f 74 15 04 00 15 02 25 02 18 03 61 67 65 25 22 00 15 0c 25 02 18 04 6e 61 6d 65 ..."
   },
   {
+    "id": "JavaProps",
+    "label": "JavaProps",
+    "group": "core",
+    "call": "JavaProps.of(new Person(\"Ada\", 36))",
+    "language": "text",
+    "binary": false,
+    "output": "age=36\nname=Ada"
+  },
+  {
+    "id": "Smile",
+    "label": "Smile",
+    "group": "core",
+    "call": "Smile.of(new Person(\"Ada\", 36))",
+    "language": "text",
+    "binary": true,
+    "output": "3a 29 0a 01 fa 82 61 67 65 24 01 88 83 6e 61 6d 65 42 41 64 61 fb"
+  },
+  {
+    "id": "Ion",
+    "label": "Ion",
+    "group": "core",
+    "call": "Ion.of(new Person(\"Ada\", 36))",
+    "language": "text",
+    "binary": false,
+    "output": "{age:36,name:\"Ada\"}"
+  },
+  {
+    "id": "IonBinary",
+    "label": "IonBinary",
+    "group": "core",
+    "call": "IonBinary.of(new Person(\"Ada\", 36))",
+    "language": "text",
+    "binary": true,
+    "output": "e0 01 00 ea ee 8e 81 83 db 87 b9 83 61 67 65 84 6e 61 6d 65 d8 8a 21 24 8b 83 41 64 61"
+  },
+  {
+    "id": "Avro",
+    "label": "Avro",
+    "group": "core",
+    "call": "Avro.of(new Person(\"Ada\", 36))",
+    "language": "text",
+    "binary": true,
+    "output": "4f 62 6a 01 04 16 61 76 72 6f 2e 73 63 68 65 6d 61 fa 01 7b 22 74 79 70 65 22 3a 22 72 65 63 6f 72 64 22 2c 22 6e 61 6d 65 22 3a 22 48 65 72 6f 43 61 70 74 75 72 65 5f 50 65 72 73 6f 6e 22 2c 22 66 69 65 6c 64 73 22 3a 5b 7b 22 6e 61 6d 65 22 3a 22 61 67 65 22 2c 22 74 79 70 65 22 3a 22 ..."
+  },
+  {
     "id": "Markdown",
     "label": "Markdown",
     "group": "core",

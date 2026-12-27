@@ -1072,6 +1072,26 @@ const sidebars: SidebarsConfig = {
 									id: 'topics/03.49.BestPractices',
 									label: 'Best Practices',
 								},
+								{
+									type: 'doc',
+									id: 'topics/03.50.JavaProps',
+									label: 'Java Properties Basics',
+								},
+								{
+									type: 'doc',
+									id: 'topics/03.51.Smile',
+									label: 'Smile',
+								},
+								{
+									type: 'doc',
+									id: 'topics/03.52.Ion',
+									label: 'Ion',
+								},
+								{
+									type: 'doc',
+									id: 'topics/03.53.Avro',
+									label: 'Avro',
+								},
 							],
 							link: {
 								type: 'doc',
@@ -1872,6 +1892,11 @@ const sidebars: SidebarsConfig = {
 									items: [
 										{
 											type: 'doc',
+											id: 'topics/10.38.01.RestServerManagementEndpoints',
+											label: 'REST Server Management Endpoints',
+										},
+										{
+											type: 'doc',
 											id: 'topics/10.38.RestServerAuthGuards',
 											label: 'AuthN Guards — Bearer / API-Key / JWT',
 										},
@@ -2062,6 +2087,56 @@ const sidebars: SidebarsConfig = {
 													id: 'topics/10.62.06.ClientObjectModel',
 													label: 'Client Object Model',
 												},
+												{
+													type: 'doc',
+													id: 'topics/10.62.07.DashboardLayout',
+													label: 'Dashboard Layout',
+												},
+												{
+													type: 'doc',
+													id: 'topics/10.62.08.SavedFilters',
+													label: 'Saved Filters',
+												},
+												{
+													type: 'doc',
+													id: 'topics/10.62.09.LiveRows',
+													label: 'Live Rows',
+												},
+												{
+													type: 'doc',
+													id: 'topics/10.62.10.ConnectionStatus',
+													label: 'Connection Status',
+												},
+												{
+													type: 'doc',
+													id: 'topics/10.62.11.ServerSideExport',
+													label: 'Server-Side Export',
+												},
+												{
+													type: 'doc',
+													id: 'topics/10.62.12.SvgDrawingKit',
+													label: 'SVG Drawing Kit',
+												},
+												{
+													type: 'doc',
+													id: 'topics/10.62.13.A11yChecker',
+													label: 'Accessibility Checker',
+												},
+												{
+													type: 'doc',
+													id: 'topics/10.62.14.ClientStrings',
+													label: 'Client Strings',
+												},
+												{
+													type: 'doc',
+													id: 'topics/10.62.15.ConsoleLocalizedBundles',
+													label: 'Localized Console Bundles',
+												},
+												{
+													type: 'doc',
+													id: 'topics/10.62.16.StatTrendSpark',
+													label: 'Stat, Trend and Spark',
+												},
 											],
 										},
 										{
@@ -2152,6 +2227,21 @@ const sidebars: SidebarsConfig = {
 													type: 'doc',
 													id: 'topics/10.66.13.ConsoleMessageBus',
 													label: 'Console Message Bus',
+												},
+												{
+													type: 'doc',
+													id: 'topics/10.66.14.RichTableViewsKeyboard',
+													label: 'Table Keyboard Navigation',
+												},
+												{
+													type: 'doc',
+													id: 'topics/10.66.15.RichTableViewsColumnLayout',
+													label: 'Table Column Layout',
+												},
+												{
+													type: 'doc',
+													id: 'topics/10.66.16.RichTableViewsFooterGrouping',
+													label: 'Footer Totals and Grouping',
 												},
 											],
 										},
@@ -3102,6 +3192,11 @@ const sidebars: SidebarsConfig = {
 					label: '10.1.0',
 				},
 				{
+					type: 'doc',
+					id: 'release-notes/10.0.1',
+					label: '10.0.1',
+				},
+				{
 					type: 'category',
 					label: '10.0.0',
 					link: {
@@ -3135,6 +3230,11 @@ const sidebars: SidebarsConfig = {
 							label: 'Other modules',
 						},
 					],
+				},
+				{
+					type: 'doc',
+					id: 'release-notes/9.2.4',
+					label: '9.2.4',
 				},
 				{
 					type: 'doc',

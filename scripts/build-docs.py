@@ -69,6 +69,7 @@ def row_plan(args, dev_reason=None):
         'npm': npm_skip,
         'install': maven_skip,
         'site': maven_skip,
+        'javadoc': maven_skip,
         'copy': maven_skip,
         'docs': npm_skip,
         'verify': '--skip-verify' if args.skip_verify else None,
@@ -270,9 +271,13 @@ def compile_java_modules(master_root):
                 title="Compiling and installing Java modules")
 
 def generate_maven_site(master_root):
-    """Generate Maven site."""
-    run_command(['mvn', 'site', '-DskipTests'], cwd=master_root, id='site', label='Site',
-                title="Generating Maven site")
+    """Generate Maven site: the Site prep row (the forked module builds) and then the Javadoc row (the reports)."""
+    cmd = ['mvn', 'site', '-DskipTests']
+    if DRY_RUN or not VIEW.live:
+        run_command(cmd, cwd=master_root, id='site', label='Site prep', title="Generating Maven site")
+        return
+    stage_banner("Generating Maven site")
+    VIEW.site_cmd(cmd, cwd=master_root)
 
 def copy_from_maven_output(args, rows, master_root, docs_dir):
     """The Copy row: javadocs, and unless --skip-copy the Maven site, out of the Juneau checkout's target/."""
@@ -678,7 +683,8 @@ def build(args, master_root, docs_dir):
     # Note: Aggregate javadocs are now generated automatically as part of mvn site via the reporting section
     if rows['install']:
         VIEW.skip('install', 'Install', "Maven install", rows['install'])
-        VIEW.skip('site', 'Site', "Maven site", rows['site'])
+        VIEW.skip('site', 'Site prep', "Maven site prep", rows['site'])
+        VIEW.skip('javadoc', 'Javadoc', "Maven site javadoc", rows['javadoc'])
     else:
         # Hold the shared Maven lock from the clean install until the javadocs and site are copied out of
         # target/, so a concurrent Juneau push cannot clean target/ in between.
