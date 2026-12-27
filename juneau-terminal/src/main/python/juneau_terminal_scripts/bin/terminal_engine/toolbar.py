@@ -160,6 +160,7 @@ class Toolbar:
     def __init__(self, run, cancel_cmd, self_pane, title):
         self.run, self.cancel_cmd, self.self_pane, self.title = run, cancel_cmd, self_pane, title
         self.msg = ""
+        self.msg_until = 0.0
         self.last_raw = ""
         self.background = []
 
@@ -184,8 +185,12 @@ class Toolbar:
         self.background.append(subprocess.Popen(["sh", "-c", self.cancel_cmd], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))
         self.msg = "cancelling"
 
+    def show_msg(self, text, seconds=5.0):
+        self.msg, self.msg_until = text, time.time() + seconds
+
     def do_close(self):
-        """Cancel a running run first, then have tmux-pane.sh close the leader and every follower (this pane included) from the tmux
+        """Returns True when the toolbar should exit; False when tmux-pane.sh refused, so this pane stays up and says why.
+        Cancel a running run first, then have tmux-pane.sh close the leader and every follower (this pane included) from the tmux
         server, so the close survives this pane dying.  When the leader is already gone, close what is left by hand."""
         if self.snapshot().leader == "running":
             subprocess.run(["sh", "-c", self.cancel_cmd], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -196,21 +201,26 @@ class Toolbar:
                 time.sleep(0.1)
         s = self.snapshot()
         if s.leader:
-            tmux("run-shell", "-b", "%s close %s >/dev/null 2>&1" % (shlex.quote(script_path("tmux-pane.sh")), shlex.quote(self.run)))
+            # Not -b: run-shell then reports the exit status, and the close still runs in the tmux server if it kills this pane.
+            rc = tmux("run-shell", "%s close %s >/dev/null 2>&1" % (shlex.quote(script_path("tmux-pane.sh")), shlex.quote(self.run)))[0]
+            if rc != 0:
+                self.show_msg("close failed: still " + (status_word(self.snapshot().leader) or "open"))
+                return False
         else:
             if s.log:
                 tmux("kill-pane", "-t", s.log)
             tmux("kill-pane", "-t", self.self_pane)
+        return True
 
     def act(self, action):
         """Returns True when the toolbar should exit."""
+        self.msg = ""
         if action == "hide":
             self.toggle_output()
         elif action == "cancel":
             self.do_cancel()
         elif action == "close":
-            self.do_close()
-            return True
+            return self.do_close()
         return False
 
     def redraw(self):
@@ -218,8 +228,8 @@ class Toolbar:
         # A window resize hands the extra rows to the last pane, which is this one; give them back to the panes above.
         if s.height and s.height != "1":
             tmux("resize-pane", "-y", "1", "-t", self.self_pane)
-        if s.leader != self.last_raw:
-            self.msg = ""
+        if s.leader != self.last_raw or (self.msg_until and time.time() > self.msg_until):
+            self.msg, self.msg_until = "", 0.0
             self.last_raw = s.leader
         try:
             cols = os.get_terminal_size(0).columns

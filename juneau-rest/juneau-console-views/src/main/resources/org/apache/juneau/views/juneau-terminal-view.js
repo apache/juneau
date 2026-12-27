@@ -22,6 +22,9 @@
  */
 (function () {
 	"use strict";
+	const t = (id, fb, p) => { const S = (typeof window !== "undefined" ? window : globalThis).JuneauStrings; return S ? S.t(id, fb, p) : subst(fb, p); };
+	const tn = (id, n, fb, p) => { const S = (typeof window !== "undefined" ? window : globalThis).JuneauStrings; if (S) return S.tn(id, n, fb, p); let s = fb; if (Object(fb) === fb) s = n === 1 ? fb.one : fb.other; return subst(s, { count: n, ...p }); };
+	const subst = (s, p) => s.replace(/\{\{|\}\}|\{([A-Za-z][A-Za-z0-9]*)\}/g, (m, k) => { if (m === "{{") return "{"; if (m === "}}") return "}"; if (!(p && Object.hasOwn(p, k))) return m; return typeof p[k] === "number" ? p[k].toLocaleString("en-US") : String(p[k]); });
 	const NS = window.JuneauViews;
 	const LOG_TAG = "[juneau-terminal-view]";
 	if (!NS || !NS.init) { console.error(LOG_TAG, "needs juneau-views.js loaded first"); return; }
@@ -449,22 +452,22 @@
 		let status, headline, glyph;
 		if (model.done !== null) {
 			status = model.done;
-			if (status === "ok") { headline = "Passed"; glyph = "✓"; }
-			else if (status === "cancelled") { headline = "Cancelled"; glyph = "○"; }
+			if (status === "ok") { headline = t("juneau.terminalView.passed", "Passed"); glyph = "✓"; }
+			else if (status === "cancelled") { headline = t("juneau.terminalView.cancelled", "Cancelled"); glyph = "○"; }
 			else {
 				const f = shown.find(function (x) { return x.shown === "fail"; });
-				headline = f ? "Failed at " + f.step.title : "Failed";
+				headline = f ? t("juneau.terminalView.failedAt", "Failed at {step}", {step: f.step.title}) : t("juneau.terminalView.failed", "Failed");
 				glyph = "✗";
 			}
 		} else if (model.terminal) {
-			status = "stopped"; headline = "Stopped"; glyph = "⏸";
+			status = "stopped"; headline = t("juneau.terminalView.stopped", "Stopped"); glyph = "⏸";
 		} else if (model.stats.applied === 0) {
-			status = "empty"; headline = "Waiting for events…"; glyph = "⋯";
+			status = "empty"; headline = t("juneau.terminalView.waitingForEvents", "Waiting for events…"); glyph = "⋯";
 		} else {
 			const running = model.steps.some(function (st) { return st.status === "running"; });
 			const waiting = model.steps.find(function (st) { return st.status === "waiting"; });
-			if (waiting && !running) { status = "waiting"; headline = "Waiting at " + waiting.title; glyph = "⏸"; }
-			else { status = "running"; headline = "Running"; glyph = "⋯"; }
+			if (waiting && !running) { status = "waiting"; headline = t("juneau.terminalView.waitingAt", "Waiting at {step}", {step: waiting.title}); glyph = "⏸"; }
+			else { status = "running"; headline = t("juneau.terminalView.running", "Running"); glyph = "⋯"; }
 		}
 		const byFw = new Map();
 		const failures = [];
@@ -493,9 +496,9 @@
 	const MAX_BLOCKS = 300, MAX_SUITE_ROWS = 2000;
 	const FW_LABELS = { "surefire": "Surefire", "junit-xml": "JUnit", "pytest": "pytest", "jest": "Jest", "playwright": "Playwright" };
 	const GLYPH = { ok: "✓", fail: "✗", skip: "○", running: "⋯", waiting: "⏸" };
-	const SR = { ok: "passed", fail: "failed", skip: "skipped", running: "running", waiting: "waiting" };
+	const SR = { ok: () => t("juneau.terminalView.srPassed", "passed"), fail: () => t("juneau.terminalView.srFailed", "failed"), skip: () => t("juneau.terminalView.srSkipped", "skipped"), running: () => t("juneau.terminalView.srRunning", "running"), waiting: () => t("juneau.terminalView.srWaiting", "waiting") };
 	const NOTE_GLYPH = { info: "ⓘ", warn: "⚠", error: "✗" };
-	const NOTE_SR = { info: "info", warn: "warning", error: "error" };
+	const NOTE_SR = { info: () => t("juneau.terminalView.noteInfo", "info"), warn: () => t("juneau.terminalView.noteWarning", "warning"), error: () => t("juneau.terminalView.noteError", "error") };
 	const ATTR_ALLOWED = /^(class|role|aria-[a-z]+|data-juneau-[a-z-]+|data-step|data-step-id|data-state|tabindex|href|rel|target|type|hidden|id)$/;
 	const TIP_MARGIN = 4;
 
@@ -626,7 +629,7 @@
 		const sumText = s.detailed ? countsText(s, false) + (expanded ? " ▾" : " ▸") : countsText(s, true);
 		row.appendChild(mk("span", "juneau-rv-suite-sum", sumText));
 		if (!s.detailed && open)
-			row.appendChild(mk("span", "juneau-rv-running", "running"));
+			row.appendChild(mk("span", "juneau-rv-running", t("juneau.terminalView.suiteRunning", "running")));
 		if (!expanded)
 			return row;
 		const strip = mk("div", "juneau-rv-strip");
@@ -635,9 +638,9 @@
 			strip.appendChild(buildBlock(inst, st, s, r));
 		row.appendChild(strip);
 		if (s.tests.length > shown.length)
-			row.appendChild(mk("span", "juneau-rv-more", "+" + (s.tests.length - shown.length) + " more"));
+			row.appendChild(mk("span", "juneau-rv-more", t("juneau.terminalView.plusMore", "+{count} more", {count: s.tests.length - shown.length})));
 		if (s.dropped > 0)
-			row.appendChild(mk("div", "juneau-rv-more", "…and " + s.dropped + " more tests not shown"));
+			row.appendChild(mk("div", "juneau-rv-more", t("juneau.terminalView.moreTestsNotShown", "…and {count} more tests not shown", {count: s.dropped})));
 		const tr = inst.trace.get(ek);
 		if (tr && s.tests.indexOf(tr) >= 0)
 			row.appendChild(buildTrace(tr));
@@ -649,7 +652,7 @@
 		const g = mk("span", "juneau-rv-note-glyph", NOTE_GLYPH[n.level]);
 		attr(g, "aria-hidden", "true");
 		li.appendChild(g);
-		li.appendChild(mk("span", "juneau-co-sr", NOTE_SR[n.level] + ": "));
+		li.appendChild(mk("span", "juneau-co-sr", NOTE_SR[n.level]() + ": "));
 		if (n.href !== undefined) {
 			const h = stripTabCrLf(n.href);
 			const a = mk("a", null, n.text);
@@ -675,7 +678,7 @@
 	function buildSummaryLine(inst, st, clean, expanded) {
 		const row = mk("div", "juneau-rv-suite juneau-rv-clean-line");
 		const pass = clean.reduce(function (a, s) { return a + s.pass; }, 0);
-		const btn = mk("button", "juneau-rv-suite-toggle", clean.length + (clean.length === 1 ? " suite" : " suites"));
+		const btn = mk("button", "juneau-rv-suite-toggle", tn("juneau.terminalView.suites", clean.length, {one: "{count} suite", other: "{count} suites"}));
 		attr(btn, "type", "button");
 		attr(btn, "aria-expanded", expanded ? "true" : "false");
 		attr(btn, "data-juneau-rv-act", "toggle-clean");
@@ -728,7 +731,7 @@
 				nodes.push(suiteRow(inst, rec, st, k, st.suites.get(k), open));
 		}
 		if (st.suiteOrder.length > MAX_SUITE_ROWS)
-			nodes.push(mk("div", "juneau-rv-more", "…" + (st.suiteOrder.length - MAX_SUITE_ROWS) + " more suites"));
+			nodes.push(mk("div", "juneau-rv-more", t("juneau.terminalView.moreSuites", "…{count} more suites", {count: st.suiteOrder.length - MAX_SUITE_ROWS})));
 		rec.suitesEl.replaceChildren();
 		for (const n of nodes)
 			rec.suitesEl.appendChild(n);
@@ -740,7 +743,7 @@
 		const g = mk("span", "juneau-rv-glyph juneau-rv-state-" + shown, GLYPH[shown]);
 		attr(g, "aria-hidden", "true");
 		head.appendChild(g);
-		head.appendChild(mk("span", "juneau-co-sr", SR[shown] + ": "));
+		head.appendChild(mk("span", "juneau-co-sr", SR[shown]() + ": "));
 		const label = (st.n !== undefined ? st.n + ". " : "") + st.title;
 		const href = rawLink(inst, st);
 		if (href) {
@@ -815,7 +818,7 @@
 			attr(rec.attemptsBtn, "data-juneau-rv-key", g.base);
 			attr(rec.attemptsBtn, "aria-expanded", open ? "true" : "false");
 			rec.attemptsChev.textContent = open ? "▾" : "▸";
-			rec.attemptsLabel.textContent = n + (n === 1 ? " earlier attempt" : " earlier attempts");
+			rec.attemptsLabel.textContent = tn("juneau.terminalView.earlierAttempts", n, {one: "{count} earlier attempt", other: "{count} earlier attempts"});
 			rec.attemptsEl.hidden = !open;
 			g.earlier.forEach(function (st, i) {
 				inst.attemptOf.set(st.id, g.base);
@@ -869,9 +872,9 @@
 			b.__rv = { step: f.step, suite: f.suite, test: f.test };
 			li.appendChild(b);
 			if (f.test && f.test.trace) {
-				const tb = mk("button", "juneau-rv-failure-trace", "details");
+				const tb = mk("button", "juneau-rv-failure-trace", t("juneau.terminalView.details", "details"));
 				attr(tb, "type", "button");
-				attr(tb, "aria-label", "Show details for " + f.test.name);
+				attr(tb, "aria-label", t("juneau.terminalView.showDetailsFor", "Show details for {name}", {name: f.test.name}));
 				attr(tb, "data-juneau-rv-act", "failure-trace");
 				tb.__rv = b.__rv;
 				li.appendChild(tb);
@@ -879,7 +882,7 @@
 			inst.failuresEl.appendChild(li);
 		});
 		if (d.failures.length > limit)
-			inst.failuresEl.appendChild(mk("li", "juneau-rv-more", "…and " + (d.failures.length - limit) + " more"));
+			inst.failuresEl.appendChild(mk("li", "juneau-rv-more", t("juneau.terminalView.moreFailures", "…and {count} more", {count: d.failures.length - limit})));
 		inst.failuresEl.hidden = d.failures.length === 0;
 	}
 
@@ -1037,7 +1040,7 @@
 			throw configError(id, "emit must be a function");
 		if (o.onBlockClick !== undefined && typeof o.onBlockClick !== "function")
 			throw configError(id, "onBlockClick must be a function");
-		return { id: id, compact: o.compact === true, title: o.title || "Run", rawHref: o.rawHref, emit: o.emit, onBlockClick: o.onBlockClick };
+		return { id: id, compact: o.compact === true, title: o.title || t("juneau.terminalView.run", "Run"), rawHref: o.rawHref, emit: o.emit, onBlockClick: o.onBlockClick };
 	}
 
 	function listen(inst, target, type, fn) {
@@ -1448,7 +1451,7 @@
 		if (!inst.connEl) {
 			if (!on)
 				return;
-			inst.connEl = mk("p", "juneau-rv-reconnect", "Reconnecting…");
+			inst.connEl = mk("p", "juneau-rv-reconnect", t("juneau.terminalView.reconnecting", "Reconnecting…"));
 			attr(inst.connEl, "role", "status");
 			inst.summaryEl.insertBefore(inst.connEl, inst.headline.nextSibling);
 		}

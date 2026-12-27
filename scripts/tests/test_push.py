@@ -1685,3 +1685,104 @@ class TestJdkOption:
     def test_session_lines_include_the_jdk(self, push_module):
         assert push_module.session_lines("m", "/j (v)") == ["Commit Message: m", "JDK: /j (v)"]
         assert push_module.session_lines(None, "/j (v)") == ["JDK: /j (v)"]
+
+
+# ---------------------------------------------------------------------------------------
+# Last-known coverage line after a successful push: formatting, staleness, and never failing the push.
+# ---------------------------------------------------------------------------------------
+_COVERAGE_TABLE = (
+    "Module   Files  Branch%  BrMiss  Instr%  InstrMiss  HTT\n"
+    "a           3      70%      10     80%         20    0\n"
+    "TOTAL      12      78%      40     85%         90    2\n"
+)
+
+
+class TestCoverageLine:
+    def test_total_row_is_parsed(self, push_module):
+        assert push_module.parse_coverage_total(_COVERAGE_TABLE) == ("78%", "85%")
+
+    def test_no_total_row_gives_none(self, push_module):
+        assert push_module.parse_coverage_total("No JaCoCo data found for any module.\n") is None
+
+    @pytest.mark.parametrize("seconds,expected", [
+        (10, "under 1 hour old"),
+        (3600, "1 hour old"),
+        (5 * 3600 + 5, "5 hours old"),
+        (47 * 3600, "47 hours old"),
+        (72 * 3600, "3 days old"),
+        (-5, "under 1 hour old"),
+    ])
+    def test_age_text(self, push_module, seconds, expected):
+        assert push_module.coverage_age_text(seconds) == expected
+
+    def test_line_names_totals_age_and_last_known(self, push_module):
+        line = push_module.format_coverage_line(("78%", "85%"), 1_000_000, 1_000_000 + 5 * 3600)
+        assert "branch 78%, instruction 85%" in line
+        assert "5 hours old" in line
+        assert "last-known, push does not re-run the suite" in line
+
+
+class TestCoverageSummaryNeverFails:
+    @pytest.fixture
+    def scripts(self, tmp_path):
+        """A scripts dir whose coverage.py reports one exec file and a jar that exists."""
+        exec_file = tmp_path / "jacoco.exec"
+        exec_file.write_text("x", encoding="utf-8")
+        jar_root = tmp_path / "m2"
+        jar = jar_root / "org" / "jacoco" / "org.jacoco.cli" / "1.0" / "org.jacoco.cli-1.0-nodeps.jar"
+        jar.parent.mkdir(parents=True)
+        jar.write_text("jar", encoding="utf-8")
+        (tmp_path / "coverage.py").write_text(
+            "from pathlib import Path\n"
+            f"def collect_jacoco_inputs(): return ([Path({str(exec_file)!r})] if {{exists}} else []), [], []\n"
+            "def jacoco_version(): return '1.0'\n"
+            f"def maven_local_repo(): return Path({str(jar_root)!r})\n".replace("{exists}", "True"),
+            encoding="utf-8")
+        return tmp_path
+
+    def _proc(self, monkeypatch, push_module, **kw):
+        monkeypatch.setattr(push_module.subprocess, "run",
+                            lambda *a, **k: subprocess.CompletedProcess(a, kw.get("rc", 0), kw.get("out", ""), ""))
+
+    def test_success_prints_the_total_with_staleness(self, push_module, scripts, monkeypatch):
+        self._proc(monkeypatch, push_module, out=_COVERAGE_TABLE)
+        mtime = (scripts / "jacoco.exec").stat().st_mtime
+        line = push_module.coverage_summary(scripts, scripts, now=mtime + 2 * 3600)
+        assert "branch 78%, instruction 85%" in line and "2 hours old" in line
+
+    def test_nonzero_exit_is_no_data(self, push_module, scripts, monkeypatch):
+        self._proc(monkeypatch, push_module, rc=1, out=_COVERAGE_TABLE)
+        assert push_module.coverage_summary(scripts, scripts) == "coverage: no data"
+
+    def test_timeout_is_no_data(self, push_module, scripts, monkeypatch):
+        def boom(*a, **k):
+            raise subprocess.TimeoutExpired("coverage.py", 120)
+        monkeypatch.setattr(push_module.subprocess, "run", boom)
+        assert push_module.coverage_summary(scripts, scripts) == "coverage: no data"
+
+    def test_missing_jar_is_no_data_and_runs_nothing(self, push_module, scripts, monkeypatch):
+        for jar in (scripts / "m2").rglob("*.jar"):
+            jar.unlink()
+        calls = []
+        monkeypatch.setattr(push_module.subprocess, "run", lambda *a, **k: calls.append(a))
+        assert push_module.coverage_summary(scripts, scripts) == "coverage: no data"
+        assert calls == []
+
+    def test_missing_coverage_script_is_no_data(self, push_module, tmp_path):
+        assert push_module.coverage_summary(tmp_path, tmp_path) == "coverage: no data"
+
+    def test_a_die_inside_coverage_py_is_no_data(self, push_module, scripts):
+        (scripts / "coverage.py").write_text("import sys\nsys.exit(1)\n", encoding="utf-8")
+        assert push_module.coverage_summary(scripts, scripts) == "coverage: no data"
+
+    def test_say_coverage_prints_through_say(self, push_module, monkeypatch):
+        lines = _said(push_module, monkeypatch)
+        monkeypatch.setattr(push_module, "coverage_summary", lambda *a, **k: "coverage: no data")
+        push_module.say_coverage(Path("."), Path("."))
+        assert lines == ["\ncoverage: no data"]
+
+
+def test_no_coverage_flag_is_wired(push_module, monkeypatch):
+    monkeypatch.setattr(push_module.sys, "argv", ["push.py", "msg"])
+    assert push_module.parse_args(["msg"]).no_coverage is False
+    assert push_module.parse_args(["msg", "--no-coverage"]).no_coverage is True

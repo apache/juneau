@@ -25,6 +25,9 @@
  */
 (function () {
 	"use strict";
+	const t = (id, fb, p) => { const S = (typeof window !== "undefined" ? window : globalThis).JuneauStrings; return S ? S.t(id, fb, p) : subst(fb, p); };
+	const tn = (id, n, fb, p) => { const S = (typeof window !== "undefined" ? window : globalThis).JuneauStrings; if (S) return S.tn(id, n, fb, p); let s = fb; if (Object(fb) === fb) s = n === 1 ? fb.one : fb.other; return subst(s, { count: n, ...p }); };
+	const subst = (s, p) => s.replace(/\{\{|\}\}|\{([A-Za-z][A-Za-z0-9]*)\}/g, (m, k) => { if (m === "{{") return "{"; if (m === "}}") return "}"; if (!(p && Object.hasOwn(p, k))) return m; return typeof p[k] === "number" ? p[k].toLocaleString("en-US") : String(p[k]); });
 
 	const NS = (window.JuneauConsole = window.JuneauConsole || {});
 	if (NS.dashboardLayout) return;
@@ -399,6 +402,8 @@
 			restoreFocus();
 		}
 
+		function spansMessage(id) { return t("juneau.dashboard.layout.spans", "{title} now spans {span} of {columns} columns", { title: titleOf(id), span: spanOf(id), columns: authored.grid }); }
+
 		function spanOf(id) { return st.layout.panels.filter(function (p) { return p.id === id; })[0].span; }
 
 		function act(name, id) {
@@ -406,27 +411,27 @@
 			if (name === "earlier" || name === "later") {
 				commit(movePanel(st.layout, id, name === "earlier" ? -1 : 1, panelMounted), k, function () {
 					const at = positionOf(st.layout, id, panelMounted);
-					return titleOf(id) + " moved to position " + (at.pos + 1) + " of " + at.count;
+					return t("juneau.dashboard.layout.movedTo", "{title} moved to position {position} of {total}", { title: titleOf(id), position: at.pos + 1, total: at.count });
 				});
 			} else if (name === "wider" || name === "narrower") {
 				commit(changeSpan(st.layout, id, name === "wider" ? 1 : -1, authored.grid), k, function () {
-					return titleOf(id) + " now spans " + spanOf(id) + " of " + authored.grid + " columns";
+					return spansMessage(id);
 				});
 			} else if (name === "rail-up" || name === "rail-down") {
 				commit(moveRail(st.layout, id, name === "rail-up" ? -1 : 1, sectionMounted), k, function () {
 					const list = st.layout.rail.filter(sectionMounted);
-					return titleOf(id) + " moved to position " + (list.indexOf(id) + 1) + " of " + list.length;
+					return t("juneau.dashboard.layout.movedTo", "{title} moved to position {position} of {total}", { title: titleOf(id), position: list.indexOf(id) + 1, total: list.length });
 				});
 			} else if (name === "hide") {
 				const before = visibleNeighbour(id);
 				const next = hidePanel(st.layout, id, requiredIds);
 				commit(next, "", function () {
 					const n = hiddenCount();
-					return titleOf(id) + " hidden. " + n + " hidden panel" + (n === 1 ? "" : "s");
+					return tn("juneau.dashboard.layout.hidden", n, { one: "{title} hidden. {count} hidden panel", other: "{title} hidden. {count} hidden panels" }, { title: titleOf(id) });
 				});
 				if (next) focusAfterHide(before);
 			} else if (name === "restore") {
-				commit(restorePanel(st.layout, id), "earlier:" + id, function () { return titleOf(id) + " restored"; });
+				commit(restorePanel(st.layout, id), "earlier:" + id, function () { return t("juneau.dashboard.layout.restoredPanel", "{title} restored", { title: titleOf(id) }); });
 			} else if (name === "reset") {
 				reset();
 			} else if (name === "undo") {
@@ -471,9 +476,9 @@
 				st.undo = prev;
 				refresh();
 				showResetNote(true);
-				announce("Layout reset. Undo available");
+				announce(t("juneau.dashboard.layout.resetUndo", "Layout reset. Undo available"));
 			} else {
-				announce("Layout reset");
+				announce(t("juneau.dashboard.layout.resetDone", "Layout reset"));
 			}
 			syncNote();
 			// The header note that held the pressed button is gone now; focus moves to the toggle that stays.
@@ -489,7 +494,7 @@
 			persistNow();
 			refresh();
 			showResetNote(false);
-			announce("Layout restored");
+			announce(t("juneau.dashboard.layout.restored", "Layout restored"));
 			syncNote();
 		}
 
@@ -502,11 +507,11 @@
 				const grip = make(doc, "span", "jc-dash-grip");
 				grip.setAttribute("aria-hidden", "true");
 				g.appendChild(grip);
-				g.appendChild(button(doc, "Earlier", "earlier", id));
-				g.appendChild(button(doc, "Later", "later", id));
-				g.appendChild(button(doc, "Wider", "wider", id));
-				g.appendChild(button(doc, "Narrower", "narrower", id));
-				if (requiredIds.indexOf(id) < 0) g.appendChild(button(doc, "Hide", "hide", id));
+				g.appendChild(button(doc, t("juneau.dashboard.layout.earlierButton", "Earlier"), "earlier", id));
+				g.appendChild(button(doc, t("juneau.dashboard.layout.laterButton", "Later"), "later", id));
+				g.appendChild(button(doc, t("juneau.dashboard.layout.widerButton", "Wider"), "wider", id));
+				g.appendChild(button(doc, t("juneau.dashboard.layout.narrowerButton", "Narrower"), "narrower", id));
+				if (requiredIds.indexOf(id) < 0) g.appendChild(button(doc, t("juneau.dashboard.layout.hideButton", "Hide"), "hide", id));
 				const edge = make(doc, "span", "jc-dash-edge");
 				edge.setAttribute("aria-hidden", "true");
 				g.appendChild(edge);
@@ -522,8 +527,8 @@
 				const grip = make(doc, "span", "jc-dash-grip");
 				grip.setAttribute("aria-hidden", "true");
 				g.appendChild(grip);
-				g.appendChild(button(doc, "Up", "rail-up", id));
-				g.appendChild(button(doc, "Down", "rail-down", id));
+				g.appendChild(button(doc, t("juneau.dashboard.layout.upButton", "Up"), "rail-up", id));
+				g.appendChild(button(doc, t("juneau.dashboard.layout.downButton", "Down"), "rail-down", id));
 				s.el.appendChild(g);
 				s.overlay = g;
 			});
@@ -535,7 +540,7 @@
 		}
 
 		function setLabel(b, label, disabled, why) {
-			b.setAttribute("aria-label", label + (disabled ? ", " + why : ""));
+			b.setAttribute("aria-label", disabled ? t("juneau.dashboard.layout.disabledLabel", "{label}, {reason}", { label: label, reason: why }) : label);
 			if (disabled) b.setAttribute("aria-disabled", "true"); else b.setAttribute("aria-disabled", "false");
 		}
 
@@ -546,28 +551,28 @@
 				const c = cells[p.id];
 				if (!c || !c.overlay) return;
 				const at = positionOf(st.layout, p.id, panelMounted);
-				const t = titleOf(p.id);
+				const name = titleOf(p.id);
 				const q = function (a) { return c.overlay.querySelector("button[data-act=\"" + a + "\"]"); };
-				setLabel(q("earlier"), "Move " + t + " earlier", !at || at.pos === 0, "already first");
-				setLabel(q("later"), "Move " + t + " later", !at || at.pos === at.count - 1, "already last");
-				setLabel(q("wider"), "Make " + t + " wider", narrow || p.span >= authored.grid, narrow ? "width applies on wider screens" : "already the widest");
-				setLabel(q("narrower"), "Make " + t + " narrower", narrow || p.span <= 1, narrow ? "width applies on wider screens" : "already the narrowest");
+				setLabel(q("earlier"), t("juneau.dashboard.layout.moveEarlier", "Move {title} earlier", { title: name }), !at || at.pos === 0, t("juneau.dashboard.layout.alreadyFirst", "already first"));
+				setLabel(q("later"), t("juneau.dashboard.layout.moveLater", "Move {title} later", { title: name }), !at || at.pos === at.count - 1, t("juneau.dashboard.layout.alreadyLast", "already last"));
+				setLabel(q("wider"), t("juneau.dashboard.layout.makeWider", "Make {title} wider", { title: name }), narrow || p.span >= authored.grid, narrow ? t("juneau.dashboard.layout.widthNarrow", "width applies on wider screens") : t("juneau.dashboard.layout.alreadyWidest", "already the widest"));
+				setLabel(q("narrower"), t("juneau.dashboard.layout.makeNarrower", "Make {title} narrower", { title: name }), narrow || p.span <= 1, narrow ? t("juneau.dashboard.layout.widthNarrow", "width applies on wider screens") : t("juneau.dashboard.layout.alreadyNarrowest", "already the narrowest"));
 				const hide = q("hide");
-				if (hide) hide.setAttribute("aria-label", "Hide " + t);
+				if (hide) hide.setAttribute("aria-label", t("juneau.dashboard.layout.hideTitle", "Hide {title}", { title: name }));
 			});
 			const railList = st.layout.rail.filter(sectionMounted);
 			railList.forEach(function (id, i) {
 				const s = sections[id];
 				if (!s || !s.overlay) return;
-				const t = titleOf(id);
-				setLabel(s.overlay.querySelector("button[data-act=\"rail-up\"]"), "Move " + t + " up", i === 0, "already first");
-				setLabel(s.overlay.querySelector("button[data-act=\"rail-down\"]"), "Move " + t + " down", i === railList.length - 1, "already last");
+				const name = titleOf(id);
+				setLabel(s.overlay.querySelector("button[data-act=\"rail-up\"]"), t("juneau.dashboard.layout.moveUp", "Move {title} up", { title: name }), i === 0, t("juneau.dashboard.layout.alreadyFirst", "already first"));
+				setLabel(s.overlay.querySelector("button[data-act=\"rail-down\"]"), t("juneau.dashboard.layout.moveDown", "Move {title} down", { title: name }), i === railList.length - 1, t("juneau.dashboard.layout.alreadyLast", "already last"));
 			});
 			const tray = banner ? banner.querySelector(".jc-dash-tray") : null;
 			if (tray) {
 				Array.prototype.slice.call(tray.children).forEach(function (c) { if (c.matches("button")) c.remove(); });
 				const hid = st.layout.panels.filter(function (p) { return p.hidden && cells[p.id]; });
-				hid.forEach(function (p) { tray.appendChild(button(doc, "Restore " + titleOf(p.id), "restore", p.id)); });
+				hid.forEach(function (p) { tray.appendChild(button(doc, t("juneau.dashboard.layout.restoreTitle", "Restore {title}", { title: titleOf(p.id) }), "restore", p.id)); });
 				if (hid.length) tray.removeAttribute("hidden"); else tray.setAttribute("hidden", "");
 			}
 			if (banner) {
@@ -579,31 +584,31 @@
 		function buildBanner() {
 			banner = make(doc, "div", "jc-dash-edit-banner");
 			banner.setAttribute("role", "region");
-			banner.setAttribute("aria-label", "Layout editing");
-			const h = make(doc, "h3", "jc-dash-edit-title", "Editing layout");
+			banner.setAttribute("aria-label", t("juneau.dashboard.layout.layoutEditing", "Layout editing"));
+			const h = make(doc, "h3", "jc-dash-edit-title", t("juneau.dashboard.layout.editing", "Editing layout"));
 			h.setAttribute("tabindex", "-1");
 			banner.appendChild(h);
-			banner.appendChild(make(doc, "p", "jc-dash-edit-help", "Drag a panel by its handle, or use the buttons on each panel. Your layout is saved in this browser."));
-			const narrow = make(doc, "p", "jc-dash-note jc-dash-note-narrow", "Width applies on wider screens.");
+			banner.appendChild(make(doc, "p", "jc-dash-edit-help", t("juneau.dashboard.layout.help", "Drag a panel by its handle, or use the buttons on each panel. Your layout is saved in this browser.")));
+			const narrow = make(doc, "p", "jc-dash-note jc-dash-note-narrow", t("juneau.dashboard.layout.widthNote", "Width applies on wider screens."));
 			narrow.setAttribute("hidden", "");
 			banner.appendChild(narrow);
-			const sto = make(doc, "p", "jc-dash-note jc-dash-note-storage", "Layout won't be saved in this browser.");
+			const sto = make(doc, "p", "jc-dash-note jc-dash-note-storage", t("juneau.dashboard.layout.notSaved", "Layout won't be saved in this browser."));
 			if (storageOk === null) storageOk = storageWorks(store);
 			if (storageOk) sto.setAttribute("hidden", "");
 			banner.appendChild(sto);
 			const tray = make(doc, "div", "jc-dash-tray");
 			tray.setAttribute("role", "group");
-			tray.setAttribute("aria-label", "Hidden panels");
-			tray.appendChild(make(doc, "span", "jc-dash-tray-label", "Hidden panels"));
+			tray.setAttribute("aria-label", t("juneau.dashboard.layout.hiddenPanels", "Hidden panels"));
+			tray.appendChild(make(doc, "span", "jc-dash-tray-label", t("juneau.dashboard.layout.hiddenPanels", "Hidden panels")));
 			banner.appendChild(tray);
 			const bar = make(doc, "div", "jc-dash-edit-actions");
-			bar.appendChild(button(doc, "Reset layout", "reset", undefined, "jc-dash-link"));
-			bar.appendChild(button(doc, "Done", "toggle", undefined, "jc-dash-done"));
+			bar.appendChild(button(doc, t("juneau.dashboard.layout.resetLayout", "Reset layout"), "reset", undefined, "jc-dash-link"));
+			bar.appendChild(button(doc, t("juneau.dashboard.layout.done", "Done"), "toggle", undefined, "jc-dash-done"));
 			banner.appendChild(bar);
 			const resetNote = make(doc, "p", "jc-dash-reset-note");
 			resetNote.setAttribute("hidden", "");
-			resetNote.appendChild(make(doc, "span", "", "Layout reset."));
-			resetNote.appendChild(button(doc, "Undo", "undo", undefined, "jc-dash-link"));
+			resetNote.appendChild(make(doc, "span", "", t("juneau.dashboard.layout.resetNote", "Layout reset.")));
+			resetNote.appendChild(button(doc, t("juneau.dashboard.layout.undo", "Undo"), "undo", undefined, "jc-dash-link"));
 			banner.appendChild(resetNote);
 			parts.root.insertBefore(banner, parts.body);
 		}
@@ -612,13 +617,13 @@
 			if (st.editing === on) return;
 			st.editing = on;
 			toggleBtn.setAttribute("aria-pressed", on ? "true" : "false");
-			toggleBtn.textContent = on ? "Done" : "Edit layout";
+			toggleBtn.textContent = on ? t("juneau.dashboard.layout.done", "Done") : t("juneau.dashboard.layout.editLayout", "Edit layout");
 			if (on) {
 				parts.root.classList.add("is-editing");
 				buildControls();
 				buildBanner();
 				refresh();
-				announce("Editing layout");
+				announce(t("juneau.dashboard.layout.editing", "Editing layout"));
 				const heading = banner.querySelector("h3");
 				if (heading) heading.focus();
 			} else {
@@ -637,13 +642,13 @@
 			if (on) customized.removeAttribute("hidden"); else customized.setAttribute("hidden", "");
 		}
 
-		toggleBtn = button(doc, "Edit layout", "toggle", undefined, "jc-dash-layout-toggle");
+		toggleBtn = button(doc, t("juneau.dashboard.layout.editLayout", "Edit layout"), "toggle", undefined, "jc-dash-layout-toggle");
 		toggleBtn.setAttribute("aria-pressed", "false");
 		parts.header.appendChild(toggleBtn);
 		const customized = make(doc, "span", "jc-dash-customized");
 		customized.setAttribute("hidden", "");
-		customized.appendChild(make(doc, "span", "", "Layout customized"));
-		customized.appendChild(button(doc, "Reset layout", "reset", undefined, "jc-dash-link"));
+		customized.appendChild(make(doc, "span", "", t("juneau.dashboard.layout.customized", "Layout customized")));
+		customized.appendChild(button(doc, t("juneau.dashboard.layout.resetLayout", "Reset layout"), "reset", undefined, "jc-dash-link"));
 		parts.header.insertBefore(customized, toggleBtn);
 		syncNote();
 
@@ -766,12 +771,12 @@
 				if (kind === "panel") {
 					commit(moveToSlot(st.layout, id, s.slot, panelMounted), "", function () {
 						const at = positionOf(st.layout, id, panelMounted);
-						return titleOf(id) + " moved to position " + (at.pos + 1) + " of " + at.count;
+						return t("juneau.dashboard.layout.movedTo", "{title} moved to position {position} of {total}", { title: titleOf(id), position: at.pos + 1, total: at.count });
 					});
 				} else {
 					commit(railToSlot(st.layout, id, s.slot, sectionMounted), "", function () {
 						const list = st.layout.rail.filter(sectionMounted);
-						return titleOf(id) + " moved to position " + (list.indexOf(id) + 1) + " of " + list.length;
+						return t("juneau.dashboard.layout.movedTo", "{title} moved to position {position} of {total}", { title: titleOf(id), position: list.indexOf(id) + 1, total: list.length });
 					});
 				}
 			});
@@ -783,7 +788,7 @@
 			if (!drag.kind) return;
 			const dropped = drag.dropped;
 			clearDrag();
-			if (!dropped) announce("Move cancelled");
+			if (!dropped) announce(t("juneau.dashboard.layout.moveCancelled", "Move cancelled"));
 		});
 
 		const rs = { id: "", x0: 0, start: 0, unit: 0, span: 0, active: false };
@@ -798,12 +803,12 @@
 			const c = cells[rs.id];
 			if (!commitIt) {
 				c.el.setAttribute("data-span", String(rs.start));
-				announce("Resize cancelled");
+				announce(t("juneau.dashboard.layout.resizeCancelled", "Resize cancelled"));
 				return;
 			}
 			const next = setSpan(st.layout, rs.id, rs.span, authored.grid);
 			if (next) {
-				commit(next, "", function () { return titleOf(rs.id) + " now spans " + spanOf(rs.id) + " of " + authored.grid + " columns"; });
+				commit(next, "", function () { return spansMessage(rs.id); });
 			} else {
 				c.el.setAttribute("data-span", String(rs.start));
 			}

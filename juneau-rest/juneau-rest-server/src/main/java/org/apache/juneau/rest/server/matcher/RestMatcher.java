@@ -16,12 +16,10 @@
  */
 package org.apache.juneau.rest.server.matcher;
 
-import org.apache.juneau.rest.server.*;
-
 import jakarta.servlet.http.*;
 
 /**
- * Class used for defining method-level matchers using the {@link RestOp#matchers() @RestOp(matchers)} annotation.
+ * Class used for defining method-level matchers using the {@link org.apache.juneau.rest.server.RestOp#matchers() @RestOp(matchers)} annotation.
  *
  * <p>
  * Matchers are used to allow multiple Java methods to handle requests assigned to the same URL path pattern, but
@@ -35,7 +33,7 @@ import jakarta.servlet.http.*;
  *
  * <p>
  * When multiple matchers are specified on a method, only one matcher is required to match.
- * This is opposite from the {@link RestOp#guards() @RestOp(guards)} annotation, where all guards are required to match in order to
+ * This is opposite from the {@link org.apache.juneau.rest.server.RestOp#guards() @RestOp(guards)} annotation, where all guards are required to match in order to
  * execute the method.
  *
  * <h2 class='section'>Example:</h2>

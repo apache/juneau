@@ -51,6 +51,7 @@ class PetstoreCoverage_Test extends TestBase {
 		PetstoreFlavors_BrowserTest.class,
 		PetstoreSecure_BrowserTest.class,
 		PetstoreThemes_BrowserTest.class,
+		PetstoreStat_BrowserTest.class, PetstoreLanguage_BrowserTest.class,
 		PetstoreAsyncJob_BrowserTest.class,
 		PetstoreRowJob_BrowserTest.class, PetstoreRowJobCancel_BrowserTest.class,
 		PetstoreDatatable_BrowserTest.class,
@@ -78,7 +79,7 @@ class PetstoreCoverage_Test extends TestBase {
 		PetstoreHookRegistry_BrowserTest.class,
 		PetstoreSwaggerUi_BrowserTest.class,
 		PetstoreServerExport_BrowserTest.class, PetstoreSortSticky_BrowserTest.class, PetstoreCopy_BrowserTest.class,
-		RibbonPreset_BrowserTest.class);
+		PetstoreLocale_BrowserTest.class, RibbonPreset_BrowserTest.class);
 
 	/** Parity ids not yet covered, each with what it waits on.  Remove a row when its browser test lands. */
 	static final Map<String,String> PENDING = Map.of();

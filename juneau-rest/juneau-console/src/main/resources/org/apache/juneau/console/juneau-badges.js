@@ -31,6 +31,9 @@
  */
 (function () {
 	"use strict";
+	const t = (id, fb, p) => { const S = (typeof window !== "undefined" ? window : globalThis).JuneauStrings; return S ? S.t(id, fb, p) : subst(fb, p); };
+	const tn = (id, n, fb, p) => { const S = (typeof window !== "undefined" ? window : globalThis).JuneauStrings; if (S) return S.tn(id, n, fb, p); let s = fb; if (Object(fb) === fb) s = n === 1 ? fb.one : fb.other; return subst(s, { count: n, ...p }); };
+	const subst = (s, p) => s.replace(/\{\{|\}\}|\{([A-Za-z][A-Za-z0-9]*)\}/g, (m, k) => { if (m === "{{") return "{"; if (m === "}}") return "}"; if (!(p && Object.hasOwn(p, k))) return m; return typeof p[k] === "number" ? p[k].toLocaleString("en-US") : String(p[k]); });
 
 	const NS = window.JuneauConsoleBadges = window.JuneauConsoleBadges || {};
 
@@ -326,9 +329,10 @@
 		}
 		el.hidden = false;
 		el.setAttribute("data-jc-total", String(body.total));
-		const tmpl = body.total === 1 ? (label.one || "{total} change pending") : (label.other || "{total} changes pending");
-		let text = tmpl.replace(/\{total\}/g, body.total);
-		if (body.mine > 0) text += (label.mine || " ({mine} yours)").replace(/\{mine\}/g, body.mine);
+		const tmpl = body.total === 1 ? label.one : label.other;
+		let text = tmpl ? tmpl.replace(/\{total\}/g, body.total)
+			: tn("juneau.badges.changesPending", body.total, { one: "{count} change pending", other: "{count} changes pending" });
+		if (body.mine > 0) text += label.mine ? label.mine.replace(/\{mine\}/g, body.mine) : " " + t("juneau.badges.mine", "({mine} yours)", { mine: body.mine });
 		el.textContent = text;
 		if (prev != null && body.total > prev) {
 			el.classList.remove("jc-count-badge--pulse");
@@ -341,7 +345,7 @@
 		el.hidden = false;
 		el.classList.add("jc-count-badge--stale");
 		el.textContent = "!";
-		el.setAttribute("aria-label", "Could not refresh " + st.def.id + " (retrying)");
+		el.setAttribute("aria-label", t("juneau.badges.refreshFailed", "Could not refresh {id} (retrying)", { id: st.def.id }));
 	}
 
 	function removeBadge(st) {
@@ -408,7 +412,7 @@
 		if (body.items.length > shown.length) {
 			const more = doc.createElement("div");
 			more.className = "jc-count-badge-popover-more";
-			more.textContent = "and " + (body.items.length - shown.length) + " more";
+			more.textContent = t("juneau.badges.more", "and {count} more", { count: body.items.length - shown.length });
 			pop.appendChild(more);
 		}
 		doc.body.appendChild(pop);

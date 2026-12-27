@@ -18,7 +18,7 @@
 /*
  * Petstore browser harness: node petstore-browser.cjs <cases.json>
  *
- * Input:  {baseUrl, snapshots, deviceScaleFactor?, cases:[{name, path, viewport?, deviceScaleFactor?, waitUntil?,
+ * Input:  {baseUrl, snapshots, deviceScaleFactor?, cases:[{name, path, viewport?, deviceScaleFactor?, locale?, waitUntil?,
  *          initScript?, actions?, queries?, fetches?, capture?, allowFailedLoads?}]}
  * Output (stdout): {cases:{<name>:{status, jsFailures, deprecations, queries, fetches, requests, downloads, timeouts, ms}}}
  *
@@ -43,7 +43,8 @@
  * asserts straight after the navigation, with no waitFor, passes 'networkidle' so the page has settled first.
  *
  * viewport is [width, height] (default [1280, 900]).  deviceScaleFactor (case, else input, else 1) is the device pixel
- * ratio, so 2 gives screenshots at twice the viewport's pixel size.  Screenshots are taken with animations disabled
+ * ratio, so 2 gives screenshots at twice the viewport's pixel size.  locale is a BCP 47 tag (absent keeps the browser default):
+ * Playwright sets navigator.language and the Accept-Language request header from it.  Screenshots are taken with animations disabled
  * and the caret hidden.  initScript is JS source run at the start of every document the
  * case opens, reloads included.
  *
@@ -77,7 +78,8 @@ async function runCase(browser, input, c) {
 	const t0 = Date.now();
 	const vp = Array.isArray(c.viewport) ? c.viewport : [1280, 900];
 	const context = await browser.newContext({ viewport: { width: vp[0], height: vp[1] }, acceptDownloads: true,
-		deviceScaleFactor: c.deviceScaleFactor || input.deviceScaleFactor || 1 });
+		deviceScaleFactor: c.deviceScaleFactor || input.deviceScaleFactor || 1,
+		...(c.locale ? { locale: c.locale } : {}) });
 	if (c.initScript) await context.addInitScript(c.initScript);
 	const page = await context.newPage();
 	const r = { status: 0, jsFailures: [], deprecations: [], queries: {}, fetches: {}, requests: [], downloads: {}, timeouts: [] };

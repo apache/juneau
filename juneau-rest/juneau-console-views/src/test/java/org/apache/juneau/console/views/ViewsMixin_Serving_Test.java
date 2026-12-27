@@ -698,8 +698,8 @@ class ViewsMixin_Serving_Test extends TestBase {
 		var body = cWithMixin.get(ViewsMixin.VIEWS_JS_PATH).run().assertStatus(200).getContent().asString();
 		assertTrue(body.contains("searchPlaceholder"), body);
 		assertTrue(body.contains("\"Search\""), body);
-		assertTrue(body.contains("\"25 rows\""), body);
-		assertTrue(body.contains("\"100 rows\""), body);
+		assertTrue(body.contains("tn(\"juneau.views.rows\", 25,"), body);
+		assertTrue(body.contains("tn(\"juneau.views.rows\", 100,"), body);
 		assertTrue(body.contains("\"All rows\""), body);
 		assertTrue(body.contains("pageLength"), body);
 	}

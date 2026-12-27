@@ -105,10 +105,10 @@ class PagingPill_Wiring_Test extends TestBase {
 	@Test void b06_buildPagingPill_navButtonsReferenceTheFourPagingSymbols() throws Exception {
 		var body = cWithMixin.get(ViewsMixin.VIEWS_JS_PATH).run().assertStatus(200).getContent().asString();
 		var fnBody = functionBody(body, "function buildPagingPill(");
-		assertTrue(fnBody.contains("pagingPillButton(\"First page\", \"first_page_thin\","), fnBody);
-		assertTrue(fnBody.contains("pagingPillButton(\"Previous page\", \"chevron_left_thin\","), fnBody);
-		assertTrue(fnBody.contains("pagingPillButton(\"Next page\", \"chevron_right_thin\","), fnBody);
-		assertTrue(fnBody.contains("pagingPillButton(\"Last page\", \"last_page_thin\","), fnBody);
+		assertTrue(fnBody.contains("pagingPillButton(t(\"juneau.views.firstPage\", \"First page\"), \"first_page_thin\","), fnBody);
+		assertTrue(fnBody.contains("pagingPillButton(t(\"juneau.views.previousPage\", \"Previous page\"), \"chevron_left_thin\","), fnBody);
+		assertTrue(fnBody.contains("pagingPillButton(t(\"juneau.views.nextPage\", \"Next page\"), \"chevron_right_thin\","), fnBody);
+		assertTrue(fnBody.contains("pagingPillButton(t(\"juneau.views.lastPage\", \"Last page\"), \"last_page_thin\","), fnBody);
 	}
 
 	/** The page-size caret is the thin chevron too, so it matches the stroke weight of the four nav buttons. */
@@ -144,7 +144,7 @@ class PagingPill_Wiring_Test extends TestBase {
 		assertTrue(fnBody.contains("\"Escape\""), fnBody);
 		assertTrue(fnBody.contains("ctx.dataTable.page.len("), fnBody);
 		assertTrue(fnBody.contains(".focus()"), fnBody);
-		assertTrue(fnBody.contains("stampChromeTip(btn, \"Rows per page\")"), fnBody);
+		assertTrue(fnBody.contains("stampChromeTip(btn, t(\"juneau.views.rowsPerPage\", \"Rows per page\"))"), fnBody);
 		assertFalse(fnBody.contains("btn.title"), fnBody);
 	}
 

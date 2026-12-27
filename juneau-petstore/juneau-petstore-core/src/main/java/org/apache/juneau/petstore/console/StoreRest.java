@@ -88,7 +88,13 @@ public class StoreRest extends PetstoreConsolePage {
 			.attr("qsOrdersPlaced", qs.ordersPlaced())
 			.attr("qsOrdersApproved", qs.ordersApproved())
 			.attr("qsOrdersDelivered", qs.ordersDelivered())
-			.attr("qsPetTotal", qs.petTotal());
+			.attr("qsPetTotal", qs.petTotal())
+			.attr("qsDeliveredTrend", qs.deliveredTrend())
+			.attr("qsDeliveredRecently", qs.deliveredRecently())
+			.attr("qsTrendDays", QuickStats.TREND_DAYS)
+			.attr("qsRevenueTrend", qs.revenueTrend())
+			.attr("qsRevenueThisWeek", qs.revenueThisWeek())
+			.attr("qsRevenueLastWeek", qs.revenueLastWeek());
 	}
 
 	/** @return The 10 most recent orders, by ship date then id, newest first. */
@@ -122,24 +128,19 @@ public class StoreRest extends PetstoreConsolePage {
 	/** @return 30 rows {@code {day, revenue}} ending today, oldest first; revenue sums the prices of the orders delivered on each ship date. */
 	@RestGet(path="/stats/revenue")
 	public JsonList revenueByDay() {
-		var today = LocalDate.ofInstant(store().clock().instant(), ZoneOffset.UTC);
-		var totals = new HashMap<String,Double>();
-		for (var o : store().getOrders()) {
-			if (o.getStatus() == OrderStatus.DELIVERED) {
-				var p = store().getPet(o.getPetId());
-				if (p != null)
-					totals.merge(o.getShipDate(), (double)p.getPrice(), Double::sum);
-			}
-		}
 		var rows = new JsonList();
-		for (var i = 29; i >= 0; i--) {
-			var day = today.minusDays(i).toString();
-			rows.add(JsonMap.of("day", day, "revenue", Math.round(totals.getOrDefault(day, 0d) * 100) / 100d));
+		for (var e : QuickStats.revenuePerDay(store(), 30).entrySet())
+			rows.add(JsonMap.of("day", e.getKey(), "revenue", e.getValue()));
+		// Each row also carries the trailing seven days (shorter at the start of the window) for the table's spark cell.
+		for (var i = 0; i < rows.size(); i++) {
+			var week = new ArrayList<Object>();
+			for (var j = Math.max(0, i - 6); j <= i; j++)
+				week.add(((JsonMap)rows.get(j)).get("revenue"));
+			((JsonMap)rows.get(i)).put("trend", week);
 		}
 		return rows;
 	}
 
-	/** @return One row {@code {species, count}} per species, in enum order, zero counts included; pets with no species are not counted. */
 	@RestGet(path="/stats/species")
 	public JsonList species() {
 		var counts = store().getPets().stream().filter(p -> p.getSpecies() != null).collect(Collectors.groupingBy(Pet::getSpecies, Collectors.counting()));

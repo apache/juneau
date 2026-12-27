@@ -476,7 +476,7 @@ public class VarResolver {
 	 * Order matters only for collisions inside the built-in catalog itself (and there should be
 	 * none).
 	 */
-	private static final Class<? extends VarFunction>[] BUILTIN_FUNCTION_CLASSES = (Class<? extends VarFunction>[]) concat(
+	private static final Class<? extends VarFunction>[] BUILTIN_FUNCTION_CLASSES = concat(
 		StringFunctions.ALL,
 		TypeConversionFunctions.ALL,
 		ArithmeticFunctions.ALL,

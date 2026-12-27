@@ -38,6 +38,10 @@
  */
 (function () {
 	"use strict";
+	const t = (id, fb, p) => { const S = (typeof window !== "undefined" ? window : globalThis).JuneauStrings; return S ? S.t(id, fb, p) : subst(fb, p); };
+	const subst = (s, p) => s.replace(/\{\{|\}\}|\{([A-Za-z][A-Za-z0-9]*)\}/g, (m, k) => { if (m === "{{") return "{"; if (m === "}}") return "}"; if (!(p && Object.hasOwn(p, k))) return m; return typeof p[k] === "number" ? p[k].toLocaleString("en-US") : String(p[k]); });
+	const pageLocale = () => { const S = (typeof window !== "undefined" ? window : globalThis).JuneauStrings; return S && !S.isDefaultLocale() ? S.locale() : undefined; };
+	const fmtLocale = () => pageLocale() || "en-US";
 
 	const NS = window.JuneauViews = window.JuneauViews || {};
 
@@ -146,6 +150,7 @@
 	 * gap is U+00A0 so the value does not wrap mid-cell.
 	 */
 	function formatUtcZulu(d) {
+		if (!englishLocale()) return dateAndTime(d, "UTC", false) + "Z";
 		const utc = new Intl.DateTimeFormat("en-US", {
 			year: "numeric", month: "2-digit", day: "2-digit",
 			hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "UTC"
@@ -153,17 +158,30 @@
 		return utc.replace(", ", "\u00a0") + "Z";
 	}
 
+	/** True when the fixed English {@code MM/DD/YYYY} shape applies: the page locale is English (default or any {@code en-*}). */
+	function englishLocale() {
+		return /^en(-|$)/i.test(fmtLocale());
+	}
+
+	/** Date and time in the page locale's own order, joined by U+00A0 (never a locale-specific separator). */
+	function dateAndTime(d, timeZone, hour12) {
+		const loc = fmtLocale();
+		const date = new Intl.DateTimeFormat(loc, { year: "numeric", month: "2-digit", day: "2-digit", timeZone }).format(d);
+		const time = new Intl.DateTimeFormat(loc, { hour: "2-digit", minute: "2-digit", hour12, timeZone }).format(d);
+		return date + "\u00a0" + time;
+	}
+
 	/**
 	 * Browser-local companion: {@code h:mm am|pm} when the local calendar date matches UTC, otherwise
 	 * {@code MM/DD/YYYY h:mm am|pm} so a day-rollover is not ambiguous.
 	 */
 	function formatLocalTime(d) {
-		const time = new Intl.DateTimeFormat("en-US", {
+		const time = new Intl.DateTimeFormat(fmtLocale(), {
 			hour: "numeric", minute: "2-digit", hour12: true
 		}).format(d).toLowerCase();
 		const dateOpts = { year: "numeric", month: "2-digit", day: "2-digit" };
-		const localDate = new Intl.DateTimeFormat("en-US", dateOpts).format(d);
-		const utcDate = new Intl.DateTimeFormat("en-US", { ...dateOpts, timeZone: "UTC" }).format(d);
+		const localDate = new Intl.DateTimeFormat(fmtLocale(), dateOpts).format(d);
+		const utcDate = new Intl.DateTimeFormat(fmtLocale(), { ...dateOpts, timeZone: "UTC" }).format(d);
 		return localDate === utcDate ? time : localDate + " " + time;
 	}
 
@@ -172,17 +190,17 @@
 	 * {@code PDT}/{@code PST} suffix.  Hour is zero-padded ({@code 01:11 pm}).
 	 */
 	function formatCalifornia(d) {
-		const base = new Intl.DateTimeFormat("en-US", {
+		const base = (englishLocale() ? new Intl.DateTimeFormat("en-US", {
 			year: "numeric", month: "2-digit", day: "2-digit",
 			hour: "2-digit", minute: "2-digit", hour12: true, timeZone: CALIFORNIA_TZ
-		}).format(d).replace(", ", "\u00a0").toLowerCase();
-		const tzPart = new Intl.DateTimeFormat("en-US", { timeZone: CALIFORNIA_TZ, timeZoneName: "short" })
+		}).format(d).replace(", ", "\u00a0") : dateAndTime(d, CALIFORNIA_TZ, true)).toLowerCase();
+		const tzPart = new Intl.DateTimeFormat(englishLocale() ? "en-US" : fmtLocale(), { timeZone: CALIFORNIA_TZ, timeZoneName: "short" })
 			.formatToParts(d).find(function (p) { return p.type === "timeZoneName"; });
 		return tzPart ? base + "\u00a0" + tzPart.value : base;
 	}
 
 	function popupLines(d) {
-		return { local: "Local time: " + formatLocalTime(d), california: "California: " + formatCalifornia(d) };
+		return { local: t("juneau.renders.localTime", "Local time: {time}", { time: formatLocalTime(d) }), california: t("juneau.renders.californiaTime", "California: {time}", { time: formatCalifornia(d) }) };
 	}
 
 	/** {@code meta.popup} of {@code off}/{@code false}/{@code 0}/{@code no} disables; any other value enables. */
@@ -214,7 +232,7 @@
 			if (!d || Number.isNaN(d.getTime())) return cellData == null ? "" : escHtml(cellData);
 			const opts = { year: "numeric", month: "short", day: "2-digit" };
 			if (dateOnly) opts.timeZone = "UTC";
-			return escHtml(new Intl.DateTimeFormat(undefined, opts).format(d));
+			return escHtml(new Intl.DateTimeFormat(pageLocale(), opts).format(d));
 		},
 		sort: function (cellData) { const d = toDate(cellData); return d ? d.getTime() : cellData; }
 	});
@@ -226,7 +244,7 @@
 			if (popupOn(meta, false)) return zuluDisplay(cellData, true);
 			const d = toDate(cellData);
 			if (!d) return cellData == null ? "" : escHtml(cellData);
-			return escHtml(new Intl.DateTimeFormat(undefined, {
+			return escHtml(new Intl.DateTimeFormat(pageLocale(), {
 				year: "numeric", month: "short", day: "2-digit", hour: "2-digit", minute: "2-digit"
 			}).format(d));
 		},
@@ -395,9 +413,61 @@
 		"class": function () { return "progress-cell juneau-cell-wrap"; }
 	});
 
+	// --- spark renderer -----------------------------------------------------------------------------------------
+	// A series cell (array, comma/space-separated string, or array of {t,v}) drawn as a sparkline by the SVG kit.  The
+	// display facet returns the kit's serialized (escaped) markup; sort / filter / type give a client-side table the
+	// series' last value.  `serverFacets: false` marks it as unsortable and unsearchable by the server (see buildColumnDef).
+	function sparkNum(v, lo, hi, dflt) {
+		const n = Number(v);
+		return Number.isFinite(n) ? Math.max(lo, Math.min(hi, n)) : dflt;
+	}
+	function sparkFlag(v) {
+		return v === true || v === "true";
+	}
+	function sparkBound(v) {
+		return v == null || v === "" ? undefined : Number(v);
+	}
+	function sparkSeries(kit, cellData, meta) {
+		return kit.parseSeries(cellData, { maxPoints: sparkNum(meta?.maxPoints, 2, 500, 200) });
+	}
+	registerRenderer("spark", {
+		serverFacets: false,
+		display: function (cellData, rowData, meta) {
+			const kit = window.JuneauSvg;
+			if (!kit) {
+				const tail = Array.isArray(cellData) ? cellData.at(-1) : cellData;
+				return escHtml(tail == null ? "" : String(tail));
+			}
+			const series = sparkSeries(kit, cellData, meta);
+			if (series.valid === 0) return '<span class="spark-empty" aria-label="' + escHtml(t("juneau.renders.noData", "No data")) + '">\u2014</span>';
+			const kind = meta?.kind === "area" || meta?.kind === "bar" ? meta.kind : "line";
+			const label = meta?.label != null && String(meta.label) !== "" ? String(meta.label) : undefined;
+			const lastDot = sparkFlag(meta?.lastDot);
+			const svg = kit.toString(kit.sparkline(series, {
+				kind: kind, dots: sparkFlag(meta?.dots), lastDot: lastDot,
+				width: sparkNum(meta?.width, 16, 400, 80), height: sparkNum(meta?.height, 8, 80, 20),
+				min: sparkBound(meta?.min), max: sparkBound(meta?.max), label: label
+			}));
+			if (lastDot) return svg + ' <span class="spark-last" aria-hidden="true">' + escHtml(kit.formatNumber(series.last, {})) + "</span>";
+			return svg;
+		},
+		sort: function (cellData, rowData, meta) {
+			const kit = window.JuneauSvg;
+			return kit ? sparkSeries(kit, cellData, meta).last : null;
+		},
+		filter: function (cellData, rowData, meta) {
+			const kit = window.JuneauSvg;
+			if (!kit) return "";
+			const last = sparkSeries(kit, cellData, meta).last;
+			return last === null ? "" : kit.formatNumber(last, {});
+		},
+		type: function () { return "num"; },
+		"class": function () { return "spark-cell juneau-cell-wrap"; }
+	});
+
 	const frozenBuiltins = Object.create(null);
 	const BUILTIN_RENDER_IDS = [
-		"bool", "code", "date", "datetime", "decimal", "json", "linked", "progress", "tag", "truncate", "ts-zulu"
+		"bool", "code", "date", "datetime", "decimal", "json", "linked", "progress", "spark", "tag", "truncate", "ts-zulu"
 	];
 	// Fill-sink built-ins whose sink renderer is a distinct, hand-registered variant of the cell renderer rather than
 	// a frozen snapshot of it (see the `pill` block below).  Part of the frozen id set, absent from the snapshot pass.
@@ -502,7 +572,7 @@
 			let options = "";
 			if (meta?.options != null) options = Array.isArray(meta.options) ? JSON.stringify(meta.options) : String(meta.options);
 			return '<span class="juneau-edit-cell"><span class="juneau-edit-value">' + escHtml(value) + "</span>"
-				+ '<button type="button" class="juneau-edit-pencil" aria-label="Edit" data-juneau-edit="' + escAttr(action) + '"'
+				+ '<button type="button" class="juneau-edit-pencil" aria-label="' + escAttr(t("juneau.renders.edit", "Edit")) + '" data-juneau-edit="' + escAttr(action) + '"'
 				+ ' data-juneau-edit-col="' + escAttr(meta?.column ?? "") + '" data-juneau-edit-input="' + input + '"'
 				+ (options ? ' data-juneau-edit-options="' + escAttr(options) + '"' : "") + "></button></span>";
 		},

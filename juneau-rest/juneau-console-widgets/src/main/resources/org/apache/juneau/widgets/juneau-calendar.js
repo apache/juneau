@@ -43,6 +43,10 @@
  */
 (function () {
 	"use strict";
+	const t = (id, fb, p) => { const S = (typeof window !== "undefined" ? window : globalThis).JuneauStrings; return S ? S.t(id, fb, p) : subst(fb, p); };
+	const subst = (s, p) => s.replace(/\{\{|\}\}|\{([A-Za-z][A-Za-z0-9]*)\}/g, (m, k) => { if (m === "{{") return "{"; if (m === "}}") return "}"; if (!(p && Object.hasOwn(p, k))) return m; return typeof p[k] === "number" ? p[k].toLocaleString("en-US") : String(p[k]); });
+	const pageLocale = () => { const S = (typeof window !== "undefined" ? window : globalThis).JuneauStrings; return S && !S.isDefaultLocale() ? S.locale() : undefined; };
+	const fmtLocale = () => pageLocale() || "en-US";
 
 	// Contract-version handshake: MUST equal CalendarDef.CONTRACT_VERSION on the server.  The JSON STRING "2"
 	// (a numeric 2 would fail this strict ===).  A live 200 body whose contractVersion differs is refused.
@@ -80,8 +84,6 @@
 	const MAX_LANES_PER_WEEK = 8;   // mirrors CalendarDef.MAX_LANES_PER_WEEK.
 
 	const NEUTRAL = "neutral";
-	const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
-		"October", "November", "December"];
 
 	const NS = window.JuneauCalendar = window.JuneauCalendar || {};
 	NS.CONTRACT_VERSION = JUNEAU_CALENDAR_CONTRACT_VERSION;
@@ -90,6 +92,16 @@
 	// ==============================================================================================================
 	// PURE LOGIC LAYER  (no DOM)
 	// ==============================================================================================================
+
+	/** Month name (1-based) in the page locale, taken from Intl at a fixed UTC reference date; English when there is none. */
+	function monthName(month) {
+		return new Intl.DateTimeFormat(fmtLocale(), { month: "long", timeZone: "UTC" }).format(Date.UTC(2000, month - 1, 1));
+	}
+
+	/** Short weekday name (0 = Sunday) in the page locale, from Intl at a fixed UTC reference date (2000-01-02 is a Sunday). */
+	function weekdayName(day) {
+		return new Intl.DateTimeFormat(fmtLocale(), { weekday: "short", timeZone: "UTC" }).format(Date.UTC(2000, 0, 2 + day));
+	}
 
 	/** Two-digit zero-padded string. */
 	function pad2(n) {
@@ -583,7 +595,7 @@
 			node.setAttribute("href", event.href);
 		node.textContent = event.title;
 		if (segment.continuesLeft || segment.continuesRight)
-			node.setAttribute("aria-label", event.title + " (continues)");
+			node.setAttribute("aria-label", t("juneau.calendar.continues", "{title} (continues)", { title: event.title }));
 		if (node.style) {
 			node.style.setProperty("--jc-cal-span", String(segment.endColumn - segment.startColumn + 1));
 			node.style.setProperty("--jc-cal-lane", String(segment.lane));
@@ -655,7 +667,7 @@
 		}
 		const title = state.root.querySelector("[" + TITLE_ATTR + "]");
 		if (title)
-			title.textContent = MONTH_NAMES[state.month - 1] + " " + state.year;
+			title.textContent = monthName(state.month) + " " + state.year;
 	}
 
 	/** The cached events minus every category the legend has toggled off (an uncategorized event is never hidden). */
@@ -715,7 +727,7 @@
 		btn.setAttribute("type", "button");
 		btn.setAttribute("class", "jc-cal-more");
 		btn.setAttribute("aria-haspopup", "dialog");
-		btn.textContent = "+" + hidden.length + " more";
+		btn.textContent = t("juneau.calendar.more", "+{count} more", { count: hidden.length });
 		btn.addEventListener("click", function () {
 			openDayPopover(state, btn, hidden);
 		});
@@ -735,7 +747,7 @@
 		if (!stack) {
 			console.error("juneau-calendar: window.JuneauViews.init.pushLayer is missing - load juneau-views.js "
 				+ "BEFORE juneau-calendar.js; refusing to open the '+N more' popover");
-			showError(state, "Calendar popovers require juneau-views.js to be loaded first.");
+			showError(state, t("juneau.calendar.popoverNeedsViews", "Calendar popovers require juneau-views.js to be loaded first."));
 			return;
 		}
 		closePopover(state);
@@ -805,7 +817,7 @@
 				return; // a newer navigation superseded this fetch - drop.
 			if (!contractOk(envelope?.contractVersion)) {
 				state.pendingFilterReset = false;   // a refused body is a FAILED navigation: preserve the filter.
-				showError(state, "Calendar data version mismatch.");
+				showError(state, t("juneau.calendar.dataMismatch", "Calendar data version mismatch."));
 				return;
 			}
 			if (!echoOk(envelope, y, m))
@@ -816,7 +828,7 @@
 				return;
 			if (generation === state.generation) {
 				state.pendingFilterReset = false;   // failed navigation: the category filter is PRESERVED.
-				showError(state, "Unable to load calendar events.");
+				showError(state, t("juneau.calendar.loadFailed", "Unable to load calendar events."));
 			}
 		});
 	}
@@ -874,7 +886,7 @@
 				const err = document.createElement("div");
 				err.setAttribute("class", "jc-cal-error");
 				err.setAttribute("role", "alert");
-				err.textContent = "Calendar runtime/contract version mismatch.";
+				err.textContent = t("juneau.calendar.contractMismatch", "Calendar runtime/contract version mismatch.");
 				root.appendChild(err);
 				console.error("juneau-calendar: contract mismatch; refusing to init", root.getAttribute(MARKER_ATTR));
 				return;
@@ -982,6 +994,8 @@
 	// Expose the pure core (for Node harness coverage) and the DOM entry points.
 	NS.pure = {
 		pad2: pad2,
+		monthName: monthName,
+		weekdayName: weekdayName,
 		daysInMonth: daysInMonth,
 		dayOfWeek: dayOfWeek,
 		firstWeekdayOffset: firstWeekdayOffset,

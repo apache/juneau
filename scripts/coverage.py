@@ -284,7 +284,7 @@ def jacoco_version() -> str:
     """Read <jacoco.plugin.version> from the root pom (fallback to a known-good default)."""
     pom = (REPO_ROOT / "pom.xml").read_text(encoding="utf-8")
     m = re.search(r"<jacoco\.plugin\.version>([^<]+)</jacoco\.plugin\.version>", pom)
-    return m.group(1).strip() if m else "0.8.14"
+    return m.group(1).strip() if m else "0.8.16"
 
 
 def maven_local_repo() -> Path:

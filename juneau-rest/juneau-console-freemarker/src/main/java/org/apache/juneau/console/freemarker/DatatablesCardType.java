@@ -306,7 +306,7 @@ public final class DatatablesCardType implements CardTypeHandler {
 		return nn(data) ? data.toString() : fallback;
 	}
 
-	private static final Set<String> QUICK_STAT_KINDS = Set.of("tile", "meter", "segmented");
+	private static final Set<String> QUICK_STAT_KINDS = Set.of("tile", "meter", "segmented", "trend");
 
 	/** E-37: the quickStats strip is a non-empty list of uniquely-identified items, each well-formed for its kind. */
 	private static void checkQuickStats(CardSource source, Map<String,Object> catalog) {
@@ -342,6 +342,7 @@ public final class DatatablesCardType implements CardTypeHandler {
 			var fits = switch (t) {
 				case "tile" -> ! hasSegments && ! hasMax;
 				case "meter" -> hasMax && ! hasSegments;
+				case "trend" -> ! hasSegments && ! hasMax;
 				default -> hasSegments && ! hasMax;
 			};
 			if (! fits)
@@ -371,6 +372,11 @@ public final class DatatablesCardType implements CardTypeHandler {
 						throw source.error("quickStats item '%s': segment %s must be an object with a non-blank label and a whole count >= 0.", id, i + 1);
 					checkQuickStatTone(source, id, " segment " + (i + 1), s.get("tone"));
 				}
+			}
+			case "trend" -> {
+				var problem = TrendWire.problem(item, false);
+				if (problem != null)
+					throw source.error("quickStats item '%s': %s", id, problem);
 			}
 			default -> checkQuickStatTone(source, id, item.get("tone"));
 		}

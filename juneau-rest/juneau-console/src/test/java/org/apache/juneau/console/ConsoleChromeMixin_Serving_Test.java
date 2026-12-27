@@ -131,6 +131,17 @@ class ConsoleChromeMixin_Serving_Test extends TestBase {
 	}
 
 	@ParameterizedTest
+	@ValueSource(strings={ConsoleChromeMixin.STRINGS_JS_PATH, ConsoleChromeMixin.STRINGS_JS_PATH_UNPREFIXED})
+	void a08c_stringsJs_served(String path) throws Exception {
+		var body = C.get(path).run()
+			.assertStatus(200)
+			.assertHeader("Content-Type").isContains("javascript")
+			.assertHeader("Cache-Control").isContains("max-age")
+			.getContent().asString();
+		assertTrue(body.contains("JuneauStrings"), () -> "Missing JuneauStrings in " + path);
+	}
+
+	@ParameterizedTest
 	@ValueSource(strings={ConsoleChromeMixin.SWITCHER_JS_PATH, ConsoleChromeMixin.SWITCHER_JS_PATH_UNPREFIXED})
 	void a09_switcherJs_served(String path) throws Exception {
 		var body = C.get(path).run()
@@ -139,6 +150,17 @@ class ConsoleChromeMixin_Serving_Test extends TestBase {
 			.assertHeader("Cache-Control").isContains("max-age")
 			.getContent().asString();
 		assertTrue(body.contains("\"switcher\", SwitcherCard"), () -> "Missing the switcher registration in " + path);
+	}
+
+	@ParameterizedTest
+	@ValueSource(strings={ConsoleChromeMixin.STAT_JS_PATH, ConsoleChromeMixin.STAT_JS_PATH_UNPREFIXED})
+	void a09b_statJs_served(String path) throws Exception {
+		var body = C.get(path).run()
+			.assertStatus(200)
+			.assertHeader("Content-Type").isContains("javascript")
+			.assertHeader("Cache-Control").isContains("max-age")
+			.getContent().asString();
+		assertTrue(body.contains("\"stat\", StatCard"), () -> "Missing the stat registration in " + path);
 	}
 
 	@Test void a03_constants() {

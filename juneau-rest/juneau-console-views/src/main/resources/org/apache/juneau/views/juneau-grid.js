@@ -25,6 +25,8 @@
  */
 (function () {
 	"use strict";
+	const t = (id, fb, p) => { const S = (typeof window !== "undefined" ? window : globalThis).JuneauStrings; return S ? S.t(id, fb, p) : subst(fb, p); };
+	const subst = (s, p) => s.replace(/\{\{|\}\}|\{([A-Za-z][A-Za-z0-9]*)\}/g, (m, k) => { if (m === "{{") return "{"; if (m === "}}") return "}"; if (!(p && Object.hasOwn(p, k))) return m; return typeof p[k] === "number" ? p[k].toLocaleString("en-US") : String(p[k]); });
 
 	const NS = window.JuneauViews = window.JuneauViews || {};
 
@@ -33,18 +35,18 @@
 	 * {@code needs} is null (always listed), "selection", "search", "paging", "detail" or "edit".
 	 */
 	const KEYMAP = Object.freeze([
-		{ id: "move", keys: ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"], label: "Move one cell", needs: null },
-		{ id: "rowEdge", keys: ["Home", "End"], label: "First or last cell of the row", needs: null },
-		{ id: "gridEdge", keys: ["Ctrl+Home", "Ctrl+End"], label: "First or last cell of the table", needs: null },
-		{ id: "page", keys: ["PageUp", "PageDown"], label: "Previous or next page", needs: "paging" },
-		{ id: "primary", keys: ["Enter"], label: "Activate the cell", needs: null },
-		{ id: "sortAdd", keys: ["Shift+Enter", "Shift+Space"], label: "Add the column as a sort key (header)", needs: null },
-		{ id: "cellMode", keys: ["F2"], label: "Work inside the cell", needs: null },
-		{ id: "toggleSelect", keys: ["Space"], label: "Select or clear the row", needs: "selection" },
-		{ id: "extendSelect", keys: ["Shift+Space", "Shift+ArrowUp", "Shift+ArrowDown"], label: "Extend the selection", needs: "selection" },
-		{ id: "search", keys: ["/"], label: "Go to search", needs: "search" },
-		{ id: "help", keys: ["?"], label: "Show these shortcuts", needs: null },
-		{ id: "escape", keys: ["Escape"], label: "Back to the cell", needs: null }
+		{ id: "move", keys: ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"], get label() { return t("juneau.grid.move", "Move one cell"); }, needs: null },
+		{ id: "rowEdge", keys: ["Home", "End"], get label() { return t("juneau.grid.rowEdge", "First or last cell of the row"); }, needs: null },
+		{ id: "gridEdge", keys: ["Ctrl+Home", "Ctrl+End"], get label() { return t("juneau.grid.gridEdge", "First or last cell of the table"); }, needs: null },
+		{ id: "page", keys: ["PageUp", "PageDown"], get label() { return t("juneau.grid.page", "Previous or next page"); }, needs: "paging" },
+		{ id: "primary", keys: ["Enter"], get label() { return t("juneau.grid.primary", "Activate the cell"); }, needs: null },
+		{ id: "sortAdd", keys: ["Shift+Enter", "Shift+Space"], get label() { return t("juneau.grid.sortAdd", "Add the column as a sort key (header)"); }, needs: null },
+		{ id: "cellMode", keys: ["F2"], get label() { return t("juneau.grid.cellMode", "Work inside the cell"); }, needs: null },
+		{ id: "toggleSelect", keys: ["Space"], get label() { return t("juneau.grid.toggleSelect", "Select or clear the row"); }, needs: "selection" },
+		{ id: "extendSelect", keys: ["Shift+Space", "Shift+ArrowUp", "Shift+ArrowDown"], get label() { return t("juneau.grid.extendSelect", "Extend the selection"); }, needs: "selection" },
+		{ id: "search", keys: ["/"], get label() { return t("juneau.grid.search", "Go to search"); }, needs: "search" },
+		{ id: "help", keys: ["?"], get label() { return t("juneau.grid.help", "Show these shortcuts"); }, needs: null },
+		{ id: "escape", keys: ["Escape"], get label() { return t("juneau.grid.escape", "Back to the cell"); }, needs: null }
 	]);
 
 	function clamp(n, lo, hi) {

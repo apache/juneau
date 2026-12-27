@@ -179,6 +179,13 @@ class ToolbarPaneTest(PaneCase):
         self.assertTrue(self.wait_until(lambda: self.panes() == 1, timeout=15))
         self.assertFalse(self.marker.exists())
 
+    def test_x_keeps_the_toolbar_and_says_why_when_close_is_refused(self):
+        self.key("x")
+        # the fake cancel never ends the run, so tmux-pane.sh close refuses after the wait
+        self.wait_for("close failed: still running", timeout=20)
+        self.assertTrue(self.alive(self.leader) and self.alive(self.log) and self.alive(self.bar))
+        self.assertTrue(self.wait_until(lambda: "close failed" not in self.screen(), timeout=10))
+
 
 if __name__ == "__main__":
     unittest.main()

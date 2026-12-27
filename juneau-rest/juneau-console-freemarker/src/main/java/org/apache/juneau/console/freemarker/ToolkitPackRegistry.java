@@ -149,6 +149,9 @@ public final class ToolkitPackRegistry {
 	/** The switcher card runtime ({@code juneau-switcher.js}); depends on the views pack. */
 	public static final String PACK_SWITCHER = "switcher";
 
+	/** The stat card runtime ({@code juneau-stat.js}); depends on the views pack. */
+	public static final String PACK_STAT = "stat";
+
 	/** The built-in ECharts WebJar pack ({@code org.webjars.npm:echarts}, optional on the classpath). */
 	public static final String PACK_ECHARTS = "echarts";
 
@@ -201,10 +204,11 @@ public final class ToolkitPackRegistry {
 	 * @param vendorJs VENDOR JS, emitted before the runtime JS.
 	 * @param runtimeCss RUNTIME CSS, emitted after the page {@code css=}.
 	 * @param runtimeJs RUNTIME JS, emitted before the {@code after-toolkit} slot.
+	 * @param packs Every pack the roots expanded to (roots and their dependencies), including provided ones.
 	 */
-	public record Resolved(List<String> vendorCss, List<String> vendorJs, List<String> runtimeCss, List<String> runtimeJs) {
+	public record Resolved(List<String> vendorCss, List<String> vendorJs, List<String> runtimeCss, List<String> runtimeJs, List<String> packs) {
 		/** Nothing to load. */
-		public static final Resolved EMPTY = new Resolved(List.of(), List.of(), List.of(), List.of());
+		public static final Resolved EMPTY = new Resolved(List.of(), List.of(), List.of(), List.of(), List.of());
 	}
 
 	private final Map<String,ToolkitPack> packs = new LinkedHashMap<>();
@@ -307,6 +311,10 @@ public final class ToolkitPackRegistry {
 			.js(ConsoleChromeMixin.SWITCHER_JS_PATH)
 			.dependsOn(PACK_VIEWS)
 			.build());
+		register(ToolkitPack.create(PACK_STAT).kind(RUNTIME).resolver(ConsoleChromeMixin::consoleAssetUrl)
+			.js(ConsoleChromeMixin.STAT_JS_PATH)
+			.dependsOn(PACK_VIEWS)
+			.build());
 	}
 
 	/**
@@ -359,6 +367,11 @@ public final class ToolkitPackRegistry {
 				throw iaex("Unknown toolkit pack '%s' (providedPacks).", name);
 		expand(packs.keySet(), "registered");
 		return this;
+	}
+
+	/** @return The names of every registered pack. */
+	synchronized Set<String> packNames() {
+		return Set.copyOf(packs.keySet());
 	}
 
 	/**
@@ -472,7 +485,7 @@ public final class ToolkitPackRegistry {
 			addUrls(pack, pack.cssPaths(), vendor ? vendorCss : runtimeCss, req, pageFiles, template);
 			addUrls(pack, pack.jsPaths(), vendor ? vendorJs : runtimeJs, req, pageFiles, template);
 		}
-		return new Resolved(List.copyOf(vendorCss), List.copyOf(vendorJs), List.copyOf(runtimeCss), List.copyOf(runtimeJs));
+		return new Resolved(List.copyOf(vendorCss), List.copyOf(vendorJs), List.copyOf(runtimeCss), List.copyOf(runtimeJs), order.stream().map(ToolkitPack::name).toList());
 	}
 
 	/**

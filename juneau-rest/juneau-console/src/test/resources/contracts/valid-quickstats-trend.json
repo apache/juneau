@@ -1,0 +1,4 @@
+{"contractVersion":"1","title":"T","nav":[],"activeNav":[],"cards":[
+  {"id":"releases","type":"datatables","bare":true,"table":{"dataUrl":"/rest/releases/data","columns":[{"key":"name","label":"Name"}],
+   "quickStats":{"id":"s","items":[{"id":"t1","type":"trend","label":"Open","series":[1,2,3],"polarity":"lower","prior":2}]}}}
+]}

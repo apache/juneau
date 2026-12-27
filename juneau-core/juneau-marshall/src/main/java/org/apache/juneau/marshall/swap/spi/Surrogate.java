@@ -16,8 +16,6 @@
  */
 package org.apache.juneau.marshall.swap.spi;
 
-import org.apache.juneau.marshall.*;
-
 /**
  * Identifies a class as being a surrogate class.
  *
@@ -64,7 +62,7 @@ import org.apache.juneau.marshall.*;
  * </p>
  *
  * <p>
- * Surrogates can also be associated using the {@link Swap @Swap} annotation.
+ * Surrogates can also be associated using the {@link org.apache.juneau.marshall.Swap @Swap} annotation.
  * <p class='bjava'>
  * 	<ja>@Swap</ja>(MySurrogate.<jk>class</jk>)
  * 	<jk>public class</jk> NormalClass {...}

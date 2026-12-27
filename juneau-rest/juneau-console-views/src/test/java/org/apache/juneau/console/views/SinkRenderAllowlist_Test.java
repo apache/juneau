@@ -43,7 +43,7 @@ class SinkRenderAllowlist_Test extends TestBase {
 
 	@Test void a03_customIdsRejected() {
 		assertThrows(IllegalArgumentException.class,
-			() -> SinkRenderAllowlist.assertAllowed("spark"));
+			() -> SinkRenderAllowlist.assertAllowed("sparkles"));
 	}
 
 	@Test void a04_blankRejected() {
@@ -69,8 +69,8 @@ class SinkRenderAllowlist_Test extends TestBase {
 		var expected = String.join(",", SinkRenderAllowlist.BUILTIN_IDS.stream().sorted().toList());
 		// The JS array is not sorted the same way as Set.of iteration; pin membership via the snapshot list.
 		assertTrue(body.contains("\"progress\""), body);
-		// Lockstep count: 12 built-in fill-sink ids, the eleventh being "pill" and the twelfth "code".
-		assertSize(12, SinkRenderAllowlist.BUILTIN_IDS);
+		// Lockstep count: 13 built-in fill-sink ids, the eleventh being "pill", the twelfth "code" and the thirteenth "spark".
+		assertSize(13, SinkRenderAllowlist.BUILTIN_IDS);
 		assertTrue(expected.contains("progress"));
 		assertTrue(expected.contains("tag"));
 		// Bidirectional lockstep against the two source arrays that together drive frozenBuiltinIds: the snapshot
@@ -95,8 +95,8 @@ class SinkRenderAllowlist_Test extends TestBase {
 	}
 
 	@Test void a08_pillIsABuiltinFillSink_withADisplayOnlySinkRenderer() {
-		// "pill" is now a fill-sink built-in; the count moved 10 -> 11 with this addition and nothing else.
-		assertSize(12, SinkRenderAllowlist.BUILTIN_IDS);
+		// "pill" is a fill-sink built-in; the count moved 10 -> 11 with that addition, and later to 13 with "code" and "spark".
+		assertSize(13, SinkRenderAllowlist.BUILTIN_IDS);
 		assertTrue(SinkRenderAllowlist.BUILTIN_IDS.contains("pill"), "pill must be a fill-sink built-in");
 		SinkRenderAllowlist.assertAllowed("pill");
 		// Still not popover text - a pill is a chip, not a text-shaped built-in.
@@ -105,14 +105,21 @@ class SinkRenderAllowlist_Test extends TestBase {
 	}
 
 	@Test void a09_codeIsABuiltinFillSink_minimalMonospaceSourceRenderer() {
-		// "code" is a fill-sink built-in; the count
-		// moved 11 -> 12 with this addition and nothing else.
-		assertSize(12, SinkRenderAllowlist.BUILTIN_IDS);
+		// "code" is a fill-sink built-in; the count moved 11 -> 12 with that addition, and to 13 with "spark".
+		assertSize(13, SinkRenderAllowlist.BUILTIN_IDS);
 		assertTrue(SinkRenderAllowlist.BUILTIN_IDS.contains("code"), "code must be a fill-sink built-in");
 		SinkRenderAllowlist.assertAllowed("code");
 		// Not popover text - the popover surface is a small text-shaped bubble, not a place for a source block.
 		assertThrows(IllegalArgumentException.class, () -> SinkRenderAllowlist.assertPopoverAllowed("code"));
 		assertFalse(SinkRenderAllowlist.POPOVER_TEXT_IDS.contains("code"));
+	}
+
+	@Test void a10_sparkIsABuiltinFillSink_notPopoverText() {
+		assertSize(13, SinkRenderAllowlist.BUILTIN_IDS);
+		assertTrue(SinkRenderAllowlist.BUILTIN_IDS.contains("spark"), "spark must be a fill-sink built-in");
+		SinkRenderAllowlist.assertAllowed("spark");
+		assertThrows(IllegalArgumentException.class, () -> SinkRenderAllowlist.assertPopoverAllowed("spark"));
+		assertFalse(SinkRenderAllowlist.POPOVER_TEXT_IDS.contains("spark"));
 	}
 
 }

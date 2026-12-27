@@ -337,6 +337,37 @@ class RecordTest(HistoryEnv, unittest.TestCase):
         self.assertEqual(len(r["subs"]), 4)
         self.assertTrue(all("/" not in k for k in r["subs"]))
 
+    def test_a_bar_module_records_its_test_count_when_it_passes(self):
+        self.start()
+        for mod in ("a", "b", "c"):
+            self.pub("unit_bar", step="mvn", id=f"mvn/{mod}")
+        self.pub("unit_end", src="sub", step="mvn", id="mvn/a", status="ok", ms=100, totals=(362, 0, 0, 0))
+        self.pub("unit_end", src="sub", step="mvn", id="mvn/b", status="fail", ms=100, totals=(5, 1, 0, 0))
+        self.pub("unit_end", src="sub", step="mvn", id="mvn/c", status="ok", ms=100, totals=None)
+        self.pub("unit_end", src="sub", step="mvn", id="mvn/plain", status="ok", ms=100, totals=(9, 0, 0, 0))
+        self.pub("step_end", id="mvn", status="ok", ms=500)
+        self.assertEqual(self.read()[-1]["mod_tests"], {"a": 362})     # not a failed, empty or non-bar module
+
+    def test_the_next_run_reads_the_stored_module_counts_back_through_the_estimator(self):
+        self.start()
+        self.pub("unit_bar", step="mvn", id="mvn/a")
+        self.pub("unit_end", src="sub", step="mvn", id="mvn/a", status="ok", ms=100, totals=(362, 0, 0, 0))
+        self.pub("step_end", id="mvn", status="ok", ms=500)
+        est = jr.make_estimator(self.repo, "push", self.store)("mvn", "maven", "abc")
+        self.assertEqual(est.mod_tests, {"a": 362})
+
+    def test_no_bar_module_leaves_the_record_without_mod_tests(self):
+        self.start()
+        self.pub("unit_end", src="sub", step="mvn", id="mvn/a", status="ok", ms=100, totals=(362, 0, 0, 0))
+        self.pub("step_end", id="mvn", status="ok", ms=500)
+        self.assertNotIn("mod_tests", self.read()[-1])
+
+    def test_the_estimate_holds_the_median_test_count_per_module(self):
+        records = [{"v": 1, "step": "s", "tool": "t", "ok": True, "complete": True, "wall_s": 10,
+                    "mod_tests": {"a": n}} for n in (100, 300, 200)]
+        self.assertEqual(jr.estimate_from(records, None).mod_tests, {"a": 200})
+        self.assertIsNone(jr.estimate_from(records[:0] + [{**records[0], "mod_tests": {"a": 0}}], None).mod_tests)
+
     def test_gradle_tasks_units_from_unit_end(self):
         self.start(id="g", tool="gradle")
         self.pub("unit_end", src="sub", step="g", id="g/a", status="ok", ms=1000, totals=None)

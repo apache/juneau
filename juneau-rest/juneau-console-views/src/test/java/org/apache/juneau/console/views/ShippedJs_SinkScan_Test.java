@@ -49,6 +49,8 @@ class ShippedJs_SinkScan_Test extends TestBase {
 		"../juneau-console/src/main/resources/org/apache/juneau/console/juneau-charts.js",
 		"../juneau-console/src/main/resources/org/apache/juneau/console/juneau-joblog.js",
 		"../juneau-console/src/main/resources/org/apache/juneau/console/juneau-switcher.js",
+		"../juneau-console/src/main/resources/org/apache/juneau/console/juneau-strings.js",
+		"../juneau-console/src/main/resources/org/apache/juneau/console/juneau-stat.js",
 		"../juneau-console/src/main/resources/org/apache/juneau/console/juneau-badges.js",
 		"../juneau-console/src/main/resources/org/apache/juneau/console/juneau-dashboard.js",
 		"../juneau-console/src/main/resources/org/apache/juneau/console/juneau-dashboard-layout.js",

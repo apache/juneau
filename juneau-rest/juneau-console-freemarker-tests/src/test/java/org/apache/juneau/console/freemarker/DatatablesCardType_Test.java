@@ -497,6 +497,24 @@ class DatatablesCardType_Test extends TestBase {
 		assertEquals("<@card id='t'> " + msg, ex.getMessage());
 	}
 
+	@Test void quickStats_trend_accepted() {
+		var frag = h.toFragment(src("t", qs("[{id:'a', type:'trend', label:'A', series:[1,2,3], polarity:'higher'}]")));
+		assertNotNull(frag);
+	}
+
+	@Test void quickStats_trend_badPolarity_refused() {
+		var arg = src("t", qs("[{id:'a', type:'trend', label:'A', series:[1,2], polarity:'sideways'}]"));
+		var ex = assertThrows(IllegalArgumentException.class, () -> h.toFragment(arg));
+		assertTrue(ex.getMessage().startsWith("<@card id='t'> quickStats item 'a': "), ex.getMessage());
+		assertTrue(ex.getMessage().contains("polarity"), ex.getMessage());
+	}
+
+	@Test void quickStats_trend_noData_refused() {
+		var arg = src("t", qs("[{id:'a', type:'trend', label:'A'}]"));
+		var ex = assertThrows(IllegalArgumentException.class, () -> h.toFragment(arg));
+		assertTrue(ex.getMessage().startsWith("<@card id='t'> quickStats item 'a': "), ex.getMessage());
+	}
+
 	@Test void quickStats_itemsMissingOrEmpty_refused() {
 		var m = "quickStats items must be a non-empty array.";
 		refused("{dataUrl:'/x', columns:[{key:'id'}], quickStats:{id:'s'}}", m);

@@ -41,6 +41,8 @@
  */
 (function () {
 	"use strict";
+	const t = (id, fb, p) => { const S = (typeof window !== "undefined" ? window : globalThis).JuneauStrings; return S ? S.t(id, fb, p) : subst(fb, p); };
+	const subst = (s, p) => s.replace(/\{\{|\}\}|\{([A-Za-z][A-Za-z0-9]*)\}/g, (m, k) => { if (m === "{{") return "{"; if (m === "}}") return "}"; if (!(p && Object.hasOwn(p, k))) return m; return typeof p[k] === "number" ? p[k].toLocaleString("en-US") : String(p[k]); });
 
 	const LOG_TAG = "[juneau-terminal]";
 	const SCROLLBACK = 100000;
@@ -54,7 +56,7 @@
 	const RETRY_MS = [1000, 2000, 5000, 10000];
 	/** Longest wait between attempts while the bytes endpoint answers 404 (empty); the wait never grows past it. */
 	const EMPTY_RETRY_CAP_MS = 30000;
-	const DEFAULT_EMPTY_MESSAGE = "No terminal output.";
+	const DEFAULT_EMPTY_MESSAGE = () => t("juneau.terminal.noOutput", "No terminal output.");
 	const DEFAULT_TAIL_BYTES = 2 * 1024 * 1024;
 	const SLOW_LOAD_BYTES = 20 * 1024 * 1024;
 	const DEFAULT_FONT = 12.5;
@@ -72,7 +74,10 @@
 	/** Cap on queued-but-unsent input (about 6.4 s of drain at one 4 KB frame per 100 ms); an over-cap chunk is refused whole. */
 	const MAX_QUEUE_BYTES = 256 * 1024;
 	const ESC_ESC_MS = 500;
-	const DISCONNECTED = "Disconnected: input not sent";
+	const DISCONNECTED = () => t("juneau.terminal.inputDisconnected", "Disconnected: input not sent");
+	const INPUT_LIVE = () => t("juneau.terminal.inputLive", "Input live");
+	const JOB_ENDED = () => t("juneau.terminal.jobEnded", "Job ended");
+	const INPUT_DENIED = () => t("juneau.terminal.inputNotPermitted", "Input not permitted");
 	/** Written before the bytes after a ring-buffer gap: reset SGR, then leave the alternate screen. */
 	const GAP_RESET = ENC.encode("\u001b[0m\u001b[?1049l");
 
@@ -193,7 +198,7 @@
 	}
 
 	function gapLine(n) {
-		return ENC.encode("\u001b[2m[… " + n + " bytes dropped …]\u001b[0m\r\n");
+		return ENC.encode("\u001b[2m" + t("juneau.terminal.bytesDropped", "[… {count} bytes dropped …]", { count: n }) + "\u001b[0m\r\n");
 	}
 
 	function concat(a, b) {
@@ -232,7 +237,7 @@
 			eventsDone: eventsUrl === null, eventsNext: null, trimmedFrom: null, skipToNewline: false,
 			emptyPolls: 0, eventsEmpty: 0, failures: 0, steps: [], lines: new Map(), checkpoints: [], pendingScroll: null,
 			follow: true, timer: null, ctl: null, offVisible: null, stopped: false, destroyed: false, started: false,
-			exit: null, signal: null, doneStatus: null, badge: "Connecting", kind: "running", reconnecting: false,
+			exit: null, signal: null, doneStatus: null, badge: t("juneau.terminal.connecting", "Connecting"), kind: "running", reconnecting: false,
 			banner: null, empty: false, nudged: false, linked: false, ticking: false, nudgePending: false, nudgeEnd: 0, nudgeDone: false
 		};
 
@@ -399,7 +404,7 @@
 			s.trimmedFrom = start > 0 ? start : null;
 			s.skipToNewline = start > 0;
 			s.banner = start > 0
-				? { text: "Showing the last " + formatSize(tailBytes), slow: h.end > SLOW_LOAD_BYTES ? "The full log is " + formatSize(h.end) + "; loading it all may be slow." : null }
+				? { text: t("juneau.terminal.showingLast", "Showing the last {size}", { size: formatSize(tailBytes) }), slow: h.end > SLOW_LOAD_BYTES ? t("juneau.terminal.fullLogSlow", "The full log is {size}; loading it all may be slow.", { size: formatSize(h.end) }) : null }
 				: null;
 			s.checkpoints = [[start, curLine()]];
 			s.probed = true;
@@ -509,11 +514,11 @@
 
 		function finalBadge() {
 			if (s.exit !== null && s.exit !== 0)
-				setBadge("exit " + s.exit + (s.signal ? " (" + s.signal + ")" : ""), "fail");
+				setBadge(s.signal ? t("juneau.terminal.exitSignal", "exit {code} ({signal})", { code: s.exit, signal: s.signal }) : t("juneau.terminal.exitCode", "exit {code}", { code: s.exit }), "fail");
 			else if (s.doneStatus === "fail")
-				setBadge("Failed", "fail");
+				setBadge(t("juneau.terminal.failed", "Failed"), "fail");
 			else
-				setBadge("Done", "ok");
+				setBadge(t("juneau.terminal.done", "Done"), "ok");
 		}
 
 		function clearTimer() {
@@ -581,7 +586,7 @@
 					halt();
 					return;
 				}
-				setBadge("Running", "running");
+				setBadge(t("juneau.terminal.running", "Running"), "running");
 				let nextMs = isIdle() ? IDLE_REFRESH_MS : refreshMs;
 				if (s.nudged)
 					nextMs = Math.max(refreshMs, NUDGE_REFRESH_MS);
@@ -654,7 +659,7 @@
 				s.empty = true;
 				s.failures = 0;
 				s.reconnecting = false;
-				setBadge("Empty", "none");
+				setBadge(t("juneau.terminal.empty", "Empty"), "none");
 				schedule(Math.min(EMPTY_RETRY_CAP_MS, Math.max(IDLE_REFRESH_MS, refreshMs)));
 				return;
 			}
@@ -670,7 +675,7 @@
 				return;
 			}
 			if (st !== null && st >= 400 && st < 500 && st !== 408 && st !== 429) {
-				setBadge("HTTP " + st, "error");
+				setBadge(t("juneau.terminal.httpStatus", "HTTP {status}", { status: st }), "error");
 				halt();
 				return;
 			}
@@ -799,11 +804,11 @@
 			pending: null, lastEsc: null, connected: true, disposed: false };
 
 		function view() {
-			let label = "Enable input";
+			let label = t("juneau.terminal.enableInput", "Enable input");
 			if (s.state === "denied")
-				label = "Input not permitted";
+				label = INPUT_DENIED();
 			else if (s.state === "closed")
-				label = "Job ended";
+				label = JOB_ENDED();
 			return {
 				state: s.state, chip: s.chip, chipState: s.chipState,
 				toggle: { label: label, pressed: s.state === "armed", disabled: s.state === "denied" || s.state === "closed" }
@@ -838,8 +843,8 @@
 			const head = headOf(s.queue, MAX_FRAME_BYTES);
 			s.queue = s.queue.slice(head.length);
 			env.publish({ id: id, data: head });
-			if (s.state === "armed" && !s.refused && !s.throttled && s.chip !== "Input live")
-				setChip("Input live", "live");
+			if (s.state === "armed" && !s.refused && !s.throttled && s.chip !== INPUT_LIVE())
+				setChip(INPUT_LIVE(), "live");
 			s.timer = env.setTimeout(tick, FLUSH_MS);
 		}
 
@@ -877,7 +882,7 @@
 			if (s.state !== "idle")
 				return;
 			if (!s.connected) {
-				setChip(DISCONNECTED, "warn");
+				setChip(DISCONNECTED(), "warn");
 				changed();
 				return;
 			}
@@ -891,7 +896,7 @@
 				s.probeTimer = null;
 				s.pending = null;
 				s.state = "idle";
-				setChip("Input unavailable", "warn");
+				setChip(t("juneau.terminal.inputUnavailable", "Input unavailable"), "warn");
 				changed();
 			}, PROBE_TIMEOUT_MS);
 			env.publish({ id: id, data: "" });
@@ -907,18 +912,18 @@
 				clearProbe();
 				s.state = "armed";
 				s.throttled = false;
-				setChip("Input live", "live");
+				setChip(INPUT_LIVE(), "live");
 				env.armed(true);
 			} else if (p.state === "denied" || p.state === "closed") {
 				if (s.state === "closed")
 					return;
 				disarm(p.state, false);
-				setChip(p.state === "denied" ? "Input not permitted" : "Job ended", "warn");
+				setChip(p.state === "denied" ? INPUT_DENIED() : JOB_ENDED(), "warn");
 			} else if (p.state === "busy") {
 				if (s.state !== "armed")
 					return;
 				s.throttled = true;
-				setChip("Input throttled: some keys not sent", "warn");
+				setChip(t("juneau.terminal.inputThrottled", "Input throttled: some keys not sent"), "warn");
 			} else {
 				return;
 			}
@@ -932,7 +937,7 @@
 			if ((s.queue.length + d.length) * 3 > MAX_QUEUE_BYTES
 					&& ENC.encode(s.queue).length + ENC.encode(d).length > MAX_QUEUE_BYTES) {
 				s.refused = true;
-				setChip("Paste too large: not sent", "warn");
+				setChip(t("juneau.terminal.pasteTooLarge", "Paste too large: not sent"), "warn");
 				changed();
 				return;
 			}
@@ -971,7 +976,7 @@
 		function connected(on) {
 			s.connected = !!on;
 			if (s.connected) {
-				if (s.chip === DISCONNECTED) {
+				if (s.chip === DISCONNECTED()) {
 					setChip(null);
 					changed();
 				}
@@ -980,7 +985,7 @@
 			if (s.state !== "armed" && s.state !== "probing")
 				return;
 			disarm("idle", false);
-			setChip(DISCONNECTED, "warn");
+			setChip(DISCONNECTED(), "warn");
 			changed();
 		}
 
@@ -988,7 +993,7 @@
 			if (s.state === "closed")
 				return;
 			disarm("closed", false);
-			setChip("Job ended", "warn");
+			setChip(JOB_ENDED(), "warn");
 			changed();
 		}
 
@@ -1098,18 +1103,18 @@
 
 		const root = el(doc, "div", "juneau-term");
 		root.setAttribute("role", "region");
-		root.setAttribute("aria-label", isStr(opts.title) && opts.title ? opts.title : "Terminal");
+		root.setAttribute("aria-label", isStr(opts.title) && opts.title ? opts.title : t("juneau.terminal.title", "Terminal"));
 		const bar = el(doc, "div", "juneau-term-bar");
 		const search = el(doc, "input", "jc-input juneau-term-search");
 		search.type = "search";
-		search.placeholder = "Search";
-		search.setAttribute("aria-label", "Search the terminal output");
-		const copy = el(doc, "button", "jc-btn juneau-term-copy", "Copy");
+		search.placeholder = t("juneau.terminal.search", "Search");
+		search.setAttribute("aria-label", t("juneau.terminal.searchOutput", "Search the terminal output"));
+		const copy = el(doc, "button", "jc-btn juneau-term-copy", t("juneau.terminal.copy", "Copy"));
 		copy.type = "button";
-		const follow = el(doc, "button", "jc-btn juneau-term-follow", "Follow");
+		const follow = el(doc, "button", "jc-btn juneau-term-follow", t("juneau.terminal.follow", "Follow"));
 		follow.type = "button";
 		follow.setAttribute("aria-pressed", "true");
-		const reconnecting = el(doc, "span", "juneau-term-chip", "Reconnecting…");
+		const reconnecting = el(doc, "span", "juneau-term-chip", t("juneau.terminal.reconnecting", "Reconnecting…"));
 		reconnecting.hidden = true;
 		const badge = el(doc, "span", "juneau-term-badge");
 		badge.setAttribute("role", "status");
@@ -1126,7 +1131,7 @@
 			bar.append(search, copy, follow, reconnecting, badge);
 		}
 		if (opts.bytesUrl.endsWith("/bytes")) {
-			const raw = el(doc, "a", "juneau-term-raw", "Raw");
+			const raw = el(doc, "a", "juneau-term-raw", t("juneau.terminal.raw", "Raw"));
 			try {
 				const u = new URL(opts.bytesUrl.replace(/\/bytes$/, "/raw"), win.location.href);
 				if (u.protocol === "http:" || u.protocol === "https:") {
@@ -1140,12 +1145,12 @@
 		const banner = el(doc, "div", "juneau-term-banner");
 		banner.hidden = true;
 		const bannerText = el(doc, "span", "juneau-term-banner-text");
-		const loadAll = el(doc, "button", "jc-btn juneau-term-load-all", "Load all");
+		const loadAll = el(doc, "button", "jc-btn juneau-term-load-all", t("juneau.terminal.loadAll", "Load all"));
 		loadAll.type = "button";
 		const bannerSlow = el(doc, "span", "juneau-term-banner-slow");
 		banner.append(bannerText, doc.createTextNode(" · "), loadAll, bannerSlow);
 		const screen = el(doc, "div", "juneau-term-screen");
-		const emptyPanel = el(doc, "div", "juneau-term-empty", isStr(opts.emptyMessage) && opts.emptyMessage ? opts.emptyMessage : DEFAULT_EMPTY_MESSAGE);
+		const emptyPanel = el(doc, "div", "juneau-term-empty", isStr(opts.emptyMessage) && opts.emptyMessage ? opts.emptyMessage : DEFAULT_EMPTY_MESSAGE());
 		emptyPanel.setAttribute("role", "status");
 		emptyPanel.hidden = true;
 		root.append(bar, banner, screen, emptyPanel);

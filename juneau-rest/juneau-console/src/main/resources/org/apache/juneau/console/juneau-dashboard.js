@@ -29,6 +29,11 @@
  */
 (function () {
 	"use strict";
+	const t = (id, fb, p) => { const S = (typeof window !== "undefined" ? window : globalThis).JuneauStrings; return S ? S.t(id, fb, p) : subst(fb, p); };
+	const tn = (id, n, fb, p) => { const S = (typeof window !== "undefined" ? window : globalThis).JuneauStrings; if (S) return S.tn(id, n, fb, p); let s = fb; if (Object(fb) === fb) s = n === 1 ? fb.one : fb.other; return subst(s, { count: n, ...p }); };
+	const subst = (s, p) => s.replace(/\{\{|\}\}|\{([A-Za-z][A-Za-z0-9]*)\}/g, (m, k) => { if (m === "{{") return "{"; if (m === "}}") return "}"; if (!(p && Object.hasOwn(p, k))) return m; return typeof p[k] === "number" ? p[k].toLocaleString("en-US") : String(p[k]); });
+	const pageLocale = () => { const S = (typeof window !== "undefined" ? window : globalThis).JuneauStrings; return S && !S.isDefaultLocale() ? S.locale() : undefined; };
+	const fmtLocale = () => pageLocale() || "en-US";
 
 	const NS = window.JuneauViews = window.JuneauViews || {};
 	if (NS.dashboard) return;
@@ -133,8 +138,8 @@
 
 	function defaultLegend(s) {
 		if (s.label) return s.label;
-		if (s.kind === "range") return "Time range";
-		if (s.kind === "search") return "Search";
+		if (s.kind === "range") return t("juneau.dashboard.timeRange", "Time range");
+		if (s.kind === "search") return t("juneau.dashboard.search", "Search");
 		if (s.kind === "choice") return s.dim;
 		return null;   // card sections show the card's own title; custom sections have no default
 	}
@@ -175,7 +180,7 @@
 
 			const aside = make(doc, "aside", "jc-dash-rail");
 			aside.id = railId;
-			aside.setAttribute("aria-label", "Filters");
+			aside.setAttribute("aria-label", t("juneau.dashboard.filters", "Filters"));
 			for (const s of rail.sections || []) {
 				const fs = make(doc, "fieldset", "jc-dash-section");
 				const legend = defaultLegend(s);
@@ -193,7 +198,7 @@
 			const splitter = make(doc, "div", "jc-dash-splitter");
 			splitter.setAttribute("role", "separator");
 			splitter.setAttribute("aria-orientation", "vertical");
-			splitter.setAttribute("aria-label", "Resize filters");
+			splitter.setAttribute("aria-label", t("juneau.dashboard.resizeFilters", "Resize filters"));
 			splitter.setAttribute("aria-controls", railId);
 			splitter.setAttribute("aria-valuemin", String(RAIL_MIN));
 			splitter.setAttribute("aria-valuemax", String(RAIL_MAX));
@@ -593,7 +598,7 @@
 			const doc = el.ownerDocument;
 			const group = make(doc, "div", "jc-dash-presets");
 			group.setAttribute("role", "group");
-			group.setAttribute("aria-label", "Quick ranges");
+			group.setAttribute("aria-label", t("juneau.dashboard.quickRanges", "Quick ranges"));
 			const buttons = new Map();
 			const press = active => buttons.forEach((b, k) => b.setAttribute("aria-pressed", String(k === active)));
 			const send = (range, start, end) => ctx.publish({ schemaVersion: 1, viewId: ctx.viewId, options: { range: range }, start: start, end: end });
@@ -605,7 +610,7 @@
 				send(preset, r.start, r.end);
 			};
 			for (const preset of s.presets) {
-				const b = make(doc, "button", null, preset === "ytd" ? "YTD" : preset);
+				const b = make(doc, "button", null, preset === "ytd" ? t("juneau.dashboard.ytd", "YTD") : preset);
 				b.type = "button";
 				b.addEventListener("click", () => choose(preset));
 				buttons.set(preset, b);
@@ -615,9 +620,9 @@
 			let from = null, to = null;
 			if (s.custom) {
 				const box = make(doc, "div");
-				from = utcInput(doc, box, "From (UTC)");
-				to = utcInput(doc, box, "To (UTC)");
-				const apply = make(doc, "button", null, "Apply");
+				from = utcInput(doc, box, t("juneau.dashboard.fromUtc", "From (UTC)"));
+				to = utcInput(doc, box, t("juneau.dashboard.toUtc", "To (UTC)"));
+				const apply = make(doc, "button", null, t("juneau.dashboard.apply", "Apply"));
 				apply.type = "button";
 				const msg = make(doc, "p", "jc-dash-error");
 				msg.setAttribute("id", "jc-dash-" + ctx.id + "-error");
@@ -639,7 +644,7 @@
 					if (!(isFinite(a) && isFinite(b) && a < b)) {   // nothing is published
 						describe(from, !isFinite(a));
 						describe(to, !isFinite(b) || (isFinite(a) && a >= b));
-						msg.textContent = isFinite(a) && isFinite(b) ? "Start must be before end." : "Enter a valid start and end.";
+						msg.textContent = isFinite(a) && isFinite(b) ? t("juneau.dashboard.startBeforeEnd", "Start must be before end.") : t("juneau.dashboard.enterValidRange", "Enter a valid start and end.");
 						return;
 					}
 					describe(from, false);
@@ -675,7 +680,7 @@
 			const input = make(doc, "input");
 			input.type = "search";
 			if (s.placeholder) input.placeholder = s.placeholder;
-			input.setAttribute("aria-label", s.label || "Search");
+			input.setAttribute("aria-label", s.label || t("juneau.dashboard.search", "Search"));
 			let timer = null, last = null;
 			const send = () => {
 				timer = null;
@@ -776,8 +781,8 @@
 				boxes.set(value, box);
 				label.appendChild(box);
 				label.appendChild(doc.createTextNode(value));
-				if (!missing) label.appendChild(make(doc, "span", "jc-dash-count", count.toLocaleString("en-US")));
-				else label.appendChild(make(doc, "span", "jc-dash-missing-note", " (not in data)"));
+				if (!missing) label.appendChild(make(doc, "span", "jc-dash-count", count.toLocaleString(fmtLocale())));
+				else label.appendChild(make(doc, "span", "jc-dash-missing-note", " " + t("juneau.dashboard.notInData", "(not in data)")));
 				return label;
 			};
 			function render() {
@@ -800,7 +805,7 @@
 			}
 			function build() {
 				if (values === null) {
-					list.appendChild(make(doc, "p", null, "'" + s.dim + "' is not a dictionary column"));
+					list.appendChild(make(doc, "p", null, t("juneau.dashboard.notDictionary", "'{column}' is not a dictionary column", { column: s.dim })));
 					return;
 				}
 				const present = new Set(values.map(v => v.value));
@@ -817,7 +822,7 @@
 				for (const v of kept) list.appendChild(row(v, 0, true));
 				for (const v of showAll ? dropped : dropped.slice(0, s.max)) list.appendChild(row(v, 0, true));
 				if (values.length > s.max || dropped.length > s.max) {
-					const more = make(doc, "button", null, showAll ? "Show fewer" : "Show all (" + total + ")");
+					const more = make(doc, "button", null, showAll ? t("juneau.dashboard.showFewer", "Show fewer") : t("juneau.dashboard.showAll", "Show all ({total})", { total: total }));
 					more.type = "button";
 					more.addEventListener("click", () => {
 						showAll = !showAll;
@@ -827,7 +832,7 @@
 					moreBtn = more;
 				}
 				if (selected) {
-					const all = make(doc, "button", null, "Select all");
+					const all = make(doc, "button", null, t("juneau.dashboard.selectAll", "Select all"));
 					all.type = "button";
 					all.addEventListener("click", selectAll);
 					list.appendChild(all);
@@ -916,8 +921,8 @@
 
 	const SEP = " \u00b7 ";
 	const STATUS_TICK_MS = 30000, ANNOUNCE_MS = 5000, SAVE_MS = 500, FLASH_MS = 2000;
-	const COPY_LABEL = "Copy link";
-	const NOT_CACHED_TITLE = "The browser would not store this data, so it is held in memory and reloads with the page.";
+	const copyLabel = () => t("juneau.dashboard.copyLink", "Copy link");
+	const notCachedTitle = () => t("juneau.dashboard.notCachedTitle", "The browser would not store this data, so it is held in memory and reloads with the page.");
 
 	// Under 1000 as is, then "412k", then "2M" / "1.5M".
 	function compact(n) {
@@ -927,47 +932,49 @@
 	}
 
 	function ago(ms) {
-		if (ms < MINUTE) return "just now";
-		if (ms < HOUR) return Math.floor(ms / MINUTE) + " min ago";
-		if (ms < DAY) return Math.floor(ms / HOUR) + " h ago";
-		return Math.floor(ms / DAY) + " d ago";
+		if (ms < MINUTE) return t("juneau.dashboard.agoNow", "just now");
+		if (ms < HOUR) return tn("juneau.dashboard.agoMinutes", Math.floor(ms / MINUTE), { one: "{count} min ago", other: "{count} min ago" });
+		if (ms < DAY) return tn("juneau.dashboard.agoHours", Math.floor(ms / HOUR), { one: "{count} h ago", other: "{count} h ago" });
+		return tn("juneau.dashboard.agoDays", Math.floor(ms / DAY), { one: "{count} d ago", other: "{count} d ago" });
 	}
 
 	function count(n) {
-		return (typeof n === "number" ? n : 0).toLocaleString("en-US");
+		return (typeof n === "number" ? n : 0).toLocaleString(fmtLocale());
 	}
 
 	// One source's header line from its data handle.
 	function statusText(h, nowMs) {
-		if (!h) return { text: "Waiting for data", tone: "normal", title: null };
+		if (!h) return { text: t("juneau.dashboard.waiting", "Waiting for data"), tone: "normal", title: null };
 		if (h.status === "error") {
 			const e = h.error || {};
-			return { text: "Load failed: " + (e.code || "error") + (e.message ? SEP + e.message : ""), tone: "error", title: null };
+			return { text: e.message ? t("juneau.dashboard.loadFailedDetail", "Load failed: {code}{sep}{message}", { code: e.code || "error", sep: SEP, message: e.message }) : t("juneau.dashboard.loadFailed", "Load failed: {code}", { code: e.code || "error" }), tone: "error", title: null };
 		}
 		const bits = [];
 		let tone = "normal", title = null;
 		if (h.status === "loading") {
 			const p = h.progress || {};
 			const loaded = typeof p.loaded === "number" ? p.loaded : 0;
-			const pct = typeof p.total === "number" && p.total > 0 ? " " + Math.floor(100 * loaded / p.total) + "%" : "";
-			bits.push("Loading" + pct + " (" + compact(loaded) + " rows)");
+			const pct = typeof p.total === "number" && p.total > 0 ? Math.floor(100 * loaded / p.total) : -1;
+			bits.push(pct >= 0
+				? t("juneau.dashboard.loadingPct", "Loading {percent}% ({rows} rows)", { percent: String(pct), rows: compact(loaded) })
+				: t("juneau.dashboard.loading", "Loading ({rows} rows)", { rows: compact(loaded) }));
 		} else {
-			bits.push(count(h.rowCount) + " rows");
+			bits.push(t("juneau.dashboard.rowCount", "{count} rows", { count: count(h.rowCount) }));
 			const at = Date.parse(h.loadedAt);
-			if (isFinite(at)) bits.push("loaded " + ago(nowMs - at));
+			if (isFinite(at)) bits.push(t("juneau.dashboard.loadedAgo", "loaded {ago}", { ago: ago(nowMs - at) }));
 			if (h.status === "stale") {
-				bits.push("refresh failed");
+				bits.push(t("juneau.dashboard.refreshFailed", "refresh failed"));
 				tone = "warning";
 			}
 		}
 		if (h.truncated === true) {
-			bits.push("truncated at " + compact(typeof h.truncatedAt === "number" ? h.truncatedAt : h.rowCount));
+			bits.push(t("juneau.dashboard.truncatedAt", "truncated at {rows}", { rows: compact(typeof h.truncatedAt === "number" ? h.truncatedAt : h.rowCount) }));
 			tone = "warning";
 		}
-		if (h.mode === "aggregate") bits.push("aggregated");
+		if (h.mode === "aggregate") bits.push(t("juneau.dashboard.aggregated", "aggregated"));
 		if (h.cache === "memory-fallback") {
-			bits.push("not cached");
-			title = NOT_CACHED_TITLE;
+			bits.push(t("juneau.dashboard.notCached", "not cached"));
+			title = notCachedTitle();
 		}
 		return { text: bits.join(SEP), tone: tone, title: title };
 	}
@@ -991,17 +998,17 @@
 
 	function refreshButton(doc, sources) {
 		const wrap = make(doc, "div", "jc-dash-refresh");
-		const main = make(doc, "button", null, "Refresh");
+		const main = make(doc, "button", null, t("juneau.dashboard.refresh", "Refresh"));
 		main.type = "button";
 		const more = make(doc, "button", null, "\u25be");
 		more.type = "button";
-		more.setAttribute("aria-label", "Refresh options");
+		more.setAttribute("aria-label", t("juneau.dashboard.refreshOptions", "Refresh options"));
 		more.setAttribute("aria-haspopup", "menu");
 		more.setAttribute("aria-expanded", "false");
 		const menu = make(doc, "div", "jc-dash-menu");
 		menu.setAttribute("role", "menu");
 		menu.hidden = true;
-		const clear = make(doc, "button", null, "Clear cache");
+		const clear = make(doc, "button", null, t("juneau.dashboard.clearCache", "Clear cache"));
 		clear.type = "button";
 		clear.setAttribute("role", "menuitem");
 		menu.appendChild(clear);
@@ -1047,7 +1054,7 @@
 
 	// Copy link: keeps location.search, so a ?state= table link rides along.
 	function copyButton(doc, persist, current, actions, live) {
-		const b = make(doc, "button", null, COPY_LABEL);
+		const b = make(doc, "button", null, copyLabel());
 		b.type = "button";
 		let field = null;
 		let revert = null;
@@ -1065,7 +1072,7 @@
 			if (revert) clearTimeout(revert);
 			revert = setTimeout(() => {
 				revert = null;
-				b.textContent = COPY_LABEL;
+				b.textContent = copyLabel();
 			}, FLASH_MS);
 		};
 		const fallback = url => {
@@ -1074,9 +1081,9 @@
 			const input = make(doc, "input");
 			input.readOnly = true;
 			input.value = url;
-			input.setAttribute("aria-label", "Share link");
+			input.setAttribute("aria-label", t("juneau.dashboard.shareLink", "Share link"));
 			field.appendChild(input);
-			field.appendChild(make(doc, "span", null, "Press Ctrl+C / Cmd+C"));
+			field.appendChild(make(doc, "span", null, t("juneau.dashboard.pressCopy", "Press Ctrl+C / Cmd+C")));
 			actions.appendChild(field);
 			input.focus();
 			input.select();
@@ -1085,7 +1092,7 @@
 			const frag = encodeLink(persist, current);
 			if (!frag) {   // never produce a link the dashboard would reject
 				console.warn("[juneau-dashboard] the share link is over " + FRAGMENT_CAP + " characters; it was not copied");
-				flash("Link too long");
+				flash(t("juneau.dashboard.linkTooLong", "Link too long"));
 				return;
 			}
 			const loc = window.location;
@@ -1095,7 +1102,7 @@
 				fallback(url);
 				return;
 			}
-			Promise.resolve().then(() => clip.writeText(url)).then(() => flash("Copied"), () => fallback(url));
+			Promise.resolve().then(() => clip.writeText(url)).then(() => flash(t("juneau.dashboard.copied", "Copied")), () => fallback(url));
 		});
 		return b;
 	}
@@ -1108,7 +1115,7 @@
 			while (parts.status.firstChild) parts.status.removeChild(parts.status.firstChild);
 			const lines = sources.map(id => {
 				const st = statusText(has(handles, id) ? handles[id] : null, Date.now());
-				st.text = (sources.length > 1 ? id + ": " : "") + st.text;
+				st.text = sources.length > 1 ? t("juneau.dashboard.sourceStatus", "{source}: {status}", { source: id, status: st.text }) : st.text;
 				return st;
 			});
 			for (const l of lines) {
@@ -1234,7 +1241,7 @@
 		decoder: Object.freeze({ register: (name, fn) => register("decoder", name, fn) }),
 		// Test seams for ConsoleDashboard_Test (dashboard.cjs); not part of the app-facing contract.
 		_internals: Object.freeze({ names, clampWidth, encodeLink, decodeShareLink, sanitize, checkPayload, resolveInitial,
-			quickRange, parseUtcLocal, BUILTIN, mountSection, statusText, compact, ago, announcer, wireHeader, wireSave, attachLayout,
+			quickRange, parseUtcLocal, BUILTIN, mountSection, statusText, compact, count, ago, announcer, wireHeader, wireSave, attachLayout,
 			EXTENSION_NAME_RE, MSG })
 	});
 

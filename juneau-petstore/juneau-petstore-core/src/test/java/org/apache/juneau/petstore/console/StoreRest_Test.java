@@ -29,6 +29,7 @@ import org.apache.juneau.*;
 import org.apache.juneau.commons.inject.*;
 import org.apache.juneau.marshall.collections.*;
 import org.apache.juneau.petstore.console.data.*;
+import org.apache.juneau.petstore.console.pages.StorePageBuilders.*;
 import org.apache.juneau.petstore.dto.*;
 import org.apache.juneau.petstore.service.*;
 import org.apache.juneau.rest.mock.classic.*;
@@ -77,7 +78,7 @@ class StoreRest_Test extends TestBase {
 
 	@Test void a01_cardOrder() throws Exception {
 		assertPage(page(client(), "/console/store")).isValid()
-			.hasCardOrder("welcome", "store-sw")
+			.hasCardOrder("welcome", "revenue-stat", "store-sw")
 			.hasCard("welcome", "html")
 			.hasCard("store-sw", "switcher").hasCardKey("store-sw", "/style", "slider")
 			.hasCard("stats", "datatables")
@@ -330,6 +331,36 @@ class StoreRest_Test extends TestBase {
 		return StreamSupport.stream(rows.elements(JsonMap.class).spliterator(), false).filter(x -> status.equals(x.getString("status"))).count();
 	}
 
+	@Test void g01_revenueStatCardCarriesAWeekOverWeekTrend() throws Exception {
+		var card = assertPage(page(client(), "/console/store")).card("revenue-stat");
+		assertEquals("stat", card.get("type"));
+		assertEquals(14, ((List<?>)card.get("series")).size());
+		var series = ((List<?>)card.get("series")).stream().mapToDouble(x -> ((Number)x).doubleValue()).toArray();
+		assertEquals(Arrays.stream(series, 7, 14).sum(), ((Number)card.get("value")).doubleValue(), 0.01);
+		assertEquals(Arrays.stream(series, 0, 7).sum(), ((Number)card.get("prior")).doubleValue(), 0.01);
+	}
+
+	@Test void g02_deliveredTrendTileIsLastInTheStrip() throws Exception {
+		var items = stripItems("/console/store");
+		var tile = (Map<?,?>)items.get(items.size() - 1);
+		assertEquals("delivered-trend", tile.get("id"));
+		assertEquals("trend", tile.get("type"));
+		var series = (List<?>)tile.get("series");
+		assertEquals(QuickStats.TREND_DAYS, series.size());
+		assertEquals(series.stream().mapToLong(x -> ((Number)x).longValue()).sum(), ((Number)tile.get("value")).longValue());
+	}
+
+	@Test void g03_revenueRowsCarryASevenDayTrendForTheSparkColumn() throws Exception {
+		var rows = list(json(), "/console/store/stats/revenue");
+		assertSize(7, (List<?>)rows.getMap(29).get("trend"));
+		assertSize(1, (List<?>)rows.getMap(0).get("trend"));
+		assertSize(3, (List<?>)rows.getMap(2).get("trend"));
+	}
+
+	@Test void g04_revenueDataTableDeclaresASparkColumn() throws Exception {
+		assertContains("\"render\":{\"id\":\"spark\"}", page(client(), "/console/store"));
+	}
+
 	@Test void b04_quickStatsMatchTheStore() throws Exception {
 		var c = json();
 		var html = page(client(), "/console/store");
@@ -447,7 +478,7 @@ class StoreRest_Test extends TestBase {
 				if ("DELIVERED".equals(o.getString("status")) && prices.containsKey(o.getLong("petId")))
 					expected.merge(o.getString("shipDate"), prices.get(o.getLong("petId")), Double::sum);
 			for (var r : rows.elements(JsonMap.class)) {
-				assertEquals(new TreeSet<>(List.of("day", "revenue")), new TreeSet<>(r.keySet()));
+				assertEquals(new TreeSet<>(List.of("day", "revenue", "trend")), new TreeSet<>(r.keySet()));
 				assertEquals(Math.round(expected.getOrDefault(r.getString("day"), 0d) * 100) / 100d, r.get("revenue", Double.class), 0.001, r.getString("day"));
 			}
 			assertTrue(rows.getMap(29).get("revenue", Double.class) >= pet.getPrice() - 0.001);

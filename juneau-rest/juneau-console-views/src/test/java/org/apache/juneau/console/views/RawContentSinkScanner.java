@@ -157,6 +157,10 @@ final class RawContentSinkScanner {
 		// The job-log runtime renders server-supplied progress lines and outcome messages, so it must stay sink-free.
 		CONSOLE_JS_DIR + "/juneau-joblog.js",
 		CONSOLE_JS_DIR + "/juneau-switcher.js",
+		// The client string runtime substitutes author/row values into translated text, so it must stay sink-free.
+		CONSOLE_JS_DIR + "/juneau-strings.js",
+		// The stat runtime paints trend data and fetched JSON into the tile, so it must stay sink-free.
+		CONSOLE_JS_DIR + "/juneau-stat.js",
 		// The badge runtime renders row/status text into badge nodes, so it must stay sink-free.
 		CONSOLE_JS_DIR + "/juneau-badges.js",
 		// The dashboard runtime renders share-link and saved-state values and data-source dict values, so it must stay sink-free.

@@ -52,7 +52,7 @@ class Golden_NoModelJson_Test extends TestBase {
 		var cap = new PageCapture();
 		cap.title("T");
 		cap.addCard(CardSpec.html("c1").title("X").src("/x"), null);
-		assertEquals("{\"contractVersion\":\"1\",\"title\":\"T\",\"nav\":[],\"activeNav\":[],\"cards\":[{\"id\":\"c1\",\"type\":\"html\",\"title\":\"X\",\"src\":\"/x\"}]}", cap.toContractJson());
+		assertEquals("{\"contractVersion\":\"1\",\"title\":\"T\",\"nav\":[],\"activeNav\":[],\"cards\":[{\"id\":\"c1\",\"type\":\"html\",\"title\":\"X\",\"src\":\"/x\"}],\"locale\":\"en\"}", cap.toContractJson());
 	}
 
 	@Test void a05_modelKeyInsideAPayloadIsNotAModelBlock() throws Exception {

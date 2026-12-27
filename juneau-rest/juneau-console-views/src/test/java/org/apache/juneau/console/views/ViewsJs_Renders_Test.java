@@ -289,10 +289,10 @@ class ViewsJs_Renders_Test extends TestBase {
 		assertEquals(true, r.get("freeze_cellHonorsOverride"));
 		assertEquals(true, r.get("freeze_sinkStillBuiltin"));
 		assertEquals(true, r.get("freeze_sinkDisplaySafe"));
-		// 12 ids, lockstep with SinkRenderAllowlist.BUILTIN_IDS.  `pill` is the hand-registered display-only
-		// variant; `code` is the twelfth, added alongside the snapshot-pass ids.
+		// 13 ids, lockstep with SinkRenderAllowlist.BUILTIN_IDS.  `pill` is the hand-registered display-only
+		// variant; `code` and `spark` are snapshot-pass ids.
 		assertEquals(
-			"bool,code,date,datetime,decimal,json,linked,pill,progress,tag,truncate,ts-zulu", r.get("freeze_ids"));
+			"bool,code,date,datetime,decimal,json,linked,pill,progress,spark,tag,truncate,ts-zulu", r.get("freeze_ids"));
 	}
 
 	// -----------------------------------------------------------------------------------------------------------

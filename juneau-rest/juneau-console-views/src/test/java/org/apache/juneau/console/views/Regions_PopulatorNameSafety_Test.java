@@ -157,7 +157,7 @@ class Regions_PopulatorNameSafety_Test extends TestBase {
 
 	@Test void c01_theUnknownNameMessageIsRoutedThroughTheTextOnlyStatusRenderer() throws Exception {
 		var js = stripComments(regionsJs());
-		assertTrue(js.contains("no populator is registered under the name '\" + name + \"'."),
+		assertTrue(js.contains("\"no populator is registered under the name '{name}'.\", { name: name }"),
 			"the unknown-populator message changed shape; c02 pins how it is painted, so this is the flow it pins");
 		assertTrue(js.contains("setRegionState(region, \"error\", message)"),
 			"the unknown-name message must go out through setRegionState, whose only paint route is "

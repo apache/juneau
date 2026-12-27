@@ -16,6 +16,8 @@
  */
 package org.apache.juneau.petstore.console;
 
+import static org.apache.juneau.commons.utils.Shorts.*;
+
 import java.io.*;
 import java.util.*;
 import java.util.concurrent.atomic.*;
@@ -159,6 +161,10 @@ public class PetstoreConsoleBoundary implements Filter {
 			return;
 		}
 		// The boundary sees the effective method; the resource still gets the original request.
+		var tag = PetstoreLanguage.requested(req2);
+		if (nn(tag) && res instanceof HttpServletResponse res2)
+			PetstoreLanguage.remember(req2, res2, tag);
+		var inbound = nn(tag) ? PetstoreLanguage.wrap(req2, tag) : req2;
 		var method = MethodSafety.effectiveMethod(req2.getMethod(), req2.getQueryString(), req2::getHeader);
 		var checked = method.equals(req2.getMethod()) ? req2 : new HttpServletRequestWrapper(req2) {
 			@Override /* HttpServletRequest */
@@ -168,7 +174,7 @@ public class PetstoreConsoleBoundary implements Filter {
 		};
 		filter(req2).doFilter(checked, res, (rq, rs) -> {
 			req2.setAttribute(PetstoreApiBoundary.TOKEN_ATTRIBUTE, api.tokenFor(req2));
-			chain.doFilter(req, res);
+			chain.doFilter(inbound, res);
 		});
 	}
 

@@ -390,6 +390,14 @@
 	white-space: nowrap;
 }
 
+/* Series (sparkline) cell: the kit's svg sits on the text baseline; the optional last value trails it. */
+.spark-cell .jc-svg { vertical-align: middle; }
+.spark-last {
+	margin-inline-start: var(--jc-space-1);
+	font-variant-numeric: tabular-nums;
+}
+.spark-empty { color: inherit; }
+
 /*
  * Status pill.  Inherits the shared ".tag.<domain>.<value>" chip shape (theming/palette lives on ".tag");
  * this file adds only the inline-flex layout.  The leading dot is intentionally hidden (the reference status chips
@@ -522,6 +530,16 @@ table.dataTable thead th div.dt-column-header > .juneau-view-col-search-icon + s
 .jc-stat-value.is-warning { color: var(--jc-tone-warning); }
 .jc-stat-value.is-error { color: var(--jc-tone-error); }
 
+/* Trend tile: label, value with a sparkline, and the delta against the prior value, stacked. */
+.jc-stat-trend { flex-direction: column; align-items: flex-start; gap: var(--jc-space-1); }
+.jc-stat-trend-row { display: flex; align-items: center; gap: var(--jc-space-2); }
+.jc-stat-spark { display: inline-flex; }
+.jc-stat-delta { display: flex; align-items: center; gap: var(--jc-space-1); font-size: var(--jc-chrome-font-size-1); }
+.jc-stat-delta.is-success { color: var(--jc-tone-success); }
+.jc-stat-delta.is-error { color: var(--jc-tone-error); }
+.jc-stat-delta-vs { color: inherit; opacity: 0.75; }
+.jc-stat-delta .jc-svg-glyph { fill: currentColor; }
+
 .jc-stat-track {
 	position: relative;
 	display: inline-block;
@@ -607,6 +625,9 @@ table.dataTable thead th div.dt-column-header > .juneau-view-col-search-icon + s
 		background-image: repeating-linear-gradient(45deg, Canvas 0 2px, transparent 2px 5px);
 	}
 	.jc-stat-track, .jc-stat-segbar { forced-color-adjust: none; background: Canvas; border: 1px solid CanvasText; }
+	.jc-stat-delta { color: CanvasText; }
+	.jc-stat-delta .jc-svg-glyph { fill: CanvasText; }
+	.jc-stat-spark .jc-svg-line { stroke: Highlight; }
 }
 
 /* Fail-loud contract-version-mismatch banner - neutral, no palette color. */

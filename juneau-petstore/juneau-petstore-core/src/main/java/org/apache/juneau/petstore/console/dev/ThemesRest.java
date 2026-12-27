@@ -95,6 +95,7 @@ public class ThemesRest extends PetstoreConsolePage {
 		return FreemarkerView.of("themes.ftlh")
 			.attr("petstoreTheme", custom ? CUSTOM_SEED : name)
 			.attr("petstoreCustomTheme", custom)
-			.attr("themeChoices", CHOICES);
+			.attr("themeChoices", CHOICES)
+			.attr("languageChoices", PetstoreLanguage.CHOICES);
 	}
 }

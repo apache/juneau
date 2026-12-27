@@ -43,10 +43,13 @@ public final class SinkRenderAllowlist {
 	 * {@code code} is a minimal monospace,
 	 * whitespace-preserving, HTML-escaped source-text renderer intended for a field-grid catalog entry inside a
 	 * row-detail region &mdash; no language hint or syntax highlighting on this first pass.
+	 *
+	 * <p>
+	 * {@code spark} draws a series as a sparkline with the SVG drawing kit; it renders to escaped, script-free markup.
 	 */
 	public static final Set<String> BUILTIN_IDS = Set.of(
 		"date", "datetime", "ts-zulu", "bool", "linked", "truncate", "json", "decimal", "tag", "progress", "pill",
-		"code"
+		"code", "spark"
 	);
 
 	/**

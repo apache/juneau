@@ -23,6 +23,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import org.apache.juneau.*;
 import org.apache.juneau.console.*;
+import org.apache.juneau.petstore.console.*;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.*;
 import org.junit.jupiter.params.provider.*;
@@ -41,7 +42,7 @@ class ThemesRest_Test extends TestBase {
 
 	@Test void a01_defaultIsOpen() throws Exception {
 		var html = page(client(), "/console/dev/themes");
-		assertPage(html).isValid().hasActiveNav("dev", "themes").hasCardOrder("swatches", "picker", "authoring").hasTheme("open");
+		assertPage(html).isValid().hasActiveNav("dev", "themes").hasCardOrder("swatches", "picker", "language", "authoring").hasTheme("open");
 	}
 
 	@ParameterizedTest
@@ -57,6 +58,13 @@ class ThemesRest_Test extends TestBase {
 		for (var n : ConsoleChromeMixin.BUILTIN_THEME_NAMES)
 			assertContains("href=\"/console/dev/themes?theme=" + n + "\"", html);
 		assertContains("href=\"/console/dev/themes?theme=custom\"", html);
+	}
+
+	@Test void a04_languageCardListsEveryOfferedLanguage() throws Exception {
+		var html = page(client(), "/console/dev/themes");
+		for (var tag : PetstoreLanguage.CHOICES.keySet())
+			assertContains("href=\"/console/dev/themes?lang=" + tag + "\"", html);
+		assertSize(11, PetstoreLanguage.CHOICES);
 	}
 
 	//-----------------------------------------------------------------------------------------------------------------

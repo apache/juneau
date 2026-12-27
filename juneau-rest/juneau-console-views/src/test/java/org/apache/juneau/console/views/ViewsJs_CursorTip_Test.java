@@ -70,7 +70,7 @@ class ViewsJs_CursorTip_Test extends TestBase {
 		assertTrue(body.contains("function initCursorTooltip("), body);
 		assertTrue(body.contains("initCursorTooltip: initCursorTooltip"), body);
 		assertTrue(body.contains("function stampChromeTip("), body);
-		assertTrue(body.contains("stampChromeTip(btn, \"Rows per page\")"), body);
+		assertTrue(body.contains("stampChromeTip(btn, t(\"juneau.views.rowsPerPage\", \"Rows per page\"))"), body);
 		assertTrue(body.contains("stampChromeTip(b, label)"), body);
 		assertTrue(body.contains("jc-cursor-tip"), body);
 		assertTrue(body.contains("\"juneau-view-helper-btn\": true"), body);

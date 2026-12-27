@@ -163,7 +163,7 @@ class PetstoreChart_BrowserTest extends TestBase {
 		var g = (Map<String,Object>)query(assertClean(report, "store"), "gaps");
 		var want = ((Number)g.get("want")).doubleValue();
 		var got = (List<Object>)g.get("got");
-		assertEquals(1, got.size(), "welcome and the switcher card");
+		assertEquals(2, got.size(), "welcome, the revenue stat card and the switcher card");
 		for (var d : got)
 			assertEquals(want, ((Number)d).doubleValue(), 1.0);
 	}

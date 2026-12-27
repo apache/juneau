@@ -67,6 +67,8 @@
  */
 (function () {
 	"use strict";
+	const t = (id, fb, p) => { const S = (typeof window !== "undefined" ? window : globalThis).JuneauStrings; return S ? S.t(id, fb, p) : subst(fb, p); };
+	const subst = (s, p) => s.replace(/\{\{|\}\}|\{([A-Za-z][A-Za-z0-9]*)\}/g, (m, k) => { if (m === "{{") return "{"; if (m === "}}") return "}"; if (!(p && Object.hasOwn(p, k))) return m; return typeof p[k] === "number" ? p[k].toLocaleString("en-US") : String(p[k]); });
 	// NOSONAR javascript:S3776 -- file encodes a views/widgets state machine; complexity is inherent.
 
 	const NS = window.JuneauViews = window.JuneauViews || {};
@@ -1185,7 +1187,7 @@
 		const status = function (kind, text) { if (typeof render === "function") render(container, kind, text); };
 		const mount = window.JuneauCharts?.mount;
 		if (typeof mount !== "function") {
-			status("error", "charting is not loaded");
+			status("error", t("juneau.regions.chartingNotLoaded", "charting is not loaded"));
 			return Promise.resolve();
 		}
 		const prefetched = ctx.data != null ? Promise.resolve(ctx.data) : ctx.fetchDeclared();
@@ -1193,7 +1195,7 @@
 			if (ctx.signal.aborted) return;
 			const list = Array.isArray(records) ? records : [];
 			if (!list.length) {
-				status("empty", typeof chart.emptyText === "string" && chart.emptyText ? chart.emptyText : "No data");
+				status("empty", typeof chart.emptyText === "string" && chart.emptyText ? chart.emptyText : t("juneau.regions.noData", "No data"));
 				return;
 			}
 			const fields = [chart.x];
@@ -1508,8 +1510,7 @@
 	 * one console error naming the missing platform feature rather than one per region.
 	 */
 	function refuseMissingBaseline(el) {
-		const message = "the region runtime requires AbortController, which this environment does not provide;"
-			+ " no region on this page will populate.";
+		const message = t("juneau.regions.abortControllerRequired", "the region runtime requires AbortController, which this environment does not provide; no region on this page will populate.");
 		if (!baselineReported) {
 			baselineReported = true;
 			window.console.error("JuneauViews.regions: " + message);
@@ -1642,7 +1643,7 @@
 		if (name == null) name = region.type === "chart" ? "chart" : DEFAULT_POPULATOR_NAME;
 		const fn = resolve(name);
 		if (typeof fn === "function") return fn;
-		const message = "no populator is registered under the name '" + name + "'.";
+		const message = t("juneau.regions.noPopulator", "no populator is registered under the name '{name}'.", { name: name });
 		window.console.error("JuneauViews.regions: region '" + region.key + "' - " + message);
 		clearContainer(region.el);
 		setRegionState(region, "error", message);
@@ -1683,7 +1684,7 @@
 		region.inFlight = null;
 		region.cleanup = null;
 		clearContainer(region.el);
-		setRegionState(region, "error", e?.message ? String(e.message) : "the region's populate failed.");
+		setRegionState(region, "error", e?.message ? String(e.message) : t("juneau.regions.populateFailed", "the region's populate failed."));
 		window.console.error("JuneauViews.regions: region '" + region.key + "' - its populate failed; the region is"
 			+ " in its error state and its siblings are unaffected.", e);
 		finishInvocation(region);

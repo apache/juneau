@@ -38,6 +38,8 @@
  */
 (function () {
 	"use strict";
+	const t = (id, fb, p) => { const S = (typeof window !== "undefined" ? window : globalThis).JuneauStrings; return S ? S.t(id, fb, p) : subst(fb, p); };
+	const subst = (s, p) => s.replace(/\{\{|\}\}|\{([A-Za-z][A-Za-z0-9]*)\}/g, (m, k) => { if (m === "{{") return "{"; if (m === "}}") return "}"; if (!(p && Object.hasOwn(p, k))) return m; return typeof p[k] === "number" ? p[k].toLocaleString("en-US") : String(p[k]); });
 
 	const NS = window.JuneauViews = window.JuneauViews || {};
 
@@ -64,6 +66,9 @@
 	/** Pointer / name prefixes of the two built-in entries: the reset entry and a preset (or its override). */
 	const DEFAULT_ENTRY = "Default";
 	const PRESET_PREFIX = "@preset/";
+
+	/** The display label of the Default entry; lazy so the catalog is read when the label is shown, not at load. */
+	const defaultViewLabel = () => t("juneau.config.defaultView", "Default");
 
 	/** Decoded-name cap - named so JS and the Java mixin reject at the exact same boundary. */
 	const MAX_NAME_LEN = 128;
@@ -248,15 +253,15 @@
 	 * localStorage-key-specific (see validateNameForLocalStorage below).
 	 */
 	function validateNameBasic(name) {
-		if (name == null) return { ok: false, code: "malformed", message: "saved-view name must not be null" };
+		if (name == null) return { ok: false, code: "malformed", message: t("juneau.config.nameNull", "saved-view name must not be null") };
 		const s = String(name);
-		if (s.trim().length === 0) return { ok: false, code: "malformed", message: "saved-view name must not be blank" };
+		if (s.trim().length === 0) return { ok: false, code: "malformed", message: t("juneau.config.nameBlank", "saved-view name must not be blank") };
 		if (s.length > MAX_NAME_LEN)
-			return { ok: false, code: "malformed", message: "saved-view name exceeds MAX_NAME_LEN (" + MAX_NAME_LEN + ")" };
+			return { ok: false, code: "malformed", message: t("juneau.config.nameTooLong", "saved-view name exceeds MAX_NAME_LEN ({max})", {max: MAX_NAME_LEN}) };
 		if (isReservedName(s))
-			return { ok: false, code: "malformed", message: "'Default' is reserved and cannot be used as a saved-view name" };
+			return { ok: false, code: "malformed", message: t("juneau.config.nameReserved", "'Default' is reserved and cannot be used as a saved-view name") };
 		if (s.startsWith(PRESET_PREFIX)) {
-			return { ok: false, code: "malformed", message: "names starting with '" + PRESET_PREFIX + "' are reserved" };
+			return { ok: false, code: "malformed", message: t("juneau.config.namePrefixReserved", "names starting with '{prefix}' are reserved", {prefix: PRESET_PREFIX}) };
 		}
 		return { ok: true };
 	}
@@ -272,7 +277,7 @@
 		}
 		const id = s.slice(PRESET_PREFIX.length);
 		if (id === "" || s.length > MAX_NAME_LEN || entry?.preset?.id !== id) {
-			return { ok: false, code: "malformed", message: "a preset override must carry the matching preset id" };
+			return { ok: false, code: "malformed", message: t("juneau.config.presetIdMismatch", "a preset override must carry the matching preset id") };
 		}
 		return { ok: true };
 	}
@@ -288,7 +293,7 @@
 		const encoded = encSegment(name);
 		if (encoded.length > MAX_ENCODED_SEGMENT_LEN)
 			return { ok: false, code: "malformed",
-				message: "encoded saved-view name exceeds MAX_ENCODED_SEGMENT_LEN (" + MAX_ENCODED_SEGMENT_LEN + ")" };
+				message: t("juneau.config.encodedNameTooLong", "encoded saved-view name exceeds MAX_ENCODED_SEGMENT_LEN ({max})", {max: MAX_ENCODED_SEGMENT_LEN}) };
 		return { ok: true, encoded: encoded };
 	}
 
@@ -1265,7 +1270,7 @@
 	 */
 	function effectiveFilterList(presets, storedNames) {
 		const names = storedNames || [];
-		const out = [{ name: DEFAULT_ENTRY, label: DEFAULT_ENTRY, kind: "default", overridden: false }];
+		const out = [{ name: DEFAULT_ENTRY, label: defaultViewLabel(), kind: "default", overridden: false }];
 		(presets || []).forEach(function (p) {
 			const name = PRESET_PREFIX + p.id;
 			out.push({ name: name, label: p.label == null ? p.id : String(p.label), kind: "preset", overridden: names.includes(name) });
@@ -1395,8 +1400,6 @@
 	// action-dialog sweep away from it); the marker class lets a host or a test find this dialog's backdrop.
 	const CHOOSER_BACKDROP_CLASS = "juneau-view-dialog-backdrop";
 	const CHOOSER_BACKDROP_CLASS_MARKER = "juneau-config-dialog-backdrop";
-	/** Appended to the active entry's label while the live table differs from it. */
-	const EDITED_MARK = " (edited)";
 
 	/** Sets el.textContent; the ONLY sanctioned paint path for user-controlled strings. */
 	function paintUserText(el, value) {
@@ -1476,11 +1479,11 @@
 	/** Human label for an {@code ALLOWED_AUTO_REFRESH_MS} value, for the Options tab's <select>. */
 	function autoRefreshLabel(ms) {
 		switch (ms) {
-			case 30000: return "30s";
-			case 60000: return "1m";
-			case 300000: return "5m";
-			case 900000: return "15m";
-			default: return "Off";
+			case 30000: return t("juneau.config.refresh.seconds30", "30s");
+			case 60000: return t("juneau.config.refresh.minute1", "1m");
+			case 300000: return t("juneau.config.refresh.minutes5", "5m");
+			case 900000: return t("juneau.config.refresh.minutes15", "15m");
+			default: return t("juneau.config.refresh.off", "Off");
 		}
 	}
 
@@ -1830,7 +1833,7 @@
 		const el = ctx._configDirtyEl;
 		if (!el) return;
 		el.hidden = !ctx._configDirty;
-		paintUserText(el, ctx._configDirty ? "Unsaved changes" : "");
+		paintUserText(el, ctx._configDirty ? t("juneau.config.unsavedChanges", "Unsaved changes") : "");
 	}
 
 	function showChooserStatus(ctx, message, isError) {
@@ -1888,7 +1891,7 @@
 		const list = effectiveFilterList(presets, storedNames);
 		const selected = list.some(function (e) { return e.name === activeName; }) ? activeName : DEFAULT_ENTRY;
 		const items = list.map(function (e) {
-			return { value: e.name, label: e.label + (edited && e.name === selected ? EDITED_MARK : ""), overridden: e.overridden, kind: e.kind };
+			return { value: e.name, label: edited && e.name === selected ? t("juneau.config.labelEdited", "{label} (edited)", {label: e.label}) : e.label, overridden: e.overridden, kind: e.kind };
 		});
 		return { visible: list.length > 1, items: items, selected: selected };
 	}
@@ -1907,17 +1910,17 @@
 		}
 	}
 
-	const DETAIL_DEFAULT_TEXT = "Click a column to see details.";
+	const detailDefaultText = () => t("juneau.config.detail.default", "Click a column to see details.");
 
 	/** One-line facts about a catalog column (plain text; the caller paints it with textContent). */
 	function columnDetailText(col) {
-		if (!col) return DETAIL_DEFAULT_TEXT;
+		if (!col) return detailDefaultText();
 		const facts = [columnName(col), String(col.data)];
-		facts.push(col.orderable === false ? "not sortable" : "sortable",
-		col.search != null || col.searchable !== false ? "searchable" : "not searchable");
-		if (Array.isArray(col.formats) && col.formats.length) facts.push("formats: " + col.formats.join("/"));
-		facts.push(col.defaultVisible === false && !col.pinned ? "hidden by default" : "shown by default");
-		if (col.pinned) facts.push("pinned");
+		facts.push(col.orderable === false ? t("juneau.config.detail.notSortable", "not sortable") : t("juneau.config.detail.sortable", "sortable"),
+		col.search != null || col.searchable !== false ? t("juneau.config.detail.searchable", "searchable") : t("juneau.config.detail.notSearchable", "not searchable"));
+		if (Array.isArray(col.formats) && col.formats.length) facts.push(t("juneau.config.detail.formats", "formats: {formats}", {formats: col.formats.join("/")}));
+		facts.push(col.defaultVisible === false && !col.pinned ? t("juneau.config.detail.hiddenByDefault", "hidden by default") : t("juneau.config.detail.shownByDefault", "shown by default"));
+		if (col.pinned) facts.push(t("juneau.config.pinned", "pinned"));
 		let text = facts.join(" \u00b7 ");
 		if (col.description) text += " \u2014 " + col.description;
 		return text;
@@ -2120,8 +2123,8 @@
 		input.min = "1";
 		input.step = "1";
 		input.className = "juneau-config-col-width";
-		input.setAttribute("aria-label", "Column width in pixels for " + columnName(col));
-		input.placeholder = "auto";
+		input.setAttribute("aria-label", t("juneau.config.columnWidth", "Column width in pixels for {column}", {column: columnName(col)}));
+		input.placeholder = t("juneau.config.widthAuto", "auto");
 		if (!draft.widths) {
 			draft.widths = {};
 		}
@@ -2165,9 +2168,9 @@
 		if (pos > 0 && pos <= frozen) {
 			btn.classList.add("juneau-config-col-frozen");
 		}
-		btn.setAttribute("aria-label", "Freeze columns up to " + columnName(col));
+		btn.setAttribute("aria-label", t("juneau.config.freezeUpTo", "Freeze columns up to {column}", {column: columnName(col)}));
 		btn.disabled = pos === 0;
-		paintUserText(btn, "Freeze");
+		paintUserText(btn, t("juneau.config.freeze", "Freeze"));
 		btn.addEventListener("click", function () {
 			draft.frozen = pos === effectiveDraftFrozen(ctx, draft) ? 0 : pos;
 			markDirty(ctx);
@@ -2187,7 +2190,7 @@
 		const handle = document.createElement("button");
 		handle.type = "button";
 		handle.className = "juneau-config-col-handle";
-		handle.setAttribute("aria-label", "Move column " + columnName(col) + " (arrow keys)");
+		handle.setAttribute("aria-label", t("juneau.config.moveColumn", "Move column {column} (arrow keys)", {column: columnName(col)}));
 		handle.appendChild(buildGrip());
 		handle.addEventListener("keydown", function (e) {
 			const delta = { ArrowUp: -1, ArrowDown: 1 }[e?.key];
@@ -2203,7 +2206,7 @@
 		if (col.pinned) {
 			const pin = document.createElement("span");
 			pin.className = "juneau-config-col-pinned";
-			paintUserText(pin, " pinned");
+			paintUserText(pin, " " + t("juneau.config.pinned", "pinned"));
 			name.appendChild(pin);
 		}
 		row.appendChild(name);
@@ -2211,7 +2214,7 @@
 		const label = document.createElement("input");
 		label.type = "text";
 		label.className = "juneau-config-col-label";
-		label.setAttribute("aria-label", "Column label for " + columnName(col));
+		label.setAttribute("aria-label", t("juneau.config.columnLabel", "Column label for {column}", {column: columnName(col)}));
 		paintUserInput(label, draft.labels[col.data] || "");
 		label.placeholder = columnName(col);
 		label.addEventListener("input", function () {
@@ -2225,10 +2228,10 @@
 		if (Array.isArray(col.formats) && col.formats.length) {
 			const sel = document.createElement("select");
 			sel.className = "juneau-config-col-format";
-			sel.setAttribute("aria-label", "Column format for " + columnName(col));
+			sel.setAttribute("aria-label", t("juneau.config.columnFormat", "Column format for {column}", {column: columnName(col)}));
 			const empty = document.createElement("option");
 			empty.value = "";
-			paintUserText(empty, "(default)");
+			paintUserText(empty, t("juneau.config.formatDefault", "(default)"));
 			sel.appendChild(empty);
 			col.formats.forEach(function (fmt) {
 				const opt = document.createElement("option");
@@ -2259,7 +2262,7 @@
 		const remove = document.createElement("button");
 		remove.type = "button";
 		remove.className = "juneau-config-col-remove";
-		remove.setAttribute("aria-label", "Remove column " + columnName(col));
+		remove.setAttribute("aria-label", t("juneau.config.removeColumn", "Remove column {column}", {column: columnName(col)}));
 		paintUserText(remove, "×");
 		remove.disabled = !canHideColumn(draft, currentCatalog(ctx), col.data);
 		remove.addEventListener("click", function () {
@@ -2285,7 +2288,7 @@
 		if (!shown.length) {
 			const note = document.createElement("div");
 			note.className = "juneau-config-empty-note";
-			paintUserText(note, avail.length ? "No matching columns." : "All columns are shown.");
+			paintUserText(note, avail.length ? t("juneau.config.noMatchingColumns", "No matching columns.") : t("juneau.config.allColumnsShown", "All columns are shown."));
 			list.appendChild(note);
 			return;
 		}
@@ -2367,13 +2370,13 @@
 		const availTitle = document.createElement("div");
 		availTitle.className = "juneau-config-pane-title juneau-config-sr-only";
 		availTitle.id = "juneau-config-" + seq + "-avail-title";
-		paintUserText(availTitle, "Available columns");
+		paintUserText(availTitle, t("juneau.config.availableColumns", "Available columns"));
 		availPane.appendChild(availTitle);
 		const find = document.createElement("input");
 		find.type = "search";
 		find.className = "juneau-config-find";
-		find.placeholder = "Find...";
-		find.setAttribute("aria-label", "Find columns");
+		find.placeholder = t("juneau.config.findPlaceholder", "Find...");
+		find.setAttribute("aria-label", t("juneau.config.findColumns", "Find columns"));
 		find.addEventListener("input", function () { renderAvailableColumns(ctx); });
 		ctx._configFindEl = find;
 		availPane.appendChild(find);
@@ -2390,7 +2393,7 @@
 		const head = document.createElement("div");
 		head.className = "juneau-config-col-head";
 		head.setAttribute("aria-hidden", "true");
-		[["handle", ""], ["name", "Name"], ["label", "Label"], ["format", "Format"], ["width", "Width"], ["freeze", "Freeze"], ["spacer", ""], ["remove", ""]].forEach(function (h) {
+		[["handle", ""], ["name", t("juneau.config.header.name", "Name")], ["label", t("juneau.config.header.label", "Label")], ["format", t("juneau.config.header.format", "Format")], ["width", t("juneau.config.header.width", "Width")], ["freeze", t("juneau.config.freeze", "Freeze")], ["spacer", ""], ["remove", ""]].forEach(function (h) {
 			const cell = document.createElement("span");
 			cell.className = "juneau-config-col-head-" + h[0];
 			paintUserText(cell, h[1]);
@@ -2410,7 +2413,7 @@
 			const resetWidths = document.createElement("button");
 			resetWidths.type = "button";
 			resetWidths.className = "juneau-config-reset-widths";
-			paintUserText(resetWidths, "Reset column widths");
+			paintUserText(resetWidths, t("juneau.config.resetColumnWidths", "Reset column widths"));
 			resetWidths.addEventListener("click", function () {
 				ctx._configDraft.widths = {};
 				markDirty(ctx);
@@ -2423,7 +2426,7 @@
 		detail.setAttribute("role", "status");
 		detail.setAttribute("aria-live", "polite");
 		ctx._configDetailEl = detail;
-		paintUserText(detail, DETAIL_DEFAULT_TEXT);
+		paintUserText(detail, detailDefaultText());
 		wrap.appendChild(detail);
 		return wrap;
 	}
@@ -2580,7 +2583,7 @@
 	/** Resolves the apply-plan of {@code pointer}: Default, an authored preset (or its override) or a user entry. */
 	function planForPointer(table, ctx, pointer) {
 		if (pointer === DEFAULT_ENTRY) {
-			return Promise.resolve({ state: defaultFilterState(), label: DEFAULT_ENTRY });
+			return Promise.resolve({ state: defaultFilterState(), label: defaultViewLabel() });
 		}
 		const preset = presetOfPointer(ctx, pointer);
 		return NS.persistence.load(table, pointer).then(function (entry) {
@@ -2625,7 +2628,7 @@
 				return false; // a later pick superseded this one while its entry was loading
 			}
 			if (!plan) {
-				showFilterError(ctx, "That saved filter is no longer available.");
+				showFilterError(ctx, t("juneau.config.filterUnavailable", "That saved filter is no longer available."));
 				return refreshSavedFilters(ctx).then(function () { return false; }); // NOSONAR javascript:S9381 - nested on purpose: the continuation must run after the outer step settles, so flattening would reorder the refresh and persistence calls
 			}
 			// The rebuild reads its column layout from here, not from the previous page-state blob.
@@ -2651,7 +2654,7 @@
 			if (ctx._configChooseGen !== generation) {
 				return false;
 			}
-			showFilterError(ctx, "That saved filter could not be read.");
+			showFilterError(ctx, t("juneau.config.filterUnreadable", "That saved filter could not be read."));
 			return refreshSavedFilters(ctx).then(function () { return false; }); // NOSONAR javascript:S9381 - nested on purpose: the continuation must run after the outer step settles, so flattening would reorder the refresh and persistence calls
 		});
 	}
@@ -2666,7 +2669,7 @@
 		}
 		const sel = document.createElement("select");
 		sel.className = "juneau-config-ribbon-filters";
-		sel.setAttribute("aria-label", "Saved filters");
+		sel.setAttribute("aria-label", t("juneau.config.savedFilters", "Saved filters"));
 		sel.hidden = true;
 		ctx._configRibbonFiltersEl = sel;
 		ctx._configRibbonTable = table;
@@ -2732,10 +2735,10 @@
 		if (mode === "rename") {
 			seed = current;
 		} else if (pointer !== DEFAULT_ENTRY) {
-			seed = current + " copy";
+			seed = t("juneau.config.copyName", "{name} copy", {name: current});
 		}
 		paintUserInput(input, seed);
-		paintUserText(ctx._configNameOk, mode === "rename" ? "Rename" : "Save");
+		paintUserText(ctx._configNameOk, mode === "rename" ? t("juneau.config.rename", "Rename") : t("juneau.config.save", "Save"));
 		if (ctx._configSavedBar) ctx._configSavedBar.dataset.naming = "true";
 		field.hidden = false;
 		showFilterError(ctx, hint || "");
@@ -2782,7 +2785,7 @@
 			return refreshSavedFilters(ctx);
 		}, function (e) {
 			const typed = toTypedError(e);
-			showFilterError(ctx, typed.code === "quota" ? "Storage quota exceeded." : (typed.message || "Save failed."));
+			showFilterError(ctx, typed.code === "quota" ? t("juneau.config.storageQuota", "Storage quota exceeded.") : (typed.message || t("juneau.config.saveFailed", "Save failed.")));
 			throw e;
 		});
 	}
@@ -2791,7 +2794,7 @@
 	function saveActiveFilter(table, ctx) {
 		const pointer = activePointer(ctx);
 		if (pointer === DEFAULT_ENTRY) {
-			openNameField(ctx, "saveas", "Name the filter to save it.");
+			openNameField(ctx, "saveas", t("juneau.config.nameToSave", "Name the filter to save it."));
 			return Promise.resolve(false);
 		}
 		const presetId = pointer.startsWith(PRESET_PREFIX) ? pointer.slice(PRESET_PREFIX.length) : null;
@@ -2802,7 +2805,7 @@
 	function deleteActiveFilter(table, ctx) {
 		const name = activePointer(ctx);
 		if (name === DEFAULT_ENTRY || name.startsWith(PRESET_PREFIX)) {
-			showFilterError(ctx, name === DEFAULT_ENTRY ? "The Default entry cannot be deleted." : "An authored filter cannot be deleted; reset it instead.");
+			showFilterError(ctx, name === DEFAULT_ENTRY ? t("juneau.config.deleteDefault", "The Default entry cannot be deleted.") : t("juneau.config.deleteAuthored", "An authored filter cannot be deleted; reset it instead."));
 			return Promise.resolve(false);
 		}
 		closeNameField(ctx);
@@ -2817,7 +2820,7 @@
 			ctx._configSelectEl?.focus?.();
 			return true;
 		}, function (e) {
-			showFilterError(ctx, toTypedError(e).message || "Delete failed.");
+			showFilterError(ctx, toTypedError(e).message || t("juneau.config.deleteFailed", "Delete failed."));
 			return false;
 		});
 	}
@@ -2842,7 +2845,7 @@
 			announceFilter(table, filterMessage("filterReset", pointerLabel(ctx, pointer)));
 			return refreshSavedFilters(ctx);
 		}).then(function () { return true; }, function (e) {
-			showFilterError(ctx, toTypedError(e).message || "Reset failed.");
+			showFilterError(ctx, toTypedError(e).message || t("juneau.config.resetFailed", "Reset failed."));
 			return false;
 		});
 	}
@@ -2857,7 +2860,7 @@
 	function renameSavedView(table, ctx, oldName, newName) {
 		let ok = false;
 		if (String(oldName).startsWith(PRESET_PREFIX)) {
-			showFilterError(ctx, "An authored filter cannot be renamed.");
+			showFilterError(ctx, t("juneau.config.renameAuthored", "An authored filter cannot be renamed."));
 			return Promise.resolve(false);
 		}
 		return NS.persistence.load(table, oldName).then(function (entry) {
@@ -2873,18 +2876,18 @@
 				ctx._configActiveName = newName;
 				announceFilter(table, filterMessage("filterRenamed", oldName, newName));
 			}, function (e) {
-				const why = toTypedError(e).message || "the old entry could not be deleted";
+				const why = toTypedError(e).message || t("juneau.config.oldEntryNotDeleted", "the old entry could not be deleted");
 				return Promise.resolve()
 					.then(function () { return NS.persistence["delete"](table, newName); }) // NOSONAR javascript:S9381 - nested on purpose: the continuation must run after the outer step settles, so flattening would reorder the refresh and persistence calls
 					.then(function () { return NS.persistence.setActive(table, oldName); }) // NOSONAR javascript:S9381 - nested on purpose: the continuation must run after the outer step settles, so flattening would reorder the refresh and persistence calls
 					.catch(function () { /* the error below already reports the failed rename */ }) // NOSONAR javascript:S9381 - nested on purpose: the continuation must run after the outer step settles, so flattening would reorder the refresh and persistence calls
 					.then(function () {
 						ctx._configActiveName = oldName;
-						showFilterError(ctx, "Rename failed: " + why);
+						showFilterError(ctx, t("juneau.config.renameFailedWhy", "Rename failed: {reason}", {reason: why}));
 					});
 			});
 		}, function (e) {
-			showFilterError(ctx, toTypedError(e).message || "Rename failed.");
+			showFilterError(ctx, toTypedError(e).message || t("juneau.config.renameFailed", "Rename failed."));
 		}).then(function () {
 			return refreshSavedFilters(ctx);
 		}).then(function () { return ok; });
@@ -2895,7 +2898,7 @@
 		if (typeof NS.config.confirmDiscard === "function")
 			return !!NS.config.confirmDiscard();
 		if (typeof window.confirm === "function")
-			return window.confirm("Discard unsaved changes?");
+			return window.confirm(t("juneau.config.discardChanges", "Discard unsaved changes?"));
 		return true;
 	}
 
@@ -2932,16 +2935,16 @@
 			showChooserStatus(ctx, "", false);
 			refreshSavedFilters(ctx);
 		} else if (result?.reason === "in-flight") {
-			showChooserStatus(ctx, "Finish the in-progress action first.", true);
+			showChooserStatus(ctx, t("juneau.config.finishFirst", "Finish the in-progress action first."), true);
 		} else if (result && !result.ok) {
-			showChooserStatus(ctx, result.message || "Could not apply view.", true);
+			showChooserStatus(ctx, result.message || t("juneau.config.applyFailed", "Could not apply view."), true);
 		}
 		return result;
 	}
 
 	/** The four View Settings tabs, in header order. */
 	const CONFIG_TABS = ["view", "search", "sort", "options"];
-	const CONFIG_TAB_LABELS = { view: "View", search: "Search", sort: "Sort", options: "Options" };
+	const configTabLabels = () => ({ view: t("juneau.config.tab.view", "View"), search: t("juneau.config.tab.search", "Search"), sort: t("juneau.config.tab.sort", "Sort"), options: t("juneau.config.tab.options", "Options") });
 
 	/** Bumped once per {@code openChooser} call so each dialog's tab/panel ids are unique on the page. */
 	let configDialogSeq = 0;
@@ -3001,7 +3004,7 @@
 		cb.className = "juneau-config-member-toggle";
 		const draftList = ctx._configDraft[facetKey] || (ctx._configDraft[facetKey] = []);
 		cb.checked = draftList.includes(col.data);
-		cb.setAttribute("aria-label", (facetKey === "search" ? "Searchable " : "Sortable ") + (col.title || col.data));
+		cb.setAttribute("aria-label", facetKey === "search" ? t("juneau.config.searchableColumn", "Searchable {column}", {column: col.title || col.data}) : t("juneau.config.sortableColumn", "Sortable {column}", {column: col.title || col.data}));
 		cb.addEventListener("change", function () {
 			const list = ctx._configDraft[facetKey] || (ctx._configDraft[facetKey] = []);
 			if (cb.checked) {
@@ -3029,7 +3032,7 @@
 		if (!capableColumns.length) {
 			const note = document.createElement("div");
 			note.className = "juneau-config-empty-note";
-			paintUserText(note, facetKey === "search" ? "No searchable columns." : "No sortable columns.");
+			paintUserText(note, facetKey === "search" ? t("juneau.config.noSearchableColumns", "No searchable columns.") : t("juneau.config.noSortableColumns", "No sortable columns."));
 			listEl.appendChild(note);
 			return;
 		}
@@ -3052,7 +3055,7 @@
 		cb.type = "checkbox";
 		cb.className = "juneau-config-sort-toggle";
 		cb.checked = true;
-		cb.setAttribute("aria-label", "Sortable " + (col.title || col.data));
+		cb.setAttribute("aria-label", t("juneau.config.sortableColumn", "Sortable {column}", {column: col.title || col.data}));
 		cb.addEventListener("change", function () {
 			if (!cb.checked) draft.sort = draft.sort.filter(function (e) { return e.column !== col.data; });
 			markDirty(ctx);
@@ -3067,11 +3070,11 @@
 
 		const dirSel = document.createElement("select");
 		dirSel.className = "juneau-config-sort-dir";
-		dirSel.setAttribute("aria-label", "Sort direction for " + (col.title || col.data));
+		dirSel.setAttribute("aria-label", t("juneau.config.sortDirection", "Sort direction for {column}", {column: col.title || col.data}));
 		["asc", "desc"].forEach(function (d) {
 			const opt = document.createElement("option");
 			opt.value = d;
-			paintUserText(opt, d === "asc" ? "Ascending" : "Descending");
+			paintUserText(opt, d === "asc" ? t("juneau.config.ascending", "Ascending") : t("juneau.config.descending", "Descending"));
 			dirSel.appendChild(opt);
 		});
 		const entry = draft.sort.find(function (e) { return e.column === col.data; });
@@ -3085,8 +3088,8 @@
 		const up = document.createElement("button");
 		up.type = "button";
 		up.className = "jc-btn juneau-config-sort-move";
-		paintUserText(up, "Up");
-		up.setAttribute("aria-label", "Move sort priority up " + (col.title || col.data));
+		paintUserText(up, t("juneau.config.up", "Up"));
+		up.setAttribute("aria-label", t("juneau.config.sortPriorityUp", "Move sort priority up {column}", {column: col.title || col.data}));
 		up.disabled = index === 0;
 		up.addEventListener("click", function () {
 			if (moveSortEntry(draft, col.data, -1)) { markDirty(ctx); renderSortList(ctx); }
@@ -3096,8 +3099,8 @@
 		const down = document.createElement("button");
 		down.type = "button";
 		down.className = "jc-btn juneau-config-sort-move";
-		paintUserText(down, "Down");
-		down.setAttribute("aria-label", "Move sort priority down " + (col.title || col.data));
+		paintUserText(down, t("juneau.config.down", "Down"));
+		down.setAttribute("aria-label", t("juneau.config.sortPriorityDown", "Move sort priority down {column}", {column: col.title || col.data}));
 		down.disabled = index === count - 1;
 		down.addEventListener("click", function () {
 			if (moveSortEntry(draft, col.data, 1)) { markDirty(ctx); renderSortList(ctx); }
@@ -3117,12 +3120,12 @@
 		cb.type = "checkbox";
 		cb.className = "juneau-config-sort-toggle";
 		cb.checked = false;
-		cb.setAttribute("aria-label", "Sortable " + (col.title || col.data));
+		cb.setAttribute("aria-label", t("juneau.config.sortableColumn", "Sortable {column}", {column: col.title || col.data}));
 		// The table allows only so many stacked sort keys; once the draft holds that many, further columns stay off.
 		const limit = typeof NS.init?.sortKeyLimit === "function" ? NS.init.sortKeyLimit(ctx) : 0;
 		if (limit > 0 && draft.sort.length >= limit) {
 			cb.disabled = true;
-			cb.setAttribute("title", "At most " + limit + " sort columns");
+			cb.setAttribute("title", t("juneau.config.sortLimit", "At most {limit} sort columns", {limit: limit}));
 		}
 		cb.addEventListener("change", function () {
 			if (cb.checked) draft.sort.push({ column: col.data, dir: "asc" });
@@ -3154,7 +3157,7 @@
 		if (!capable.length) {
 			const note = document.createElement("div");
 			note.className = "juneau-config-empty-note";
-			paintUserText(note, "No sortable columns.");
+			paintUserText(note, t("juneau.config.noSortableColumns", "No sortable columns."));
 			list.appendChild(note);
 			return;
 		}
@@ -3180,10 +3183,10 @@
 		const pageRow = document.createElement("label");
 		pageRow.className = "juneau-config-opt juneau-config-opt-pagesize";
 		const pageLbl = document.createElement("span");
-		paintUserText(pageLbl, "Page size");
+		paintUserText(pageLbl, t("juneau.config.pageSize", "Page size"));
 		pageRow.appendChild(pageLbl);
 		const pageSel = document.createElement("select");
-		pageSel.setAttribute("aria-label", "Page size");
+		pageSel.setAttribute("aria-label", t("juneau.config.pageSize", "Page size"));
 		ALLOWED_PAGE_SIZES.forEach(function (n) {
 			const opt = document.createElement("option");
 			opt.value = String(n);
@@ -3202,26 +3205,26 @@
 		wrapRow.className = "juneau-config-opt juneau-config-opt-wrap";
 		const wrapCb = document.createElement("input");
 		wrapCb.type = "checkbox";
-		wrapCb.setAttribute("aria-label", "Text wrap");
+		wrapCb.setAttribute("aria-label", t("juneau.config.textWrap", "Text wrap"));
 		wrapCb.checked = !!opts.wrap;
 		wrapCb.addEventListener("change", function () { ctx._configDraft.options.wrap = !!wrapCb.checked; markDirty(ctx); });
 		wrapRow.appendChild(wrapCb);
 		const wrapLbl = document.createElement("span");
-		paintUserText(wrapLbl, "Text wrap");
+		paintUserText(wrapLbl, t("juneau.config.textWrap", "Text wrap"));
 		wrapRow.appendChild(wrapLbl);
 		body.appendChild(wrapRow);
 
 		const densRow = document.createElement("label");
 		densRow.className = "juneau-config-opt juneau-config-opt-density";
 		const densLbl = document.createElement("span");
-		paintUserText(densLbl, "Row density");
+		paintUserText(densLbl, t("juneau.config.rowDensity", "Row density"));
 		densRow.appendChild(densLbl);
 		const densSel = document.createElement("select");
-		densSel.setAttribute("aria-label", "Row density");
+		densSel.setAttribute("aria-label", t("juneau.config.rowDensity", "Row density"));
 		ALLOWED_DENSITIES.forEach(function (d) {
 			const opt = document.createElement("option");
 			opt.value = d;
-			paintUserText(opt, d.charAt(0).toUpperCase() + d.slice(1));
+			paintUserText(opt, d === "compact" ? t("juneau.config.densityCompact", "Compact") : t("juneau.config.densityComfortable", "Comfortable"));
 			densSel.appendChild(opt);
 		});
 		densSel.value = opts.density;
@@ -3234,10 +3237,10 @@
 		const refreshRow = document.createElement("label");
 		refreshRow.className = "juneau-config-opt juneau-config-opt-autorefresh";
 		const refreshLbl = document.createElement("span");
-		paintUserText(refreshLbl, "Auto-refresh");
+		paintUserText(refreshLbl, t("juneau.config.autoRefresh", "Auto-refresh"));
 		refreshRow.appendChild(refreshLbl);
 		const refreshSel = document.createElement("select");
-		refreshSel.setAttribute("aria-label", "Auto-refresh");
+		refreshSel.setAttribute("aria-label", t("juneau.config.autoRefresh", "Auto-refresh"));
 		ALLOWED_AUTO_REFRESH_MS.forEach(function (ms) {
 			const opt = document.createElement("option");
 			opt.value = String(ms);
@@ -3342,11 +3345,11 @@
 		const resetBtn = document.createElement("button");
 		resetBtn.type = "button";
 		resetBtn.className = "jc-btn juneau-config-reset";
-		paintUserText(resetBtn, "Reset to defaults");
+		paintUserText(resetBtn, t("juneau.config.resetToDefaults", "Reset to defaults"));
 		resetBtn.addEventListener("click", function () { resetDraftToDefaults(ctx); });
 
 		const ui = NS.init.buildDialogOverlay({
-			title: "View Settings", titleIcon: "settings", nav: "folder", confirmLabel: "Apply", body: body, leadActions: [resetBtn]
+			title: t("juneau.config.viewSettings", "View Settings"), titleIcon: "settings", nav: "folder", confirmLabel: t("juneau.config.apply", "Apply"), body: body, leadActions: [resetBtn]
 		}, null, table, null, ctx, "config-" + seq);
 		const backdrop = ui.backdrop;
 		const dialog = ui.dialog;
@@ -3366,7 +3369,7 @@
 		tabs.className = "juneau-view-ribbon-group juneau-view-dialog-sections juneau-config-tabs";
 		tabs.dataset.juneauStripMode = "tab";
 		tabs.setAttribute("role", "tablist");
-		tabs.setAttribute("aria-label", "View Settings sections");
+		tabs.setAttribute("aria-label", t("juneau.config.viewSettingsSections", "View Settings sections"));
 		ctx._configTabButtons = {};
 		ctx._configTabBodies = {};
 		ctx._configVisibleTabs.forEach(function (t) {
@@ -3379,7 +3382,7 @@
 			btn.setAttribute("aria-selected", "false");
 			btn.tabIndex = -1;
 			btn.dataset.tab = t;
-			paintUserText(btn, CONFIG_TAB_LABELS[t]);
+			paintUserText(btn, configTabLabels()[t]);
 			btn.addEventListener("click", function () { selectConfigTab(ctx, t); btn.focus(); });
 			ctx._configTabButtons[t] = btn;
 			tabs.appendChild(btn);
@@ -3465,7 +3468,7 @@
 		refreshChooserDirty(ctx);
 		refreshSavedBarState(ctx);
 		if (ctx._configResetNotice) {
-			showChooserStatus(ctx, "Saved view settings were reset because the table changed.", false);
+			showChooserStatus(ctx, t("juneau.config.settingsReset", "Saved view settings were reset because the table changed."), false);
 			ctx._configResetNotice = false;
 		}
 		// A page-level dialog layer (not the table's own action-dialog stack, which a rebuild on Apply tears down):
@@ -3512,7 +3515,7 @@
 
 		const sel = document.createElement("select");
 		sel.className = "juneau-config-filter-select";
-		sel.setAttribute("aria-label", "Saved filter");
+		sel.setAttribute("aria-label", t("juneau.config.savedFilter", "Saved filter"));
 		ctx._configSelectEl = sel;
 		sel.addEventListener("change", function () {
 			if (!confirmDiscard(ctx)) { repaintSavedFilters(ctx); return; }
@@ -3530,16 +3533,16 @@
 			bar.appendChild(b);
 			return b;
 		};
-		ctx._configSaveBtn = mkBtn("jc-btn juneau-config-save", "Save", function () { saveActiveFilter(table, ctx); });
-		ctx._configSaveAsBtn = mkBtn("jc-btn juneau-config-saveas", "Save as…", function () { openNameField(ctx, "saveas"); });
-		ctx._configRenameBtn = mkBtn("jc-btn juneau-config-rename", "Rename", function () {
+		ctx._configSaveBtn = mkBtn("jc-btn juneau-config-save", t("juneau.config.save", "Save"), function () { saveActiveFilter(table, ctx); });
+		ctx._configSaveAsBtn = mkBtn("jc-btn juneau-config-saveas", t("juneau.config.saveAs", "Save as…"), function () { openNameField(ctx, "saveas"); });
+		ctx._configRenameBtn = mkBtn("jc-btn juneau-config-rename", t("juneau.config.rename", "Rename"), function () {
 			const p = activePointer(ctx);
 			if (p !== DEFAULT_ENTRY && !p.startsWith(PRESET_PREFIX)) {
 				openNameField(ctx, "rename");
 			}
 		});
-		ctx._configDeleteBtn = mkBtn("jc-btn jc-btn-danger juneau-config-delete", "Delete", function () { deleteActiveFilter(table, ctx); });
-		ctx._configResetPresetBtn = mkBtn("jc-btn juneau-config-reset-preset", "Reset to preset", function () { resetActivePreset(table, ctx); });
+		ctx._configDeleteBtn = mkBtn("jc-btn jc-btn-danger juneau-config-delete", t("juneau.config.delete", "Delete"), function () { deleteActiveFilter(table, ctx); });
+		ctx._configResetPresetBtn = mkBtn("jc-btn juneau-config-reset-preset", t("juneau.config.resetToPreset", "Reset to preset"), function () { resetActivePreset(table, ctx); });
 		ctx._configResetPresetBtn.hidden = true;
 
 		const dirty = document.createElement("span");
@@ -3554,22 +3557,22 @@
 		const nameLabel = document.createElement("label");
 		nameLabel.className = "juneau-config-name-label";
 		nameLabel.htmlFor = idPrefix + "name";
-		paintUserText(nameLabel, "Filter name");
+		paintUserText(nameLabel, t("juneau.config.filterName", "Filter name"));
 		const input = document.createElement("input");
 		input.type = "text";
 		input.className = "juneau-config-name-input";
 		input.id = idPrefix + "name";
 		input.maxLength = MAX_NAME_LEN;
-		input.placeholder = "Filter name";
+		input.placeholder = t("juneau.config.filterName", "Filter name");
 		input.setAttribute("aria-describedby", idPrefix + "filters-error");
 		const ok = document.createElement("button");
 		ok.type = "button";
 		ok.className = "jc-btn jc-btn-primary juneau-config-name-ok";
-		paintUserText(ok, "Save");
+		paintUserText(ok, t("juneau.config.save", "Save"));
 		const cancel = document.createElement("button");
 		cancel.type = "button";
 		cancel.className = "jc-btn juneau-config-name-cancel";
-		paintUserText(cancel, "Cancel");
+		paintUserText(cancel, t("juneau.config.cancel", "Cancel"));
 		const refuse = function (message) {
 			showFilterError(ctx, message);
 			input.focus?.();
@@ -3581,7 +3584,7 @@
 			if (ctx._configNameMode === "rename") {
 				const oldName = activePointer(ctx);
 				if (name === oldName) { closeNameField(ctx); return; }
-				if (listingNames(ctx._configListing).includes(name)) { refuse("A filter with that name exists; choose another name."); return; }
+				if (listingNames(ctx._configListing).includes(name)) { refuse(t("juneau.config.nameExists", "A filter with that name exists; choose another name.")); return; }
 				renameSavedView(table, ctx, oldName, name).then(function (renamed) {
 					if (renamed) {
 						closeNameField(ctx);
@@ -3626,8 +3629,8 @@
 		const dismiss = document.createElement("button");
 		dismiss.type = "button";
 		dismiss.className = "jc-btn juneau-config-filters-notice-dismiss";
-		dismiss.setAttribute("aria-label", "Dismiss notice");
-		paintUserText(dismiss, "Dismiss");
+		dismiss.setAttribute("aria-label", t("juneau.config.dismissNotice", "Dismiss notice"));
+		paintUserText(dismiss, t("juneau.config.dismiss", "Dismiss"));
 		dismiss.addEventListener("click", function () { notice.hidden = true; ctx._configSelectEl?.focus?.(); });
 		notice.appendChild(noticeText);
 		notice.appendChild(dismiss);
@@ -3682,8 +3685,8 @@
 		const btn = document.createElement("button");
 		btn.type = "button";
 		btn.className = "juneau-view-ribbon-btn juneau-config-chooser-btn";
-		stampChromeTip(btn, "Columns");
-		paintUserText(btn, "Columns");
+		stampChromeTip(btn, t("juneau.config.columns", "Columns"));
+		paintUserText(btn, t("juneau.config.columns", "Columns"));
 		const markup = typeof NS.icons?.resolveIcon === "function" ? NS.icons.resolveIcon(iconName || "settings") : null;
 		paintChooserIcon(btn, markup);
 		btn.addEventListener("click", function () { openChooser(table, ctx); });

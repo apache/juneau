@@ -66,6 +66,41 @@ class MavenParserTest(unittest.TestCase):
         self.assertEqual(kinds(events, "units"), [("units", "mvn", 2, "modules")])
         self.assertEqual(kinds(events, "unit"), [("unit", "mvn", 1, "pass"), ("unit", "mvn", 2, "fail")])
 
+    CONCURRENT_CMD = ("/bin/bash -c 'mkdir -p target && (mvn -o -f a/x/pom.xml test 2>&1 | sed -u s/^/[a\\/x]\\ / | tee t0) & "
+                      "(mvn -o -f b/y/pom.xml test 2>&1 | sed -u s/^/[b\\/y]\\ / | tee t1) & wait'")
+
+    def concurrent_parser(self):
+        parser = jr.MavenParser()
+        parser.step_id = "mvn"
+        parser.prepare(["/bin/sh", "-c", self.CONCURRENT_CMD], None, "/nonexistent")
+        return parser
+
+    def test_concurrent_module_runs_each_get_a_sub_row_with_its_own_classes_and_totals(self):
+        parser = self.concurrent_parser()
+        events = []
+        for line in ["[a/x] [INFO] Running A_BrowserTest",
+                     "[a/x] [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.5 s -- in A_BrowserTest",
+                     "[b/y] [INFO] Tests run: 4, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 2.5 s -- in B_BrowserTest",
+                     "[a/x] [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.5 s -- in C_BrowserTest",
+                     "[a/x] [INFO] BUILD SUCCESS", "[b/y] [INFO] BUILD FAILURE"]:
+            events += parser.on_line(line)
+        self.assertEqual(kinds(events, "sub_start"), [("sub_start", "mvn/x", 1, "x"), ("sub_start", "mvn/y", 2, "y")])
+        self.assertEqual(kinds(events, "unit_bar"), [("unit_bar", "mvn/x"), ("unit_bar", "mvn/y")])
+        self.assertEqual([e[1:] for e in kinds(events, "class_done")],
+                         [("mvn/x", "pass"), ("mvn/y", "fail"), ("mvn/x", "pass")])
+        self.assertEqual([e for e in kinds(events, "tests") if e[1] == "mvn/x"][-1], ("tests", "mvn/x", 5, 0, 0, 0))
+        self.assertEqual([e[:3] for e in kinds(events, "sub_end")], [("sub_end", "mvn/x", "ok"), ("sub_end", "mvn/y", "fail")])
+        self.assertEqual(kinds(events, "tests")[-1][:2], ("tests", "mvn/y"))
+        order = [e[0] for e in events if e[0] in ("sub_end", "unit")]
+        self.assertEqual(order, ["sub_end", "unit", "sub_end", "unit"])      # a module's end comes before its count
+        self.assertEqual(parser.finish(1)[0], ("tests", "mvn", 9, 1, 0, 0))    # the row's own totals still cover every module
+
+    def test_a_concurrent_module_with_no_build_line_ends_with_the_step(self):
+        parser = self.concurrent_parser()
+        parser.on_line("[a/x] [INFO] Running A_BrowserTest")
+        ended = [e[:3] for e in kinds(parser.finish(1), "sub_end")]
+        self.assertEqual(ended, [("sub_end", "mvn/x", "fail"), ("sub_end", "mvn/y", "fail")])
+
     def test_serial_success_opens_and_closes_each_module_in_order(self):
         _, events = maven("maven-serial-success.log")
         flow = [(e[0], e[1]) for e in events if e[0] in ("sub_start", "sub_end")]

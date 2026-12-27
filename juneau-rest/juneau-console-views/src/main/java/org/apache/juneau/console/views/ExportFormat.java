@@ -108,6 +108,9 @@ public final class ExportFormat {
 	 * @param type The property type; may be <jk>null</jk>.
 	 * @return A built-in format.
 	 */
+	@SuppressWarnings({
+		"java:S2143" // Legacy java.util.Date values are exported as ISO text, so the type must be named here.
+	})
 	public static ExportFormat defaultFor(Class<?> type) {
 		if (type == null)
 			return RAW;
@@ -131,6 +134,9 @@ public final class ExportFormat {
 		return String.valueOf(v);
 	}
 
+	@SuppressWarnings({
+		"java:S2143" // Legacy java.util.Date values are exported as ISO text, so the type must be named here.
+	})
 	private static Object iso(Object v) {
 		if (v == null)
 			return null;

@@ -24,7 +24,7 @@ import java.util.*;
  * The toolkit packs each card type requires, plus the per-card {@code requires=} check.
  *
  * <p>
- * Built-in mappings: {@code datatables} &rarr; {@code "datatables-glue"}, {@code terminal} &rarr; {@code "terminal"}, {@code chart} &rarr; {@code "charts"}, {@code job-log} &rarr; {@code "joblog"}, {@code switcher} &rarr; {@code "switcher"}.  Apps append more through
+ * Built-in mappings: {@code datatables} &rarr; {@code "datatables-glue"}, {@code terminal} &rarr; {@code "terminal"}, {@code chart} &rarr; {@code "charts"}, {@code job-log} &rarr; {@code "joblog"}, {@code switcher} &rarr; {@code "switcher"}, {@code stat} &rarr; {@code "stat"}.  Apps append more through
  * {@code ConsoleFreemarkerMixin.Builder.cardRequires(...)}.
  */
 final class CardRequirements {
@@ -98,6 +98,7 @@ final class CardRequirements {
 			add("chart", ToolkitPackRegistry.PACK_CHARTS);
 			add("job-log", ToolkitPackRegistry.PACK_JOBLOG);
 			add("switcher", ToolkitPackRegistry.PACK_SWITCHER);
+			add("stat", ToolkitPackRegistry.PACK_STAT);
 		}
 
 		Builder add(String type, String...names) {

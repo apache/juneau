@@ -103,12 +103,12 @@ public class BeanMeta<T> {
 	/**
 	 * Represents the result of creating a BeanMeta, including the bean metadata and any reason why it's not a bean.
 	 *
-	 * @param <T> The bean type.
+	 * @param <B> The bean type.
 	 * @param beanMeta The bean metadata, or <jk>null</jk> if the class is not a bean.
 	 * @param notABeanReason The reason why the class is not a bean, or <jk>null</jk> if it is a bean.
 	 */
-	public record BeanMetaValue<T>(BeanMeta<T> beanMeta, String notABeanReason) {
-		public Optional<BeanMeta<T>> optBeanMeta() { return o(beanMeta()); }
+	public record BeanMetaValue<B>(BeanMeta<B> beanMeta, String notABeanReason) {
+		public Optional<BeanMeta<B>> optBeanMeta() { return o(beanMeta()); }
 		Optional<String> optNotABeanReason() { return o(notABeanReason()); }
 	}
 
@@ -219,12 +219,12 @@ public class BeanMeta<T> {
 	 * 	}
 	 * </p>
 	 *
-	 * @param <T> The class type.
+	 * @param <B> The class type.
 	 * @param cm The bean type info for the class to create bean metadata for.  Must not be <jk>null</jk>.
 	 * @param implClass Optional implementation class info to use when looking for a no-arg constructor.  Can be <jk>null</jk> (the bean class's own no-arg constructor is used instead).
 	 * @return A {@link BeanMetaValue} containing the bean metadata (if successful) or a reason why it's not a bean.
 	 */
-	public static <T> BeanMetaValue<T> create(BeanInfo<T> cm, ClassInfo implClass) {
+	public static <B> BeanMetaValue<B> create(BeanInfo<B> cm, ClassInfo implClass) {
 		return create(cm, implClass, null);
 	}
 
@@ -237,14 +237,14 @@ public class BeanMeta<T> {
 	 * example, {@code MarshallingSession#toBeanMap(Object, PropertyNamer)}) build one on demand so the shared,
 	 * {@code Class}-keyed default {@link BeanMeta} cache is never polluted with alternate-namer property keys.
 	 *
-	 * @param <T> The class type.
+	 * @param <B> The class type.
 	 * @param cm The bean type info for the class to create bean metadata for.  Must not be <jk>null</jk>.
 	 * @param implClass Optional implementation class info to use when looking for a no-arg constructor.  Can be <jk>null</jk> (the bean class's own no-arg constructor is used instead).
 	 * @param propertyNamer Optional property namer to use for deriving property names.  If <jk>null</jk>, the namer is
 	 * 	resolved the normal way (bean filter, then {@link BeanConfigContext#getPropertyNamer()}).
 	 * @return A {@link BeanMetaValue} containing the bean metadata (if successful) or a reason why it's not a bean.
 	 */
-	public static <T> BeanMetaValue<T> create(BeanInfo<T> cm, ClassInfo implClass, PropertyNamer propertyNamer) {
+	public static <B> BeanMetaValue<B> create(BeanInfo<B> cm, ClassInfo implClass, PropertyNamer propertyNamer) {
 		try {
 			var cfg = cm.getBeanConfigContext();
 			var ap = cfg.getAnnotationProvider();
@@ -357,7 +357,7 @@ public class BeanMeta<T> {
 	/*
 	 * Shortcut for creating a BeanMetaValue with a not-a-bean reason.
 	 */
-	private static <T> BeanMetaValue<T> notABean(String reason) {
+	private static <B> BeanMetaValue<B> notABean(String reason) {
 		return new BeanMetaValue<>(null, reason);
 	}
 
@@ -405,23 +405,23 @@ public class BeanMeta<T> {
 	 * 	BeanPropertyMeta <jv>name</jv> = <jv>bm</jv>.getProperties().get(<js>"name"</js>);
 	 * </p>
 	 *
-	 * @param <T> The bean class type.
+	 * @param <B> The bean class type.
 	 * @param beanClass The class to build a {@link BeanMeta} for.  Must not be <jk>null</jk>.
 	 * @param config The bean-modeling configuration to apply.  Must not be <jk>null</jk>.
 	 * @return A new {@link BeanMeta} for the specified class.
 	 */
-	public static <T> BeanMeta<T> of(Class<T> beanClass, BeanConfigContext config) {
+	public static <B> BeanMeta<B> of(Class<B> beanClass, BeanConfigContext config) {
 		return new BeanMeta<>(beanClass, config);
 	}
 
 	/**
 	 * Same as {@link #of(Class, BeanConfigContext)} using {@link BeanConfigContext#DEFAULT}.
 	 *
-	 * @param <T> The bean class type.
+	 * @param <B> The bean class type.
 	 * @param beanClass The class to build a {@link BeanMeta} for.  Must not be <jk>null</jk>.
 	 * @return A new {@link BeanMeta} for the specified class.
 	 */
-	public static <T> BeanMeta<T> of(Class<T> beanClass) {
+	public static <B> BeanMeta<B> of(Class<B> beanClass) {
 		return of(beanClass, BeanConfigContext.DEFAULT);
 	}
 

@@ -23,6 +23,7 @@ import java.util.*;
 import java.util.stream.*;
 
 import org.apache.juneau.marshall.collections.*;
+import org.apache.juneau.petstore.console.*;
 import org.apache.juneau.petstore.console.dev.*;
 import org.apache.juneau.petstore.console.dev.flavors.*;
 import org.apache.juneau.console.*;
@@ -153,6 +154,14 @@ public final class DevPageBuilders {
 				%s
 				</ul>
 				</div>""".formatted(links))
+			.html("language", "Pick a language", """
+				<div class="jc-prose">
+				<ul>
+				%s
+				</ul>
+				</div>""".formatted(PetstoreLanguage.CHOICES.entrySet().stream()
+					.map(e -> "<li><a href=\"/console/dev/themes?lang=" + e.getKey() + "\">" + escapeHtml(e.getValue()) + " (" + e.getKey() + ")</a></li>")
+					.collect(Collectors.joining())))
 			.html("authoring", "Writing a custom theme", """
 				<div class="jc-prose">
 				<p>Seed from the page theme and override tokens. A <code>value</code> sets a token; an <code>alias</code> makes it

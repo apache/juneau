@@ -63,6 +63,8 @@
  */
 (function () {
 	"use strict";
+	const t = (id, fb, p) => { const S = (typeof window !== "undefined" ? window : globalThis).JuneauStrings; return S ? S.t(id, fb, p) : subst(fb, p); };
+	const subst = (s, p) => s.replace(/\{\{|\}\}|\{([A-Za-z][A-Za-z0-9]*)\}/g, (m, k) => { if (m === "{{") return "{"; if (m === "}}") return "}"; if (!(p && Object.hasOwn(p, k))) return m; return typeof p[k] === "number" ? p[k].toLocaleString("en-US") : String(p[k]); });
 
 	const ERROR_HEADER = "X-BeanQuery-Error";
 
@@ -90,14 +92,15 @@
 		if (text) {
 			return text.length > 500 ? text.substring(0, 500) + "..." : text;
 		}
-		return "Invalid query (" + code + ").";
+		return t("juneau.datatables.invalidQuery", "Invalid query ({code}).", { code: code });
 	}
 
 	/** Reports `message` the way DataTables reports its own errors: `error.dt` event, then `DataTable.ext.errMode`. */
 	function reportError(settings, message) {
 		const $ = window.jQuery;
 		const id = settings?.sTableId;
-		const msg = "DataTables warning: " + (id ? "table id=" + id + " - " : "") + message;
+		const msg = id ? t("juneau.datatables.warningTable", "DataTables warning: table id={id} - {message}", { id: id, message: message })
+			: t("juneau.datatables.warning", "DataTables warning: {message}", { message: message });
 		if (settings?.nTable && $) {
 			$(settings.nTable).trigger("error.dt", [settings, 0, msg]);
 		}

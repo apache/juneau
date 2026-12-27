@@ -31,32 +31,35 @@
  */
 (function () {
 	"use strict";
+	const t = (id, fb, p) => { const S = (typeof window !== "undefined" ? window : globalThis).JuneauStrings; return S ? S.t(id, fb, p) : subst(fb, p); };
+	const tn = (id, n, fb, p) => { const S = (typeof window !== "undefined" ? window : globalThis).JuneauStrings; if (S) return S.tn(id, n, fb, p); let s = fb; if (Object(fb) === fb) s = n === 1 ? fb.one : fb.other; return subst(s, { count: n, ...p }); };
+	const subst = (s, p) => s.replace(/\{\{|\}\}|\{([A-Za-z][A-Za-z0-9]*)\}/g, (m, k) => { if (m === "{{") return "{"; if (m === "}}") return "}"; if (!(p && Object.hasOwn(p, k))) return m; return typeof p[k] === "number" ? p[k].toLocaleString("en-US") : String(p[k]); });
 
 	const MIN_HEIGHT = 80, DEFAULT_HEIGHT = 240;
 	const CLOSED = 2;   // EventSource.CLOSED
 	const POPULATOR = "job-log";
-	const NOT_FOUND = "Job not found; it may have finished or the server restarted.";
-	const ATTACH_FAILED = "Could not attach to the job's progress stream; the server may be busy. Reload the page to try again.";
+	const NOT_FOUND = () => t("juneau.joblog.notFound", "Job not found; it may have finished or the server restarted.");
+	const ATTACH_FAILED = () => t("juneau.joblog.attachFailed", "Could not attach to the job's progress stream; the server may be busy. Reload the page to try again.");
 	const REPLAY_QUIET_MS = 250;   // a reattach replay ends after this long with no new line
 	const REPLAY_MAX_MS = 1000;   // ... or this long after the stream opened, whichever comes first
 	const PROBE_TIMEOUT_MS = 5000;   // the attach probe gives up after this long and reads as a failed attach
-	const INTERRUPTED = "The progress stream was interrupted; the job may still be running. Reload the page to reattach.";
-	const NO_SSE = "Live progress is unavailable in this browser.";
+	const INTERRUPTED = () => t("juneau.joblog.interrupted", "The progress stream was interrupted; the job may still be running. Reload the page to reattach.");
+	const NO_SSE = () => t("juneau.joblog.noEventSource", "Live progress is unavailable in this browser.");
 	const OUTCOME_TEXT = {
-		"success": "Done.",
-		"failure": "The job failed.",
-		"refusal": "The job was refused.",
-		"unknown": "The job ended with an unknown outcome.",
-		"cancelled": "Cancelled.",
-		"cancelled-after-effect": "Cancelled after the job had already made changes."
+		"success": () => t("juneau.joblog.outcomeSuccess", "Done."),
+		"failure": () => t("juneau.joblog.outcomeFailure", "The job failed."),
+		"refusal": () => t("juneau.joblog.outcomeRefusal", "The job was refused."),
+		"unknown": () => t("juneau.joblog.outcomeUnknown", "The job ended with an unknown outcome."),
+		"cancelled": () => t("juneau.joblog.outcomeCancelled", "Cancelled."),
+		"cancelled-after-effect": () => t("juneau.joblog.outcomeCancelledAfterEffect", "Cancelled after the job had already made changes.")
 	};
 	// A region's refusals and errors before any result (JuneauViews.jobs onEnd reasons).
 	const END_TEXT = {
-		"row-job-running": "A job is already running for this row.",
-		"missing-token": "The page has no CSRF token, so the job was not sent.",
-		"no-row-id": "This row has no id, so the job was not sent.",
-		"request-failed": "The request could not be completed; try again.",
-		"no-result": "The server's answer was neither a job nor a result.",
+		"row-job-running": () => t("juneau.joblog.endRowJobRunning", "A job is already running for this row."),
+		"missing-token": () => t("juneau.joblog.endMissingToken", "The page has no CSRF token, so the job was not sent."),
+		"no-row-id": () => t("juneau.joblog.endNoRowId", "This row has no id, so the job was not sent."),
+		"request-failed": () => t("juneau.joblog.endRequestFailed", "The request could not be completed; try again."),
+		"no-result": () => t("juneau.joblog.endNoResult", "The server's answer was neither a job nor a result."),
 		"no-event-source": NO_SSE,
 		"stream-interrupted": INTERRUPTED
 	};
@@ -324,14 +327,14 @@
 		btn.type = "submit";
 		const newRun = node(doc, "button", "jc-joblog-newrun");
 		newRun.type = "button";
-		newRun.textContent = "New run";
+		newRun.textContent = t("juneau.joblog.newRun", "New run");
 		newRun.hidden = true;
 		actions.appendChild(btn);
 		actions.appendChild(newRun);
 		if (st.region) {
 			const retry = node(doc, "button", "jc-joblog-retry");
 			retry.type = "button";
-			retry.textContent = "Retry";
+			retry.textContent = t("juneau.joblog.retry", "Retry");
 			retry.hidden = true;
 			retry.addEventListener("click", () => {
 				setBanner(st, null);
@@ -411,7 +414,7 @@
 		st.btn.hidden = phase === "done" || (st.viewOnly && phase !== "idle" && phase !== "keying"
 			&& !(running && canCancel(st)));
 		st.btn.type = running ? "button" : "submit";
-		st.btn.textContent = running ? "Cancel" : (st.card.submit && st.card.submit.submitLabel) || "Run";
+		st.btn.textContent = running ? t("juneau.joblog.cancel", "Cancel") : (st.card.submit && st.card.submit.submitLabel) || t("juneau.joblog.run", "Run");
 		st.btn.disabled = phase === "submitting" || phase === "keying" || (running && !canCancel(st));
 		st.newRun.hidden = phase !== "done";
 		if (st.retry) st.retry.hidden = !(phase === "keying" && st.keyFailed);
@@ -480,7 +483,7 @@
 		st.replayCap = null;
 		st.output.setAttribute("aria-live", "polite");
 		if (announce && st.replayCount > 0)
-			st.announce("Reattached to the running job; " + st.replayCount + " earlier " + (st.replayCount === 1 ? "line" : "lines") + " shown.");
+			st.announce(tn("juneau.joblog.reattached", st.replayCount, { one: "Reattached to the running job; {count} earlier line shown.", other: "Reattached to the running job; {count} earlier lines shown." }));
 	}
 
 	function closeStream(st) {
@@ -518,7 +521,7 @@
 			else x.input.removeAttribute("aria-invalid");
 		}
 		if (missing.length) {
-			setBanner(st, "error", "Fill in the required fields: " + missing.map(x => "'" + (x.field.label || x.field.name) + "'").join(", ") + ".");
+			setBanner(st, "error", t("juneau.joblog.requiredFields", "Fill in the required fields: {fields}.", { fields: missing.map(x => "'" + (x.field.label || x.field.name) + "'").join(", ") }));
 			if (typeof missing[0].input.focus === "function") missing[0].input.focus();
 			return undefined;
 		}
@@ -583,7 +586,7 @@
 		const ES = window.EventSource;
 		if (typeof ES !== "function") {
 			setPhase(st, "done");
-			setBanner(st, "warning", NO_SSE);
+			setBanner(st, "warning", NO_SSE());
 			return;
 		}
 		const es = new ES(historyUrl(job.streamUrl));
@@ -626,7 +629,7 @@
 			} else {
 				closeStream(st);
 				setPhase(st, "done");
-				setBanner(st, "warning", INTERRUPTED);
+				setBanner(st, "warning", INTERRUPTED());
 			}
 		});
 	}
@@ -635,7 +638,7 @@
 		// A region's synchronous answer (a 2xx or 4xx ActionResult) settles before any stream: still "submitting".
 		if (st.phase !== "running" && !(st.region && st.phase === "submitting")) return;
 		const outcome = has(OUTCOME_TEXT, r.outcome) ? r.outcome : "unknown";
-		finish(st, outcome === "success" ? "ok" : "error", OUTCOME_TEXT[outcome] + (r.message ? " " + r.message : ""));
+		finish(st, outcome === "success" ? "ok" : "error", OUTCOME_TEXT[outcome]() + (r.message ? " " + r.message : ""));
 		applyOutput(st, r);
 		// A view-only region never held a key; get one for the next run now.
 		if (st.region && st.viewOnly) prefetchKey(st);
@@ -667,7 +670,7 @@
 			abortProbe(st);
 			if (!stillThisJob()) return;
 			setPhase(st, "done");
-			setBanner(st, "warning", ATTACH_FAILED);
+			setBanner(st, "warning", ATTACH_FAILED());
 		};
 		if (typeof fetch !== "function" || typeof AbortController !== "function") {
 			attachFailed();
@@ -692,7 +695,7 @@
 	function notFound(st) {
 		closeStream(st);
 		clearOutput(st);
-		addLine(st, NOT_FOUND, "jc-joblog-notice");
+		addLine(st, NOT_FOUND(), "jc-joblog-notice");
 		forget(st);
 		setBanner(st, null);
 		toIdle(st);
@@ -702,7 +705,7 @@
 	function cannotCancel(st) {
 		st.cancelling = false;
 		setPhase(st, "running");
-		setBanner(st, "info", "This job can no longer be cancelled from this page.");
+		setBanner(st, "info", t("juneau.joblog.cannotCancel", "This job can no longer be cancelled from this page."));
 	}
 
 	function cancel(st) {
@@ -714,7 +717,7 @@
 		}
 		st.cancelling = true;
 		const hadFocus = st.doc.activeElement === st.btn;
-		st.btn.textContent = "Cancelling\u2026";
+		st.btn.textContent = t("juneau.joblog.cancelling", "Cancelling\u2026");
 		st.btn.disabled = true;
 		keepFocusOffDisabled(st);
 		const stillThisJob = () => states.get(st.el) === st && st.phase === "running" && st.job === job;
@@ -730,7 +733,7 @@
 			sent.then(ok => {
 				if (ok || !stillThisJob()) return;
 				if (canCancel(st)) {
-					failed("The cancel request failed; the job is still running.");
+					failed(t("juneau.joblog.cancelFailed", "The cancel request failed; the job is still running."));
 				} else {
 					// The row's entry was released (the original stream ended) while the job may still run.
 					cannotCancel(st);
@@ -894,10 +897,10 @@
 		}
 		if (st.phase === "done") return;   // settle already showed the outcome
 		closeStream(st);
-		const text = has(END_TEXT, reason) ? END_TEXT[reason]
-			: /^http:/.test(String(reason)) ? "The server refused the request (HTTP " + String(reason).substring(5) + ")."
-				: x && x.state === "refused" ? "The job was not sent (" + reason + ")."
-					: "The job's progress could not be shown (" + reason + ").";
+		const text = has(END_TEXT, reason) ? END_TEXT[reason]()
+			: /^http:/.test(String(reason)) ? t("juneau.joblog.httpRefused", "The server refused the request (HTTP {status}).", { status: String(reason).substring(5) })
+				: x && x.state === "refused" ? t("juneau.joblog.notSent", "The job was not sent ({reason}).", { reason: reason })
+					: t("juneau.joblog.progressNotShown", "The job's progress could not be shown ({reason}).", { reason: reason });
 		const tone = reason === "stream-interrupted" || reason === "no-event-source" ? "warning" : "error";
 		if (answered) {
 			setPhase(st, "done");

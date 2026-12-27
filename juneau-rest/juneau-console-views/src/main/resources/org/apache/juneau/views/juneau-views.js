@@ -35,6 +35,9 @@
  */
 (function () {
 	"use strict";
+	const t = (id, fb, p) => { const S = (typeof window !== "undefined" ? window : globalThis).JuneauStrings; return S ? S.t(id, fb, p) : subst(fb, p); };
+	const tn = (id, n, fb, p) => { const S = (typeof window !== "undefined" ? window : globalThis).JuneauStrings; if (S) return S.tn(id, n, fb, p); let s = fb; if (Object(fb) === fb) s = n === 1 ? fb.one : fb.other; return subst(s, { count: n, ...p }); };
+	const subst = (s, p) => s.replace(/\{\{|\}\}|\{([A-Za-z][A-Za-z0-9]*)\}/g, (m, k) => { if (m === "{{") return "{"; if (m === "}}") return "}"; if (!(p && Object.hasOwn(p, k))) return m; return typeof p[k] === "number" ? p[k].toLocaleString("en-US") : String(p[k]); });
 
 	// Contract-version handshake: MUST equal ViewDef.CONTRACT_VERSION / ViewsMixin.CONTRACT_VERSION (single source
 	// of truth on the server).  The initializer fails loud when a sidecar's contractVersion differs.
@@ -154,9 +157,9 @@
 	// CSS-only overflow box on the flex .dt-layout-cell instead - see juneau-views.css).
 	const TABLE_SCROLL_CLASS = "juneau-view-table-scroll";
 	// A generic (Juneau-vocabulary) label applied to the scroll region ONLY when it actually overflows.
-	const TABLE_SCROLL_LABEL = "Table, horizontally scrollable";
+	const TABLE_SCROLL_LABEL = () => t("juneau.views.tableScrollHorizontal", "Table, horizontally scrollable");
 	// Label for a region that scrolls vertically (alone or together with horizontally).
-	const TABLE_SCROLL_LABEL_ANY = "Table, scrollable";
+	const TABLE_SCROLL_LABEL_ANY = () => t("juneau.views.tableScrollable", "Table, scrollable");
 	// Sticky header: the region attribute the CSS keys on, the author's length check, and the log code for a bad length.
 	const STICKY_ATTR = "data-juneau-sticky";
 	const STICKY_LENGTH_RE = /^\d+(\.\d+)?(px|em|rem|vh|dvh|svh|lvh|%)$/;
@@ -166,7 +169,7 @@
 	const DEFAULT_MAX_SORT_KEYS = 8;
 	const SORT_LIMIT_ERROR = "E-JS-135";
 	const SORT_POS_CLASS = "juneau-view-sort-pos";
-	const SORT_HINT = "Shift-click to add a secondary sort.";
+	const SORT_HINT = () => t("juneau.views.sortHint", "Shift-click to add a secondary sort.");
 	// Per-cell opt-out from the `.juneau-view-table td` clip/ellipsis default (see ViewTable.CELL_WRAP_CLASS).  Used
 	// by the named emitters' `class` facets and by any cell whose content is a panel rather than a line of text.
 	const CELL_WRAP_CLASS = "juneau-cell-wrap";
@@ -343,9 +346,9 @@
 	 * AND by the unified paging ribbon's page-size menu (buildPageSizeMenu, below).
 	 */
 	const PAGE_SIZE_OPTIONS = [
-		{ value: 25, label: "25 rows" },
-		{ value: 100, label: "100 rows" },
-		{ value: -1, label: "All rows" }
+		{ value: 25, get label() { return tn("juneau.views.rows", 25, { one: "{count} row", other: "{count} rows" }); } },
+		{ value: 100, get label() { return tn("juneau.views.rows", 100, { one: "{count} row", other: "{count} rows" }); } },
+		{ value: -1, get label() { return t("juneau.views.allRows", "All rows"); } }
 	];
 
 	/** Resolves a column `data` key to its zero-based index in the view (-1 when absent). */
@@ -773,28 +776,28 @@
 	/** Maps a buildActionRequest refusal reason to the visible message shown in the row-action refusal banner. */
 	function actionRefusalMessage(reason) {
 		if (reason === "safe-method")
-			return "action must use a non-safe method (POST/PUT/PATCH/DELETE)";
+			return t("juneau.views.refusal.safeMethod", "action must use a non-safe method (POST/PUT/PATCH/DELETE)");
 		if (reason === "missing-token")
-			return "no CSRF token available - the page did not supply one, so the request was not sent";
+			return t("juneau.views.refusal.missingToken", "no CSRF token available - the page did not supply one, so the request was not sent");
 		if (reason === "no-endpoint")
-			return "the action declares no URL to submit to, so the request was not sent";
+			return t("juneau.views.refusal.noEndpoint", "the action declares no URL to submit to, so the request was not sent");
 		if (reason === "empty-substitution")
-			return "the action's URL could not be completed from this row (a required value is missing), so the request was not sent";
+			return t("juneau.views.refusal.emptySubstitution", "the action's URL could not be completed from this row (a required value is missing), so the request was not sent");
 		if (reason === "unresolved-endpoint")
-			return "the action's URL could not be resolved (its page is missing juneau-renders.js), so the request was not sent";
+			return t("juneau.views.refusal.unresolvedEndpoint", "the action's URL could not be resolved (its page is missing juneau-renders.js), so the request was not sent");
 		if (reason === "unsafe-endpoint")
-			return "the action's URL resolved to an unsafe path, so the request was not sent";
+			return t("juneau.views.refusal.unsafeEndpoint", "the action's URL resolved to an unsafe path, so the request was not sent");
 		if (reason === "request-failed")
-			return "the request could not be completed";
+			return t("juneau.views.refusal.requestFailed", "the request could not be completed");
 		if (reason === "untrusted-cancel-url")
-			return "the job's cancel URL is not on this site, so the cancel request was not sent";
+			return t("juneau.views.refusal.untrustedCancelUrl", "the job's cancel URL is not on this site, so the cancel request was not sent");
 		if (reason === "no-row-id")
-			return "the row has no id to bind the job to, so the request was not sent";
+			return t("juneau.views.refusal.noRowId", "the row has no id to bind the job to, so the request was not sent");
 		if (reason === "row-job-running")
-			return "a job is already running on this row";
+			return t("juneau.views.refusal.rowJobRunning", "a job is already running on this row");
 		if (reason === "no-action")
-			return "the job declares no action id, so the request was not sent";
-		return "the action was refused";
+			return t("juneau.views.refusal.noAction", "the job declares no action id, so the request was not sent");
+		return t("juneau.views.refusal.refused", "the action was refused");
 	}
 
 	/**
@@ -884,10 +887,10 @@
 
 	/** A comprehensible fallback message for the transport statuses the LoopbackBoundary answers with. */
 	function transportStatusMessage(status) {
-		if (status === 403) return "the request was refused by the server boundary (403)";
-		if (status === 415) return "the request body was not accepted as JSON (415)";
-		if (status === 421) return "the request was misdirected - Host did not match (421)";
-		return "the request was refused (" + (status == null ? "no status" : status) + ")";
+		if (status === 403) return t("juneau.views.transport.forbidden", "the request was refused by the server boundary (403)");
+		if (status === 415) return t("juneau.views.transport.unsupportedMedia", "the request body was not accepted as JSON (415)");
+		if (status === 421) return t("juneau.views.transport.misdirected", "the request was misdirected - Host did not match (421)");
+		return t("juneau.views.transport.refused", "the request was refused ({status})", { status: status == null ? t("juneau.views.transport.noStatus", "no status") : status });
 	}
 
 	/**
@@ -897,16 +900,21 @@
 	 * run of periods on the server message is dropped first (other terminal punctuation is left alone).
 	 */
 	function actionOutcomeMessage(cls) {
-		const replay = cls.replay ? " (replay of a previous attempt)" : "";
+		const replay = cls.replay ? " " + t("juneau.views.outcome.replay", "(replay of a previous attempt)") : "";
 		const message = cls.message ? String(cls.message).replace(/\.+$/, "") : ""; // NOSONAR javascript:S8786 - linear in practice on short inputs; JS has no possessive quantifiers
 		const detail = message ? ": " + message : "";
 		switch (cls.outcome) {
-			case "success": return "Done" + detail + replay + ".";
-			case "failure": return "Failed" + detail + ".";
-			case "refusal": return (cls.transport ? "Request refused" : "Refused") + " (" + (cls.refusalCode || "unknown") + ")" + detail + ".";
-			case "cancelled": return "Cancelled" + detail + ".";
-			case "cancelled-after-effect": return "Cancelled after a partial effect" + detail + ".";
-			default: return "Outcome unknown - the write may or may not have completed" + detail + ".";
+			case "success": return t("juneau.views.outcome.done", "Done{detail}{replay}.", { detail: detail, replay: replay });
+			case "failure": return t("juneau.views.outcome.failed", "Failed{detail}.", { detail: detail });
+			case "refusal": {
+				const refusalParams = { code: cls.refusalCode || "unknown", detail: detail };
+				return cls.transport
+					? t("juneau.views.outcome.requestRefused", "Request refused ({code}){detail}.", refusalParams)
+					: t("juneau.views.outcome.refused", "Refused ({code}){detail}.", refusalParams);
+			}
+			case "cancelled": return t("juneau.views.outcome.cancelled", "Cancelled{detail}.", { detail: detail });
+			case "cancelled-after-effect": return t("juneau.views.outcome.cancelledAfterEffect", "Cancelled after a partial effect{detail}.", { detail: detail });
+			default: return t("juneau.views.outcome.unknown", "Outcome unknown - the write may or may not have completed{detail}.", { detail: detail });
 		}
 	}
 
@@ -965,13 +973,13 @@
 	 * function reading the clock itself, so it stays independently testable without faking `Date.now()`.
 	 */
 	function formatStalenessAge(ms) {
-		if (ms < 1000) return "just now";
+		if (ms < 1000) return t("juneau.views.age.justNow", "just now");
 		const s = Math.floor(ms / 1000);
-		if (s < 60) return s + "s ago";
+		if (s < 60) return t("juneau.views.age.seconds", "{seconds}s ago", { seconds: s });
 		const m = Math.floor(s / 60);
-		if (m < 60) return m + "m ago";
+		if (m < 60) return t("juneau.views.age.minutes", "{minutes}m ago", { minutes: m });
 		const h = Math.floor(m / 60);
-		return h + "h ago";
+		return t("juneau.views.age.hours", "{hours}h ago", { hours: h });
 	}
 
 	/** Formats a non-negative integer with thousands separators (e.g. 1463 -> "1,463") for the paging summary. */
@@ -1022,7 +1030,7 @@
 	 * SERVER mode only the display facet runs (type !== "display" returns the raw value - the server did sort/filter).
 	 * An unknown render id warns once and falls back to the raw value (never throws).
 	 */
-	function buildColumnDef(col, deps) {
+	function buildColumnDef(col, deps, clientSide) {
 		const def = {
 			data: col.data,
 			orderable: col.orderable !== false,
@@ -1054,10 +1062,25 @@
 			// Appended to any author className rather than replacing it, so a column class and a renderer class
 			// coexist; a throwing facet is ignored, exactly like a throwing `display`.
 			appendRendererClass(def, renderer, meta);
+			// A renderer whose value cannot be sorted or searched by the server (e.g. a series cell) is only orderable
+			// and searchable when the table sorts and filters on the client.
+			if (renderer?.serverFacets === false && clientSide !== true) {
+				def.orderable = false;
+				def.searchable = false;
+			}
 		const popover = spec?.popover;
 		if (renderer?.display || popover) {
 			def.render = function (data, type, rowData) {
-				if (type && type !== "display") return data;   // SERVER mode: sort/filter/type done server-side
+				if (type && type !== "display") {
+					// Client-side tables use the renderer's own sort/filter/type facet; server tables defer to the server.
+					if (clientSide === true && (type === "sort" || type === "filter" || type === "type") && typeof renderer?.[type] === "function") {
+						try {
+							const v = renderer[type](data, rowData, meta);
+							if (v !== undefined) { return v; }
+						} catch (e) { /* NOSONAR javascript:S2486 -- a throwing facet falls back to the raw value, like display */ }
+					}
+					return data;
+				}
 				let html = data == null ? "" : String(data);
 				if (renderer?.display) {
 						try { html = renderer.display(data, rowData, meta); }
@@ -1119,7 +1142,7 @@
 	function appendPopoverTrigger(html, col, spec) {
 		const popover = spec?.popover;
 		if (!popover) return html;
-		const name = popover.title != null && String(popover.title).trim() !== "" ? String(popover.title) : "Details";
+		const name = popover.title != null && String(popover.title).trim() !== "" ? String(popover.title) : t("juneau.views.details", "Details");
 		const colData = col?.data != null ? String(col.data) : "";
 		return html + '<button type="button" class="jc-cell-popover-trigger"'
 			+ ' aria-expanded="false" aria-haspopup="dialog" aria-label="' + viewEscAttr(name) + '"'
@@ -1183,7 +1206,9 @@
 		// defaultOrder or the ribbon/search indices.  `deps.effectiveColumns` is the post-chooser model when
 		// present; otherwise the sidecar catalog.
 		const catalog = deps?.effectiveColumns || viewDef.columns || [];
-		opts.columns = catalog.map(function (c) { return buildColumnDef(c, deps); });
+		// Client-side when the rows are inline or the view is not in server mode (the same split as the data-source branches below).
+		const clientSide = Array.isArray(deps?.table?.__juneauRows) || viewDef.dataMode !== "server";
+		opts.columns = catalog.map(function (c) { return buildColumnDef(c, deps, clientSide); });
 		// Text polish: the native search input's label is blanked (searchPlaceholder replaces it
 		// as the input's placeholder attribute); the native length-select's language.lengthMenu is deliberately NOT
 		// set here - the paging pill hides and replaces that control entirely, so there is nothing left for it
@@ -1452,7 +1477,7 @@
 		const btn = document.createElement("button");
 		btn.type = "button";
 		btn.className = "juneau-view-pagingpill-menubtn";
-		stampChromeTip(btn, "Rows per page");
+		stampChromeTip(btn, t("juneau.views.rowsPerPage", "Rows per page"));
 		btn.setAttribute("aria-haspopup", "listbox");
 		btn.setAttribute("aria-expanded", "false");
 
@@ -1574,11 +1599,11 @@
 
 		// draw() defaults to resetPaging=true (DataTables 2.1.8), which would jump back to page 0 after
 		// an explicit page("next") / first / previous / last.  false holds the page those calls just set.
-		const firstBtn = pagingPillButton("First page", "first_page_thin", function () { ctx.dataTable.page("first").draw(false); });
-		const prevBtn = pagingPillButton("Previous page", "chevron_left_thin", function () { ctx.dataTable.page("previous").draw(false); });
+		const firstBtn = pagingPillButton(t("juneau.views.firstPage", "First page"), "first_page_thin", function () { ctx.dataTable.page("first").draw(false); });
+		const prevBtn = pagingPillButton(t("juneau.views.previousPage", "Previous page"), "chevron_left_thin", function () { ctx.dataTable.page("previous").draw(false); });
 		const sizeMenu = buildPageSizeMenu(ctx);
-		const nextBtn = pagingPillButton("Next page", "chevron_right_thin", function () { ctx.dataTable.page("next").draw(false); });
-		const lastBtn = pagingPillButton("Last page", "last_page_thin", function () { ctx.dataTable.page("last").draw(false); });
+		const nextBtn = pagingPillButton(t("juneau.views.nextPage", "Next page"), "chevron_right_thin", function () { ctx.dataTable.page("next").draw(false); });
+		const lastBtn = pagingPillButton(t("juneau.views.lastPage", "Last page"), "last_page_thin", function () { ctx.dataTable.page("last").draw(false); });
 		pill.appendChild(firstBtn);
 		pill.appendChild(prevBtn);
 		pill.appendChild(sizeMenu.el);
@@ -1760,12 +1785,12 @@
 		const dt = ctx.dataTable;
 		let header = null;
 		try { header = dt.column(idx).header(); } catch (e) { /* column gone */ } // NOSONAR javascript:S2486 -- best-effort lookup; the options fall-back below covers it
-		const t = header?.querySelector?.(".dt-column-title")?.textContent?.trim();
-		if (t) {
-			return t;
+		const titleText = header?.querySelector?.(".dt-column-title")?.textContent?.trim();
+		if (titleText) {
+			return titleText;
 		}
 		const def = (ctx.optsColumns || [])[idx];
-		return String(def?.title ?? def?.data ?? "column");
+		return String(def?.title ?? def?.data ?? t("juneau.views.columnFallback", "column"));
 	}
 
 	/**
@@ -1829,17 +1854,25 @@
 				delete th.dataset.juneauAriaSort;
 			}
 			if (ctl) {
-				const name = th.querySelector(".dt-column-title")?.textContent?.trim() || "column";
-				let label = "Sort " + name;
+				const name = th.querySelector(".dt-column-title")?.textContent?.trim() || t("juneau.views.columnFallback", "column");
+				let label = t("juneau.views.sortBy", "Sort {column}", { column: name });
 				if (pos >= 0) {
-					label += ", " + (order[pos][1] === "desc" ? "descending" : "ascending");
-					if (total > 1) {
-						label += ", position " + (pos + 1) + " of " + total;
+					const desc = order[pos][1] === "desc";
+					const ofTotal = total > 1;
+					const sortParams = { column: name, position: pos + 1, total: total };
+					if (ofTotal) {
+						label = desc
+							? t("juneau.views.sortByDescPos", "Sort {column}, descending, position {position} of {total}", sortParams)
+							: t("juneau.views.sortByAscPos", "Sort {column}, ascending, position {position} of {total}", sortParams);
+					} else {
+						label = desc
+							? t("juneau.views.sortByDesc", "Sort {column}, descending", sortParams)
+							: t("juneau.views.sortByAsc", "Sort {column}, ascending", sortParams);
 					}
 				}
 				ctl.setAttribute("aria-label", label);
 				if (limit > 1) {
-					ctl.setAttribute("title", SORT_HINT);
+					ctl.setAttribute("title", SORT_HINT());
 				} else {
 					ctl.removeAttribute("title");
 				}
@@ -1908,8 +1941,8 @@
 		if (!orderSpan.getAttribute("role")) orderSpan.setAttribute("role", "button");
 		orderSpan.setAttribute("tabindex", "0");
 		const title = header.querySelector(".dt-column-title");
-		const name = title?.textContent.trim() || "column";
-		orderSpan.setAttribute("aria-label", "Sort " + name);
+		const name = title?.textContent.trim() || t("juneau.views.columnFallback", "column");
+		orderSpan.setAttribute("aria-label", t("juneau.views.sortBy", "Sort {column}", { column: name }));
 		if (!orderSpan.dataset.juneauSortKey) {
 			orderSpan.dataset.juneauSortKey = "1";
 			orderSpan.addEventListener("keydown", function (e) {
@@ -1974,7 +2007,7 @@
 		icon.className = "juneau-view-col-search-icon";
 		icon.setAttribute("role", "button");
 		icon.setAttribute("tabindex", "0");
-		icon.setAttribute("aria-label", "Search this column");
+		icon.setAttribute("aria-label", t("juneau.views.searchThisColumn", "Search this column"));
 		icon.dataset.testid = "col-search-icon";
 		const markup = window.JuneauViews?.icons?.resolveIcon?.("search");
 		if (markup) icon.innerHTML = markup;
@@ -2260,10 +2293,10 @@
 
 	/** Bare-value help per search type, for columns that shipped no search block (the server's wording). */
 	const COLUMN_SEARCH_BARE_HELP = {
-		text: "Matches any value containing this text (case-insensitive). Use $eq(...) for an exact, case-sensitive match.",
-		numeric: "Matches a number exactly. Use $gt / $gte / $lt / $lte / $between for a range.",
-		timestamp: "Matches an exact instant; a bare date means UTC midnight exactly, so for a whole day use $between(d, d+1).",
-		boolean: "Matches true or false exactly."
+		get text() { return t("juneau.views.bareHelp.text", "Matches any value containing this text (case-insensitive). Use $eq(...) for an exact, case-sensitive match."); },
+		get numeric() { return t("juneau.views.bareHelp.numeric", "Matches a number exactly. Use $gt / $gte / $lt / $lte / $between for a range."); },
+		get timestamp() { return t("juneau.views.bareHelp.timestamp", "Matches an exact instant; a bare date means UTC midnight exactly, so for a whole day use $between(d, d+1)."); },
+		get boolean() { return t("juneau.views.bareHelp.boolean", "Matches true or false exactly."); }
 	};
 
 	/**
@@ -2301,7 +2334,7 @@
 		closeColumnSearchPopover(ctx);
 		const header = typeof col.header === "function" ? col.header() : iconEl.closest("th,td");
 		const titleEl = header?.querySelector(".dt-column-title");
-		const title = titleEl?.textContent.trim() || "Column";
+		const title = titleEl?.textContent.trim() || t("juneau.views.columnFallbackTitle", "Column");
 		const current = getColumnExpr(ctx, col);
 		const meta = columnSearchMeta(ctx, col);
 		const search = window.JuneauViews?.search;
@@ -2313,14 +2346,14 @@
 		const el = document.createElement("div");
 		el.className = "juneau-view-col-search-popover";
 		el.setAttribute("role", "dialog");
-		el.setAttribute("aria-label", "Search " + title);
+		el.setAttribute("aria-label", t("juneau.views.searchColumn", "Search {column}", { column: title }));
 		const heading = document.createElement("div");
 		heading.className = "juneau-view-col-search-popover-title";
 		heading.textContent = title;
 		const input = document.createElement("input");
 		input.type = "text";
 		input.className = "juneau-view-col-search-popover-input";
-		input.setAttribute("aria-label", "Search " + title);
+		input.setAttribute("aria-label", t("juneau.views.searchColumn", "Search {column}", { column: title }));
 		input.value = current;
 		const status = document.createElement("div");
 		status.className = "juneau-view-col-search-popover-status";
@@ -2331,7 +2364,7 @@
 		if (helpMeta?.type) {
 			const typeLine = document.createElement("div");
 			typeLine.className = "juneau-view-col-search-popover-type";
-			typeLine.textContent = "Type: " + String(helpMeta.type).toUpperCase();
+			typeLine.textContent = t("juneau.views.columnType", "Type: {type}", { type: String(helpMeta.type).toUpperCase() });
 			el.appendChild(typeLine);
 		}
 		const instructions = document.createElement("div");
@@ -2371,7 +2404,7 @@
 		if (dsl?.type === "timestamp") {
 			const tz = document.createElement("div");
 			tz.className = "juneau-view-col-search-popover-tzhelp";
-			tz.textContent = "Dates and times without an offset are UTC (e.g. 2026-10-06 means 2026-10-06T00:00Z).";
+			tz.textContent = t("juneau.views.utcHelp", "Dates and times without an offset are UTC (e.g. 2026-10-06 means 2026-10-06T00:00Z).");
 			instructions.appendChild(tz);
 		}
 		el.appendChild(instructions);
@@ -2382,7 +2415,7 @@
 			el.classList.toggle("is-incomplete", kind === "incomplete");
 			status.textContent = message || "";
 		};
-		const REJECT_MESSAGE = "Not a valid search for this column.";
+		const REJECT_MESSAGE = t("juneau.views.invalidSearch", "Not a valid search for this column.");
 		const rejectMessage = function (d) { return d.error?.message ? String(d.error.message) : REJECT_MESSAGE; };
 		// Returns false (grid untouched, status shows why) when a DSL column's strict gate refuses the value.
 		const applyValue = function (value) {
@@ -2408,7 +2441,7 @@
 		const commit = function () {
 			const d = evaluateColumnSearchDraft(input.value, meta, search, strict);
 			if (d.rejected) { setStatus("invalid", rejectMessage(d)); return; }
-			if (d.dollar && d.incomplete) { setStatus("incomplete", "Finish the expression to search."); return; }
+			if (d.dollar && d.incomplete) { setStatus("incomplete", t("juneau.views.finishExpression", "Finish the expression to search.")); return; }
 			if (!applyValue(d.empty ? "" : d.trimmed)) return;
 			committed = true;
 			closeColumnSearchPopover(ctx);
@@ -2442,14 +2475,14 @@
 			more.setAttribute("href", ctx.viewDef.columnSearchHelpUrl);
 			more.setAttribute("target", "_blank");
 			more.setAttribute("rel", "noopener");
-			more.setAttribute("aria-label", "Search help (opens in a new tab)");
+			more.setAttribute("aria-label", t("juneau.views.searchHelpNewTab", "Search help (opens in a new tab)"));
 			footer.appendChild(more);
 		} else {
 			const more = document.createElement("button");
 			more.type = "button";
 			more.className = "juneau-view-col-search-popover-more";
 			more.textContent = "?";
-			more.setAttribute("aria-label", "Show all search operators");
+			more.setAttribute("aria-label", t("juneau.views.showAllOperators", "Show all search operators"));
 			more.setAttribute("aria-expanded", "false");
 			moreList = document.createElement("div");
 			moreList.className = "juneau-view-col-search-popover-more-list";
@@ -2460,7 +2493,7 @@
 				if (examples.length) {
 					const exList = document.createElement("div");
 					exList.className = "juneau-view-col-search-popover-examples";
-					exList.setAttribute("aria-label", "Examples");
+					exList.setAttribute("aria-label", t("juneau.views.examples", "Examples"));
 					examples.forEach(function (ex) {
 						const code = document.createElement("code");
 						code.textContent = ex;
@@ -2504,89 +2537,102 @@
 		return Number(n).toLocaleString();
 	}
 
+	/** Joins already-localized parts as "a, then b, then c" through the catalog, so the joiner is translatable. */
+	function joinThen(parts) {
+		return parts.reduce(function (a, b) { return t("juneau.views.announce.thenJoin", "{first}, then {next}", { first: a, next: b }); });
+	}
+
 	const ANNOUNCE = {
-		searchNotApplied: function (title) { return "Search for '" + title + "' not applied."; },
-		linkCopied: "Link copied.",
-		columnsFolded: function (n) { return n + (n === 1 ? " column" : " columns") + " moved to row details"; },
-		pageOf: function (n, total) { return "Page " + n + " of " + total; },
-		gridHelpTitle: "Table keyboard shortcuts",
-		gridHelpClose: "Close",
-		linkCopyFailed: "Could not copy link.",
-		linkTooLong: "The link is too long to copy; save the filter instead.",
-		filterApplied: function (name) { return "Applied " + name; },
-		filterSaved: function (name) { return "Saved " + name; },
-		filterDeleted: function (name) { return "Deleted " + name; },
-		filterRenamed: function (from, to) { return "Renamed " + from + " to " + to; },
-		filterReset: function (name) { return "Reset " + name + " to its preset"; },
-		rowsUpdated: function (n) { return n + (n === 1 ? " row updated" : " rows updated"); },
-		rowsRemoved: function (n) { return n + (n === 1 ? " row removed" : " rows removed"); },
+		searchNotApplied: function (title) { return t("juneau.views.announce.searchNotApplied", "Search for '{title}' not applied.", { title: title }); },
+		get linkCopied() { return t("juneau.views.announce.linkCopied", "Link copied."); },
+		columnsFolded: function (n) { return tn("juneau.views.announce.columnsFolded", n, { one: "{count} column moved to row details", other: "{count} columns moved to row details" }); },
+		pageOf: function (n, total) { return t("juneau.views.announce.pageOf", "Page {page} of {total}", { page: n, total: total }); },
+		get gridHelpTitle() { return t("juneau.views.announce.gridHelpTitle", "Table keyboard shortcuts"); },
+		get gridHelpClose() { return t("juneau.views.close", "Close"); },
+		get linkCopyFailed() { return t("juneau.views.announce.linkCopyFailed", "Could not copy link."); },
+		get linkTooLong() { return t("juneau.views.announce.linkTooLong", "The link is too long to copy; save the filter instead."); },
+		filterApplied: function (name) { return t("juneau.views.announce.filterApplied", "Applied {name}", { name: name }); },
+		filterSaved: function (name) { return t("juneau.views.announce.filterSaved", "Saved {name}", { name: name }); },
+		filterDeleted: function (name) { return t("juneau.views.announce.filterDeleted", "Deleted {name}", { name: name }); },
+		filterRenamed: function (from, to) { return t("juneau.views.announce.filterRenamed", "Renamed {from} to {to}", { from: from, to: to }); },
+		filterReset: function (name) { return t("juneau.views.announce.filterReset", "Reset {name} to its preset", { name: name }); },
+		rowsUpdated: function (n) { return tn("juneau.views.announce.rowsUpdated", n, { one: "{count} row updated", other: "{count} rows updated" }); },
+		rowsRemoved: function (n) { return tn("juneau.views.announce.rowsRemoved", n, { one: "{count} row removed", other: "{count} rows removed" }); },
 		sortedBy: function (parts, hidden) {
-			const hiddenText = hidden + (hidden === 1 ? " hidden column" : " hidden columns");
+			const hiddenText = tn("juneau.views.announce.hiddenColumns", hidden, { one: "{count} hidden column", other: "{count} hidden columns" });
 			if (parts.length === 0) {
-				return "Sorted by " + hiddenText + ".";
+				return t("juneau.views.announce.sortedByHidden", "Sorted by {hidden}.", { hidden: hiddenText });
 			}
-			let msg = "Sorted by " + parts.join(", then ");
 			if (hidden > 0) {
-				msg += ", and " + hiddenText;
+				return t("juneau.views.announce.sortedByAndHidden", "Sorted by {parts}, and {hidden}.", { parts: joinThen(parts), hidden: hiddenText });
 			}
-			return msg + ".";
+			return t("juneau.views.announce.sortedBy", "Sorted by {parts}.", { parts: joinThen(parts) });
 		},
-		sortLimit: function (n) { return "Sort limit of " + n + " columns reached."; },
-		copyKindCsv: "Download CSV",
-		copyKindCsvPage: "Download page as CSV",
-		copyKindLabel: function (name, page) { return "Copy " + (page ? "page " : "") + "as " + name; },
+		sortLimit: function (n) { return t("juneau.views.announce.sortLimit", "Sort limit of {limit} columns reached.", { limit: n }); },
+		get copyKindCsv() { return t("juneau.views.announce.copyKindCsv", "Download CSV"); },
+		get copyKindCsvPage() { return t("juneau.views.announce.copyKindCsvPage", "Download page as CSV"); },
+		copyKindLabel: function (name, page) { return page ? t("juneau.views.announce.copyPageAs", "Copy page as {name}", { name: name }) : t("juneau.views.announce.copyAs", "Copy as {name}", { name: name }); },
 		copyAria: function (label, n) {
 			if (n > 0) {
-				return label + " (" + n + " selected row" + (n === 1 ? "" : "s") + ")";
+				return tn("juneau.views.announce.copyAria", n, { one: "{label} ({count} selected row)", other: "{label} ({count} selected rows)" }, { label: label });
 			}
 			return label;
 		},
-		copyTruncated: function (verb, count, total) { return verb + " first " + formatCount(count) + " of " + formatCount(total) + " rows."; },
-		copyDone: function (verb, count, kindName) { return verb + " " + formatCount(count) + " " + (count === 1 ? "row" : "rows") + " as " + kindName + "."; },
-		copyMissing: function (n) { return " " + formatCount(n) + " selected " + (n === 1 ? "row was" : "rows were") + " not available."; },
-		copyEmptyOne: "The selected row is not available.",
-		copyEmptyMany: function (n) { return formatCount(n) + " selected rows are not available."; },
-		copyEmptyNone: "Nothing to copy.",
-		copyFailed: "Copy failed. Use Download CSV instead.",
-		verbCopied: "Copied",
-		verbDownloaded: "Downloaded",
-		exportStarted: function (rows) { return Number.isFinite(rows) ? "Export started: " + formatCount(rows) + " rows" : "Export started"; },
-		exportReady: function (rows) { return Number.isFinite(rows) ? "Export ready: " + formatCount(rows) + " rows" : "Export ready"; },
-		exportReadyLink: "Export ready, download link available",
-		footLabelPage: "(this page)",
-		footLabelAll: "(all matching rows)",
+		copyTruncated: function (verb, count, total) { return t("juneau.views.announce.copyTruncated", "{verb} first {shown} of {total} rows.", { verb: verb, shown: count, total: total }); },
+		copyDone: function (verb, count, kindName) { return tn("juneau.views.announce.copyDone", count, { one: "{verb} {count} row as {kind}.", other: "{verb} {count} rows as {kind}." }, { verb: verb, kind: kindName }); },
+		copyMissing: function (n) { return " " + tn("juneau.views.announce.copyMissing", n, { one: "{count} selected row was not available.", other: "{count} selected rows were not available." }); },
+		get copyEmptyOne() { return t("juneau.views.announce.copyEmptyOne", "The selected row is not available."); },
+		copyEmptyMany: function (n) { return tn("juneau.views.announce.copyEmptyMany", n, { one: "{count} selected row is not available.", other: "{count} selected rows are not available." }); },
+		get copyEmptyNone() { return t("juneau.views.announce.copyEmptyNone", "Nothing to copy."); },
+		get copyFailed() { return t("juneau.views.announce.copyFailed", "Copy failed. Use Download CSV instead."); },
+		get verbCopied() { return t("juneau.views.announce.verbCopied", "Copied"); },
+		get verbDownloaded() { return t("juneau.views.announce.verbDownloaded", "Downloaded"); },
+		exportStarted: function (rows) { return Number.isFinite(rows) ? tn("juneau.views.announce.exportStartedRows", rows, { one: "Export started: {count} row", other: "Export started: {count} rows" }) : t("juneau.views.announce.exportStarted", "Export started"); },
+		exportReady: function (rows) { return Number.isFinite(rows) ? tn("juneau.views.announce.exportReadyRows", rows, { one: "Export ready: {count} row", other: "Export ready: {count} rows" }) : t("juneau.views.announce.exportReady", "Export ready"); },
+		get exportReadyLink() { return t("juneau.views.announce.exportReadyLink", "Export ready, download link available"); },
+		get footLabelPage() { return t("juneau.views.announce.footLabelPage", "(this page)"); },
+		get footLabelAll() { return t("juneau.views.announce.footLabelAll", "(all matching rows)"); },
 		footCellName: function (label, title) { return label + ": " + title; },
-		footUpdated: "Total updated.",
-		footNoValues: "no values",
-		footApprox: "approximate, the first rows only",
-		footStale: "may be out of date",
-		footUnavailable: "The server did not return totals.",
-		groupBarLabel: "Row grouping",
-		groupBy: "Group by",
-		groupThenBy: "Then by",
-		groupOff: "No grouping",
-		groupNone: "(none)",
-		groupRows: function (n) { return n === 1 ? "1 row" : formatCount(n) + " rows"; },
-		groupToggleLabel: function (title, value, rows, expanded) { return title + ": " + value + (rows ? ", " + rows : "") + ", " + (expanded ? "expanded" : "collapsed"); },
-		groupContinued: "(continued)",
-		groupToggled: function (value, expanded) { return value + (expanded ? " expanded." : " collapsed."); },
-		groupApplied: function (titles) { return "Grouped by " + titles.join(", then ") + "."; },
-		groupRemoved: "Grouping removed.",
-		groupDirLabel: function (title, desc) { return "Group order for " + title + ": " + (desc ? "descending" : "ascending"); },
-		groupCollapseAll: "Collapse all",
-		groupExpandAll: "Expand all",
-		groupAllCollapsed: "All groups collapsed.",
-		groupAllExpanded: "All groups expanded.",
-		groupSelect: "Select group",
-		groupSelectLabel: function (value) { return "Select the rows in " + value; },
-		groupSelected: function (n, value, loadedOnly) { return "Selected " + formatCount(n) + (n === 1 ? " row" : " rows") + " in " + value + (loadedOnly ? " (the loaded rows only)." : "."); },
-		groupOverflow: "There are too many groups to count, so group totals are not shown.",
-		groupPartial: "partial, the first rows only",
-		groupPartialWarn: "Group counts and totals cover only the first rows the server read.",
-		groupStale: "may be out of date",
-		groupUnavailable: "The server did not return group totals.",
-		selectedHidden: function (n, hidden) { return n + " selected, " + hidden + " hidden \u00b7"; },
-		filtersRemoved: function (n) { return n + (n === 1 ? " saved filter" : " saved filters") + " from an older version " + (n === 1 ? "was" : "were") + " removed."; }
+		get footUpdated() { return t("juneau.views.announce.footUpdated", "Total updated."); },
+		get footNoValues() { return t("juneau.views.announce.footNoValues", "no values"); },
+		get footApprox() { return t("juneau.views.announce.footApprox", "approximate, the first rows only"); },
+		get footStale() { return t("juneau.views.announce.footStale", "may be out of date"); },
+		get footUnavailable() { return t("juneau.views.announce.footUnavailable", "The server did not return totals."); },
+		get groupBarLabel() { return t("juneau.views.announce.groupBarLabel", "Row grouping"); },
+		get groupBy() { return t("juneau.views.announce.groupBy", "Group by"); },
+		get groupThenBy() { return t("juneau.views.announce.groupThenBy", "Then by"); },
+		get groupOff() { return t("juneau.views.announce.groupOff", "No grouping"); },
+		get groupNone() { return t("juneau.views.announce.groupNone", "(none)"); },
+		groupRows: function (n) { return tn("juneau.views.rows", n, { one: "{count} row", other: "{count} rows" }); },
+		groupToggleLabel: function (title, value, rows, expanded) {
+			const toggleParams = { title: title, value: value, rows: rows ? ", " + rows : "" };
+			return expanded
+				? t("juneau.views.announce.groupToggleExpanded", "{title}: {value}{rows}, expanded", toggleParams)
+				: t("juneau.views.announce.groupToggleCollapsed", "{title}: {value}{rows}, collapsed", toggleParams);
+		},
+		get groupContinued() { return t("juneau.views.announce.groupContinued", "(continued)"); },
+		groupToggled: function (value, expanded) { return expanded ? t("juneau.views.announce.groupExpanded", "{value} expanded.", { value: value }) : t("juneau.views.announce.groupCollapsed", "{value} collapsed.", { value: value }); },
+		groupApplied: function (titles) { return t("juneau.views.announce.groupApplied", "Grouped by {titles}.", { titles: joinThen(titles) }); },
+		get groupRemoved() { return t("juneau.views.announce.groupRemoved", "Grouping removed."); },
+		groupDirLabel: function (title, desc) { return desc ? t("juneau.views.announce.groupOrderDesc", "Group order for {title}: descending", { title: title }) : t("juneau.views.announce.groupOrderAsc", "Group order for {title}: ascending", { title: title }); },
+		get groupCollapseAll() { return t("juneau.views.announce.groupCollapseAll", "Collapse all"); },
+		get groupExpandAll() { return t("juneau.views.announce.groupExpandAll", "Expand all"); },
+		get groupAllCollapsed() { return t("juneau.views.announce.groupAllCollapsed", "All groups collapsed."); },
+		get groupAllExpanded() { return t("juneau.views.announce.groupAllExpanded", "All groups expanded."); },
+		get groupSelect() { return t("juneau.views.announce.groupSelect", "Select group"); },
+		groupSelectLabel: function (value) { return t("juneau.views.announce.groupSelectLabel", "Select the rows in {value}", { value: value }); },
+		groupSelected: function (n, value, loadedOnly) {
+			return loadedOnly
+				? tn("juneau.views.announce.groupSelectedLoaded", n, { one: "Selected {count} row in {value} (the loaded rows only).", other: "Selected {count} rows in {value} (the loaded rows only)." }, { value: value })
+				: tn("juneau.views.announce.groupSelected", n, { one: "Selected {count} row in {value}.", other: "Selected {count} rows in {value}." }, { value: value });
+		},
+		get groupOverflow() { return t("juneau.views.announce.groupOverflow", "There are too many groups to count, so group totals are not shown."); },
+		get groupPartial() { return t("juneau.views.announce.groupPartial", "partial, the first rows only"); },
+		get groupPartialWarn() { return t("juneau.views.announce.groupPartialWarn", "Group counts and totals cover only the first rows the server read."); },
+		get groupStale() { return t("juneau.views.announce.groupStale", "may be out of date"); },
+		get groupUnavailable() { return t("juneau.views.announce.groupUnavailable", "The server did not return group totals."); },
+		selectedHidden: function (n, hidden) { return t("juneau.views.announce.selectedHidden", "{selected} selected, {hidden} hidden \u00b7", { selected: n, hidden: hidden }); },
+		filtersRemoved: function (n) { return tn("juneau.views.announce.filtersRemoved", n, { one: "{count} saved filter from an older version was removed.", other: "{count} saved filters from an older version were removed." }); }
 	};
 
 	/** Locates (or lazily creates) `table`'s live-announcer element, as the DataTables wrapper's next sibling. */
@@ -2752,7 +2798,7 @@
 		};
 		if (filterEl) {
 			const filterInput = filterEl.querySelector("input");
-			if (filterInput) filterInput.setAttribute("aria-label", "Search table");
+			if (filterInput) filterInput.setAttribute("aria-label", t("juneau.views.searchTable", "Search table"));
 			if (slot) {
 				filterEl.dataset.juneauRibbonId = slot.dataset.juneauRibbonId || "search";
 				slot.parentNode.insertBefore(filterEl, slot);
@@ -3061,7 +3107,7 @@
 			spinner.className = "juneau-view-spinner";
 			spinner.setAttribute("aria-hidden", "true");
 			status.appendChild(spinner);
-			status.appendChild(document.createTextNode(message == null ? "Loading…" : String(message)));
+			status.appendChild(document.createTextNode(message == null ? t("juneau.views.loading", "Loading…") : String(message)));
 		} else {
 			status.textContent = message;
 		}
@@ -3867,7 +3913,7 @@
 		else if (kind === "progress") payload = { schemaVersion: 1, jobId: jobId, state: "running", message: String(data) };
 		else if (kind === "result") payload = data
 			? { schemaVersion: 1, jobId: jobId, state: JOB_STATE_BY_OUTCOME[normalizeOutcome(data)] || "failed", result: data }
-			: { schemaVersion: 1, jobId: jobId, state: "failed", message: "the job produced no readable result" };
+			: { schemaVersion: 1, jobId: jobId, state: "failed", message: t("juneau.views.job.noReadableResult", "the job produced no readable result") };
 		else return;
 		try {
 			let owner = JOB_OWNERS.get(jobId);
@@ -3891,7 +3937,7 @@
 	 * @param opts {onSelect(id, probe, group)} - optional; fires on a real selection change only.
 	 * @return The control handle, or null when `group` is falsy.
 	 */
-	function enhanceProbeGroup(group, opts) {
+	function enhanceProbeGroup(group, opts) { // NOSONAR javascript:S3776 - probe-group enhancement wires keyboard, ARIA and bus handling in one closure; splitting would scatter shared state
 		if (!group) return null;
 		if (group._juneauProbeCtl) return group._juneauProbeCtl;
 		const o = opts || {};
@@ -5069,7 +5115,7 @@
 			el.appendChild(t);
 			el.setAttribute("aria-labelledby", t.id);
 		} else {
-			el.setAttribute("aria-label", "Details");
+			el.setAttribute("aria-label", t("juneau.views.details", "Details"));
 			el.removeAttribute("aria-labelledby");
 		}
 	}
@@ -5181,7 +5227,7 @@
 	}
 
 	/** Swaps the pencil's cell into edit mode.  A cell already being edited is left alone. */
-	function startInlineEdit(pencil, table, ctx, viewDef) {
+	function startInlineEdit(pencil, table, ctx, viewDef) { // NOSONAR javascript:S3776 - inline-edit entry is one state machine over editor kinds, validation and focus; splitting would obscure the flow
 		const cell = pencil.closest ? pencil.closest("td") : null;
 		const tr = cell?.parentNode;
 		if (!cell || !tr || cell._juneauEditing) return;
@@ -5193,7 +5239,7 @@
 		const current = rowData[column] == null ? "" : String(rowData[column]);
 		const field = buildEditInput(pencil.dataset.juneauEditInput ?? null,
 			parseEditOptions(pencil.dataset.juneauEditOptions ?? null), current);
-		field.setAttribute("aria-label", "Edit " + column);
+		field.setAttribute("aria-label", t("juneau.views.editColumn", "Edit {column}", {column: String(column)}));
 		const error = document.createElement("span");
 		error.className = "juneau-edit-error";
 		error.setAttribute("role", "alert");
@@ -5247,14 +5293,14 @@
 					return;
 				}
 				state.failed = true;
-				error.textContent = o.message || "The change could not be saved.";
+				error.textContent = o.message || t("juneau.views.edit.saveFailed", "The change could not be saved.");
 				error.hidden = false;
 				if (typeof field.focus === "function") field.focus();
 			}).catch(function (e) {
 				state.busy = false;
 				field.disabled = false;
 				state.failed = true;
-				error.textContent = e?.message || "The change could not be saved.";
+				error.textContent = e?.message || t("juneau.views.edit.saveFailed", "The change could not be saved.");
 				error.hidden = false;
 			});
 		}
@@ -5316,7 +5362,7 @@
 				console.error("juneau-views.js: juneau-regions.js is not loaded; the region '"
 					+ (el.getAttribute(REGION_MARKER) || "") + "' cannot populate.");
 			el.dataset.juneauRegionState = "error";
-			renderAsyncStatus(el, "error", "This region could not be populated: juneau-regions.js is not loaded.");
+			renderAsyncStatus(el, "error", t("juneau.views.region.notPopulated", "This region could not be populated: juneau-regions.js is not loaded."));
 		}
 	}
 
@@ -5393,7 +5439,7 @@
 		}
 
 		if (rowId == null || String(rowId) === "") {
-			failClosed("error", "this row has no stable id");
+			failClosed("error", t("juneau.views.detail.noRowId", "this row has no stable id"));
 			return;
 		}
 
@@ -5401,30 +5447,29 @@
 		const inline = tpl.dataset.juneauDetailMode === "inline";
 		const url = inline ? null : substituteDetailUrl(tpl.dataset.juneauDetailUrl, rowId);
 		if (!inline && !url) {
-			failClosed("error", "detail URL is not a same-origin path template");
+			failClosed("error", t("juneau.views.detail.badUrl", "detail URL is not a same-origin path template"));
 			return;
 		}
 
 		function handleEnvelope(env) {
 			if (!stillCurrent()) { settleMap(); return; }
 			if (!env) {
-				failClosed("error", "the detail request could not be completed");
+				failClosed("error", t("juneau.views.detail.requestFailed", "the detail request could not be completed"));
 				return;
 			}
 			if (env.status === 404) {
-				failClosed("empty", "this row is gone");
+				failClosed("empty", t("juneau.views.detail.gone", "this row is gone"));
 				return;
 			}
 			if (!env.ok) {
-				failClosed("error", "the detail request was refused (" + env.status + ")");
+				failClosed("error", t("juneau.views.detail.refused", "the detail request was refused ({status})", {status: String(env.status)}));
 				return;
 			}
 			const body = parseJsonSafe(env.text);
 			const expected = tpl.dataset.juneauDetailContract || JUNEAU_ROW_DETAIL_CONTRACT_VERSION;
 			if (!detailContractOk(body, expected)) {
-				const m = "Juneau view '" + (viewDef?.id || "") +
-					"': row-detail contract version mismatch (page='" +
-					(body?.contractVersion) + "', runtime='" + expected + "').";
+				const m = t("juneau.views.detail.contractMismatch", "Juneau view '{id}': row-detail contract version mismatch (page='{page}', runtime='{runtime}').",
+					{id: viewDef?.id || "", page: String(body?.contractVersion), runtime: String(expected)});
 				error(m);
 				renderBanner(table, m);
 				failClosed("error", m);
@@ -5487,7 +5532,7 @@
 			inflight.set(key, req);
 		}
 		req.then(handleEnvelope).catch(function () {
-			failClosed("error", "the detail request could not be completed");
+			failClosed("error", t("juneau.views.detail.requestFailed", "the detail request could not be completed"));
 		});
 
 		// The join seam a row-detail region reads, stamped on the panel BEFORE enrolment for the same reason the
@@ -5506,9 +5551,9 @@
 		// A joined read must never observe a settle the chrome has dropped, so it inherits the chrome's own currency
 		// gate: a collapsed-and-reexpanded row's stale envelope resolves nothing into a region that no longer exists.
 		function toValuesMap(env) {
-			if (!env) return Promise.reject(new Error("the detail request could not be completed"));
-			if (env.status === 404) return Promise.reject(emptyKindError("this row is gone"));
-			if (!env.ok) return Promise.reject(new Error("the detail request was refused (" + env.status + ")"));
+			if (!env) return Promise.reject(new Error(t("juneau.views.detail.requestFailed", "the detail request could not be completed")));
+			if (env.status === 404) return Promise.reject(emptyKindError(t("juneau.views.detail.gone", "this row is gone")));
+			if (!env.ok) return Promise.reject(new Error(t("juneau.views.detail.refused", "the detail request was refused ({status})", {status: String(env.status)})));
 			const body = parseJsonSafe(env.text);
 			const expected = tpl.dataset.juneauDetailContract || JUNEAU_ROW_DETAIL_CONTRACT_VERSION;
 			if (!detailContractOk(body, expected))
@@ -5571,16 +5616,16 @@
 			const age = formatStalenessAge(Date.now() - state.lastSuccessAt);
 			const paused = isPollSuspended(table, ctx, viewDef);
 			let stateName = "idle";
-			let text = "Updated " + age + " \u00b7 refreshes every " + Math.round(intervalMs / 1000) + "s";
+			let text = t("juneau.views.poll.updated", "Updated {age} \u00b7 refreshes every {seconds}s", {age: age, seconds: Math.round(intervalMs / 1000)});
 			if (state.failed) {
 				stateName = "error";
-				text = "Refresh failed - last updated " + age;
+				text = t("juneau.views.poll.failed", "Refresh failed - last updated {age}", {age: age});
 			} else if (paused) {
 				stateName = "paused";
-				text = "Paused \u2014 updated " + age;
+				text = t("juneau.views.poll.paused", "Paused \u2014 updated {age}", {age: age});
 			} else if (state.busy) {
 				stateName = "refreshing";
-				text = "Refreshing\u2026";
+				text = t("juneau.views.poll.refreshing", "Refreshing\u2026");
 			}
 			indicator.dataset.state = stateName;
 			indicator.dataset.jcTip = text;
@@ -5681,7 +5726,7 @@
 		const glyph = icons?.resolveIcon ? icons.resolveIcon("more_vert") : null;
 		const inner = glyph != null ? glyph : "";   // unknown glyph draws nothing (spec U11); aria-label stays
 		return '<button type="button" class="juneau-view-action-trigger" aria-haspopup="menu" ' +
-			'aria-label="Row actions">' + inner + '</button>';
+			'aria-label="' + viewEscAttr(t("juneau.views.rowActions", "Row actions")) + '">' + inner + '</button>';
 	}
 
 	/**
@@ -5709,7 +5754,7 @@
 		if (!headRow) return;
 		const th = document.createElement("th");
 		th.className = "juneau-view-actions-th";
-		th.setAttribute("aria-label", "Actions");
+		th.setAttribute("aria-label", t("juneau.views.actions", "Actions"));
 		headRow.appendChild(th);
 	}
 
@@ -5760,7 +5805,7 @@
 	 * channels: a `title` and an `aria-describedby` pointing at a screen-reader-only span.
 	 */
 	function selectionCellMarkup(checked, id, disabledReason) {
-		const base = '<input type="checkbox" class="juneau-view-select-checkbox" aria-label="Select row"';
+		const base = '<input type="checkbox" class="juneau-view-select-checkbox" aria-label="' + viewEscAttr(t("juneau.views.selectRow", "Select row")) + '"';
 		if (!disabledReason) return base + (checked ? " checked" : "") + ">";
 		const descId = "juneau-view-select-reason-" + viewEscAttr(String(id));
 		return base + ' disabled title="' + viewEscAttr(disabledReason) + '" aria-describedby="' + descId + '">' +
@@ -5809,7 +5854,7 @@
 		const icons = NS.icons;
 		const collapsed = typeof icons?.resolveIcon === "function" ? icons.resolveIcon("chevron_right") : "";
 		const expanded = typeof icons?.resolveIcon === "function" ? icons.resolveIcon("expand_more") : "";
-		return '<button type="button" class="juneau-view-detail-toggle" aria-label="Expand or collapse row" aria-expanded="false">'
+		return '<button type="button" class="juneau-view-detail-toggle" aria-label="' + viewEscAttr(t("juneau.views.expandCollapseRow", "Expand or collapse row")) + '" aria-expanded="false">'
 			+ '<span class="juneau-view-detail-glyphs" aria-hidden="true">'
 			+ '<span class="juneau-view-detail-collapsed">' + (collapsed || "") + '</span>'
 			+ '<span class="juneau-view-detail-expanded">' + (expanded || "") + '</span>'
@@ -5949,7 +5994,7 @@
 		const allCb = document.createElement("input");
 		allCb.type = "checkbox";
 		allCb.className = "juneau-view-select-all-checkbox";
-		allCb.setAttribute("aria-label", "Select all rows on this page");
+		allCb.setAttribute("aria-label", t("juneau.views.selectAllRows", "Select all rows on this page"));
 		th.appendChild(allCb);
 	}
 
@@ -6002,7 +6047,7 @@
 		const clearLink = document.createElement("button");
 		clearLink.type = "button";
 		clearLink.className = "juneau-view-bulk-clear";
-		clearLink.textContent = "Clear selection";
+		clearLink.textContent = t("juneau.views.bulk.clearSelection", "Clear selection");
 		clearLink.addEventListener("click", function () {
 			selectionState.selected.clear();
 			Array.prototype.forEach.call(table.querySelectorAll(".juneau-view-select-checkbox"), function (cb) { cb.checked = false; });
@@ -6022,10 +6067,10 @@
 		} else if (actions.length > 1) {
 			const selectEl = document.createElement("select");
 			selectEl.className = "juneau-view-bulk-select";
-			selectEl.setAttribute("aria-label", "Bulk action");
+			selectEl.setAttribute("aria-label", t("juneau.views.bulk.action", "Bulk action"));
 			const placeholder = document.createElement("option");
 			placeholder.value = "";
-			placeholder.textContent = "Choose an action\u2026";
+			placeholder.textContent = t("juneau.views.bulk.choose", "Choose an action\u2026");
 			selectEl.appendChild(placeholder);
 			actions.forEach(function (a) {
 				const opt = document.createElement("option");
@@ -6036,7 +6081,7 @@
 			goBtn = document.createElement("button");
 			goBtn.type = "button";
 			goBtn.className = "juneau-view-bulk-go";
-			goBtn.textContent = "Go";
+			goBtn.textContent = t("juneau.views.bulk.go", "Go");
 			goBtn.disabled = true;
 			selectEl.addEventListener("change", function () { goBtn.disabled = !selectEl.value; });
 			goBtn.addEventListener("click", function () {
@@ -6056,11 +6101,11 @@
 			const hidden = count > 0 ? groupHiddenSelected(table) : 0;
 			let summary = "";
 			if (count > 0) {
-				summary = hidden > 0 ? ANNOUNCE.selectedHidden(count, hidden) : (count + " selected \u00b7");
+				summary = hidden > 0 ? ANNOUNCE.selectedHidden(count, hidden) : t("juneau.views.bulk.selected", "{count} selected \u00b7", {count: count});
 			}
 			countEl.textContent = summary;
 			clearLink.hidden = count === 0;
-			if (actions.length === 1) actionTrigger.textContent = (actions[0].label || actions[0].id) + " selected (" + count + ")";
+			if (actions.length === 1) actionTrigger.textContent = t("juneau.views.bulk.actionSelected", "{label} selected ({count})", {label: actions[0].label || actions[0].id, count: count});
 		}
 		refresh(selectionState ? selectionState.selected.size : 0);
 
@@ -6165,7 +6210,7 @@
 			return;
 		}
 		const opts = {
-			title: String(action.confirmTitle || "Confirm").replace("{count}", String(ids.length)),
+			title: String(action.confirmTitle || t("juneau.views.confirm", "Confirm")).replace("{count}", String(ids.length)),
 			body: typeof action.confirm === "string" ? action.confirm : null,
 			items: rows,
 			confirmLabel: action.label || action.id,
@@ -6182,14 +6227,14 @@
 			return;
 		}
 		buildFallbackConfirmModal(opts, table, selectionState).catch(function (e) {
-			reportBulkFailure("E-JS-26", "bulk confirm dialog failed: '" + (e?.message || e) + "'", table);
+			reportBulkFailure("E-JS-26", t("juneau.views.bulk.confirmDialogFailed", "bulk confirm dialog failed: '{reason}'", {reason: String(e?.message || e)}), table);
 		});
 	}
 
 	/** Hands a confirmed bulk action to the executor; read at click time so the executor can change independently. */
 	function runBulkActionDeferred(action, table, ctx, selectionState, ids) {
 		runBulkAction(action, table, ctx, selectionState, ids).catch(function (e) {
-			reportBulkFailure("E-JS-26", "bulk action '" + action.id + "' failed: '" + (e?.message || e) + "'", table);
+			reportBulkFailure("E-JS-26", t("juneau.views.bulk.actionFailed", "bulk action '{id}' failed: '{reason}'", {id: String(action.id), reason: String(e?.message || e)}), table);
 		});
 	}
 
@@ -6217,7 +6262,7 @@
 			const dismissBtn = document.createElement("button");
 			dismissBtn.type = "button";
 			dismissBtn.className = "juneau-view-dialog-dismiss";
-			dismissBtn.setAttribute("aria-label", "Close");
+			dismissBtn.setAttribute("aria-label", t("juneau.views.close", "Close"));
 			dismissBtn.textContent = "\u00D7";
 			dismissBtn.addEventListener("click", function () { settle(false); popLayer(backdrop); });
 			header.appendChild(dismissBtn);
@@ -6240,7 +6285,7 @@
 			});
 			if (items.length > cap) {
 				const more = document.createElement("li");
-				more.textContent = "\u2026and " + (items.length - cap) + " more";
+				more.textContent = t("juneau.views.confirm.more", "\u2026and {count} more", {count: items.length - cap});
 				list.appendChild(more);
 			}
 			if (items.length) dialog.appendChild(list);
@@ -6250,7 +6295,7 @@
 			const cancelBtn = document.createElement("button");
 			cancelBtn.type = "button";
 			cancelBtn.className = "juneau-view-dialog-cancel";
-			cancelBtn.textContent = opts.cancelLabel || "Cancel";
+			cancelBtn.textContent = opts.cancelLabel || t("juneau.views.cancel", "Cancel");
 			cancelBtn.addEventListener("click", function () { settle(false); popLayer(backdrop); });
 			const confirmBtn = document.createElement("button");
 			confirmBtn.type = "button";
@@ -6280,9 +6325,9 @@
 	 * Counts of zero are omitted for the optional clauses so a clean run reads as just "Abort: 3 succeeded".
 	 */
 	function buildBulkSummaryMessage(label, succeeded, notFound, failedIds) {
-		let msg = label + ": " + succeeded + " succeeded";
-		if (notFound > 0) msg += ", " + notFound + " not found";
-		if (failedIds.length > 0) msg += ", " + failedIds.length + " failed (ids: " + failedIds.join(", ") + ")";
+		let msg = t("juneau.views.bulk.summary", "{label}: {succeeded} succeeded", {label: label, succeeded: succeeded});
+		if (notFound > 0) msg += ", " + t("juneau.views.bulk.summaryNotFound", "{count} not found", {count: notFound});
+		if (failedIds.length > 0) msg += ", " + t("juneau.views.bulk.summaryFailed", "{count} failed (ids: {ids})", {count: failedIds.length, ids: failedIds.join(", ")});
 		return msg;
 	}
 
@@ -6301,7 +6346,7 @@
 			const closeBtn = document.createElement("button");
 			closeBtn.type = "button";
 			closeBtn.className = "juneau-view-bulk-toast-close";
-			closeBtn.textContent = "Close";
+			closeBtn.textContent = t("juneau.views.close", "Close");
 			closeBtn.addEventListener("click", function () { toast.remove(); });
 			toast.appendChild(closeBtn);
 		}
@@ -6334,7 +6379,7 @@
 		return fetch(req.url, { method: req.method, headers: req.headers, body: req.body, credentials: "same-origin" })
 			.then(function (resp) {
 				if (resp.status === 404) return { status: "notFound" };
-				if (!resp.ok) return { status: "failed", message: "HTTP " + resp.status, httpStatus: resp.status };
+				if (!resp.ok) return { status: "failed", message: t("juneau.views.httpStatus", "HTTP {status}", {status: String(resp.status)}), httpStatus: resp.status };
 				return readBodyText(resp).then(function (text) { // NOSONAR javascript:S9381 - nested on purpose: the inner promise carries the response in scope and its outcome must settle before the outer step continues; flattening would reorder events
 					const result = parseActionResult(text);
 					// A bare 2xx (no typed result) is a success, exactly as the single-row path treats it.
@@ -6348,12 +6393,12 @@
 
 	/** One aggregate POST of `{ids, idempotencyKey}`; resolves to the parsed BulkResult, or null after reporting E-JS-26/27. */
 	async function submitAggregateBulk(action, table, ids) {
-		const where = "bulk action '" + action.id + "' on table '" + (table.id || table.dataset.juneauView || "") + "'";
+		const where = { id: String(action.id), table: String(table.id || table.dataset.juneauView || "") };
 		const idempotencyKey = typeof crypto !== "undefined" && crypto.randomUUID
 			? crypto.randomUUID() : Date.now() + "-" + Math.random(); // NOSONAR javascript:S2245 - not security-sensitive (idempotency-key fallback when crypto.randomUUID is unavailable)
 		const req = buildActionRequest(action, resolveCsrfToken(table), resolveCsrfHeaderName(table), null, null);
 		if (req.refuse) {
-			reportBulkFailure("E-JS-26", where + " failed: '" + actionRefusalMessage(req.reason) + "'", table);
+			reportBulkFailure("E-JS-26", t("juneau.views.bulk.tableActionFailed", "bulk action '{id}' on table '{table}' failed: '{reason}'", {...where, reason: actionRefusalMessage(req.reason)}), table);
 			return null;
 		}
 		let resp;
@@ -6363,16 +6408,16 @@
 				body: JSON.stringify({ ids: ids, idempotencyKey: idempotencyKey })
 			});
 		} catch (e) {
-			reportBulkFailure("E-JS-26", where + " failed: '" + (e?.message || "request failed") + "'", table);
+			reportBulkFailure("E-JS-26", t("juneau.views.bulk.tableActionFailed", "bulk action '{id}' on table '{table}' failed: '{reason}'", {...where, reason: String(e?.message || t("juneau.views.bulk.requestFailed", "request failed"))}), table);
 			return null;
 		}
 		if (!resp.ok) {
-			reportBulkFailure("E-JS-26", where + " failed: 'HTTP " + resp.status + "'", table);
+			reportBulkFailure("E-JS-26", t("juneau.views.bulk.tableActionFailed", "bulk action '{id}' on table '{table}' failed: '{reason}'", {...where, reason: t("juneau.views.httpStatus", "HTTP {status}", {status: String(resp.status)})}), table);
 			return null;
 		}
 		const body = parseJsonSafe(await readBodyText(resp));
 		if (body?.contractVersion !== JUNEAU_BULK_RESULT_CONTRACT_VERSION || !Array.isArray(body.succeeded) || !Array.isArray(body.notFound) || !Array.isArray(body.failed)) {
-			reportBulkFailure("E-JS-27", where + ": response is not a BulkResult (contractVersion '" + body?.contractVersion + "')", table);
+			reportBulkFailure("E-JS-27", t("juneau.views.bulk.notBulkResult", "bulk action '{id}' on table '{table}': response is not a BulkResult (contractVersion '{version}')", {...where, version: String(body?.contractVersion)}), table);
 			return null;
 		}
 		return body;
@@ -6501,9 +6546,9 @@
 				// was fully
 				// sent and processed, so this does NOT prove the write didn't land; re-enabling Confirm would hand
 				// the operator a one-click duplicate of a non-idempotent write.  Terminal + Close-only instead.
-				if (settleDialogResultHold(ctx, "terminal")) renderHeldResultNotice(ctx, REQUEST_UNCONFIRMED_NOTICE);
+				if (settleDialogResultHold(ctx, "terminal")) renderHeldResultNotice(ctx, REQUEST_UNCONFIRMED_NOTICE());
 				else renderActionRefusalFor(tr, action, "request-failed", ctx);
-				recordRunOutcome(ctx, { outcome: "unknown", message: REQUEST_UNCONFIRMED_NOTICE });   // after the paint: the paint records a refusal, and a lost response is not one
+				recordRunOutcome(ctx, { outcome: "unknown", message: REQUEST_UNCONFIRMED_NOTICE() });   // after the paint: the paint records a refusal, and a lost response is not one
 			})
 			.then(release, release);
 	}
@@ -6518,7 +6563,7 @@
 		const rowId = tr?.getAttribute ? tr.getAttribute(ROW_ID_ATTR) : null;
 		const req = buildActionRequest(
 			action, resolveCsrfToken(table), resolveCsrfHeaderName(table),
-			Object.assign(rowId == null ? {} : { targetId: rowId }, extra), rowDataForTr(ctx, tr));
+			{ ...(rowId == null ? {} : { targetId: rowId }), ...extra }, rowDataForTr(ctx, tr));
 		if (req.refuse) return Promise.resolve({ outcome: "refusal", message: actionRefusalMessage(req.reason) });
 		setRowInFlight(tr, true);
 		return fetch(req.url, { method: req.method, headers: req.headers, body: req.body, credentials: "same-origin" })
@@ -6537,7 +6582,7 @@
 				});
 			}, function () {
 				setRowInFlight(tr, false);
-				return { outcome: "unknown", message: REQUEST_UNCONFIRMED_NOTICE };
+				return { outcome: "unknown", message: REQUEST_UNCONFIRMED_NOTICE() };
 			});
 	}
 
@@ -6622,8 +6667,8 @@
 			}
 			if (result.contractVersion != null && result.contractVersion !== JUNEAU_ACTION_RESULT_CONTRACT_VERSION) {
 				const o = { outcome: "unknown",
-					message: "action-result contract mismatch (page='" + result.contractVersion +
-						"', runtime='" + JUNEAU_ACTION_RESULT_CONTRACT_VERSION + "')" };
+					message: t("juneau.views.actionResult.contractMismatch", "action-result contract mismatch (page='{page}', runtime='{runtime}')",
+						{page: String(result.contractVersion), runtime: String(JUNEAU_ACTION_RESULT_CONTRACT_VERSION)}) };
 				// same family as the contract-mismatch terminal - the mismatch text is carried into the dialog notice
 				// verbatim.
 				recordRunOutcome(ctx, o);
@@ -6676,9 +6721,9 @@
 	 * Confirm must not re-enable.  Unheld, it falls back to today's honest non-optimistic `unknown` render.
 	 */
 	function settleBodyReadFailure(action, table, tr, ctx) {
-		recordRunOutcome(ctx, { outcome: "unknown", message: BODY_UNREADABLE_NOTICE });
-		if (settleDialogResultHold(ctx, "terminal")) renderHeldResultNotice(ctx, BODY_UNREADABLE_NOTICE);
-		else renderActionOutcomeFor(tr, { outcome: "unknown", message: BODY_UNREADABLE_NOTICE }, ctx);
+		recordRunOutcome(ctx, { outcome: "unknown", message: BODY_UNREADABLE_NOTICE() });
+		if (settleDialogResultHold(ctx, "terminal")) renderHeldResultNotice(ctx, BODY_UNREADABLE_NOTICE());
+		else renderActionOutcomeFor(tr, { outcome: "unknown", message: BODY_UNREADABLE_NOTICE() }, ctx);
 	}
 
 	/** Reads a fetch Response body as text, defensively (a stubbed/absent body resolves to "" rather than throwing). */
@@ -6857,8 +6902,8 @@
 		const banner = ribbonBanner(ctx, "juneau-view-ribbon-action-refusal", "ribbon-action-refusal");
 		if (! banner) return;
 		banner.setAttribute("role", "alert");
-		banner.textContent = "Action '" + (actionDisplayName(action) || "action") + "' not sent: "
-			+ actionRefusalMessage(reason) + ".";
+		banner.textContent = t("juneau.views.refusal.actionNotSent", "Action '{name}' not sent: {reason}.",
+			{name: actionDisplayName(action) || t("juneau.views.actionNoun", "action"), reason: actionRefusalMessage(reason)});
 	}
 
 	/** The row-less twin of renderActionOutcome: a VISIBLE settled outcome in the ribbon-anchored host. */
@@ -7174,8 +7219,8 @@
 				const cancel = document.createElement("button");
 				cancel.type = "button";
 				cancel.className = "juneau-view-job-cancel";
-				cancel.textContent = "Cancel";
-				cancel.setAttribute("aria-label", "Cancel " + (actionDisplayName(action) || "job"));
+				cancel.textContent = t("juneau.views.cancel", "Cancel");
+				cancel.setAttribute("aria-label", t("juneau.views.job.cancelNamed", "Cancel {name}", {name: actionDisplayName(action) || t("juneau.views.job.noun", "job")}));
 				cancel.addEventListener("click", function () {
 					if (cancel.disabled) return;
 					cancel.disabled = true;   // one cancel request per click; only a failed request hands the button back
@@ -7246,13 +7291,13 @@
 		const host = jobHostFor(tr, ctx);
 		if (typeof EventSource === "undefined") {
 			// No SSE transport in this browser - a visible, non-optimistic outcome; polling was never frozen.
-			if (paint) host.outcome({ outcome: "unknown", message: "live progress is unavailable in this browser" });
+			if (paint) host.outcome({ outcome: "unknown", message: t("juneau.views.job.noEventSource", "live progress is unavailable in this browser") });
 			endJobHooks(hooks, "error", null, { reason: "no-event-source" });
 			return null;
 		}
 		if (!isTrustedJobUrl(started.streamUrl)) {
 			if (paint) host.outcome({ outcome: "unknown",
-				message: "the job started, but its progress URL is not on this site, so progress is not shown" });
+				message: t("juneau.views.job.untrustedStream", "the job started, but its progress URL is not on this site, so progress is not shown") });
 			endJobHooks(hooks, "error", null, { reason: "untrusted-stream-url" });
 			return null;
 		}
@@ -7260,7 +7305,7 @@
 		try {
 			es = o.fromStart ? new EventSource(jobHistoryUrl(started.streamUrl)) : new EventSource(started.streamUrl);
 		} catch (e) { // NOSONAR javascript:S2486 - the failure is an expected outcome here and the fallback handles it
-			if (paint) host.outcome({ outcome: "unknown", message: "the progress stream could not be opened" });
+			if (paint) host.outcome({ outcome: "unknown", message: t("juneau.views.job.streamOpenFailed", "the progress stream could not be opened") });
 			endJobHooks(hooks, "error", null, { reason: "stream-failed" });
 			return null;
 		}
@@ -7301,7 +7346,7 @@
 		es.addEventListener("result", function (e) {
 			const result = parseActionResult(e.data);
 			const first = ! st.settled;
-			finish(result, { outcome: "unknown", message: "the job produced no readable result" });
+			finish(result, { outcome: "unknown", message: t("juneau.views.job.noReadableResult", "the job produced no readable result") });
 			if (first) publishJobEvent(started, "result", result);   // after finish(): the row has settled before any subscriber reacts
 			if (first && hooks) {
 				if (result) callJobHook(hooks, "onResult", result);
@@ -7310,12 +7355,12 @@
 		});
 		es.addEventListener("error", function () {
 			if (o.tolerateReconnect && es.readyState === 0) return;   // CONNECTING: the browser is reconnecting
-			if (finish(null, { outcome: "unknown", message: "the progress stream was interrupted" }))
+			if (finish(null, { outcome: "unknown", message: t("juneau.views.job.streamInterrupted", "the progress stream was interrupted") }))
 				endJobHooks(hooks, "error", null, { reason: "stream-interrupted" });
 		});
 		if (o.signal && typeof o.signal.addEventListener === "function") {
 			const abort = function () {
-				if (finish(null, { outcome: "unknown", message: "the progress stream was closed" }))
+				if (finish(null, { outcome: "unknown", message: t("juneau.views.job.streamClosed", "the progress stream was closed") }))
 					endJobHooks(hooks, "error", null, { reason: "aborted" });
 			};
 			if (o.signal.aborted) abort();
@@ -7340,8 +7385,8 @@
 		if (! result) { paint({ outcome: "unknown" }); return; }
 		if (result.contractVersion != null && result.contractVersion !== JUNEAU_ACTION_RESULT_CONTRACT_VERSION) {
 			paint({ outcome: "unknown",
-				message: "action-result contract mismatch (page='" + result.contractVersion +
-					"', runtime='" + JUNEAU_ACTION_RESULT_CONTRACT_VERSION + "')" });
+				message: t("juneau.views.actionResult.contractMismatch", "action-result contract mismatch (page='{page}', runtime='{runtime}')",
+					{page: String(result.contractVersion), runtime: String(JUNEAU_ACTION_RESULT_CONTRACT_VERSION)}) });
 			return;
 		}
 		const outcome = normalizeOutcome(result);
@@ -7552,7 +7597,7 @@
 		const toast = document.createElement("div");
 		toast.className = "juneau-view-bulk-toast jc-export-toast " + (o.error ? "juneau-view-bulk-toast-alert" : "juneau-view-bulk-toast-status");
 		toast.setAttribute("role", "group");
-		toast.setAttribute("aria-label", "Export");
+		toast.setAttribute("aria-label", t("juneau.views.export.label", "Export"));
 		const text = document.createElement("span");
 		text.className = "jc-export-toast-text";
 		text.textContent = message;
@@ -7562,7 +7607,7 @@
 			const cancelBtn = document.createElement("button");
 			cancelBtn.type = "button";
 			cancelBtn.className = "jc-export-toast-cancel";
-			cancelBtn.textContent = "Cancel";
+			cancelBtn.textContent = t("juneau.views.cancel", "Cancel");
 			cancelBtn.addEventListener("click", function () {
 				cancelBtn.disabled = true;
 				o.cancel();
@@ -7576,14 +7621,14 @@
 			link.setAttribute("href", o.download);
 			link.setAttribute("download", "");
 			link.rel = "noopener";
-			link.textContent = "Download";
+			link.textContent = t("juneau.views.download", "Download");
 			toast.appendChild(link);
 			handle.download = link;
 		}
 		const closeBtn = document.createElement("button");
 		closeBtn.type = "button";
 		closeBtn.className = "juneau-view-bulk-toast-close";
-		closeBtn.textContent = "Close";
+		closeBtn.textContent = t("juneau.views.close", "Close");
 		closeBtn.addEventListener("click", function () {
 			toast.remove();
 			if (ctx._exportToast === handle) {
@@ -7613,7 +7658,7 @@
 
 	/** Reports a failed export to the live region and the toast. */
 	function failExport(ctx, message) {
-		const msg = "Export failed: " + message;
+		const msg = t("juneau.views.export.failed", "Export failed: {reason}", {reason: String(message)});
 		announce(ctx.table, msg);
 		showExportToast(ctx, msg, { error: true });
 	}
@@ -7905,7 +7950,7 @@
 			ta.select();
 		}
 		let ok = false;
-		try { ok = document.execCommand("copy") === true; } catch (e) { ok = false; } // NOSONAR javascript:S2486 -- a refused copy is reported to the user
+		try { ok = document.execCommand("copy") === true; } catch (e) { ok = false; } // NOSONAR javascript:S2486 -- a refused copy is reported to the user; javascript:S1874 -- execCommand is the only copy fallback where navigator.clipboard is unavailable
 		ta.remove();
 		if (prev && typeof prev.focus === "function") {
 			prev.focus();
@@ -7973,7 +8018,7 @@
 			try {
 				saveExportBlob(new Blob([text], { type: "text/csv;charset=utf-8" }), copyFilename(ctx.viewDef, new Date()));
 			} catch (e) { // NOSONAR javascript:S2486 -- a failed download is reported to the user via copyReport
-				copyReport(ctx, "Download failed.", true);
+				copyReport(ctx, t("juneau.views.copy.downloadFailed", "Download failed."), true);
 				return;
 			}
 			copyReport(ctx, copyResultText(plan, ANNOUNCE.verbDownloaded, kind), false);
@@ -8099,10 +8144,10 @@
 		runningToast = showExportToast(ctx, label, { cancel: function () {
 			const csrf = resolveServerCsrf(ctx.table);
 			const req = buildJobCancelRequest(started.cancelUrl, csrf ? csrf.token : null, csrf ? csrf.headerName : null);
-			if (req.refuse) { cancelNotSent("The cancel request was not sent; the export is still running."); return; }
+			if (req.refuse) { cancelNotSent(t("juneau.views.export.cancelNotSent", "The cancel request was not sent; the export is still running.")); return; }
 			fetch(req.url, { method: req.method, headers: req.headers, body: req.body, credentials: "same-origin" })
-				.then(function (resp) { if (resp?.ok === false) cancelNotSent("The cancel request failed; the export is still running."); },
-					function () { cancelNotSent("The cancel request failed; the export is still running."); });
+				.then(function (resp) { if (resp?.ok === false) cancelNotSent(t("juneau.views.export.cancelFailed", "The cancel request failed; the export is still running.")); },
+					function () { cancelNotSent(t("juneau.views.export.cancelFailed", "The cancel request failed; the export is still running.")); });
 		} });
 		const action = { id: "export", onSuccess: "none" };
 		startJobStream(started, action, ctx.table, null, ctx, {
@@ -8111,7 +8156,7 @@
 			hooks: {
 				onProgress: function (data) {
 					if (!settled && ctx._exportToast?.text) {
-						ctx._exportToast.text.textContent = "Exporting " + String(data);
+						ctx._exportToast.text.textContent = t("juneau.views.export.progress", "Exporting {progress}", {progress: String(data)});
 					}
 				},
 				onResult: function (result) {
@@ -8120,20 +8165,20 @@
 					if (outcome === "success") {
 						const row = result?.row || {};
 						const url = row.downloadUrl;
-						if (!isTrustedJobUrl(url)) { failExport(ctx, "unexpected download address"); return; }
+						if (!isTrustedJobUrl(url)) { failExport(ctx, t("juneau.views.export.badDownloadUrl", "unexpected download address")); return; }
 						const n = Number(row.rows);
 						showExportToast(ctx, ANNOUNCE.exportReady(n), { download: url });
 						announce(ctx.table, ANNOUNCE.exportReadyLink);
 					} else if (outcome === "cancelled" || outcome === "cancelled-after-effect") {
-						showExportToast(ctx, "Export cancelled", {});
-						announce(ctx.table, "Export cancelled");
+						showExportToast(ctx, t("juneau.views.export.cancelled", "Export cancelled"), {});
+						announce(ctx.table, t("juneau.views.export.cancelled", "Export cancelled"));
 					} else {
-						failExport(ctx, result?.message ? String(result.message) : "the export did not finish");
+						failExport(ctx, result?.message ? String(result.message) : t("juneau.views.export.unfinished", "the export did not finish"));
 					}
 				},
 				onEnd: function (x) {
 					if (!settled && x?.state === "error" && x?.error?.reason !== "aborted") {
-						failExport(ctx, "the progress stream ended early");
+						failExport(ctx, t("juneau.views.export.streamEnded", "the progress stream ended early"));
 					}
 					ctx.exportJobActive = false;
 					ctx.exportBusy = false;
@@ -8152,11 +8197,11 @@
 			return;
 		}
 		const keys = exportColumnKeys(ctx);
-		if (!keys.length) { failExport(ctx, "no columns to export"); return; }
+		if (!keys.length) { failExport(ctx, t("juneau.views.export.noColumns", "no columns to export")); return; }
 		const req = buildExportRequest(ctx, viewDef, format, keys);
 		ctx.exportBusy = true;
 		setExportBusy(ctx, true);
-		announce(ctx.table, "Exporting");
+		announce(ctx.table, t("juneau.views.export.exporting", "Exporting"));
 		fetch(req.url, { method: "POST", headers: req.headers, body: req.body, credentials: "same-origin" }).then(function (res) {
 			if (res.status === 202) {
 				return res.json().then(function (ref) { followExportJob(ctx, ref); }); // NOSONAR javascript:S9381 - nested on purpose: the inner promise carries the response in scope and its outcome must settle before the outer step continues; flattening would reorder events
@@ -8166,18 +8211,18 @@
 			}
 			const cd = res.headers?.get ? res.headers.get("Content-Disposition") : null;
 			if (!cd) {
-				throw new Error("unexpected response");
+				throw new Error(t("juneau.views.export.unexpectedResponse", "unexpected response"));
 			}
 			return res.blob().then(function (blob) {
 				saveExportBlob(blob, exportFilenameFrom(cd, viewDef, format));
 				announce(ctx.table, ANNOUNCE.exportReady(Number.NaN));
 			});
 		}).catch(function (err) {
-			failExport(ctx, err?.message ? err.message : "unknown error");
+			failExport(ctx, err?.message ? err.message : t("juneau.views.export.unknownError", "unknown error"));
 		}).then(function () {
 			if (!ctx.exportJobActive) { ctx.exportBusy = false; setExportBusy(ctx, false); }
 		}).catch(function (err) {
-			failExport(ctx, err?.message ? err.message : "unknown error");   // the busy reset itself threw: still end loud
+			failExport(ctx, err?.message ? err.message : t("juneau.views.export.unknownError", "unknown error"));   // the busy reset itself threw: still end loud
 		});
 	}
 
@@ -8191,7 +8236,7 @@
 	 */
 	function cancelJob(started, table, hostOrTr, action, quiet) {
 		const host = typeof hostOrTr?.container === "function" ? hostOrTr : jobHostFor(hostOrTr, null);
-		const cancelAction = { id: "cancel", label: "Cancel" };
+		const cancelAction = { id: "cancel", label: t("juneau.views.cancel", "Cancel") };
 		const req = buildJobCancelRequest(started?.cancelUrl, resolveCsrfToken(table), resolveCsrfHeaderName(table));
 		if (req.refuse) {
 			if (! quiet) {
@@ -8297,7 +8342,7 @@
 		const release = holdRun(ctx);   // a renderer-driven prompt has no dialog on this ctx, so the run is held open here
 		confirmPipeline({
 			title: modal.title,
-			confirmLabel: action.confirmLabel || action.label || "Confirm",
+			confirmLabel: action.confirmLabel || action.label || t("juneau.views.confirm", "Confirm"),
 			tone: action.tone,
 			rows: rowData ? [rowData] : [],
 			labelField: ctx?.selectionState?.labelField ?? (table?.getAttribute?.(SELECT_LABEL_FIELD_ATTR) || null),
@@ -8355,9 +8400,8 @@
 						if (payload.contractVersion !== JUNEAU_DIALOG_FORM_CONTRACT_VERSION
 							|| payload.form.contractVersion !== JUNEAU_DIALOG_FORM_CONTRACT_VERSION) {
 							renderActionOutcomeFor(tr, { outcome: "refusal",
-								message: "dialog-form contract mismatch (modal='" + payload.contractVersion +
-									"', form='" + payload.form.contractVersion + "', runtime='" +
-									JUNEAU_DIALOG_FORM_CONTRACT_VERSION + "')" }, ctx);
+								message: t("juneau.views.dialogForm.contractMismatch", "dialog-form contract mismatch (modal='{modal}', form='{form}', runtime='{runtime}')",
+									{modal: String(payload.contractVersion), form: String(payload.form.contractVersion), runtime: String(JUNEAU_DIALOG_FORM_CONTRACT_VERSION)}) }, ctx);
 							return;
 						}
 					}
@@ -8518,12 +8562,12 @@
 		if (figure) header.appendChild(figure);
 		const title = document.createElement("h2");
 		title.className = "juneau-view-dialog-title";
-		title.textContent = (modal?.title) || (action?.confirm || action?.label || action?.id) || "Confirm";
+		title.textContent = (modal?.title) || (action?.confirm || action?.label || action?.id) || t("juneau.views.confirm", "Confirm");
 		header.appendChild(title);
 		const dismissBtn = document.createElement("button");
 		dismissBtn.type = "button";
 		dismissBtn.className = "juneau-view-dialog-dismiss";
-		dismissBtn.setAttribute("aria-label", "Close");
+		dismissBtn.setAttribute("aria-label", t("juneau.views.close", "Close"));
 		dismissBtn.dataset.testid = "dialog-dismiss";
 		dismissBtn.textContent = "\u00D7";
 		header.appendChild(dismissBtn);
@@ -8564,11 +8608,11 @@
 		const cancelBtn = document.createElement("button");
 		cancelBtn.type = "button";
 		cancelBtn.className = "juneau-view-dialog-cancel";
-		cancelBtn.textContent = "Cancel";
+		cancelBtn.textContent = t("juneau.views.cancel", "Cancel");
 		const confirmBtn = document.createElement("button");
 		confirmBtn.type = "button";
 		confirmBtn.className = "juneau-view-dialog-confirm";
-		confirmBtn.textContent = modal?.confirmLabel || action?.confirmLabel || action?.label || "Confirm";
+		confirmBtn.textContent = modal?.confirmLabel || action?.confirmLabel || action?.label || t("juneau.views.confirm", "Confirm");
 		if ((modal?.tone || action?.tone) === "danger") {
 			confirmBtn.classList.add("juneau-view-dialog-confirm-danger");
 			dialog.classList.add("juneau-view-dialog-danger");
@@ -8802,7 +8846,7 @@
 			const banner = ribbonBanner(ctx, "juneau-view-ribbon-action-refusal", "ribbon-action-refusal");
 			if (banner) {
 				banner.setAttribute("role", "alert");
-				banner.textContent = "Action '" + String(actionId) + "' is not available.";
+				banner.textContent = t("juneau.views.refusal.actionUnavailable", "Action '{id}' is not available.", {id: String(actionId)});
 			}
 			return;
 		}
@@ -8880,9 +8924,10 @@
 	 * reason text).
 	 */
 	function renderDialogActionRefusal(actionId, reason) {
-		const suffix = reason == null ? "" : ": " + String(reason);
 		renderTopDialogNotice("juneau-view-dialog-action-refusal", "dialog-action-refusal",
-			"Action '" + String(actionId) + "' is not available" + suffix + ".");
+			reason == null
+				? t("juneau.views.refusal.actionUnavailable", "Action '{id}' is not available.", {id: String(actionId)})
+				: t("juneau.views.refusal.actionUnavailableReason", "Action '{id}' is not available: {reason}.", {id: String(actionId), reason: String(reason)}));
 	}
 
 	/** Paints the depth-cap refusal into the CURRENT top dialog, not a row-cell banner behind two backdrops. */
@@ -8890,8 +8935,8 @@
 		// The page-wide ceiling tripped for a ctx that is itself under its own cap: say so, and do not paint into a
 		// dialog that belongs to another host.
 		const text = dialogLayerCount(ctx) < MAX_DIALOG_DEPTH
-			? "Too many dialogs are open on this page."
-			: "Only " + MAX_DIALOG_DEPTH + " stacked dialogs are supported.";
+			? t("juneau.views.dialog.tooMany", "Too many dialogs are open on this page.")
+			: t("juneau.views.dialog.depthLimit", "Only {max} stacked dialogs are supported.", {max: MAX_DIALOG_DEPTH});
 		recordRunOutcome(ctx, { outcome: "refusal", message: text });
 		const cls = "juneau-view-dialog-depth-refusal", testid = "dialog-depth-refusal";
 		if (! ctx || ctx._dialogStack?.length) { renderTopDialogNotice(cls, testid, text, ctx); return; }
@@ -9094,11 +9139,11 @@
 	/** Validates the `pattern`/`maxLength` rules against a non-blank text-ish control value. */
 	function validateTextControlValue(value, max, pat) {
 		if (typeof max === "number" && max > 0 && value.length > max)
-			return "Must be at most " + max + " characters.";
+			return tn("juneau.views.validate.maxLength", max, {one: "Must be at most {count} character.", other: "Must be at most {count} characters."});
 		if (pat) {
 			let re = null;
 			try { re = new RegExp(pat); } catch (e) { re = null; }   // NOSONAR javascript:S2486 -- FAIL-OPEN on a pattern the browser regex engine cannot compile (Java-only syntax)
-			if (re && ! re.test(value)) return "Value is not in the expected format.";
+			if (re && ! re.test(value)) return t("juneau.views.validate.format", "Value is not in the expected format.");
 		}
 		return null;
 	}
@@ -9108,12 +9153,12 @@
 		const tag = el.tagName ? String(el.tagName).toLowerCase() : "";
 		const required = !! el.required || (el.getAttribute?.("aria-required") === "true");
 		if (tag === "input" && String(el.type).toLowerCase() === "checkbox")
-			return (required && ! el.checked) ? "This must be checked." : null;
+			return (required && ! el.checked) ? t("juneau.views.validate.checked", "This must be checked.") : null;
 		const value = el.value != null ? String(el.value) : "";
-		if (required && value.trim() === "") return "This field is required.";
+		if (required && value.trim() === "") return t("juneau.views.validate.required", "This field is required.");
 		if (value === "") return null;
 		if (tag === "input" && String(el.type).toLowerCase() === "date")
-			return isRealIsoDate(value) ? null : "Enter a valid date (yyyy-mm-dd).";
+			return isRealIsoDate(value) ? null : t("juneau.views.validate.date", "Enter a valid date (yyyy-mm-dd).");
 		return validateTextControlValue(value, el.maxLength, el.dataset?.juneauPattern ?? null);
 	}
 
@@ -9225,7 +9270,7 @@
 	function buildDialogStepRail(steps) {
 		const rail = document.createElement("ol");
 		rail.className = "juneau-view-dialog-steps";
-		rail.setAttribute("aria-label", "Steps");
+		rail.setAttribute("aria-label", t("juneau.views.dialog.steps", "Steps"));
 		const items = steps.map(function (st) {
 			const li = document.createElement("li");
 			li.className = "juneau-view-dialog-step";
@@ -9285,7 +9330,7 @@
 			backBtn = document.createElement("button");
 			backBtn.type = "button";
 			backBtn.className = "juneau-view-dialog-back";
-			backBtn.textContent = "Back";
+			backBtn.textContent = t("juneau.views.dialog.back", "Back");
 			backBtn.hidden = true;
 			actions.insertBefore(backBtn, ui.confirmBtn);
 			backBtn.addEventListener("click", function () { if (stepIndex > 0) { stepIndex--; renderStep(); } });
@@ -9330,7 +9375,7 @@
 			const titleEl = ui.dialog.querySelector(".juneau-view-dialog-title");
 			if (titleEl && st.title != null) titleEl.textContent = String(st.title);
 			const last = stepIndex === steps.length - 1;
-			let confirmText = last ? finalLabel : "Next";
+			let confirmText = last ? finalLabel : t("juneau.views.dialog.next", "Next");
 			if (st.confirmLabel != null) confirmText = String(st.confirmLabel);
 			ui.confirmBtn.textContent = confirmText;
 			backBtn.hidden = stepIndex === 0;
@@ -9524,20 +9569,20 @@
 	const DIALOG_RESULT_NOTICE_TESTID = "dialog-result-notice";
 
 	/** Network-reject wording: the request WAS sent, so the outcome is ambiguous rather than a plain "try again". */
-	const REQUEST_UNCONFIRMED_NOTICE =
-		"The request was sent but no response came back.  It may or may not have been applied - re-check before retrying.";
+	const REQUEST_UNCONFIRMED_NOTICE = () =>
+		t("juneau.views.notice.requestUnconfirmed", "The request was sent but no response came back.  It may or may not have been applied - re-check before retrying.");
 
 	/** Wording for a body-read failure: headers arrived, so the server answered; only the body was unreadable. */
-	const BODY_UNREADABLE_NOTICE =
-		"The server answered but the response body could not be read.  The action may or may not have been applied.";
+	const BODY_UNREADABLE_NOTICE = () =>
+		t("juneau.views.notice.bodyUnreadable", "The server answered but the response body could not be read.  The action may or may not have been applied.");
 
 	/** the write COMMITTED and only the follow-up read failed - nothing here casts doubt on the write. */
-	const RESULT_FORM_UNAVAILABLE_NOTICE =
-		"The action completed, but its result could not be loaded.";
+	const RESULT_FORM_UNAVAILABLE_NOTICE = () =>
+		t("juneau.views.notice.resultUnavailable", "The action completed, but its result could not be loaded.");
 
 	/** a well-formed payload of the FORBIDDEN shape - a consumer authoring bug, diagnosed as one. */
-	const RESULT_FORM_REFUSED_NOTICE =
-		"The action completed, but its result was not shown: a result form must not carry inputs.";
+	const RESULT_FORM_REFUSED_NOTICE = () =>
+		t("juneau.views.notice.resultRefused", "The action completed, but its result was not shown: a result form must not carry inputs.");
 
 	/** Paints (or OVERWRITES) the one in-dialog held-outcome notice, through the shared top-dialog notice painter. */
 	function renderHeldResultNotice(ctx, text) {
@@ -9591,7 +9636,7 @@
 		close.type = "button";
 		close.className = "juneau-view-dialog-close";
 		close.dataset.testid = "dialog-result-close";
-		close.textContent = "Close";
+		close.textContent = t("juneau.views.close", "Close");
 		close.addEventListener("click", function () { closeActionDialog(ctx); });
 		actions.appendChild(close);
 		dialog.appendChild(actions);
@@ -9804,8 +9849,7 @@
 			el.setAttribute("role", "status");
 			host.appendChild(el);
 		}
-		el.textContent = "This action returned a result to show, but its dialog did not opt in to staying open"
-			+ " (ModalDef.keepOpenOnSubmit), so the result was not shown.";
+		el.textContent = t("juneau.views.notice.resultNotShown", "This action returned a result to show, but its dialog did not opt in to staying open (ModalDef.keepOpenOnSubmit), so the result was not shown.");
 	}
 
 	/** Whether `kind` is a legal ModalDef.Field display kind (the frozen 2-token allowlist: text, code). */
@@ -9823,7 +9867,7 @@
 		btn.type = "button";
 		btn.className = "juneau-view-dialog-field-copy";
 		btn.dataset.testid = "dialog-field-copy";
-		btn.textContent = "Copy";
+		btn.textContent = t("juneau.views.dialog.copy", "Copy");
 		btn.addEventListener("click", function () {
 			const clip = (typeof navigator === "undefined") ? null : navigator?.clipboard;
 			if (typeof clip?.writeText !== "function") return;
@@ -9892,7 +9936,7 @@
 		removeDialogActionsRow(dialog);
 		teardownCommittedWriteBody(dialog);
 		const title = dialog.querySelector ? dialog.querySelector(".juneau-view-dialog-title") : null;
-		if (title) title.textContent = isBlankToken(modal?.title) ? "Done" : String(modal.title);
+		if (title) title.textContent = isBlankToken(modal?.title) ? t("juneau.views.dialog.done", "Done") : String(modal.title);
 		if (modal?.fields?.length)
 			dialog.appendChild(buildModalFieldList(modal.fields));
 		const actions = document.createElement("div");
@@ -9901,7 +9945,7 @@
 		close.type = "button";
 		close.className = "juneau-view-dialog-close";
 		close.dataset.testid = "dialog-receipt-close";
-		close.textContent = "Close";
+		close.textContent = t("juneau.views.close", "Close");
 		// The WHOLE stack, not this one layer: a terminal receipt for a committed write must not drop the operator
 		// back onto the now-stale parent dialog underneath, showing pre-write values for a write that committed.
 		close.addEventListener("click", function () { closeActionDialog(ctx); });
@@ -9935,14 +9979,14 @@
 			teardownCommittedWriteBody(dialog);   // post-commit surface: the submitted inputs come out
 			if (settleDialogResultHold(ctx, "terminal")) renderHeldResultNotice(ctx, text);
 		}
-		if (!isTrustedJobUrl(url)) { resultFormTerminal(RESULT_FORM_UNAVAILABLE_NOTICE); return; }   // a body-supplied URL: same trust as the job URLs
+		if (!isTrustedJobUrl(url)) { resultFormTerminal(RESULT_FORM_UNAVAILABLE_NOTICE()); return; }   // a body-supplied URL: same trust as the job URLs
 		fetch(url, { method: "GET", credentials: "same-origin", headers: { "Accept": "application/json" } })
 			.then(function (resp) {
-				if (! resp?.ok) { resultFormTerminal(RESULT_FORM_UNAVAILABLE_NOTICE); return null; }
+				if (! resp?.ok) { resultFormTerminal(RESULT_FORM_UNAVAILABLE_NOTICE()); return null; }
 				return readBodyText(resp).then(function (text) { // NOSONAR javascript:S9381 - nested on purpose: the inner promise carries the response in scope and its outcome must settle before the outer step continues; flattening would reorder events
 					const payload = parseJsonSafe(text);
-					if (! payload) { resultFormTerminal(RESULT_FORM_UNAVAILABLE_NOTICE); return; }
-					if (payload.form) { resultFormTerminal(RESULT_FORM_REFUSED_NOTICE); return; }
+					if (! payload) { resultFormTerminal(RESULT_FORM_UNAVAILABLE_NOTICE()); return; }
+					if (payload.form) { resultFormTerminal(RESULT_FORM_REFUSED_NOTICE()); return; }
 					if (! settleDialogResultHold(ctx, "receipt")) return;   // the layer went away mid-GET
 					paintDialogReceipt(dialog, payload, ctx);
 				});
@@ -9952,7 +9996,7 @@
 				// last `.catch(` to the end and requires the SETTLE inside it, because a `.catch` that merely logs
 				// would satisfy a bare "has a catch" check while leaving the hold uncleared on a committed write.
 				teardownCommittedWriteBody(dialog);
-				if (settleDialogResultHold(ctx, "terminal")) renderHeldResultNotice(ctx, RESULT_FORM_UNAVAILABLE_NOTICE);
+				if (settleDialogResultHold(ctx, "terminal")) renderHeldResultNotice(ctx, RESULT_FORM_UNAVAILABLE_NOTICE());
 			});
 	}
 
@@ -10027,8 +10071,8 @@
 	/** The visible over-cap refusal: the child does not open, and the operator is told why. */
 	function renderDialogDraftRefusal(actionId, ctx) {
 		renderTopDialogNotice("juneau-view-dialog-action-refusal", "dialog-action-refusal",
-			"Action '" + String(actionId) + "' was not opened: its form draft exceeds "
-			+ MAX_DRAFT_QUERY_BYTES + " bytes.", ctx);
+			t("juneau.views.refusal.draftTooLarge", "Action '{id}' was not opened: its form draft exceeds {max} bytes.",
+				{id: String(actionId), max: String(MAX_DRAFT_QUERY_BYTES)}), ctx);
 	}
 
 	/** Renders a VISIBLE row-action refusal (anti-silent-degradation) into the row's actions cell. */
@@ -10043,8 +10087,8 @@
 			cell.appendChild(banner);
 		}
 		// Widened read (label, then title, then id) so an action carrying only `title` names itself here too.
-		const name = actionDisplayName(action) || "action";
-		banner.textContent = "Action '" + name + "' not sent: " + actionRefusalMessage(reason) + ".";
+		const name = actionDisplayName(action) || t("juneau.views.actionNoun", "action");
+		banner.textContent = t("juneau.views.refusal.actionNotSent", "Action '{name}' not sent: {reason}.", {name: name, reason: actionRefusalMessage(reason)});
 	}
 
 	/**
@@ -10241,7 +10285,7 @@
 		if (headRow && (findRowDetailTemplate(table) || wantsFoldControl(ctx.viewDef)) && !headRow.querySelector(".juneau-view-detail-th")) {
 			const dcTh = document.createElement("th");
 			dcTh.className = "juneau-view-detail-th";
-			dcTh.setAttribute("aria-label", "Expand");
+			dcTh.setAttribute("aria-label", t("juneau.views.expandHeader", "Expand"));
 			headRow.insertBefore(dcTh, headRow.firstChild);
 		}
 		if (ctx.selectionState) {
@@ -10249,7 +10293,7 @@
 			if (row && !row.querySelector(".juneau-view-select-th")) {
 				const selTh = document.createElement("th");
 				selTh.className = "juneau-view-select-th";
-				selTh.setAttribute("aria-label", "Select");
+				selTh.setAttribute("aria-label", t("juneau.views.selectHeader", "Select"));
 				const after = row.querySelector(".juneau-view-detail-th");
 				row.insertBefore(selTh, after ? after.nextSibling : row.firstChild);
 			}
@@ -11414,7 +11458,7 @@
 				} else if (!region.getAttribute("tabindex")) {
 					region.setAttribute("tabindex", "0");
 				}
-				region.setAttribute("aria-label", tall ? TABLE_SCROLL_LABEL_ANY : TABLE_SCROLL_LABEL);
+				region.setAttribute("aria-label", tall ? TABLE_SCROLL_LABEL_ANY() : TABLE_SCROLL_LABEL());
 			} else {
 				region.removeAttribute("tabindex");
 				region.removeAttribute("aria-label");
@@ -11535,7 +11579,7 @@
 
 	function layoutColgroup(table) {
 		return Array.prototype.find.call(table.childNodes || [], function (n) {
-			return n.nodeType === 1 && n.tagName === "COLGROUP" && n.hasAttribute(COL_GROUP_ATTR);
+			return n.nodeType === 1 && n.tagName === "COLGROUP" && n.hasAttribute(COL_GROUP_ATTR); // NOSONAR javascript:S7761 - attribute API kept: the name is a shared constant also used by the setter, and .dataset would need a camelCase mapping of it
 		}) || null;
 	}
 
@@ -11878,7 +11922,7 @@
 		handle.className = COL_HANDLE;
 		handle.setAttribute("role", "separator");
 		handle.setAttribute("aria-orientation", "vertical");
-		handle.setAttribute("aria-label", "Resize " + (entry.def.title || entry.th?.textContent?.trim() || entry.key));
+		handle.setAttribute("aria-label", t("juneau.views.resizeColumn", "Resize {column}", {column: entry.def.title || entry.th?.textContent?.trim() || entry.key}));
 		handle.setAttribute("tabindex", "-1");
 		handle.addEventListener("click", layoutStopPropagation);
 		handle.addEventListener("dblclick", function (e) {
@@ -12872,8 +12916,8 @@
 		const btn = document.createElement("button");
 		btn.type = "button";
 		btn.className = "juneau-view-ribbon-btn juneau-view-copylink-btn";
-		stampChromeTip(btn, "Copy link");
-		btn.textContent = "Copy link";
+		stampChromeTip(btn, t("juneau.views.copyLink", "Copy link"));
+		btn.textContent = t("juneau.views.copyLink", "Copy link");
 		const markup = typeof NS.icons?.resolveIcon === "function" ? NS.icons.resolveIcon("link") : null;
 		if (markup != null && typeof DOMParser === "function") {
 			try {
@@ -13128,7 +13172,7 @@
 		const already = !!$?.fn?.dataTable?.isDataTable?.(table);
 		if (already) {
 			if (hasInFlightRow(table) || hasJobRow(table) || ctx.exportJobActive === true || ctx.exportBusy === true) {
-				renderReinitNotice(table, "Finish the in-progress action first.");
+				renderReinitNotice(table, t("juneau.views.finishInProgress", "Finish the in-progress action first."));
 				return { ok: false, reason: "in-flight" };
 			}
 			ctx._reinitRunning = true;
@@ -13873,13 +13917,13 @@
 		if (detail) {
 			const th = document.createElement("th");
 			th.className = "juneau-view-detail-th";
-			th.setAttribute("aria-label", "Expand");
+			th.setAttribute("aria-label", t("juneau.views.expandHeader", "Expand"));
 			tr.appendChild(th);
 		}
 		if (selection) {
 			const th = document.createElement("th");
 			th.className = "juneau-view-select-th";
-			th.setAttribute("aria-label", "Select");
+			th.setAttribute("aria-label", t("juneau.views.selectHeader", "Select"));
 			tr.appendChild(th);
 		}
 		const cols = viewDef.columns || [];
@@ -13944,11 +13988,11 @@
 			if (hasSegments) kind = "segmented";
 			else kind = hasMax ? "meter" : "tile";
 		} else {
-			if (!["tile", "meter", "segmented"].includes(item.type))
+			if (!["tile", "meter", "segmented", "trend"].includes(item.type))
 				throw new Error("Juneau QuickStats: unknown item type '" + item.type + "'.");
 			kind = item.type;
 			let fits;
-			if (kind === "tile") fits = !hasSegments && !hasMax;
+			if (kind === "tile" || kind === "trend") fits = !hasSegments && !hasMax;
 			else if (kind === "meter") fits = hasMax && !hasSegments;
 			else fits = hasSegments && !hasMax;
 			if (!fits)
@@ -13956,9 +14000,125 @@
 		}
 		if (kind === "segmented")
 			return paintStatSegments(item);
+		if (kind === "trend") {
+			// The label names the trend tile for assistive technology, so a missing one is malformed.
+			if (typeof item.label !== "string" || item.label.trim() === "")
+				throw new Error("Juneau QuickStats: item '" + item.id + "' is malformed.");
+			return paintTrend(item, undefined);
+		}
 		if (kind === "meter")
 			return paintStatBar(item);
 		return paintStatTile(item);
+	}
+
+	// ---- trend (KPI) tile: shared by the quick-stats strip and the dashboard stat card ----
+	function trendNum(v) { return typeof v === "number" && Number.isFinite(v) ? v : null; }
+
+	// The delta of a trend item against its prior value (an explicit prior, else the first valid series point).  Pure
+	// data in, plain object out; bad data yields no delta rather than an exception.
+	function trendDelta(item, locale) {
+		const kit = window.JuneauSvg;
+		const series = kit.parseSeries(item.series == null ? [] : item.series, { maxPoints: 200 });
+		const current = trendNum(item.value) !== null ? item.value : series.last;
+		const out = { current: current, series: series, hasDelta: false };
+		if (current === null)
+			return out;
+		let prior = null;
+		if (Object.hasOwn(item, "prior")) prior = trendNum(item.prior); // null (no prior) or invalid: no delta
+		else if (series.valid >= 2) prior = series.first; // window change across the sparkline
+		if (prior === null)
+			return out;
+		const abs = current - prior;
+		const pct = prior === 0 ? null : (abs / Math.abs(prior)) * 100;
+		let direction = "flat";
+		if (abs > 0) direction = "up";
+		else if (abs < 0) direction = "down";
+		if (pct !== null && Math.abs(pct) < 0.05)
+			direction = "flat";
+		const polarity = item.polarity === "lower" || item.polarity === "neutral" ? item.polarity : "higher";
+		let tone = "neutral";
+		if (direction !== "flat" && polarity !== "neutral")
+			tone = (direction === "up") === (polarity === "higher") ? "success" : "error";
+		let sign = "";
+		if (direction === "up") sign = "+";
+		else if (direction === "down") sign = "-";
+		let text;
+		if (direction === "flat") text = pct === null && abs === 0 ? t("juneau.views.trend.noChange", "no change") : "0%";
+		else if (pct === null) text = sign + kit.formatNumber(Math.abs(abs), { locale: locale });
+		else text = sign + Math.abs(pct).toFixed(1) + "%";
+		Object.assign(out, { hasDelta: true, prior: prior, abs: abs, pct: pct, direction: direction, tone: tone, text: text, polarity: polarity });
+		return out;
+	}
+
+	const TREND_GLYPH = { up: "M2 9 L6 3 L10 9 Z", down: "M2 3 L6 9 L10 3 Z", flat: "M2 5 H10 V7 H2 Z" };
+
+	// The sentence read for the whole tile: label, value, and the move against the prior (better/worse only when the
+	// polarity says which direction is good).
+	function trendSentence(item, valueText, d, fmt) {
+		let sentence = (item.label == null ? "" : String(item.label)) + ": " + valueText;
+		if (!d.hasDelta)
+			return sentence;
+		if (d.direction === "flat")
+			return sentence + ", " + (d.pct === null && d.abs === 0 ? t("juneau.views.trend.noChange", "no change") : t("juneau.views.trend.noChangeFrom", "no change from {prior}", { prior: fmt(d.prior) }));
+		const amount = d.pct === null ? fmt(Math.abs(d.abs)) : d.text.slice(1).replace("%", "") + " percent";
+		sentence += ", " + d.direction + " " + amount + " from " + fmt(d.prior);
+		if (d.polarity !== "neutral")
+			sentence += d.tone === "success" ? ", better" : ", worse";
+		return sentence;
+	}
+
+	function paintTrendDelta(kit, d, fmt) {
+		const delta = document.createElement("div");
+		delta.className = "jc-stat-delta" + (d.tone === "neutral" ? "" : " is-" + d.tone);
+		delta.appendChild(kit.toDom(kit.el("svg", { "class": "jc-svg jc-svg-glyph", viewBox: "0 0 12 12", width: 12, height: 12, "aria-hidden": "true", focusable: "false" },
+			[kit.el("path", { d: TREND_GLYPH[d.direction] })]), document));
+		const txt = document.createElement("span");
+		txt.className = "jc-stat-delta-text";
+		txt.textContent = d.text;
+		delta.appendChild(txt);
+		const vs = document.createElement("span");
+		vs.className = "jc-stat-delta-vs";
+		vs.textContent = t("juneau.views.trend.vsPrior", "vs {prior}", { prior: fmt(d.prior) });
+		delta.appendChild(vs);
+		return delta;
+	}
+
+	function paintTrend(item, locale) {
+		const kit = window.JuneauSvg;
+		if (!kit)
+			return paintStatTile(item); // the svg pack is not loaded: a plain tile with the value as text
+		const d = trendDelta(item, locale);
+		const fmt = function (v) { return kit.formatNumber(v, { locale: locale }); };
+		let valueText;
+		if (typeof item.text === "string" && item.text !== "") valueText = item.text;
+		else if (d.current === null) valueText = "\u2013";
+		else valueText = fmt(d.current);
+		const div = document.createElement("div");
+		div.className = "jc-stat jc-stat-tile jc-stat-trend";
+		div.dataset.juneauStat = item.id == null ? "" : String(item.id);
+		div.setAttribute("role", "group");
+		const label = document.createElement("span");
+		label.className = "jc-stat-label";
+		label.textContent = item.label == null ? "" : String(item.label);
+		const row = document.createElement("div");
+		row.className = "jc-stat-trend-row";
+		const value = document.createElement("span");
+		value.className = toneClass("jc-stat-value", item.tone);
+		value.textContent = valueText;
+		row.appendChild(value);
+		if (d.series.valid >= 2 && item.sparkline !== false) {
+			const spark = document.createElement("span");
+			spark.className = "jc-stat-spark";
+			spark.setAttribute("aria-hidden", "true");
+			spark.appendChild(kit.toDom(kit.sparkline(d.series, { width: 64, height: 24, tone: d.hasDelta && d.tone !== "neutral" ? d.tone : undefined }), document));
+			row.appendChild(spark);
+		}
+		div.appendChild(label);
+		div.appendChild(row);
+		if (d.hasDelta)
+			div.appendChild(paintTrendDelta(kit, d, fmt));
+		div.setAttribute("aria-label", trendSentence(item, valueText, d, fmt));
+		return div;
 	}
 
 	// Fail-closed, matching the pill renderer: a tone not in NS._render.pillTones (exported by juneau-renders.js) is
@@ -14003,7 +14163,7 @@
 		const shown = typeof item.text === "string" && item.text.trim() !== "" ? item.text : value + " / " + max;
 		let valueText = shown;
 		if (over)
-			valueText += ", over limit";
+			valueText = t("juneau.views.quickStats.overLimit", "{value}, over limit", {value: valueText});
 		if (item.tone === "warning" || item.tone === "error")
 			valueText += ", " + item.tone;
 		const div = document.createElement("div");
@@ -14281,11 +14441,11 @@
 	function paintTabError(panel, tab, pane, tabCtx, err) {
 		if (tabCtx?.signal?.aborted || err?.name === "AbortError") return;
 		clearElementChildren(pane);
-		renderAsyncStatus(pane, "error", err?.message ? String(err.message) : "Something went wrong.");
+		renderAsyncStatus(pane, "error", err?.message ? String(err.message) : t("juneau.views.detail.wentWrong", "Something went wrong."));
 		const retry = document.createElement("button");
 		retry.type = "button";
 		retry.className = "juneau-view-ribbon-btn juneau-view-detail-retry";
-		retry.textContent = "Retry";
+		retry.textContent = t("juneau.views.detail.retry", "Retry");
 		retry.addEventListener("click", function (e) {
 			e.preventDefault();
 			e.stopPropagation();
@@ -14346,7 +14506,7 @@
 		if (!anyValue) {
 			const p = document.createElement("p");
 			p.className = "juneau-view-detail-empty";
-			p.textContent = "No details available.";
+			p.textContent = t("juneau.views.detail.none", "No details available.");
 			pane.appendChild(p);
 			return;
 		}
@@ -14420,7 +14580,7 @@
 		const fn = detailRenderers.get(name);
 		clearElementChildren(pane);
 		if (!fn) {
-			renderAsyncStatus(pane, "error", "Renderer '" + name + "' is not registered");
+			renderAsyncStatus(pane, "error", t("juneau.views.detail.rendererNotRegistered", "Renderer '{name}' is not registered", {name: name}));
 			return undefined;
 		}
 		let handle = modelTabHandle(table, rowId, tab.id);
@@ -14499,7 +14659,7 @@
 				return runClientTab(panel, ctx, table, tab, pane, tabCtx, rowId);
 			default:
 				clearElementChildren(pane);
-				renderAsyncStatus(pane, "error", "Unknown tab kind '" + tab.kind + "'.");
+				renderAsyncStatus(pane, "error", t("juneau.views.detail.unknownTabKind", "Unknown tab kind '{kind}'.", {kind: tab.kind}));
 				return undefined;
 		}
 	}
@@ -14550,7 +14710,7 @@
 			headHandle._paintActions();
 		}
 		if (!NS.helpers?.tabStrip) {
-			renderAsyncStatus(shell, "error", "The tab helpers are not loaded.");
+			renderAsyncStatus(shell, "error", t("juneau.views.detail.tabHelpersMissing", "The tab helpers are not loaded."));
 			return;
 		}
 		const counts = body?.counts && typeof body.counts === "object" ? body.counts : {};
@@ -14559,7 +14719,7 @@
 			return !(t.visibleWhen && NS.rules?.testRow && !NS.rules.testRow(t.visibleWhen, facts));
 		});
 		if (!visible.length) {
-			renderAsyncStatus(shell, "empty", "No details available.");
+			renderAsyncStatus(shell, "empty", t("juneau.views.detail.none", "No details available."));
 			return;
 		}
 		const tabs = visible.map(function (t) {
@@ -14653,13 +14813,13 @@
 		if (nestedDetail) {
 			const th = document.createElement("th");
 			th.className = "juneau-view-detail-th";
-			th.setAttribute("aria-label", "Expand");
+			th.setAttribute("aria-label", t("juneau.views.expandHeader", "Expand"));
 			tr.appendChild(th);
 		}
 		if (nested.selection) {
 			const th = document.createElement("th");
 			th.className = "juneau-view-select-th";
-			th.setAttribute("aria-label", "Select");
+			th.setAttribute("aria-label", t("juneau.views.selectHeader", "Select"));
 			tr.appendChild(th);
 		}
 		const cols = v.columns || [];
@@ -15549,7 +15709,7 @@
 		if (!tr.querySelector("." + ROW_GHOST_LABEL_CLASS)) {
 			const s = document.createElement("span");
 			s.className = "juneau-sr-only " + ROW_GHOST_LABEL_CLASS;
-			s.textContent = "removed";
+			s.textContent = t("juneau.views.rowRemoved", "removed");
 			(tr.cells?.[0] || tr).appendChild(s);
 		}
 		dropSelectedKey(table, ctx, key);
@@ -15596,8 +15756,8 @@
 		if (!tr) {
 			return false;
 		}
-		if (tr.hasAttribute("data-juneau-inflight")) {
-			return true; // NOSONAR javascript:S7761 - attribute API kept: null-vs-undefined and kebab-case names are part of the contract
+		if (tr.hasAttribute("data-juneau-inflight")) { // NOSONAR javascript:S7761 - attribute API kept: null-vs-undefined and kebab-case names are part of the contract
+			return true;
 		}
 		return Array.from(tr.cells || []).some(function (c) { return !!c._juneauEditing; });
 	}
@@ -15706,14 +15866,13 @@
 			b.firstChild.remove();
 		}
 		const n = st.pending.size;
-		const plural = n === 1 ? "" : "s";
-		b.appendChild(document.createTextNode(isInlineRows(ctx.dataTable)
-			? n + " new row" + plural + " "
-			: n + " row" + plural + " changed, "));
+		b.appendChild(document.createTextNode((isInlineRows(ctx.dataTable)
+			? tn("juneau.views.live.newRows", n, {one: "{count} new row", other: "{count} new rows"})
+			: tn("juneau.views.live.rowsChanged", n, {one: "{count} row changed,", other: "{count} rows changed,"})) + " "));
 		const show = document.createElement("button");
 		show.type = "button";
 		show.className = "juneau-live-show";
-		show.textContent = "Show";
+		show.textContent = t("juneau.views.live.show", "Show");
 		show.addEventListener("click", function () { showPending(table, ctx); });
 		b.appendChild(show);
 	}
@@ -15998,8 +16157,8 @@
 		applyScrollRegionA11y: applyScrollRegionA11y,
 		applyStickyHeader: applyStickyHeader,
 		isNestedTable: isNestedTable,
-		TABLE_SCROLL_LABEL: TABLE_SCROLL_LABEL,
-		TABLE_SCROLL_LABEL_ANY: TABLE_SCROLL_LABEL_ANY,
+		get TABLE_SCROLL_LABEL() { return TABLE_SCROLL_LABEL(); },
+		get TABLE_SCROLL_LABEL_ANY() { return TABLE_SCROLL_LABEL_ANY(); },
 		beginInitTable: beginInitTable,
 		// Card-hosted identity: the minted sidecar key and the card-scoped sidecar lookup built on it.
 		viewSidecarKey: viewSidecarKey,
@@ -16422,7 +16581,7 @@
 			return null;
 		}
 		const f = viewDef.footer || {};
-		return { label: f.label || "Total", scope: f.scope || "filtered", maxRows: f.maxRows || 100000, cols: cols };
+		return { label: f.label || t("juneau.views.footer.total", "Total"), scope: f.scope || "filtered", maxRows: f.maxRows || 100000, cols: cols };
 	}
 
 	/** A compensated (Neumaier) sum, so adding many decimals does not drift. */
@@ -17837,7 +17996,7 @@
 			ctx._resolveRun(ctx._outcome || { outcome: "cancelled" });
 		};
 		try { go(); }
-		catch (e) { ctx._recordOutcome({ outcome: "unknown", message: "the action could not be started" }); } // NOSONAR javascript:S2486 - the failure is an expected outcome here and the fallback handles it
+		catch (e) { ctx._recordOutcome({ outcome: "unknown", message: t("juneau.views.refusal.couldNotStart", "the action could not be started") }); } // NOSONAR javascript:S2486 - the failure is an expected outcome here and the fallback handles it
 		ctx._checkSettle();
 		return promise;
 	}
@@ -17857,13 +18016,13 @@
 	 */
 	function passesRuleGates(action, ctx) {
 		const row = ctx._rowOverride;
-		const name = actionDisplayName(action) || "action";
+		const name = actionDisplayName(action) || t("juneau.views.actionNoun", "action");
 		let text = null;
 		if (!isRowActionVisible(action, row)) {
-			text = name + " is not available for this item";
+			text = t("juneau.views.actionNotAvailableForItem", "{name} is not available for this item", {name: name});
 		} else {
 			const failing = firstFailingRowActionRule(action, row);
-			if (failing) text = isBlankToken(failing.reason) ? name + " is not available for this item" : String(failing.reason);
+			if (failing) text = isBlankToken(failing.reason) ? t("juneau.views.actionNotAvailableForItem", "{name} is not available for this item", {name: name}) : String(failing.reason);
 		}
 		if (text == null) return true;
 		recordRunOutcome(ctx, { outcome: "refusal", message: text });
@@ -17905,10 +18064,10 @@
 			const o = opts || {};
 			const host = o.host;
 			if (!isActionObject(action) || !host || typeof host.closest !== "function")
-				return Promise.resolve({ outcome: "refusal", message: "the action or its host is missing" });
+				return Promise.resolve({ outcome: "refusal", message: t("juneau.views.refusal.hostMissing", "the action or its host is missing") });
 			const csrfEl = host.closest("[data-juneau-csrf]") || document.body;
 			if (ACTION_HOSTS.get(host)?._running)   // checked BEFORE the ctx is rebuilt: a refused run must not swap the live run's row or catalog
-				return Promise.resolve({ outcome: "refusal", message: "an action is already running on this card" });
+				return Promise.resolve({ outcome: "refusal", message: t("juneau.views.refusal.alreadyRunning", "an action is already running on this card") });
 			const ctx = chartActionCtx(host, action, o.row, o.onRedraw, o.catalog);
 			const banner = ctx._ribbonBannerHost;
 			while (banner.firstChild) banner.firstChild.remove();   // the last run's messages do not outlive it
@@ -17988,6 +18147,7 @@
 	});
 
 	NS.status = Object.freeze({ render: renderAsyncStatus });
+	NS.trend = Object.freeze({ delta: trendDelta, paint: paintTrend });
 	NS.csrf = Object.freeze({
 		token: function (el) { const t = hookCsrfTable(el); return t ? resolveCsrfToken(t) : null; },
 		headerName: function (el) { const t = hookCsrfTable(el); return t ? resolveCsrfHeaderName(t) : DEFAULT_CSRF_HEADER; },
@@ -18208,7 +18368,7 @@
 			}, function (e) {
 				// No answer: the key is kept, so a retry dedups on the server.
 				if (signal?.aborted || e?.name === "AbortError") throw abortError();
-				if (paint === "row") st.host.outcome({ outcome: "unknown", message: "the request could not be completed" });
+				if (paint === "row") st.host.outcome({ outcome: "unknown", message: t("juneau.views.refusal.requestFailed", "the request could not be completed") });
 				end("error", null, { reason: "request-failed" });
 				return null;
 			});
@@ -18279,12 +18439,12 @@
 		 */
 		cancel: function (el, action) {
 			if (typeof el?.closest !== "function") return Promise.resolve(false);
-			const t = resolveJobTarget(el);
-			if (t.refuse || ! t.tr) return Promise.resolve(false);
-			const e = ROW_JOBS.get(rowJobKey(t.table, t.rowId));
+			const tg = resolveJobTarget(el);
+			if (tg.refuse || ! tg.tr) return Promise.resolve(false);
+			const e = ROW_JOBS.get(rowJobKey(tg.table, tg.rowId));
 			if (e?.state !== "running") return Promise.resolve(false);
 			if (action != null && e.action !== action) return Promise.resolve(false);
-			return cancelRowJob(e, t.csrfEl, jobHostFor(t.tr, t.ctx), { id: e.action || "job", label: "Cancel" });
+			return cancelRowJob(e, tg.csrfEl, jobHostFor(tg.tr, tg.ctx), { id: e.action || "job", label: t("juneau.views.cancel", "Cancel") });
 		},
 		/**
 		 * For a job on `el`'s row and `action` that is still pending (key fetch or submit), a `Promise` of its ref once
@@ -18309,7 +18469,7 @@
 	 * test fails when a frozen namespace is added or removed here without updating it.
 	 */
 	NS.HOOK_NAMESPACES = Object.freeze(["actions", "rowActions", "dialogs", "probeSelection", "tables", "status",
-		"csrf", "rules", "details", "html", "jobs", "detail"]);
+		"csrf", "rules", "details", "html", "jobs", "detail", "trend"]);
 
 	initCursorTooltip();
 	if (document.readyState === "loading") {

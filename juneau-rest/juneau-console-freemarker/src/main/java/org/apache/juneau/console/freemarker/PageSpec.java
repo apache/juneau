@@ -119,6 +119,7 @@ public final class PageSpec implements Handled<PageSpec> {
 	final Map<String,BridgeDecl> bridges = new LinkedHashMap<>();
 	/** Whether the header connection-status chip and per-card stale markers are shown (default on). */
 	private boolean connectionStatus = true;
+	private List<String> stringPrefixes = List.of();
 	final Map<String,JsonMap> dataSources = new LinkedHashMap<>();
 	/** The {@code dashboard} contract object, or <jk>null</jk> (see {@link #dashboard(DashboardSpec)}). */
 	private Map<String,Object> dashboard;
@@ -855,6 +856,25 @@ public final class PageSpec implements Handled<PageSpec> {
 	}
 
 	/**
+	 * Declares the client string id prefixes the page's own scripts look up, so that translated values for them reach
+	 * the page in the contract's {@code strings} delta.
+	 *
+	 * <p>
+	 * The {@code juneau.} namespace is reserved for the console's own strings and is rejected.
+	 *
+	 * @param prefixes Dot-terminated prefixes, e.g. <js>"petstore."</js>.
+	 * @return This object.
+	 * @throws IllegalArgumentException If a prefix is malformed or reserved.
+	 */
+	public PageSpec stringPrefixes(String...prefixes) {
+		var l = new ArrayList<>(stringPrefixes);
+		for (var p : prefixes)
+			l.add(ConsoleStringCatalog.checkPrefix(p));
+		stringPrefixes = List.copyOf(l);
+		return this;
+	}
+
+	/**
 	 * Declares a data source, published on {@code data:<id>}; repeatable.
 	 *
 	 * @param def The source.
@@ -1082,6 +1102,8 @@ public final class PageSpec implements Handled<PageSpec> {
 			cap.dashboard(dashboard);
 		if (! connectionStatus)
 			cap.connectionStatus(false);
+		if (! stringPrefixes.isEmpty())
+			cap.stringPrefixes(stringPrefixes);
 		if (! facts.isEmpty())
 			cap.seedJavaFacts(facts);
 	}

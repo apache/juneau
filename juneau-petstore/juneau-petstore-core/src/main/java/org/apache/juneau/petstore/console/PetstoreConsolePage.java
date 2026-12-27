@@ -19,6 +19,7 @@ package org.apache.juneau.petstore.console;
 import java.util.*;
 
 import org.apache.juneau.commons.inject.*;
+import org.apache.juneau.marshall.cp.*;
 import org.apache.juneau.petstore.console.dev.*;
 import org.apache.juneau.petstore.service.*;
 import org.apache.juneau.rest.server.*;
@@ -80,7 +81,7 @@ public abstract class PetstoreConsolePage extends BasicRestServlet {
 	 * @return The view.
 	 */
 	public static View twin(RestRequest req, PageSpec spec) {
-		return spec.header(PAGE_HEADER, "builder").view(req);
+		return spec.stringPrefixes("petstore.").header(PAGE_HEADER, "builder").view(req);
 	}
 
 	@SuppressWarnings({
@@ -88,6 +89,20 @@ public abstract class PetstoreConsolePage extends BasicRestServlet {
 	})
 	@Bean
 	private transient PetStore store;
+
+	/**
+	 * The adopter strings every console page shares ({@code PetstoreConsoleResource*.properties}).
+	 *
+	 * <p>
+	 * Without this the default bundle is named after each page's own class, in that page's own package, so only a page
+	 * with a bundle of its own would see translated strings.
+	 *
+	 * @return The shared bundle.
+	 */
+	@Bean
+	public Messages messages() {
+		return Messages.of(PetstoreConsoleResource.class);
+	}
 
 	/**
 	 * The console FreeMarker mixin: petstore templates, {@code base.ftlh} chrome, {@code assetUrl(..)} over this

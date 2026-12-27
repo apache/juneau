@@ -113,7 +113,7 @@ class ViewsJs_Hooks_Test extends TestBase {
 		var r = report();
 		assertEquals(Boolean.TRUE, r.get("hookNamespacesFrozen"), "HOOK_NAMESPACES must be a frozen array");
 		assertEquals(new HashSet<>(List.of("actions", "rowActions", "dialogs", "probeSelection", "tables", "status",
-			"csrf", "rules", "details", "html", "jobs", "detail")), new HashSet<>((Collection<?>)r.get("hookNamespaces")));
+			"csrf", "rules", "details", "html", "jobs", "detail", "trend")), new HashSet<>((Collection<?>)r.get("hookNamespaces")));
 		assertEquals(new HashSet<>((Collection<?>)r.get("hookNamespaces")),
 			new HashSet<>((Collection<?>)r.get("frozenNamespaces")),
 			"every frozen top-level JuneauViews namespace must be listed in HOOK_NAMESPACES, and vice versa");

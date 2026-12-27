@@ -17,6 +17,7 @@
 package org.apache.juneau.microservice;
 
 import java.net.*;
+import java.time.*;
 import java.util.*;
 
 import org.apache.juneau.commons.inject.*;
@@ -197,6 +198,21 @@ public final class MicroserviceTestFixture implements BeforeAllCallback, AfterAl
 			server.setAttribute("ServletContextHandler", sch);
 			server.setHandler(sch);
 			return server;
+		}
+
+		/**
+		 * Disables the 30s graceful-shutdown drain wait.
+		 *
+		 * <p>
+		 * {@code JettyServerComponent} applies a 30s {@code stopTimeout} default for zero-downtime rollouts.  A test
+		 * server has no load balancer or production traffic, but a page that keeps a connection open (a browser test's
+		 * page) makes {@code stop()} wait out the whole drain, which cost every such class about 30s.
+		 *
+		 * @return {@link JettySettings} with {@code stopTimeout} set to zero.
+		 */
+		@Bean
+		public JettySettings jettySettings() {
+			return JettySettings.create().stopTimeout(Duration.ZERO).build();
 		}
 	}
 }

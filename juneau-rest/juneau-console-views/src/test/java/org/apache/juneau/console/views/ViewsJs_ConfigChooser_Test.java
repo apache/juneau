@@ -136,10 +136,10 @@ class ViewsJs_ConfigChooser_Test extends TestBase {
 
 	@Test void a07b_savedFiltersBar_hasTheAccessibleParts() throws Exception {
 		var fn = functionBody(configJs(), "function buildSavedFiltersBar(");
-		assertTrue(fn.contains("\"aria-label\", \"Saved filter\""), fn);
+		assertTrue(fn.contains("\"aria-label\", t(\"juneau.config.savedFilter\", \"Saved filter\")"), fn);
 		assertTrue(fn.contains("aria-describedby"), fn);
 		assertTrue(fn.contains("\"role\", \"alert\""), fn);
-		assertTrue(fn.contains("Reset to preset"), fn);
+		assertTrue(fn.contains("t(\"juneau.config.resetToPreset\", \"Reset to preset\")"), fn);
 		assertTrue(fn.contains("juneau-config-filters-notice"), fn);
 	}
 
@@ -192,7 +192,7 @@ class ViewsJs_ConfigChooser_Test extends TestBase {
 
 	@Test void a11_mountChooser_stampsChromeTipNotNativeTitle() throws Exception {
 		var fn = functionBody(configJs(), "function buildChooserButton(");
-		assertTrue(fn.contains("stampChromeTip(btn, \"Columns\")"), fn);
+		assertTrue(fn.contains("stampChromeTip(btn, t(\"juneau.config.columns\", \"Columns\"))"), fn);
 		assertFalse(fn.contains("btn.title = \"Columns\""), fn);
 	}
 

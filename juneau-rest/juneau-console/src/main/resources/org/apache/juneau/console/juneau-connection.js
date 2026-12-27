@@ -23,6 +23,8 @@
  */
 (function () {
 	"use strict";
+	const t = (id, fb, p) => { const S = (typeof window !== "undefined" ? window : globalThis).JuneauStrings; return S ? S.t(id, fb, p) : subst(fb, p); };
+	const subst = (s, p) => s.replace(/\{\{|\}\}|\{([A-Za-z][A-Za-z0-9]*)\}/g, (m, k) => { if (m === "{{") return "{"; if (m === "}}") return "}"; if (!(p && Object.hasOwn(p, k))) return m; return typeof p[k] === "number" ? p[k].toLocaleString("en-US") : String(p[k]); });
 
 	const NS = (window.JuneauConsole = window.JuneauConsole || {});
 	if (NS.connection) return;
@@ -146,18 +148,18 @@
 		if (built !== key || !node.firstChild) {
 			node.replaceChildren();
 			node.className = base + " " + base + "--" + rank;
-			if (rank === "live") node.appendChild(el("span", base + "-label", "Live"));
-			else if (rank === "connecting") node.appendChild(el("span", base + "-label", "Connecting"));
+			if (rank === "live") node.appendChild(el("span", base + "-label", t("juneau.connection.live", "Live")));
+			else if (rank === "connecting") node.appendChild(el("span", base + "-label", t("juneau.connection.connecting", "Connecting")));
 			else if (rank === "reconnecting") {
-				node.appendChild(el("span", base + "-label", "Reconnecting in "));
+				node.appendChild(el("span", base + "-label", t("juneau.connection.reconnectingIn", "Reconnecting in") + " "));
 				const n = el("span", base + "-count", countdown + "s");
 				n.setAttribute("aria-hidden", "true");
 				node.appendChild(n);
 			} else {
-				node.appendChild(el("span", base + "-label", "Offline"));
-				const btn = el("button", "jc-conn-retry", "Retry");
+				node.appendChild(el("span", base + "-label", t("juneau.connection.offline", "Offline")));
+				const btn = el("button", "jc-conn-retry", t("juneau.connection.retry", "Retry"));
 				btn.setAttribute("type", "button");
-				btn.setAttribute("aria-label", "Retry connection");
+				btn.setAttribute("aria-label", t("juneau.connection.retryConnection", "Retry connection"));
 				btn.addEventListener("click", retryAll);
 				node.appendChild(btn);
 			}
@@ -200,7 +202,7 @@
 				if (title && title.parentNode === host) host.insertBefore(mark, title.nextSibling);
 				else host.insertBefore(mark, host.firstChild);
 			}
-			mark.textContent = "Stale since " + clockText(since);
+			mark.textContent = t("juneau.connection.staleSince", "Stale since {time}", { time: clockText(since) });
 		}
 	}
 

@@ -28,6 +28,8 @@
  */
 (function () {
 	"use strict";
+	const t = (id, fb, p) => { const S = (typeof window !== "undefined" ? window : globalThis).JuneauStrings; return S ? S.t(id, fb, p) : subst(fb, p); };
+	const subst = (s, p) => s.replace(/\{\{|\}\}|\{([A-Za-z][A-Za-z0-9]*)\}/g, (m, k) => { if (m === "{{") return "{"; if (m === "}}") return "}"; if (!(p && Object.hasOwn(p, k))) return m; return typeof p[k] === "number" ? p[k].toLocaleString("en-US") : String(p[k]); });
 	var JC = window.JuneauConsole;
 	var NS = window.JuneauViews;
 	if (!NS || !NS.model || !NS.helpers || !NS.urlState) return;
@@ -114,7 +116,7 @@
 			this.styleName = style;
 			this.selector = helpers.tabStrip(this.views.map(function (v) { return { id: v.id, label: v.label }; }), {
 				mode: style === "slider" ? "ribbon" : "tab", panes: false, controls: this.display.id, active: start.view,
-				ariaLabel: spec.title || "Views",
+				ariaLabel: spec.title || t("juneau.switcher.views", "Views"),
 				onActivate: function (id, pane, reason) { self._show(id, reason); }
 			});
 			this.selector.className += " juneau-switcher-selector";

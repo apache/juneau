@@ -183,6 +183,9 @@ public non-sealed class ClassInfo extends ElementInfo implements Annotatable, Ty
 	 * @param object The class instance.
 	 * @return The constructed class info.
 	 */
+	@SuppressWarnings({
+		"java:S9358" // The branches call different of(..) overloads (Object versus Type); merging the arguments would change which one runs.
+	})
 	public static ClassInfo ofProxy(Object object) {
 		var inner = getProxyFor(object);
 		return inner == null ? ClassInfo.of(object) : ClassInfo.of(inner);

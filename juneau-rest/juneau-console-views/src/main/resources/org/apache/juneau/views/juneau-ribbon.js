@@ -48,6 +48,8 @@
  */
 (function () {
 	"use strict";
+	const t = (id, fb, p) => { const S = (typeof window !== "undefined" ? window : globalThis).JuneauStrings; return S ? S.t(id, fb, p) : subst(fb, p); };
+	const subst = (s, p) => s.replace(/\{\{|\}\}|\{([A-Za-z][A-Za-z0-9]*)\}/g, (m, k) => { if (m === "{{") return "{"; if (m === "}}") return "}"; if (!(p && Object.hasOwn(p, k))) return m; return typeof p[k] === "number" ? p[k].toLocaleString("en-US") : String(p[k]); });
 
 	const NS = window.JuneauViews = window.JuneauViews || {};
 
@@ -286,7 +288,11 @@
 	const COPY_KINDS = ["tsv", "markdown", "csv"];
 
 	/** Visible label for each server export format id. */
-	const EXPORT_FORMAT_LABELS = { csv: "Export CSV", ndjson: "Export NDJSON", json: "Export JSON" };
+	const EXPORT_FORMAT_LABELS = {
+		csv: () => t("juneau.ribbon.exportCsv", "Export CSV"),
+		ndjson: () => t("juneau.ribbon.exportNdjson", "Export NDJSON"),
+		json: () => t("juneau.ribbon.exportJson", "Export JSON")
+	};
 
 	/** The mode of an `export` item; a missing mode is the client-side `buttons` mode. */
 	function exportModeOf(a) {
@@ -789,7 +795,7 @@
 						paintIcon(icon, resolveButtonIcon(null, format));
 						const label = document.createElement("span");
 						label.className = "jc-export-label";
-						label.textContent = Object.hasOwn(EXPORT_FORMAT_LABELS, format) ? EXPORT_FORMAT_LABELS[format] : "Export " + String(format).toUpperCase();
+						label.textContent = Object.hasOwn(EXPORT_FORMAT_LABELS, format) ? EXPORT_FORMAT_LABELS[format]() : t("juneau.ribbon.exportFormat", "Export {format}", { format: String(format).toUpperCase() });
 						b.appendChild(icon);
 						b.appendChild(label);
 						if (usable) {
@@ -801,7 +807,7 @@
 							});
 						} else {
 							b.disabled = true;
-							b.title = "Export is not available here";
+							b.title = t("juneau.ribbon.exportUnavailable", "Export is not available here");
 						}
 						place(b, exportGroup, true);
 					}
@@ -842,7 +848,7 @@
 							b.addEventListener("click", function () { ctx.runCopy(kind); });
 						} else {
 							b.disabled = true;
-							b.title = "Copy is not available here";
+							b.title = t("juneau.ribbon.copyUnavailable", "Copy is not available here");
 						}
 						place(b, copyGroup, true);
 					}
@@ -941,7 +947,7 @@
 			}
 			if (a.type === "collapseAll") {
 				if (!ctx.hasRowDetail) { skipItem(); return; }   // nothing to collapse without a row detail
-				place(button(a.title || "Collapse all", resolveButtonIcon(a, "collapse"), function () {
+				place(button(a.title || t("juneau.ribbon.collapseAll", "Collapse all"), resolveButtonIcon(a, "collapse"), function () {
 					rb.send(rb.target(a), "collapse-all");
 				}, a.appearance, rbId(a)), a.group || "__ungrouped");
 				return;
@@ -976,7 +982,7 @@
 				if (!viewDef.columnConfig) { skipItem(); return; }
 				// Puts this table back on its built-in Default view and applies it at once, with no dialog.  The reset
 				// lives in juneau-config.js; a page that loaded the ribbon runtime without it renders an inert button.
-				place(button(a.title || "Reset to defaults", resolveButtonIcon(a, "resetDefaults"), function () {
+				place(button(a.title || t("juneau.ribbon.resetDefaults", "Reset to defaults"), resolveButtonIcon(a, "resetDefaults"), function () {
 					if (typeof NS.config?.resetToDefaultsAndApply === "function") NS.config.resetToDefaultsAndApply(ctx.table, ctx);
 				}, a.appearance, rbId(a)), a.group || "__ungrouped");
 				return;
@@ -992,7 +998,7 @@
 				// Naming the mode and letting aria-pressed carry the state is the toggle-button pattern.  Note the
 				// name has to be the MODE ("Pause auto-refresh", pressed = the pause is on) and not the feature
 				// ("Auto-refresh"), which would read as pressed = refreshing - the exact inverse of the truth.
-				const ppBtn = button(a.title || "Pause auto-refresh", resolveButtonIcon(a, "pausePolling"), function () {
+				const ppBtn = button(a.title || t("juneau.ribbon.pauseAutoRefresh", "Pause auto-refresh"), resolveButtonIcon(a, "pausePolling"), function () {
 					// The button tracks what IT last asked for: the target table's notifyPollPausedChange repaints that
 					// table's staleness pill; this ribbon only needs its own pressed state.
 					const pause = ppBtn.getAttribute("aria-pressed") !== "true";

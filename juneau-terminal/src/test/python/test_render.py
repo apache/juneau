@@ -1261,7 +1261,7 @@ class LiveTest(unittest.TestCase):
         self.push(cls("a"), cls("a", "fail"))
         self.assertEqual(self.screen.text(), "\n".join([
             (self.spin() + "Tests".ljust(10) + "  ▣□□  0/3").ljust(59 - 4) + "0:01",     # Mod A is in flight
-            "    Mod A  •F".ljust(59 - 4) + "0:01",
+            "    Mod A  •x".ljust(59 - 4) + "0:01",
         ]))
         self.push(("unit_end", {"step": "tests", "id": "tests/a", "status": "fail", "ms": 1000,
                                   "totals": (2, 1, 0, 0)}))
@@ -1591,7 +1591,7 @@ class LiveTest(unittest.TestCase):
         writes = []
         live = jr.LiveRenderer(writes.append, size=lambda: os.terminal_size(self.dims), clock=self.clock)
         live.render(self.board, feed(self.board, *start(), mod_start("a"), cls("a"), cls("a", "fail")))
-        self.assertIn("\x1b[32m•\x1b[0m\x1b[31m✗\x1b[0m", "".join(writes))
+        self.assertIn("\x1b[32m•\x1b[0m\x1b[31mx\x1b[0m", "".join(writes))
 
     def test_check_marks_are_green_and_crosses_red_in_colour_only(self):
         for color in (True, False):
@@ -1998,6 +1998,109 @@ class LiveTest(unittest.TestCase):
         self.assertIn(" · quiet 25s", self.screen.text())
 
 
+class ConcurrentModuleSubRowsTest(unittest.TestCase):
+    """A row whose command runs one prefixed mvn per module at once (Browser Tests): a line per running module."""
+
+    def setUp(self):
+        self.clock = Clock()
+        self.board = jr.Board(clock=self.clock)
+        self.live = jr.LiveRenderer(lambda text: None, size=lambda: os.terminal_size((70, 12)), clock=self.clock, color=False)
+        feed(self.board, ("step_start", {"id": "js", "n": 4, "title": "Browser Tests", "parent": None}),
+             ("units", {"step": "js", "total": 3, "kind": "modules"}),
+             *[("unit_start", {"step": "js", "id": f"js/{m}", "title": m, "src": "sub"}) for m in ("views", "petstore", "region")])
+
+    def feed(self, *events):
+        self.clock.advance(1)
+        return feed(self.board, *events)
+
+    def test_each_running_module_has_its_own_line_with_a_dot_per_class(self):
+        self.feed(*[("unit_dot", {"step": "js", "id": "js/views", "outcome": "pass", "src": "sub"})] * 3,
+                  ("unit_dot", {"step": "js", "id": "js/petstore", "outcome": "fail", "src": "sub"}))
+        region = self.live.region(self.board, 69)
+        mine = [ln for ln in region if ln.startswith("    ")]
+        self.assertEqual(len(mine), 3, region)
+        self.assertTrue(mine[0].startswith("    views") and "\u2022\u2022\u2022" in mine[0], mine)
+        self.assertEqual([ln.split()[0] for ln in mine], ["views", "petstore", "region"])
+
+    def test_a_module_that_ends_leaves_the_live_region_and_the_row_counts_it(self):
+        self.feed(("unit_end", {"step": "js", "id": "js/views", "status": "ok", "ms": 4000, "totals": (362, 0, 0, 0), "src": "sub"}),
+                  ("unit", {"step": "js", "done": 1, "outcome": "pass"}))
+        mine = [ln for ln in self.live.region(self.board, 69) if ln.startswith("    ")]
+        self.assertEqual([ln.split()[0] for ln in mine], ["petstore", "region"])
+        row = self.board.rows["js"]
+        self.assertEqual((row.units_done, row.units_total), (1, 3))
+
+    def test_the_late_step_end_closes_the_modules_still_open(self):
+        self.feed(("unit_end", {"step": "js", "id": "js/views", "status": "ok", "ms": 4000, "totals": (3, 0, 0, 0), "src": "sub"}),
+                  ("step_end", {"id": "js", "status": "fail", "ms": 9000}))
+        row = self.board.rows["js"]
+        self.assertTrue(all(m.status is not None for m in row.units.values()))
+        self.assertEqual([ln for ln in self.live.region(self.board, 69) if ln.startswith("    ")], [])
+
+
+class ModuleTestsBarTest(unittest.TestCase):
+    """A concurrent run's module line: a percent bar of its tests against history's count, dots without one."""
+
+    def board(self, expected):
+        est = jr.Estimate(60.0, None, None, 3, 789, None, None, expected)
+        clock = Clock()
+        board = jr.Board(clock=clock, estimator=lambda step, tool, sig=None: est)
+        feed(board, ("step_start", {"id": "js", "n": 4, "title": "Browser Tests", "parent": None}),
+             ("unit_start", {"step": "js", "id": "js/views", "title": "views", "src": "sub"}),
+             ("unit_bar", {"step": "js", "id": "js/views"}))
+        live = jr.LiveRenderer(lambda text: None, size=lambda: os.terminal_size((90, 12)), clock=clock, color=False)
+        return board, live
+
+    def line(self, board, live, tests):
+        feed(board, ("unit_dot", {"step": "js", "id": "js/views", "outcome": "pass", "src": "sub"}),
+             ("tests", {"step": "js/views", "total": tests, "fail": 0, "err": 0, "skip": 0}))
+        return next(ln for ln in live.region(board, 89) if ln.strip().startswith("views"))
+
+    def test_the_dots_fill_as_tests_finish_against_the_estimate(self):
+        board, live = self.board({"views": 20})
+        line = self.line(board, live, 5)
+        self.assertIn("\u2022" * 5 + "\u25e6" * 15, line)       # 5 of 20 expected
+        self.assertNotIn("%", line)
+        self.assertNotIn("tests", line)
+        self.assertTrue(line.endswith("0:00"), line)           # elapsed stays at the right
+
+    def test_the_strip_stops_at_the_estimate_past_it(self):
+        board, live = self.board({"views": 20})
+        line = self.line(board, live, 900)
+        self.assertIn("\u2022" * 20, line)
+        self.assertNotIn("\u25e6", line)
+        self.assertEqual(line.count("\u2022"), 20)
+
+    def test_a_long_estimate_is_scaled_into_the_width_and_never_wraps(self):
+        board, live = self.board({"views": 5000})
+        line = self.line(board, live, 2500)
+        self.assertLessEqual(jr._vlen(line), 89)
+
+        self.assertAlmostEqual(line.count("\u2022") / (line.count("\u2022") + line.count("\u25e6")), 0.5, delta=0.02)
+
+    def test_failures_turn_the_last_filled_dots_into_fail_dots(self):
+        board, live = self.board({"views": 20})
+        feed(board, ("tests", {"step": "js/views", "total": 10, "fail": 2, "err": 0, "skip": 0}))
+        line = next(ln for ln in live.region(board, 89) if ln.strip().startswith("views"))
+        self.assertIn("\u2022" * 8 + "x" * 2 + "\u25e6" * 10, line)
+
+    def test_without_an_estimate_the_line_keeps_its_dots_and_shows_no_percent(self):
+        for expected in (None, {}, {"other": 400}):
+            with self.subTest(expected=expected):
+                board, live = self.board(expected)
+                line = self.line(board, live, 100)
+                self.assertIn("\u2022", line)
+                self.assertNotIn("\u25e6", line)        # dots of tests done only: nothing to count the rest against
+
+    def test_a_module_not_marked_for_a_bar_keeps_its_dots_even_with_an_estimate(self):
+        board, live = self.board({"views": 400})
+        feed(board, ("unit_start", {"step": "js", "id": "js/other", "title": "other", "src": "sub"}),
+             ("unit_dot", {"step": "js", "id": "js/other", "outcome": "pass", "src": "sub"}),
+             ("tests", {"step": "js/other", "total": 50, "fail": 0, "err": 0, "skip": 0}))
+        line = next(ln for ln in live.region(board, 89) if ln.strip().startswith("other"))
+        self.assertNotIn("%", line)
+
+
 class UnitLinesTest(unittest.TestCase):
     """Every running unit has a line under its row: its title padded to the row's longest, its dots, then its elapsed
     time at the right edge.  When the region is short its top lines scroll out of view; none are packed together."""
@@ -2027,7 +2130,7 @@ class UnitLinesTest(unittest.TestCase):
 
     def test_a_unit_with_results_keeps_its_start_order(self):
         lines = self.region(*start(), mod_start("a"), mod_start("b"), cls("b"), cls("b", "fail"))
-        self.assertEqual(lines[1:], ["    Mod A  ".ljust(56) + "0:00", "    Mod B  •F".ljust(56) + "0:00"])
+        self.assertEqual(lines[1:], ["    Mod A  ".ljust(56) + "0:00", "    Mod B  •x".ljust(56) + "0:00"])
 
     def test_titles_pad_to_the_longest_in_the_row(self):
         lines = self.region(*start(), self.unit("x", "X"), self.unit("y", "Longer Y"),
@@ -2906,7 +3009,7 @@ class ModuleLinesTest(RowCase):
         b = self.board()
         feed(b, *start(), mod_start("a"), cls("a"), cls("a", "fail"))
         live = jr.LiveRenderer(lambda t: None, size=lambda: os.terminal_size((60, 10)), clock=self.clock, color=False)
-        self.assertEqual(live.region(b, 59, 8)[1:], ["    Mod A  •F".ljust(59 - 4) + "0:00"])
+        self.assertEqual(live.region(b, 59, 8)[1:], ["    Mod A  •x".ljust(59 - 4) + "0:00"])
 
 
 class SetupRowTest(RowCase):

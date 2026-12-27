@@ -47,7 +47,7 @@ public class PetstorePages_ContractTest extends TestBase {
 
 	static final List<Page> PAGES = List.of(
 		new Page("P1", "/console/store", p -> p.hasActiveNav("store")
-			.hasCardOrder("welcome", "store-sw")
+			.hasCardOrder("welcome", "revenue-stat", "store-sw")
 			.hasCard("welcome", "html").hasCard("store-sw", "switcher")
 			.hasNestedCard("store-sw", "stats", "datatables").hasCardKey("stats", "/table/quickStats/id", "store")
 			.hasCardKey("stats", "/table/quickStats/items/3/type", "segmented").hasCardKey("stats", "/table/quickStats/items/4/type", "meter")
@@ -75,7 +75,7 @@ public class PetstorePages_ContractTest extends TestBase {
 			.hasNestedCard("cards-sw", "toolbar", "html").hasNestedCard("cards-sw", "how", "html")
 			.hasCardKey("cards-sw", "/style", "slider").hasCardKey("bands", "/dataTab", true).hasCardKey("bands", "/series/2/tone", "ok")),
 		new Page("about", "/console/about", p -> p.hasActiveNav("about").hasCardOrder("overview", "links", "beans")),
-		new Page("themes", "/console/dev/themes", p -> p.hasActiveNav("dev", "themes").hasCardOrder("swatches", "picker", "authoring").hasTheme("open")),
+		new Page("themes", "/console/dev/themes", p -> p.hasActiveNav("dev", "themes").hasCardOrder("swatches", "picker", "language", "authoring").hasTheme("open")),
 		new Page("P2", "/console/pets", p -> p.hasActiveNav("pets")
 			.hasCard("pets", "datatables")
 			.hasCardKey("pets", "/table/dataMode", "server")

@@ -32,7 +32,7 @@ import org.apache.juneau.console.widgets.*;
  * {@code juneau-renders.js} registry looks up {@link #id} and invokes the matching renderer, passing the
  * {@link #meta} map through as per-column context (and painting {@link #popover}, when present, from row data
  * already on the client).  Typed factories exist for the renderers that take structured metadata:
- * {@link #progress(int)} and {@link #pill(String)}.  Timestamp renderers ({@code ts-zulu}, {@code datetime})
+ * {@link #progress(int)}, {@link #pill(String)} and {@link #spark()}.  Timestamp renderers ({@code ts-zulu}, {@code datetime})
  * honor {@code meta.popup}: {@code off} disables the local/California hover popup; {@code ts-zulu} defaults
  * the popup on, {@code datetime} defaults it off.
  *
@@ -313,5 +313,173 @@ public class Render {
 	 */
 	public static Render pill(StatusTone tone) {
 		return pill(tone == null ? null : tone.wire());
+	}
+
+	/**
+	 * Creates a {@code spark} renderer: a sparkline drawn from a series cell.
+	 *
+	 * <p>
+	 * The cell value is an array of numbers, a comma- or space-separated string of numbers, or an array of
+	 * <c>{t,v}</c> points.  Chain {@link #kind(String)}, {@link #dots(boolean)}, {@link #lastDot(boolean)},
+	 * {@link #width(int)}, {@link #height(int)}, {@link #label(String)}, {@link #min(double)}, {@link #max(double)}
+	 * and {@link #maxPoints(int)} to shape it; every one is omitted from the wire until set.
+	 *
+	 * <p>
+	 * A spark column sorts and filters by the series' last value on a client-side table.  The server cannot sort or
+	 * search a series, so the client turns both off on a server-side table.
+	 *
+	 * <h4>Example:</h4>
+	 * <p class='bjava'>
+	 * 	<jc>// Renders as {id:"spark",meta:{kind:"area",lastDot:true}}.</jc>
+	 * 	Render <jv>r</jv> = Render.<jsm>spark</jsm>().kind(<js>"area"</js>).lastDot(<jk>true</jk>);
+	 * </p>
+	 *
+	 * @return A new {@link Render}.
+	 */
+	public static Render spark() {
+		return of("spark");
+	}
+
+	/**
+	 * Sets the sparkline shape of a {@code spark} renderer.
+	 *
+	 * @param value One of {@code line} (default), {@code area} or {@code bar}.
+	 * @return This object.
+	 * @throws IllegalStateException If this is not a {@code spark} renderer.
+	 * @throws IllegalArgumentException If the value is not one of the three kinds.
+	 */
+	public Render kind(String value) {
+		requireSpark("kind");
+		if (! SPARK_KINDS.contains(value))
+			throw iaex("kind(value) must be one of %s, not '%s'", SPARK_KINDS, value);
+		return meta("kind", value);
+	}
+
+	/**
+	 * Marks the minimum and maximum points of a {@code spark} renderer with a dot.
+	 *
+	 * @param value Whether to draw the dots.
+	 * @return This object.
+	 * @throws IllegalStateException If this is not a {@code spark} renderer.
+	 */
+	public Render dots(boolean value) {
+		requireSpark("dots");
+		return meta("dots", value);
+	}
+
+	/**
+	 * Draws a dot on the last point of a {@code spark} renderer and shows the last value beside it.
+	 *
+	 * @param value Whether to draw the last-value dot.
+	 * @return This object.
+	 * @throws IllegalStateException If this is not a {@code spark} renderer.
+	 */
+	public Render lastDot(boolean value) {
+		requireSpark("lastDot");
+		return meta("lastDot", value);
+	}
+
+	/**
+	 * Sets the width of a {@code spark} renderer.
+	 *
+	 * @param value The width in pixels, from 16 to 400 (the client default is 80).
+	 * @return This object.
+	 * @throws IllegalStateException If this is not a {@code spark} renderer.
+	 * @throws IllegalArgumentException If the value is outside 16 to 400.
+	 */
+	public Render width(int value) {
+		requireSpark("width");
+		if (value < 16 || value > 400)
+			throw iaex("width(value) must be from 16 to 400, not %s", value);
+		return meta("width", value);
+	}
+
+	/**
+	 * Sets the height of a {@code spark} renderer.
+	 *
+	 * @param value The height in pixels, from 8 to 80 (the client default is 20).
+	 * @return This object.
+	 * @throws IllegalStateException If this is not a {@code spark} renderer.
+	 * @throws IllegalArgumentException If the value is outside 8 to 80.
+	 */
+	public Render height(int value) {
+		requireSpark("height");
+		if (value < 8 || value > 80)
+			throw iaex("height(value) must be from 8 to 80, not %s", value);
+		return meta("height", value);
+	}
+
+	/**
+	 * Sets the accessible name that starts the summary of a {@code spark} renderer (the default is {@code Trend}).
+	 *
+	 * @param value The label.  Must not be <jk>null</jk> or blank.
+	 * @return This object.
+	 * @throws IllegalStateException If this is not a {@code spark} renderer.
+	 * @throws IllegalArgumentException If the label is blank.
+	 */
+	public Render label(String value) {
+		requireSpark("label");
+		if (ib(value))
+			throw iaex("label(value) must not be null or blank.");
+		return meta("label", value);
+	}
+
+	/**
+	 * Pins the lower bound of the value axis of a {@code spark} renderer (the default is the series minimum).
+	 *
+	 * @param value The lower bound.  Must be finite, and below {@link #max(double)} when both are set.
+	 * @return This object.
+	 * @throws IllegalStateException If this is not a {@code spark} renderer.
+	 * @throws IllegalArgumentException If the value is not finite, or is not below an already-set maximum.
+	 */
+	public Render min(double value) {
+		requireSpark("min");
+		var hi = meta == null ? null : meta.get("max");
+		if (! Double.isFinite(value) || (hi instanceof Number n && value >= n.doubleValue()))
+			throw iaex("min(value) must be finite and below max, not %s", value);
+		return meta("min", bound(value));
+	}
+
+	/**
+	 * Pins the upper bound of the value axis of a {@code spark} renderer (the default is the series maximum).
+	 *
+	 * @param value The upper bound.  Must be finite, and above {@link #min(double)} when both are set.
+	 * @return This object.
+	 * @throws IllegalStateException If this is not a {@code spark} renderer.
+	 * @throws IllegalArgumentException If the value is not finite, or is not above an already-set minimum.
+	 */
+	public Render max(double value) {
+		requireSpark("max");
+		var lo = meta == null ? null : meta.get("min");
+		if (! Double.isFinite(value) || (lo instanceof Number n && value <= n.doubleValue()))
+			throw iaex("max(value) must be finite and above min, not %s", value);
+		return meta("max", bound(value));
+	}
+
+	/**
+	 * Caps the number of points a {@code spark} renderer draws; the client draws no more than that.
+	 *
+	 * @param value The cap, from 2 to 500 (the client default is 200).
+	 * @return This object.
+	 * @throws IllegalStateException If this is not a {@code spark} renderer.
+	 * @throws IllegalArgumentException If the value is outside 2 to 500.
+	 */
+	public Render maxPoints(int value) {
+		requireSpark("maxPoints");
+		if (value < 2 || value > 500)
+			throw iaex("maxPoints(value) must be from 2 to 500, not %s", value);
+		return meta("maxPoints", value);
+	}
+
+	private static final Set<String> SPARK_KINDS = new LinkedHashSet<>(List.of("line", "area", "bar"));
+
+	/** A whole-number bound goes on the wire as an integer ({@code 0}, not {@code 0.0}). */
+	private static Number bound(double value) {
+		return value == Math.rint(value) && Math.abs(value) < 1e15 ? (Number)Long.valueOf((long)value) : (Number)Double.valueOf(value);
+	}
+
+	private void requireSpark(String method) {
+		if (! eq(id, "spark"))
+			throw new IllegalStateException(method + "(...) is only valid on a spark renderer, not '" + id + "'");
 	}
 }

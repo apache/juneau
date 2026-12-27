@@ -51,7 +51,7 @@
 		     (-T1C) clean install, although a serial rat:check passes. -->
 		<version.apache-rat-plugin>0.16.1</version.apache-rat-plugin>
 		<javadoc.plugin.version>3.11.3</javadoc.plugin.version>
-		<jacoco.plugin.version>0.8.15</jacoco.plugin.version>
+		<jacoco.plugin.version>0.8.16</jacoco.plugin.version>
 		<!-- Default so surefire's @{argLine} late binding resolves when jacoco is skipped. -->
 		<argLine />
 		<!-- Extra surefire JVM args; Mockito modules set a -javaagent here. -->

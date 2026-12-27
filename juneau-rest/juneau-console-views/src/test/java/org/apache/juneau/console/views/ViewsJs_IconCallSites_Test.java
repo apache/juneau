@@ -122,7 +122,7 @@ class ViewsJs_IconCallSites_Test extends TestBase {
 		var fn = body(src, "function actionTriggerMarkup(");
 		assertFalse(fn.contains("u22EF") || fn.contains("\u22ef") || fn.contains("\u22EF"), "no ellipsis text fallback");
 		assertTrue(fn.contains("resolveIcon(\"more_vert\")"), "trigger glyph resolves through the registry");
-		assertTrue(fn.contains("aria-label=\"Row actions\""), "trigger keeps its accessible name");
+		assertTrue(fn.contains("aria-label=\"") && fn.contains("t(\"juneau.views.rowActions\", \"Row actions\")"), "trigger keeps its accessible name");
 	}
 
 	@Test void a06_sortHeaderHasNoExpandMoreStandIn() throws Exception {

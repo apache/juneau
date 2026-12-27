@@ -1,0 +1,5 @@
+{"contractVersion":"1","title":"T","nav":[],"activeNav":[],"cards":[
+  {"id":"orders","type":"stat","title":"Orders","series":[10,12,15,18],"polarity":"higher","text":"per day"},
+  {"id":"load","type":"stat","src":"/x/load","class":"wide"},
+  {"id":"p","type":"stat","value":5,"prior":null,"sparkline":false}
+]}

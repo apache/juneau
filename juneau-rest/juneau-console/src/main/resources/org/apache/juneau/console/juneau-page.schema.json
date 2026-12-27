@@ -22,6 +22,12 @@
     "facts":     { "type": "object", "description": "Page-level facts (for example the viewer's roles) that visibleWhen rules test; presentation only, never an authorization gate." },
     "dashboard": { "$ref": "#/$defs/dashboard" },
     "modelVersion": { "const": "1" },
+    "locale":    { "type": "string", "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$", "maxLength": 35 },
+    "strings":   {
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z][A-Za-z0-9]*(\\.[a-z][A-Za-z0-9]*)+$", "maxLength": 80 },
+      "additionalProperties": { "type": "string" }
+    },
     "scripts":   { "type": "array", "items": { "$ref": "#/$defs/sameOriginPath" } },
     "allowInlineHandlers": { "type": "boolean", "default": false },
     "model": {
@@ -242,7 +248,8 @@
         { "$ref": "#/$defs/chartCard" },
         { "$ref": "#/$defs/jobLogCard" },
         { "$ref": "#/$defs/switcherCard" },
-        { "properties": { "type": { "not": { "enum": ["html", "datatables", "terminal-view", "terminal", "chart", "job-log", "switcher"] } } } }
+        { "$ref": "#/$defs/statCard" },
+        { "properties": { "type": { "not": { "enum": ["html", "datatables", "terminal-view", "terminal", "chart", "job-log", "switcher", "stat"] } } } }
       ]
     },
     "nestedCard": {
@@ -268,7 +275,8 @@
         { "$ref": "#/$defs/terminalCard" },
         { "$ref": "#/$defs/chartCard" },
         { "$ref": "#/$defs/jobLogCard" },
-        { "properties": { "type": { "not": { "enum": ["html", "datatables", "terminal-view", "terminal", "chart", "job-log", "switcher"] } } } }
+        { "$ref": "#/$defs/statCard" },
+        { "properties": { "type": { "not": { "enum": ["html", "datatables", "terminal-view", "terminal", "chart", "job-log", "switcher", "stat"] } } } }
       ]
     },
     "switcherCard": {
@@ -282,6 +290,31 @@
       },
       "required": ["type", "id", "views"],
       "additionalProperties": false
+    },
+    "statCard": {
+      "description": "Stat card: a KPI value with a delta against a prior value and an optional sparkline; data is inline, arrives from src, or both.",
+      "properties": {
+        "type":  { "const": "stat" },
+        "id": true, "title": true, "class": true, "visibleWhen": true, "publishes": true, "subscribes": true, "model": true,
+        "src":   { "$ref": "#/$defs/url" },
+        "value": { "type": "number" },
+        "series": { "$ref": "#/$defs/trendSeries" },
+        "prior": { "type": ["number", "null"] },
+        "polarity": { "enum": ["higher", "lower", "neutral"] },
+        "text": { "type": "string" },
+        "sparkline": { "type": "boolean" },
+        "tone": { "$ref": "#/$defs/quickStatTone" }
+      },
+      "required": ["type", "id"],
+      "additionalProperties": false
+    },
+    "trendSeries": {
+      "description": "Plain numbers (null is a gap) or {t,v} time-stamped points; the two forms must not be mixed in one series, and at most 200 points are kept (the server validator enforces both).",
+      "type": "array",
+      "items": { "oneOf": [
+        { "type": ["number", "null"] },
+        { "type": "object", "additionalProperties": false, "required": ["t"], "properties": { "t": { "type": "number" }, "v": { "type": ["number", "null"] } } }
+      ] }
     },
     "switcherView": {
       "type": "object",
@@ -422,6 +455,12 @@
         { "type": "object", "additionalProperties": false, "required": ["id", "type", "label", "segments"],
           "properties": { "id": { "type": "string", "minLength": 1 }, "type": { "const": "segmented" },
             "label": { "type": "string", "minLength": 1 }, "segments": { "$ref": "#/$defs/quickStatSegments" } } },
+        { "type": "object", "additionalProperties": false, "required": ["id", "type", "label"],
+          "properties": { "id": { "type": "string", "minLength": 1 }, "type": { "const": "trend" },
+            "label": { "type": "string", "minLength": 1 },
+            "value": { "type": "number" }, "series": { "$ref": "#/$defs/trendSeries" }, "prior": { "type": ["number", "null"] },
+            "polarity": { "enum": ["higher", "lower", "neutral"] }, "text": { "type": "string" }, "sparkline": { "type": "boolean" },
+            "tone": { "$ref": "#/$defs/quickStatTone" } } },
         { "type": "object", "additionalProperties": false, "required": ["id"],
           "properties": { "id": { "type": "string", "minLength": 1 },
             "label": { "type": ["string", "null"] }, "value": { "type": ["string", "number", "boolean", "null"] }, "tone": { "$ref": "#/$defs/quickStatTone" } } },

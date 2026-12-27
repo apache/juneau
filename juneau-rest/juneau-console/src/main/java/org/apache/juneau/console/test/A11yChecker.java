@@ -43,6 +43,7 @@ final class A11yChecker {
 				case HEADING_ORDER -> A11yHeadingRule.run(c);
 				case TEXT_ALTERNATIVE -> A11yTextAltRule.run(c);
 				case THEME_CONTRAST -> A11yContrastRule.run(c);
+				default -> throw new IllegalStateException("No checker for rule " + rule);
 			}
 		}
 		c.reportUnusedExemptions(ran);

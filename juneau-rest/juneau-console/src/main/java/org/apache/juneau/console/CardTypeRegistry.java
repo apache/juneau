@@ -45,9 +45,9 @@ public final class CardTypeRegistry {
 
 	/**
 	 * Reserved type names: {@code html} (built in), {@code datatables}, {@code terminal-view},
-	 * {@code terminal}, {@code chart}, {@code job-log} and {@code switcher} (console-ui-freemarker).
+	 * {@code terminal}, {@code chart}, {@code job-log}, {@code switcher} and {@code stat} (console-ui-freemarker).
 	 */
-	public static final Set<String> RESERVED = Set.of("html", "datatables", "terminal-view", "terminal", "chart", "job-log", "switcher");
+	public static final Set<String> RESERVED = Set.of("html", "datatables", "terminal-view", "terminal", "chart", "job-log", "switcher", "stat");
 
 	/** The one simple class name allowed to bind each reserved type (E-22's identity check). */
 	private static final Map<String,String> RESERVED_OWNER_SIMPLE_NAMES = Map.of(
@@ -57,7 +57,8 @@ public final class CardTypeRegistry {
 		"terminal", "TerminalCardType",
 		"chart", "ChartCardType",
 		"job-log", "JobLogCardType",
-		"switcher", "SwitcherCardType"
+		"switcher", "SwitcherCardType",
+		"stat", "StatCardType"
 	);
 
 	/** Reserved body keys (E-23); {@code visibleWhen}, {@code subscribes} and {@code publishes} are deliberately excluded — admitted in any card's body. */

@@ -40,6 +40,8 @@
  */
 (function () {
 	"use strict";
+	const t = (id, fb, p) => { const S = (typeof window !== "undefined" ? window : globalThis).JuneauStrings; return S ? S.t(id, fb, p) : subst(fb, p); };
+	const subst = (s, p) => s.replace(/\{\{|\}\}|\{([A-Za-z][A-Za-z0-9]*)\}/g, (m, k) => { if (m === "{{") return "{"; if (m === "}}") return "}"; if (!(p && Object.hasOwn(p, k))) return m; return typeof p[k] === "number" ? p[k].toLocaleString("en-US") : String(p[k]); });
 
 	const NS = window.JuneauViews = window.JuneauViews || {};
 
@@ -83,7 +85,7 @@
 			maxArgs: maxArgs,
 			combinator: combinator,
 			custom: false,
-			help: help,
+			get help() { return typeof help === "function" ? help() : help; },
 			types: typeSet,
 			/** Whether this operator is offered for `type` (combinators apply to all types). */
 			appliesTo: function (type) {
@@ -98,22 +100,22 @@
 
 	// Canonical order matches SearchOperatorSet.java's standard() insertion order.
 	const BUILTIN_LIST = [
-		op("$eq", 1, 1, false, "Exact, case-sensitive match. Example: $eq(OPEN)", [T_TEXT, T_ID, T_NUM, T_VER, T_TS, T_ENUM, T_BOOL]),
-		op("$eqic", 1, 1, false, "Case-insensitive match. Example: $eqic(open)", [T_TEXT, T_ID, T_ENUM]),
-		op("$ne", 1, -1, false, "None of the given values, case-sensitive (1 or more). Blank cells are kept. Example: $ne(OPEN,CLOSED)", [T_TEXT, T_ID, T_NUM, T_VER, T_TS, T_ENUM, T_BOOL]),
-		op("$in", 1, -1, false, "Any of the given values, case-sensitive (1 or more). Example: $in(OPEN,CLOSED)", [T_TEXT, T_ID, T_NUM, T_VER, T_TS, T_ENUM]),
-		op("$and", 2, -1, true, "All of the given sub-expressions match (2 or more). Example: $and($gt(1),$lt(9))"),
-		op("$or", 2, -1, true, "Any of the given sub-expressions matches (2 or more). Example: $or($eq(OPEN),$eq(CLOSED))"),
-		op("$not", 1, 1, true, "Negates a single sub-expression. Example: $not($eq(OPEN))"),
-		op("$contains", 1, 1, false, "Case-insensitive substring match. Example: $contains(err)", [T_TEXT, T_ID]),
-		op("$prefix", 1, 1, false, "Prefix match (string prefix, or dotted-tuple prefix for versions). Example: $prefix(10.0)", [T_TEXT, T_ID, T_VER]),
-		op("$regex", 1, 2, false, "Full-string regular expression, case-insensitive by default. Portable flags i/m/s. Example: $regex(err.*, flags=i)", [T_TEXT, T_ID]),
-		op("$blank", 0, 0, false, "Matches an empty or whitespace-only cell. Takes no arguments. Example: $blank()", [T_TEXT, T_ID]),
-		op("$gt", 1, 1, false, "Greater than. Example: $gt(100)", [T_NUM, T_VER, T_TS]),
-		op("$gte", 1, 1, false, "Greater than or equal. Example: $gte(100)", [T_NUM, T_VER, T_TS]),
-		op("$lt", 1, 1, false, "Less than. Example: $lt(100)", [T_NUM, T_VER, T_TS]),
-		op("$lte", 1, 1, false, "Less than or equal. Example: $lte(100)", [T_NUM, T_VER, T_TS]),
-		op("$between", 2, 2, false, "Inclusive range between two bounds. Example: $between(1, 100)", [T_NUM, T_VER, T_TS])
+		op("$eq", 1, 1, false, () => t("juneau.search.help.eq", "Exact, case-sensitive match. Example: $eq(OPEN)"), [T_TEXT, T_ID, T_NUM, T_VER, T_TS, T_ENUM, T_BOOL]),
+		op("$eqic", 1, 1, false, () => t("juneau.search.help.eqic", "Case-insensitive match. Example: $eqic(open)"), [T_TEXT, T_ID, T_ENUM]),
+		op("$ne", 1, -1, false, () => t("juneau.search.help.ne", "None of the given values, case-sensitive (1 or more). Blank cells are kept. Example: $ne(OPEN,CLOSED)"), [T_TEXT, T_ID, T_NUM, T_VER, T_TS, T_ENUM, T_BOOL]),
+		op("$in", 1, -1, false, () => t("juneau.search.help.in", "Any of the given values, case-sensitive (1 or more). Example: $in(OPEN,CLOSED)"), [T_TEXT, T_ID, T_NUM, T_VER, T_TS, T_ENUM]),
+		op("$and", 2, -1, true, () => t("juneau.search.help.and", "All of the given sub-expressions match (2 or more). Example: $and($gt(1),$lt(9))")),
+		op("$or", 2, -1, true, () => t("juneau.search.help.or", "Any of the given sub-expressions matches (2 or more). Example: $or($eq(OPEN),$eq(CLOSED))")),
+		op("$not", 1, 1, true, () => t("juneau.search.help.not", "Negates a single sub-expression. Example: $not($eq(OPEN))")),
+		op("$contains", 1, 1, false, () => t("juneau.search.help.contains", "Case-insensitive substring match. Example: $contains(err)"), [T_TEXT, T_ID]),
+		op("$prefix", 1, 1, false, () => t("juneau.search.help.prefix", "Prefix match (string prefix, or dotted-tuple prefix for versions). Example: $prefix(10.0)"), [T_TEXT, T_ID, T_VER]),
+		op("$regex", 1, 2, false, () => t("juneau.search.help.regex", "Full-string regular expression, case-insensitive by default. Portable flags i/m/s. Example: $regex(err.*, flags=i)"), [T_TEXT, T_ID]),
+		op("$blank", 0, 0, false, () => t("juneau.search.help.blank", "Matches an empty or whitespace-only cell. Takes no arguments. Example: $blank()"), [T_TEXT, T_ID]),
+		op("$gt", 1, 1, false, () => t("juneau.search.help.gt", "Greater than. Example: $gt(100)"), [T_NUM, T_VER, T_TS]),
+		op("$gte", 1, 1, false, () => t("juneau.search.help.gte", "Greater than or equal. Example: $gte(100)"), [T_NUM, T_VER, T_TS]),
+		op("$lt", 1, 1, false, () => t("juneau.search.help.lt", "Less than. Example: $lt(100)"), [T_NUM, T_VER, T_TS]),
+		op("$lte", 1, 1, false, () => t("juneau.search.help.lte", "Less than or equal. Example: $lte(100)"), [T_NUM, T_VER, T_TS]),
+		op("$between", 2, 2, false, () => t("juneau.search.help.between", "Inclusive range between two bounds. Example: $between(1, 100)"), [T_NUM, T_VER, T_TS])
 	];
 
 	const BUILTINS = {};

@@ -34,6 +34,8 @@
  */
 (function () {
 	"use strict";
+	const t = (id, fb, p) => { const S = (typeof window !== "undefined" ? window : globalThis).JuneauStrings; return S ? S.t(id, fb, p) : subst(fb, p); };
+	const subst = (s, p) => s.replace(/\{\{|\}\}|\{([A-Za-z][A-Za-z0-9]*)\}/g, (m, k) => { if (m === "{{") return "{"; if (m === "}}") return "}"; if (!(p && Object.hasOwn(p, k))) return m; return typeof p[k] === "number" ? p[k].toLocaleString("en-US") : String(p[k]); });
 
 	const SUPPORTED_CONTRACT_VERSIONS = Object.freeze(["1"]);
 	const SUPPORTED_MODEL_VERSIONS = Object.freeze(["1"]);
@@ -100,7 +102,8 @@
 	// Page bus.  Banner codes go to the page banner, inline codes onto the card they name.
 	const BUS_BANNER_CODES = Object.freeze(["E-JS-52", "E-JS-53", "E-JS-56", "E-JS-57"]);
 	const BUS_INLINE_CODES = new Set(["E-JS-41", "E-JS-44", "E-JS-47", "E-JS-48", "E-JS-49", "E-JS-51"]);
-	const DEFAULT_EMPTY_TEXT = "Nothing selected.";
+	const defaultEmptyText = () => t("juneau.console.nothingSelected", "Nothing selected.");
+	const loadingText = () => t("juneau.console.loading", "Loading\u2026");
 	let busState = "waiting";   // "waiting" until DOMContentLoaded, then "started" or "absent"
 	const busQueue = [];        // {state, fn}: ctx.publish / ctx.subscribe calls made before DOMContentLoaded
 	let busPainter = null;      // the bus.onError registration, made once per page
@@ -553,12 +556,12 @@
 	function buildThemeControl(doc) {
 		const wrap = el(doc, "label", "jc-theme-select");
 		const text = el(doc, "span", "jc-theme-select-label");
-		text.textContent = "Theme";
+		text.textContent = t("juneau.console.theme", "Theme");
 		const sel = el(doc, "select");
-		sel.setAttribute("aria-label", "Theme");
+		sel.setAttribute("aria-label", t("juneau.console.theme", "Theme"));
 		const def = el(doc, "option");
 		def.value = "";
-		def.textContent = "Page default";
+		def.textContent = t("juneau.console.pageDefault", "Page default");
 		sel.appendChild(def);
 		for (const n of themeNames(doc)) {
 			const o = el(doc, "option");
@@ -609,15 +612,15 @@
 		applyScheme(doc);
 		const group = el(doc, "div", "jc-scheme-toggle");
 		group.setAttribute("role", "radiogroup");
-		group.setAttribute("aria-label", "Color scheme");
+		group.setAttribute("aria-label", t("juneau.console.colorScheme", "Color scheme"));
 		const pinned = !!schemeValue(doc.documentElement.getAttribute("data-jc-scheme-pin"));
 		const buttons = [];
-		for (const [value, label] of [["auto", "Auto"], ["light", "Light"], ["dark", "Dark"]]) {
+		for (const [value, label] of [["auto", t("juneau.console.schemeAuto", "Auto")], ["light", t("juneau.console.schemeLight", "Light")], ["dark", t("juneau.console.schemeDark", "Dark")]]) {
 			const b = el(doc, "button");
 			b.setAttribute("type", "button");
 			b.setAttribute("role", "radio");
 			b.setAttribute("data-scheme", value);
-			if (value === "auto") b.setAttribute("title", pinned ? "Follow app default" : "Follow system");
+			if (value === "auto") b.setAttribute("title", pinned ? t("juneau.console.followAppDefault", "Follow app default") : t("juneau.console.followSystem", "Follow system"));
 			b.textContent = label;
 			b.addEventListener("click", function () { chooseScheme(doc, value); });
 			buttons.push(b);
@@ -1018,7 +1021,7 @@
 		while (t.firstChild) t.removeChild(t.firstChild);
 		const p = el(doc, "div", "jc-card-loading");
 		p.setAttribute("role", "status");
-		p.textContent = "Loading\u2026";
+		p.textContent = loadingText();
 		t.appendChild(p);
 	}
 
@@ -1071,20 +1074,20 @@
 				if (r.ok) return r.json ? r.json().catch(function (e) {
 					if (e && e.name === "SyntaxError") return null;
 					if (isAbort(e)) throw e;
-					throw new Error("Request failed");
+					throw new Error(t("juneau.console.requestFailed", "Request failed"));
 				}) : null;
 				const parsed = r.json ? r.json().catch(function (e) {
 					if (isAbort(e)) throw e;
 					return null;
 				}) : Promise.resolve(null);
 				return parsed.then(function (body) {
-					const msg = (body && body.message) || ("HTTP " + r.status);
+					const msg = (body && body.message) || t("juneau.console.httpStatus", "HTTP {status}", { status: String(r.status) });
 					throw new Error(msg);
 				});
 			}, function (e) {
 				if (state.inflight === controller) state.inflight = null;
 				if (isAbort(e)) throw e;
-				throw new Error("Request failed");
+				throw new Error(t("juneau.console.requestFailed", "Request failed"));
 			});
 		};
 	}
@@ -1320,7 +1323,7 @@
 		const sub = paramsSubs(state.origCard).find(s => typeof s.emptyText === "string");
 		const p = el(doc, "div", "jc-card-empty");
 		p.setAttribute("role", "status");
-		p.textContent = sub ? sub.emptyText : DEFAULT_EMPTY_TEXT;
+		p.textContent = sub ? sub.emptyText : defaultEmptyText();
 		appendToCard(state, p);
 	}
 
@@ -1883,7 +1886,7 @@
 				// Appended, not paintLoading(host): that clears the host and would drop the card title.
 				const loading = el(doc, "div", "jc-card-loading");
 				loading.setAttribute("role", "status");
-				loading.textContent = "Loading\u2026";
+				loading.textContent = loadingText();
 				host.appendChild(loading);
 				const list = pendingByType.get(card.type) || [];
 				list.push({ card: card, host: host, state: state });

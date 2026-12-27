@@ -30,6 +30,8 @@
  */
 (function () {
 	"use strict";
+	const t = (id, fb, p) => { const S = (typeof window !== "undefined" ? window : globalThis).JuneauStrings; return S ? S.t(id, fb, p) : subst(fb, p); };
+	const subst = (s, p) => s.replace(/\{\{|\}\}|\{([A-Za-z][A-Za-z0-9]*)\}/g, (m, k) => { if (m === "{{") return "{"; if (m === "}}") return "}"; if (!(p && Object.hasOwn(p, k))) return m; return typeof p[k] === "number" ? p[k].toLocaleString("en-US") : String(p[k]); });
 	const G = typeof window !== "undefined" ? window : globalThis;
 	if (G.JuneauSvg) {
 		return;   // load-twice guard
@@ -468,7 +470,7 @@
 	// ---- a11y ----
 	function summary(series, o) {
 		if (!series || !series.valid) {
-			return "No data";
+			return t("juneau.svg.noData", "No data");
 		}
 		const fmt = o && typeof o.format === "function" ? o.format : function (v) { return formatNumber(v, {}); };
 		const label = o?.label ? String(o.label) : "Trend";

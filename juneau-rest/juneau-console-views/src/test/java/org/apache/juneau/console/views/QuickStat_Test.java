@@ -186,11 +186,11 @@ class QuickStat_Test extends TestBase {
 		assertEquals("QuickStat 's': a segmented item needs at least one segment.", assertThrows(IllegalArgumentException.class, target4::toMap).getMessage());
 	}
 
-	@Test void a25_text_onlyOnMeter() {
+	@Test void a25_text_onlyOnMeterOrTrend() {
 		var target5 = QuickStat.of("t", "T", 1);
-		assertEquals("QuickStat 't': text(...) is only valid on a meter item.", assertThrows(IllegalArgumentException.class, () -> target5.text("x")).getMessage());
+		assertEquals("QuickStat 't': text(...) is only valid on a meter or trend item.", assertThrows(IllegalArgumentException.class, () -> target5.text("x")).getMessage());
 		var target6 = QuickStat.segmented("s", "S");
-		assertEquals("QuickStat 's': text(...) is only valid on a meter item.", assertThrows(IllegalArgumentException.class, () -> target6.text("x")).getMessage());
+		assertEquals("QuickStat 's': text(...) is only valid on a meter or trend item.", assertThrows(IllegalArgumentException.class, () -> target6.text("x")).getMessage());
 	}
 
 	@Test void a26_text_null() {

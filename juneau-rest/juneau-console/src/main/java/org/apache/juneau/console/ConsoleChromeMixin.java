@@ -284,6 +284,21 @@ public class ConsoleChromeMixin {
 	public static final String DASHBOARD_LAYOUT_JS_RESOURCE = "/org/apache/juneau/console/juneau-dashboard-layout.js";
 
 	/**
+	 * Context-root-absolute path of the client string runtime ({@code window.JuneauStrings}).
+	 */
+	public static final String STRINGS_JS_PATH = "/juneau-console/juneau-strings.js";
+
+	/**
+	 * {@link #STRINGS_JS_PATH} minus the {@code /juneau-console} prefix.
+	 */
+	public static final String STRINGS_JS_PATH_UNPREFIXED = "/juneau-strings.js";
+
+	/**
+	 * Classpath resource behind {@link #STRINGS_JS_PATH}.
+	 */
+	public static final String STRINGS_JS_RESOURCE = "/org/apache/juneau/console/juneau-strings.js";
+
+	/**
 	 * Context-root-absolute path of the connection-status runtime (header chip and stale markers).
 	 */
 	public static final String CONNECTION_JS_PATH = "/juneau-console/juneau-connection.js";
@@ -306,6 +321,15 @@ public class ConsoleChromeMixin {
 
 	/** Classpath resource behind {@link #SWITCHER_JS_PATH}. */
 	public static final String SWITCHER_JS_RESOURCE = "/org/apache/juneau/console/juneau-switcher.js";
+
+	/** Context-root-absolute path of the stat card runtime. */
+	public static final String STAT_JS_PATH = "/juneau-console/juneau-stat.js";
+
+	/** {@link #STAT_JS_PATH} minus the {@code /juneau-console} prefix. */
+	public static final String STAT_JS_PATH_UNPREFIXED = "/juneau-stat.js";
+
+	/** Classpath resource behind {@link #STAT_JS_PATH}. */
+	public static final String STAT_JS_RESOURCE = "/org/apache/juneau/console/juneau-stat.js";
 
 	/** Context-root-absolute path of the page-contract schema. */
 	public static final String SCHEMA_PATH = "/juneau-console/juneau-page.schema.json";
@@ -589,6 +613,21 @@ public class ConsoleChromeMixin {
 	}
 
 	/**
+	 * [GET /juneau-console/juneau-strings.js] &mdash; serve the client string runtime.
+	 *
+	 * @return The script.
+	 */
+	@RestGet(
+		path={STRINGS_JS_PATH, STRINGS_JS_PATH_UNPREFIXED},
+		summary="Console client string runtime",
+		description="Looks up translated client strings from the page's JSON island and formats them for the page locale.",
+		swagger=@OpSwagger(ignore=true)
+	)
+	public HttpResource getStringsJs() {
+		return ASSET_CACHE.serve(STRINGS_JS_RESOURCE, JS_CONTENT_TYPE, CACHE_CONTROL);
+	}
+
+	/**
 	 * [GET /juneau-console/juneau-connection.js] &mdash; serve the connection-status runtime.
 	 *
 	 * @return The script.
@@ -616,6 +655,21 @@ public class ConsoleChromeMixin {
 	)
 	public HttpResource getSwitcherJs() {
 		return ASSET_CACHE.serve(SWITCHER_JS_RESOURCE, JS_CONTENT_TYPE, CACHE_CONTROL);
+	}
+
+	/**
+	 * [GET /juneau-console/juneau-stat.js] &mdash; serve the stat card runtime.
+	 *
+	 * @return The script.
+	 */
+	@RestGet(
+		path={STAT_JS_PATH, STAT_JS_PATH_UNPREFIXED},
+		summary="Console stat card runtime",
+		description="The value, sparkline and delta of a stat card.",
+		swagger=@OpSwagger(ignore=true)
+	)
+	public HttpResource getStatJs() {
+		return ASSET_CACHE.serve(STAT_JS_RESOURCE, JS_CONTENT_TYPE, CACHE_CONTROL);
 	}
 
 	/**
@@ -683,6 +737,16 @@ public class ConsoleChromeMixin {
 	}
 
 	/**
+	 * Context-root-absolute, cache-busted URL of the client string runtime.
+	 *
+	 * @param req The current request.
+	 * @return The URL.
+	 */
+	public static String consoleStringsUrl(RestRequest req) {
+		return consoleMountUrl(req, STRINGS_JS_PATH, STRINGS_JS_RESOURCE);
+	}
+
+	/**
 	 * Context-root-absolute, cache-busted URL of the count-badge script.
 	 *
 	 * @param req The current request.
@@ -697,7 +761,7 @@ public class ConsoleChromeMixin {
 	 * {@code joblog} toolkit packs.
 	 *
 	 * @param req The current request.
-	 * @param path {@link #CHARTS_JS_PATH}, {@link #JOBLOG_JS_PATH}, {@link #DASHBOARD_JS_PATH}, {@link #DASHBOARD_LAYOUT_JS_PATH}, {@link #CONNECTION_JS_PATH} or {@link #SWITCHER_JS_PATH}.
+	 * @param path {@link #CHARTS_JS_PATH}, {@link #JOBLOG_JS_PATH}, {@link #DASHBOARD_JS_PATH}, {@link #DASHBOARD_LAYOUT_JS_PATH}, {@link #STRINGS_JS_PATH}, {@link #CONNECTION_JS_PATH}, {@link #SWITCHER_JS_PATH} or {@link #STAT_JS_PATH}.
 	 * @return The URL.
 	 * @throws IllegalArgumentException If {@code path} is neither.
 	 */
@@ -710,10 +774,14 @@ public class ConsoleChromeMixin {
 			return consoleMountUrl(req, DASHBOARD_JS_PATH, DASHBOARD_JS_RESOURCE);
 		if (eq(DASHBOARD_LAYOUT_JS_PATH, path))
 			return consoleMountUrl(req, DASHBOARD_LAYOUT_JS_PATH, DASHBOARD_LAYOUT_JS_RESOURCE);
+		if (eq(STRINGS_JS_PATH, path))
+			return consoleMountUrl(req, STRINGS_JS_PATH, STRINGS_JS_RESOURCE);
 		if (eq(CONNECTION_JS_PATH, path))
 			return consoleMountUrl(req, CONNECTION_JS_PATH, CONNECTION_JS_RESOURCE);
 		if (SWITCHER_JS_PATH.equals(path))
 			return consoleMountUrl(req, SWITCHER_JS_PATH, SWITCHER_JS_RESOURCE);
+		if (eq(STAT_JS_PATH, path))
+			return consoleMountUrl(req, STAT_JS_PATH, STAT_JS_RESOURCE);
 		throw iaex("Unknown console asset '%s'.", path);
 	}
 
@@ -872,8 +940,10 @@ public class ConsoleChromeMixin {
 	 * <h4 class='section'>Example:</h4>
 	 * <p class='bjava'>
 	 * 	SchemeHead <jv>h</jv> = ConsoleChromeMixin.<jsm>schemeHead</jsm>(<jv>req</jv>, <js>"auto"</js>, <jk>true</jk>);
+	 * 	String <jv>lang</jv> = ConsoleLocale.<jsm>resolve</jsm>(<jv>req</jv>);
 	 * 	<jk>var</jk> <jv>attrs</jv> = <jv>h</jv>.htmlAttributes().isEmpty() ? <js>""</js> : <js>" "</js> + <jv>h</jv>.htmlAttributes();
-	 * 	<jv>out</jv>.write(<js>"&lt;html lang=\"en\""</js> + <jv>attrs</jv> + <js>"&gt;&lt;head&gt;"</js> + <jv>h</jv>.head());
+	 * 	String <jv>dir</jv> = ConsoleLocale.<jsm>isRtl</jsm>(<jv>lang</jv>) ? <js>" dir=\"rtl\""</js> : <js>""</js>;
+	 * 	<jv>out</jv>.write(<js>"&lt;html lang=\""</js> + <jv>lang</jv> + <js>"\""</js> + <jv>dir</jv> + <jv>attrs</jv> + <js>"&gt;&lt;head&gt;"</js> + <jv>h</jv>.head());
 	 * </p>
 	 *
 	 * <p>

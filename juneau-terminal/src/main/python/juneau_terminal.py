@@ -603,8 +603,10 @@ COLOR_GLYPHS = {"pass": "\x1b[32m■\x1b[0m", "fail": "\x1b[31m■\x1b[0m", "ski
                 "time": ("\x1b[36m▬\x1b[0m", "\x1b[2m─\x1b[0m"),
                 "time_ok": ("\x1b[32m▬\x1b[0m", "\x1b[32m─\x1b[0m"),
                 "time_fail": ("\x1b[31m▬\x1b[0m", "\x1b[31m─\x1b[0m")}
-DOT_GLYPHS = {"pass": "•", "fail": "F", "skip": "·"}
-COLOR_DOT_GLYPHS = {"pass": "\x1b[32m•\x1b[0m", "fail": "\x1b[31m✗\x1b[0m", "skip": "\x1b[2m•\x1b[0m"}
+# "rest" is a dot for a test still expected, on a module line drawn against history's count
+DOT_GLYPHS = {"pass": "•", "fail": "x", "skip": "·", "rest": "◦"}
+COLOR_DOT_GLYPHS = {"pass": "\x1b[32m•\x1b[0m", "fail": "\x1b[31mx\x1b[0m", "skip": "\x1b[2m•\x1b[0m",
+                    "rest": "\x1b[2m◦\x1b[0m"}
 _MARK_COLORS = {"✓": "\x1b[32m✓\x1b[0m", "✗": "\x1b[31m✗\x1b[0m"}
 _MARK_RE = re.compile("(?<!m)[✓✗]")   # not one already coloured (right after an SGR escape)
 _NOTE_PREFIX = {"info": "ℹ", "warn": "⚠", "error": "✗"}
@@ -643,7 +645,10 @@ def fmt_elapsed(ms):
 
 # kinds: {unit kind: (median units total, median wall_s per unit)} over the records of that kind, or None
 # subs: {sub name: median seconds} over the records that timed that sub (a Maven module, say), or None
-Estimate = collections.namedtuple("Estimate", "wall_s units rate runs tests kinds subs", defaults=(None, None, None))
+# mod_tests: {module key: median test count} over the records that counted that module's tests (a concurrent run's
+# modules, drawn with a percent bar), or None
+Estimate = collections.namedtuple("Estimate", "wall_s units rate runs tests kinds subs mod_tests",
+                                  defaults=(None, None, None, None))
 
 
 DIVIDER_STATES = ("passed", "stops", "later")
@@ -677,13 +682,19 @@ def estimate_from(records, sig):  # NOSONAR python:S3776 - orchestration flow ke
         for name, secs in (r.get("subs") or {}).items():
             if isinstance(secs, (int, float)) and not isinstance(secs, bool) and secs >= 0:
                 timed.setdefault(name, []).append(secs)
+    counted = {}
+    for r in use:
+        for name, n in (r.get("mod_tests") or {}).items():
+            if isinstance(n, (int, float)) and not isinstance(n, bool) and n > 0:
+                counted.setdefault(name, []).append(n)
     return Estimate(_median([r["wall_s"] for r in use]),
                     _median([r["units"]["total"] for r in withunits]) if withunits else None,
                     _median([r["wall_s"] / r["units"]["total"] for r in withunits]) if withunits else None,
                     len(use),
                     _median([r["tests"] for r in withtests]) if withtests else None,
                     kinds or None,
-                    {name: _median(xs) for name, xs in timed.items()} or None)
+                    {name: _median(xs) for name, xs in timed.items()} or None,
+                    {name: _median(xs) for name, xs in counted.items()} or None)
 
 
 def estimate_for_kind(est, kind):
@@ -935,6 +946,8 @@ class Unit:
         self.goal = None        # the plugin goal Maven is running for it after its tests (gpg:sign, deploy, ...)
         self.dropped = False    # a tests-mode module that ran no tests: left out of the bar and of its total
         self.t_end = None       # when it ended, so a line kept on screen after its end stops counting
+        self.tests_bar = False  # drawn as a percent bar of its tests, not a strip of dots (a concurrent run's module)
+        self.expected = None    # history's median test count for it, the bar's full width; None draws the dots
 
     @property
     def in_progress(self):
@@ -1683,6 +1696,21 @@ class Board:
                 self._undrop_unit(r, m)     # tests ran after all (module_tested only means "past its test phase")
                 self._count_unit(r, m, self._tests_outcome(m))
         return []
+
+    def _on_unit_bar(self, f):
+        """The unit is drawn as a percent bar of its tests against history's count for it (Estimate.mod_tests)."""
+        r, m = self._unit(f)
+        if m is not None:
+            m.tests_bar = True
+            est = r.estimate
+            m.expected = ((est.mod_tests or {}).get(Board._unit_key(f["step"], f["id"])) if est is not None else None)
+        return []
+
+    @staticmethod
+    def _unit_key(step_id, unit_id):
+        """A unit's id without its "<step>/" prefix: the key History files its figures under."""
+        prefix = f"{step_id}/"
+        return unit_id[len(prefix):] if unit_id.startswith(prefix) and len(unit_id) > len(prefix) else unit_id
 
     def _on_unit_goal(self, f):
         _, m = self._unit(f)
@@ -2786,10 +2814,24 @@ class LiveRenderer:
             count = f"\x1b[{shade}m{text}\x1b[0m" if self.color else text
             cells = cells[hidden:] + [count] if per > len(text) else [count]
         strip = "".join(cells)
+        if m.tests_bar and m.expected and m.totals is not None:
+            strip = self._tests_strip(m, per)
         if m.goal:      # tests are over: what Maven does with the module now, in place of dots that no longer change
             strip = _vcut(m.goal, per)
         line = prefix + strip + " " * max(2, cols - _vlen(prefix) - _vlen(strip) - len(elapsed)) + elapsed
         return [line if _vlen(line) <= cols else _vcut(line, cols)]     # a terminal too narrow for even one dot
+
+    def _tests_strip(self, m, width):
+        """A module's tests against history's count for it as dots, one per expected test (one per width / count of
+        them when the count is wider than the strip): a pass dot for each finished, a rest dot for each still expected.
+        Never wider than the count or width; failures turn the last filled dots into fail dots."""
+        total = min(round(m.expected), width)
+        share = min(1.0, m.totals[0] / m.expected)
+        filled = int(total * share)
+        failed = min(filled or 1, m.totals[1] + m.totals[2]) if m.totals[1] + m.totals[2] else 0
+        filled = max(filled, failed)
+        return (self.dots["pass"] * (filled - failed) + self.dots["fail"] * failed
+                + self.dots["rest"] * (total - filled))
 
     def _draw(self, force=False, reserve=0):
         """Redraw the frame in place.  reserve keeps that many lines free under it (a prompt about to be written)."""
@@ -3925,7 +3967,8 @@ class History:
             self.commit = _git("rev-parse", "--short", "HEAD", cwd=getattr(self.store, "_repo", None)) or ""
         self.rows[f["id"]] = {"title": f.get("title"), "tool": f.get("tool"), "sig": f.get("sig") or "",
                               "commit": self.commit, "units": None, "tests": None,
-                              "subs": {}, "series": {}, "poms": set(), "counted": set()}
+                              "subs": {}, "series": {}, "poms": set(), "counted": set(),
+                              "bar_units": set(), "mod_tests": {}}
         if f["id"] in self.open:
             self.open.remove(f["id"])
         self.open.append(f["id"])
@@ -3963,6 +4006,11 @@ class History:
         if row is not None:
             row["tests"] = f["total"]
 
+    def _on_unit_bar(self, f):
+        row = self._row(f["step"])
+        if row is not None:
+            row["bar_units"].add(f["id"])
+
     def _on_unit_end(self, f):
         if f.get("src") != "sub":
             return          # only parser child steps are recorded (sub-rows, files and script units are not)
@@ -3971,6 +4019,9 @@ class History:
             return
         module = f["id"]
         key = self._key(f["step"], module)
+        totals = f.get("totals")
+        if module in row["bar_units"] and totals and totals[0] > 0 and f.get("status") == "ok":
+            row["mod_tests"][key] = totals[0]      # only a module that passed: a failed run stopped short of its count
         if key in row["subs"] or len(row["subs"]) < self.SUBS_CAP:
             row["subs"][key] = round(f["ms"] / 1000, 3)
         if module in row["poms"] or module in row["counted"]:
@@ -4008,6 +4059,8 @@ class History:
             record["tests"] = row["tests"]
         if row["subs"]:
             record["subs"] = row["subs"]
+        if row["mod_tests"]:
+            record["mod_tests"] = row["mod_tests"]
         if row["series"]:
             record["series"] = row["series"]
         self.store.append(record)
@@ -4114,7 +4167,7 @@ def make_estimator(repo, script, store=None, history_key=None, alias=None):  # N
             return own
         if own is not None:
             return own._replace(tests=found.tests)
-        return found._replace(wall_s=None, units=None, rate=None, kinds=None, subs=None)
+        return found._replace(wall_s=None, units=None, rate=None, kinds=None, subs=None, mod_tests=None)
 
     return estimator
 
@@ -4230,6 +4283,7 @@ class Sinks:
 #   ("units", id, total, kind)           ("unit", id, done, outcome)   bus only (units / unit), never a marker
 #   ("unit_fix", id, index, outcome)     ("series", id, name, sub, value)   bus only (unit_fix / series)
 #   ("unit_start", unit, title, src)     ("unit_dot", unit, outcome)   ("unit_end", unit, status, src)
+#   ("unit_bar", id)                     bus only: the sub-row is drawn as a percent bar of its tests (a concurrent run's module)
 #   ("unit_goal", unit, "gpg:sign")      bus only: the plugin goal a module runs after its tests
 #                                        bus only, under the parser's own step: a unit line, never a child step
 #   poll() and finish() return the same tuples; render(line) returns text, not events (see Parser.render)
@@ -4503,6 +4557,7 @@ class MavenParser(Parser):
         self.concurrent = []             # module dirs of a command running one prefixed `mvn -f <dir>/pom.xml` per module
         self.concurrent_sent = False
         self.concurrent_done = []        # those whose BUILD line has arrived, in order
+        self.concurrent_subs = {}        # module dir -> [sub id, start time, [tests, failures, errors, skipped]], while it runs
         self.lone_sized = False          # the reactor was re-sized to that one project at its Building line
         self.generic = GenericParser()
 
@@ -4733,22 +4788,56 @@ class MavenParser(Parser):
         return self._concurrent_events(line) + self._handle(line)
 
     CONCURRENT_BUILD = re.compile(r"^\[([^\]\s]+)\] (?:\[INFO\] )?BUILD (SUCCESS|FAILURE)\b")
+    CONCURRENT_PREFIX = re.compile(r"^\[([^\]\s]+)\] (.*)$")
+
+    def _concurrent_open(self):
+        """The opening events of every concurrent module's sub-row, once; nothing on later lines."""
+        if self.concurrent_sent:
+            return []
+        self.concurrent_sent = True
+        events = [("units", self.step_id, len(self.concurrent), "modules")]
+        for n, module in enumerate(self.concurrent, 1):
+            sub = f"{self.step_id}/{module.rstrip('/').rsplit('/', 1)[-1]}"
+            self.concurrent_subs[module] = [sub, time.monotonic(), [0, 0, 0, 0]]
+            events.append(("sub_start", sub, n, sub.rsplit("/", 1)[-1]))
+            events.append(("unit_bar", sub))
+        return events
 
     def _concurrent_events(self, line):
         """A command that runs one `mvn -f <module>/pom.xml` per module at once, each line prefixed `[<module>] `
-        (scripts/test.py's Browser Tests): the prefix hides the reactor lines, so the row's unit is the module, counted
-        when that module's BUILD line arrives."""
+        (scripts/test.py's Browser Tests): the prefix hides the reactor lines, so each module is a sub-row of the row,
+        opened with the row and closed by its own BUILD line, with a dot per finished test class like a reactor's
+        module line.  The row's own bar counts the modules, and its totals come from _handle, which reads every class
+        line whatever its prefix."""
         if not self.concurrent:
             return []
-        events = []
-        if not self.concurrent_sent:
-            self.concurrent_sent = True
-            events.append(("units", self.step_id, len(self.concurrent), "modules"))
+        events = self._concurrent_open()
+        prefixed = self.CONCURRENT_PREFIX.match(line)
+        if prefixed is None or prefixed.group(1) not in self.concurrent:
+            return events
+        module, body = prefixed.group(1), prefixed.group(2)
+        mine = self.concurrent_subs.get(module)
+        c = self.CLASS_LINE.search(body)
+        if c is not None and mine is not None:
+            t, f, e, s = (int(c.group(i)) for i in range(1, 5))
+            for i, v in enumerate((t, f, e, s)):
+                mine[2][i] += v
+            events.append(("tests", mine[0], *mine[2]))
+            events.append(("class_done", mine[0], _pick((f + e, "fail"), (t and s == t, "skip"), default="pass")))
         m = self.CONCURRENT_BUILD.match(line)
-        if m and m.group(1) in self.concurrent and m.group(1) not in self.concurrent_done:
-            self.concurrent_done.append(m.group(1))
-            events.append(("unit", self.step_id, len(self.concurrent_done), "pass" if m.group(2) == "SUCCESS" else "fail"))
+        if m and module not in self.concurrent_done:
+            self.concurrent_done.append(module)
+            status = "ok" if m.group(2) == "SUCCESS" else "fail"
+            events += self._concurrent_sub_end(module, status)       # before the unit: history counts a module at its end
+            events.append(("unit", self.step_id, len(self.concurrent_done), "pass" if status == "ok" else "fail"))
         return events
+
+    def _concurrent_sub_end(self, module, status):
+        """The end of one concurrent module's sub-row, with its totals; nothing when it is not open."""
+        mine = self.concurrent_subs.pop(module, None)
+        if mine is None:
+            return []
+        return [("tests", mine[0], *mine[2]), ("sub_end", mine[0], status, int((time.monotonic() - mine[1]) * 1000))]
 
     def _handle(self, line):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
         self.generic.handle(line)
@@ -4847,7 +4936,9 @@ class MavenParser(Parser):
             return events
         m = self.ANY_PLUGIN.match(line)
         if m:
-            plugin = re.sub(r"^maven-(.+)-plugin$", r"\1", m.group(1))
+            plugin = m.group(1)
+            if plugin.startswith("maven-") and plugin.endswith("-plugin") and len(plugin) > 13:
+                plugin = plugin[6:-7]
             held = plugin in self.EXEC_GOALS and m.group(3) == "exec" and bool(self.UNITTEST_EXEC.search(line))
             events += self._plugin_header(plugin, m.group(3), m.group(4), unittest=held)
             if held and self.packaging.get(m.group(4)) != "pom":
@@ -4978,6 +5069,8 @@ class MavenParser(Parser):
 
     def finish(self, exit_code):
         events = []
+        for module in list(self.concurrent_subs):  # NOSONAR python:S7504 - _concurrent_sub_end() pops from concurrent_subs; a module whose BUILD line never arrived: its sub-row ends with the step
+            events += self._concurrent_sub_end(module, "fail" if exit_code else "ok")
         for sub in list(self.open):   # NOSONAR python:S7504 - _end_module() pops from self.open; a module whose Reactor Summary row never arrived still gets its end
             events += self._end_module(sub, "skip", time.monotonic() - self.open[sub][1])
         if self.total:
@@ -5912,6 +6005,8 @@ class _Dispatcher:
                 publish("unit_start", step=self.step_id, id=ev[1], title=ev[2], src=ev[3])
             elif kind == "unit_dot":
                 publish("unit_dot", step=self.step_id, id=ev[1], outcome=ev[2])
+            elif kind == "unit_bar":
+                publish("unit_bar", step=self.step_id, id=ev[1])
             elif kind == "unit_goal":
                 publish("unit_goal", step=self.step_id, id=ev[1], goal=ev[2])
             elif kind == "unit_end":

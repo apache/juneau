@@ -129,7 +129,8 @@ class Helpers_Purity_Test extends TestBase {
 			count++;
 		assertEquals(1, count, "the only window.<member> = assignment allowed is the namespace bootstrap "
 			+ "(`window.JuneauViews = window.JuneauViews || {}`); found " + count + ":\n" + src);
-		assertFalse(src.contains("globalThis"), src);
+		// the string-catalog shim legitimately reads (window or globalThis).JuneauStrings; nothing else may name globalThis
+		assertFalse(src.replace(ShippedJs_StringLiteral_Test.SHIM, "").replace(ShippedJs_StringLiteral_Test.SHIM_NO_TN, "").contains("globalThis"), src);
 		assertFalse(src.matches("(?s).*\\bdocument\\.[A-Za-z_$][\\w$]*\\s*=(?!=).*"),
 			"document.<member> = ASSIGNMENT is forbidden (document.createElement/createTextNode CALLS are fine and "
 				+ "are not this pattern - it requires an `=` after the member name): " + src);

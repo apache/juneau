@@ -53,6 +53,8 @@
  */
 (function () {
 	"use strict";
+	const t = (id, fb, p) => { const S = (typeof window !== "undefined" ? window : globalThis).JuneauStrings; return S ? S.t(id, fb, p) : subst(fb, p); };
+	const subst = (s, p) => s.replace(/\{\{|\}\}|\{([A-Za-z][A-Za-z0-9]*)\}/g, (m, k) => { if (m === "{{") return "{"; if (m === "}}") return "}"; if (!(p && Object.hasOwn(p, k))) return m; return typeof p[k] === "number" ? p[k].toLocaleString("en-US") : String(p[k]); });
 
 	const NS = window.JuneauViews = window.JuneauViews || {};
 
@@ -116,7 +118,7 @@
 	function defaultEmptyNode() {
 		const p = document.createElement("p");
 		p.className = "juneau-view-helper-empty";
-		p.textContent = "No data.";
+		p.textContent = t("juneau.helpers.noData", "No data.");
 		return p;
 	}
 
@@ -327,7 +329,7 @@
 	function saveErrorMessage(err) {
 		if (err != null && typeof err === "object" && typeof err.message === "string" && err.message)
 			return err.message;
-		if (err == null) return "Save failed.";
+		if (err == null) return t("juneau.helpers.saveFailed", "Save failed.");
 		return String(err);
 	}
 
@@ -599,8 +601,8 @@
 			pencil = document.createElement("button");
 			pencil.type = "button";
 			pencil.className = "jc-editable-field-pencil";
-			pencil.setAttribute("aria-label", "Edit " + label);
-			pencil.title = "Edit " + label;
+			pencil.setAttribute("aria-label", t("juneau.helpers.editLabel", "Edit {label}", { label: label }));
+			pencil.title = t("juneau.helpers.editLabel", "Edit {label}", { label: label });
 			pencil.disabled = !!disabled;
 			pencil.appendChild(icon("edit"));
 			pencil.addEventListener("click", function (e) {
@@ -627,8 +629,8 @@
 			if (persist === "explicit") {
 				const actions = document.createElement("div");
 				actions.className = "jc-editable-field-explicit-actions";
-				saveBtn = button({ label: "Save", onClick: function () { swallow(requestSaveFromControl()); } });
-				cancelBtn = button({ label: "Cancel", onClick: function () { cancelEdit(); } });
+				saveBtn = button({ label: t("juneau.helpers.save", "Save"), onClick: function () { swallow(requestSaveFromControl()); } });
+				cancelBtn = button({ label: t("juneau.helpers.cancel", "Cancel"), onClick: function () { cancelEdit(); } });
 				actions.appendChild(saveBtn);
 				actions.appendChild(cancelBtn);
 				root.appendChild(actions);
@@ -1000,7 +1002,7 @@
 						clear(paneEl);
 						if (isEmptyKindError(err)) { appendAll(paneEl, typeof spec.empty === "function" ? spec.empty() : defaultEmptyNode()); return; }
 						if (typeof spec.error === "function") appendAll(paneEl, spec.error(err));
-						else I.renderAsyncStatus(paneEl, "error", err?.message ? String(err.message) : "Something went wrong.");
+						else I.renderAsyncStatus(paneEl, "error", err?.message ? String(err.message) : t("juneau.helpers.somethingWentWrong", "Something went wrong."));
 					}
 				);
 			// Never touches the REGION's own status: a pane is
@@ -1150,7 +1152,7 @@
 			const tabCtx = { tabId: entry.id, reason: reason, signal: ac.signal };
 			const paintError = function (err) {
 				if (token !== entry.token) return; // a reset superseded this run: its failure is stale
-				I.renderAsyncStatus(entry.pane, "error", err?.message ? String(err.message) : "Something went wrong.");
+				I.renderAsyncStatus(entry.pane, "error", err?.message ? String(err.message) : t("juneau.helpers.somethingWentWrong", "Something went wrong."));
 			};
 			let result;
 			try {
@@ -1309,7 +1311,7 @@
 			const range = { from: fromField.input.value || null, to: toField.input.value || null };
 			status.textContent = "";
 			if (range.from && range.to && range.from > range.to) {
-				status.textContent = "The from date must not be after the to date.";
+				status.textContent = t("juneau.helpers.dateRangeInvalid", "The from date must not be after the to date.");
 				return;
 			}
 			if (typeof onChange === "function") onChange(range);
@@ -1373,7 +1375,7 @@
 			for (const field of spec.fields) {
 				if (field.data === fieldData && Array.isArray(field.ops)) return field.ops;
 			}
-			return [{ value: "eq", label: "is" }, { value: "neq", label: "is not" }, { value: "contains", label: "contains" }];
+			return [{ value: "eq", label: t("juneau.helpers.opIs", "is") }, { value: "neq", label: t("juneau.helpers.opIsNot", "is not") }, { value: "contains", label: t("juneau.helpers.opContains", "contains") }];
 		}
 
 		const fieldSelect = document.createElement("select");
@@ -1433,7 +1435,7 @@
 				textSpan.textContent = fieldLabelOf(p.field) + " " + opLabelOf(p.field, p.op) + " " + p.value;
 				chip.appendChild(textSpan);
 				chip.appendChild(button({
-					label: "Remove",
+					label: t("juneau.helpers.remove", "Remove"),
 					onClick: function () { removePredicate(i); }
 				}));
 				chipRow.appendChild(chip);
@@ -1442,7 +1444,7 @@
 		renderChips();
 
 		const addBtn = button({
-			label: "Add filter",
+			label: t("juneau.helpers.addFilter", "Add filter"),
 			onClick: function () {
 				predicates = predicates.concat([{ field: fieldSelect.value, op: opSelect.value, value: valueInput.value }]);
 				renderChips();

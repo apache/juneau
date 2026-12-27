@@ -19,6 +19,11 @@
 Juneau console pieces your own app can use.</p>
 <p data-slot="welcome-note">Signed in as a guest.</p></div>
 </@card>
+<#-- Money is a decimal number on the wire ("12.0", not "12"), as the builder twin writes it. -->
+<#function money x><#local s = x?c><#return s?contains('.')?then(s, s + '.0')></#function>
+<@card type="stat" id="revenue-stat" title="Revenue, last 7 days">
+{ value: ${money(qsRevenueThisWeek)}, prior: ${money(qsRevenueLastWeek)}, series: [ <#list qsRevenueTrend as v>${money(v)}<#sep>, </#list> ] }
+</@card>
 <@card type="switcher" id="store-sw" style="slider">
 { initialView: 'recent',
   views: [
@@ -58,13 +63,15 @@ Juneau console pieces your own app can use.</p>
 <#else>
           { id: 'inventory', label: 'Inventory', value: '0 of 0' }
 </#if>
+          , { id: 'delivered-trend', type: 'trend', label: 'Delivered, last ${qsTrendDays?c} days', value: ${qsDeliveredRecently?c},
+              series: [ <#list qsDeliveredTrend as v>${v?c}<#sep>, </#list> ] }
         ] } } },
     { id: 'revenue', label: 'Revenue', initialSection: 'chart', sections: [
         { id: 'chart', label: 'Chart', card: { type: 'chart', id: 'revenue-chart', src: '/console/store/stats/revenue',
             kind: 'line', x: { field: 'day', label: 'Day' }, series: [ { field: 'revenue', label: 'Revenue' } ],
             a11y: { summary: 'Line chart of revenue per day', table: true } } },
         { id: 'data', label: 'Data', card: { type: 'datatables', id: 'revenue-data', dataMode: 'client', dataUrl: '/console/store/stats/revenue',
-            columns: [ { key: 'day', label: 'Day' }, { key: 'revenue', label: 'Revenue' } ] } } ] },
+            columns: [ { key: 'day', label: 'Day' }, { key: 'revenue', label: 'Revenue' }, { key: 'trend', label: '7-day trend', render: { id: 'spark' } } ] } } ] },
     { id: 'orders', label: 'Orders', initialSection: 'chart', sections: [
         { id: 'chart', label: 'Chart', card: { type: 'chart', id: 'orders-trend', src: '/console/store/stats/daily',
             kind: 'line', x: { field: 'day', label: 'Day' },

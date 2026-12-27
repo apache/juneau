@@ -309,9 +309,9 @@ class ViewsJs_Selection_Test extends TestBase {
 
 	@Test void j03_summaryToast_formatMatchesSpecExactly() throws Exception {
 		var fn = functionBody(viewsJs(), "function buildBulkSummaryMessage(");
-		assertTrue(fn.contains("\" succeeded\""), fn);
-		assertTrue(fn.contains("\" not found\""), fn);
-		assertTrue(fn.contains("\" failed (ids: \""), fn);
+		assertTrue(fn.contains("{succeeded} succeeded\""), fn);
+		assertTrue(fn.contains("\"{count} not found\""), fn);
+		assertTrue(fn.contains("\"{count} failed (ids: {ids})\""), fn);
 	}
 
 	@Test void j04_onSuccess_clearsSucceededAndNotFound_keepsFailedSelected() throws Exception {

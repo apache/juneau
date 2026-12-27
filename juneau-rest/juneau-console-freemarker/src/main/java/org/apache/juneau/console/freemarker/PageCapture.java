@@ -143,6 +143,11 @@ public final class PageCapture {
 	private String tab = "";
 	private String navLayout;
 	private String shellUrl;
+	private String stringsUrl;
+	private String locale = "en";
+	private SortedMap<String,String> strings = new TreeMap<>();
+	private List<String> packs = List.of();
+	private List<String> stringPrefixes = List.of();
 	private final HeaderSpec header = new HeaderSpec();
 	private final FooterSpec footer = new FooterSpec();
 	private final NavNode navRoot = NavNode.root();
@@ -914,8 +919,15 @@ public final class PageCapture {
 		vendorJs = r.vendorJs();
 		runtimeCss = r.runtimeCss();
 		runtimeJs = r.runtimeJs();
+		packs = r.packs();
 	}
 	void shellUrl(String v) { shellUrl = v; }
+	void stringsUrl(String v) { stringsUrl = v; }
+	void locale(String v) { locale = v; }
+	void strings(SortedMap<String,String> v) { strings = v; }
+	void stringPrefixes(List<String> v) { stringPrefixes = List.copyOf(v); }
+	List<String> packs() { return packs; }
+	List<String> stringPrefixes() { return stringPrefixes; }
 	boolean hasBadges() { return ! badges.isEmpty(); }
 	StringWriter pageBuffer() { return pageBuffer; }
 	StringWriter consoleBuffer() { return consoleBuffer; }
@@ -1086,6 +1098,9 @@ public final class PageCapture {
 			m.put("dashboard", dashboard);
 		if (! connectionStatus)
 			m.put("connectionStatus", false);
+		m.put("locale", locale);
+		if (! strings.isEmpty())
+			m.put("strings", strings);
 		return scriptSafeJson(Json.DEFAULT.write(m));
 	}
 
@@ -1129,6 +1144,8 @@ public final class PageCapture {
 			out.write(e.getValue());
 			out.write("</template>");
 		}
+		if (stringsUrl != null)
+			out.write("<script src=\"" + stringsUrl + "\"></script>");
 		out.write("<script src=\"" + shellUrl + "\"></script>");
 	}
 

@@ -121,6 +121,17 @@ public final class PageContractAssert {
 		return eq("contractVersion", v, contract.getString("contractVersion"));
 	}
 
+	/** @param v The expected page locale tag. @return This object. */
+	public PageContractAssert hasLocale(String v) {
+		return eq("locale", v, contract.getString("locale"));
+	}
+
+	/** @param id The string id. @param value The expected delta value. @return This object. */
+	public PageContractAssert hasString(String id, String value) {
+		var s = contract.getMap("strings");
+		return eq("strings." + id, value, s == null ? null : s.getString(id));
+	}
+
 	/** @param v The expected page title. @return This object. */
 	public PageContractAssert hasTitle(String v) {
 		return eq("title", v, contract.getString("title"));

@@ -16,14 +16,12 @@
  */
 package org.apache.juneau.rest.server.guard;
 
-import org.apache.juneau.rest.server.*;
-
 /**
  * The access level applied to the management endpoints of a REST resource.
  *
  * <p>
- * Set with {@link Rest#management() @Rest(management)}, and with
- * {@link Rest#managementRoles() @Rest(managementRoles)} for {@link #ROLES}.
+ * Set with {@link org.apache.juneau.rest.server.Rest#management() @Rest(management)}, and with
+ * {@link org.apache.juneau.rest.server.Rest#managementRoles() @Rest(managementRoles)} for {@link #ROLES}.
  * The level applies to every class that implements {@link ManagementEndpoint}.
  * When the setting is unset, each class uses its own default: {@link #DENY} for a plain {@link ManagementEndpoint}, and
  * {@link #DELEGATE} for a {@link ReadOnlyManagementEndpoint}.

@@ -61,7 +61,7 @@ class PublicTypes_Javadoc_Test {
 		CUIF + "DataSourceDef.java", CUIF + "Derived.java", CD + "SeriesSource.java", CD + "SeriesAggregator.java",
 		CUIF + "Section.java", CUIF + "RangeSection.java", CUIF + "SearchSection.java", CUIF + "ChoiceSection.java",
 		CUIF + "CardSection.java", CUIF + "Rail.java", CUIF + "PersistSpec.java", CUIF + "DashboardSpec.java",
-		CUIF + "SwitcherDef.java", CUIF + "SwitcherCardType.java");
+		CUIF + "SwitcherDef.java", CUIF + "SwitcherCardType.java", CUIF + "StatDef.java", CUIF + "StatCardType.java");
 
 	private static void assertHasExampleBlock(Path file) throws IOException {
 		assertTrue(Files.exists(file), () -> "Missing file, update NEW_PUBLIC_TYPE_FILES: '" + file + "'.");

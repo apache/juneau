@@ -75,4 +75,5 @@ jobs:
             -Dsonar.projectKey=apache_juneau \
             -Dsonar.organization=apache \
             -Dsonar.host.url=https://sonarcloud.io \
+            -Dsonar.ws.timeout=600 \
             -Dsonar.login=$SONAR_TOKEN

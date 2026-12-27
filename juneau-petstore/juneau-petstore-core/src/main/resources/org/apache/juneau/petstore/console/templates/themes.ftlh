@@ -31,6 +31,13 @@
 </ul>
 </div>
 </@card>
+<@card id="language" title="Pick a language">
+<div class="jc-prose">
+<ul>
+<#list languageChoices as tag, name><li><a href="/console/dev/themes?lang=${tag}">${name} (${tag})</a></li></#list>
+</ul>
+</div>
+</@card>
 <@card id="authoring" title="Writing a custom theme">
 <div class="jc-prose">
 <p>Seed from the page theme and override tokens. A <code>value</code> sets a token; an <code>alias</code> makes it

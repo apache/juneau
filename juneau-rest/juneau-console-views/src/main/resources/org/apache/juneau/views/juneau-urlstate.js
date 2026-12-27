@@ -40,6 +40,8 @@
  */
 (function () {
 	'use strict';
+	const t = (id, fb, p) => { const S = (typeof window !== "undefined" ? window : globalThis).JuneauStrings; return S ? S.t(id, fb, p) : subst(fb, p); };
+	const subst = (s, p) => s.replace(/\{\{|\}\}|\{([A-Za-z][A-Za-z0-9]*)\}/g, (m, k) => { if (m === "{{") return "{"; if (m === "}}") return "}"; if (!(p && Object.hasOwn(p, k))) return m; return typeof p[k] === "number" ? p[k].toLocaleString("en-US") : String(p[k]); });
 
 	const NS = window.JuneauViews = window.JuneauViews || {};
 	const STATE_PARAM = 'state';
@@ -176,7 +178,7 @@
 				out[param] = (v?.ids || []).join(',');
 				return out;
 			},
-			statusMessage: function (v) { return v?.truncated ? ('Showing the first ' + max + ' ids') : null; }
+			statusMessage: function (v) { return v?.truncated ? t("juneau.urlstate.showingFirstIds", "Showing the first {max} ids", { max: max }) : null; }
 		};
 	}
 

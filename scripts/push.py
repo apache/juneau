@@ -505,6 +505,70 @@ def say_docs_hint(juneau_root):
         say(f"\nℹ juneau-docs has {pending}: run `push juneau-docs` to gate, push and stage it.")
 
 
+COVERAGE_TIMEOUT_SECONDS = 120
+COVERAGE_NO_DATA = "coverage: no data"
+
+
+def parse_coverage_total(text):
+    """The (branch %, instruction %) strings from the TOTAL row of `coverage.py --by-module` output, or None."""
+    for line in text.splitlines():
+        parts = line.split()
+        if len(parts) >= 7 and parts[0] == "TOTAL":
+            return parts[2], parts[4]
+    return None
+
+
+def coverage_age_text(seconds):
+    """How old the data is, in whole hours (days from 48 hours on); "under 1 hour" below an hour."""
+    hours = max(0, int(seconds // 3600))
+    if hours < 1:
+        return "under 1 hour old"
+    if hours >= 48:
+        return f"{hours // 24} days old"
+    return f"{hours} hour{'s' if hours != 1 else ''} old"
+
+
+def format_coverage_line(total, newest_mtime, now):
+    """The final coverage line from the (branch %, instruction %) pair, the newest jacoco.exec mtime and the clock."""
+    when = datetime.fromtimestamp(newest_mtime).strftime("%Y-%m-%d %H:%M")
+    return (f"📊 coverage: branch {total[0]}, instruction {total[1]} (data from {when}, "
+            f"{coverage_age_text(now - newest_mtime)}; last-known, push does not re-run the suite)")
+
+
+def coverage_summary(script_dir, juneau_root, now=None):
+    """The last-known coverage line for the final summary.  Read-only: it runs `coverage.py --by-module` over the
+    existing target/**/jacoco.exec files and never runs tests or a build.  Any problem (no data, the JaCoCo CLI jar
+    missing from ~/.m2, a failure or a timeout) gives COVERAGE_NO_DATA; this never raises."""
+    try:
+        script = Path(script_dir) / "coverage.py"
+        spec = importlib.util.spec_from_file_location("_push_coverage", script)
+        cov = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cov)
+        execfiles = cov.collect_jacoco_inputs()[0]
+        if not execfiles:
+            return COVERAGE_NO_DATA
+        ver = cov.jacoco_version()
+        jar = cov.maven_local_repo() / "org" / "jacoco" / "org.jacoco.cli" / ver / f"org.jacoco.cli-{ver}-nodeps.jar"
+        if not jar.exists():
+            return COVERAGE_NO_DATA    # coverage.py would fetch it over the network
+        result = subprocess.run([sys.executable, str(script), "--by-module"], cwd=juneau_root, capture_output=True,
+                                text=True, timeout=COVERAGE_TIMEOUT_SECONDS)
+        total = parse_coverage_total(result.stdout) if result.returncode == 0 else None
+        if total is None:
+            return COVERAGE_NO_DATA
+        newest = max(p.stat().st_mtime for p in execfiles)
+        return format_coverage_line(total, newest, time.time() if now is None else now)
+    except BaseException as e:    # noqa: BLE001 -- never fail the push; SystemExit comes from coverage.py's die()
+        if isinstance(e, KeyboardInterrupt):
+            raise
+        return COVERAGE_NO_DATA
+
+
+def say_coverage(script_dir, juneau_root):
+    """Print the last-known coverage line (or the no-data line)."""
+    say(f"\n{coverage_summary(script_dir, juneau_root)}")
+
+
 def current_branch(repo_dir):
     """The current branch name; "HEAD" on a detached HEAD (as `git rev-parse --abbrev-ref HEAD` prints), else
     "unknown"."""
@@ -1092,6 +1156,13 @@ Examples:
     )
 
     parser.add_argument(
+        "--no-coverage",
+        action="store_true",
+        dest="no_coverage",
+        help="Skip the last-known coverage totals printed after a successful push."
+    )
+
+    parser.add_argument(
         "--jdk",
         metavar="N|PATH",
         help=(
@@ -1385,6 +1456,8 @@ def _push_steps_locked(s, args, run, console, script_dir, juneau_root, maven_loc
         jdk_passes.record_head(juneau_root, "push")  # the pushed commit passed the gate on this JDK
     # juneau-docs has its own push.py; point at it when it has something to push.
     say_docs_hint(juneau_root)
+    if not args.no_coverage:
+        say_coverage(script_dir, juneau_root)
 
     # Success!
     if not console:

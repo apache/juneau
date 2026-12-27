@@ -37,6 +37,10 @@
  */
 (function () {
 	"use strict";
+	const t = (id, fb, p) => { const S = (typeof window !== "undefined" ? window : globalThis).JuneauStrings; return S ? S.t(id, fb, p) : subst(fb, p); };
+	const tn = (id, n, fb, p) => { const S = (typeof window !== "undefined" ? window : globalThis).JuneauStrings; if (S) return S.tn(id, n, fb, p); let s = fb; if (Object(fb) === fb) s = n === 1 ? fb.one : fb.other; return subst(s, { count: n, ...p }); };
+	const subst = (s, p) => s.replace(/\{\{|\}\}|\{([A-Za-z][A-Za-z0-9]*)\}/g, (m, k) => { if (m === "{{") return "{"; if (m === "}}") return "}"; if (!(p && Object.hasOwn(p, k))) return m; return typeof p[k] === "number" ? p[k].toLocaleString("en-US") : String(p[k]); });
+	const pageLocale = () => { const S = (typeof window !== "undefined" ? window : globalThis).JuneauStrings; return S && !S.isDefaultLocale() ? S.locale() : undefined; };
 
 	// ---- A. constants ---------------------------------------------------------------------------------------------
 
@@ -66,7 +70,7 @@
 		"--jc-danger-text": "#c23934", "--jc-success-text": "#2e8540"
 	});
 	// Lookup tables are null-prototype: an author key such as "constructor" or "toString" must miss, not find an Object member.
-	const table = o => Object.assign(Object.create(null), o);
+	const table = o => ({ __proto__: null, ...o });
 	// A tone colours text and thin marks, so it reads the text role (legible on the scheme's surface), not the badge fill.
 	const TONES = table({ danger: "--jc-danger-text", ok: "--jc-success-text", warning: "--jc-warn" });
 	// A text role the page does not declare takes the page's fill value, so a theme that only sets the fill still drives the tone.
@@ -273,7 +277,7 @@
 			let dropped = 0;
 			return {
 				onRecord: r => { if (isObj(r)) records.push(r); else dropped++; },
-				finish: () => Object.assign(frameOf(dims, records), { droppedRows: dropped })
+				finish: () => ({ ...frameOf(dims, records), droppedRows: dropped })
 			};
 		}
 	};
@@ -497,7 +501,7 @@
 					const col = frame.columns[h.value];
 					let total = 0;
 					if (col) for (let i = 0; i < frame.rowCount; i++) if (!Number.isNaN(col[i])) total += col[i];
-					text = new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 }).format(total);
+					text = new Intl.NumberFormat(pageLocale(), { maximumFractionDigits: 2 }).format(total);
 				}
 				// A zero-size group sits on the ring's centre; ECharts places a text element's bounding-box edge, not its middle, at left/top.
 				option.graphic = [{ id: "juneau-center", type: "group", left: fit.center[0], top: fit.center[1], bounding: "raw", silent: true,
@@ -1022,16 +1026,16 @@
 	const DAY_MS = 86400000;
 
 	const BUILTIN_FNS = {
-		number: (args, fctx) => numberText(new Intl.NumberFormat(args.locale, { maximumFractionDigits: digitsOf(args, 2), minimumFractionDigits: typeof args.digits === "number" ? args.digits : 0 }), fctx),
+		number: (args, fctx) => numberText(new Intl.NumberFormat(args.locale || pageLocale(), { maximumFractionDigits: digitsOf(args, 2), minimumFractionDigits: typeof args.digits === "number" ? args.digits : 0 }), fctx),
 		percent: (args, fctx) => {
-			const nf = new Intl.NumberFormat(args.locale, { maximumFractionDigits: digitsOf(args, 1) });
+			const nf = new Intl.NumberFormat(args.locale || pageLocale(), { maximumFractionDigits: digitsOf(args, 1) });
 			const k = args.scale === 100 ? 1 : 100;
 			return p => {
 				const v = plainValue(p);
 				return escapeFor(fctx.renderMode, typeof v === "number" && Number.isFinite(v) ? nf.format(v * k) + "%" : plainText(v));
 			};
 		},
-		compact: (args, fctx) => numberText(new Intl.NumberFormat(args.locale, { notation: "compact", maximumFractionDigits: digitsOf(args, 1) }), fctx),
+		compact: (args, fctx) => numberText(new Intl.NumberFormat(args.locale || pageLocale(), { notation: "compact", maximumFractionDigits: digitsOf(args, 1) }), fctx),
 		// Tiers: a value moves up a unit as soon as its printed form would reach the base ("999999" is "1.0 MB", never "1000.0 kB").
 		// A negative value keeps its sign and is tiered by magnitude ("-1500" is "-1.5 kB"); beyond PB the last unit is kept.
 		bytes: (args, fctx) => {
@@ -1073,7 +1077,7 @@
 				pattern = autoPattern(span);
 			}
 			const utc = typeof args.utc === "boolean" ? args.utc : fctx.useUTC;
-			const df = new Intl.DateTimeFormat(args.locale, { ...(DATE_PATTERNS[pattern] || DATE_PATTERNS.datetime), ...(utc ? { timeZone: "UTC" } : {}) });
+			const df = new Intl.DateTimeFormat(args.locale || pageLocale(), { ...(DATE_PATTERNS[pattern] || DATE_PATTERNS.datetime), ...(utc ? { timeZone: "UTC" } : {}) });
 			return p => {
 				const v = plainValue(p);
 				// new Date(null) is the epoch, so null and NaN are "no value", never 1970.
@@ -1445,7 +1449,15 @@
 	const states = new WeakMap();
 	const live = new Set();
 	const mapLoads = new Map();
-	const KIND_NAMES = { line: "Line chart", bar: "Bar chart", donut: "Donut chart", pie: "Pie chart", heatmap: "Heatmap", scatter: "Scatter chart", treemap: "Treemap" };
+	const kindName = kind => ({
+		line: () => t("juneau.charts.kind.line", "Line chart"),
+		bar: () => t("juneau.charts.kind.bar", "Bar chart"),
+		donut: () => t("juneau.charts.kind.donut", "Donut chart"),
+		pie: () => t("juneau.charts.kind.pie", "Pie chart"),
+		heatmap: () => t("juneau.charts.kind.heatmap", "Heatmap"),
+		scatter: () => t("juneau.charts.kind.scatter", "Scatter chart"),
+		treemap: () => t("juneau.charts.kind.treemap", "Treemap")
+	})[kind]?.();
 	const OPS = ["highlight", "downplay", "showTip", "hideTip", "zoomTo", "legendSelect", "export"];
 	const META_MAX = 4096, ROW_FIELDS_MAX = 64, ROW_STRING_MAX = 1024;
 
@@ -1528,8 +1540,9 @@
 			hint.id = "jc-chart-hint-" + idrefOf(card.id);
 			hint.hidden = true;
 			const h = helperOf(card);
-			hint.textContent = "Arrow keys walk the points, Enter activates the focused point, Escape ends the walk."
-				+ (h?.kind === "treemap" ? " Plus and minus zoom, 0 resets." : "");
+			hint.textContent = h?.kind === "treemap"
+				? t("juneau.charts.hintTreemap", "Arrow keys walk the points, Enter activates the focused point, Escape ends the walk. Plus and minus zoom, 0 resets.")
+				: t("juneau.charts.hint", "Arrow keys walk the points, Enter activates the focused point, Escape ends the walk.");
 			plot.setAttribute("aria-describedby", hint.id);
 			plot.appendChild(hint);
 			live = htmlNode(doc, "p", "jc-chart-live");
@@ -1563,9 +1576,9 @@
 		if (st.dataTab) {
 			// Chart / Data folder tabs; the strip is the chart's own, never a switcher.
 			const tabs = views.helpers.tabStrip([
-				{ id: "chart", label: "Chart", populate: pane => { pane.appendChild(plot); } },
-				{ id: "data", label: "Data", populate: pane => { pane.appendChild(st.box); } }
-			], { mode: "tab", panes: true, active: "chart", ariaLabel: (card.title || "Chart") + " views" });
+				{ id: "chart", label: t("juneau.charts.tabChart", "Chart"), populate: pane => { pane.appendChild(plot); } },
+				{ id: "data", label: t("juneau.charts.tabData", "Data"), populate: pane => { pane.appendChild(st.box); } }
+			], { mode: "tab", panes: true, active: "chart", ariaLabel: t("juneau.charts.viewsLabel", "{title} views", { title: card.title || t("juneau.charts.defaultTitle", "Chart") }) });
 			if (st.body.closest?.("[data-juneau-in-switcher]")) tabs.setAttribute("data-juneau-strip-compact", ""); // NOSONAR javascript:S7761 - sibling attributes of this strip are set the same way
 			fig.appendChild(tabs);
 		} else {
@@ -1589,7 +1602,7 @@
 		st.fig = null;
 		const p = htmlNode(st.ctx.document, "p", "jc-chart-empty");
 		p.setAttribute("role", "status");
-		p.textContent = typeof st.card.emptyText === "string" ? st.card.emptyText : "No data.";
+		p.textContent = typeof st.card.emptyText === "string" ? st.card.emptyText : t("juneau.charts.noData", "No data.");
 		st.body.appendChild(p);
 	}
 
@@ -1616,10 +1629,10 @@
 		const a = a11yOf(card);
 		if (typeof a.summary === "string") return a.summary;
 		const h = helperOf(card);
-		const parts = [h && KIND_NAMES[h.kind] || "Chart"];
+		const parts = [h && kindName(h.kind) || t("juneau.charts.kind.generic", "Chart")];
 		const n = dataSeries(option).length;
-		if (!h || (h.kind !== "donut" && h.kind !== "pie" && h.kind !== "treemap")) parts.push(n + " series");
-		parts.push(count(frame.rowCount) + (frame.rowCount === 1 ? " point" : " points"));
+		if (!h || (h.kind !== "donut" && h.kind !== "pie" && h.kind !== "treemap")) parts.push(tn("juneau.charts.series", n, { one: "{count} series", other: "{count} series" }));
+		parts.push(tn("juneau.charts.points", frame.rowCount, { one: "{count} point", other: "{count} points" }));
 		let text = parts.join(", ");
 		const x = xDimOf(card, frame);
 		if (x && frame.rowCount > 1) {
@@ -1628,9 +1641,9 @@
 				const col = frame.columns[x.name];
 				let lo = Infinity, hi = -Infinity;
 				for (let i = 0; i < frame.rowCount; i++) if (Number.isFinite(col[i])) { lo = Math.min(lo, col[i]); hi = Math.max(hi, col[i]); }
-				if (hi >= lo) text += ", " + (x.type === "time" ? iso(lo) + " to " + iso(hi) : lo + " to " + hi);
+				if (hi >= lo) text += ", " + (x.type === "time" ? t("juneau.charts.range", "{from} to {to}", { from: iso(lo), to: iso(hi) }) : t("juneau.charts.range", "{from} to {to}", { from: String(lo), to: String(hi) }));
 			} else if (h && h.kind !== "donut" && h.kind !== "pie") {
-				text += ", " + cellText(frame, x, 0) + " to " + cellText(frame, x, frame.rowCount - 1);
+				text += ", " + t("juneau.charts.range", "{from} to {to}", { from: cellText(frame, x, 0), to: cellText(frame, x, frame.rowCount - 1) });
 			}
 		}
 		return text;
@@ -1670,12 +1683,12 @@
 		st.table.appendChild(thead);
 		st.table.appendChild(tbody);
 		st.note.hidden = frame.rowCount <= max;
-		st.note.textContent = frame.rowCount <= max ? "" : "Showing " + count(max) + " of " + count(frame.rowCount) + " rows";
+		st.note.textContent = frame.rowCount <= max ? "" : t("juneau.charts.showingRows", "Showing {shown} of {total} rows", { shown: count(max), total: count(frame.rowCount) });
 	}
 
 	function setBanner(st, frame) {
 		st.banner.hidden = !frame.truncated;
-		st.banner.textContent = frame.truncated ? "Showing the first " + count(frame.rowCount) + " rows; narrow the range" : "";
+		st.banner.textContent = frame.truncated ? t("juneau.charts.truncated", "Showing the first {rows} rows; narrow the range", { rows: count(frame.rowCount) }) : "";
 	}
 
 	function setOverlay(st, handle) {
@@ -1689,14 +1702,14 @@
 		st.overlay.hidden = false;
 		const loaded = typeof p.loaded === "number" ? p.loaded : 0;
 		st.overlay.textContent = typeof p.total === "number" && p.total > 0 && typeof p.loaded === "number"
-			? "Loading " + Math.min(100, Math.floor(100 * p.loaded / p.total)) + "%"
-			: "Loading " + count(loaded) + " rows";
+			? t("juneau.charts.loadingPct", "Loading {percent}%", { percent: String(Math.min(100, Math.floor(100 * p.loaded / p.total))) })
+			: t("juneau.charts.loadingRows", "Loading {rows} rows", { rows: count(loaded) });
 	}
 
 	function setStale(st, e) {
 		if (e) {
 			st.body.classList.add("jc-chart--stale");
-			st.body.setAttribute("title", "Showing the last data; the refresh failed: " + msgOf(e));
+			st.body.setAttribute("title", t("juneau.charts.staleTitle", "Showing the last data; the refresh failed: {reason}", { reason: msgOf(e) }));
 		} else {
 			st.body.classList.remove("jc-chart--stale");
 			st.body.removeAttribute("title");
@@ -2073,7 +2086,7 @@
 	function navigate(st, payload, p) {
 		const tpl = isObj(st.card.onClick) ? st.card.onClick.href : null;
 		if (typeof tpl !== "string") return;
-		const lookup = Object.assign(Object.create(null), isObj(payload.meta) ? payload.meta : {}, isObj(payload.row) ? payload.row : {});
+		const lookup = { __proto__: null, ...(isObj(payload.meta) ? payload.meta : {}), ...(isObj(payload.row) ? payload.row : {}) };
 		const url = resolveHref(tpl, lookup);
 		if (!isSafeHref(url)) {
 			log(chartError("E-JS-79", st.card.id, url));
@@ -2087,7 +2100,7 @@
 	// A group header runs nothing (the click only zooms), so a card that runs something on a tile says so for a moment.
 	function hintTile(st) {
 		if (!isInteractive(st.card) || !st.banner || st.frame?.truncated) return;
-		st.banner.textContent = "Select a tile, not a group, to open it.";
+		st.banner.textContent = t("juneau.charts.selectTile", "Select a tile, not a group, to open it.");
 		st.banner.hidden = false;
 		clearTimeout(st.hintTimer);
 		st.hintTimer = setTimeout(() => {
@@ -2205,7 +2218,7 @@
 			ev.preventDefault();
 			st.treemapRoot = at.parentId;
 			st.inst.dispatchAction({ type: "treemapZoomToNode", seriesIndex: entry.index, targetNodeId: at.parentId });
-			announce(st, "Zoomed to " + (at.parentId === TREEMAP_ROOT ? "all" : at.parentId));
+			announce(st, at.parentId === TREEMAP_ROOT ? t("juneau.charts.zoomedToAll", "Zoomed to all") : t("juneau.charts.zoomedTo", "Zoomed to {target}", { target: at.parentId }));
 			return;
 		}
 		if (k === "-" || k === "_") {
@@ -2213,14 +2226,14 @@
 			if (root === TREEMAP_ROOT) return;
 			st.treemapRoot = treemapParent(root);
 			st.inst.dispatchAction({ type: "treemapRootToNode", seriesIndex: entry.index, targetNodeId: st.treemapRoot });
-			announce(st, "Zoomed out to " + (st.treemapRoot === TREEMAP_ROOT ? "all" : st.treemapRoot));
+			announce(st, st.treemapRoot === TREEMAP_ROOT ? t("juneau.charts.zoomedOutToAll", "Zoomed out to all") : t("juneau.charts.zoomedOutTo", "Zoomed out to {target}", { target: st.treemapRoot }));
 			return;
 		}
 		if (k === "0") {
 			ev.preventDefault();
 			st.treemapRoot = TREEMAP_ROOT;
 			st.inst.dispatchAction({ type: "treemapRootToNode", seriesIndex: entry.index, targetNodeId: TREEMAP_ROOT });
-			announce(st, "Zoom reset");
+			announce(st, t("juneau.charts.zoomReset", "Zoom reset"));
 			return;
 		}
 		const step = arrowStep(k);

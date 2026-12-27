@@ -197,6 +197,10 @@ public final class ConsoleDirectiveModel implements TemplateDirectiveModel {
 			RequestBoundaryFilter.markTokenBearing(req.getResponse().getHttpServletResponse());
 		}
 
+		var localeTag = ConsoleLocale.resolve(req);
+		cap.locale(localeTag);
+		cap.strings(ConsoleStringCatalog.delta(localeTag, cap.packs(), cap.hasBadges(), cap.stringPrefixes(), req.getContext().getMessages()));
+
 		if (devMode) {
 			var findings = PageContractSchema.get().validate(cap.toContractJson(), cap.templates().keySet());
 			if (! findings.isEmpty())
@@ -206,13 +210,14 @@ public final class ConsoleDirectiveModel implements TemplateDirectiveModel {
 		if (cap.allowInlineHandlers())
 			checkInlineCsp(req);
 		addFrameAncestors(req);
+		addVaryAcceptLanguage(req);
 
 		var out = env.getOut();
 		var nonce = req.getAttribute(RestRequest.CSP_NONCE_ATTR).as(String.class).orElse(null);
 		var htmlAttrs = ConsoleChromeMixin.schemeHtmlAttributes(scheme, schemeToggle);
 		if (themeSelector)
 			htmlAttrs += (htmlAttrs.isEmpty() ? "" : " ") + ConsoleChromeMixin.themeSelectorHtmlAttributes();
-		out.write("<!DOCTYPE html>\n<html lang=\"en\"" + (htmlAttrs.isEmpty() ? "" : " " + htmlAttrs) + ">\n<head>\n");
+		out.write("<!DOCTYPE html>\n<html lang=\"" + localeTag + "\"" + (ConsoleLocale.isRtl(localeTag) ? " dir=\"rtl\"" : "") + (htmlAttrs.isEmpty() ? "" : " " + htmlAttrs) + ">\n<head>\n");
 		// The pre-paint scheme script runs before any stylesheet so the first paint already has the right scheme.
 		out.write(ConsoleChromeMixin.schemeScriptElement(nonce) + "\n");
 		out.write("<meta charset=\"utf-8\">\n");
@@ -255,6 +260,7 @@ public final class ConsoleDirectiveModel implements TemplateDirectiveModel {
 			out.write(" " + bodyAttrs.trim());
 		out.write(">\n");
 
+		cap.stringsUrl(ConsoleChromeMixin.consoleStringsUrl(req));
 		cap.shellUrl(ConsoleChromeMixin.consoleJsUrl(req));
 		cap.writeBody(out);
 		out.write("\n");
@@ -355,6 +361,32 @@ public final class ConsoleDirectiveModel implements TemplateDirectiveModel {
 				if (v.toLowerCase(Locale.ROOT).contains("frame-ancestors"))
 					return;
 		res.addHeader("Content-Security-Policy", "frame-ancestors 'self'");
+	}
+
+	/**
+	 * Marks the response as varying on {@code Accept-Language}, as one combined {@code Vary} field.
+	 *
+	 * <p>
+	 * An existing {@code Vary: *} is left alone, and the token is not added twice.
+	 */
+	private static void addVaryAcceptLanguage(RestRequest req) {
+		var res = req.getResponse().getHttpServletResponse();
+		if (res.isCommitted())
+			return;
+		var tokens = new ArrayList<String>();
+		var values = res.getHeaders("Vary");
+		if (values != null)
+			for (var v : values)
+				for (var t : v.split(",")) {
+					var tt = t.trim();
+					if (! tt.isEmpty())
+						tokens.add(tt);
+				}
+		for (var t : tokens)
+			if (eq("*", t) || eqic("Accept-Language", t))
+				return;
+		tokens.add("Accept-Language");
+		res.setHeader("Vary", String.join(", ", tokens));
 	}
 
 	private static boolean allowsEval(String policy) {

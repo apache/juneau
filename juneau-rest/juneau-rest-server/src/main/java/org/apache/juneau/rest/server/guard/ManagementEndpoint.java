@@ -16,15 +16,13 @@
  */
 package org.apache.juneau.rest.server.guard;
 
-import org.apache.juneau.rest.server.*;
-
 /**
  * Marker for classes whose REST operations are management operations.
  *
  * <p>
  * Every operation declared by an implementing class is checked by a {@link ManagementGuard} before any guards
  * registered by the application.  The check follows the {@link ManagementLevel} configured with
- * {@link Rest#management() @Rest(management)}, which is {@link ManagementLevel#DENY} by default.
+ * {@link org.apache.juneau.rest.server.Rest#management() @Rest(management)}, which is {@link ManagementLevel#DENY} by default.
  * When {@code @Rest(management)} is not set, each class uses its own default level: {@link ManagementLevel#DENY}, or
  * {@link ManagementLevel#DELEGATE} for classes that implement {@link ReadOnlyManagementEndpoint}.
  *

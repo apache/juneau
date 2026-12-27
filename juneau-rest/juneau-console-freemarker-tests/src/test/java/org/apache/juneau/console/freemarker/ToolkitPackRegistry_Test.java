@@ -298,6 +298,15 @@ class ToolkitPackRegistry_Test extends TestBase {
 		assertContains("/juneau-console/juneau-switcher.js?v=", r.runtimeJs().get(js.size() - 1));
 	}
 
+	@Test void a23_statPack_runtimeJsOnly_dependsOnViews() throws Exception {
+		var r = new ToolkitPackRegistry().resolve(List.of(ToolkitPackRegistry.PACK_STAT), dummyRequest(), List.of(), "");
+		var js = files(r.runtimeJs());
+		assertEquals("juneau-stat.js", js.get(js.size() - 1));
+		assertTrue(js.indexOf("juneau-bus.js") >= 0, () -> "views pack present: " + js);
+		assertEmpty(r.vendorJs());
+		assertContains("/juneau-console/juneau-stat.js?v=", r.runtimeJs().get(js.size() - 1));
+	}
+
 	//-----------------------------------------------------------------------------------------------------------------
 	// b - graph, provided, kinds
 	//-----------------------------------------------------------------------------------------------------------------

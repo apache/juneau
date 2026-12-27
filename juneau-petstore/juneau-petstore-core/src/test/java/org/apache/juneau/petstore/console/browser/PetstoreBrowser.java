@@ -41,7 +41,8 @@ import org.apache.juneau.marshall.marshaller.*;
  * evaluated in the page after the actions), {@code fetches} (name to a URL fetched from the page),
  * {@code capture} (a URL substring whose requests are recorded with their POST bodies) and
  * {@code allowFailedLoads} (ignore Chromium's "Failed to load resource" line for a deliberate 401/404).
- * A case may also set {@code viewport} ({@code [width, height]}), {@code deviceScaleFactor} (default 1) and
+ * A case may also set {@code viewport} ({@code [width, height]}), {@code deviceScaleFactor} (default 1),
+ * {@code locale} (a BCP 47 tag; sets {@code navigator.language} and the {@code Accept-Language} header) and
  * {@code initScript} (JS run at the start of every document).  A {@code screenshot} action may carry a {@code selector}
  * to capture one element instead of the whole page.  The extra actions are {@code {goto:path}} and
  * {@code {follow:jsExpression}}, which wait for the case's {@code waitUntil} as {@code reload} does, and

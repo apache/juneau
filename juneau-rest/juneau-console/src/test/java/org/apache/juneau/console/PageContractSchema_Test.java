@@ -52,7 +52,7 @@ class PageContractSchema_Test extends TestBase {
 		"valid-html-src-sanitize.json", "valid-chart-bare.json", "valid-chart-option.json", "valid-chart-helper.json", "valid-chart-action-visiblewhen.json",
 		"valid-job-log-bare.json", "valid-rowaction-inline.json", "valid-data-sources.json",
 		"valid-job-log-envelope-action.json", "valid-job-log-hidden.json", "valid-job-log-output.json", "valid-datatables-job-log-region.json",
-		"valid-datatables-bare.json", "valid-dashboard.json", "valid-dashboard-editable.json", "valid-quickstats-kinds.json", "valid-urlstate-day-param.json", "valid-urlstate-config.json", "valid-urlstate-config-ids-max-one.json", "valid-table-filter-presets.json", "valid-connection-status.json"})
+		"valid-datatables-bare.json", "valid-dashboard.json", "valid-dashboard-editable.json", "valid-quickstats-kinds.json", "valid-quickstats-trend.json", "valid-stat.json", "valid-urlstate-day-param.json", "valid-urlstate-config.json", "valid-urlstate-config-ids-max-one.json", "valid-table-filter-presets.json", "valid-connection-status.json", "valid-locale-strings.json"})
 	void a01_validCorpusPasses(String name) throws Exception {
 		var errors = PageContractSchema.get().validate(fixture(name));
 		assertTrue(errors.isEmpty(), () -> name + ": " + errors);
@@ -91,6 +91,9 @@ class PageContractSchema_Test extends TestBase {
 	@ParameterizedTest
 	@CsvSource(delimiter = '|', value = {
 		"invalid-version.json|$.contractVersion: must equal 1",
+		"invalid-locale.json|$.locale",
+		"invalid-strings-id.json|$.strings",
+		"invalid-strings-value.json|$.strings",
 		"invalid-urlstate-day-param-blank.json|matches 0 of oneOf",
 		"invalid-urlstate-day-param-badchars.json|matches 0 of oneOf",
 		"invalid-urlstate-day-param-whitespace.json|matches 0 of oneOf",
@@ -101,6 +104,8 @@ class PageContractSchema_Test extends TestBase {
 		"invalid-dashboard-persist-ns.json|does not match",
 		"invalid-dashboard-layout-version.json|$.dashboard.layoutVersion: less than",
 		"invalid-badge-unknown-key.json|bogus: not allowed",
+		"invalid-stat-unknown-key.json|oneOf",
+		"invalid-stat-series-type.json|oneOf",
 		"invalid-badge-refreshms.json|refreshMs",
 		"invalid-legacy-version.json|missing required 'contractVersion'",
 		"invalid-legacy-version.json|$.version: not allowed",

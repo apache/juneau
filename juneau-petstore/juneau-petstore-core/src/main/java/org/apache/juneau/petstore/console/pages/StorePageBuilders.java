@@ -16,6 +16,7 @@
  */
 package org.apache.juneau.petstore.console.pages;
 
+import java.time.*;
 import java.util.*;
 
 import org.apache.juneau.petstore.dto.*;
@@ -56,8 +57,14 @@ public final class StorePageBuilders {
 	 * @param ordersApproved Approved orders.
 	 * @param ordersDelivered Delivered orders.
 	 * @param petTotal All pets, the inventory meter's maximum.
+	 * @param deliveredTrend Delivered orders per day over the last {@link #TREND_DAYS} days, oldest first; the trend tile's series.
+	 * @param revenueTrend Revenue per day over the last {@link #TREND_DAYS} days, oldest first; the stat card's series.
 	 */
-	public record QuickStats(long available, long pending, long sold, long ordersPlaced, long ordersApproved, long ordersDelivered, long petTotal) {
+	public record QuickStats(long available, long pending, long sold, long ordersPlaced, long ordersApproved, long ordersDelivered, long petTotal,
+			List<Long> deliveredTrend, List<Double> revenueTrend) {
+
+		/** The number of days the delivered-orders trend tile covers. */
+		public static final int TREND_DAYS = 14;
 
 		/**
 		 * Counts the tiles from the store.
@@ -69,7 +76,64 @@ public final class StorePageBuilders {
 			var pets = store.getPets();
 			var orders = store.getOrders();
 			return new QuickStats(count(pets, PetStatus.AVAILABLE), count(pets, PetStatus.PENDING), count(pets, PetStatus.SOLD),
-				count(orders, OrderStatus.PLACED), count(orders, OrderStatus.APPROVED), count(orders, OrderStatus.DELIVERED), pets.size());
+				count(orders, OrderStatus.PLACED), count(orders, OrderStatus.APPROVED), count(orders, OrderStatus.DELIVERED), pets.size(),
+				deliveredPerDay(store, orders), new ArrayList<>(revenuePerDay(store, TREND_DAYS).values()));
+		}
+
+		/** The sum of {@link #deliveredTrend()}: the trend tile's value. */
+		public long deliveredRecently() {
+			return deliveredTrend.stream().mapToLong(Long::longValue).sum();
+		}
+
+		/** The stat card's value: revenue over the last seven days. */
+		public double revenueThisWeek() {
+			return round(revenueTrend.subList(revenueTrend.size() - 7, revenueTrend.size()).stream().mapToDouble(Double::doubleValue).sum());
+		}
+
+		/** The stat card's prior: revenue over the seven days before those. */
+		public double revenueLastWeek() {
+			return round(revenueTrend.subList(revenueTrend.size() - 14, revenueTrend.size() - 7).stream().mapToDouble(Double::doubleValue).sum());
+		}
+
+		private static double round(double v) {
+			return Math.round(v * 100) / 100d;
+		}
+
+		/**
+		 * Revenue from delivered orders per day, oldest first, ending today.
+		 *
+		 * @param store The store.
+		 * @param days How many days to cover.
+		 * @return Day ({@code yyyy-MM-dd}) to revenue, in order.
+		 */
+		public static Map<String,Double> revenuePerDay(PetStore store, int days) {
+			var today = LocalDate.ofInstant(store.clock().instant(), ZoneOffset.UTC);
+			var totals = new HashMap<String,Double>();
+			for (var o : store.getOrders()) {
+				if (o.getStatus() == OrderStatus.DELIVERED) {
+					var p = store.getPet(o.getPetId());
+					if (p != null)
+						totals.merge(o.getShipDate(), (double)p.getPrice(), Double::sum);
+				}
+			}
+			var rows = new LinkedHashMap<String,Double>();
+			for (var i = days - 1; i >= 0; i--) {
+				var day = today.minusDays(i).toString();
+				rows.put(day, round(totals.getOrDefault(day, 0d)));
+			}
+			return rows;
+		}
+
+		private static List<Long> deliveredPerDay(PetStore store, Collection<Order> orders) {
+			var today = LocalDate.ofInstant(store.clock().instant(), ZoneOffset.UTC);
+			var byDay = new HashMap<String,Long>();
+			for (var o : orders)
+				if (o.getStatus() == OrderStatus.DELIVERED)
+					byDay.merge(o.getShipDate(), 1L, Long::sum);
+			var days = new ArrayList<Long>();
+			for (var i = TREND_DAYS - 1; i >= 0; i--)
+				days.add(byDay.getOrDefault(today.minusDays(i).toString(), 0L));
+			return List.copyOf(days);
 		}
 
 		private static long count(Collection<Pet> pets, PetStatus status) {
@@ -92,7 +156,8 @@ public final class StorePageBuilders {
 			QuickStat.of("sold", "Sold", qs.sold()),
 			QuickStat.segmented("orders", "Orders").segment("Placed", qs.ordersPlaced())
 				.segment("Approved", qs.ordersApproved(), StatusTone.INFO).segment("Delivered", qs.ordersDelivered(), StatusTone.SUCCESS),
-			inventory
+			inventory,
+			QuickStat.trend("delivered-trend", "Delivered, last " + QuickStats.TREND_DAYS + " days").value(qs.deliveredRecently()).series(qs.deliveredTrend())
 		};
 	}
 
@@ -108,12 +173,13 @@ public final class StorePageBuilders {
 				<div class="jc-prose"><p>Browse pets, place orders and review what changed. Every page here is built from the same
 				Juneau console pieces your own app can use.</p>
 				<p data-slot="welcome-note">Signed in as a guest.</p></div>""")
+			.card(StatDef.create("revenue-stat").title("Revenue, last 7 days").value(qs.revenueThisWeek()).prior(qs.revenueLastWeek()).series(qs.revenueTrend()).toCardSpec())
 			.card(SwitcherDef.create("store-sw").style(SwitcherDef.STYLE_SLIDER).initialView("recent")
 				.view("recent", "Recent orders", v -> v.section(SwitcherCards.table(recentOrders(qs))))
 				.view("revenue", "Revenue", v -> v
 					.section("chart", "Chart", ChartDef.line("revenue-chart").src("/console/store/stats/revenue")
 						.x("day", null, "Day").series("revenue", "Revenue").a11y("Line chart of revenue per day", true).toCardSpec())
-					.section("data", "Data", dataCard("revenue-data", "/console/store/stats/revenue", "day", "Day", "revenue", "Revenue"))
+					.section("data", "Data", dataCard("revenue-data", "/console/store/stats/revenue", "day", "Day", "revenue", "Revenue").body("columns", revenueColumns()))
 					.initialSection("chart"))
 				.view("orders", "Orders", v -> v
 					.section("chart", "Chart", ChartDef.line("orders-trend").src("/console/store/stats/daily")
@@ -154,6 +220,14 @@ public final class StorePageBuilders {
 					.exportOptional("excel", "pdf")
 					.build())
 				.quickStats("store", storeQuickStats(qs));
+	}
+
+	/** The revenue data columns: the day, the revenue and a spark cell drawn from the trailing seven days. */
+	private static List<Map<String,Object>> revenueColumns() {
+		return List.of(
+			new LinkedHashMap<>(Map.of("key", "day", "label", "Day")),
+			new LinkedHashMap<>(Map.of("key", "revenue", "label", "Revenue")),
+			new LinkedHashMap<>(Map.of("key", "trend", "label", "7-day trend", "render", Map.of("id", "spark"))));
 	}
 
 	/** A datatables card for a nested switcher view: client-side rows from {@code dataUrl}, one plain column per {@code key,label} pair. */
