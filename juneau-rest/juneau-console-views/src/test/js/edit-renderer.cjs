@@ -260,5 +260,26 @@ const key = function (input, k) { input.dispatch('keydown', { key: k, preventDef
 	await tick();
 	out.noMessageNoToast = toasts.length;
 
+	// a save step that throws after a successful response: the editor stays open with the reason inline and is usable again
+	const redrawing = { ...ASSIGN, onSuccess: 'redraw' };
+	f = fixture({ id: 20, owner: 'old' }, redrawing);
+	f.table.__juneauCtx.redraw = function () { throw new Error('redraw broke'); };
+	click(f);
+	inputOf(f).value = 'new';
+	key(inputOf(f), 'Enter');
+	await tick();
+	let box = editorOf(f)?.childNodes[1];
+	out.saveThrows = { stillOpen: editorOf(f) !== null, error: box?.textContent, errorVisible: box?.hidden === false, enabled: inputOf(f)?.disabled === false };
+
+	// the same with a reason-less rejection: the generic message shows
+	f = fixture({ id: 21, owner: 'old' }, redrawing);
+	f.table.__juneauCtx.redraw = function () { throw undefined; }; // NOSONAR javascript:S1525 -- a reason-less rejection is the case under test
+	click(f);
+	inputOf(f).value = 'new';
+	key(inputOf(f), 'Enter');
+	await tick();
+	box = editorOf(f)?.childNodes[1];
+	out.saveThrowsNoReason = { stillOpen: editorOf(f) !== null, error: box?.textContent, errorVisible: box?.hidden === false };
+
 	process.stdout.write(JSON.stringify(out));
 })().catch(function (e) { console.error(e.stack || String(e)); process.exit(1); });

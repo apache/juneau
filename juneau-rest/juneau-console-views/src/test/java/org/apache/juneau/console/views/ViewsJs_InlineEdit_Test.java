@@ -118,6 +118,21 @@ class ViewsJs_InlineEdit_Test extends TestBase {
 		assertEquals(Boolean.TRUE, r.get("hasMessage"));
 	}
 
+	@Test void d03_aSaveStepThatThrowsKeepsTheEditorOpenWithTheReason() {
+		var t = map("saveThrows");
+		assertEquals(Boolean.TRUE, t.get("stillOpen"));
+		assertEquals("redraw broke", t.get("error"));
+		assertEquals(Boolean.TRUE, t.get("errorVisible"));
+		assertEquals(Boolean.TRUE, t.get("enabled"));
+	}
+
+	@Test void d04_aReasonlessRejectionShowsTheGenericMessage() {
+		var t = map("saveThrowsNoReason");
+		assertEquals(Boolean.TRUE, t.get("stillOpen"));
+		assertEquals("The change could not be saved.", t.get("error"));
+		assertEquals(Boolean.TRUE, t.get("errorVisible"));
+	}
+
 	@Test void e01_selectInputListsTheOptionsAndPrefills() {
 		var s = map("select");
 		assertEquals("SELECT", s.get("tag"));

@@ -63,7 +63,7 @@ public final class BusWiringValidator {
 	 *   <jv>p</jv>.toString();   <jc>// "E-52 topic 'ops.jobs' is declared ..."</jc>
 	 * </p>
 	 *
-	 * @param code The Java code, {@code E-40}..{@code E-54}, {@code E-58} or {@code E-71}..{@code E-78}.
+	 * @param code The Java code, {@code E-40}..{@code E-54}, {@code E-58} or {@code E-71}..{@code E-79}.
 	 * @param message The message, without the code.
 	 */
 	public record Problem(String code, String message) {
@@ -102,6 +102,8 @@ public final class BusWiringValidator {
 	public static final String E77 = "dashboard '%s': %s";
 	/** E-78 text: a card with the {@code rows} role needs a table-level {@code rowIdField}. */
 	static final String E78 = "card '%s' subscribes with role 'rows' but its table does not declare rowIdField";
+	/** E-79 text: a cached table that names a {@code cache.syncTopic} must subscribe to it with the {@code rows} role. */
+	static final String E79 = "card '%s' declares cache.syncTopic '%s' but does not subscribe to it with role 'rows'";
 	static final String E71 = "topic '%s' needs exactly one source publisher; found %s";
 
 	/** Names for $fn, decorators, sections, parsers, builders and transforms (rule R-E5); juneau-charts.js has the same literal. */
@@ -404,6 +406,7 @@ public final class BusWiringValidator {
 						add("E-47", E47_MAP, id);
 				}
 			}
+			checkCacheSync(card);
 			var items = ribbon(card);
 			for (var i = 0; i < items.size(); i++)
 				checkRibbonItem(card, i, items.get(i));
@@ -413,6 +416,16 @@ public final class BusWiringValidator {
 			}
 			if ("chart".equals(str(card.get("type"))))
 				checkChart(card);
+		}
+
+		// E-79: a cached table's syncTopic only keeps the copy current when the card subscribes to it with the rows role.
+		void checkCacheSync(Map<?,?> card) {
+			if (! (view(card).get("cache") instanceof Map<?,?> cache) || ! (cache.get("syncTopic") instanceof String topic) || topic.isBlank())
+				return;
+			var subscribed = maps(card.get("subscribes")).stream()
+				.anyMatch(s -> eq("rows", str(s.get("as"))) && eq(topic, str(s.get("topic"))));
+			if (! subscribed)
+				add("E-79", E79, str(card.get("id")), topic);
 		}
 
 		// Keys a legacy flat chart card reads as helper keys (mirrors ChartDef.HELPER_KEYS in the freemarker module).

@@ -369,6 +369,12 @@ class ViewsJs_TablePolling_Behavior_Test extends TestBase {
 		assertEquals(true, r.get("autoRefresh_coexistsWithDeclaredPoll"));
 	}
 
+	@Test void h01_cachedTable_runsNoSeparatePollTimer() {
+		var r = report();
+		assertEquals(true, r.get("cachedTable_registersNoPollTimer"));
+		assertEquals(true, r.get("plainTable_stillRegistersPollTimer"));
+	}
+
 	@Test void g03_autoRefresh_offTearsDownAnyPriorTimer() {
 		var r = report();
 		assertEquals(true, r.get("autoRefresh_offTearsDownPriorTimer"));

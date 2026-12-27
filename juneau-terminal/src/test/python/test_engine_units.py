@@ -307,6 +307,11 @@ class KeptTest(unittest.TestCase):
                 if _select.select([fd], [], [], 0.2)[0]:
                     out += os.read(fd, 4096)
             self.assertIn(b"[ click here to close ]", out)
+            deadline = time.time() + 5
+            while b"Press Enter to close this window" not in out and time.time() < deadline:
+                if _select.select([fd], [], [], 0.2)[0]:
+                    out += os.read(fd, 4096)
+            self.assertIn(b"Press Enter to close this window", out)
             os.write(fd, b"\r")
             _, status = os.waitpid(pid, 0)
             self.assertEqual(status, 0)

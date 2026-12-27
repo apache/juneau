@@ -94,4 +94,20 @@ class ConsoleStringCatalog_Test extends TestBase {
 		assertTrue(ADOPTER.forLocale(Locale.GERMAN).keySet("juneau.views.").isEmpty(), "keySet(prefix) needs a '.' after the prefix; the catalog filters keySet() instead");
 		assertEquals("Ansicht", delta("de", List.of("views"), List.of()).get("juneau.views.x"));
 	}
+
+	@Test void a09_idShape_onlyDottedLowerCamelIdsAreEmitted() {
+		var out = delta("it", List.of(), List.of("acme."));
+		assertEquals("Valido", out.get("acme.shape.okay9"));
+		for (var bad : List.of("acme.Upper", "acme.9lead", "acme.under_score", "acme.hy-phen", "acme..empty", "acme.trail."))
+			assertFalse(out.containsKey(bad), bad);
+	}
+
+	@Test void a10_idShape_lengthLimitIsInclusive() {
+		var out = delta("it", List.of(), List.of("acme."));
+		var atLimit = "acme." + "a".repeat(75);
+		var overLimit = "acme." + "a".repeat(76);
+		assertEquals(80, atLimit.length());
+		assertEquals("Limite", out.get(atLimit));
+		assertFalse(out.containsKey(overLimit));
+	}
 }

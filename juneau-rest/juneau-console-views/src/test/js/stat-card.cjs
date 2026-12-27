@@ -84,6 +84,25 @@ t('a01_registersOnce', () => {
 	w.load();
 	assert.strictEqual(reg(), 1);
 });
+t('a02_queuedEntryBlocksSecondRegistration', () => {
+	const w = world(true);
+	const win = w.env.window;
+	// Before the shell drains the queue, a second load finds the entry already queued and leaves it alone.
+	delete win.JuneauConsole;
+	w.load();
+	assert.strictEqual(win.JuneauConsoleCards.filter((e) => e[0] === 'stat').length, 1);
+});
+t('a03_nonArrayQueueDoesNotThrow', () => {
+	const w = world(true);
+	const win = w.env.window;
+	// After the shell takes over, the queue is a push-only handle (not an Array); the load-twice guard must not call array methods on it.
+	const pushed = [];
+	win.JuneauConsoleCards = { push: (e) => pushed.push(e) };
+	delete win.JuneauConsole;
+	assert.doesNotThrow(() => w.load());
+	assert.strictEqual(pushed.length, 1);
+	assert.strictEqual(pushed[0][0], 'stat');
+});
 t('b01_sameDomAsTheSharedPainter', async () => {
 	const w = world(true);
 	const data = { value: 1280, series: [1, 2, 3, 4], prior: 1138, polarity: 'higher' };

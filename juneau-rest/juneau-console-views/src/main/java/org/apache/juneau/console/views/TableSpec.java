@@ -84,7 +84,13 @@ public final class TableSpec implements Handled<TableSpec> {
 		CLIENT("client"),
 
 		/** Paging, sorting and search are delegated to {@code dataUrl} on every draw. */
-		SERVER("server");
+		SERVER("server"),
+
+		/**
+		 * The browser keeps a local copy of every row (see {@link CacheDef} and {@link CachedRows}) and answers paging, sorting
+		 * and search itself; {@code dataUrl} remains the server-mode fallback.
+		 */
+		CACHED("cached");
 
 		private final String wire;
 
@@ -165,6 +171,7 @@ public final class TableSpec implements Handled<TableSpec> {
 	private Class<?> rowTypeClass;
 	private String dataUrl;
 	private DataMode dataMode;
+	private CacheDef cache;
 	private final List<JsonMap> defaultOrder = new ArrayList<>();
 	private final List<Column> columns = new ArrayList<>();
 	private SearchOperatorSet operators;
@@ -289,6 +296,17 @@ public final class TableSpec implements Handled<TableSpec> {
 	 */
 	public TableSpec dataMode(DataMode mode) {
 		dataMode = mode;
+		return this;
+	}
+
+	/**
+	 * Sets the browser row-cache settings used when {@link #dataMode(DataMode)} is {@link DataMode#CACHED}.
+	 *
+	 * @param value The cache settings.  <jk>null</jk> means every default.
+	 * @return This object.
+	 */
+	public TableSpec cache(CacheDef value) {
+		cache = value;
 		return this;
 	}
 
@@ -1317,12 +1335,13 @@ public final class TableSpec implements Handled<TableSpec> {
 				if (a.endpoint == null || a.endpoint.isBlank())
 					throw isex("TableSpec '%s' bulk action '%s' requires an endpoint.", id, a.id);
 		for (var c : columns)
-			if (c.searchable() && dataMode == DataMode.SERVER && c.operators() == null && operators == null)
+			if (c.searchable() && serverQueried() && c.operators() == null && operators == null)
 				throw isex("TableSpec '%s' column '%s' sets searchType but dataMode is '%s' and the table "
 					+ "declares no operators.", id, c.name(), dataMode.wire());
 		validateFilterPresets(names);
 		validateSortAndSticky();
 		validateColumnLayout();
+		validateCache();
 		validateExport();
 		validateAggregates();
 		validateGrouping();
@@ -1379,7 +1398,7 @@ public final class TableSpec implements Handled<TableSpec> {
 			if ((a == Aggregate.MIN || a == Aggregate.MAX) && ! ordered)
 				throw isex("TableSpec '%s' column '%s' aggregate %s needs a numeric, timestamp or version column.", id, c.name(), a.wire());
 		}
-		if (hasFooter() && dataMode == DataMode.SERVER && effectiveRowIdField() == null)
+		if (hasFooter() && serverQueried() && effectiveRowIdField() == null)
 			throw isex("TableSpec '%s' footer totals in server mode require rowIdField (the paging tiebreaker).", id);
 	}
 
@@ -1401,9 +1420,9 @@ public final class TableSpec implements Handled<TableSpec> {
 		if (! hasGrouping())
 			return;
 		var limit = Math.max(GROUP_COLUMNS_LIMIT, groupBy.size());
-		if (dataMode == DataMode.SERVER && effectiveRowIdField() == null)
+		if (serverQueried() && effectiveRowIdField() == null)
 			throw isex("TableSpec '%s' grouping in server mode requires rowIdField (the paging tiebreaker).", id);
-		if (dataMode == DataMode.SERVER && maxSortKeys() < limit + 1)
+		if (serverQueried() && maxSortKeys() < limit + 1)
 			throw isex("TableSpec '%s' grouping in server mode needs maxSortKeys of at least %s (was %s).", id, limit + 1, maxSortKeys());
 	}
 
@@ -1417,11 +1436,36 @@ public final class TableSpec implements Handled<TableSpec> {
 		if (hasServerExport()) {
 			if (ib(exportUrl))
 				throw isex("TableSpec '%s' a server export ribbon item requires exportUrl.", id);
-			if (dataMode != DataMode.SERVER)
-				throw isex("TableSpec '%s' a server export ribbon item requires dataMode server.", id);
+			if (! serverQueried())
+				throw isex("TableSpec '%s' a server export ribbon item requires dataMode server or cached.", id);
 			if (effectiveRowIdField() == null)
 				throw isex("TableSpec '%s' a server export ribbon item requires rowIdField (the export paging tiebreaker).", id);
 		}
+	}
+
+	/** Whether the server answers this table's queries (as the fallback, for a cached table). */
+	private boolean serverQueried() {
+		return dataMode == DataMode.SERVER || dataMode == DataMode.CACHED;
+	}
+
+	private void validateCache() {
+		if (dataMode != DataMode.CACHED) {
+			if (cache != null)
+				throw isex("TableSpec '%s' sets cache but dataMode is '%s'; use dataMode cached.", id, dataMode == null ? "client" : dataMode.wire());
+			return;
+		}
+		if (effectiveRowIdField() == null)
+			throw isex("TableSpec '%s' dataMode cached requires rowIdField (the row identity of the cached copy).", id);
+		(cache == null ? CacheDef.create() : cache).validate(id);
+	}
+
+	boolean cached() {
+		return dataMode == DataMode.CACHED;
+	}
+
+	/** @return The cache settings of a cached table (every default when none were set), or <jk>null</jk> for any other mode. */
+	CacheDef cacheDef() {
+		return cached() ? (cache == null ? CacheDef.create() : cache) : null;
 	}
 
 	private boolean hasServerExport() {
@@ -1476,7 +1520,7 @@ public final class TableSpec implements Handled<TableSpec> {
 	// Dev-mode aid: a SERVER table with the search box but no typed column falls back to popover help that advertises
 	// operators the server rejects.  Logged once per table; never throws and never runs outside dev mode.
 	private void warnIfSearchWithoutTypes() {
-		if (noSearchTypesWarned || dataMode != DataMode.SERVER || ! Boolean.getBoolean("juneau.console.devMode"))
+		if (noSearchTypesWarned || ! serverQueried() || ! Boolean.getBoolean("juneau.console.devMode"))
 			return;
 		if (ribbon.stream().noneMatch(i -> eq("search", i.toMap().get("type"))) || columns.stream().anyMatch(Column::searchable))
 			return;
@@ -1506,6 +1550,11 @@ public final class TableSpec implements Handled<TableSpec> {
 		t.put("columns", plain(columns.stream().map(this::columnMap).toList()));
 		if (dataMode != null)
 			t.put("dataMode", dataMode.wire());
+		if (cached()) {
+			var cache = cacheDef().toMap();
+			cache.put("rowIdField", effectiveRowIdField());
+			t.put("cache", cache);
+		}
 		if (! defaultOrder.isEmpty())
 			t.put("defaultOrder", List.copyOf(defaultOrder));
 		if (! ribbon.isEmpty())

@@ -1376,7 +1376,78 @@
 		return { ok: ok, empty: empty, incomplete: incomplete, error: error, raw: raw, test: test };
 	}
 
+	// -----------------------------------------------------------------------------------------------------------------
+	// Global search (mirror of the DataTables adapter's global-search rule): one OR of a per-type leaf over every
+	// eligible column.
+	// -----------------------------------------------------------------------------------------------------------------
+
+	const INSTANT_RE = /^[+-]?(\d{4,9})-(\d\d)-(\d\d)T(\d\d):(\d\d):(\d\d)(?:\.\d{1,9})?Z$/;
+
+	function looksLikeInstant(s) {
+		const m = s.match(INSTANT_RE);
+		if (m == null)
+			return false;
+		return isLocalDate(Number.parseInt(m[1], 10), Number.parseInt(m[2], 10), Number.parseInt(m[3], 10))
+			&& Number.parseInt(m[4], 10) <= 23 && Number.parseInt(m[5], 10) <= 59 && Number.parseInt(m[6], 10) <= 59;
+	}
+
+	/**
+	 * Plans a global-search term: returns the per-column leaves `[{key, op, type}]` that the term is ORed over, or
+	 * `null` when a column carries a type this engine cannot evaluate (the caller then falls back to the server for
+	 * that draw).  TEXT/ID use $contains, VERSION $prefix, ENUM $eqic; NUMERIC/BOOLEAN/TIMESTAMP use $eq and only
+	 * take part when the term parses for that type.  An empty plan means the term constrains nothing.
+	 *
+	 * @param term The global search term (blank returns an empty plan).
+	 * @param columns The searchable columns, `[{key, type}]`, in column order (duplicate keys are ignored).
+	 */
+	function globalSearchPlan(term, columns) {
+		if (term == null || String(term).trim() === "")
+			return [];
+		const stripped = javaStrip(String(term));
+		const numericOk = isNumericValue(stripped);
+		const booleanOk = stripped.toLowerCase() === "true" || stripped.toLowerCase() === "false";
+		const timestampOk = looksLikeInstant(stripped);
+		const seen = {};
+		const leaves = [];
+		for (const c of columns || []) {
+			if (c == null || seen[c.key])
+				continue;
+			seen[c.key] = true;
+			const t = SearchType.fromWire(c.type);
+			if (t == null)
+				return null;
+			if (t === T_TEXT || t === T_ID)
+				leaves.push({ key: c.key, op: "$contains", type: t });
+			else if (t === T_VER)
+				leaves.push({ key: c.key, op: "$prefix", type: t });
+			else if (t === T_ENUM)
+				leaves.push({ key: c.key, op: "$eqic", type: t });
+			else if ((t === T_NUM && numericOk) || (t === T_BOOL && booleanOk) || (t === T_TS && timestampOk))
+				leaves.push({ key: c.key, op: "$eq", type: t });
+		}
+		return leaves;
+	}
+
+	/**
+	 * Evaluates a global-search plan against one row.
+	 *
+	 * @param term The global search term the plan was built for.
+	 * @param leaves The plan from {@link globalSearchPlan}.
+	 * @param cellOf function(key) returning the row's cell value for a column key.
+	 * @param nowMs Optional request time for relative-duration literals.
+	 * @return `true` when the plan is empty (no constraint) or any leaf matches.
+	 */
+	function globalSearchMatches(term, leaves, cellOf, nowMs) {
+		if (leaves.length === 0)
+			return true;
+		return withRequestTime(nowMs, function () {
+			return leaves.some(function (l) { return matchLeaf(l.op, [String(term)], cellOf(l.key), l.type); });
+		});
+	}
+
 	NS.search = {
+		globalSearchPlan: globalSearchPlan,
+		globalSearchMatches: globalSearchMatches,
 		SearchType: SearchType,
 		SearchOperators: SearchOperators,
 		parse: parse,

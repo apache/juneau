@@ -80,6 +80,13 @@ class ToolkitPackRegistry_Test extends TestBase {
 	// a - built-in packs
 	//-----------------------------------------------------------------------------------------------------------------
 
+	@Test void a00_rowcache_dependsOnViews_andLoadsAfterIt() throws Exception {
+		var r = new ToolkitPackRegistry().resolve(List.of(ToolkitPackRegistry.PACK_ROWCACHE), dummyRequest(), List.of(), "");
+		var js = files(r.runtimeJs());
+		assertTrue(js.contains("juneau-views.js"), js::toString);
+		assertTrue(js.indexOf("juneau-rowcache.js") > js.indexOf("juneau-views.js"), js::toString);
+	}
+
 	@Test void a01_views_runtimeOrder_helpersLast_noGlue() throws Exception {
 		var r = new ToolkitPackRegistry().resolve(List.of(ToolkitPackRegistry.PACK_VIEWS), dummyRequest(), List.of(), "");
 		assertList(files(r.runtimeCss()), "juneau-svg.css", "juneau-views.css", "juneau-config.css");

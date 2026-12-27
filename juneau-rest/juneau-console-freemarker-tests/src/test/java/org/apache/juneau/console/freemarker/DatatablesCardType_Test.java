@@ -477,6 +477,12 @@ class DatatablesCardType_Test extends TestBase {
 		assertEquals(List.of(), h.requiredPacks(null));
 	}
 
+	@Test void a08a_requiredPacks_cachedTableNeedsRowcache() {
+		assertEquals(List.of("rowcache"), h.requiredPacks(JsonMap.of("table", Map.of("dataMode", "cached"))));
+		assertEquals(List.of("rowcache"), h.requiredPacks(JsonMap.of("dataMode", "cached")));
+		assertEquals(List.of(), h.requiredPacks(JsonMap.of("table", Map.of("dataMode", "server"))));
+	}
+
 	@Test void a08b_requiredPacks_chartTabNeedsCharts() {
 		var chartTab = Map.of("id", "t", "kind", "chart");
 		var fieldsTab = Map.of("id", "f", "kind", "fields");

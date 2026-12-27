@@ -368,6 +368,11 @@ class RecordTest(HistoryEnv, unittest.TestCase):
         self.assertEqual(jr.estimate_from(records, None).mod_tests, {"a": 200})
         self.assertIsNone(jr.estimate_from(records[:0] + [{**records[0], "mod_tests": {"a": 0}}], None).mod_tests)
 
+    def test_the_module_test_count_takes_only_the_newest_five_runs(self):
+        records = [{"v": 1, "step": "s", "tool": "t", "ok": True, "complete": True, "wall_s": 10,
+                    "mod_tests": {"a": n}} for n in (9000, 9000, 9000, 9000, 9000, 100, 110, 120, 130, 140)]
+        self.assertEqual(jr.estimate_from(records, None).mod_tests, {"a": 120})
+
     def test_gradle_tasks_units_from_unit_end(self):
         self.start(id="g", tool="gradle")
         self.pub("unit_end", src="sub", step="g", id="g/a", status="ok", ms=1000, totals=None)

@@ -319,8 +319,8 @@
 }
 
 .juneau-config-dialog .juneau-config-sort-move {
-	padding-left: var(--jc-space-2);
-	padding-right: var(--jc-space-2);
+	padding-inline-start: var(--jc-space-2);
+	padding-inline-end: var(--jc-space-2);
 	flex: 0 0 auto;
 }
 
@@ -336,7 +336,7 @@
 
 /* Footer: Reset sits immediately before Cancel and Apply, all right-aligned by the frame. */
 .juneau-config-dialog .juneau-config-reset {
-	margin-right: var(--jc-space-2);
+	margin-inline-end: var(--jc-space-2);
 }
 
 /* The shared form controls in the dialog body share one shape. */

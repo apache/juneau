@@ -603,10 +603,8 @@ COLOR_GLYPHS = {"pass": "\x1b[32m■\x1b[0m", "fail": "\x1b[31m■\x1b[0m", "ski
                 "time": ("\x1b[36m▬\x1b[0m", "\x1b[2m─\x1b[0m"),
                 "time_ok": ("\x1b[32m▬\x1b[0m", "\x1b[32m─\x1b[0m"),
                 "time_fail": ("\x1b[31m▬\x1b[0m", "\x1b[31m─\x1b[0m")}
-# "rest" is a dot for a test still expected, on a module line drawn against history's count
-DOT_GLYPHS = {"pass": "•", "fail": "x", "skip": "·", "rest": "◦"}
-COLOR_DOT_GLYPHS = {"pass": "\x1b[32m•\x1b[0m", "fail": "\x1b[31mx\x1b[0m", "skip": "\x1b[2m•\x1b[0m",
-                    "rest": "\x1b[2m◦\x1b[0m"}
+DOT_GLYPHS = {"pass": "•", "fail": "x", "skip": "·"}
+COLOR_DOT_GLYPHS = {"pass": "\x1b[32m•\x1b[0m", "fail": "\x1b[31mx\x1b[0m", "skip": "\x1b[2m•\x1b[0m"}
 _MARK_COLORS = {"✓": "\x1b[32m✓\x1b[0m", "✗": "\x1b[31m✗\x1b[0m"}
 _MARK_RE = re.compile("(?<!m)[✓✗]")   # not one already coloured (right after an SGR escape)
 _NOTE_PREFIX = {"info": "ℹ", "warn": "⚠", "error": "✗"}
@@ -661,16 +659,21 @@ def _median(xs):
     return xs[mid] if len(xs) % 2 else (xs[mid - 1] + xs[mid]) / 2
 
 
+TEST_COUNT_RUNS = 5     # the passing runs a test-count estimate takes its median over (durations use the newest 10)
+
+
 def estimate_from(records, sig):  # NOSONAR python:S3776 - orchestration flow kept in one function; splitting would only scatter it
     """Estimate from `records` (oldest first, already filtered to one (step, tool) key): the newest 10 with ok and
-    complete, preferring like-for-like `sig` when 3 or more match (spec 5.1)."""
+    complete, preferring like-for-like `sig` when 3 or more match (spec 5.1).  The test counts (the total and each
+    module's) take the median of the newest TEST_COUNT_RUNS of those."""
     good = [r for r in records if r.get("ok") and r.get("complete") and r.get("wall_s") is not None][-10:]
     like = [r for r in good if sig and r.get("sig") == sig]
     use = like if len(like) >= 3 else good
     if not use:
         return None
     withunits = [r for r in use if (r.get("units") or {}).get("total")]
-    withtests = [r for r in use if isinstance(r.get("tests"), (int, float)) and r["tests"] > 0]
+    recent = use[-TEST_COUNT_RUNS:]
+    withtests = [r for r in recent if isinstance(r.get("tests"), (int, float)) and r["tests"] > 0]
     bykind = {}
     for r in withunits:
         if r["units"].get("kind") is not None:
@@ -683,7 +686,7 @@ def estimate_from(records, sig):  # NOSONAR python:S3776 - orchestration flow ke
             if isinstance(secs, (int, float)) and not isinstance(secs, bool) and secs >= 0:
                 timed.setdefault(name, []).append(secs)
     counted = {}
-    for r in use:
+    for r in recent:
         for name, n in (r.get("mod_tests") or {}).items():
             if isinstance(n, (int, float)) and not isinstance(n, bool) and n > 0:
                 counted.setdefault(name, []).append(n)
@@ -946,8 +949,6 @@ class Unit:
         self.goal = None        # the plugin goal Maven is running for it after its tests (gpg:sign, deploy, ...)
         self.dropped = False    # a tests-mode module that ran no tests: left out of the bar and of its total
         self.t_end = None       # when it ended, so a line kept on screen after its end stops counting
-        self.tests_bar = False  # drawn as a percent bar of its tests, not a strip of dots (a concurrent run's module)
-        self.expected = None    # history's median test count for it, the bar's full width; None draws the dots
 
     @property
     def in_progress(self):
@@ -1698,19 +1699,9 @@ class Board:
         return []
 
     def _on_unit_bar(self, f):
-        """The unit is drawn as a percent bar of its tests against history's count for it (Estimate.mod_tests)."""
-        r, m = self._unit(f)
-        if m is not None:
-            m.tests_bar = True
-            est = r.estimate
-            m.expected = ((est.mod_tests or {}).get(Board._unit_key(f["step"], f["id"])) if est is not None else None)
+        """A concurrent run's module: it is drawn as a strip of dots like any module line (History keeps its test
+        count, Estimate.mod_tests, but the line does not draw against it)."""
         return []
-
-    @staticmethod
-    def _unit_key(step_id, unit_id):
-        """A unit's id without its "<step>/" prefix: the key History files its figures under."""
-        prefix = f"{step_id}/"
-        return unit_id[len(prefix):] if unit_id.startswith(prefix) and len(unit_id) > len(prefix) else unit_id
 
     def _on_unit_goal(self, f):
         _, m = self._unit(f)
@@ -2814,24 +2805,10 @@ class LiveRenderer:
             count = f"\x1b[{shade}m{text}\x1b[0m" if self.color else text
             cells = cells[hidden:] + [count] if per > len(text) else [count]
         strip = "".join(cells)
-        if m.tests_bar and m.expected and m.totals is not None:
-            strip = self._tests_strip(m, per)
         if m.goal:      # tests are over: what Maven does with the module now, in place of dots that no longer change
             strip = _vcut(m.goal, per)
         line = prefix + strip + " " * max(2, cols - _vlen(prefix) - _vlen(strip) - len(elapsed)) + elapsed
         return [line if _vlen(line) <= cols else _vcut(line, cols)]     # a terminal too narrow for even one dot
-
-    def _tests_strip(self, m, width):
-        """A module's tests against history's count for it as dots, one per expected test (one per width / count of
-        them when the count is wider than the strip): a pass dot for each finished, a rest dot for each still expected.
-        Never wider than the count or width; failures turn the last filled dots into fail dots."""
-        total = min(round(m.expected), width)
-        share = min(1.0, m.totals[0] / m.expected)
-        filled = int(total * share)
-        failed = min(filled or 1, m.totals[1] + m.totals[2]) if m.totals[1] + m.totals[2] else 0
-        filled = max(filled, failed)
-        return (self.dots["pass"] * (filled - failed) + self.dots["fail"] * failed
-                + self.dots["rest"] * (total - filled))
 
     def _draw(self, force=False, reserve=0):
         """Redraw the frame in place.  reserve keeps that many lines free under it (a prompt about to be written)."""

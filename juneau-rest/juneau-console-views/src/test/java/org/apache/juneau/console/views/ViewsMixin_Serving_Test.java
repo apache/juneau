@@ -207,6 +207,14 @@ class ViewsMixin_Serving_Test extends TestBase {
 			.assertContent().asString().isContains("juneau-search.js");
 	}
 
+	@Test void b04_rowCacheJs_served() throws Exception {
+		cWithMixin.get(ViewsMixin.ROWCACHE_JS_PATH).run()
+			.assertStatus(200)
+			.assertHeader("Content-Type").isContains("text/javascript")
+			.assertHeader("Cache-Control").isContains("max-age")
+			.assertContent().asString().isContains("juneau-rowcache.js");
+	}
+
 	@Test void b04a_pageStateJs_served() throws Exception {
 		cWithMixin.get(ViewsMixin.PAGESTATE_JS_PATH).run()
 			.assertStatus(200)
@@ -910,7 +918,7 @@ class ViewsMixin_Serving_Test extends TestBase {
 	@Test void o12_viewsCss_toolbarGroupsWrapWholeAndRibbonButtonsCarryNoColour() throws Exception {
 		var body = cWithMixin.get(ViewsMixin.VIEWS_CSS_PATH).run().assertStatus(200).getContent().asString();
 		var right = rule(body, ".juneau-view-toolbar-row > .juneau-view-toolbar-right {");
-		assertTrue(right.contains("margin-left: auto"), right);
+		assertTrue(right.contains("margin-inline-start: auto"), right);
 		assertTrue(right.contains("justify-content: flex-end"), right);
 		assertTrue(right.contains("flex: 0 1 auto"), right);
 		var bar = rule(body, ".juneau-view-toolbar-right > .juneau-view-ribbon {");
@@ -944,11 +952,11 @@ class ViewsMixin_Serving_Test extends TestBase {
 		var memberEnd = body.indexOf("}", memberStart);
 		var memberRegion = body.substring(memberStart, memberEnd);
 		assertTrue(memberRegion.contains("border-radius: 0"), memberRegion);
-		assertTrue(memberRegion.contains("border-left-width: 0"), memberRegion);
-		assertTrue(memberRegion.contains("border-left-style: none"), memberRegion);
-		assertTrue(memberRegion.contains("border-right-width: 0"), memberRegion);
-		assertTrue(memberRegion.contains("border-right-style: none"), memberRegion);
-		assertFalse(memberRegion.contains("margin-left: -1px"), memberRegion);
+		assertTrue(memberRegion.contains("border-inline-start-width: 0"), memberRegion);
+		assertTrue(memberRegion.contains("border-inline-start-style: none"), memberRegion);
+		assertTrue(memberRegion.contains("border-inline-end-width: 0"), memberRegion);
+		assertTrue(memberRegion.contains("border-inline-end-style: none"), memberRegion);
+		assertFalse(memberRegion.contains("margin-inline-start: -1px"), memberRegion);
 
 		assertTrue(body.contains(".juneau-view-ribbon-group .juneau-view-ribbon-btn:first-child {"), body);
 		assertTrue(body.contains(".juneau-view-ribbon-group .juneau-view-ribbon-btn:last-child {"), body);
@@ -1196,8 +1204,8 @@ class ViewsMixin_Serving_Test extends TestBase {
 		var tbodyAt = body.indexOf(tbodySel);
 		assertTrue(tbodyAt >= 0, body);
 		var tbodyRule = body.substring(tbodyAt, body.indexOf("}", tbodyAt));
-		assertTrue(tbodyRule.contains("border-left: 1px solid var(--jc-table-border, #dee2e6)"), tbodyRule);
-		assertTrue(tbodyRule.contains("border-right: 1px solid var(--jc-table-border, #dee2e6)"), tbodyRule);
+		assertTrue(tbodyRule.contains("border-inline-start: 1px solid var(--jc-table-border, #dee2e6)"), tbodyRule);
+		assertTrue(tbodyRule.contains("border-inline-end: 1px solid var(--jc-table-border, #dee2e6)"), tbodyRule);
 		assertTrue(tbodyRule.contains("border-top: none"), tbodyRule);
 		assertTrue(tbodyRule.contains("border-bottom: none"), tbodyRule);
 		assertFalse(tbodyRule.contains("border: 1px solid var(--jc-table-border, #dee2e6)"),

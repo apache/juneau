@@ -220,7 +220,7 @@
 	const VIEW_KEYS = ["dataUrl", "rowType", "dataMode", "ribbon", "pollIntervalMs", "pausePollingWhileEditing",
 		"columnConfig", "cleanAddress", "primary", "copyLink", "savedFiltersInRibbon", "filterPresets", "defaultFilter", "rowActions", "rowClassRules", "urlState", "columnSearchHelpUrl",
 		"exportUrl", "exportAsyncAbove", "exportMaxRows", "exportFilename", "stickyHeader", "maxSortKeys", "copyMaxRows", "keyboardGrid",
-		"freezeColumns", "columnResize", "responsive", "footer", "group"];
+		"freezeColumns", "columnResize", "responsive", "footer", "group", "cache"];
 
 	/**
 	 * Lift a datatables card's author catalog (`card.table`) into the SLOT_META envelope `paintSlotTable` consumes,
@@ -1207,7 +1207,7 @@
 		// present; otherwise the sidecar catalog.
 		const catalog = deps?.effectiveColumns || viewDef.columns || [];
 		// Client-side when the rows are inline or the view is not in server mode (the same split as the data-source branches below).
-		const clientSide = Array.isArray(deps?.table?.__juneauRows) || viewDef.dataMode !== "server";
+		const clientSide = Array.isArray(deps?.table?.__juneauRows) || (viewDef.dataMode !== "server" && viewDef.dataMode !== "cached");
 		opts.columns = catalog.map(function (c) { return buildColumnDef(c, deps, clientSide); });
 		// Text polish: the native search input's label is blanked (searchPlaceholder replaces it
 		// as the input's placeholder attribute); the native length-select's language.lengthMenu is deliberately NOT
@@ -1228,9 +1228,11 @@
 			// named renderer is forced through a text renderer - DataTables renders cell data as HTML by default.
 			opts.serverSide = false;
 			opts.data = staticRows;
-		} else if (viewDef.dataMode === "server") {
+		} else if (viewDef.dataMode === "server" || viewDef.dataMode === "cached") {
 			opts.serverSide = true;
 			buildServerAjax(opts, viewDef, deps);
+			if (deps?.table) deps.table.__juneauRowCache = null;
+			if (viewDef.dataMode === "cached") wrapCachedAjax(opts, viewDef, deps);
 		} else {
 			opts.serverSide = false;
 			opts.ajax = { url: viewDef.dataUrl, dataSrc: "" };
@@ -1327,6 +1329,76 @@
 					jqXHR.setRequestHeader(csrf.headerName, csrf.token);
 			}
 		});
+	}
+
+	/**
+	 * Cached-mode half of `buildOptions`: replaces the server-mode `opts.ajax` (already installed by
+	 * `buildServerAjax`) with a function that answers from the browser-side row copy in `juneau-rowcache.js` and asks
+	 * the server, with the untouched request, for anything the local copy cannot answer exactly.  Leaves the plain
+	 * server-mode wiring in place (and warns) when the row-cache module is missing, and for a nested table, whose
+	 * parent scope is a server-side filter.  The controller is stashed on the table for the live-row and chip wiring.
+	 */
+	function wrapCachedAjax(opts, viewDef, deps) {
+		const RC = NS.rowCache;
+		const serverCfg = opts.ajax;
+		if (!serverCfg || typeof serverCfg !== "object" || deps?.nestedScope)
+			return;
+		if (!RC || typeof RC.createController !== "function" || !NS.search?.compile) {
+			if (deps?.warn)
+				deps.warn("Juneau view '" + viewDef.id + "': a cached table requires juneau-rowcache.js and juneau-search.js; "
+					+ "serving it from the server.");
+			return;
+		}
+		const cache = viewDef.cache || {};
+		const catalog = deps?.effectiveColumns || viewDef.columns || [];
+		const columns = catalog.filter(function (c) { return typeof c.data === "string"; })
+			.map(function (c) { return { key: c.data, type: c.search?.type ?? null }; });
+		const ribbon = NS.ribbon;
+		const activeState = function () { return deps?.ribbonActiveState ? deps.ribbonActiveState() : {}; };
+		// Request parameters that only the server can apply: ribbon `param:` options and url-state directives.  A cache
+		// keyed on url state fetches under the parameters present at start; any other value goes to the server.
+		const extraParams = function () {
+			return { ...(ribbon ? ribbon.ribbonQueryParams(viewDef, activeState()) : {}), ...(deps?.urlStateParams ? deps.urlStateParams() : {}) };
+		};
+		const baseline = cache.urlStateKeyed ? JSON.stringify(extraParams()) : "{}";
+		const keyed = cache.urlStateKeyed ? extraParams() : {};
+		const query = Object.keys(keyed).map(function (k) { return encodeURIComponent(k) + "=" + encodeURIComponent(String(keyed[k])); }).join("&");
+		const pristine = new WeakMap();
+		const jq = window.jQuery;
+		const controller = RC.createController({
+			dataUrl: viewDef.dataUrl,
+			rowIdField: cache.rowIdField,
+			columns: columns,
+			cache: cache,
+			query: query,
+			pollIntervalMs: clampPollInterval(viewDef.pollIntervalMs) || 0,
+			viewSeed: [viewDef.dataUrl, cache.rowIdField, columns.map(function (c) { return c.key + ":" + c.type; }).join(","), baseline].join("|"),
+			warn: function (code, msg) { warn(code + ": Juneau view '" + viewDef.id + "': " + msg); },
+			onChange: function (status) { if (typeof controller.onStatus === "function") controller.onStatus(status); },
+			onData: function () { if (typeof controller.redraw === "function") controller.redraw(); },
+			fallback: function (d, callback) {
+				const original = pristine.get(d) || d;
+				const body = typeof serverCfg.data === "function" ? serverCfg.data(original) : original;
+				jq.ajax({ ...serverCfg, data: body }).then(callback, function (xhr) {
+					callback({ draw: original.draw, recordsTotal: 0, recordsFiltered: 0, data: [], error: t("juneau.views.cache.fallbackFailed", "The table could not be loaded ({status}).", { status: xhr?.status ?? 0 }) });
+				});
+			}
+		});
+		deps.table.__juneauRowCache = controller;
+		opts.ajax = function (d, callback, settings) {
+			const local = JSON.parse(JSON.stringify(d));
+			buildServerRequest(opts, viewDef, deps, local);
+			const aggs = deps?.footerAggregates ? deps.footerAggregates(local) : null;
+			if (aggs) local.juneau = { ...local.juneau, aggregates: aggs };
+			const groups = deps?.groupRequest ? deps.groupRequest(local) : null;
+			if (groups) local.juneau = { ...local.juneau, groups: groups };
+			pristine.set(local, d);
+			if (JSON.stringify(extraParams()) !== baseline) {
+				controller.fallbackOnly(local, callback, settings);
+				return;
+			}
+			controller.ajax(local, callback, settings);
+		};
 	}
 
 	/**
@@ -5608,6 +5680,8 @@
 	 */
 	// NOSONAR javascript:S3776 -- encodes a views/widgets state machine; complexity is inherent.
 	function initPolling(table, dt, viewDef, indicator, ctx) {
+		// A cached table refreshes through its row cache's own change poll; a second timer would only repeat it.
+		if (ctx?.rowCache) return;
 		const intervalMs = clampPollInterval(viewDef.pollIntervalMs);
 		const state = { lastSuccessAt: Date.now(), failed: false, busy: false };
 
@@ -12373,8 +12447,36 @@
 		toolbarRow.parentNode?.insertBefore(ctx.bulkToolbar.el, toolbarRow);
 	}
 
+	function wireRowCacheChip(table, ctx, toolbarRow) {
+		const controller = ctx.rowCache;
+		const RC = NS.rowCache;
+		if (!controller || !RC || typeof RC.mountChip !== "function" || !toolbarRow) return;
+		const rightCluster = toolbarRow.querySelector(".juneau-view-toolbar-right") || toolbarRow;
+		let group = rightCluster.querySelector('[data-juneau-group="status"]');
+		if (!group) {
+			group = document.createElement("span");
+			group.className = "juneau-view-ribbon-group";
+			group.dataset.juneauGroup = "status";
+			rightCluster.appendChild(group);
+		}
+		const labels = {
+			live: t("juneau.views.cache.live", "Live"),
+			cached: function (mins) { return t("juneau.views.cache.cachedAgo", "Cached {n} min ago", { n: mins }); },
+			syncing: t("juneau.views.cache.syncing", "Syncing"),
+			offline: t("juneau.views.cache.offline", "Cached (offline)")
+		};
+		const chip = RC.mountChip(group, controller, labels, document);
+		controller.onStatus = chip.render;
+		const refresh = document.createElement("button");
+		refresh.type = "button";
+		refresh.className = "juneau-rowcache-refresh";
+		refresh.textContent = t("juneau.views.cache.refresh", "Refresh data");
+		refresh.addEventListener("click", function () { controller.refresh(); });
+		group.appendChild(refresh);
+	}
+
 	function wireTablePolling(table, ctx, viewDef, toolbarRow) {
-		if (!viewDef.pollIntervalMs || !toolbarRow) return;
+		if (!viewDef.pollIntervalMs || !toolbarRow || ctx.rowCache) return;
 		const staleness = buildStalenessIndicator();
 		const rightCluster = toolbarRow.querySelector(".juneau-view-toolbar-right");
 		// The dot lives in the `status` group, ahead of the pause/play button when the ribbon rendered one (a
@@ -13084,7 +13186,9 @@
 			NS.config.sanitizeColumnTitlesForDataTables(opts.columns);
 
 		if (ctx.clientFiltered) installClientRibbonFilter(table, viewDef, ctx);
+		ctx.rowCache = table.__juneauRowCache || null;
 		ctx.dataTable = $(table).DataTable(opts);
+		if (ctx.rowCache) ctx.rowCache.redraw = function () { if (ctx.dataTable) ctx.dataTable.draw(false); };
 		// re-anchor relative-duration column filters ($gte(-24h)) on every data reload.
 		if (ctx.clientFiltered && typeof ctx.dataTable.on === "function")
 			ctx.dataTable.on("xhr.dt", function () { ctx._searchNow = Date.now(); });
@@ -13131,6 +13235,7 @@
 
 		wireToolbarLeftCluster(toolbarRow, ctx);
 		wireTablePolling(table, ctx, viewDef, toolbarRow);
+		wireRowCacheChip(table, ctx, toolbarRow);
 
 		// Chooser affordance: no-op when juneau-config.js is absent (v4 JS without the opt-in file).
 		if (viewDef.columnConfig && typeof NS.config?.mountChooser === "function" && !ctx._ribbonOwns?.columnSettings)
@@ -15773,6 +15878,18 @@
 		st.deferred.clear();
 		const ops = Array.from(st.queue.values());
 		st.queue.clear();
+		if (ctx.rowCache) {
+			// A cached table answers from its local copy: apply the ops there and redraw, so the page, sort and filters
+			// stay consistent without per-row patching.
+			ops.forEach(function (f) {
+				if (f.op === "remove") dropSelectedKey(table, ctx, f.key);
+				else if (f.row && ctx.selectionState?.selected.has(f.key)) captureRowSnapshot(ctx.selectionState, f.key, f.row);
+			});
+			ctx.rowCache.applyOps(ops.map(function (f) { return { remove: f.op === "remove", key: f.key, row: f.row }; }), true);
+			dt.draw(false);
+			announce(table, ANNOUNCE.rowsUpdated(ops.length));
+			return;
+		}
 		let updated = 0, removed = 0, patched = false;
 		ops.forEach(function (f) {
 			const idx = onScreenIndex(ctx, f.key);

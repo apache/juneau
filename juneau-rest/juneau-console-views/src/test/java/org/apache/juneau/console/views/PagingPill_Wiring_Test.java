@@ -273,7 +273,7 @@ class PagingPill_Wiring_Test extends TestBase {
 	 * Regression: no inner vertical
 	 * border between the four nav buttons (First/Prev/Next/Last) - the ribbon group dropped this same inner-border pattern
 	 * but never reached the paging pill's own nav buttons, which kept a per-button
-	 * "border-right" segment divider.
+	 * "border-inline-end" segment divider.
 	 *
 	 * <p>The menu-button segment ({@code .juneau-view-pagingpill-menuwrap}) USED to keep its own divider on the
 	 * theory that a different widget riding the same pill warranted a visible seam - but the reference center range
@@ -291,7 +291,7 @@ class PagingPill_Wiring_Test extends TestBase {
 		var region = body.substring(start, end);
 		assertFalse(region.contains("border: none"), region);
 		assertTrue(region.contains("border-top-width"), region);
-		assertTrue(region.contains("border-right-width: 0"), region);
+		assertTrue(region.contains("border-inline-end-width: 0"), region);
 		assertFalse(body.contains(".juneau-view-pagingpill-btn:last-child"), body);
 		// The menu-button segment's own former divider is gone too - the whole
 		// pill is now seamless, matching the borderless center range segment.
@@ -299,8 +299,8 @@ class PagingPill_Wiring_Test extends TestBase {
 		var wrapStart = body.indexOf(".juneau-view-pagingpill-menuwrap {");
 		var wrapEnd = body.indexOf("}", wrapStart);
 		var wrapRegion = body.substring(wrapStart, wrapEnd);
-		assertFalse(wrapRegion.contains("border-right"), wrapRegion);
-		assertFalse(wrapRegion.contains("border-left"), wrapRegion);
+		assertFalse(wrapRegion.contains("border-inline-end"), wrapRegion);
+		assertFalse(wrapRegion.contains("border-inline-start"), wrapRegion);
 	}
 
 	/** Skip-glyph correction: the doubled chevron pulls its second host left to close the gap. */
@@ -309,7 +309,7 @@ class PagingPill_Wiring_Test extends TestBase {
 		assertTrue(body.contains(".juneau-view-paging-double svg + svg {"), body);
 		var start = body.indexOf(".juneau-view-paging-double svg + svg {");
 		var end = body.indexOf("}", start);
-		assertTrue(body.substring(start, end).contains("margin-left: -"), body);
+		assertTrue(body.substring(start, end).contains("margin-inline-start: -"), body);
 	}
 
 	/**

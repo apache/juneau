@@ -180,7 +180,7 @@ final class ChromeScaleScanner {
 	 * Properties a chrome surface sizes with, and the step families each may legitimately spend.
 	 *
 	 * <p>
-	 * {@code padding-left}/{@code padding-right} are the longhand-only reading of {@code CONTROL_PADDING_X}
+	 * {@code padding-inline-start}/{@code padding-inline-end} are the longhand-only reading of {@code CONTROL_PADDING_X}
 	 * (the {@code padding} shorthand is not parsed to isolate its horizontal component - a shorthand
 	 * declaration hiding the value is an accepted, stated limitation).
 	 */
@@ -191,8 +191,8 @@ final class ChromeScaleScanner {
 		"gap", Set.of(Family.SPACE),
 		"line-height", Set.of(Family.LINE_HEIGHT),
 		"width", Set.of(Family.GLYPH),
-		"padding-left", Set.of(Family.CONTROL_PADDING_X),
-		"padding-right", Set.of(Family.CONTROL_PADDING_X),
+		"padding-inline-start", Set.of(Family.CONTROL_PADDING_X),
+		"padding-inline-end", Set.of(Family.CONTROL_PADDING_X),
 		"border-radius", Set.of(Family.CONTROL_RADIUS)
 	);
 

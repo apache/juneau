@@ -290,10 +290,13 @@ class TableExportAsync_Test extends TestBase {
 
 	@Test void d02_aSaturatedWorkerPoolRefusesWith429AndCancelsTheJob() throws Exception {
 		var gated = new GatedStore(store, false);
+		var started = new ArrayList<AsyncJob>();
 		try (var s = session(12)) {
 			for (var i = 0; i < AsyncJobRegistry.MAX_CONCURRENT_JOBS; i++) {
 				var reg = new AsyncJobRegistry();
-				assertEquals(202, run(te(s, gated, reg), env(), "user" + i).status());
+				var r = run(te(s, gated, reg), env(), "user" + i);
+				assertEquals(202, r.status());
+				started.add(reg.get(jobId(r.body())).orElseThrow());
 			}
 			assertTrue(await(() -> gated.waiting.get() == AsyncJobRegistry.MAX_CONCURRENT_JOBS, WAIT));
 			var extra = new AsyncJobRegistry();
@@ -301,6 +304,9 @@ class TableExportAsync_Test extends TestBase {
 			assertTrue(limiter.tryAcquire("overflow", "orders").map(l -> { l.close(); return true; }).orElse(false));
 			gated.release.countDown();
 			assertTrue(await(() -> limiter.tryAcquire("user0", "orders").map(l -> { l.close(); return true; }).orElse(false), WAIT));
+			// Let every worker finish writing before the temp directory is closed.
+			for (var j : started)
+				assertTrue(await(j::isTerminal, WAIT));
 		}
 	}
 

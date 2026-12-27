@@ -68,6 +68,9 @@ import org.apache.juneau.console.widgets.*;
  * 		a page opts in with {@code toolkit("echarts-gl")}.
  * 	<li>{@code "data"} ({@link ToolkitPack.Kind#RUNTIME}) &mdash; {@code juneau-data.js} ({@code JuneauViews.data}); depends on
  * 		{@code "views"}.
+ * 	<li>{@code "rowcache"} ({@link ToolkitPack.Kind#RUNTIME}) &mdash; {@code juneau-rowcache.js}
+ * 		({@link ViewsMixin#ROWCACHE_JS_PATH}), the local row copy behind cached tables; depends on {@code "views"}.
+ * 		Every {@code <@card type="datatables">} whose table is {@code dataMode: "cached"} requires it.
  * 	<li>{@code "dashboard"} ({@link ToolkitPack.Kind#RUNTIME}) &mdash; {@code juneau-dashboard.js} from {@code juneau-console}
  * 		({@link #PACK_DASHBOARD}); added by the page builder for a dashboard, never listed in {@code toolkit(...)}.
  * 	<li>{@code "dashboard-layout"} ({@link ToolkitPack.Kind#RUNTIME}) &mdash; {@code juneau-dashboard-layout.js} from
@@ -160,6 +163,12 @@ public final class ToolkitPackRegistry {
 
 	/** The built-in DataRegistry runtime pack ({@code juneau-data.js}); depends on {@code "views"}. */
 	public static final String PACK_DATA = "data";
+
+	/**
+	 * The cached-table runtime pack ({@code juneau-rowcache.js}); depends on {@code "views"}.
+	 * Required only by a datatables card whose {@code dataMode} is {@code cached}, so other pages load no extra script.
+	 */
+	public static final String PACK_ROWCACHE = "rowcache";
 
 	private static final String NPM = "org.webjars.npm";
 
@@ -286,6 +295,10 @@ public final class ToolkitPackRegistry {
 			.build());
 		register(ToolkitPack.create(PACK_DATA).kind(RUNTIME).resolver(VIEWS_RESOLVER)
 			.js(ViewsMixin.DATA_JS_PATH)
+			.dependsOn(PACK_VIEWS)
+			.build());
+		register(ToolkitPack.create(PACK_ROWCACHE).kind(RUNTIME).resolver(VIEWS_RESOLVER)
+			.js(ViewsMixin.ROWCACHE_JS_PATH)
 			.dependsOn(PACK_VIEWS)
 			.build());
 		register(ToolkitPack.create(PACK_CHARTS).kind(RUNTIME).resolver(ConsoleChromeMixin::consoleAssetUrl)

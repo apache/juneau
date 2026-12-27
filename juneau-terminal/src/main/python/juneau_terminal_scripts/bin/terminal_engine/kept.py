@@ -27,6 +27,7 @@ from .ttymode import CbreakInput
 
 BUTTON = "[ click here to close ]"
 HINT = "  (or press Enter)"
+CLOSE_LINE = "Press Enter to close this window"
 MOUSE_ON = "\033[?1000h\033[?1006h"
 MOUSE_OFF = "\033[?1006l\033[?1000l"
 
@@ -154,6 +155,7 @@ def kept_wait(prefix, minutes=None, fd=0):  # NOSONAR python:S3776 - orchestrati
                 _write(MOUSE_ON)
                 _write("\n%s%s%s\n" % (prefix, BUTTON, HINT))
                 row, c1, c2 = _button(fd, prefix)
+                _write(CLOSE_LINE)      # no newline: the pane never scrolls, so the button's row stays right
                 deadline = time.monotonic() + minutes * 60 if minutes is not None else None
                 while True:
                     left = None if deadline is None else deadline - time.monotonic()
@@ -167,6 +169,7 @@ def kept_wait(prefix, minutes=None, fd=0):  # NOSONAR python:S3776 - orchestrati
                         _write("\033[H\033[2J" + "".join(cut_visible(line, width) + "\n" for line in shown))
                         _write("\n%s%s%s\n" % (prefix, BUTTON, HINT))
                         row, c1, c2 = _button(fd, prefix)
+                        _write(CLOSE_LINE)
                     ch = _read_byte(fd, 0.25 if left is None else min(left, 0.25))
                     if ch is None:
                         continue

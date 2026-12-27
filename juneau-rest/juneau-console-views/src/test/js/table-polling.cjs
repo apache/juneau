@@ -562,4 +562,16 @@ const out = {};
 	out.autoRefresh_offTearsDownPriorTimer = f.dt.reloads === 0;
 }
 
+{
+	// A cached table has its own change poll, so the DataTables poll timer must not be registered at all.
+	const f = makeTable();
+	const before = intervals.length;
+	startPolling(f, { pollIntervalMs: 5000 }, { dataTable: f.dt, rowCache: {} });
+	out.cachedTable_registersNoPollTimer = intervals.length === before;
+	const g = makeTable();
+	const beforePlain = intervals.length;
+	startPolling(g, { pollIntervalMs: 5000 }, { dataTable: g.dt });
+	out.plainTable_stillRegistersPollTimer = intervals.length > beforePlain;
+}
+
 process.stdout.write(JSON.stringify(out, null, 1));

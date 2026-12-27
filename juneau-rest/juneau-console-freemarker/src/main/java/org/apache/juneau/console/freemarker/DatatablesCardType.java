@@ -275,6 +275,8 @@ public final class DatatablesCardType implements CardTypeHandler {
 	@Override
 	public List<String> requiredPacks(JsonMap body) {
 		var packs = new ArrayList<String>();
+		if (body != null && (eq("cached", body.getString("dataMode")) || body.get("table") instanceof Map<?,?> t && eq("cached", t.get("dataMode"))))
+			packs.add(ToolkitPackRegistry.PACK_ROWCACHE);
 		if (body != null && body.get("table") instanceof Map<?,?> table && table.get("detail") instanceof Map<?,?> detail) {
 			if (isJobLogRegion(detail.get("region")))
 				packs.add(ToolkitPackRegistry.PACK_JOBLOG);
@@ -291,8 +293,8 @@ public final class DatatablesCardType implements CardTypeHandler {
 		for (var r : list)
 			if (! (r instanceof Map<?, ?>))
 				throw source.error("type='datatables' each 'rows' element must be an object.");
-		if (eq("server", catalog.getString("dataMode")))
-			throw source.error("type='datatables' inline 'rows' cannot be combined with dataMode:'server'; use 'dataUrl'.");
+		if (eq("server", catalog.getString("dataMode")) || eq("cached", catalog.getString("dataMode")))
+			throw source.error("type='datatables' inline 'rows' cannot be combined with dataMode:'" + catalog.getString("dataMode") + "'; use 'dataUrl'.");
 		if (nn(catalog.get("pollIntervalMs")))
 			throw source.error("type='datatables' inline 'rows' cannot be combined with 'pollIntervalMs' (nothing to poll); use 'dataUrl'.");
 		if (list.size() > ROWS_WARN_THRESHOLD)

@@ -63,9 +63,9 @@ class ShippedJs_StringLiteral_Test extends TestBase {
 		allow("juneau-data.js", Group.SINK, 13, "developer diagnostics: the MSG table of data-source error messages and the internal chunk label \"all\", surfaced only through console diagnostics");
 		allow("juneau-data.js", Group.DEVELOPER, 68, DEV);
 		allow("juneau-data.js", Group.PROSE, 25, "developer diagnostics: registration and contract-violation reasons thrown to the page author, and IndexedDB failure reasons");
-		allow("juneau-views.js", Group.SINK, 72, "protocol and data tokens (typeof results, outcome and state names, sort direction, attribute and header names, CSS class and id prefixes, icon names, query-language example filters), plus the shell-contract diagnostics reported to the developer log");
+		allow("juneau-views.js", Group.SINK, 73, "protocol and data tokens (typeof results, outcome and state names, sort direction, attribute and header names, CSS class and id prefixes, icon names, query-language example filters), plus the shell-contract diagnostics reported to the developer log");
 		allow("juneau-views.js", Group.DEVELOPER, 136, DEV);
-		allow("juneau-views.js", Group.PROSE, 84, "developer diagnostics: sidecar, contract-version, set-filter, registration and url-state messages sent to the developer log, plus CSS selectors, DataTables event names and HTML attribute markup fragments");
+		allow("juneau-views.js", Group.PROSE, 88, "developer diagnostics: sidecar, contract-version, set-filter, registration and url-state messages sent to the developer log, plus CSS selectors, DataTables event names and HTML attribute markup fragments");
 		allow("juneau-renders.js", Group.PROSE, 1, "HTML markup fragment around the spark last-value label, not user-facing text");
 		allow("juneau-stat.js", Group.DEVELOPER, 1, DEV);
 		allow("juneau-stat.js", Group.PROSE, 5, "developer diagnostics: stat-card contract violations and missing-pack messages stay English");
@@ -104,6 +104,9 @@ class ShippedJs_StringLiteral_Test extends TestBase {
 		allow("juneau-model.js", Group.PROSE, 60, "developer diagnostics: model-builder and page-contract validation errors thrown to the page author stay English");
 		allow("juneau-search.js", Group.DEVELOPER, 50, DEV);
 		allow("juneau-search.js", Group.PROSE, 2, "Object.prototype.toString type token, and a hint appended to code-tagged parse errors that mirror the server resolver");
+		allow("juneau-rowcache.js", Group.SINK, 2, "chip state token and a typeof token, not user-facing");
+		allow("juneau-rowcache.js", Group.DEVELOPER, 7, DEV);
+		allow("juneau-rowcache.js", Group.PROSE, 5, "developer diagnostics: persistence and cache-limit warnings sent to the developer log");
 		allow("juneau-urlstate.js", Group.DEVELOPER, 7, DEV);
 		allow("juneau-terminal.js", Group.SINK, 1, "typeof token");
 		allow("juneau-terminal.js", Group.DEVELOPER, 12, DEV);

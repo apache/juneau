@@ -509,6 +509,17 @@ COVERAGE_TIMEOUT_SECONDS = 120
 COVERAGE_NO_DATA = "coverage: no data"
 
 
+def no_data_line(reason):
+    """The no-data coverage line, with the reason and (where there is one) the fix in parentheses."""
+    return f"{COVERAGE_NO_DATA} ({reason})"
+
+
+def short_reason(text, limit=100):
+    """One line of at most `limit` characters from an error message."""
+    text = " ".join(str(text).split())
+    return text if len(text) <= limit else text[:limit - 3] + "..."
+
+
 def parse_coverage_total(text):
     """The (branch %, instruction %) strings from the TOTAL row of `coverage.py --by-module` output, or None."""
     for line in text.splitlines():
@@ -538,7 +549,7 @@ def format_coverage_line(total, newest_mtime, now):
 def coverage_summary(script_dir, juneau_root, now=None):
     """The last-known coverage line for the final summary.  Read-only: it runs `coverage.py --by-module` over the
     existing target/**/jacoco.exec files and never runs tests or a build.  Any problem (no data, the JaCoCo CLI jar
-    missing from ~/.m2, a failure or a timeout) gives COVERAGE_NO_DATA; this never raises."""
+    missing from ~/.m2, a failure or a timeout) gives COVERAGE_NO_DATA plus the reason; this never raises."""
     try:
         script = Path(script_dir) / "coverage.py"
         spec = importlib.util.spec_from_file_location("_push_coverage", script)
@@ -546,22 +557,31 @@ def coverage_summary(script_dir, juneau_root, now=None):
         spec.loader.exec_module(cov)
         execfiles = cov.collect_jacoco_inputs()[0]
         if not execfiles:
-            return COVERAGE_NO_DATA
+            return no_data_line("no jacoco.exec files under target/; run the Java tests first")
         ver = cov.jacoco_version()
         jar = cov.maven_local_repo() / "org" / "jacoco" / "org.jacoco.cli" / ver / f"org.jacoco.cli-{ver}-nodeps.jar"
         if not jar.exists():
-            return COVERAGE_NO_DATA    # coverage.py would fetch it over the network
+            # coverage.py would fetch it over the network
+            return no_data_line(f"JaCoCo CLI {ver} jar missing from ~/.m2; "
+                                "run: python3 scripts/coverage.py --by-module once to fetch it")
         result = subprocess.run([sys.executable, str(script), "--by-module"], cwd=juneau_root, capture_output=True,
                                 text=True, timeout=COVERAGE_TIMEOUT_SECONDS)
-        total = parse_coverage_total(result.stdout) if result.returncode == 0 else None
+        if result.returncode != 0:
+            detail = short_reason((result.stderr or "").strip().splitlines()[-1]) if (result.stderr or "").strip() else ""
+            return no_data_line(f"coverage.py failed: exit {result.returncode}" + (f", {detail}" if detail else ""))
+        total = parse_coverage_total(result.stdout)
         if total is None:
-            return COVERAGE_NO_DATA
+            return no_data_line("coverage.py failed: no TOTAL row in its output")
         newest = max(p.stat().st_mtime for p in execfiles)
         return format_coverage_line(total, newest, time.time() if now is None else now)
+    except subprocess.TimeoutExpired:
+        return no_data_line(f"coverage.py failed: timed out after {COVERAGE_TIMEOUT_SECONDS}s")
     except BaseException as e:    # noqa: BLE001 -- never fail the push; SystemExit comes from coverage.py's die()
         if isinstance(e, KeyboardInterrupt):
             raise
-        return COVERAGE_NO_DATA
+        if isinstance(e, SystemExit):
+            return no_data_line(f"coverage.py failed: exited with status {e.code}")
+        return no_data_line(f"coverage.py failed: {type(e).__name__}: {short_reason(e)}")
 
 
 def say_coverage(script_dir, juneau_root):
@@ -1191,8 +1211,15 @@ Examples:
     return args
 
 
+def default_keep(args, env):
+    """Split panes stay open after every run (success too) unless --keep or JUNEAU_TERMINAL_KEEP says otherwise."""
+    if args.keep is None and not env.get("JUNEAU_TERMINAL_KEEP"):
+        args.keep = "always"
+
+
 def _main():  # NOSONAR python:S3776 -- Cognitive complexity is acceptable for this main function
     args = parse_args()
+    default_keep(args, os.environ)
     applied = toolkit("mode").apply(args, title="push juneau")    # split: this process only launches the panes and re-runs itself as --mode dash
     if applied.done:
         return applied.exit_code

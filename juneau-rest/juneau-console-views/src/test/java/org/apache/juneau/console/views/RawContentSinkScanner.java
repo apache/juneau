@@ -174,6 +174,7 @@ final class RawContentSinkScanner {
 		VIEWS_JS_DIR + "/juneau-model-inline.js",
 		VIEWS_JS_DIR + "/juneau-pagestate.js",
 		VIEWS_JS_DIR + "/juneau-search.js",
+		VIEWS_JS_DIR + "/juneau-rowcache.js",
 		VIEWS_JS_DIR + "/juneau-urlstate.js",
 		// The terminal renders untrusted process output, so it must stay sink-free.
 		TERMINAL_JS_DIR + "/juneau-terminal.js",

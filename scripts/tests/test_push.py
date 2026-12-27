@@ -1752,28 +1752,44 @@ class TestCoverageSummaryNeverFails:
 
     def test_nonzero_exit_is_no_data(self, push_module, scripts, monkeypatch):
         self._proc(monkeypatch, push_module, rc=1, out=_COVERAGE_TABLE)
-        assert push_module.coverage_summary(scripts, scripts) == "coverage: no data"
+        assert push_module.coverage_summary(scripts, scripts) == "coverage: no data (coverage.py failed: exit 1)"
+
+    def test_unparsable_output_is_no_data_with_reason(self, push_module, scripts, monkeypatch):
+        self._proc(monkeypatch, push_module, out="garbage\n")
+        assert push_module.coverage_summary(scripts, scripts) == \
+            "coverage: no data (coverage.py failed: no TOTAL row in its output)"
+
+    def test_no_exec_files_names_the_reason(self, push_module, scripts):
+        (scripts / "coverage.py").write_text(
+            "def collect_jacoco_inputs(): return [], [], []\n", encoding="utf-8")
+        assert push_module.coverage_summary(scripts, scripts) == \
+            "coverage: no data (no jacoco.exec files under target/; run the Java tests first)"
 
     def test_timeout_is_no_data(self, push_module, scripts, monkeypatch):
         def boom(*a, **k):
             raise subprocess.TimeoutExpired("coverage.py", 120)
         monkeypatch.setattr(push_module.subprocess, "run", boom)
-        assert push_module.coverage_summary(scripts, scripts) == "coverage: no data"
+        assert push_module.coverage_summary(scripts, scripts) == \
+            "coverage: no data (coverage.py failed: timed out after 120s)"
 
     def test_missing_jar_is_no_data_and_runs_nothing(self, push_module, scripts, monkeypatch):
         for jar in (scripts / "m2").rglob("*.jar"):
             jar.unlink()
         calls = []
         monkeypatch.setattr(push_module.subprocess, "run", lambda *a, **k: calls.append(a))
-        assert push_module.coverage_summary(scripts, scripts) == "coverage: no data"
+        assert push_module.coverage_summary(scripts, scripts) == (
+            "coverage: no data (JaCoCo CLI 1.0 jar missing from ~/.m2; "
+            "run: python3 scripts/coverage.py --by-module once to fetch it)")
         assert calls == []
 
     def test_missing_coverage_script_is_no_data(self, push_module, tmp_path):
-        assert push_module.coverage_summary(tmp_path, tmp_path) == "coverage: no data"
+        line = push_module.coverage_summary(tmp_path, tmp_path)
+        assert line.startswith("coverage: no data (coverage.py failed: ")
 
     def test_a_die_inside_coverage_py_is_no_data(self, push_module, scripts):
         (scripts / "coverage.py").write_text("import sys\nsys.exit(1)\n", encoding="utf-8")
-        assert push_module.coverage_summary(scripts, scripts) == "coverage: no data"
+        assert push_module.coverage_summary(scripts, scripts) == \
+            "coverage: no data (coverage.py failed: exited with status 1)"
 
     def test_say_coverage_prints_through_say(self, push_module, monkeypatch):
         lines = _said(push_module, monkeypatch)
@@ -1786,3 +1802,22 @@ def test_no_coverage_flag_is_wired(push_module, monkeypatch):
     monkeypatch.setattr(push_module.sys, "argv", ["push.py", "msg"])
     assert push_module.parse_args(["msg"]).no_coverage is False
     assert push_module.parse_args(["msg", "--no-coverage"]).no_coverage is True
+
+
+class TestDefaultKeep:
+    """Split panes stay open after success too, unless --keep or JUNEAU_TERMINAL_KEEP says otherwise."""
+
+    def test_the_default_keeps_the_panes_always(self, push_module):
+        args = argparse.Namespace(keep=None)
+        push_module.default_keep(args, {})
+        assert args.keep == "always"
+
+    def test_an_explicit_flag_wins(self, push_module):
+        args = argparse.Namespace(keep="never")
+        push_module.default_keep(args, {})
+        assert args.keep == "never"
+
+    def test_the_environment_variable_is_left_for_the_toolkit(self, push_module):
+        args = argparse.Namespace(keep=None)
+        push_module.default_keep(args, {"JUNEAU_TERMINAL_KEEP": "fail"})
+        assert args.keep is None

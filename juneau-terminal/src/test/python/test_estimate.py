@@ -297,6 +297,14 @@ class ExpectedTestsTest(unittest.TestCase):
     def test_median_test_count_of_the_records_used(self):
         self.assertEqual(jr.estimate_from([self.rec(100), self.rec(300), self.rec(200)], None).tests, 200)
 
+    def test_test_count_takes_only_the_newest_five_runs(self):
+        records = [self.rec(n) for n in (9000, 9000, 9000, 9000, 9000, 100, 110, 120, 130, 140)]
+        self.assertEqual(jr.estimate_from(records, None).tests, 120)    # the older five would pull the median to 4560
+
+    def test_durations_keep_the_newest_ten_runs(self):
+        records = [dict(self.rec(1), wall_s=w) for w in (10, 10, 10, 10, 10, 50, 50, 50, 50, 50)]
+        self.assertEqual(jr.estimate_from(records, None).wall_s, 30)
+
     def test_none_without_test_counts(self):
         self.assertIsNone(jr.estimate_from([{"ok": True, "complete": True, "wall_s": 5.0}], None).tests)
 

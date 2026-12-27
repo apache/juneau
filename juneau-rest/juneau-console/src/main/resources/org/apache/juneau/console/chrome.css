@@ -207,7 +207,7 @@ a:hover { text-decoration: underline; }
   display: flex;
   align-items: center;
   gap: 4px;
-  padding-right: 16px;
+  padding-inline-end: 16px;
   flex: 0 0 auto;
 }
 
@@ -239,7 +239,7 @@ a:hover { text-decoration: underline; }
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-left: 8px;
+  margin-inline-start: 8px;
 }
 
 /* ==========================================================================
@@ -265,7 +265,7 @@ a:hover { text-decoration: underline; }
 .jc-badge {
   position: absolute;
   top: -3px;
-  right: -3px;
+  inset-inline-end: -3px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -361,7 +361,7 @@ a:hover { text-decoration: underline; }
 .jc-avatar[class*="jc-avatar-status-"]::after {
   content: "";
   position: absolute;
-  right: -1px;
+  inset-inline-end: -1px;
   bottom: -1px;
   width: 9px;
   height: 9px;
@@ -397,7 +397,7 @@ a:hover { text-decoration: underline; }
   box-sizing: border-box;
   padding: 6px 14px;
   font-size: 0.8125rem;
-  text-align: left;
+  text-align: start;
   color: var(--jc-text);
   background-color: transparent;
   border: none;
@@ -448,7 +448,7 @@ a:hover { text-decoration: underline; }
   font-weight: 400;
   color: var(--jc-text-soft);
   padding: var(--jc-nav-tab-padding-block) var(--jc-nav-tab-padding-inline);
-  margin-right: 0;
+  margin-inline-end: 0;
   border-top: var(--jc-nav-indicator-width) solid transparent;
   border-bottom: none;
   cursor: pointer;
@@ -552,8 +552,8 @@ body:not(:has(> .jc-header, > .jc-chrome)) .juneau-page-nav { top: 0; }
   align-items: stretch;
   gap: 0;
   margin: 0;
-  padding-left: var(--jc-space-3);
-  padding-right: var(--jc-space-3);
+  padding-inline-start: var(--jc-space-3);
+  padding-inline-end: var(--jc-space-3);
 }
 
 /* Edge fade on the side(s) of a scrolling row that still has tabs (set by juneau-console.js); a mask, so no colour. */
@@ -587,8 +587,8 @@ body:not(:has(> .jc-header, > .jc-chrome)) .juneau-page-nav { top: 0; }
   display: inline-flex;
   align-items: center;
   box-sizing: border-box;
-  padding-left: var(--jc-nav-tab-padding-inline);
-  padding-right: var(--jc-nav-tab-padding-inline);
+  padding-inline-start: var(--jc-nav-tab-padding-inline);
+  padding-inline-end: var(--jc-nav-tab-padding-inline);
   font-weight: 400;
   text-decoration: none;
   border: none;
@@ -701,7 +701,7 @@ body:not(:has(> .jc-header, > .jc-chrome)) .juneau-page-nav { top: 0; }
    -------------------------------------------------------------------------- */
 
 .jc-brand-subtitle {
-  margin-left: var(--jc-space-2);
+  margin-inline-start: var(--jc-space-2);
   color: var(--jc-text-soft);
   font-size: 0.85em;
   font-weight: 400;
@@ -724,7 +724,7 @@ body:not(:has(> .jc-header, > .jc-chrome)) .juneau-page-nav { top: 0; }
 .jc-user-menu > .jc-menu {
   position: absolute;
   top: 100%;
-  right: 0;
+  inset-inline-end: 0;
   z-index: 30;
 }
 
@@ -973,9 +973,9 @@ body:not(:has(> .jc-header, > .jc-chrome)) .juneau-page-nav { top: 0; }
 /* Toggle group: members join on a shared 1px edge; the selected member looks like hover and sits on top so its
    accent edge is not covered by its neighbour's. */
 .jc-btn-group { display: inline-flex; align-items: stretch; }
-.jc-btn-group > .jc-btn + .jc-btn { margin-left: -1px; }
-.jc-btn-group > .jc-btn:not(:first-child) { border-top-left-radius: 0; border-bottom-left-radius: 0; }
-.jc-btn-group > .jc-btn:not(:last-child) { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.jc-btn-group > .jc-btn + .jc-btn { margin-inline-start: -1px; }
+.jc-btn-group > .jc-btn:not(:first-child) { border-start-start-radius: 0; border-end-start-radius: 0; }
+.jc-btn-group > .jc-btn:not(:last-child) { border-start-end-radius: 0; border-end-end-radius: 0; }
 .jc-btn-group > .jc-btn:hover { z-index: 1; }
 .jc-btn-group > .jc-btn[aria-pressed="true"] {
   z-index: 1;
@@ -1141,7 +1141,7 @@ table.jc-table thead th {
   letter-spacing: 0.3px;
   text-transform: uppercase;
   color: var(--jc-text-muted);
-  text-align: left;
+  text-align: start;
   padding: 10px 12px;
   border-bottom: 2px solid var(--jc-border);
   background-color: var(--jc-table-header-bg);
@@ -1209,8 +1209,8 @@ table[data-juneau-view] > tbody > tr > th,
 table[data-juneau-view] > tbody > tr > td,
 table.dataTable > tbody > tr > th,
 table.dataTable > tbody > tr > td {
-  border-left-color: var(--jc-table-border, #dee2e6);
-  border-right-color: var(--jc-table-border, #dee2e6);
+  border-inline-start-color: var(--jc-table-border, #dee2e6);
+  border-inline-end-color: var(--jc-table-border, #dee2e6);
   border-top: none;
   border-bottom: none;
 }
@@ -1419,8 +1419,8 @@ table.dataTable.display > tbody > tr:hover {
 .juneau-view-pagingpill-btn { border-color: var(--jc-control-border); color: var(--jc-chrome-icon); }
 .juneau-view-pagingpill-btn:disabled { border-color: var(--jc-control-border); }
 .juneau-view-pagingpill-btn:hover:not(:disabled) { background-color: var(--jc-accent-wash); color: var(--jc-link); border-top-color: var(--jc-accent); border-bottom-color: var(--jc-accent); }
-.juneau-view-pagingpill > *:first-child:hover:not(:disabled) { border-left-color: var(--jc-accent); }
-.juneau-view-pagingpill > *:last-child:hover:not(:disabled) { border-right-color: var(--jc-accent); }
+.juneau-view-pagingpill > *:first-child:hover:not(:disabled) { border-inline-start-color: var(--jc-accent); }
+.juneau-view-pagingpill > *:last-child:hover:not(:disabled) { border-inline-end-color: var(--jc-accent); }
 .juneau-view-pagingpill-menuwrap { border-color: var(--jc-control-border); }
 .juneau-view-pagingpill-menuwrap:hover { border-top-color: var(--jc-accent); border-bottom-color: var(--jc-accent); }
 .juneau-view-pagingpill-menubtn { color: var(--jc-text-muted); }
@@ -1563,7 +1563,7 @@ body::after {
 .jc-prose p { margin: 0 0 var(--jc-space-3); }
 
 .jc-prose ul,
-.jc-prose ol { margin: 0 0 var(--jc-space-3); padding-left: var(--jc-space-5); }
+.jc-prose ol { margin: 0 0 var(--jc-space-3); padding-inline-start: var(--jc-space-5); }
 .jc-prose li { margin-bottom: var(--jc-space-1); }
 .jc-prose li > ul,
 .jc-prose li > ol { margin-bottom: 0; margin-top: var(--jc-space-1); }
@@ -1599,7 +1599,7 @@ body::after {
 .jc-prose blockquote {
   margin: 0 0 var(--jc-space-3);
   padding: var(--jc-space-2) var(--jc-space-4);
-  border-left: var(--jc-nav-indicator-width) solid var(--jc-border);
+  border-inline-start: var(--jc-nav-indicator-width) solid var(--jc-border);
   color: var(--jc-text-soft);
 }
 
@@ -1612,7 +1612,7 @@ body::after {
 .jc-prose table td {
   border: 1px solid var(--jc-border);
   padding: var(--jc-space-2) var(--jc-space-3);
-  text-align: left;
+  text-align: start;
 }
 
 .jc-prose table th {
@@ -1835,7 +1835,7 @@ body::after {
 .jc-chart-table-box { overflow-x: auto; }
 .jc-chart-table { border-collapse: collapse; margin-top: var(--jc-space-2); font-size: 0.8125rem; }
 .jc-chart-table th,
-.jc-chart-table td { padding: 2px 8px; text-align: left; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: var(--jc-border); }
+.jc-chart-table td { padding: 2px 8px; text-align: start; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: var(--jc-border); }
 .jc-chart-table-note { margin: 0; font-size: 0.75rem; color: var(--jc-text-muted); }
 .jc-chart-empty { color: var(--jc-text-muted); margin: 0; }
 .jc-chart--stale { opacity: 0.6; }
@@ -1925,7 +1925,7 @@ textarea.jc-joblog-input { min-width: 16rem; min-height: 3rem; }
 }
 .jc-dash-menu {
   position: absolute;
-  right: 0;
+  inset-inline-end: 0;
   top: 100%;
   z-index: 10;
   background-color: var(--jc-card-bg);
@@ -2022,7 +2022,7 @@ textarea.jc-joblog-input { min-width: 16rem; min-height: 3rem; }
 .jc-dash-count,
 .jc-dash-missing-note {
   color: var(--jc-text-muted);
-  margin-left: var(--jc-space-1);
+  margin-inline-start: var(--jc-space-1);
 }
 .jc-dash-error {
   color: var(--jc-danger-text);
@@ -2103,7 +2103,7 @@ textarea.jc-joblog-input { min-width: 16rem; min-height: 3rem; }
 .jc-dash-edge {
   position: absolute;
   top: 0;
-  right: 0;
+  inset-inline-end: 0;
   bottom: 0;
   width: var(--jc-space-3);
   cursor: ew-resize;
@@ -2213,7 +2213,7 @@ textarea.jc-joblog-input { min-width: 16rem; min-height: 3rem; }
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin-right: 8px;
+  margin-inline-end: 8px;
   padding: 2px 10px;
   border-radius: 999px;
   border: 1px solid var(--jc-border);
@@ -2261,7 +2261,7 @@ textarea.jc-joblog-input { min-width: 16rem; min-height: 3rem; }
   content: attr(data-jc-tip);
   position: absolute;
   top: 100%;
-  right: 0;
+  inset-inline-end: 0;
   margin-top: 4px;
   padding: 4px 8px;
   border-radius: 4px;

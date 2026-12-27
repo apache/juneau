@@ -419,6 +419,18 @@
 			"expectJs": []
 		},
 		{
+			"name": "c46-cached-synctopic-ok",
+			"contract": {"contractVersion":"1","title":"T","nav":[],"activeNav":[],"topics":[{"topic":"app.orders","retain":false,"publisher":"server"}],"bridges":[{"id":"live","transport":"sse","session":"/bus/session","downstream":["app.orders"]}],"cards":[{"id":"u","type":"datatables","table":{"dataUrl":"/x","dataMode":"cached","rowIdField":"id","cache":{"syncTopic":"app.orders"},"columns":[{"key":"id"}]},"subscribes":[{"topic":"app.orders","as":"rows"}]}]},
+			"expect": [],
+			"expectJs": []
+		},
+		{
+			"name": "c47-cached-synctopic-no-rows-subscription",
+			"contract": {"contractVersion":"1","title":"T","nav":[],"activeNav":[],"topics":[{"topic":"app.orders","retain":false,"publisher":"server"}],"bridges":[{"id":"live","transport":"sse","session":"/bus/session","downstream":["app.orders"]}],"cards":[{"id":"u","type":"datatables","table":{"dataUrl":"/x","dataMode":"cached","rowIdField":"id","cache":{"syncTopic":"app.orders"},"columns":[{"key":"id"}]}}]},
+			"expect": [{"code":"E-79","message":"card 'u' declares cache.syncTopic 'app.orders' but does not subscribe to it with role 'rows'"}],
+			"expectJs": []
+		},
+		{
 			"name": "c44-bad-extension-name",
 			"contract": {"contractVersion":"1","title":"T","nav":[],"activeNav":[],"cards":[{"id":"t","type":"chart","kind":"line","data":[],"x":{"field":"d"},"series":["v"],"decorators":[{"use":"Bad"}],"patch":{"tooltip":{"formatter":{"$fn":"compact"}}}}]},
 			"expect": [{"code":"E-74","message":"'Bad' is not a valid decorator name"}],

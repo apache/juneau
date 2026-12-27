@@ -154,11 +154,25 @@ public final class ConsoleLocale {
 	 *
 	 * <p>
 	 * English maps to the root locale so that a lookup never falls back to a JVM-default-language bundle.
+	 * Traditional Chinese (the {@code Hant} script, or Taiwan, Hong Kong or Macao without a script) maps to
+	 * {@code zh_TW} so that it is served by {@code Console_zh_TW.properties}; any other Chinese tag maps to {@code zh}.
 	 *
 	 * @param tag The tag from {@link #resolve(String)}.
 	 * @return The locale.
 	 */
 	public static Locale bundleLocale(String tag) {
-		return eqic(DEFAULT, tag) ? Locale.ROOT : Locale.forLanguageTag(tag);
+		if (eqic(DEFAULT, tag))
+			return Locale.ROOT;
+		var loc = Locale.forLanguageTag(tag);
+		if (eq("zh", loc.getLanguage()))
+			return Locale.forLanguageTag(isTraditionalChinese(loc) ? "zh-TW" : "zh");
+		return loc;
+	}
+
+	private static boolean isTraditionalChinese(Locale loc) {
+		var script = loc.getScript();
+		if (! script.isEmpty())
+			return eq("Hant", script);
+		return Set.of("TW", "HK", "MO").contains(loc.getCountry());
 	}
 }

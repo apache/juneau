@@ -56,8 +56,8 @@ public final class ConsoleStringCatalog {
 		entry("stat", List.of("juneau.stat."))
 	);
 
-	/** Vendor-only packs that carry no console text. */
-	static final Set<String> NO_STRINGS = Set.of("jquery", "datatables", "datatables-buttons", "xterm", "echarts", "echarts-gl");
+	/** Packs that carry no console text of their own: vendor libraries, and the row cache, whose chip labels live under the views prefix. */
+	static final Set<String> NO_STRINGS = Set.of("jquery", "datatables", "datatables-buttons", "xterm", "echarts", "echarts-gl", "rowcache");
 
 	static final List<String> SHELL_PREFIXES = List.of("juneau.console.");
 	static final String BADGES_PREFIX = "juneau.badges.";

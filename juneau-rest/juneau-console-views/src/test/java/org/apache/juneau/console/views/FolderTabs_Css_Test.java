@@ -166,7 +166,7 @@ class FolderTabs_Css_Test extends TestBase {
 
 	@Test void d03_footerRules() throws IOException {
 		assertTrue(ruleBody(viewsCss(), POP + "-footer").contains("display: flex"));
-		assertTrue(ruleBody(viewsCss(), POP + "-more").contains("margin-left: auto"));
+		assertTrue(ruleBody(viewsCss(), POP + "-more").contains("margin-inline-start: auto"));
 	}
 
 	@Test void d04_typeLine() throws IOException {

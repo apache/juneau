@@ -66,6 +66,21 @@ class ConsoleLocale_Test extends TestBase {
 			assertFalse(ConsoleLocale.isValidTag(s), s);
 	}
 
+	@Test void a04b_tagShape_subtagLengthsAndCharacters() {
+		for (var s : List.of("en-US", "eng", "fil-PH", "en-abcdefgh", "de-CH-1996", "zh-Hant-TW", "en-u1"))
+			assertTrue(ConsoleLocale.isValidTag(s), s);
+		for (var s : List.of("en-a", "en-abcdefghi", "-en", "en--US", "e1", "1en", "en-\u00e9x", "\u00e9n", "en US", "en-US-", "en.US"))
+			assertFalse(ConsoleLocale.isValidTag(s), s);
+		assertFalse(ConsoleLocale.isValidTag(null));
+	}
+
+	@Test void a04c_tagShape_lengthLimitIsInclusive() {
+		var atLimit = "en-" + "a".repeat(8) + "-" + "b".repeat(8) + "-" + "c".repeat(8) + "-abcde";
+		assertEquals(35, atLimit.length());
+		assertTrue(ConsoleLocale.isValidTag(atLimit));
+		assertFalse(ConsoleLocale.isValidTag(atLimit + "c"));
+	}
+
 	@Test void a05_adopterLookupLocale() {
 		assertEquals(Locale.ROOT, ConsoleLocale.bundleLocale("en"));
 		assertEquals(Locale.forLanguageTag("fr-CA"), ConsoleLocale.bundleLocale("fr-CA"));

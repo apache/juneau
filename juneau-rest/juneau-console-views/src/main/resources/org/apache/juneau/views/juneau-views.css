@@ -371,7 +371,7 @@
 
 .jc-progress-bar {
 	position: absolute;
-	left: 0;
+	inset-inline-start: 0;
 	top: 0;
 	bottom: 0;
 }
@@ -414,20 +414,20 @@
 /* Label left; magnifier + sort control pushed right (reference spacing: 4px after label, 1px between icons). */
 table[data-juneau-view] thead th div.dt-column-header .dt-column-title,
 table.dataTable thead th div.dt-column-header .dt-column-title {
-	margin-right: var(--jc-space-1);
+	margin-inline-end: var(--jc-space-1);
 }
 table[data-juneau-view] thead th div.dt-column-header > span.dt-column-order,
 table.dataTable thead th div.dt-column-header > span.dt-column-order {
-	margin-left: auto;
+	margin-inline-start: auto;
 }
 table[data-juneau-view] thead th div.dt-column-header > .juneau-view-col-search-icon,
 table.dataTable thead th div.dt-column-header > .juneau-view-col-search-icon {
-	margin-left: auto;
-	margin-right: 1px;
+	margin-inline-start: auto;
+	margin-inline-end: 1px;
 }
 table[data-juneau-view] thead th div.dt-column-header > .juneau-view-col-search-icon + span.dt-column-order,
 table.dataTable thead th div.dt-column-header > .juneau-view-col-search-icon + span.dt-column-order {
-	margin-left: 0;
+	margin-inline-start: 0;
 }
 
 .jc-pill-dot {
@@ -552,7 +552,7 @@ table.dataTable thead th div.dt-column-header > .juneau-view-col-search-icon + s
 
 .jc-stat-fill {
 	position: absolute;
-	left: 0;
+	inset-inline-start: 0;
 	top: 0;
 	bottom: 0;
 	background: currentColor;
@@ -595,7 +595,7 @@ table.dataTable thead th div.dt-column-header > .juneau-view-col-search-icon + s
 	display: inline-block;
 	width: 0.6em;
 	height: 0.6em;
-	margin-right: 0.25em;
+	margin-inline-end: 0.25em;
 	vertical-align: middle;
 }
 .jc-stat-segfill.is-info, .jc-stat-segment.is-info .jc-stat-swatch { background-color: var(--jc-tone-info); }
@@ -724,7 +724,7 @@ table.dataTable > thead > tr > td {
 	font-size: var(--jc-chrome-font-size-1);   /* reference header type (12px) - see comment above */
 	padding: 2px 5px;
 	font-weight: normal;
-	text-align: left;
+	text-align: start;
 	vertical-align: middle;
 	min-width: 20px;
 	border-style: solid;
@@ -771,8 +771,8 @@ table.dataTable > tbody > tr > td {
 	 */
 	line-height: 1.35;
 	vertical-align: middle;
-	border-left: 1px solid var(--jc-table-border, #dee2e6);
-	border-right: 1px solid var(--jc-table-border, #dee2e6);
+	border-inline-start: 1px solid var(--jc-table-border, #dee2e6);
+	border-inline-end: 1px solid var(--jc-table-border, #dee2e6);
 	border-top: none;
 	border-bottom: none;
 }
@@ -890,13 +890,13 @@ table.dataTable thead > tr > th.dt-orderable-desc,
 table.dataTable thead > tr > td.dt-orderable-asc,
 table.dataTable thead > tr > td.dt-orderable-desc {
 	cursor: default;
-	padding-right: 5px;
+	padding-inline-end: 5px;
 }
 
 table.dataTable thead span.dt-column-order,
 .juneau-view-col-sort-icon {
 	position: relative;
-	right: auto;
+	inset-inline-end: auto;
 	top: auto;
 	bottom: auto;
 	/* Square host so the shipped 24×24 sort symbol meets without vertical squash (U1 sprite path). */
@@ -1047,29 +1047,29 @@ table.dataTable thead .sorting_desc_disabled:after {
 
 .juneau-view-ribbon-group .juneau-view-ribbon-btn {
 	border-radius: 0;
-	border-left-width: 0;
-	border-left-style: none;
-	border-right-width: 0;
-	border-right-style: none;
+	border-inline-start-width: 0;
+	border-inline-start-style: none;
+	border-inline-end-width: 0;
+	border-inline-end-style: none;
 }
 
 .juneau-view-ribbon-group .juneau-view-ribbon-btn:first-child {
-	border-left-width: 1px;       /* longhand, not a colourless `border-left` shorthand - see note above */
-	border-left-style: solid;
+	border-inline-start-width: 1px;       /* longhand, not a colourless `border-left` shorthand - see note above */
+	border-inline-start-style: solid;
 	border-radius: var(--jc-chrome-control-radius) 0 0 var(--jc-chrome-control-radius);
 }
 
 .juneau-view-ribbon-group .juneau-view-ribbon-btn:last-child {
-	border-right-width: 1px;
-	border-right-style: solid;
+	border-inline-end-width: 1px;
+	border-inline-end-style: solid;
 	border-radius: 0 var(--jc-chrome-control-radius) var(--jc-chrome-control-radius) 0;
 }
 
 .juneau-view-ribbon-group .juneau-view-ribbon-btn:only-child {
-	border-left-width: 1px;
-	border-left-style: solid;
-	border-right-width: 1px;
-	border-right-style: solid;
+	border-inline-start-width: 1px;
+	border-inline-start-style: solid;
+	border-inline-end-width: 1px;
+	border-inline-end-style: solid;
 	border-radius: var(--jc-chrome-control-radius);
 }
 
@@ -1208,7 +1208,7 @@ table.dataTable thead .sorting_desc_disabled:after {
 
 .juneau-view-detail-header .juneau-view-detail-actions {
 	margin: 0;
-	margin-left: auto;
+	margin-inline-start: auto;
 	flex: 0 0 auto;
 }
 
@@ -1228,7 +1228,7 @@ table.dataTable thead .sorting_desc_disabled:after {
  * so a leading space in the markup would be collapsed away and the tab would read "Suspensions(0)".
  */
 .juneau-view-detail-tab-count {
-	margin-left: var(--jc-space-1);
+	margin-inline-start: var(--jc-space-1);
 	font-size: var(--jc-chrome-font-size-1);
 }
 
@@ -1250,7 +1250,7 @@ table.dataTable thead .sorting_desc_disabled:after {
  * stay merged at the pager's larger size instead of drifting apart.
  */
 .juneau-view-paging-double svg + svg {
-	margin-left: -8px;
+	margin-inline-start: -8px;
 }
 
 /*
@@ -1512,13 +1512,13 @@ table[data-juneau-frozen] > tbody > tr.child > td > * {
    No inner verticals.  No overflow:hidden (that would clip the page-size menu). */
 .juneau-view-pagingpill > *:first-child {
 	border-radius: var(--jc-chrome-control-radius) 0 0 var(--jc-chrome-control-radius);
-	border-left-width: 1px;
-	border-left-style: solid;
+	border-inline-start-width: 1px;
+	border-inline-start-style: solid;
 }
 .juneau-view-pagingpill > *:last-child {
 	border-radius: 0 var(--jc-chrome-control-radius) var(--jc-chrome-control-radius) 0;
-	border-right-width: 1px;
-	border-right-style: solid;
+	border-inline-end-width: 1px;
+	border-inline-end-style: solid;
 }
 
 /*
@@ -1547,10 +1547,10 @@ table[data-juneau-frozen] > tbody > tr.child > td > * {
 	border-top-style: solid;
 	border-bottom-width: 1px;
 	border-bottom-style: solid;
-	border-left-width: 0;         /* kill UA button sides; first/last restore the end-caps */
-	border-left-style: none;
-	border-right-width: 0;
-	border-right-style: none;
+	border-inline-start-width: 0;         /* kill UA button sides; first/last restore the end-caps */
+	border-inline-start-style: none;
+	border-inline-end-width: 0;
+	border-inline-end-style: none;
 	background: transparent;
 	font-family: inherit;
 	cursor: pointer;
@@ -1643,7 +1643,7 @@ div.dt-container .juneau-view-pagingpill .juneau-view-pagingpill-btn[disabled] s
 .juneau-view-pagingpill-menu {
 	position: absolute;
 	top: 100%;
-	left: 0;
+	inset-inline-start: 0;
 	z-index: 10;
 	min-width: 100%;
 	margin: 0.2em 0 0;
@@ -1665,7 +1665,7 @@ div.dt-container .juneau-view-pagingpill .juneau-view-pagingpill-btn[disabled] s
 	content: "";
 	display: inline-block;
 	width: 1.1em;
-	margin-right: 0.35em;
+	margin-inline-end: 0.35em;
 	text-align: center;
 }
 
@@ -1711,7 +1711,7 @@ div.dt-container .juneau-view-pagingpill .juneau-view-pagingpill-btn[disabled] s
  */
 .juneau-view-toolbar-row > .juneau-view-toolbar-right {
 	flex: 0 1 auto;
-	margin-left: auto;
+	margin-inline-start: auto;
 	justify-content: flex-end;
 }
 
@@ -1863,6 +1863,46 @@ div.dataTables_wrapper div.dataTables_filter input:focus-visible {
 }
 
 /*
+ * Cached-table status chip (juneau-rowcache.js): a small text chip in the toolbar `status` group saying whether the
+ * rows are live, a stored copy of some age, syncing or offline.  The state is carried by the text, never by colour
+ * alone; the dot before the text only reinforces it.  Shape only here.
+ */
+.juneau-rowcache-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35em;
+	margin: 0 0.4em;
+	font-size: 0.85em;
+	white-space: nowrap;
+}
+
+.juneau-rowcache-chip::before {
+	content: "";
+	display: inline-block;
+	width: 0.6em;
+	height: 0.6em;
+	border-radius: 50%;
+	background-color: currentColor;
+}
+
+.juneau-rowcache-chip[data-state="cached"]::before,
+.juneau-rowcache-chip[data-state="offline"]::before {
+	background-color: transparent;
+	border: 2px solid currentColor;
+	box-sizing: border-box;
+}
+
+.juneau-rowcache-chip[data-state="syncing"]::before {
+	opacity: 0.5;
+}
+
+.juneau-rowcache-refresh {
+	margin: 0 0.4em;
+	font-size: 0.85em;
+	cursor: pointer;
+}
+
+/*
  * Per-column header search icon: Juneau search glyph in the header flex row, immediately
  * left of the sort control (header order: label, magnifier, sort; the pair is right-aligned).  Click opens .juneau-view-col-search-popover (not a second search row).
  * NEUTRAL shape; chrome.css tints idle/active/popover.
@@ -1899,7 +1939,7 @@ div.dataTables_wrapper div.dataTables_filter input:focus-visible {
 	padding: 10px 12px;
 	border: 1px solid;
 	box-sizing: border-box;
-	text-align: left;
+	text-align: start;
 }
 .juneau-view-col-search-popover-title {
 	font-weight: 700;
@@ -1987,7 +2027,7 @@ div.dataTables_wrapper div.dataTables_filter input:focus-visible {
 	font-size: var(--jc-chrome-font-size-2);
 }
 .juneau-view-col-search-popover-more {
-	margin-left: auto;
+	margin-inline-start: auto;
 	box-sizing: border-box;
 	width: 20px;
 	height: 20px;
@@ -2048,34 +2088,34 @@ div.dataTables_wrapper div.dataTables_filter input:focus-visible {
 	text-decoration: none;
 	border-top: 1px solid;        /* currentColor - no palette color set here */
 	border-bottom: 1px solid;
-	border-left: none;
-	border-right: none;
+	border-inline-start: none;
+	border-inline-end: none;
 	border-radius: 0;
 	cursor: pointer;
 }
 
 .jc-tab:first-child,
 .jc-subtab:first-child {
-	border-left-width: 1px;
-	border-left-style: solid;
-	border-top-left-radius: 0.25em;
-	border-bottom-left-radius: 0.25em;
+	border-inline-start-width: 1px;
+	border-inline-start-style: solid;
+	border-start-start-radius: 0.25em;
+	border-end-start-radius: 0.25em;
 }
 
 .jc-tab:last-child,
 .jc-subtab:last-child {
-	border-right-width: 1px;
-	border-right-style: solid;
-	border-top-right-radius: 0.25em;
-	border-bottom-right-radius: 0.25em;
+	border-inline-end-width: 1px;
+	border-inline-end-style: solid;
+	border-start-end-radius: 0.25em;
+	border-end-end-radius: 0.25em;
 }
 
 .jc-tab:only-child,
 .jc-subtab:only-child {
-	border-left-width: 1px;
-	border-left-style: solid;
-	border-right-width: 1px;
-	border-right-style: solid;
+	border-inline-start-width: 1px;
+	border-inline-start-style: solid;
+	border-inline-end-width: 1px;
+	border-inline-end-style: solid;
 	border-radius: 0.25em;
 }
 
@@ -2170,7 +2210,7 @@ div.dataTables_wrapper div.dataTables_filter input:focus-visible {
 	width: auto;
 	max-width: 100%;
 	vertical-align: top;
-	margin-right: 0.5em;
+	margin-inline-end: 0.5em;
 }
 
 .juneau-view-detail-bar-slot {
@@ -2192,8 +2232,8 @@ div.dataTables_wrapper div.dataTables_filter input:focus-visible {
 .juneau-view-detail-control {
 	width: 20px;
 	max-width: 20px;
-	padding-left: 4px;
-	padding-right: 4px;
+	padding-inline-start: 4px;
+	padding-inline-end: 4px;
 	text-align: center;
 	vertical-align: middle;
 	cursor: pointer;
@@ -2684,10 +2724,10 @@ input[type="checkbox"].jc-editable-field-input {
 	display: inline-block;
 	width: 0.9em;
 	height: 0.9em;
-	margin-right: 0.5em;
+	margin-inline-end: 0.5em;
 	vertical-align: -0.15em;
 	border: 0.15em solid currentColor;
-	border-right-color: transparent;
+	border-inline-end-color: transparent;
 	border-radius: 50%;
 	animation: juneau-view-spin 0.75s linear infinite;
 }
@@ -2705,7 +2745,7 @@ input[type="checkbox"].jc-editable-field-input {
 @media (prefers-reduced-motion: reduce) {
 	.juneau-view-spinner {
 		animation: none;
-		border-right-color: currentColor;
+		border-inline-end-color: currentColor;
 	}
 }
 
@@ -2815,7 +2855,7 @@ input[type="checkbox"].jc-editable-field-input {
 
 .juneau-view-dialog-dismiss {
 	flex: 0 0 auto;
-	margin-left: auto;
+	margin-inline-start: auto;
 	border: 0;
 	background: transparent;
 	cursor: pointer;
@@ -2842,8 +2882,8 @@ input[type="checkbox"].jc-editable-field-input {
 }
 
 .juneau-view-dialog-fields dt {
-	float: left;
-	clear: left;
+	float: inline-start;
+	clear: inline-start;
 	width: 40%;
 	font-weight: 600;
 }
@@ -3023,17 +3063,17 @@ input[type="checkbox"].jc-editable-field-input {
 	content: "";
 	position: absolute;
 	top: 50%;
-	left: 0.15em;
+	inset-inline-start: 0.15em;
 	width: 0.9em;
 	height: 0.9em;
 	border-radius: 50%;
 	background: currentColor;
 	transform: translateY(-50%);
-	transition: left 0.1s ease-in-out;
+	transition: inset-inline-start 0.1s ease-in-out;
 }
 
 .juneau-view-toggle:checked::after {
-	left: calc(100% - 1.05em);
+	inset-inline-start: calc(100% - 1.05em);
 }
 
 /* The optional per-field help hint (painted with textContent). */
@@ -3158,7 +3198,7 @@ input[type="checkbox"].jc-editable-field-input {
 	display: block;
 	width: 100%;
 	box-sizing: border-box;
-	text-align: left;
+	text-align: start;
 	padding: 0.35em 0.75em;
 	border: 0;
 	background: transparent;
@@ -3221,8 +3261,8 @@ input[type="checkbox"].jc-editable-field-input {
 	white-space: nowrap;
 	text-align: center;
 	vertical-align: middle;
-	padding-left: 8px;
-	padding-right: 8px;
+	padding-inline-start: 8px;
+	padding-inline-end: 8px;
 }
 
 .juneau-view-select-checkbox,
@@ -3249,7 +3289,7 @@ input[type="checkbox"].jc-editable-field-input {
 /* Bulk-run summary toast: fixed so a table redraw never removes it; failures are sticky with a Close button. */
 .juneau-view-bulk-toast {
 	position: fixed;
-	right: var(--jc-space-4);
+	inset-inline-end: var(--jc-space-4);
 	bottom: var(--jc-space-4);
 	z-index: var(--jc-dialog-z, 1000);
 	display: flex;
@@ -3335,7 +3375,7 @@ input[type="checkbox"].jc-editable-field-input {
  */
 .jc-cell-popover-trigger {
 	display: inline-block;
-	margin-left: 0.35em;
+	margin-inline-start: 0.35em;
 	padding: 0;
 	border: 0;
 	background: transparent;
@@ -3361,7 +3401,7 @@ input[type="checkbox"].jc-editable-field-input {
  * Inline cell edit (the edit renderer): a value with a pencil that swaps the cell to an input.
  */
 .juneau-edit-pencil {
-	margin-left: 0.35em;
+	margin-inline-start: 0.35em;
 	padding: 0;
 	border: 0;
 	background: transparent;
@@ -3507,7 +3547,7 @@ input[type="checkbox"].jc-editable-field-input {
 }
 
 .juneau-view-card-actions {
-	margin-left: auto;
+	margin-inline-start: auto;
 	display: flex;
 	gap: var(--jc-space-1);
 }
@@ -3577,7 +3617,7 @@ input[type="checkbox"].jc-editable-field-input {
 	height: var(--jc-chrome-glyph-size-small);
 	vertical-align: -1px;
 	border-radius: 2px;
-	margin-right: 1px;
+	margin-inline-end: 1px;
 	background-color: currentColor;
 }
 
@@ -3811,13 +3851,13 @@ input[type="checkbox"].jc-editable-field-input {
 	background: none;
 	border: 0;
 	padding: 0;
-	text-align: left;
+	text-align: start;
 	text-decoration: underline;
 	cursor: pointer;
 }
 
 .juneau-rv-failure-trace {
-	margin-left: var(--jc-space-2);
+	margin-inline-start: var(--jc-space-2);
 }
 
 .juneau-rv-step {
@@ -3830,7 +3870,7 @@ input[type="checkbox"].jc-editable-field-input {
 	background: none;
 	border: 0;
 	padding: 0;
-	text-align: left;
+	text-align: start;
 	cursor: pointer;
 }
 
@@ -3894,7 +3934,7 @@ input[type="checkbox"].jc-editable-field-input {
 }
 
 .juneau-rv-suites {
-	padding-left: var(--jc-space-4);
+	padding-inline-start: var(--jc-space-4);
 }
 
 .juneau-rv-suite {
@@ -3912,7 +3952,7 @@ input[type="checkbox"].jc-editable-field-input {
 }
 
 .juneau-rv-notes {
-	padding-left: var(--jc-space-4);
+	padding-inline-start: var(--jc-space-4);
 }
 
 .juneau-rv-note {
@@ -3933,8 +3973,8 @@ input[type="checkbox"].jc-editable-field-input {
 
 .juneau-rv-trace {
 	flex-basis: 100%;
-	border-left: 2px solid var(--jc-popover-border);
-	padding-left: var(--jc-space-2);
+	border-inline-start: 2px solid var(--jc-popover-border);
+	padding-inline-start: var(--jc-space-2);
 }
 
 .juneau-rv-trace-msg,

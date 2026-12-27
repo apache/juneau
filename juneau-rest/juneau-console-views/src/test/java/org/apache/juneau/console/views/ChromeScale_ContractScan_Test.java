@@ -160,8 +160,8 @@ class ChromeScale_ContractScan_Test extends TestBase {
 	 * {@code confirmed} flag. Exercises both newly-wired longhand properties.
 	 */
 	@Test void b10_controlPaddingXCatchesADuplicatedValue() {
-		var r = ChromeScaleScanner.scan(".synthetic-control { padding-left: 10px; padding-right: 14px; }");
-		assertSize(() -> "expected both padding-left and padding-right to be caught: "
+		var r = ChromeScaleScanner.scan(".synthetic-control { padding-inline-start: 10px; padding-inline-end: 14px; }");
+		assertSize(() -> "expected both padding-inline-start and padding-inline-end to be caught: "
 			+ r.violations(), 2, r.violations());
 		assertTrue(r.violations().get(0).contains("--jc-chrome-control-padding-x (10px)"), r.violations().get(0));
 		assertTrue(r.violations().get(1).contains("--jc-chrome-control-padding-x-wide (14px)"), r.violations().get(1));

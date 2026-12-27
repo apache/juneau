@@ -648,7 +648,7 @@ class ConsoleChromeMixin_Test extends TestBase {
 		var sharedBlock = navRules.substring(sharedStart, navRules.indexOf("}", sharedStart));
 		assertTrue(sharedBlock.contains("display: inline-flex"),
 			() -> "tab links must be inline-flex, block:\n" + sharedBlock);
-		assertTrue(sharedBlock.contains("padding-left: var(--jc-nav-tab-padding-inline)"),
+		assertTrue(sharedBlock.contains("padding-inline-start: var(--jc-nav-tab-padding-inline)"),
 			() -> "tab links must have horizontal padding so labels do not run together, block:\n" + sharedBlock);
 		var sectionTypeStart = navRules.indexOf("\n.juneau-page-nav-section {");
 		assertTrue(sectionTypeStart >= 0, navRules);
@@ -755,9 +755,9 @@ class ConsoleChromeMixin_Test extends TestBase {
 			() -> "pagingpill-btn hover must recolor top/bottom only, css:\n" + css);
 		assertFalse(css.contains(".juneau-view-pagingpill-btn:hover:not(:disabled) { background-color: var(--jc-accent-wash); color: var(--jc-link); border-color: var(--jc-accent); }"),
 			() -> "shorthand border-color on hover invents chevron L/R, css:\n" + css);
-		assertTrue(css.contains(".juneau-view-pagingpill > *:first-child:hover:not(:disabled) { border-left-color: var(--jc-accent); }"),
+		assertTrue(css.contains(".juneau-view-pagingpill > *:first-child:hover:not(:disabled) { border-inline-start-color: var(--jc-accent); }"),
 			() -> "missing first-child hover end-cap, css:\n" + css);
-		assertTrue(css.contains(".juneau-view-pagingpill > *:last-child:hover:not(:disabled) { border-right-color: var(--jc-accent); }"),
+		assertTrue(css.contains(".juneau-view-pagingpill > *:last-child:hover:not(:disabled) { border-inline-end-color: var(--jc-accent); }"),
 			() -> "missing last-child hover end-cap, css:\n" + css);
 		assertTrue(css.contains(".juneau-view-pagingpill-menuwrap { border-color: var(--jc-control-border); }"),
 			() -> "idle paging menuwrap edges are the pill outline, css:\n" + css);

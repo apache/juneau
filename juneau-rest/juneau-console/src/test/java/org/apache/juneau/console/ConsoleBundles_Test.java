@@ -41,17 +41,18 @@ class ConsoleBundles_Test extends TestBase {
 	private static final List<String> CATEGORIES = List.of("zero", "one", "two", "few", "many", "other");
 
 	/** The plural categories each language's runtime ({@code Intl.PluralRules}) can select for an integer count, and that we ship. */
-	private static final Map<String,Set<String>> PLURALS = Map.of(
-		"es", Set.of("one", "other"),
-		"fr", Set.of("one", "other"),
-		"de", Set.of("one", "other"),
-		"pt", Set.of("one", "other"),
-		"ja", Set.of("other"),
-		"zh", Set.of("other"),
-		"ko", Set.of("other"),
-		"ru", Set.of("one", "few", "many", "other"),
-		"ar", Set.of("zero", "one", "two", "few", "many", "other"),
-		"he", Set.of("one", "two", "other"));
+	private static final Map<String,Set<String>> PLURALS = Map.ofEntries(
+		Map.entry("es", Set.of("one", "other")),
+		Map.entry("fr", Set.of("one", "other")),
+		Map.entry("de", Set.of("one", "other")),
+		Map.entry("pt", Set.of("one", "other")),
+		Map.entry("ja", Set.of("other")),
+		Map.entry("zh", Set.of("other")),
+		Map.entry("zh_TW", Set.of("other")),
+		Map.entry("ko", Set.of("other")),
+		Map.entry("ru", Set.of("one", "few", "many", "other")),
+		Map.entry("ar", Set.of("zero", "one", "two", "few", "many", "other")),
+		Map.entry("he", Set.of("one", "two", "other")));
 
 	private static Properties load(Path p) throws IOException {
 		var props = new Properties();
@@ -98,7 +99,7 @@ class ConsoleBundles_Test extends TestBase {
 		return out;
 	}
 
-	@ParameterizedTest @ValueSource(strings={"es", "fr", "de", "pt", "ja", "zh", "ko", "ru", "ar", "he"})
+	@ParameterizedTest @ValueSource(strings={"es", "fr", "de", "pt", "ja", "zh", "zh_TW", "ko", "ru", "ar", "he"})
 	void a01_sameIds_placeholders_andPluralCategories(String lang) throws IOException {
 		var en = english();
 		var tr = bundle(lang);
@@ -154,7 +155,7 @@ class ConsoleBundles_Test extends TestBase {
 		return lines.subList(i, lines.size());
 	}
 
-	@ParameterizedTest @ValueSource(strings={"es", "fr", "de", "pt", "ja", "zh", "ko", "ru", "ar", "he"})
+	@ParameterizedTest @ValueSource(strings={"es", "fr", "de", "pt", "ja", "zh", "zh_TW", "ko", "ru", "ar", "he"})
 	void a02_sameOrderAndMachineGeneratedHeader(String lang) throws IOException {
 		var lines = withoutLicense(Files.readAllLines(DIR.resolve("Console_" + lang + ".properties"), UTF_8));
 		assertTrue(lines.get(0).startsWith("# Machine-generated translation"), lang);
@@ -169,7 +170,7 @@ class ConsoleBundles_Test extends TestBase {
 
 	/** The request language a browser sends resolves to the bundle, including regional and legacy tags. */
 	@ParameterizedTest
-	@CsvSource({"es,es", "es-MX,es", "fr-CA,fr", "de-AT,de", "pt-BR,pt", "pt-PT,pt", "ja-JP,ja", "zh-CN,zh", "zh-Hans-CN,zh", "ko-KR,ko", "ru-RU,ru", "ar-SA,ar", "he,he", "he-IL,he", "iw,he"})
+	@CsvSource({"es,es", "es-MX,es", "fr-CA,fr", "de-AT,de", "pt-BR,pt", "pt-PT,pt", "ja-JP,ja", "zh-CN,zh", "zh-Hans-CN,zh", "zh-TW,zh_TW", "zh-Hant,zh_TW", "zh-Hant-HK,zh_TW", "zh-HK,zh_TW", "zh-Hans-TW,zh", "ko-KR,ko", "ru-RU,ru", "ar-SA,ar", "he,he", "he-IL,he", "iw,he"})
 	void a03_acceptLanguageResolvesToBundle(String header, String lang) throws IOException {
 		var tag = ConsoleLocale.resolve(header);
 		var msgs = ConsoleMessages.bundled(ConsoleLocale.bundleLocale(tag));

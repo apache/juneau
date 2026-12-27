@@ -60,7 +60,7 @@
 }
 
 .juneau-term-badge {
-	margin-left: auto;
+	margin-inline-start: auto;
 	padding: 0 var(--jc-space-2, 8px);
 	border-radius: var(--jc-chrome-control-radius, 4px);
 	font-weight: 600;

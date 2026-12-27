@@ -458,6 +458,36 @@ t('runBulkAction_aggregate_nonBulkResult_E_JS_27_keepsSelection', async () => {
 	assert.equal(toastsOf(f.doc)[0].textContent.includes("response is not a BulkResult (contractVersion '9')"), true);
 });
 
+const settle = () => new Promise(r => setTimeout(r, 10));
+
+t('confirmBulkAction_fallbackModalFailure_reportsE_JS_26_asAlertToast', async () => {
+	const f = bulkFixture(['a']);
+	f.env.window.JuneauViews.dialogs = null;   // no host confirm: the built-in modal is the only path, and its failure is reported here
+	const orig = f.doc.createElement.bind(f.doc);
+	let calls = 0;
+	// Only the modal's first element fails; the failure toast that follows must still be built.
+	f.doc.createElement = (...args) => { if (calls++ === 0) throw new Error('modal broke'); return orig(...args); };
+	f.NS.confirmBulkAction({ id: 'abort', label: 'Abort' }, f.table, f.ctx, f.state);
+	await settle();
+	const toast = toastsOf(f.doc)[0];
+	assert.ok(toast, 'a failure toast is shown');
+	assert.equal(toast.getAttribute('role'), 'alert');
+	assert.equal(toast.textContent.includes("bulk confirm dialog failed: 'modal broke'"), true, toast.textContent);
+	assert.deepEqual(Array.from(f.state.selected), ['a']);
+});
+
+t('confirmBulkAction_actionRejects_reportsE_JS_26_asAlertToast', async () => {
+	const f = bulkFixture(['a']);
+	f.env.setFetch(() => Promise.resolve(jsonResponse('', { status: 200 })));
+	f.ctx.bulkToolbar.refresh = () => { throw new Error('refresh broke'); };
+	f.NS.confirmBulkAction({ id: 'abort', label: 'Abort', method: 'POST', endpoint: '/api/changes/{id}/abort', confirm: false }, f.table, f.ctx, f.state);
+	await settle();
+	const toast = toastsOf(f.doc).find(el => el.textContent.includes('failed'));
+	assert.ok(toast, 'a failure toast is shown');
+	assert.equal(toast.getAttribute('role'), 'alert');
+	assert.equal(toast.textContent.includes("bulk action 'abort' failed: 'refresh broke'"), true, toast.textContent);
+});
+
 t('buildBulkSummaryMessage_omitsZeroOptionalClauses', () => {
 	const { NS } = load();
 	assert.equal(NS.buildBulkSummaryMessage('Abort', 3, 0, []), 'Abort: 3 succeeded');

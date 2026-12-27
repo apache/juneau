@@ -217,6 +217,6 @@ class ViewsJs_HeaderSortSearch_Test extends TestBase {
 		assertTrue(body.contains("color: var(--jc-detail-control-color, #818181);"), body);
 		assertTrue(body.contains("color: var(--jc-detail-control-hover, #0d6efd);"), body);
 		// Body cells keep their left/right grid lines.
-		assertTrue(body.contains("border-left-width: 1px;"), body);
+		assertTrue(body.contains("border-inline-start-width: 1px;"), body);
 	}
 }

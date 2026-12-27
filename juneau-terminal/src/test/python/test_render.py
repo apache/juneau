@@ -2039,66 +2039,55 @@ class ConcurrentModuleSubRowsTest(unittest.TestCase):
 
 
 class ModuleTestsBarTest(unittest.TestCase):
-    """A concurrent run's module line: a percent bar of its tests against history's count, dots without one."""
+    """A concurrent run's module line (Browser Tests) is drawn exactly like a reactor module's: a dot per finished test
+    class, the newest ones that fit, and "+N" for the older ones that do not.  No dot stands for a test still to come."""
 
-    def board(self, expected):
+    def board(self, expected=None, width=90):
         est = jr.Estimate(60.0, None, None, 3, 789, None, None, expected)
         clock = Clock()
         board = jr.Board(clock=clock, estimator=lambda step, tool, sig=None: est)
         feed(board, ("step_start", {"id": "js", "n": 4, "title": "Browser Tests", "parent": None}),
              ("unit_start", {"step": "js", "id": "js/views", "title": "views", "src": "sub"}),
              ("unit_bar", {"step": "js", "id": "js/views"}))
-        live = jr.LiveRenderer(lambda text: None, size=lambda: os.terminal_size((90, 12)), clock=clock, color=False)
+        live = jr.LiveRenderer(lambda text: None, size=lambda: os.terminal_size((width, 12)), clock=clock, color=False)
         return board, live
 
-    def line(self, board, live, tests):
-        feed(board, ("unit_dot", {"step": "js", "id": "js/views", "outcome": "pass", "src": "sub"}),
-             ("tests", {"step": "js/views", "total": tests, "fail": 0, "err": 0, "skip": 0}))
-        return next(ln for ln in live.region(board, 89) if ln.strip().startswith("views"))
+    def line(self, board, live, outcomes, cols=89):
+        feed(board, *[("unit_dot", {"step": "js", "id": "js/views", "outcome": o, "src": "sub"}) for o in outcomes])
+        return next(ln for ln in live.region(board, cols) if ln.strip().startswith("views"))
 
-    def test_the_dots_fill_as_tests_finish_against_the_estimate(self):
+    def test_a_dot_per_finished_class_and_none_for_the_rest(self):
         board, live = self.board({"views": 20})
-        line = self.line(board, live, 5)
-        self.assertIn("\u2022" * 5 + "\u25e6" * 15, line)       # 5 of 20 expected
+        line = self.line(board, live, ["pass"] * 5)
+        self.assertIn("  " + "\u2022" * 5 + " ", line)
+        self.assertNotIn("\u25e6", line)               # no empty circle for a test still expected
         self.assertNotIn("%", line)
-        self.assertNotIn("tests", line)
-        self.assertTrue(line.endswith("0:00"), line)           # elapsed stays at the right
+        self.assertTrue(line.endswith("0:00"), line)    # elapsed stays at the right
 
-    def test_the_strip_stops_at_the_estimate_past_it(self):
-        board, live = self.board({"views": 20})
-        line = self.line(board, live, 900)
-        self.assertIn("\u2022" * 20, line)
-        self.assertNotIn("\u25e6", line)
-        self.assertEqual(line.count("\u2022"), 20)
+    def test_the_line_is_the_same_with_or_without_an_estimate(self):
+        lines = []
+        for expected in (None, {}, {"other": 400}, {"views": 400}):
+            board, live = self.board(expected)
+            lines.append(self.line(board, live, ["pass", "pass", "fail", "skip"]))
+        self.assertEqual(len(set(lines)), 1)
+        self.assertIn("\u2022\u2022x\u00b7", lines[0])
 
-    def test_a_long_estimate_is_scaled_into_the_width_and_never_wraps(self):
-        board, live = self.board({"views": 5000})
-        line = self.line(board, live, 2500)
-        self.assertLessEqual(jr._vlen(line), 89)
-
-        self.assertAlmostEqual(line.count("\u2022") / (line.count("\u2022") + line.count("\u25e6")), 0.5, delta=0.02)
-
-    def test_failures_turn_the_last_filled_dots_into_fail_dots(self):
+    def test_tests_reported_in_totals_add_no_dots(self):
         board, live = self.board({"views": 20})
         feed(board, ("tests", {"step": "js/views", "total": 10, "fail": 2, "err": 0, "skip": 0}))
-        line = next(ln for ln in live.region(board, 89) if ln.strip().startswith("views"))
-        self.assertIn("\u2022" * 8 + "x" * 2 + "\u25e6" * 10, line)
+        line = self.line(board, live, ["pass"])
+        self.assertEqual(line.count("\u2022"), 1)
+        self.assertNotIn("\u25e6", line)
 
-    def test_without_an_estimate_the_line_keeps_its_dots_and_shows_no_percent(self):
-        for expected in (None, {}, {"other": 400}):
-            with self.subTest(expected=expected):
-                board, live = self.board(expected)
-                line = self.line(board, live, 100)
-                self.assertIn("\u2022", line)
-                self.assertNotIn("\u25e6", line)        # dots of tests done only: nothing to count the rest against
-
-    def test_a_module_not_marked_for_a_bar_keeps_its_dots_even_with_an_estimate(self):
-        board, live = self.board({"views": 400})
-        feed(board, ("unit_start", {"step": "js", "id": "js/other", "title": "other", "src": "sub"}),
-             ("unit_dot", {"step": "js", "id": "js/other", "outcome": "pass", "src": "sub"}),
-             ("tests", {"step": "js/other", "total": 50, "fail": 0, "err": 0, "skip": 0}))
-        line = next(ln for ln in live.region(board, 89) if ln.strip().startswith("other"))
-        self.assertNotIn("%", line)
+    def test_more_classes_than_fit_end_in_plus_n_like_a_junit_module(self):
+        board, live = self.board(None, width=40)
+        line = self.line(board, live, ["pass"] * 60, cols=39)
+        self.assertLessEqual(jr._vlen(line), 39)
+        dots = line.split()[1]
+        self.assertRegex(dots, r"^\u2022+\+\d+$")
+        shown, hidden = dots.split("+")
+        self.assertEqual(len(shown) + int(hidden), 60)       # every class is a shown dot or counted in +N
+        self.assertTrue(line.endswith("0:00"), line)
 
 
 class UnitLinesTest(unittest.TestCase):

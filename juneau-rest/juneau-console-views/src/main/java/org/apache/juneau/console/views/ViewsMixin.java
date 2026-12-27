@@ -319,6 +319,13 @@ public class ViewsMixin {
 	public static final String DATA_JS_PATH = "/juneau-data.js";
 
 	/**
+	 * [GET] path of the cached-table row store and query engine ({@code JuneauViews.rowCache}).
+	 * Loaded after the views runtime; the {@code "rowcache"} toolkit pack serves it, and only for pages that
+	 * have a {@code dataMode: cached} table.
+	 */
+	public static final String ROWCACHE_JS_PATH = "/juneau-rowcache.js";
+
+	/**
 	 * The URL path at which the opt-in terminal-view module is served (relative to the host mount).
 	 *
 	 * <h4 class='section'>Load order is a contract, not a preference:</h4>
@@ -489,6 +496,9 @@ public class ViewsMixin {
 
 	/** Classpath location of the shipped DataRegistry runtime. */
 	static final String DATA_JS_RESOURCE = "/org/apache/juneau/views/juneau-data.js";
+
+	/** Classpath location of the shipped cached-table row store and query engine. */
+	static final String ROWCACHE_JS_RESOURCE = "/org/apache/juneau/views/juneau-rowcache.js";
 
 	/** Classpath location of the shipped terminal-view module. */
 	static final String RUN_VIEW_JS_RESOURCE = "/org/apache/juneau/views/juneau-terminal-view.js";
@@ -877,6 +887,21 @@ public class ViewsMixin {
 	}
 
 	/**
+	 * [GET /juneau-rowcache.js] &mdash; serve the cached-table row store and query engine.
+	 *
+	 * @return The runtime as a JavaScript {@link HttpResource}.
+	 */
+	@RestGet(
+		path=ROWCACHE_JS_PATH,
+		summary="Juneau cached-table row store",
+		description="First-party JavaScript holding a table's rows in IndexedDB and answering paging, sorting and search locally (JuneauViews.rowCache).",
+		swagger=@OpSwagger(ignore=true)
+	)
+	public HttpResource getRowCacheScript() {
+		return serve(ROWCACHE_JS_RESOURCE, JS_CONTENT_TYPE);
+	}
+
+	/**
 	 * [GET /juneau-terminal-view.js] &mdash; serve the opt-in terminal-view module.
 	 *
 	 * @return The terminal-view module as a JavaScript {@link HttpResource}.
@@ -928,7 +953,7 @@ public class ViewsMixin {
 	 *
 	 * @param path One of the asset path constants ({@link #VIEWS_JS_PATH}, {@link #RIBBON_JS_PATH},
 	 * 	{@link #BUS_JS_PATH}, {@link #RENDERS_JS_PATH}, {@link #VIEWS_CSS_PATH}, {@link #ICONS_JS_PATH}, {@link #SYMBOLS_SVG_PATH},
-	 * 	{@link #SYMBOLS_MATERIAL_SVG_PATH}, {@link #SYMBOLS_LUCIDE_SVG_PATH}, {@link #REGIONS_JS_PATH}, {@link #HELPERS_JS_PATH}, {@link #DATA_JS_PATH}, {@link #RUN_VIEW_JS_PATH}, {@link #CONFIG_JS_PATH}, {@link #CONFIG_CSS_PATH},
+	 * 	{@link #SYMBOLS_MATERIAL_SVG_PATH}, {@link #SYMBOLS_LUCIDE_SVG_PATH}, {@link #REGIONS_JS_PATH}, {@link #HELPERS_JS_PATH}, {@link #DATA_JS_PATH}, {@link #ROWCACHE_JS_PATH}, {@link #RUN_VIEW_JS_PATH}, {@link #CONFIG_JS_PATH}, {@link #CONFIG_CSS_PATH},
 	 * 	{@link #CALENDAR_JS_PATH}, {@link #CALENDAR_CSS_PATH}, {@link #DATATABLES_JS_PATH}, {@link #MODEL_JS_PATH}, {@link #MODEL_INLINE_JS_PATH}, {@link #SVG_JS_PATH}, {@link #SVG_CSS_PATH}).
 	 * @return The servlet-relative asset URL with the version+content-hash cache-buster appended.
 	 */
@@ -952,7 +977,7 @@ public class ViewsMixin {
 	 * @param req The current request, supplying the context path/mount to resolve against.
 	 * @param path One of the asset path constants ({@link #VIEWS_JS_PATH}, {@link #RIBBON_JS_PATH},
 	 * 	{@link #BUS_JS_PATH}, {@link #RENDERS_JS_PATH}, {@link #VIEWS_CSS_PATH}, {@link #ICONS_JS_PATH}, {@link #SYMBOLS_SVG_PATH},
-	 * 	{@link #SYMBOLS_MATERIAL_SVG_PATH}, {@link #SYMBOLS_LUCIDE_SVG_PATH}, {@link #REGIONS_JS_PATH}, {@link #HELPERS_JS_PATH}, {@link #DATA_JS_PATH}, {@link #RUN_VIEW_JS_PATH}, {@link #CONFIG_JS_PATH}, {@link #CONFIG_CSS_PATH},
+	 * 	{@link #SYMBOLS_MATERIAL_SVG_PATH}, {@link #SYMBOLS_LUCIDE_SVG_PATH}, {@link #REGIONS_JS_PATH}, {@link #HELPERS_JS_PATH}, {@link #DATA_JS_PATH}, {@link #ROWCACHE_JS_PATH}, {@link #RUN_VIEW_JS_PATH}, {@link #CONFIG_JS_PATH}, {@link #CONFIG_CSS_PATH},
 	 * 	{@link #CALENDAR_JS_PATH}, {@link #CALENDAR_CSS_PATH}, {@link #DATATABLES_JS_PATH}, {@link #MODEL_JS_PATH}, {@link #MODEL_INLINE_JS_PATH}, {@link #SVG_JS_PATH}, {@link #SVG_CSS_PATH}).
 	 * @return The absolute asset URL with the version+content-hash cache-buster appended.
 	 */
@@ -1107,6 +1132,7 @@ public class ViewsMixin {
 		if (eq(path, REGIONS_JS_PATH)) return REGIONS_JS_RESOURCE;
 		if (eq(path, HELPERS_JS_PATH)) return HELPERS_JS_RESOURCE;
 		if (eq(path, DATA_JS_PATH)) return DATA_JS_RESOURCE;
+		if (eq(path, ROWCACHE_JS_PATH)) return ROWCACHE_JS_RESOURCE;
 		if (eq(path, RUN_VIEW_JS_PATH)) return RUN_VIEW_JS_RESOURCE;
 		if (eq(path, CONFIG_JS_PATH)) return CONFIG_JS_RESOURCE;
 		if (eq(path, CONFIG_CSS_PATH)) return CONFIG_CSS_RESOURCE;

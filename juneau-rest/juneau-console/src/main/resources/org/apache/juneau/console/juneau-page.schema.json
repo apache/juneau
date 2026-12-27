@@ -379,7 +379,22 @@
         "dataUrl":       { "$ref": "#/$defs/url" },
         "columns":       { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/tableColumn" } },
         "rowType":       { "type": "string" },
-        "dataMode":      { "enum": ["client", "server"] },
+        "dataMode":      { "enum": ["client", "server", "cached"] },
+        "cache": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "maxRows":       { "type": "integer", "minimum": 1 },
+            "maxBytes":      { "type": "integer", "minimum": 1 },
+            "ttlMs":         { "type": "integer", "minimum": 1 },
+            "loadChunkRows": { "type": "integer", "minimum": 1 },
+            "syncTopic":     { "type": "string", "minLength": 1 },
+            "worker":        { "type": "boolean" },
+            "persist":       { "type": "boolean" },
+            "urlStateKeyed": { "type": "boolean" },
+            "cacheUrl":      { "$ref": "#/$defs/url" }
+          }
+        },
         "layout":        { "enum": ["wide", "narrow"] },
         "defaultOrder":  { "type": "array", "items": { "type": "object" } },
         "ribbon":        { "type": "array", "items": { "type": "object", "required": ["type"], "properties": { "model": { "$ref": "#/$defs/model" } } } },
